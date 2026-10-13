@@ -1,0 +1,373 @@
+member,line_in_preview,record,key,value
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command.length,7
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[0],python3
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[1],-P
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/static_calls/test.py
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[3],--plugin
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/bindings.so
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[5],--out
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,command[6],/workspaces/repository/.build/sc-call-hubs-20261013/static-regressions
+sc-native-callback-effects-20261013/static-regressions.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command.length,5
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command[0],python3
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command[1],-P
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/native_set/test_native_set.py
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command[3],--plugin
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/types.so
+sc-native-callback-effects-20261013/native-regressions.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,.length,1
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].label,driver-final-native
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command.length,8
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[0],/workspaces/repository/.build/sc-call-hubs-20261013/scalar-driver
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[1],--input
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[2],/workspaces/repository/.build/sc-call-hubs-20261013/shared-callback-controls/source.bc
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[3],--entry
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[4],object_copy_caller
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[5],--out
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[6],/workspaces/repository/.build/sc-call-hubs-20261013/differential/native.bc
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].command[7],--native
+sc-native-callback-effects-20261013/differential-build-final-commands.json.gz,0,json,[0].rc,2
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command.length,11
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[0],python3
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[1],-P
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/native_set/test_memory_effects.py
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[3],--types
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/types.so
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[5],--bindings
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[6],/workspaces/repository/.build/sc-call-hubs-20261013/bindings.so
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[7],--vmlinux
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[8],/workspaces/repository/.build/sc-stock-cpu-20261013/image/vmlinux
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[9],--out
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,command[10],/workspaces/repository/.build/sc-call-hubs-20261013/shared-callback-controls
+sc-native-callback-effects-20261013/shared-callback-controls.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/static-regressions.log.gz,1,observation,text,"Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass"
+sc-native-callback-effects-20261013/static-regressions.log.gz,2,observation,text,"Key mutation producers: atomic targets, full clears/copies, partial/unknown refusals and disjoint metadata controls: pass"
+sc-native-callback-effects-20261013/static-regressions.log.gz,3,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-native-callback-effects-20261013/static-regressions.log.gz,4,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-native-callback-effects-20261013/static-regressions.log.gz,5,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,6,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-native-callback-effects-20261013/static-regressions.log.gz,7,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,8,observation,text,Symbolic module/inline assembly writers keep private update destinations open without dropping known keys: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,9,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,10,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,11,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,12,observation,text,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,13,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-native-callback-effects-20261013/static-regressions.log.gz,14,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command.length,26
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[0],clang++-18
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[1],-O2
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[2],-fPIC
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[3],-shared
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/static_calls/pass.cpp
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[9],-lbpf
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[10],-lelf
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[11],-lz
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[12],-lzstd
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[14],-std=c++17
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[15],-fno-exceptions
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[16],-funwind-tables
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[22],-lLLVM-18
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[23],-std=c++17
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[24],-o
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-call-hubs-20261013/bindings.so
+sc-native-callback-effects-20261013/bindings-first.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,source_archive,/workspaces/repository/results/wk-history/wk-20261012T212637Z.tar.gz
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,original_denominator,20965
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,core_denominator,1924
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,busybox_denominator,1012
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,compiled_original_denominator,18314
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows.length,5
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].target,ktime_get_real_ts64
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].core,1586
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].original,14974
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].busybox,845
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].compiled_original_reach,12867
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[0].wk_compiled_blockers_including_auxiliaries,13271
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].target,fwnode_property_read_int_array
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].core,1584
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].original,14978
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].busybox,843
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].compiled_original_reach,12871
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[1].wk_compiled_blockers_including_auxiliaries,13275
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].target,fwnode_get_next_child_node
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].core,1584
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].original,14974
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].busybox,843
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].compiled_original_reach,12866
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[2].wk_compiled_blockers_including_auxiliaries,13270
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].target,do_swap
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].core,1584
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].original,14973
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].busybox,843
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].compiled_original_reach,12866
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[3].wk_compiled_blockers_including_auxiliaries,13272
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].target,dr_node_release
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].core,1584
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].original,14969
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].busybox,843
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].compiled_original_reach,12862
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,rows[4].wk_compiled_blockers_including_auxiliaries,13277
+sc-native-callback-effects-20261013/rankings.json.gz,0,json,overlap_not_admission_gains,true
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command.length,16
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[0],clang++-18
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[1],-O1
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[3],-o
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/test-memory-effects
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[5],-I/usr/lib/llvm-18/include
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[6],-std=c++17
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[7],-fno-exceptions
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[8],-funwind-tables
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[9],-D_GNU_SOURCE
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[10],-D__STDC_CONSTANT_MACROS
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[11],-D__STDC_FORMAT_MACROS
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[12],-D__STDC_LIMIT_MACROS
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[13],-L/usr/lib/llvm-18/lib
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[14],-lLLVM-18
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,command[15],-std=c++17
+sc-native-callback-effects-20261013/effects-test-build-final.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/effects-test.command.json.gz,0,json,command.length,3
+sc-native-callback-effects-20261013/effects-test.command.json.gz,0,json,command[0],/workspaces/repository/.build/sc-call-hubs-20261013/test-memory-effects
+sc-native-callback-effects-20261013/effects-test.command.json.gz,0,json,command[1],/workspaces/repository/.build/sc-stock-cpu-20261013/image/vmlinux
+sc-native-callback-effects-20261013/effects-test.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/effect-unit-data
+sc-native-callback-effects-20261013/effects-test.command.json.gz,0,json,rc,-6
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command.length,16
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[0],clang++-18
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[1],-O1
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[3],-o
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/test-memory-effects
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[5],-I/usr/lib/llvm-18/include
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[6],-std=c++17
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[7],-fno-exceptions
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[8],-funwind-tables
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[9],-D_GNU_SOURCE
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[10],-D__STDC_CONSTANT_MACROS
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[11],-D__STDC_FORMAT_MACROS
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[12],-D__STDC_LIMIT_MACROS
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[13],-L/usr/lib/llvm-18/lib
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[14],-lLLVM-18
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,command[15],-std=c++17
+sc-native-callback-effects-20261013/effects-test-build.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,command.length,4
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,command[0],git
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,command[1],push
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,command[2],origin
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,command[3],c3689260197a95ce8dcb9aa0f1b24aabf86c1e5d:refs/heads/main
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/parent-push.json.gz,0,json,commit,c3689260197a95ce8dcb9aa0f1b24aabf86c1e5d
+sc-native-callback-effects-20261013/raw-integrity.json.gz,0,json,checked_gzip_streams.length,119
+sc-native-callback-effects-20261013/raw-integrity.json.gz,0,json,all_crc_and_tar_reads_pass,true
+sc-native-callback-effects-20261013/raw-integrity.json.gz,0,json,raw_deleted,false
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command.length,26
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[0],clang++-18
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[1],-O2
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[2],-fPIC
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[3],-shared
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/btf_type_pass.cpp
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[9],-lbpf
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[10],-lelf
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[11],-lz
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[12],-lzstd
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[14],-std=c++17
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[15],-fno-exceptions
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[16],-funwind-tables
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[22],-lLLVM-18
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[23],-std=c++17
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[24],-o
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-call-hubs-20261013/types.so
+sc-native-callback-effects-20261013/types-first.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,.length,1
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].label,differential-fields
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command.length,6
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[0],opt-18
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[1],-load-pass-plugin=/workspaces/repository/.build/sc-call-hubs-20261013/bindings.so
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[2],"-passes=ebpfos-indirect-lower,verify"
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[3],/workspaces/repository/.build/sc-call-hubs-20261013/shared-callback-controls/after.bc
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[4],-o
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].command[5],/workspaces/repository/.build/sc-call-hubs-20261013/differential/closed.bc
+sc-native-callback-effects-20261013/differential-build-commands.json.gz,0,json,[0].rc,0
+sc-native-callback-effects-20261013/effects-test-final.log.gz,1,observation,text,actual retained provider: 6 controls pass
+sc-native-callback-effects-20261013/effects-test-final.log.gz,2,observation,text,"memory accesses, incomplete bodies and stack effects: 12 controls pass"
+sc-native-callback-effects-20261013/effects-test-final.log.gz,3,observation,text,"marker, declaration ABI and unchanged LLVM effects: 4 controls pass"
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,commit,c3689260197a95ce8dcb9aa0f1b24aabf86c1e5d
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,prior_head,1f196d44d89e297093da413aadff2a581bf42a77
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths.length,13
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/cpu-state-effects-versus-source-storage-writes.md
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/STOCK-CPU-20261013.md
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/native-callback-effects-20261013.csv
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[5],experiments/sc-static-calls/stock-cpu-20261013.csv
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[6],tools/componentizer/btf_type_pass.cpp
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[7],tools/componentizer/idioms/native_memory_effects.h
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[8],tools/componentizer/native_set/memory_effects.h
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[9],tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[10],tools/componentizer/native_set/test_memory_effects.py
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[11],tools/componentizer/static_calls/indirect_calls.h
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,paths[12],tools/componentizer/static_calls/pass.cpp
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,cefc527d2d7c3b8b486a39fcf43de54e371ca75fcc5517867539b76577c9cca3
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/pass.cpp,5621e3a6c6a7e90af6c2ddc988901bfeae07e8cbd60c05e43b9a6fc2d23f136b
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/indirect_calls.h,0574979a7929e957e9eaf1c4511fdbad9643ff5fd07268eb2ef4fb02660747c6
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/memory_effects.h,f3f22d65c26e119901a0e2d9c4b0b014251327084ba99e77dcc1b141efd1cbc7
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/idioms/native_memory_effects.h,7d4e345330181b134ef5adaa0d72efddfb0758485cecaf4f68d8bb92ca561a9d
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_memory_effects.cpp,bc7ab3d468d3787828853c7d69a102ddf1fd2f0febfca6cb94cc187e09fd34e0
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_memory_effects.py,7b0c9d8e3280193989f35019668053c31c1adb3ee386db9fa75a79ea8c9b538a
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md,5add0ec2a3e75f9384bd8af72df53ed3eaddb79dae209ae48b9699554d3e93b8
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/native-callback-effects-20261013.csv,cb24e489a46767acb6d54b1c0e9db2fb702c03e3506e07f027103387b44fe7c4
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STOCK-CPU-20261013.md,7583d7091ca8fbdb9bb82bc0d6c2cf2cea18946191d68ee552f8b7dc756e02f4
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/stock-cpu-20261013.csv,8906245068b05e56c8a6805ce704aad256b2259833a952f93dda288d8ba98f15
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/cpu-state-effects-versus-source-storage-writes.md,3f0568eb7df0309c01edb0a2520e001d3e563e96fed7112f08a92c9a56feb503
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,adcff9d948f5ed146a3c8a1f2991ba98bf3f3d424e0bb94a57b95dde40ff0596
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-native-callback-effects-20261013/parent-publication.json.gz,0,json,kernel_gitlink,97c7674c32b04cbb03dc74b1a0321e4982f2df34
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,source,results/wk-20261013T025513Z/field-bindings.json.gz
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,effect_calls.length,834
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,effect_calls.counts.reason.opaque_call_memory_effect,834
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,projection_only,true
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,counts.@native_irq_disable,373
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,counts.@native_irq_enable,454
+sc-native-callback-effects-20261013/saved-import-writers.json.gz,0,json,counts.@native_read_cr4,7
+sc-native-callback-effects-20261013/published-audit.json.gz,0,json,commit,c3689260197a95ce8dcb9aa0f1b24aabf86c1e5d
+sc-native-callback-effects-20261013/published-audit.json.gz,0,json,remote_main,c3689260197a95ce8dcb9aa0f1b24aabf86c1e5d
+sc-native-callback-effects-20261013/published-audit.json.gz,0,json,analyses_and_csv_pushed,true
+sc-native-callback-effects-20261013/published-audit.json.gz,0,json,raw_retained,true
+sc-native-callback-effects-20261013/effects-test.log.gz,1,observation,text,"test-memory-effects: /workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/native_set/test_memory_effects.cpp:69: int main(int, char **): Assertion `module' failed."
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,head,f652ecc384f377616d430768799533ccddac24a3
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths.length,6
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[0],tools/componentizer/btf_type_pass.cpp
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[1],tools/componentizer/static_calls/pass.cpp
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[2],tools/componentizer/static_calls/indirect_calls.h
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[3],tools/componentizer/native_set/memory_effects.h
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[4],tools/componentizer/idioms/native_memory_effects.h
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,owned_paths[5],tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-callback-effects-20261013/snapshot.json.gz,0,json,deferred_stock_cpu_hunks_excluded,true
+sc-native-callback-effects-20261013/effects-test-final.command.json.gz,0,json,command.length,3
+sc-native-callback-effects-20261013/effects-test-final.command.json.gz,0,json,command[0],/workspaces/repository/.build/sc-call-hubs-20261013/test-memory-effects
+sc-native-callback-effects-20261013/effects-test-final.command.json.gz,0,json,command[1],/workspaces/repository/.build/sc-stock-cpu-20261013/image/vmlinux
+sc-native-callback-effects-20261013/effects-test-final.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-call-hubs-20261013/effect-unit-data
+sc-native-callback-effects-20261013/effects-test-final.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013/native-regressions.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,28,observation,text,native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,29,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,30,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,31,observation,text,configured_count_zero_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,32,observation,text,configured_count_negative_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,33,observation,text,configured_count_mismatched_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,34,observation,text,configured_count_overflow_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,35,observation,text,disabled_noop PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,36,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,36,field,positives,3
+sc-native-callback-effects-20261013/native-regressions.log.gz,36,field,excluded,15
+sc-native-callback-effects-20261013/native-regressions.log.gz,37,observation,text,static_call_schema PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,38,observation,text,renamed_mapping_existing_native_definition PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,39,observation,text,no_debug_input_extern_btf PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,40,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,41,observation,text,width_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,42,observation,text,space_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,43,observation,text,aggregate_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,44,observation,text,variadic_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,45,observation,text,callsite_abi_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,46,observation,text,native_initializer_pointer_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,47,observation,text,native_initializer_aggregate_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,48,observation,text,native_initializer_integer_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,49,observation,text,native_initializer_llvm.used_retention PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,50,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,51,observation,text,fastcc_width_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,52,observation,text,target_convention_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,53,observation,text,fastcc_byval_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,54,observation,text,fastcc_inreg_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,55,observation,text,fastcc_address_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,56,observation,text,fastcc_musttail_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,57,observation,text,fastcc_call_convention_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,58,observation,text,missing_tag_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,59,observation,text,missing_user_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,60,observation,text,sentinel_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,61,observation,text,missing_function_refusal PASS
+sc-native-callback-effects-20261013/native-regressions.log.gz,62,observation,text,grammar_refusal PASS
+sc-native-callback-effects-20261013/differential-preparation-failures.json.gz,0,json,permission_error,PermissionError: [Errno 13] Permission denied: .build/sc-call-hubs-20261013/scalar-driver
+sc-native-callback-effects-20261013/differential-preparation-failures.json.gz,0,json,source,returned tool transcript; no command process started
+sc-native-callback-effects-20261013/differential-preparation-failures.json.gz,0,json,repair,chmod copied existing scalar driver to 0755
+sc-native-callback-effects-20261013/differential-preparation-failures.json.gz,0,json,subsequent_refusal,scalar test requires a complete leaf body
+sc-native-callback-effects-20261013/differential-preparation-failures.json.gz,0,json,kvm_started,false
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command.length,26
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[0],clang++-18
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[1],-O2
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[2],-fPIC
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[3],-shared
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-call-hubs-20261013/compiler/tools/componentizer/btf_type_pass.cpp
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[9],-lbpf
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[10],-lelf
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[11],-lz
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[12],-lzstd
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[14],-std=c++17
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[15],-fno-exceptions
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[16],-funwind-tables
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[22],-lLLVM-18
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[23],-std=c++17
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[24],-o
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-call-hubs-20261013/types.so
+sc-native-callback-effects-20261013/types-final.command.json.gz,0,json,rc,0
+sc-native-callback-effects-20261013.tar.gz:artifact-counts,0,json,regular_files,37
+sc-native-callback-effects-20261013.tar.gz:artifact-counts,0,json,member_bytes,4261496
+sc-native-callback-effects-20261013.tar.gz:artifact-counts,0,json,extensions..gz,37

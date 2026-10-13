@@ -1,0 +1,631 @@
+member,line_in_preview,record,key,value
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,load_instructions,147
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,verifier_log_bytes,19517
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,3,repeated_observation,occurrences,5
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,3,repeated_observation,last_source_line,23
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,4,repeated_observation,occurrences,5
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,4,repeated_observation,last_source_line,24
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,5,repeated_observation,occurrences,5
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,5,repeated_observation,last_source_line,25
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_last_bit.o'
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,load_instructions,147
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,verifier_log_bytes,19517
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.load.log.gz,5,observation,text,libbpf: failed to load object '/ktime_get_coarse_real_ts64_mg.o'
+u-scalar-computations-20261013/__lookup_mnt-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/__lookup_mnt-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/__lookup_mnt-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/__lookup_mnt-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/pcpu-real-callees.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-busybox-next-group/source/11674.bc"", ""/workspaces/repository/.build/u-nested-callbacks/source/11675.bc"", ""/workspaces/repository/.build/u-busybox-next-group/source/11673.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/joined-source.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu-real-callees.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,rc,-28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,errno,28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,load_instructions,165
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_capacity,67108864
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_bytes,67108863
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_full,true
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-_find_next_zero_bit.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_zero_bit.o'
+u-scalar-computations-20261013/build-independent-state.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-scalar-computations/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", "".build/u-scalar-computations/loop-counts.so""], ""rc"": 0}"
+u-scalar-computations-20261013/build-independent-state.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/build-independent-state.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/build-independent-state.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/joined-source.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/native.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/fixture-entry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/scalar_computation_entry.c"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-entry.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-entry.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv.length,16
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[2],-cpu
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[3],host
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[4],-smp
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[5],4
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[6],-m
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[7],1024
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[8],-kernel
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[10],-initrd
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-computations/guests/native-pure-scalars-initramfs.gz
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[12],-append
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[14],-nographic
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-computations-20261013/native-pure-scalars-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-scalar-computations-20261013/_find_last_bit-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/types.bc"", ""--entry"", ""_find_last_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,rc,0
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,errno,0
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,load_instructions,242
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,global_functions,6
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,verifier_log_bytes,188108
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-_find_last_bit.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/strcmp-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/strcmp-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/strcmp-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/strcmp-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/strcmp-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/fixture-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/scalar_computation_execute.cpp"", ""/workspaces/repository/.build/u-scalar-computations/fixture-native.o"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-native""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-native-executor.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,load_instructions,56
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_bytes,12427
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/fixture-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-scalar-computations/fixture-lowered.bc"", ""/workspaces/repository/.build/u-scalar-computations/fixture-entry.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-linked.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-link.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/fixture-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/scalar_computation_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-bpf""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-bpf-executor.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/memory-lowering.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,rc,-28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,errno,28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,load_instructions,165
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_full,true
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,call_parameters,1
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,field_accesses,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,pointer_values,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,read_chain_loads,2
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/_find_next_zero_bit-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.load.log.gz,5,observation,text,libbpf: failed to load object '/strcmp.o'
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,load_instructions,37
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,verifier_log_bytes,6656
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-scalar-calculations-strcmp.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/__lookup_mnt-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/__lookup_mnt-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/__lookup_mnt-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/_find_next_zero_bit-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv.length,16
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[2],-cpu
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[3],host
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[4],-smp
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[5],4
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[6],-m
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[7],1024
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[8],-kernel
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[10],-initrd
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-computations/guests/six-scalar-calculations-initramfs.gz
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[12],-append
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[14],-nographic
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-computations-20261013/six-scalar-calculations-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-scalar-computations-20261013/_find_next_zero_bit-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_next_zero_bit-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/_find_next_zero_bit-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/_find_next_zero_bit-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":4,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,call_parameters,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,field_accesses,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,integer_pointer_values,2
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,pointer_values,2
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,read_chain_loads,4
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/__lookup_mnt-types.log.gz,5,observation,text,pointer_result_abi __lookup_mnt
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/scalar.bc""], ""rc"": -6}"
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,1,json_log_field,rc,-6
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,8,observation,text,"LLVM ERROR: Broken module found, compilation aborted!"
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,11,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so -passes=ebpfos-scalar-computations,verify /workspaces/repository/.build/u-busybox-next-group/_find_last_bit/callback.bc -o /workspaces/repository/.build/u-scalar-computations/_find_last_bit/scalar.bc"
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,11,field,load-pass-plugin,/workspaces/repository/.build/u-scalar-computations/loop-counts.so
+u-scalar-computations-20261013/_find_last_bit-missing-call-debug-location.log.gz,11,field,passes,"ebpfos-scalar-computations,verify"
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv.length,16
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[2],-cpu
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[3],host
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[4],-smp
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[5],4
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[6],-m
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[7],1024
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[8],-kernel
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[10],-initrd
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-computations/guests/bpf-pure-scalars-initramfs.gz
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[12],-append
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[14],-nographic
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-computations-20261013/bpf-pure-scalars-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-scalar-computations-20261013/fixture-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/fixture-bpf.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-bpf.o""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/fixture-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/fixture-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/fixture-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_chunk_refresh_hint.o'
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv.length,16
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[2],-cpu
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[3],host
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[4],-smp
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[5],4
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[6],-m
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[7],1024
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[8],-kernel
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[10],-initrd
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-computations/guests/six-independent-state-initramfs.gz
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[12],-append
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[14],-nographic
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-computations-20261013/six-independent-state-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,call_parameters,2
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,field_accesses,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,pointer_values,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,read_chain_loads,1
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/_find_last_bit-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-independent-state-_find_next_zero_bit.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_zero_bit.o'
+u-scalar-computations-20261013/_find_next_zero_bit-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/types.bc"", ""--entry"", ""_find_next_zero_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/native.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/idioms.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,call_parameters,1
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,field_accesses,6
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,pointer_values,1
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,read_chain_loads,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/.build/u-scalar-computations/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/loop-counts.so""], ""rc"": 0}"
+u-scalar-computations-20261013/build.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/build.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/build.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/strcmp-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/strcmp-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/strcmp-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,load_instructions,37
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,verifier_log_bytes,6656
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-strcmp.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/_find_last_bit-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/_find_last_bit-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/strcmp-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/types.bc"", ""--entry"", ""strcmp"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/_find_last_bit-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/types.bc"", ""--entry"", ""pcpu_chunk_refresh_hint"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/scalar_computation_source.c"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-original.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-source.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,observation,text,"{""call_parameters"":5,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":33,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":19,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,call_parameters,5
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,field_accesses,33
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,pointer_values,19
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,read_chain_loads,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/__lookup_mnt-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/types.bc"", ""--entry"", ""__lookup_mnt"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/__lookup_mnt-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/__lookup_mnt-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/__lookup_mnt-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/_find_next_zero_bit-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_next_zero_bit-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_chunk_refresh_hint.o'
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/types.bc"", ""--entry"", ""ktime_get_coarse_real_ts64_mg"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/driver.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-driver.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/build-final.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-scalar-computations/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", "".build/u-scalar-computations/loop-counts.so""], ""rc"": 0}"
+u-scalar-computations-20261013/build-final.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/build-final.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/build-final.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/__lookup_mnt-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/__lookup_mnt/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/__lookup_mnt-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.load.log.gz,5,observation,text,libbpf: failed to load object '/ktime_get_coarse_real_ts64_mg.o'
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/optimize.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/assembly.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,load_instructions,341
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_bytes,59381
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,rc,-28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,errno,28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,load_instructions,165
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_full,true
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,rc,-28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,errno,28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,load_instructions,165
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_full,true
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/bpf-pure-scalars-verifier.log.gz,15861,observation,text,processed 2107 insns (limit 1000000) max_states_per_insn 8 total_states 232 peak_states 173 mark_read 0
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,load_instructions,70
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,verifier_log_bytes,15406
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-scalar-computations/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", "".build/u-scalar-computations/loop-counts.so""], ""rc"": 1}"
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,1,json_log_field,rc,1
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,1,field,std,"c++17"","
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,3,observation,text,.build/u-scalar-computations/compiler/tools/componentizer/idioms/scalar_shift_counts.h:122:59: error: conditional expression is ambiguous; 'const DebugLoc' can be converted to 'DILocation *' and vice versa
+u-scalar-computations-20261013/build-debug-location-repair.log.gz,8,observation,text,1 error generated.
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,load_instructions,341
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_bytes,59381
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-scalar-calculations-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/_find_last_bit-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/scalar.table"", ""--load-table"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/fields.table"", ""--report"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/sites""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-fields.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,rc,-28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,errno,28
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,load_instructions,165
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,verifier_log_bytes,8388607
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,verifier_log_full,true
+u-scalar-computations-20261013/six-scalar-calculations-_find_last_bit.json.gz,0,json,verifier_log_level,1
+u-scalar-computations-20261013/_find_next_zero_bit-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_next_zero_bit/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_next_zero_bit-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_next_zero_bit-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/_find_next_zero_bit-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-bounded.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/ktime_get_coarse_real_ts64_mg/bounded.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-bounded.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-bounded.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/ktime_get_coarse_real_ts64_mg-bounded.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-scalar-computations-20261013/fixture-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/fixture-original.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-lowered.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-lowering.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/fixture-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/fixture-lowering.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/fixture-native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/.build/u-scalar-computations/fixture-original.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-native.o""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-native-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/_find_last_bit/program.o""], ""rc"": 0}"
+u-scalar-computations-20261013/_find_last_bit-object.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/_find_last_bit-object.log.gz,1,field,mtriple,"bpf"","
+u-scalar-computations-20261013/_find_last_bit-object.log.gz,1,field,mcpu,"v3"","
+u-scalar-computations-20261013/_find_last_bit-object.log.gz,1,field,filetype,"obj"","
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.load.log.gz,5,observation,text,libbpf: failed to load object '/__lookup_mnt.o'
+u-scalar-computations-20261013/six-independent-state-strcmp.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-independent-state-strcmp.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-independent-state-strcmp.load.log.gz,5,observation,text,libbpf: failed to load object '/strcmp.o'
+u-scalar-computations-20261013/fixture-private.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,verify"", ""-internalize-public-api-list=scalar_entry,scalar_input,scalar_license"", ""/workspaces/repository/.build/u-scalar-computations/fixture-linked.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/fixture-bpf.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/fixture-private.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/fixture-private.log.gz,1,field,passes,"internalize,verify"","
+u-scalar-computations-20261013/fixture-private.log.gz,1,field,internalize-public-api-list,"scalar_entry,scalar_input,scalar_license"","
+u-scalar-computations-20261013/six-independent-state-serial.log.gz,526,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 4081988 (timeout)
+u-scalar-computations-20261013/strcmp-scalar.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-scalar-computations/loop-counts.so"", ""-passes=ebpfos-scalar-computations,verify"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/bounded.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/scalar.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-scalar.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/strcmp-scalar.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-scalar-computations/loop-counts.so"","
+u-scalar-computations-20261013/strcmp-scalar.log.gz,1,field,passes,"ebpfos-scalar-computations,verify"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/pcpu_chunk_refresh_hint/refine.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-scalar-computations-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,load_instructions,70
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,verifier_log_bytes,15406
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-independent-state-__lookup_mnt.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,rc,-22
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,errno,22
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,stage,load
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,load_instructions,56
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,global_functions,0
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_bytes,12427
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_full,false
+u-scalar-computations-20261013/six-scalar-calculations-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_level,2
+u-scalar-computations-20261013/strcmp-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/scalar.bc"", ""-o"", ""/workspaces/repository/.build/u-scalar-computations/strcmp/types.bc""], ""rc"": 0}"
+u-scalar-computations-20261013/strcmp-types.log.gz,1,json_log_field,rc,0
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-scalar-computations-20261013/strcmp-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-scalar-computations-20261013/strcmp-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,call_parameters,2
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,container_relations,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,field_accesses,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,forward_enums,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,global_storage_roots,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,import_prototypes,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,pointer_values,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,prototypes,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,read_chain_loads,2
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-scalar-computations-20261013/strcmp-types.log.gz,3,json_log_field,user_address_copies,0
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-scalar-computations-20261013/six-scalar-calculations-__lookup_mnt.load.log.gz,5,observation,text,libbpf: failed to load object '/__lookup_mnt.o'
+u-scalar-computations-20261013:artifact-counts,0,json,regular_files,130
+u-scalar-computations-20261013:artifact-counts,0,json,member_bytes,12510861
+u-scalar-computations-20261013:artifact-counts,0,json,extensions..gz,130

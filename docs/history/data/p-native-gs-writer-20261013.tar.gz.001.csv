@@ -1,0 +1,1114 @@
+member,line_in_preview,record,key,value
+p-native-gs-writer-20261013/registration/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-gs-writer-20261013/registration/kernel.log.gz,362,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-gs-writer-20261013/registration/kernel.log.gz,364,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-gs-writer-20261013/registration.serial.log.gz,210,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3972594 (timeout)
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv.length,16
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[2],-cpu
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[3],host
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[4],-smp
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[5],4
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[6],-m
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[7],1024
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[8],-kernel
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/bzImage
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[10],-initrd
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[11],/tmp/p-native-gs-writer-20261013/registration.initramfs.gz
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[12],-append
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init initcall_debug
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[14],-nographic
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,argv[15],-no-reboot
+p-native-gs-writer-20261013/registration.command.json.gz,0,json,image_sha256,e1949e02a1e8dafbc053732e14bfc5fd604e583e876be664b216f1df809eed56
+p-native-gs-writer-20261013/native-set.md.gz,15,observation,text,"BTF-driven step and one image, list failed entries, then repair the largest"
+p-native-gs-writer-20261013/native-set.md.gz,29,observation,text,"verified, and switchable by the runtime."
+p-native-gs-writer-20261013/native-set.md.gz,50,observation,text,compiled functions and whose eBPF form is not admitted yet.
+p-native-gs-writer-20261013/native-set.md.gz,53,observation,text,admitted.
+p-native-gs-writer-20261013/native-set.md.gz,71,observation,text,Next-boundary [bulk handoff and failed-entry CSV](../experiments/p-asm-files/native-bulk-20261013.md):
+p-native-gs-writer-20261013/native-set.md.gz,72,observation,text,"all 182 declarations processed; 116 registered in image `55dc6d5a6721`,"
+p-native-gs-writer-20261013/native-set.md.gz,98,observation,text,"| `strnlen_user` | User-string copy kfunc/helper, `bpf_strlen` | Register original: length includes NUL, overlong result exceeds count, faults return zero; no destination copy. |"
+p-native-gs-writer-20261013/native-set.md.gz,140,observation,text,"eleven-entry image; eight enum controls pass. These are load checks, with no"
+p-native-gs-writer-20261013/native-set.md.gz,151,observation,text,"safe/unchecked pairs, retaining warning/stack behavior. Unsupported canonical"
+p-native-gs-writer-20261013/native-set.md.gz,175,observation,text,eighteen-entry image; twelve output/import controls pass. The source pin also
+p-native-gs-writer-20261013/native-set.md.gz,182,observation,text,"callers load, eleven controls pass, and WK whole-image acceptance is pending."
+p-native-gs-writer-20261013/registration.guest.json.gz,0,json,complete,true
+p-native-gs-writer-20261013/registration.guest.json.gz,0,json,returncode,0
+p-native-gs-writer-20261013/registration.guest.json.gz,0,json,elapsed_seconds,7.537150710821152
+p-native-gs-writer-20261013/registration.guest.json.gz,0,json,host_reclaimed,true
+p-native-gs-writer-20261013/registration.guest.json.gz,0,json,source_admission_claim,false
+p-native-gs-writer-20261013/registration-symbols.log.gz,1887,observation,text,1883: ffffffff81aef800    28 FUNC    LOCAL  DEFAULT    18 error
+p-native-gs-writer-20261013/registration-symbols.log.gz,3039,observation,text,3035: ffffffff81231740    62 FUNC    LOCAL  DEFAULT     1 __do_trace_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,4683,observation,text,4679: ffffffff81c07fa0     4 OBJECT  LOCAL  DEFAULT    39 hw_failure_emergency_action
+p-native-gs-writer-20261013/registration-symbols.log.gz,4684,observation,text,4680: ffffffff81a24e88    88 OBJECT  LOCAL  DEFAULT    16 hw_failure_emergency_action_work
+p-native-gs-writer-20261013/registration-symbols.log.gz,4685,observation,text,4681: ffffffff81286750   133 FUNC    LOCAL  DEFAULT     1 hw_failure_emergency_action_func
+p-native-gs-writer-20261013/registration-symbols.log.gz,7248,observation,text,7244: ffffffff81329730   234 FUNC    LOCAL  DEFAULT     1 trace_event_raw_event_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,7249,observation,text,7245: ffffffff81329820   291 FUNC    LOCAL  DEFAULT     1 perf_trace_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,7250,observation,text,7246: ffffffff81329950    87 FUNC    LOCAL  DEFAULT     1 trace_raw_output_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,7259,observation,text,7255: ffffffff81329eb0     9 FUNC    LOCAL  DEFAULT     1 __bpf_trace_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,8031,observation,text,8027: ffffffff81374e30   923 FUNC    LOCAL  DEFAULT     1 bpf_selem_unlink_nofail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10261,observation,text,10257: ffffffff813dfb60    87 FUNC    LOCAL  DEFAULT     1 trace_raw_output_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10289,observation,text,10285: ffffffff813e1110   140 FUNC    LOCAL  DEFAULT     1 trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10290,observation,text,10286: ffffffff813e11a0   230 FUNC    LOCAL  DEFAULT     1 perf_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10312,observation,text,10308: ffffffff813e2340    13 FUNC    LOCAL  DEFAULT     1 __bpf_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10324,observation,text,10320: ffffffff813e3df0    63 FUNC    LOCAL  DEFAULT     1 __do_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10550,observation,text,10546: ffffffff813efc60    97 FUNC    LOCAL  DEFAULT     1 trace_raw_output_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10559,observation,text,10555: ffffffff813f0270   165 FUNC    LOCAL  DEFAULT     1 trace_event_raw_event_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10560,observation,text,10556: ffffffff813f0320   257 FUNC    LOCAL  DEFAULT     1 perf_trace_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10567,observation,text,10563: ffffffff813f0890    13 FUNC    LOCAL  DEFAULT     1 __bpf_trace_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,10583,observation,text,10579: ffffffff81c34c1c     1 OBJECT  LOCAL  DEFAULT    39 pcpu_atomic_alloc_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,10584,observation,text,10580: ffffffff813f1bd0    79 FUNC    LOCAL  DEFAULT     1 __do_trace_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,13755,observation,text,13751: ffffffff81535400   161 FUNC    LOCAL  DEFAULT     1 tty_ldisc_failto
+p-native-gs-writer-20261013/registration-symbols.log.gz,14434,observation,text,14430: ffffffff8155c980   129 FUNC    LOCAL  DEFAULT     1 __dev_probe_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,14546,observation,text,14542: ffffffff81563610    15 FUNC    LOCAL  DEFAULT     1 platform_probe_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,14897,observation,text,14893: ffffffff81571890   350 FUNC    LOCAL  DEFAULT     1 input_pass_values
+p-native-gs-writer-20261013/registration-symbols.log.gz,15125,observation,text,15121: ffffffff815829a0   128 FUNC    LOCAL  DEFAULT     1 alps_passthrough_mode_v2
+p-native-gs-writer-20261013/registration-symbols.log.gz,15183,observation,text,15179: ffffffff81583120   122 FUNC    LOCAL  DEFAULT     1 alps_passthrough_mode_v3
+p-native-gs-writer-20261013/registration-symbols.log.gz,16695,observation,text,16691: ffffffff81770a80    28 OBJECT  LOCAL  DEFAULT     2 __tpstrtab_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,16713,observation,text,16709: ffffffff81a1d6f0   120 OBJECT  LOCAL  DEFAULT    16 event_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,16714,observation,text,16710: ffffffff81bba328     8 OBJECT  LOCAL  DEFAULT    20 __event_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,16721,observation,text,16717: ffffffff81ae5da0    32 OBJECT  LOCAL  DEFAULT    16 __bpf_trace_tp_map_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,16992,observation,text,16988: ffffffff81a23010    32 OBJECT  LOCAL  DEFAULT    16 dev_attr_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,17766,observation,text,17762: ffffffff81b84210    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-native-gs-writer-20261013/registration-symbols.log.gz,17767,observation,text,17763: ffffffff81bbac60     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-native-gs-writer-20261013/registration-symbols.log.gz,17768,observation,text,17764: ffffffff81b84228    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-native-gs-writer-20261013/registration-symbols.log.gz,17769,observation,text,17765: ffffffff81bbac68     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-native-gs-writer-20261013/registration-symbols.log.gz,18371,observation,text,18367: ffffffff81771850    27 OBJECT  LOCAL  DEFAULT     2 __tpstrtab_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18376,observation,text,18372: ffffffff81b87718    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM_XDP_PASS
+p-native-gs-writer-20261013/registration-symbols.log.gz,18377,observation,text,18373: ffffffff81bbad68     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM_XDP_PASS
+p-native-gs-writer-20261013/registration-symbols.log.gz,18440,observation,text,18436: ffffffff81aaba40    80 OBJECT  LOCAL  DEFAULT    16 trace_event_fields_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18441,observation,text,18437: ffffffff81addd30    72 OBJECT  LOCAL  DEFAULT    16 event_class_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18442,observation,text,18438: ffffffff81aaba90    32 OBJECT  LOCAL  DEFAULT    16 trace_event_type_funcs_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18443,observation,text,18439: ffffffff81aabab0    28 OBJECT  LOCAL  DEFAULT    16 print_fmt_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18444,observation,text,18440: ffffffff81aabad0   120 OBJECT  LOCAL  DEFAULT    16 event_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18445,observation,text,18441: ffffffff81bba7d0     8 OBJECT  LOCAL  DEFAULT    20 __event_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,18455,observation,text,18451: ffffffff81ae7080    32 OBJECT  LOCAL  DEFAULT    16 __bpf_trace_tp_map_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,19245,observation,text,19241: ffffffff81b878f8    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.11754
+p-native-gs-writer-20261013/registration-symbols.log.gz,19246,observation,text,19242: ffffffff81bbae08     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.11721
+p-native-gs-writer-20261013/registration-symbols.log.gz,19247,observation,text,19243: ffffffff81b87910    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_NOFAIL_BIT.11749
+p-native-gs-writer-20261013/registration-symbols.log.gz,19248,observation,text,19244: ffffffff81bbae10     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_NOFAIL_BIT.11716
+p-native-gs-writer-20261013/registration-symbols.log.gz,19397,observation,text,19393: ffffffff81771ca0    30 OBJECT  LOCAL  DEFAULT     2 __tpstrtab_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19425,observation,text,19421: ffffffff81b87c10    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12051
+p-native-gs-writer-20261013/registration-symbols.log.gz,19426,observation,text,19422: ffffffff81bbaf10     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12018
+p-native-gs-writer-20261013/registration-symbols.log.gz,19427,observation,text,19423: ffffffff81b87c28    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_NOFAIL_BIT.12046
+p-native-gs-writer-20261013/registration-symbols.log.gz,19428,observation,text,19424: ffffffff81bbaf18     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_NOFAIL_BIT.12013
+p-native-gs-writer-20261013/registration-symbols.log.gz,19559,observation,text,19555: ffffffff81abb4c0   120 OBJECT  LOCAL  DEFAULT    16 trace_event_fields_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19560,observation,text,19556: ffffffff81ade630    72 OBJECT  LOCAL  DEFAULT    16 event_class_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19561,observation,text,19557: ffffffff81abb538    32 OBJECT  LOCAL  DEFAULT    16 trace_event_type_funcs_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19562,observation,text,19558: ffffffff81abb560    46 OBJECT  LOCAL  DEFAULT    16 print_fmt_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19563,observation,text,19559: ffffffff81abb590   120 OBJECT  LOCAL  DEFAULT    16 event_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19564,observation,text,19560: ffffffff81bba8f0     8 OBJECT  LOCAL  DEFAULT    20 __event_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19586,observation,text,19582: ffffffff81ae7500    32 OBJECT  LOCAL  DEFAULT    16 __bpf_trace_tp_map_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19614,observation,text,19610: ffffffff81771d20    25 OBJECT  LOCAL  DEFAULT     2 __tpstrtab_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19643,observation,text,19639: ffffffff81b88008    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12620
+p-native-gs-writer-20261013/registration-symbols.log.gz,19644,observation,text,19640: ffffffff81bbb038     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12587
+p-native-gs-writer-20261013/registration-symbols.log.gz,19645,observation,text,19641: ffffffff81b88020    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_NOFAIL_BIT.12615
+p-native-gs-writer-20261013/registration-symbols.log.gz,19646,observation,text,19642: ffffffff81bbb040     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_NOFAIL_BIT.12582
+p-native-gs-writer-20261013/registration-symbols.log.gz,19695,observation,text,19691: ffffffff81abd5b0   200 OBJECT  LOCAL  DEFAULT    16 trace_event_fields_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19696,observation,text,19692: ffffffff81ade750    72 OBJECT  LOCAL  DEFAULT    16 event_class_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19697,observation,text,19693: ffffffff81abd678    32 OBJECT  LOCAL  DEFAULT    16 trace_event_type_funcs_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19698,observation,text,19694: ffffffff81abd6a0   100 OBJECT  LOCAL  DEFAULT    16 print_fmt_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19699,observation,text,19695: ffffffff81abd708   120 OBJECT  LOCAL  DEFAULT    16 event_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19700,observation,text,19696: ffffffff81bba910     8 OBJECT  LOCAL  DEFAULT    20 __event_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19715,observation,text,19711: ffffffff81ae7580    32 OBJECT  LOCAL  DEFAULT    16 __bpf_trace_tp_map_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,19761,observation,text,19757: ffffffff81b88370    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12838
+p-native-gs-writer-20261013/registration-symbols.log.gz,19762,observation,text,19758: ffffffff81bbb140     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12805
+p-native-gs-writer-20261013/registration-symbols.log.gz,19763,observation,text,19759: ffffffff81b88388    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM____GFP_NOFAIL_BIT.12833
+p-native-gs-writer-20261013/registration-symbols.log.gz,19764,observation,text,19760: ffffffff81bbb148     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM____GFP_NOFAIL_BIT.12800
+p-native-gs-writer-20261013/registration-symbols.log.gz,19972,observation,text,19968: ffffffff81b88610    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-native-gs-writer-20261013/registration-symbols.log.gz,19973,observation,text,19969: ffffffff81bbb220     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-native-gs-writer-20261013/registration-symbols.log.gz,20722,observation,text,20718: ffffffff81ad5a40    32 OBJECT  LOCAL  DEFAULT    16 dev_attr_spec_store_bypass
+p-native-gs-writer-20261013/registration-symbols.log.gz,20938,observation,text,20934: ffffffff81b91208    24 OBJECT  LOCAL  DEFAULT    20 __TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-native-gs-writer-20261013/registration-symbols.log.gz,20939,observation,text,20935: ffffffff81bbb308     8 OBJECT  LOCAL  DEFAULT    20 TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-native-gs-writer-20261013/registration-symbols.log.gz,21227,observation,text,21223: ffffffff81200340    79 FUNC    LOCAL  HIDDEN      1 panic
+p-native-gs-writer-20261013/registration-symbols.log.gz,22954,observation,text,22950: ffffffff8122f4b0   149 FUNC    LOCAL  HIDDEN      1 speculative_store_bypass_ht_init
+p-native-gs-writer-20261013/registration-symbols.log.gz,23021,observation,text,23017: ffffffff81230100    56 FUNC    LOCAL  HIDDEN      1 __traceiter_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,23022,observation,text,23018: ffffffff81230140    10 FUNC    LOCAL  HIDDEN      1 __probestub_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,23041,observation,text,23037: ffffffff81a1d768    16 OBJECT  LOCAL  HIDDEN     16 __SCK__tp_func_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,23042,observation,text,23038: ffffffff81ae0e40    64 OBJECT  LOCAL  HIDDEN     16 __tracepoint_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,23201,observation,text,23197: ffffffff81238000    22 FUNC    LOCAL  HIDDEN      1 cpu_show_spec_store_bypass
+p-native-gs-writer-20261013/registration-symbols.log.gz,26305,observation,text,26301: ffffffff812c7680   358 FUNC    LOCAL  HIDDEN      1 rcu_check_boost_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,27806,observation,text,27802: ffffffff8132ced0    12 FUNC    LOCAL  HIDDEN      1 bpf_jit_bypass_spec_v1
+p-native-gs-writer-20261013/registration-symbols.log.gz,27807,observation,text,27803: ffffffff8132cee0    12 FUNC    LOCAL  HIDDEN      1 bpf_jit_bypass_spec_v4
+p-native-gs-writer-20261013/registration-symbols.log.gz,27829,observation,text,27825: ffffffff81329da0    56 FUNC    LOCAL  HIDDEN      1 __traceiter_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,27830,observation,text,27826: ffffffff81329de0    10 FUNC    LOCAL  HIDDEN      1 __probestub_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,27857,observation,text,27853: ffffffff81aaa2c8    16 OBJECT  LOCAL  HIDDEN     16 __SCK__tp_func_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,27858,observation,text,27854: ffffffff81ae3880    64 OBJECT  LOCAL  HIDDEN     16 __tracepoint_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,29562,observation,text,29558: ffffffff813e1fd0    60 FUNC    LOCAL  HIDDEN      1 __traceiter_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29563,observation,text,29559: ffffffff813e2010    10 FUNC    LOCAL  HIDDEN      1 __probestub_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29614,observation,text,29610: ffffffff81ab3688    16 OBJECT  LOCAL  HIDDEN     16 __SCK__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29615,observation,text,29611: ffffffff81ae4100    64 OBJECT  LOCAL  HIDDEN     16 __tracepoint_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29875,observation,text,29871: ffffffff813f0760    89 FUNC    LOCAL  HIDDEN      1 __traceiter_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29876,observation,text,29872: ffffffff813f07c0    10 FUNC    LOCAL  HIDDEN      1 __probestub_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29892,observation,text,29888: ffffffff81abbab0    16 OBJECT  LOCAL  HIDDEN     16 __SCK__tp_func_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,29893,observation,text,29889: ffffffff81ae4280    64 OBJECT  LOCAL  HIDDEN     16 __tracepoint_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,30878,observation,text,30874: ffffffff8144fa90    35 FUNC    LOCAL  HIDDEN      1 iget_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,31493,observation,text,31489: ffffffff81490bf0    36 FUNC    LOCAL  HIDDEN      1 tracefs_failed_creating
+p-native-gs-writer-20261013/registration-symbols.log.gz,32094,observation,text,32090: ffffffff814cd620    56 FUNC    LOCAL  HIDDEN      1 acpi_evaluation_failure_warn
+p-native-gs-writer-20261013/registration-symbols.log.gz,32499,observation,text,32495: ffffffff814e7d60   536 FUNC    LOCAL  HIDDEN      1 acpi_ds_result_push
+p-native-gs-writer-20261013/registration-symbols.log.gz,32550,observation,text,32546: ffffffff814e44d0  1120 FUNC    LOCAL  HIDDEN      1 acpi_ds_is_result_used
+p-native-gs-writer-20261013/registration-symbols.log.gz,32551,observation,text,32547: ffffffff814e4930   192 FUNC    LOCAL  HIDDEN      1 acpi_ds_delete_result_if_not_used
+p-native-gs-writer-20261013/registration-symbols.log.gz,32555,observation,text,32551: ffffffff814e7b20   572 FUNC    LOCAL  HIDDEN      1 acpi_ds_result_pop
+p-native-gs-writer-20261013/registration-symbols.log.gz,33351,observation,text,33347: ffffffff8151fe00    28 FUNC    LOCAL  HIDDEN      1 acpi_passive_trip_temp
+p-native-gs-writer-20261013/registration-symbols.log.gz,33355,observation,text,33351: ffffffff8151fc40    75 FUNC    LOCAL  HIDDEN      1 thermal_acpi_passive_trip_temp
+p-native-gs-writer-20261013/registration-symbols.log.gz,35077,observation,text,35073: ffffffff815cfe20     8 FUNC    GLOBAL DEFAULT     1 __SCT__tp_func_x86_fpu_xstate_check_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,35356,observation,text,35352: ffffffff815d0370     8 FUNC    GLOBAL DEFAULT     1 __SCT__tp_func_bpf_xdp_link_attach_failed
+p-native-gs-writer-20261013/registration-symbols.log.gz,35399,observation,text,35395: ffffffff815d0498     8 FUNC    GLOBAL DEFAULT     1 __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,35419,observation,text,35415: ffffffff815d04b8     8 FUNC    GLOBAL DEFAULT     1 __SCT__tp_func_percpu_alloc_percpu_fail
+p-native-gs-writer-20261013/registration-symbols.log.gz,35564,observation,text,35560: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT   UND __pi_svsm_process_result_codes
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks.length,23
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[0].metric,declared
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[0].value,183
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[1].metric,registered
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[1].value,117
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[2].metric,additional
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[2].value,1
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[3].metric,preparation failures
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[3].value,66
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[4].metric,registration initcall rc
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[4].value,0
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[5].metric,guest complete
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[5].value,true
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[6].metric,guest host reclaimed
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[6].value,true
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[7].metric,guest seconds
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[7].value,7.537150710821152
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[8].metric,guest CPUs
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[8].value,4
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[9].metric,guest MiB
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[9].value,1024
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[10].metric,guest timeout seconds
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[10].value,240
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[11].metric,image SHA256
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[11].value,e1949e02a1e8dafbc053732e14bfc5fd604e583e876be664b216f1df809eed56
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[12].metric,ELF SHA256
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[12].value,257e1ac2226b08d2b1e5f29b0b6f148ff415afd904731e43c876c6b14d0dafdc
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[13].metric,frozen native list SHA256
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[13].value,b3ed2f3b6b645c0bb282d14ac78c602b859bc23dde53ad37eb54ae3ece4d298d
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[14].metric,kernel commit
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[14].value,d0aac8a7ee0a8a8b94e633c38b10fac83b107cf7
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[15].metric,writer original bytes
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[15].value,12
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[16].metric,writer body unchanged
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[16].value,true
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[17].metric,writer physical arguments
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[17].value,1
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[18].metric,writer result
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[18].value,void
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[19].metric,writer scalar maximum
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[19].value,140737488355327
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[20].metric,new KOperations
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[20].value,0
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[21].metric,original admission gain claimed
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[21].value,0
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[22].metric,WK boundary
+p-native-gs-writer-20261013/summary.json.gz,0,json,checks[22].value,pending
+p-native-gs-writer-20261013/summary.json.gz,0,json,guest.complete,true
+p-native-gs-writer-20261013/summary.json.gz,0,json,guest.returncode,0
+p-native-gs-writer-20261013/summary.json.gz,0,json,guest.elapsed_seconds,7.537150710821152
+p-native-gs-writer-20261013/summary.json.gz,0,json,guest.host_reclaimed,true
+p-native-gs-writer-20261013/summary.json.gz,0,json,guest.source_admission_claim,false
+p-native-gs-writer-20261013/linux-zoffset-symbols.log.gz,53,observation,text,00000000002c01a0 t error
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,.length,22
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command.length,14
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[3],-g
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[10],-c
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[11],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/main.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[0].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command.length,11
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[1],-r
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[2],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/resolve_btfids-in.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/main.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[1].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command.length,8
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/resolve_btfids-in.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[2],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/p-native-gs-writer-20261013/image/native-resolver/resolve_btfids
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].command[7],-lz
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[2].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[3].label,native_set-object
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[3].command.length,119
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[3].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[4].command.length,119
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[4].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[5].label,thin-archive
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[5].command.length,1049
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[5].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[5].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].label,initcall-order
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].command.length,3
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].command[0],perl
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[6].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].label,lto-link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command.length,18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[2],-m
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[6],-z
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[8],-r
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[9],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[11],-T
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[7].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].label,objtool
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command.length,10
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/tools/objtool/objtool
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[8],--link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[8].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].label,linux-final-link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command.length,5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command[0],/workspaces/repository/kernel/scripts/link-vmlinux.sh
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command[1],ld.lld-18 --threads=1
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].command[4],vmlinux.unstripped
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[9].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].label,linux-vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command.length,5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command[0],llvm-objcopy-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command[1],--set-section-flags
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command[2],.modinfo=noload
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command[3],vmlinux.unstripped
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].command[4],vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[10].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].label,linux-strip-modinfo
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command.length,5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command[0],llvm-objcopy-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command[1],--remove-section=.modinfo
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command[2],-w
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command[3],--strip-unneeded-symbol=__mod_device_table__*
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].command[4],vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[11].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].label,compression-input
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command.length,6
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[0],llvm-objcopy-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[1],-R
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[2],.comment
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[3],-S
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[4],/workspaces/repository/.build/p-native-gs-writer-20261013/image/vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].command[5],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/compressed/vmlinux.bin
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[12].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].label,linux-xz
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].command.length,2
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].command[0],sh
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].command[1],/workspaces/repository/kernel/scripts/xz_wrap.sh
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[13].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].label,linux-mkpiggy
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].command.length,2
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/mkpiggy
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].command[1],arch/x86/boot/compressed/vmlinux.bin.xz
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[14].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].label,linux-piggy-object
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command.length,63
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[0],clang-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[1],-nostdinc
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[2],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[3],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[8],-I/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[9],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[10],-include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[11],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler-version.h
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[12],-include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[13],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/kconfig.h
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[14],-D__KERNEL__
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[15],--target=x86_64-linux-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[16],-fintegrated-as
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[17],-Werror=unknown-warning-option
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[18],-Werror=ignored-optimization-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[19],-Werror=option-ignored
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[20],-Werror=unused-command-line-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[21],-fmacro-prefix-map=/var/tmp/sc-native-inline-cr4-20261012/source/=
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[22],-m64
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[23],-O2
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[24],--target=x86_64-linux-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[25],-fintegrated-as
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[26],-Werror=unknown-warning-option
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[27],-Werror=ignored-optimization-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[28],-Werror=option-ignored
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[29],-Werror=unused-command-line-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[30],-std=gnu11
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[31],-fms-extensions
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[32],-Wno-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[33],-Wno-microsoft-anon-tag
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[34],-fno-strict-aliasing
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[35],-fPIE
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[36],-fno-jump-tables
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[37],-Wundef
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[38],-DDISABLE_BRANCH_PROFILING
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[39],-mcmodel=small
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[40],-mno-red-zone
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[41],-mno-mmx
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[42],-mno-sse
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[43],-ffreestanding
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[44],-fshort-wchar
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[45],-fno-stack-protector
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[46],-Wno-address-of-packed-member
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[47],-Wno-pointer-sign
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[48],-fno-asynchronous-unwind-tables
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[49],-D__DISABLE_EXPORTS
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[50],"-Wa,-mrelax-relocations=no"
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[51],-include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[52],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/hidden.h
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[53],-D__ASSEMBLY__
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[54],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/compressed
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[56],"-DKBUILD_MODFILE=""arch/x86/boot/compressed/piggy"""
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[57],"-DKBUILD_MODNAME=""piggy"""
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[58],-D__KBUILD_MODNAME=piggy
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[59],-c
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[60],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[61],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/compressed/piggy.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].command[62],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/compressed/piggy.S
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[15].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].label,linux-boot-link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command.length,27
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[0],ld.lld-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[1],--threads=1
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[2],-m
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[3],elf_x86_64
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[4],-pie
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[5],--no-dynamic-linker
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[6],--orphan-handling=warn
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[7],-z
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[8],noexecstack
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[9],-T
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/vmlinux.lds
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[11],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/kernel_info.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[12],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/head_64.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[13],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/misc.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/string.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cmdline.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/error.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[17],arch/x86/boot/compressed/piggy.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cpuflags.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/ident_map_64.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_64.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_handlers_64.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/pgtable_64.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[23],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/acpi.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/lib.a
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[25],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].command[26],arch/x86/boot/compressed/vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[16].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].label,linux-zoffset-symbols
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].command.length,2
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].command[0],llvm-nm-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].command[1],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/compressed/vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[17].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].label,linux-header-object
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command.length,65
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[0],clang-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[1],-I/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[2],-nostdinc
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[3],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[8],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[9],-I/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[10],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[11],-include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[12],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler-version.h
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[13],-include
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[14],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/kconfig.h
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[15],-D__KERNEL__
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[16],--target=x86_64-linux-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[17],-fintegrated-as
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[18],-Werror=unknown-warning-option
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[19],-Werror=ignored-optimization-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[20],-Werror=option-ignored
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[21],-Werror=unused-command-line-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[22],-fmacro-prefix-map=/var/tmp/sc-native-inline-cr4-20261012/source/=
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[23],-std=gnu11
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[24],-fms-extensions
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[25],-Wno-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[26],-Wno-microsoft-anon-tag
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[27],-m16
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[28],-g
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[29],-Os
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[30],-DDISABLE_BRANCH_PROFILING
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[31],-D__DISABLE_EXPORTS
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[32],-Wall
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[33],-Wstrict-prototypes
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[34],-march=i386
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[35],-mregparm=3
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[36],-fno-strict-aliasing
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[37],-fomit-frame-pointer
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[38],-fno-pic
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[39],-mno-mmx
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[40],-mno-sse
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[41],-fcf-protection=none
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[42],-ffreestanding
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[43],-fno-stack-protector
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[44],-Wno-address-of-packed-member
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[45],-mstack-alignment=4
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[46],--target=x86_64-linux-gnu
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[47],-fintegrated-as
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[48],-Werror=unknown-warning-option
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[49],-Werror=ignored-optimization-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[50],-Werror=option-ignored
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[51],-Werror=unused-command-line-argument
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[52],-D_SETUP
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[53],-D__ASSEMBLY__
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[54],-DSVGA_MODE=NORMAL_VGA
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[56],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[57],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[58],"-DKBUILD_MODFILE=""arch/x86/boot/header"""
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[59],"-DKBUILD_MODNAME=""header"""
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[60],-D__KBUILD_MODNAME=header
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[61],-c
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[62],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[63],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/header.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].command[64],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/header.S
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[18].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].label,linux-setup-link
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command.length,40
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[0],ld.lld-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[1],--threads=1
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[2],-m
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[3],elf_x86_64
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[4],-mllvm
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[5],-import-instr-limit=5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[6],-z
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[7],noexecstack
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[8],-m
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[9],elf_i386
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[10],-z
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[11],noexecstack
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[12],-T
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[13],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/setup.ld
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/a20.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bioscall.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cmdline.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[17],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/copy.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpu.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpuflags.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpucheck.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/early_serial_console.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/edd.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[23],arch/x86/boot/header.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/main.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[25],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/memory.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[26],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pm.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[27],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pmjump.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[28],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/printf.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[29],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/regs.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[30],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/string.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[31],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/tty.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[32],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[33],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-mode.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[34],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/version.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[35],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vga.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[36],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vesa.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[37],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-bios.o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[38],-o
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].command[39],arch/x86/boot/setup.elf
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[19].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].label,linux-boot-binary
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command.length,10
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[0],llvm-objcopy-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[1],-O
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[2],binary
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[3],-R
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[4],.note
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[5],-R
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[6],.comment
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[7],-S
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[8],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/compressed/vmlinux
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].command[9],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/vmlinux.bin
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[20].rc,0
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].label,linux-setup-binary
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command.length,5
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command[0],llvm-objcopy-18
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command[1],-O
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command[2],binary
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command[3],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/setup.elf
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].command[4],/workspaces/repository/.build/p-native-gs-writer-20261013/image/arch/x86/boot/setup.bin
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].cwd,/workspaces/repository/.build/p-native-gs-writer-20261013/image
+p-native-gs-writer-20261013/native-link-commands.json.gz,0,json,[21].rc,0
+p-native-gs-writer-20261013/publication.json.gz,0,json,parent,a754c833f211a9bcc7e32691f37951f3e29a948d
+p-native-gs-writer-20261013/publication.json.gz,0,json,commit,1f9101596835981b9eacfa584d26b18f45bffa05
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs.length,10
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[0],kernel
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[1],docs/lessons/native-imports.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[2],experiments/p-asm-files/STATUS.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[3],experiments/p-asm-files/native-bulk-20261013.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[4],experiments/p-asm-files/native-declarations-20261013.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[5],experiments/p-asm-files/native-gs-writer-20261013.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[6],experiments/p-asm-files/native-gs-writer-20261013.csv
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[7],experiments/p-asm-files/native-gs-writer-20261013-entries.csv
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[8],experiments/p-asm-files/native-gs-writer-20261013-failures.csv
+p-native-gs-writer-20261013/publication.json.gz,0,json,pathspecs[9],docs/native-set.md
+p-native-gs-writer-20261013/publication.json.gz,0,json,foreign_index_entries,preserved
+p-native-gs-writer-20261013/publication.json.gz,0,json,shared_hunks,preserved unstaged
+p-native-gs-writer-20261013/readback.json.gz,0,json,census.length,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbol_read_errors,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols.length,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols[0].address,0xffffffff815c55f0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols[0].binding,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols[0].elf_type,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols[0].executable_extent,true
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].elf_symbols[0].size_bytes,12
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches.length,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags.length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[0].component,-1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[0].kflag,false
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[0].name,bpf_kfunc
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[0].target,function
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[1].component,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[1].kflag,false
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[1].name,arg:max:140737488355327
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].declaration_tags[1].target,function
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].id,28094
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].kind,12
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters.length,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].chain.length,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].chain[0].id,52081
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].chain[0].kind,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].chain[0].name,unsigned long
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].id,52081
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].integer_bits,64
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].integer_encoding,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].leaf_kind,1
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].name,gsbase
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].parameters[0].static_size_bytes,8
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].prototype_id,16616
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].return.chain.length,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].matches[0].return.id,0
+p-native-gs-writer-20261013/readback.json.gz,0,json,census[0].name,__wrgsbase_inactive
+p-native-gs-writer-20261013/readback.json.gz,0,json,registry_bytes,944
+p-native-gs-writer-20261013/readback.json.gz,0,json,registered,117
+p-native-gs-writer-20261013/readback.json.gz,0,json,original_body_unchanged,true
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions.length,5
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[0].length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[0][0],0f01f8
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[0][1],swapgs
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[1].length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[1][0],f3480faedf
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[1][1],wrgsbaseq	%rdi
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[2].length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[2][0],0f01f8
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[2][1],swapgs
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[3].length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[3][0],c3
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[3][1],retq
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[4].length,2
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[4][0],0f1f4000
+p-native-gs-writer-20261013/readback.json.gz,0,json,instructions[4][1],nopl	(%rax)
+p-native-gs-writer-20261013/readback.json.gz,0,json,image_sha256,e1949e02a1e8dafbc053732e14bfc5fd604e583e876be664b216f1df809eed56
+p-native-gs-writer-20261013/readback.json.gz,0,json,elf_sha256,257e1ac2226b08d2b1e5f29b0b6f148ff415afd904731e43c876c6b14d0dafdc
+p-native-gs-writer-20261013/extract-first-failure.log.gz,1,observation,text,Evidence packaging failed after CSV/readback creation: FileNotFoundError tools/guest_process.py. Actual transport imports tools/kvm_guest.py. No guest rerun.
+p-native-gs-writer-20261013/selection.json.gz,0,json,additional,1
+p-native-gs-writer-20261013/selection.json.gz,0,json,declared,183
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries.length,183
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[0].function,__SCT__apic_call_eoi
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[0].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[1].function,__SCT__apic_call_icr_read
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[1].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[2].function,__SCT__apic_call_icr_write
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[2].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[3].function,__SCT__apic_call_native_eoi
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[3].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[4].function,__SCT__apic_call_read
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[4].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[5].function,__SCT__apic_call_send_IPI
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[5].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[6].function,__SCT__apic_call_send_IPI_all
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[6].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[7].function,__SCT__apic_call_send_IPI_allbutself
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[7].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[8].function,__SCT__apic_call_send_IPI_mask
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[8].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[9].function,__SCT__apic_call_send_IPI_mask_allbutself
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[9].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[10].function,__SCT__apic_call_send_IPI_self
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[10].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[11].function,__SCT__apic_call_wait_icr_idle
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[11].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[12].function,__SCT__apic_call_write
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[12].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[13].function,__arch_hweight32
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[13].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[14].function,__arch_hweight64
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[14].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[15].function,__clear_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[15].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[15].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[16].function,__const_udelay
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[16].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[17].function,__d_lookup_rcu_op_compare
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[17].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[18].function,__fls
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[18].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[19].function,__inb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[19].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[20].function,__inl
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[20].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[21].function,__inw
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[21].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[22].function,__irq_disable
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[22].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[23].function,__irq_domain_activate_irq
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[23].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[24].function,__loadsegment_fs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[24].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[25].function,__mb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[25].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[25].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[26].function,__mod_zone_page_state
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[26].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[27].function,__monitor
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[27].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[27].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[28].function,__monitorx
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[28].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[28].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[29].function,__mwait
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[29].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[30].function,__mwaitx
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[30].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[31].function,__native_read_cr3
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[31].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[32].function,__next_mem_range
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[32].reason,more than five physical BPF arguments
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[32].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[33].function,__next_mem_range_rev
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[33].reason,more than five physical BPF arguments
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[33].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[34].function,__ns_ref_active_get
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[34].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[35].function,__ns_ref_active_put
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[35].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[36].function,__outb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[36].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[37].function,__outl
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[37].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[38].function,__outw
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[38].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[39].function,__perf_event_stop
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[39].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[39].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[40].function,__rdgsbase_inactive
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[40].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[41].function,__rdmsr
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[41].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[42].function,__rmb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[42].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[42].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[43].function,__sti_mwait
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[43].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[44].function,__vfs_getxattr
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[44].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[44].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[45].function,__vfs_removexattr
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[45].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[45].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[46].function,__wake_up_common
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[46].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[46].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[47].function,__wmb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[47].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[47].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[48].function,__wrgsbase_inactive
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[48].inline,false
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[48].prototype_id,16616
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[48].status,selected
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[49].function,__wrmsrq
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[49].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[50].function,_copy_from_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[50].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[51].function,_prb_commit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[51].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[52].function,_prb_read_valid
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[52].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[53].function,arch___change_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[53].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[53].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[54].function,arch___clear_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[54].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[54].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[55].function,arch___set_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[55].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[55].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[56].function,arch_atomic_add
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[56].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[57].function,arch_atomic_cmpxchg
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[57].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[58].function,arch_atomic_dec
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[58].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[59].function,arch_atomic_fetch_add
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[59].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[60].function,arch_atomic_inc
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[60].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[61].function,arch_atomic_sub
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[61].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[62].function,arch_atomic_xchg
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[62].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[63].function,arch_clear_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[63].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[63].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[64].function,arch_get_random_longs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[64].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[64].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[65].function,arch_get_random_seed_longs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[65].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[65].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[66].function,arch_set_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[66].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[66].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[67].function,arch_test_and_clear_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[67].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[67].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[68].function,arch_test_and_set_bit
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[68].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[68].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[69].function,blake2s_compress
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[69].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[69].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[70].function,bpf_selem_unlink_storage_nolock_misc
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[70].reason,flexible extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[70].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[71].function,check_zeroed_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[71].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[72].function,clear_bhb_loop
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[72].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[72].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[73].function,clflush
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[73].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[73].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[74].function,clflushopt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[74].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[74].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[75].function,clockevents_exchange_device
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[75].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[76].function,clockevents_shutdown
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[76].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[77].function,clwb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[77].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[77].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[78].function,copy_from_kernel_nofault
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[78].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[79].function,copy_mc_enhanced_fast_string
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[79].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[79].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[80].function,copy_page
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[80].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[80].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[81].function,copy_to_nontemporal
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[81].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[81].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[82].function,cpuidle_play_dead
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[82].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[83].function,csum_fold
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[83].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[84].function,csum_partial_copy_generic
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[84].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[84].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[85].function,current_save_fsgs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[85].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[86].function,default_idle
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[86].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[87].function,event_sched_out
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[87].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[88].function,event_triggers_call
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[88].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[88].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[89].function,filter_match_preds
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[89].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[89].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[90].function,fls
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[90].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[91].function,fls64
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[91].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[92].function,folio_mark_dirty
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[92].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[93].function,fwnode_get_next_child_node
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[93].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[94].function,fwnode_property_present
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[94].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[94].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[95].function,fwnode_property_read_int_array
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[95].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[95].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[96].function,hlt_play_dead
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[96].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[97].function,insb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[97].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[97].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[98].function,insl
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[98].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[98].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[99].function,insw
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[99].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[99].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[100].function,irq_chip_compose_msi_msg
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[100].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[101].function,kallsyms_lookup_names
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[101].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[101].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[102].function,kernel_fpu_begin_mask
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[102].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[103].function,kernel_fpu_end
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[103].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[104].function,ktime_get
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[104].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[105].function,ktime_get_real_ts64
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[105].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[106].function,ktime_get_real_ts64_mg
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[106].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[107].function,ktime_get_ts64
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[107].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[108].function,ktime_get_with_offset
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[108].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[109].function,memcpy
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[109].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[109].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[110].function,memmove
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[110].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[110].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[111].function,memset
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[111].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[111].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[112].function,memset16
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[112].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[112].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[113].function,memset32
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[113].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[113].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[114].function,memset64
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[114].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[114].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[115].function,mwait_idle
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[115].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[116].function,native_cpuid
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[116].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[117].function,native_flush_tlb_global
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[117].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[117].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[118].function,native_halt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[118].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[119].function,native_io_delay
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[119].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[120].function,native_irq_disable
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[120].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[121].function,native_irq_enable
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[121].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[122].function,native_load_gdt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[122].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[123].function,native_load_gs_index
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[123].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[124].function,native_load_idt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[124].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[125].function,native_load_tr_desc
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[125].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[126].function,native_local_irq_restore
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[126].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[127].function,native_local_irq_save
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[127].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[128].function,native_read_cr0
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[128].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[129].function,native_read_cr2
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[129].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[130].function,native_read_cr4
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[130].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[131].function,native_read_msr_safe
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[131].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[132].function,native_read_pmc
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[132].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[133].function,native_safe_halt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[133].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[134].function,native_save_fl
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[134].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[135].function,native_set_ldt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[135].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[135].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[136].function,native_store_gdt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[136].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[137].function,native_write_cr0
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[137].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[138].function,native_write_cr2
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[138].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[139].function,native_write_cr3
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[139].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[140].function,native_write_cr4
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[140].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[141].function,native_write_msr_safe
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[141].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[142].function,nop_func
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[142].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[142].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[143].function,outsb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[143].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[143].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[144].function,outsl
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[144].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[144].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[145].function,outsw
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[145].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[145].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[146].function,play_dead_common
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[146].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[147].function,raw_copy_from_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[147].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[147].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[148].function,raw_copy_to_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[148].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[148].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[149].function,rdmsr_safe_regs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[149].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[149].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[150].function,rdpkru
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[150].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[151].function,rdtsc
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[151].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[152].function,rdtsc_ordered
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[152].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[153].function,restore_fpregs_from_fpstate
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[153].reason,flexible extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[153].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[154].function,save_fpregs_to_fpstate
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[154].reason,flexible extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[154].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[155].function,serialize
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[155].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[156].function,sha256_blocks_avx
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[156].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[156].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[157].function,sha256_blocks_avx2
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[157].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[157].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[158].function,sha256_blocks_ni
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[158].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[158].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[159].function,sha256_blocks_ssse3
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[159].reason,variable buffer/string extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[159].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[160].function,sha256_finup_2x_arch
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[160].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[160].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[161].function,special_mapping_close
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[161].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[162].function,special_mapping_fault
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[162].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[163].function,special_mapping_mremap
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[163].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[164].function,store_idt
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[164].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[165].function,strncpy_from_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[165].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[166].function,strnlen_user
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[166].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[167].function,text_poke
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[167].reason,void-pointer extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[167].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[168].function,trace_init_iter
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[168].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[169].function,variable__ffs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[169].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[170].function,variable_ffs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[170].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[171].function,wbinvd
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[171].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[172].function,wbnoinvd
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[172].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[173].function,write_ibpb
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[173].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[173].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[174].function,wrmsr_safe_regs
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[174].reason,missing unique original FUNC prototype
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[174].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[175].function,wrpkru
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[175].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[176].function,x86_fsbase_read_cpu
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[176].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[177].function,x86_fsbase_write_cpu
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[177].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[178].function,x86_gsbase_read_cpu_inactive
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[178].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[179].function,x86_gsbase_write_cpu_inactive
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[179].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[180].function,x86_idle_clear_cpu_buffers
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[180].status,existing
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[181].function,xrstors
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[181].reason,flexible extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[181].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[182].function,xsaves
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[182].reason,flexible extent has no BTF contract
+p-native-gs-writer-20261013/selection.json.gz,0,json,entries[182].status,failed
+p-native-gs-writer-20261013/selection.json.gz,0,json,failed,66
+p-native-gs-writer-20261013.tar.gz:artifact-counts,0,json,regular_files,59
+p-native-gs-writer-20261013.tar.gz:artifact-counts,0,json,member_bytes,3496934
+p-native-gs-writer-20261013.tar.gz:artifact-counts,0,json,extensions..gz,59

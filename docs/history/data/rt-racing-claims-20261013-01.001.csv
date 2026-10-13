@@ -1,0 +1,715 @@
+member,line_in_preview,record,key,value
+rt-racing-claims-20261013-01/migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/migration-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/migration-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/migration-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/migration-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/migration-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/migration-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry1-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-types.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-assembly-requirements.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry1-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution_effects-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/execution_effects-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-refine.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"","
+rt-racing-claims-20261013-01/manager-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-refine.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"","
+rt-racing-claims-20261013-01/entry1-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-racing-claims-20261013-01/entry2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-ir.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-ir.log.gz,580,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !85, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/entry2-ir.log.gz,703,observation,text,"!125 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-idioms.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"","
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"","
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/entry2-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-racing-claims-20261013-01/entry2-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-memory-lowering.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry2-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-racing-claims-20261013-01/link-component2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-racing-claims-20261013-01/work/elf-link"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/component2.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v2.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/link-component2.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,stock_baseline,null
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-racing-claims-20261013-01/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-packed-reorder-20261012-03.tar.gz!rt-packed-reorder-20261012-03/work.tar.gz
+rt-racing-claims-20261013-01/link-component1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-racing-claims-20261013-01/work/elf-link"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/component1.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v1.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/link-component1.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/assemble-manager.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/program.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/load.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/drain.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/link.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_effects.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/effects.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution_effects.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_migration.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/migration.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/arrival.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/fixture.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/assemble-manager.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-optimize.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/entry2-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-DRT_VM_SOURCE=v2_vm_stat_account"", ""-DRT_REFERENCE_VARIANT=2"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_a=native_entry_a_2"", ""-Drt_entry_b=native_entry_b_2"", ""-Drt_vm_reference_owned=native_vm_reference_owned"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-Drt_reference_hold=native_reference_hold"", ""-Drt_reference_entry_license=native_license_2"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_source.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/worker2-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,DRT_VM_SOURCE,"v2_vm_stat_account"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,DRT_REFERENCE_VARIANT,"2"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_entry_a,"native_entry_a_2"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_entry_b,"native_entry_b_2"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_vm_reference_owned,"native_vm_reference_owned"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_reference_hold,"native_reference_hold"","
+rt-racing-claims-20261013-01/native-worker2.log.gz,1,field,Drt_reference_entry_license,"native_license_2"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-types.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-types.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"","
+rt-racing-claims-20261013-01/manager-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-racing-claims-20261013-01/manager-types.log.gz,3,observation,text,"{""call_parameters"":61,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":153,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,call_parameters,61
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,container_relations,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,field_accesses,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,forward_enums,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,import_prototypes,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,pointer_values,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,prototypes,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,read_chain_loads,153
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-racing-claims-20261013-01/manager-types.log.gz,3,json_log_field,user_address_copies,0
+rt-racing-claims-20261013-01/entry1-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-emit.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-emit.log.gz,1,field,mtriple,"bpf"","
+rt-racing-claims-20261013-01/entry1-emit.log.gz,1,field,mcpu,"v3"","
+rt-racing-claims-20261013-01/entry1-emit.log.gz,1,field,filetype,"obj"","
+rt-racing-claims-20261013-01/entry1-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-x"", ""c"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1.i"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/link-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/link.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/link-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-prepared.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-prepare.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"","
+rt-racing-claims-20261013-01/manager-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-racing-claims-20261013-01/program-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/program.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/program-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-memory-lowering.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/manager-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-refine.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/induction.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scaled.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/rounded.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/identities.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/roundtrips.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/tables.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/scalar-switches.so"","
+rt-racing-claims-20261013-01/entry2-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-racing-claims-20261013-01/schema.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_LAYOUT_PCPU"", ""-DRT_LAYOUT_TYPES_HEADER=\""pcpu_types.h\"""", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/layout_schema.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/schema.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/schema.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/schema.log.gz,1,field,DRT_LAYOUT_TYPES_HEADER,"\""pcpu_types.h\"""","
+rt-racing-claims-20261013-01/link-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/link-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/link-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/link-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/link-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/link-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/link-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/migration.json.gz,0,json,added,reserved
+rt-racing-claims-20261013-01/migration.json.gz,0,json,converted_leaves,0
+rt-racing-claims-20261013-01/migration.json.gz,0,json,copied,8
+rt-racing-claims-20261013-01/migration.json.gz,0,json,default,0
+rt-racing-claims-20261013-01/migration.json.gz,0,json,from,2dc7370c59bdcc4b90fff30643442ffb26e0a1e1e3e7f51ebd9fdf6e4db1a199
+rt-racing-claims-20261013-01/migration.json.gz,0,json,inverse_requires_current_default,true
+rt-racing-claims-20261013-01/migration.json.gz,0,json,new_size,40
+rt-racing-claims-20261013-01/migration.json.gz,0,json,new_type,pcpu_block_md_v2
+rt-racing-claims-20261013-01/migration.json.gz,0,json,old_size,32
+rt-racing-claims-20261013-01/migration.json.gz,0,json,old_type,pcpu_block_md
+rt-racing-claims-20261013-01/migration.json.gz,0,json,to,d315ef41316d3a1040bf77854b79407e3efbcbc5485a2cd0886db9fe6e8e74ae
+rt-racing-claims-20261013-01/build-prepare.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fPIC"", ""-shared"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so""], ""rc"": 0}"
+rt-racing-claims-20261013-01/build-prepare.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-prepare.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/build-prepare.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/drain.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/drain-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-x"", ""c"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2.i"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-imports.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/compiled_imports.cpp"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/imports""], ""rc"": 0}"
+rt-racing-claims-20261013-01/build-imports.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-imports.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/build-imports.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/execution_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution_effects.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/execution_effects-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/execution-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/execution-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/archive.json.gz,0,json,files,105
+rt-racing-claims-20261013-01/archive.json.gz,0,json,logical_bytes,63415854
+rt-racing-claims-20261013-01/archive.json.gz,0,json,archive_bytes,25706880
+rt-racing-claims-20261013-01/archive.json.gz,0,json,analysis_commit,90ee07e2aed9d832189f28e3556c5c2f9c0894d5
+rt-racing-claims-20261013-01/entry_set_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set_effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_effects.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set_effects-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/migration.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/migration-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-imports.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-racing-claims-20261013-01/work/imports"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-assembly-requirements.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-bound.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v2-named.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-imports.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-DRT_VM_SOURCE=v1_vm_stat_account"", ""-DRT_REFERENCE_VARIANT=1"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_a=native_entry_a_1"", ""-Drt_entry_b=native_entry_b_1"", ""-Drt_vm_reference_owned=native_vm_reference_owned"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-Drt_reference_hold=native_reference_hold"", ""-Drt_reference_entry_license=native_license_1"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_source.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/worker1-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,DRT_VM_SOURCE,"v1_vm_stat_account"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,DRT_REFERENCE_VARIANT,"1"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_entry_a,"native_entry_a_1"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_entry_b,"native_entry_b_1"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_vm_reference_owned,"native_vm_reference_owned"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_reference_hold,"native_reference_hold"","
+rt-racing-claims-20261013-01/native-worker1.log.gz,1,field,Drt_reference_entry_license,"native_license_1"","
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-idioms.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"","
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"","
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/manager-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/entry_set-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry2-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-bound.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-prepared.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-prepare.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"","
+rt-racing-claims-20261013-01/entry2-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set_effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_effects-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/entry_set_effects-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/effects-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/effects-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/effects-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/effects-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/effects-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/effects-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set_migration.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_migration-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/entry_set_migration-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/execution-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/execution-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/execution-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/execution-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/execution-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/execution-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/program-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/program-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/program-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/program-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/program-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/program-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/program-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-ir.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-ir.log.gz,578,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !85, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/entry1-ir.log.gz,701,observation,text,"!125 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-racing-claims-20261013-01/entry1-imports.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-racing-claims-20261013-01/work/imports"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-assembly-requirements.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-bound.bc"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v1-named.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-imports.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/elf_link.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/elf-link""], ""rc"": 0}"
+rt-racing-claims-20261013-01/build-link.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-link.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/build-link.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/manager-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-assembly.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-assembly.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"","
+rt-racing-claims-20261013-01/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/manager-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-racing-claims-20261013-01/entry1-preprocess.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-DRT_VM_SOURCE=v1_vm_stat_account"", ""-DRT_REFERENCE_VARIANT=1"", ""-E"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_source.c""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-preprocess.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-preprocess.log.gz,1,field,DRT_VM_SOURCE,"v1_vm_stat_account"","
+rt-racing-claims-20261013-01/entry1-preprocess.log.gz,1,field,DRT_REFERENCE_VARIANT,"1"","
+rt-racing-claims-20261013-01/manager-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-ir.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-ir.log.gz,6358,observation,text,"!9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !10, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !11, retainedTypes: !899, globals: !2295, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,6993,observation,text,"!644 = !DIEnumerator(name: ""TCX_PASS"", value: 0)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7000,observation,text,"!651 = !DIEnumerator(name: ""XDP_PASS"", value: 2)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7006,observation,text,"!657 = !DIEnumerator(name: ""SK_PASS"", value: 1)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7028,observation,text,"!679 = !DIEnumerator(name: ""BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB"", value: 5)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7071,observation,text,"!722 = !DIEnumerator(name: ""SK_BPF_BYPASS_PROT_MEM"", value: 1010)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7264,observation,text,"!915 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !909, file: !901, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,7480,observation,text,"!1131 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !1122, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8253,observation,text,"!1904 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !1901, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8442,observation,text,"!2093 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2085, file: !809, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8470,observation,text,"!2121 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2115, file: !831, line: 10, baseType: !552, size: 32, offset: 224)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8527,observation,text,"!2178 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2170, file: !854, line: 10, baseType: !552, size: 32, offset: 352)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8614,observation,text,"!2265 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !2239, file: !868, line: 48, baseType: !929, size: 64, offset: 288896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8659,observation,text,"!2310 = distinct !DICompileUnit(language: DW_LANG_C11, file: !2311, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !2312, retainedTypes: !2320, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8684,observation,text,"!2335 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2329, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,8865,observation,text,"!2516 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !2507, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,9628,observation,text,"!3279 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !3276, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,9803,observation,text,"!3454 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !3446, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,9831,observation,text,"!3482 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !3476, file: !2319, line: 10, baseType: !552, size: 32, offset: 224)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,9841,observation,text,"!3492 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3493, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !3494, retainedTypes: !3495, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,9856,observation,text,"!3507 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !3501, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,10037,observation,text,"!3688 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3679, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,10800,observation,text,"!4451 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !4448, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,10974,observation,text,"!4625 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4617, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,10995,observation,text,"!4646 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4647, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4648, retainedTypes: !4649, globals: !5766, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,11010,observation,text,"!4661 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4655, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,11191,observation,text,"!4842 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4833, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,11954,observation,text,"!5605 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !5602, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12127,observation,text,"!5778 = distinct !DICompileUnit(language: DW_LANG_C11, file: !5779, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !5780, retainedTypes: !5781, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12142,observation,text,"!5793 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5787, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12157,observation,text,"!5808 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5800, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12170,observation,text,"!5821 = distinct !DICompileUnit(language: DW_LANG_C11, file: !5822, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !5780, retainedTypes: !5823, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12184,observation,text,"!5835 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5829, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12199,observation,text,"!5850 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5842, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12200,observation,text,"!5851 = distinct !DICompileUnit(language: DW_LANG_C11, file: !5852, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !5853, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12214,observation,text,"!5865 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5859, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12216,observation,text,"!5867 = distinct !DICompileUnit(language: DW_LANG_C11, file: !5868, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !5869, retainedTypes: !5873, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12234,observation,text,"!5885 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !5879, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,12415,observation,text,"!6066 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !6057, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13178,observation,text,"!6829 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !6826, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13352,observation,text,"!7003 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6995, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13379,observation,text,"!7030 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7024, file: !2319, line: 10, baseType: !552, size: 32, offset: 224)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13428,observation,text,"!7079 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7080, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7081, retainedTypes: !7082, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13443,observation,text,"!7094 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7088, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13458,observation,text,"!7109 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7101, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13496,observation,text,"!7147 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7148, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7081, retainedTypes: !7149, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13510,observation,text,"!7161 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7155, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13525,observation,text,"!7176 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7168, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13563,observation,text,"!7214 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7215, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7216, retainedTypes: !7219, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13580,observation,text,"!7231 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7225, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,13761,observation,text,"!7412 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !7403, file: !13, line: 1714, baseType: !927, size: 32, offset: 288)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14524,observation,text,"!8175 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !8172, file: !13, line: 7354, baseType: !924, size: 16)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14698,observation,text,"!8349 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8341, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14725,observation,text,"!8376 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8370, file: !2319, line: 10, baseType: !552, size: 32, offset: 224)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14780,observation,text,"!8431 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8423, file: !7218, line: 10, baseType: !552, size: 32, offset: 352)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14796,observation,text,"!8447 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8448, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !8449, retainedTypes: !8450, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14811,observation,text,"!8462 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8456, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14826,observation,text,"!8477 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8469, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14872,observation,text,"!8523 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8515, file: !7218, line: 10, baseType: !552, size: 32, offset: 352)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14883,observation,text,"!8534 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8535, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !8536, retainedTypes: !8539, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14900,observation,text,"!8551 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8545, file: !2322, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14915,observation,text,"!8566 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !8558, file: !2314, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14943,observation,text,"!8594 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8595, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !8596, splitDebugInlining: false, nameTableKind: None)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,14977,observation,text,"!8628 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15048,observation,text,"!8699 = !DILocalVariable(name: ""error"", scope: !8681, file: !8637, line: 20, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15156,observation,text,"!8807 = !DILocalVariable(name: ""error"", scope: !8792, file: !8637, line: 41, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15202,observation,text,"!8853 = !DILocalVariable(name: ""error"", scope: !8843, file: !8637, line: 50, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15307,observation,text,"!8958 = !DILocalVariable(name: ""error"", scope: !8951, file: !8637, line: 70, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15520,observation,text,"!9171 = !DILocalVariable(name: ""error"", scope: !9156, file: !9032, line: 21, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15558,observation,text,"!9209 = !DILocalVariable(name: ""error"", scope: !9194, file: !9195, line: 90, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15659,observation,text,"!9310 = !DILocalVariable(name: ""error"", scope: !9300, file: !9032, line: 29, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15761,observation,text,"!9412 = !DILocalVariable(name: ""error"", scope: !9402, file: !9032, line: 48, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15941,observation,text,"!9592 = !DILocalVariable(name: ""error"", scope: !9582, file: !9195, line: 19, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,15942,observation,text,"!9593 = !DILocalVariable(name: ""result"", scope: !9582, file: !9195, line: 21, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16001,observation,text,"!9652 = !DILocalVariable(name: ""error"", scope: !9643, file: !9195, line: 34, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16002,observation,text,"!9653 = !DILocalVariable(name: ""result"", scope: !9643, file: !9195, line: 36, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16055,observation,text,"!9706 = !DILocalVariable(name: ""error"", scope: !9699, file: !9195, line: 47, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16090,observation,text,"!9741 = !DILocalVariable(name: ""error"", scope: !9733, file: !9195, line: 58, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16130,observation,text,"!9781 = !DILocalVariable(name: ""error"", scope: !9771, file: !9195, line: 73, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16182,observation,text,"!9833 = !DILocalVariable(name: ""error"", scope: !9824, file: !9195, line: 90, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16276,observation,text,"!9927 = !DILocalVariable(name: ""error"", arg: 5, scope: !9920, file: !9908, line: 7, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16594,observation,text,"!10245 = !DILocalVariable(name: ""error"", scope: !10226, file: !10227, line: 12, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16651,observation,text,"!10302 = !DILocalVariable(name: ""error"", scope: !10289, file: !10227, line: 23, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16775,observation,text,"!10426 = !DILocalVariable(name: ""error"", scope: !10418, file: !10227, line: 48, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,16819,observation,text,"!10470 = !DILocalVariable(name: ""error"", scope: !10464, file: !10227, line: 53, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17239,observation,text,"!10890 = !DILocalVariable(name: ""error"", scope: !10873, file: !10874, line: 43, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17405,observation,text,"!11056 = !DILocalVariable(name: ""error"", scope: !11048, file: !10986, line: 34, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17439,observation,text,"!11090 = distinct !DISubprogram(name: ""retain_result"", scope: !10986, file: !10986, line: 22, type: !11091, scopeLine: 23, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !7214, retainedNodes: !11093)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17461,observation,text,"!11112 = !DILocalVariable(name: ""error"", arg: 5, scope: !11104, file: !10986, line: 39, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17496,observation,text,"!11147 = !DILocalVariable(name: ""error"", arg: 5, scope: !11136, file: !11137, line: 53, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17583,observation,text,"!11234 = !DILocalVariable(name: ""error"", scope: !11220, file: !11137, line: 16, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17780,observation,text,"!11431 = !DILocalVariable(name: ""error"", arg: 5, scope: !11425, file: !11137, line: 53, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17840,observation,text,"!11491 = !DILocalVariable(name: ""error"", scope: !11481, file: !11137, line: 76, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17940,observation,text,"!11591 = !DILocalVariable(name: ""error"", scope: !11575, file: !11576, line: 10, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,17941,observation,text,"!11592 = !DILocalVariable(name: ""result"", scope: !11575, file: !11576, line: 11, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18028,observation,text,"!11679 = !DILocalVariable(name: ""error"", scope: !11671, file: !11576, line: 18, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18029,observation,text,"!11680 = !DILocalVariable(name: ""result"", scope: !11671, file: !11576, line: 19, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18074,observation,text,"!11725 = !DILocalVariable(name: ""error"", scope: !11717, file: !11576, line: 31, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18122,observation,text,"!11773 = !DILocalVariable(name: ""error"", scope: !11757, file: !11576, line: 46, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18123,observation,text,"!11774 = !DILocalVariable(name: ""result"", scope: !11757, file: !11576, line: 47, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18220,observation,text,"!11871 = !DILocalVariable(name: ""result"", scope: !11856, file: !2298, line: 70, type: !929)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,18436,observation,text,"!12087 = !DILocalVariable(name: ""error"", scope: !12082, file: !9195, line: 47, type: !552)"
+rt-racing-claims-20261013-01/manager-ir.log.gz,19103,observation,text,"!12754 = !DILocalVariable(name: ""error"", scope: !12736, file: !10874, line: 11, type: !552)"
+rt-racing-claims-20261013-01/manager-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-emit.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-emit.log.gz,1,field,mtriple,"bpf"","
+rt-racing-claims-20261013-01/manager-emit.log.gz,1,field,mcpu,"v3"","
+rt-racing-claims-20261013-01/manager-emit.log.gz,1,field,filetype,"obj"","
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-idioms.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/sections.so"","
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/clamp.so"","
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/entry1-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/fixture-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/fixture-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry_set-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry_set_migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/entry_set_migration.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_migration.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry_set_migration-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/load-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/load-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/load-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/load-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/load-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/load-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/load-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry1-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-assembly.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-assembly.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"","
+rt-racing-claims-20261013-01/entry1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry1-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-optimize.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/entry1-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-optimize.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/memory.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/bounds.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/cttz.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/returns.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/offsets.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/loop-counts.so"","
+rt-racing-claims-20261013-01/manager-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-racing-claims-20261013-01/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/fixture.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/fixture-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/orchestration.log.gz,9,observation,text,"RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:373:65: error: misleading indentation; statement is not part of the previous 'else' [-Werror,-Wmisleading-indentation]"
+rt-racing-claims-20261013-01/orchestration.log.gz,10,observation,text,"373 |   result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/orchestration.log.gz,10,field,result,"invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/orchestration.log.gz,13,observation,text,"371 |   if(contended)result=race_claim(trial,index);else"
+rt-racing-claims-20261013-01/orchestration.log.gz,13,field,result,"race_claim(trial,index);else"
+rt-racing-claims-20261013-01/orchestration.log.gz,15,observation,text,1 error generated.
+rt-racing-claims-20261013-01/effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/effects.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/effects-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/drain-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/drain-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/drain-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/drain-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/drain-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/drain-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/drain-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/build-migration.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/migrate/typed_migration.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/typed-migration""], ""rc"": 0}"
+rt-racing-claims-20261013-01/build-migration.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-migration.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/build-migration.log.gz,1,field,std,"c++17"","
+rt-racing-claims-20261013-01/native-layout-oracle.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/pcpu_native.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/oracle.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/native-layout-oracle.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-types.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/manager-assembly-requirements.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/manager-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/manager-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/manager-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-racing-claims-20261013-01/load-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/load.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/load-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-assembly.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-assembly.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/kop-bindings.so"","
+rt-racing-claims-20261013-01/entry2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry2-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-racing-claims-20261013-01/entry2-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-emit.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-emit.log.gz,1,field,mtriple,"bpf"","
+rt-racing-claims-20261013-01/entry2-emit.log.gz,1,field,mcpu,"v3"","
+rt-racing-claims-20261013-01/entry2-emit.log.gz,1,field,filetype,"obj"","
+rt-racing-claims-20261013-01/generate-migration.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-racing-claims-20261013-01/work/typed-migration"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/schema.o"", ""pcpu_block_md"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/schema.o"", ""pcpu_block_md_v2"", ""pcpu_types.h"", ""reserved=0"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated.c"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/migration.json""], ""rc"": 0}"
+rt-racing-claims-20261013-01/generate-migration.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/generate-migration.log.gz,1,field,reserved,"0"","
+rt-racing-claims-20261013-01/arrival-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/arrival.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/arrival.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/arrival-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-memory-lowering.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry1-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-types.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,call_parameters,2
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,container_relations,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,field_accesses,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,forward_enums,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,import_prototypes,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,pointer_values,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,prototypes,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,read_chain_loads,1
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-racing-claims-20261013-01/entry1-types.log.gz,3,json_log_field,user_address_copies,0
+rt-racing-claims-20261013-01/generated-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/generated-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/generated-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/generated-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/generated-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/generated-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-types.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/types.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/abi.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/arg-packets.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/subprograms.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/fences.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/wide-integers.so"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,call_parameters,2
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,container_relations,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,field_accesses,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,forward_enums,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,import_prototypes,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,pointer_values,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,prototypes,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,read_chain_loads,1
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-racing-claims-20261013-01/entry2-types.log.gz,3,json_log_field,user_address_copies,0
+rt-racing-claims-20261013-01/entry2-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-types.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry2-assembly-requirements.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/compiler/assembly.so"","
+rt-racing-claims-20261013-01/entry2-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-racing-claims-20261013-01/failure.log.gz,6,observation,text,"RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:373:65: error: misleading indentation; statement is not part of the previous 'else' [-Werror,-Wmisleading-indentation]"
+rt-racing-claims-20261013-01/failure.log.gz,7,observation,text,"373 |   result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/failure.log.gz,7,field,result,"invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/failure.log.gz,10,observation,text,"371 |   if(contended)result=race_claim(trial,index);else"
+rt-racing-claims-20261013-01/failure.log.gz,10,field,result,"race_claim(trial,index);else"
+rt-racing-claims-20261013-01/failure.log.gz,12,observation,text,1 error generated.
+rt-racing-claims-20261013-01/generated-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/generated-source.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/build-control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-pthread"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-DRT_REFERENCE_CLAIMS"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/worker1-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/worker2-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/program-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/load-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/drain-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/link-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_effects-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/effects-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/execution_effects-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry_set_migration-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/migration-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/arrival-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/fixture-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/generated-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/oracle.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v1-native.o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/v2-native.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/control""], ""rc"": 1}"
+rt-racing-claims-20261013-01/build-control.log.gz,1,json_log_field,rc,1
+rt-racing-claims-20261013-01/build-control.log.gz,2,observation,text,"/workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:373:65: error: misleading indentation; statement is not part of the previous 'else' [-Werror,-Wmisleading-indentation]"
+rt-racing-claims-20261013-01/build-control.log.gz,3,observation,text,"373 |   result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/build-control.log.gz,3,field,result,"invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;"
+rt-racing-claims-20261013-01/build-control.log.gz,6,observation,text,"371 |   if(contended)result=race_claim(trial,index);else"
+rt-racing-claims-20261013-01/build-control.log.gz,6,field,result,"race_claim(trial,index);else"
+rt-racing-claims-20261013-01/build-control.log.gz,8,observation,text,1 error generated.
+rt-racing-claims-20261013-01/entry2-preprocess.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-DRT_VM_SOURCE=v2_vm_stat_account"", ""-DRT_REFERENCE_VARIANT=2"", ""-E"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_source.c""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry2-preprocess.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry2-preprocess.log.gz,1,field,DRT_VM_SOURCE,"v2_vm_stat_account"","
+rt-racing-claims-20261013-01/entry2-preprocess.log.gz,1,field,DRT_REFERENCE_VARIANT,"2"","
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-DRT_REFERENCE_LAYOUT"", ""-DRT_SET_EFFECTS"", ""-DRT_REFERENCE_ARRIVALS"", ""-DRT_REFERENCE_PERCPU"", ""-DRT_REFERENCE_CONCURRENT"", ""-DRT_REFERENCE_RACING"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_entry_set_data=native_set_data"", ""-Drt_entry_set_manager=native_set_manager"", ""-Drt_reference_owned=native_reference_owned"", ""-Drt_reference_owned_v2=native_reference_owned_v2"", ""-c"", ""/workspaces/repository/runtime/compiled/arrival.c"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/arrival-native.o""], ""rc"": 0}"
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,field,Drt_entry_set_data,"native_set_data"","
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,field,Drt_entry_set_manager,"native_set_manager"","
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,field,Drt_reference_owned,"native_reference_owned"","
+rt-racing-claims-20261013-01/arrival-native.log.gz,1,field,Drt_reference_owned_v2,"native_reference_owned_v2"","
+rt-racing-claims-20261013-01/entry1-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-bound.bc"", ""-o"", ""/workspaces/repository/results/rt-racing-claims-20261013-01/work/entry1-prepared.bc""], ""rc"": 0}"
+rt-racing-claims-20261013-01/entry1-prepare.log.gz,1,json_log_field,rc,0
+rt-racing-claims-20261013-01/entry1-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-racing-claims-20261013-01/work/prepare.so"","
+rt-racing-claims-20261013-01/entry1-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-racing-claims-20261013-01:artifact-counts,0,json,regular_files,145
+rt-racing-claims-20261013-01:artifact-counts,0,json,member_bytes,26431554
+rt-racing-claims-20261013-01:artifact-counts,0,json,extensions..gz,145
