@@ -409,3 +409,16 @@ whole-object inequality and exact instruction equality without rewriting any
 admission input. A compressed report diagnostic and the differing-section CSV
 remain with `results/rt-entry-set-arrivals-20261013-02/`; no guest rerun or
 performance attribution follows from this reporting correction.
+
+## MSR state follows the boot configuration, 2026-10-13
+
+The [scalar MSR comparison/CSVs](../../experiments/p-asm-files/scalar-native-frames-20261013.md)
+initially differs in 2,048 observations despite unchanged Linux read bodies:
+PAT is `0x0407050600070106` versus `0x0007040600070406`, and SYSENTER_CS is
+16 versus zero. The module-enabled oracle programs PAT and enables IA32
+emulation; the L1 configuration does neither. EFER and fault-zero reads match.
+Keep these failed-context outputs; compare full EFER, argument truncation,
+LSTAR's common upper word and fault zero in the final shared family. Its 4,096
+observations match without changing either guest's MSR state. This is no
+full-address comparison or proof across arbitrary CPU/boot configurations.
+Raw: `results/p-native-scalar-frames-20261013/context-attempt/` and final guests.

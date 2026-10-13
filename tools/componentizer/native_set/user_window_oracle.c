@@ -4,6 +4,7 @@
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/uaccess.h>
+#include <asm/msr.h>
 #include "user_window_api.h"
 
 static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
@@ -57,6 +58,13 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 		if (count < 0) return -EINVAL;
 		data.observation.returned = copy_from_user(data.observation.destination, source, count);
 		break;
+	case USER_WINDOW_MSR:
+	{
+		u32 index = (u32)data.request.address;
+		u64 value = __rdmsr(index);
+		data.observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);
+		break;
+	}
 	default:
 		return -EINVAL;
 	}

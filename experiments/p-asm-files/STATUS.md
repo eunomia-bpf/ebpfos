@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Scalar native-frame arguments/CSVs](scalar-native-frames-20261013.md): one
+cohort covers 344 callers; 702 complete effect frames restored across 262.
+Computational lowering remains. 4,096 separate-native MSR observations match,
+including 1,024 fault-zero recoveries; 64 host groups pass. No new KOperation,
+registration or image. Retired WK backend artifacts leave caller codegen and
+admission for the next batch; existing image `1cebc9028178` remains the handoff.
+
 [Checked user-copy boundary/CSVs](native-user-copy-20261013.md): original
 `_copy_to_user` registered, 125 total / 187 declared, 62 preparation failures.
 42 separate-native block-copy observations match; three valid/three refused

@@ -93,7 +93,8 @@ int main(int argc, char **argv)
 {
 	int reads = argc == 4 && !strcmp(argv[3], "reads");
 	int blocks = argc == 4 && !strcmp(argv[3], "blocks");
-	if ((!reads && !blocks && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
+	int msr = argc == 4 && !strcmp(argv[3], "msr");
+	if ((!reads && !blocks && !msr && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
 	struct engine engine = { .native = !strcmp(argv[1], "native"), .fd = -1, .map = -1 };
 	int error = initialize(&engine, argv[2]);
 	if (error) { fprintf(stderr, "setup failed: %d\n", error); return 3; }
@@ -104,6 +105,21 @@ int main(int argc, char **argv)
 	printf("case,operation,count,offset,returned,guard_before,guard_after,destination");
 	printf(blocks ? ",user_destination\n" : "\n");
 	unsigned calls = 0;
+	if (msr) {
+		static const unsigned long indexes[] = {0xc0000080UL, 0x1c0000080UL, 0xc0000082UL, 0xdeadbeefUL};
+		for (unsigned seed = 0; seed < 4096; seed++) {
+			struct user_window_ioctl data = { .request = { USER_WINDOW_MSR, indexes[seed % 4], 0 } };
+			error = execute(&engine, &data);
+			if (error) { fprintf(stderr, "seed=%u execution_rc=%d\n", seed, error); return 8; }
+			printf("msr_%u,%u,0,0,%ld,%016lx,%016lx,", seed, USER_WINDOW_MSR,
+			       data.observation.returned, data.observation.guard_before, data.observation.guard_after);
+			for (unsigned i = 0; i < USER_WINDOW_BYTES; i++) printf("%02x", data.observation.destination[i]);
+			putchar('\n');
+			if (data.observation.guard_before != USER_WINDOW_GUARD || data.observation.guard_after != USER_WINDOW_GUARD) return 9;
+			calls++;
+		}
+		goto done;
+	}
 	for (unsigned seed = 0; seed < (reads ? 16u : 1u); seed++)
 	for (unsigned test = 0; test < sizeof(cases) / sizeof(cases[0]); test++) {
 		const struct test_case *c = &cases[test];
@@ -141,6 +157,7 @@ int main(int argc, char **argv)
 			calls++;
 		}
 	}
+done:
 	fprintf(stderr, "EXECUTION calls=%u source_admission_claim=false\n", calls);
 	munmap(memory, 8192);
 	if (engine.object) bpf_object__close(engine.object);

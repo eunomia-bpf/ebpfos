@@ -370,3 +370,17 @@ controls and 1,408 separate-native observations pass. The initial replay of
 all unrelated inline imports hits a target mismatch in two already-lowered
 units; selecting only the getter family fixes the diagnostic scope. Raw:
 `results/p-native-user-read-20261013/`.
+
+## Complete scalar-argument frames, 2026-10-13
+
+The [scalar native-frame repair/CSVs](../../experiments/p-asm-files/scalar-native-frames-20261013.md)
+recovers formals from every matching operand, rather than assuming caller
+argument order. Repeated uses must agree; unused/unrecoverable formals refuse.
+Chained replacements require LLVM value handles so a later frame follows an
+earlier result's replacement. The host controls cover that chain, inconsistent
+uses and unchanged multi-block/computational bodies. Native function BTF still
+checks the actual call. Native compiler `-pg`/`-mfentry` flags initially emit an
+unsupported BPF MC instruction in the fixture; omit that native profiling as in
+the existing IRQ diagnostic. LLVM 18 `DITypeRefArray` uses `size()`, not `empty()`.
+Both host build failures remain in `results/p-native-scalar-frames-20261013/`.
+The 702 restored frames are source imports; caller admission remains WK work.

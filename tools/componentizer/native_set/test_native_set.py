@@ -320,7 +320,7 @@ unsigned long native_frame(void) { return 0; }
     (work / 'inline-template-incompatible.ll').write_text(incompatible)
     failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-disable-output',
                  env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'inline-template-incompatible.ll')}, good=False)
-    assert 'single zero-argument scalar or void boundary' in failed.stderr
+    assert 'single scalar-argument scalar or void boundary' in failed.stderr
     print('native_inline_template_calling_convention_refusal PASS')
     source.write_text(source.read_text() + '\nunsigned long other_caller(unsigned long extra) { return native_frame() + extra; }\n')
     run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'inline-source.bc')
@@ -465,6 +465,7 @@ static __typeof__(&native_argument_frame) const __attribute__((used)) retained_a
 static __typeof__(&native_multiblock_frame) const __attribute__((used)) retained_multiblock = &native_multiblock_frame;
 #endif
 unsigned long argument_caller(unsigned long input) { return native_argument_frame(input) + 1; }
+unsigned long chain_caller(unsigned long input) { return native_argument_frame(native_argument_frame(input)) + 3; }
 unsigned long multiblock_caller(void) { return native_multiblock_frame() + 1; }
 ''')
     (work / 'unsupported-inline-image.c').write_text('''
@@ -484,10 +485,54 @@ unsigned long native_multiblock_frame(void) { return 0; }
     run('opt', '-passes=no-op-module', work / 'unsupported-inline.bc', '-o', baseline)
     result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'unsupported-inline.bc',
                  '-o', work / 'unsupported-import.bc', env=env)
-    assert '"native_inline_frames":0' in result.stdout and '"native_inline_refusals":5' in result.stdout
-    assert (work / 'unsupported-import.bc').read_bytes() == baseline.read_bytes()
-    assert 'argument-bearing or multi-block boundary is not supported' in result.stderr
-    print('native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS')
+    assert '"native_inline_frames":3' in result.stdout and '"native_inline_refusals":4' in result.stdout
+    imported = run('llvm-dis', work / 'unsupported-import.bc', '-o', '-').stdout
+    assert re.search(r'call i64 @native_argument_frame\(i64 noundef %0\)', imported), imported
+    assert imported.count('call i64 @native_argument_frame(') == 3
+    assert 'multi-block boundary uses existing lowering' in result.stderr
+    before = run('llvm-dis', baseline, '-o', '-').stdout
+    pattern = r'^define [^\n]*@multiblock_caller\([^\n]*\).*?^}'
+    def unchanged_frame(ir):
+        frame = re.search(pattern, ir, re.M | re.S)[0]
+        groups = dict(re.findall(r'^attributes #(\d+) = \{([^\n]*)\}', ir, re.M))
+        frame = re.sub(r'#(\d+)', lambda match: groups[match[1]], frame)
+        frame = '\n'.join(line for line in frame.splitlines() if '@llvm.dbg.' not in line)
+        frame = re.sub(r',? !(?:dbg|srcloc) !\d+', '', frame)
+        nodes = dict(re.findall(r'^!(\d+) = ([^\n]*)', ir, re.M))
+        def expand(number, visited=frozenset()):
+            assert number not in visited, 'unexpected cyclic semantic metadata in control'
+            return re.sub(r'!(\d+)', lambda match: expand(match[1], visited | {number}), nodes[number])
+        return re.sub(r'!(\d+)', lambda match: expand(match[1]), frame)
+    assert unchanged_frame(before) == unchanged_frame(imported)
+    print('native_inline_scalar_argument_recovered_multiblock_unchanged PASS')
+
+    # Each occurrence of a formal must bind the same actual value. A different
+    # external value in the second use must leave the complete frame intact.
+    line = next(line for line in before.splitlines() if ' = xor i64 ' in line)
+    caller_loc = re.search(r'\n  ret i64 .*?!dbg !(\d+)', before)[1]
+    inconsistent = before.replace(line, line.replace(', %0,', ', %extra,'))
+    entry = before.index('define dso_local i64 @argument_caller')
+    first = inconsistent.index('\n  ', entry)
+    inconsistent = inconsistent[:first] + f'\n  %extra = add i64 %0, 7, !dbg !{caller_loc}' + inconsistent[first:]
+    assert inconsistent != before
+    (work / 'argument-inconsistent.ll').write_text(inconsistent)
+    refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'argument-inconsistent.ll',
+                  '-o', work / 'argument-inconsistent.bc', env=env)
+    assert '"native_inline_frames":2' in refused.stdout
+    assert 'inline instruction graph differs' in refused.stderr
+    print('native_inline_repeated_formal_must_have_one_actual_value PASS')
+    computational = source.read_text().replace('asm volatile("" : "=r"(value) : "r"(input));',
+                                               'asm("" : "=r"(value) : "r"(input));', 1)
+    source.write_text(computational)
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'computational-inline.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'computational-template.bc')
+    preserved = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'computational-inline.bc',
+                    '-o', work / 'computational-import.bc',
+                    env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'computational-template.bc')})
+    run('opt', '-passes=no-op-module', work / 'computational-inline.bc', '-o', work / 'computational-noop.bc')
+    assert '"native_inline_frames":0' in preserved.stdout
+    assert (work / 'computational-import.bc').read_bytes() == (work / 'computational-noop.bc').read_bytes()
+    print('native_inline_computational_scalar_frame_keeps_existing_lowering PASS')
 
 
 def main():

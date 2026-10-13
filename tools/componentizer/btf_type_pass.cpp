@@ -44,6 +44,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IR/ValueHandle.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -328,7 +329,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     return nullptr;
   };
   auto resultType=[&](DISubprogram *scope) -> DIBasicType * {
-    if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()!=1)return nullptr;
+    if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()==0)return nullptr;
     return basic(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0]));
   };
   auto sourceIdentity=[&](DISubprogram *source,DISubprogram *reference) {
@@ -336,10 +337,20 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     auto *at=resultType(source),*bt=resultType(reference);
     bool sameResult=at && bt && at->getSizeInBits()==bt->getSizeInBits() && at->getEncoding()==bt->getEncoding();
     auto voidResult=[](DISubprogram *scope) {
-      return scope && scope->getType() && scope->getType()->getTypeArray().size()==1 &&
+      return scope && scope->getType() && scope->getType()->getTypeArray().size()!=0 &&
           !scope->getType()->getTypeArray()[0];
     };
     sameResult |= voidResult(source) && voidResult(reference);
+    if(!source->getType() || !reference->getType())return false;
+    auto sourceArgs=source->getType()->getTypeArray();
+    auto referenceArgs=reference->getType()->getTypeArray();
+    if(sourceArgs.size()!=referenceArgs.size())return false;
+    for(unsigned n=1;n<sourceArgs.size();++n) {
+      auto *sa=basic(dyn_cast_or_null<DIType>(sourceArgs[n]));
+      auto *ra=basic(dyn_cast_or_null<DIType>(referenceArgs[n]));
+      if(!sa || !ra || sa->getSizeInBits()!=ra->getSizeInBits() ||
+          sa->getEncoding()!=ra->getEncoding())return false;
+    }
     return a && b && a->getChecksum() && b->getChecksum() &&
         *a->getChecksum()==*b->getChecksum() && source->getName()==reference->getName() &&
         source->getLine()==reference->getLine() && source->getScopeLine()==reference->getScopeLine() &&
@@ -352,7 +363,8 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     for(auto &item:all)if(item.first!=sourceLocationKind)result.push_back(item);
     return result;
   };
-  struct Plan {Frame *frame; Function *reference; Instruction *result; SmallVector<Instruction *,8> executable;};
+  struct Plan {Frame *frame; Function *reference; Instruction *result;
+               SmallVector<Instruction *,8> executable; SmallVector<WeakTrackingVH,5> arguments;};
   SmallVector<Plan,8> plans;
   for(auto &frame:frames) {
     StringRef name=frame.key.first->getName();
@@ -365,26 +377,40 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     // Registration/source-call support does not imply inline-frame support.
     // Preserve unsupported frames for the existing compiler path; importing
     // direct calls below still checks their complete matching-image ABI.
+    bool scalarArguments=reference && reference->arg_size()<=5 &&
+        llvm::all_of(reference->args(),[](Argument &argument) {
+          return argument.getType()->isIntegerTy() &&
+              argument.getType()->getIntegerBitWidth()<=64;
+        });
+    // Computational assembly already has its existing lowering, including
+    // useful scalar bounds. This extension restores complete effect frames.
+    bool effectFrame=reference && llvm::any_of(instructions(reference),[](Instruction &instruction) {
+      auto *call=dyn_cast<CallBase>(&instruction);
+      auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+      return assembly && assembly->hasSideEffects();
+    });
     if(reference && !reference->isVarArg() &&
-        (!reference->arg_empty() || reference->size()!=1)) {
+        (!scalarArguments || reference->size()!=1 || (!reference->arg_empty() && !effectFrame))) {
       errs()<<"native inline "<<name<<" in "<<frame.caller->getName()
-            <<": refused frame: argument-bearing or multi-block boundary is not supported\n";
+            <<": refused frame: non-scalar, computational or multi-block boundary uses existing lowering\n";
       ++refusals;continue;
     }
-    if(!reference || !reference->arg_empty() || reference->isVarArg() || reference->size()!=1 ||
+    if(!reference || !scalarArguments || reference->isVarArg() || reference->size()!=1 ||
         (!reference->getReturnType()->isVoidTy() &&
          (!reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64)) ||
         reference->getAddressSpace()!=0 ||
         (reference->getCallingConv()!=CallingConv::C && reference->getCallingConv()!=CallingConv::Fast))
-      fail("original body is not a single zero-argument scalar or void boundary");
+      fail("original body is not a single scalar-argument scalar or void boundary");
     bool isVoid=reference->getReturnType()->isVoidTy();
     auto *debugResult=resultType(reference->getSubprogram());
     if(!reference->getSubprogram()->getType())fail("original body is missing its source signature");
     auto signature=reference->getSubprogram()->getType()->getTypeArray();
-    if(isVoid && (signature.size()!=1 || signature[0]))fail("original void body has an incompatible source type");
+    if(signature.size()!=reference->arg_size()+1)fail("original body has an incompatible source argument count");
+    if(isVoid && signature[0])fail("original void body has an incompatible source type");
     if(!isVoid && !debugResult)fail("original body is missing its source scalar type");
     if(!isVoid && (debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth() ||
         (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
+         debugResult->getEncoding()!=dwarf::DW_ATE_signed_char && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned_char &&
          debugResult->getEncoding()!=dwarf::DW_ATE_boolean)))fail("unsupported source scalar result");
     auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
     auto *proto=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
@@ -392,7 +418,8 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       fail("retained body ABI differs from matching-image FUNC_PROTO");
     auto *nativeResult=types.image.type(types.image.strip(proto->type));
     if(!isVoid && (!nativeResult || !btf_is_int(nativeResult) ||
-        ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed) ||
+        ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed ||
+                                                               debugResult->getEncoding()==dwarf::DW_ATE_signed_char) ||
         ((btf_int_encoding(nativeResult)&BTF_INT_BOOL)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_boolean)))
       fail("source scalar encoding differs from matching-image result");
     if(auto *existing=module.getFunction(name);existing &&
@@ -434,10 +461,28 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     DenseMap<Value *,Value *> values;
     for(unsigned index=0;index<body.size();++index) {
       auto *expected=body[index],*actual=executable[index];
+      if(expected->getNumOperands()!=actual->getNumOperands())
+        return refuse("inline instruction operand count differs from original retained body");
       Instruction *comparison=expected->clone();bool operands=true;
       for(unsigned n=0;n<expected->getNumOperands();++n) {
         Value *operand=expected->getOperand(n);
         if(auto found=values.find(operand);found!=values.end())operand=found->second;
+        else if(auto *argument=dyn_cast<Argument>(operand)) {
+          Value *actualOperand=actual->getOperand(n);
+          if(argument->getParent()!=reference || actualOperand->getType()!=argument->getType() ||
+              isa<UndefValue>(actualOperand) || isa<PoisonValue>(actualOperand)) {operands=false;break;}
+          values[argument]=actualOperand;operand=actualOperand;
+        }
+        else if(auto *intrinsic=dyn_cast<Function>(operand);intrinsic && intrinsic->isIntrinsic()) {
+          auto *actualIntrinsic=dyn_cast<Function>(actual->getOperand(n));
+          if(!actualIntrinsic || !actualIntrinsic->isIntrinsic() ||
+              intrinsic->getIntrinsicID()!=actualIntrinsic->getIntrinsicID() ||
+              intrinsic->getFunctionType()!=actualIntrinsic->getFunctionType()) {operands=false;break;}
+          operand=actualIntrinsic;
+        }
+        else if(isa<MetadataAsValue>(operand)) {
+          if(operand!=actual->getOperand(n)) {operands=false;break;}
+        }
         else if((!isa<Constant>(operand) && !isa<InlineAsm>(operand)) ||
             isa<GlobalValue>(operand) || isa<ConstantExpr>(operand)) {operands=false;break;}
         comparison->setOperand(n,operand);
@@ -460,6 +505,14 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     }
     auto *result=isVoid ? nullptr : cast<Instruction>(values.lookup(output));
     SmallPtrSet<Instruction *,8> members(executable.begin(),executable.end());
+    SmallVector<WeakTrackingVH,5> arguments;
+    for(Argument &argument:reference->args()) {
+      Value *actual=values.lookup(&argument);
+      if(!actual)return refuse("original scalar argument cannot be recovered from the graph");
+      if(auto *instruction=dyn_cast<Instruction>(actual);instruction && members.count(instruction))
+        return refuse("recovered scalar argument is produced inside the removed frame");
+      arguments.push_back(actual);
+    }
     bool escaped=false;
     for(auto *instruction:executable)for(User *user:instruction->users()) {
       auto *use=dyn_cast<Instruction>(user);
@@ -468,7 +521,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       escaped=true;
     }
     if(!isVoid && !escaped)return refuse("inline scalar boundary has no external result use");
-    return Plan{&frame,reference,result,executable};
+    return Plan{&frame,reference,result,executable,arguments};
     };
     if(auto plan=inspect())plans.push_back(*plan);
   }
@@ -480,7 +533,12 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       callee->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
     }
     IRBuilder<> builder(plan.executable.front());
-    auto *call=builder.CreateCall(callee);call->setCallingConv(callee->getCallingConv());
+    SmallVector<Value *,5> arguments;
+    for(auto &argument:plan.arguments) {
+      if(!argument)report_fatal_error("native inline argument disappeared while restoring another frame");
+      arguments.push_back(argument);
+    }
+    auto *call=builder.CreateCall(callee,arguments);call->setCallingConv(callee->getCallingConv());
     call->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
     call->setDebugLoc(plan.frame->key.second);
     if(plan.result)plan.result->replaceAllUsesWith(call);

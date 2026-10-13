@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Synthetic syscall caller; its admission says nothing about Linux source callers.
 #include "user_window_api.h"
+#ifdef USER_WINDOW_NATIVE_MSR
+#include <asm/msr.h>
+#else
+extern unsigned long long __rdmsr(unsigned int);
+#endif
 extern long strncpy_from_user(char *, const char *, long);
 extern long strnlen_user(const char *, long);
 extern int check_zeroed_user(const void *, unsigned long);
@@ -48,6 +53,11 @@ __attribute__((section("syscall"))) int user_window_entry(struct user_window_req
 	} else if (operation == USER_WINDOW_BLOCK_FROM) {
 		if (count < 0) { user_window_observation.returned = -22; return 0; }
 		user_window_observation.returned = _copy_from_user(user_window_observation.destination, source, count);
+	} else if (operation == USER_WINDOW_MSR) {
+		unsigned int index = (unsigned int)request->address;
+		unsigned long long value = __rdmsr(index);
+		/* Kernel entry addresses vary across the two native images. */
+		user_window_observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);
 	}
 	else
 		user_window_observation.returned = -22;
