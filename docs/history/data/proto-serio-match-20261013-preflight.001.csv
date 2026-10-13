@@ -1,0 +1,39 @@
+member,line_in_preview,record,key,value
+proto-serio-match-20261013-preflight/strip.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-serio-match-20261013-preflight/reduced.bc"", ""-o"", ""results/proto-serio-match-20261013-preflight/leaf.bc""], ""rc"": 0}"
+proto-serio-match-20261013-preflight/strip.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-preflight/strip.log.gz,1,field,passes,"globaldce"","
+proto-serio-match-20261013-preflight/first-layout-error.json.gz,0,json,stage,source-layout report
+proto-serio-match-20261013-preflight/first-layout-error.json.gz,0,json,exit_status,134
+proto-serio-match-20261013-preflight/first-layout-error.json.gz,0,json,diagnostic,LLVM ERROR: Missing ID fixture layout
+proto-serio-match-20261013-preflight/first-layout-error.json.gz,0,json,reason,struct.serio exists but the source ID record was merged into LLVM struct.anon.50; requested struct.serio_device_id name is absent
+proto-serio-match-20261013-preflight/first-layout-error.json.gz,0,json,scope,host preparation only; no emitted BPF or KVM
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv.length,11
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261013T184705Z/linker
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[1],--input
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[3],--members
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[4],results/proto-serio-match-20261013-preflight/members
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[5],--entry
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[6],serio_match_port
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[7],--out
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[8],results/proto-serio-match-20261013-preflight/source.bc
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[9],--graph
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,argv[10],results/proto-serio-match-20261013-preflight/graph.tsv
+proto-serio-match-20261013-preflight/extraction.json.gz,0,json,rc,0
+proto-serio-match-20261013-preflight/layout-reading.log.gz,1,observation,text,"{""argv"": [""results/proto-serio-match-20261013-preflight/shape"", ""results/proto-serio-match-20261013-preflight/source.bc"", ""source"", ""0"", ""results/proto-serio-match-20261013-preflight/reduced.bc""], ""rc"": 0}"
+proto-serio-match-20261013-preflight/layout-reading.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,rows,0
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-preflight/graph.tsv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-preflight:artifact-counts,0,json,regular_files,8
+proto-serio-match-20261013-preflight:artifact-counts,0,json,member_bytes,4769
+proto-serio-match-20261013-preflight:artifact-counts,0,json,extensions..gz,8

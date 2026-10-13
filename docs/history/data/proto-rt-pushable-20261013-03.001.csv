@@ -1,0 +1,797 @@
+member,line_in_preview,record,key,value
+proto-rt-pushable-20261013-03/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/1.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/codegen-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-03/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-03/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-03/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/qemu.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/0.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/shape-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/0.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/stack-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,rows,4
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns.length,5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows.length,4
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][1],outcome
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][2],native_calls
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][3],compiled_comparisons
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][0],1
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][1],libbpf relocation failure; no instruction analysis
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][2],384
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][4],results/proto-rt-pushable-20261013-01
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][0],2
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][1],superseded snapshot; operator lane interrupt during compiled guest
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][2],384
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][4],results/proto-rt-pushable-20261013-02
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3].length,5
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][0],3
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][1],both guests complete; two forms admit; zero errors
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][2],384
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][3],768
+proto-rt-pushable-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][4],results/proto-rt-pushable-20261013-03
+proto-rt-pushable-20261013-03/published-README.md.gz,1,observation,text,# Scheduler priority-list selection across verified steps
+proto-rt-pushable-20261013-03/published-README.md.gz,18,observation,text,**Result.** Unsplit rejects as an infinite loop after 132 processed
+proto-rt-pushable-20261013-03/published-README.md.gz,23,observation,text,"patterns, two CPU values and three physical orderings. Invalid final-check"
+proto-rt-pushable-20261013-03/published-README.md.gz,44,observation,text,python3 experiments/proto/rt-pushable-verified-steps/run.py --out results/<fresh-run> --source results/proto-rt-pushable-20261013-preflight/leaf.bc.gz
+proto-rt-pushable-20261013-03/published-README.md.gz,45,observation,text,python3 experiments/proto/rt-pushable-verified-steps/extract.py --raw results/<fresh-run>
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,rows,1
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns.length,7
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[0],function
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[3],cause
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,header_recognized,true
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,schema_known,true
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,schema_source,named header
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,outcomes.length,1
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,outcomes[0].function,pick_next_pushable_task
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows.length,1
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][0],pick_next_pushable_task
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][2],841
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-rt-pushable-20261013-03/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-rt-pushable-20261013-03/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/native-ir.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/native-ir.log.gz,124,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,rows,384
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns.length,12
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[0],id
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[1],nodes
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[2],pattern
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[3],cpu
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[4],layout
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[5],visited
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[6],skipped
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[7],backedges
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[8],validation_reads
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[9],events
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[10],result
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,columns[11],raw
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,schema_known,true
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.0,144
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294971392,76
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294973760,36
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294985600,8
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294978496,8
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294976128,2
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294983232,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294980864,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295006912,14
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294990336,6
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294987968,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295004544,6
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4294992704,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295042432,10
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295040064,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295009280,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295118208,10
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295044800,8
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295115840,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295047168,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295269760,8
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295120576,8
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295267392,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,counts.result.4295122944,4
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,outcomes.length,384
+proto-rt-pushable-20261013-03/published-native-edges.csv.gz,0,json,small_rows.length,384
+proto-rt-pushable-20261013-03/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/traced.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rt-pushable-20261013-03/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-03/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native.o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/control""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/control-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/control-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-03/published-analysis.md.gz,4,observation,text,compiled but rejected loop on 841 overlapping BusyBox paths. Its exact
+proto-rt-pushable-20261013-03/published-analysis.md.gz,20,observation,text,The existing C++ cut from `integer-parser-verified-steps/shape.cpp` saves
+proto-rt-pushable-20261013-03/published-analysis.md.gz,39,observation,text,nonqueued state and invalid RT priority; any early final validation would
+proto-rt-pushable-20261013-03/published-analysis.md.gz,40,observation,text,fail the comparison. All five branches remain in the admitted diagnostic.
+proto-rt-pushable-20261013-03/published-analysis.md.gz,51,observation,text,The original-loop diagnostic rejects at instruction 27 after 132 processed
+proto-rt-pushable-20261013-03/published-analysis.md.gz,53,observation,text,"states; the processed limit is 1,000,000. The objects have 188/251 instruction"
+proto-rt-pushable-20261013-03/published-analysis.md.gz,62,observation,text,"admitted forms match every completed result, all 25,656 ordered reads and"
+proto-rt-pushable-20261013-03/published-analysis.md.gz,64,observation,text,"the native access history, and the result stays unwritten until completion."
+proto-rt-pushable-20261013-03/published-analysis.md.gz,66,observation,text,group exposes 234 pending returns. Done and invalid-phase re-entry are also
+proto-rt-pushable-20261013-03/published-analysis.md.gz,72,observation,text,Attempt `-01/` completes native execution but both offered objects fail
+proto-rt-pushable-20261013-03/published-analysis.md.gz,80,observation,text,retains no completed compiled verdict. `attempts.csv` and its compressed
+proto-rt-pushable-20261013-03/published-analysis.md.gz,84,observation,text,This result identifies the exact compiler boundary for U. Admission of the
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,rows,769
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns.length,23
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[5],column_6
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[6],column_7
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[7],column_8
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[8],column_9
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[9],column_10
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[10],column_11
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[11],column_12
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[12],column_13
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[13],column_14
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[14],column_15
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[15],column_16
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[16],column_17
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[17],column_18
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[18],column_19
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[19],column_20
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[20],column_21
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[21],column_22
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,columns[22],column_23
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/published-cases.csv.gz,0,json,small_rows.length,769
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,rows,4
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns.length,24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,columns[23],column_24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0].length,24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][8],remaining_loops
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][9],cuts
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][10],processed
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][11],limit
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][12],total_states
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][13],peak_states
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][14],max_states_per_insn
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][15],independently_verified_step
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][16],independently_verified_group
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][17],cases
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][18],events
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][19],pending
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][20],maximum_pending
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][21],errors
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][22],rejection
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][23],raw
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1].length,24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][8],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][9],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][10],132
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][11],1000000
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][12],13
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][13],13
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][14],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][21],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][22],infinite loop detected at insn 27
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][23],results/proto-rt-pushable-20261013-03
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2].length,24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][2],188
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][3],996
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][4],502496
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][5],112
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][6],8
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][8],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][9],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][10],318
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][11],1000000
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][12],25
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][13],25
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][14],3
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][15],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][16],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][17],384
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][18],12828
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][19],5214
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][20],127
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][21],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][22],
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][23],results/proto-rt-pushable-20261013-03
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3].length,24
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][2],251
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][3],1281
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][4],502496
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][5],112
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][6],8
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][8],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][9],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][10],360
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][11],1000000
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][12],31
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][13],31
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][14],3
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][15],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][16],1
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][17],384
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][18],12828
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][19],234
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][20],7
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][21],0
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][22],
+proto-rt-pushable-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][23],results/proto-rt-pushable-20261013-03
+proto-rt-pushable-20261013-03/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/ir-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/ir-16.log.gz,176,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rt-pushable-20261013-03/ir-16.log.gz,367,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rt-pushable-20261013-03/ir-16.log.gz,523,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-03/ir-16.log.gz,524,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-16.log.gz,529,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-03/ir-16.log.gz,534,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-16.log.gz,559,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-03/ir-16.log.gz,572,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-03/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/1.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/shape-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/compiled-host-guest.json.gz,0,json,returncode,0
+proto-rt-pushable-20261013-03/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rt-pushable-20261013-03/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/ir-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/ir-1.log.gz,176,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rt-pushable-20261013-03/ir-1.log.gz,367,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rt-pushable-20261013-03/ir-1.log.gz,396,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-03/ir-1.log.gz,397,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-1.log.gz,402,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-03/ir-1.log.gz,407,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-1.log.gz,432,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-03/ir-1.log.gz,445,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-03/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/16.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/stack-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/push-readback.json.gz,0,json,commit,b9fd893af187b9187eb49c2fe400db76fdfd5014
+proto-rt-pushable-20261013-03/push-readback.json.gz,0,json,published_on_origin_main,true
+proto-rt-pushable-20261013-03/push-readback.json.gz,0,json,prototype_worktree_clean,true
+proto-rt-pushable-20261013-03/push-readback.json.gz,0,json,raw_output_compressed,true
+proto-rt-pushable-20261013-03/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/compiler.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv.length,16
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[3],host
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[4],-smp
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[5],4
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[6],-m
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[7],1024
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rt-pushable-20261013-03/work/compiled-guest/initramfs.gz
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[12],-append
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-rt-pushable-20261013-03/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-03/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/reader.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/reader-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/ir-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/ir-0.log.gz,157,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !140"
+proto-rt-pushable-20261013-03/ir-0.log.gz,288,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-rt-pushable-20261013-03/ir-0.log.gz,294,observation,text,"switch i64 %65, label %invalid ["
+proto-rt-pushable-20261013-03/ir-0.log.gz,323,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-03/ir-0.log.gz,324,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-0.log.gz,329,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-03/ir-0.log.gz,334,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-03/ir-0.log.gz,359,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-03/ir-0.log.gz,372,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-03/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/traced.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/traced-shape.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/0.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/codegen-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-03/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-03/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv.length,28
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[3],818831
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[7],240s
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[11],0
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[15],host
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[17],4
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[18],-m
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[19],1024
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native-guest/initramfs.gz
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[24],-append
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rt-pushable-20261013-03/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[3],818831
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rt-pushable-20261013-03/work/compiled-guest/initramfs.gz
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rt-pushable-20261013-03/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rt-pushable-20261013-03/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/native-codegen.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rt-pushable-20261013-03/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-03/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-03/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-03/context.json.gz,0,json,source,results/proto-rt-pushable-20261013-preflight/leaf.bc.gz
+proto-rt-pushable-20261013-03/context.json.gz,0,json,function,pick_next_pushable_task
+proto-rt-pushable-20261013-03/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-rt-pushable-20261013-03/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-rt-pushable-20261013-03/context.json.gz,0,json,scope,"First non-running scheduler task through nested successor; private source objects, no registration or full batch"
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths.length,17
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[0],experiments/proto/rt-pushable-verified-steps/README.md
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[1],experiments/proto/rt-pushable-verified-steps/analysis.md
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[2],experiments/proto/rt-pushable-verified-steps/attempts.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[3],experiments/proto/rt-pushable-verified-steps/boundaries.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[4],experiments/proto/rt-pushable-verified-steps/cases.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[5],experiments/proto/rt-pushable-verified-steps/control.cpp
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[6],experiments/proto/rt-pushable-verified-steps/extract.py
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[7],experiments/proto/rt-pushable-verified-steps/fixture.h
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[8],experiments/proto/rt-pushable-verified-steps/measurements.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[9],experiments/proto/rt-pushable-verified-steps/native-edges.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[10],experiments/proto/rt-pushable-verified-steps/native.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[11],experiments/proto/rt-pushable-verified-steps/priority.csv
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[12],experiments/proto/rt-pushable-verified-steps/reader.bpf.c
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[13],experiments/proto/rt-pushable-verified-steps/run.py
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[14],experiments/proto/rt-pushable-verified-steps/shape.cpp
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[15],docs/lessons/compiler-subprogram-symbols.md
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,explicit_paths[16],docs/implementation.md
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,shared_index_preserved,true
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,parent,f90f92f86d41b5489739bd2fb9ae2a09215c2961
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,foreign_staged_paths.length,0
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,commit,b9fd893af187b9187eb49c2fe400db76fdfd5014
+proto-rt-pushable-20261013-03/publication.json.gz,0,json,tree,c9f333a156e2f3dd6129d03600af3418e6f6ba7a
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv.length,16
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[2],-cpu
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[3],host
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[4],-smp
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[5],4
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[6],-m
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[7],1024
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[8],-kernel
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[10],-initrd
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native-guest/initramfs.gz
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[12],-append
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[14],-nographic
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-rt-pushable-20261013-03/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-03/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/source.bc"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/combined.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/reader-link.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/source-ir.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/source-ir.log.gz,124,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-03/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/shape-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-03/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/shape.cpp:3:
+proto-rt-pushable-20261013-03/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rt-pushable-20261013-03/work/sources/rt-pushable-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rt-pushable-20261013-03/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/16.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/codegen-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-03/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-03/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-03/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rt-pushable-20261013-03/native-serial.log.gz,400,observation,text,PROTO_RESULTS_END
+proto-rt-pushable-20261013-03/native-host-guest.json.gz,0,json,returncode,0
+proto-rt-pushable-20261013-03/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rt-pushable-20261013-03/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rt-pushable-20261013-03/compiled-serial.log.gz,595,observation,text,PROTO_RESULTS_END
+proto-rt-pushable-20261013-03/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/16.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/shape-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.function,pick_next_pushable_task
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.compiled,true
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.admitted,false
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.closure_complete,false
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.failure_owner,U
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,blocker.callee,pick_next_pushable_task
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,blocker.functions,841
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,blocker.state,rejected
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,blocker.owner,U
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-rt-pushable-20261013-03/selection.json.gz,0,json,new_operations,0
+proto-rt-pushable-20261013-03/status-addition.json.gz,0,json,addition,"[RT scheduler list/CSV](../experiments/proto/rt-pushable-verified-steps/README.md): pick_next_pushable_task cuts after a nonzero running read and predecessor stores; resumption reads the skipped node next link before selection. Step/group admit at 318/360 with unchanged limits; 768 valid separate-native KVM comparisons preserve 25,656 ordered reads and all input/pending prefixes, zero errors/traps. Skipped tasks have invalid final-check fields; all five validation branches remain after selection, with diagnostic terminal recording only. Exact edge and existing 112-byte record recorded for U; 841 overlapping BusyBox paths, original gain zero. First missing-helper-BTF relocation failure and interrupted superseded setup retained; no encoding change or new KOperation. Existing 8/32/128-entry RT measurements reused. "
+proto-rt-pushable-20261013-03/status-addition.json.gz,0,json,marker, | [UTF16 conversion
+proto-rt-pushable-20261013-03/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/native.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/native-shape.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes.length,5
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes[0],optional source input enables fresh scoped extraction
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes[1],unused report argument/imports removed
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes[2],historical selection does not refuse a reproduction solely because a later README refers to it
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes[3],interruption traceback is retained through BaseException
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,changes[4],scope description says priority list
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,guest_rerun,false
+proto-rt-pushable-20261013-03/orchestration-edits.json.gz,0,json,reason,final shape.cpp/control/reader/fixture identical to successfully executed snapshot
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,rows,2
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns.length,9
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[5],column_6
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[6],column_7
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[7],column_8
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,columns[8],column_9
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows.length,2
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][0],source_latch
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][1],source_header
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][2],condition
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][3],resumption
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][4],executed_backedges
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][5],required_saved_values
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][6],private_saved_cells
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][7],record_bytes
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][8],raw
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][0],pick_next_pushable_task.bb.2
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][1],pick_next_pushable_task.bb.1
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][2],on_cpu nonzero
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][3],read saved current node next link
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][4],5214
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][5],runqueue pointer; list sentinel; current skipped node; phase
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][6],8
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][7],112
+proto-rt-pushable-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-rt-pushable-20261013-03
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,rows,384
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns.length,12
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[0],id
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[1],nodes
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[2],pattern
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[3],cpu
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[4],layout
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[5],result
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[6],traced
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[7],expected
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[8],events
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[9],input_errors
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[10],traps
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,columns[11],errors
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,header_recognized,true
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,schema_known,true
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,schema_source,named header
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.0,144
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294971392,76
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294973760,36
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294985600,8
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294978496,8
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294976128,2
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294983232,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294980864,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295006912,14
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294990336,6
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294987968,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295004544,6
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4294992704,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295042432,10
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295040064,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295009280,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295118208,10
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295044800,8
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295115840,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295047168,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295269760,8
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295120576,8
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295267392,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,counts.result.4295122944,4
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,outcomes.length,384
+proto-rt-pushable-20261013-03/published-native.csv.gz,0,json,small_rows.length,384
+proto-rt-pushable-20261013-03/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-03/work/1.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-03/stack-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-03/compiled/1-verifier.log.gz,1158,observation,text,stack depth 0+0+0+0+0
+proto-rt-pushable-20261013-03/compiled/1-verifier.log.gz,1159,observation,text,processed 318 insns (limit 1000000) max_states_per_insn 3 total_states 25 peak_states 25 mark_read 0
+proto-rt-pushable-20261013-03/compiled/0-verifier.log.gz,717,observation,text,infinite loop detected at insn 27
+proto-rt-pushable-20261013-03/compiled/0-verifier.log.gz,721,observation,text,stack depth 0+8+0+0+0
+proto-rt-pushable-20261013-03/compiled/0-verifier.log.gz,722,observation,text,processed 132 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,rows,769
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns.length,23
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/compiled/cases.csv.gz,0,json,small_rows.length,769
+proto-rt-pushable-20261013-03/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rt-pushable-20261013-03/compiled/kernel.log.gz,350,observation,text,"[    1.547128] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rt-pushable-20261013-03/compiled/kernel.log.gz,357,observation,text,[    1.567209] busybox (68) used greatest stack depth: 13848 bytes left
+proto-rt-pushable-20261013-03/compiled/kernel.log.gz,363,observation,text,[    5.218553] control (73) used greatest stack depth: 12904 bytes left
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,rows,4
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns.length,6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][3],188
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][4],996
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][5],502496
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][3],251
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][4],1281
+proto-rt-pushable-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][5],502496
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,rows,2
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][0],768
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-rt-pushable-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-rt-pushable-20261013-03/compiled/control.log.gz,62,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rt-pushable-20261013-03/compiled/control.log.gz,80,observation,text,libbpf: prog 'rt_pushable_entry': BPF program load failed: -EINVAL
+proto-rt-pushable-20261013-03/compiled/control.log.gz,81,observation,text,libbpf: prog 'rt_pushable_entry': failed to load: -EINVAL
+proto-rt-pushable-20261013-03/compiled/control.log.gz,82,observation,text,libbpf: failed to load object '/0.o'
+proto-rt-pushable-20261013-03/compiled/control.log.gz,144,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rt-pushable-20261013-03/compiled/control.log.gz,240,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rt-pushable-20261013-03/compiled/16-verifier.log.gz,1472,observation,text,stack depth 0+0+0+0+0+0
+proto-rt-pushable-20261013-03/compiled/16-verifier.log.gz,1473,observation,text,processed 360 insns (limit 1000000) max_states_per_insn 3 total_states 31 peak_states 31 mark_read 0
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,rows,384
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns.length,12
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[0],id
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[1],nodes
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[2],pattern
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[3],cpu
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[4],layout
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[5],result
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[6],traced
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[7],expected
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[8],events
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[9],input_errors
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[10],traps
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,columns[11],errors
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,header_recognized,true
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,schema_known,true
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,schema_source,named header
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.0,144
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294971392,76
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294973760,36
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294985600,8
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294978496,8
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294976128,2
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294983232,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294980864,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295006912,14
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294990336,6
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294987968,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295004544,6
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4294992704,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295042432,10
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295040064,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295009280,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295118208,10
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295044800,8
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295115840,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295047168,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295269760,8
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295120576,8
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295267392,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,counts.result.4295122944,4
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,outcomes.length,384
+proto-rt-pushable-20261013-03/native/cases.csv.gz,0,json,small_rows.length,384
+proto-rt-pushable-20261013-03/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rt-pushable-20261013-03/native/kernel.log.gz,350,observation,text,"[    1.546708] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rt-pushable-20261013-03/native/kernel.log.gz,357,observation,text,[    1.562548] busybox (68) used greatest stack depth: 13848 bytes left
+proto-rt-pushable-20261013-03/native/kernel.log.gz,358,observation,text,[    1.586393] busybox (72) used greatest stack depth: 13808 bytes left
+proto-rt-pushable-20261013-03/native/kernel.log.gz,359,observation,text,[    1.622946] control (73) used greatest stack depth: 13680 bytes left
+proto-rt-pushable-20261013-03:artifact-counts,0,json,regular_files,101
+proto-rt-pushable-20261013-03:artifact-counts,0,json,member_bytes,2538032
+proto-rt-pushable-20261013-03:artifact-counts,0,json,extensions..gz,101

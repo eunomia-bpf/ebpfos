@@ -1,0 +1,1174 @@
+member,line_in_preview,record,key,value
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].arm,baseline
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv.length,21
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[2],-std=c++17
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[4],-funwind-tables
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[11],-std=c++17
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[12],-fPIC
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[13],-shared
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[14],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[15],/tmp/p-native-call-declarations-20261013/baseline-source/tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[16],-o
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[17],/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[18],-l:libbpf.so.1
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[19],-lelf
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].argv[20],-lz
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].arm,candidate
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv.length,21
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[0],clang++-18
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[2],-std=c++17
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[4],-funwind-tables
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[11],-std=c++17
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[12],-fPIC
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[13],-shared
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[14],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[15],/tmp/p-native-call-declarations-20261013/source/tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[16],-o
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[17],/tmp/p-native-call-declarations-20261013/candidate-types.so
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[18],-l:libbpf.so.1
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[19],-lelf
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].argv[20],-lz
+p-native-call-declarations-20261013/paired-build-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/after-0-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+p-native-call-declarations-20261013/after-0-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].label,final-controls-build
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv.length,19
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[2],-std=c++17
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[4],-funwind-tables
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[11],-std=c++17
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[12],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[13],/tmp/p-native-call-declarations-20261013/source/tools/componentizer/native_set/test_call_declarations.cpp
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[14],-o
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[15],/tmp/p-native-call-declarations-20261013/controls
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[16],-l:libbpf.so.1
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[17],-lelf
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].argv[18],-lz
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].label,final-controls
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].argv.length,3
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].argv[0],/tmp/p-native-call-declarations-20261013/controls
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/p-native-core-boundaries-20261013/image/vmlinux
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/p-native-core-boundaries-20261013/image/native-list/linux/ebpfos_native_set.def
+p-native-call-declarations-20261013/final-controls-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/boolean-after-final.log.gz,1,observation,text,boolean object/register width exact-frame import PASS
+p-native-call-declarations-20261013/boolean-after-final.log.gz,2,observation,text,source-encoding refusal PASS
+p-native-call-declarations-20261013/boolean-after-final.log.gz,3,observation,text,source-width refusal PASS
+p-native-call-declarations-20261013/boolean-after-final.log.gz,4,observation,text,checksum refusal PASS
+p-native-call-declarations-20261013/boolean-after-final.log.gz,5,observation,text,comparison refusal PASS
+p-native-call-declarations-20261013/plugin-build.log.gz,1,observation,text,/tmp/p-native-call-declarations-20261013/source/tools/componentizer/btf_type_pass.cpp:793:14: error: redefinition of 'assemblyDeclarations'
+p-native-call-declarations-20261013/plugin-build.log.gz,4,observation,text,/tmp/p-native-call-declarations-20261013/source/tools/componentizer/btf_type_pass.cpp:792:14: note: previous definition is here
+p-native-call-declarations-20261013/plugin-build.log.gz,7,observation,text,1 error generated.
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,.length,1
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].arm,canonical-before
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv.length,6
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-call-declarations-20261013/canonical.bc
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[4],-o
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].argv[5],/tmp/p-native-call-declarations-20261013/canonical-before.bc
+p-native-call-declarations-20261013/canonical-binding-commands.json.gz,0,json,[0].rc,-6
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,.length,3
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].label,controls-build
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv.length,19
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[2],-std=c++17
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[4],-funwind-tables
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[11],-std=c++17
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[12],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[13],/tmp/p-native-call-declarations-20261013/source/tools/componentizer/native_set/test_call_declarations.cpp
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[14],-o
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[15],/tmp/p-native-call-declarations-20261013/controls
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[16],-l:libbpf.so.1
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[17],-lelf
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].argv[18],-lz
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].label,controls
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].argv.length,3
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].argv[0],/tmp/p-native-call-declarations-20261013/controls
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/p-native-core-boundaries-20261013/image/vmlinux
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/p-native-core-boundaries-20261013/image/native-list/linux/ebpfos_native_set.def
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].label,plugin-build
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv.length,21
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[0],clang++-18
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[2],-std=c++17
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[4],-funwind-tables
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[11],-std=c++17
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[12],-fPIC
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[13],-shared
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[14],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[15],/tmp/p-native-call-declarations-20261013/source/tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[16],-o
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[17],/tmp/p-native-call-declarations-20261013/candidate-types.so
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[18],-l:libbpf.so.1
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[19],-lelf
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].argv[20],-lz
+p-native-call-declarations-20261013/build-commands.json.gz,0,json,[2].rc,1
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].arm,fixed-baseline
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv.length,21
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[2],-std=c++17
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[4],-funwind-tables
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[11],-std=c++17
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[12],-fPIC
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[13],-shared
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[14],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[15],/tmp/p-native-call-declarations-20261013/baseline-source/tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[16],-o
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[17],/tmp/p-native-call-declarations-20261013/fixed-baseline-types.so
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[18],-l:libbpf.so.1
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[19],-lelf
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].argv[20],-lz
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].arm,fixed-candidate
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv.length,21
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[0],clang++-18
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[1],-I/usr/lib/llvm-18/include
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[2],-std=c++17
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[3],-fno-exceptions
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[4],-funwind-tables
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[5],-D_GNU_SOURCE
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[7],-D__STDC_FORMAT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[8],-D__STDC_LIMIT_MACROS
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[9],-L/usr/lib/llvm-18/lib
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[10],-lLLVM-18
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[11],-std=c++17
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[12],-fPIC
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[13],-shared
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[14],-I/tmp/p-native-call-declarations-20261013/include
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[15],/tmp/p-native-call-declarations-20261013/source/tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[16],-o
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[17],/tmp/p-native-call-declarations-20261013/fixed-candidate-types.so
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[18],-l:libbpf.so.1
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[19],-lelf
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].argv[20],-lz
+p-native-call-declarations-20261013/boolean-fixed-build-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/boolean-before.log.gz,1,observation,text,LLVM ERROR: BTF and LLVM pointer storage sizes differ
+p-native-call-declarations-20261013/boolean-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/p-native-call-declarations-20261013/baseline-types.so -passes=ebpfos-native-set,verify /tmp/p-native-call-declarations-20261013/boolean-before/source.bc -o /tmp/p-native-call-declarations-20261013/boolean-before/import.bc"
+p-native-call-declarations-20261013/boolean-before.log.gz,4,field,load-pass-plugin,/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/boolean-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+p-native-call-declarations-20261013/boolean-before.log.gz,15,observation,text,"#10 0x0000782bac0b610e (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-call-declarations-20261013/boolean-before.log.gz,16,observation,text,"#11 0x0000782bac0b5e64 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-call-declarations-20261013/controls.log.gz,1,observation,text,ordinary PASS
+p-native-call-declarations-20261013/controls.log.gz,2,observation,text,spelling PASS
+p-native-call-declarations-20261013/controls.log.gz,3,observation,text,encoded PASS
+p-native-call-declarations-20261013/controls.log.gz,4,observation,text,notrace PASS
+p-native-call-declarations-20261013/controls.log.gz,5,observation,text,not-declared PASS
+p-native-call-declarations-20261013/controls.log.gz,6,observation,text,return-value PASS
+p-native-call-declarations-20261013/controls.log.gz,7,observation,text,argument PASS
+p-native-call-declarations-20261013/controls.log.gz,8,observation,text,existing PASS
+p-native-call-declarations-20261013/controls.log.gz,9,observation,text,conflict PASS
+p-native-call-declarations-20261013/controls.log.gz,10,observation,text,unregistered PASS
+p-native-call-declarations-20261013/controls.log.gz,11,observation,text,no-call PASS
+p-native-call-declarations-20261013/controls.log.gz,12,observation,text,set-DF PASS
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,.length,16
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].label,canonical-before-units
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv.length,5
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv[0],/tmp/p-native-segment-callers-20261013/wk-tools/units
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv[1],--input
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv[2],/tmp/p-native-call-declarations-20261013/canonical-before.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv[3],--out
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].argv[4],/tmp/p-native-call-declarations-20261013/canonical-before
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].label,canonical-before-0-idioms
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv.length,9
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[6],/tmp/p-native-call-declarations-20261013/canonical-before/0.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[7],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].argv[8],/tmp/p-native-call-declarations-20261013/canonical-before/0/idioms.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].label,canonical-before-0-assembly
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv.length,7
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[4],/tmp/p-native-call-declarations-20261013/canonical-before/0/idioms.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[5],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].argv[6],/tmp/p-native-call-declarations-20261013/canonical-before/0/assembly.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[2].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].label,canonical-before-0-optimize
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv.length,11
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[8],/tmp/p-native-call-declarations-20261013/canonical-before/0/assembly.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[9],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].argv[10],/tmp/p-native-call-declarations-20261013/canonical-before/0/optimize.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[3].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].label,canonical-before-0-memory-lowering
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv.length,6
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[2],-passes=p-x86-memory-lower
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[3],/tmp/p-native-call-declarations-20261013/canonical-before/0/optimize.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[4],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].argv[5],/tmp/p-native-call-declarations-20261013/canonical-before/0/memory-lowering.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[4].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].label,canonical-before-0-refine
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv.length,13
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[10],/tmp/p-native-call-declarations-20261013/canonical-before/0/memory-lowering.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[11],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].argv[12],/tmp/p-native-call-declarations-20261013/canonical-before/0/refine.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[5].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].label,canonical-before-0-types
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv.length,11
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/fixed-baseline-types.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[8],/tmp/p-native-call-declarations-20261013/canonical-before/0/refine.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[9],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].argv[10],/tmp/p-native-call-declarations-20261013/canonical-before/0/types.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[6].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].label,canonical-before-0-assembly-requirements
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv.length,6
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[3],/tmp/p-native-call-declarations-20261013/canonical-before/0/types.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[4],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].argv[5],/tmp/p-native-call-declarations-20261013/canonical-before/0/assembly-requirements.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[7].rc,1
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].label,canonical-after-units
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv.length,5
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv[0],/tmp/p-native-segment-callers-20261013/wk-tools/units
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv[1],--input
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv[2],/tmp/p-native-call-declarations-20261013/canonical-after.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv[3],--out
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].argv[4],/tmp/p-native-call-declarations-20261013/canonical-after
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[8].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].label,canonical-after-0-idioms
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv.length,9
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[6],/tmp/p-native-call-declarations-20261013/canonical-after/0.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[7],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].argv[8],/tmp/p-native-call-declarations-20261013/canonical-after/0/idioms.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[9].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].label,canonical-after-0-assembly
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv.length,7
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[4],/tmp/p-native-call-declarations-20261013/canonical-after/0/idioms.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[5],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].argv[6],/tmp/p-native-call-declarations-20261013/canonical-after/0/assembly.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[10].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].label,canonical-after-0-optimize
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv.length,11
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[8],/tmp/p-native-call-declarations-20261013/canonical-after/0/assembly.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[9],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].argv[10],/tmp/p-native-call-declarations-20261013/canonical-after/0/optimize.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[11].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].label,canonical-after-0-memory-lowering
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv.length,6
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[2],-passes=p-x86-memory-lower
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[3],/tmp/p-native-call-declarations-20261013/canonical-after/0/optimize.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[4],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].argv[5],/tmp/p-native-call-declarations-20261013/canonical-after/0/memory-lowering.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[12].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].label,canonical-after-0-refine
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv.length,13
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[10],/tmp/p-native-call-declarations-20261013/canonical-after/0/memory-lowering.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[11],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].argv[12],/tmp/p-native-call-declarations-20261013/canonical-after/0/refine.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[13].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].label,canonical-after-0-types
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv.length,11
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/fixed-candidate-types.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[8],/tmp/p-native-call-declarations-20261013/canonical-after/0/refine.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[9],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].argv[10],/tmp/p-native-call-declarations-20261013/canonical-after/0/types.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[14].rc,0
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].label,canonical-after-0-assembly-requirements
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv.length,6
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[0],opt-18
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[3],/tmp/p-native-call-declarations-20261013/canonical-after/0/types.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[4],-o
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].argv[5],/tmp/p-native-call-declarations-20261013/canonical-after/0/assembly-requirements.bc
+p-native-call-declarations-20261013/canonical-compile-commands.json.gz,0,json,[15].rc,1
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].arm,before
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].direct_native_calls,0
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].inline_calls,2
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].lines.length,2
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].lines[0],"  %18 = tail call i64 asm sideeffect ""call preempt_schedule_thunk"", ""={rsp},{rsp},~{dirflag},~{fpsr},~{flags}""(i64 %17) #6, !dbg !8889, !srcloc !8894, !ebpfos.asm.mc-refusal !8895"
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].lines[1],"  %33 = tail call i64 asm sideeffect ""call preempt_schedule_thunk"", ""={rsp},{rsp},~{dirflag},~{fpsr},~{flags}""(i64 %32) #6, !dbg !8939, !srcloc !8941, !ebpfos.asm.mc-refusal !8895"
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[0].prototype.length,0
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].arm,after
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].direct_native_calls,2
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].inline_calls,0
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].lines.length,2
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].lines[0],"  tail call void @preempt_schedule_thunk() #6, !dbg !8889"
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].lines[1],"  tail call void @preempt_schedule_thunk() #6, !dbg !8937"
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].prototype.length,1
+p-native-call-declarations-20261013/call-sites.json.gz,0,json,[1].prototype[0],"declare !dbg !35722 !ebpfos.native.entry !35723 void @preempt_schedule_thunk() local_unnamed_addr section "".ksyms"""
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[0].arm,canonical-before
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[0].function,do_arch_prctl_64
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[0].stage,assembly-requirements
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[0].rc,1
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+"
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[1].arm,canonical-after
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[1].function,do_arch_prctl_64
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[1].stage,assembly-requirements
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[1].rc,1
+p-native-call-declarations-20261013/canonical-compile-results.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,rows,42
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns.length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns[0],kind
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns[1],name
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns[2],before
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns[3],after
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,columns[4],detail
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,malformed_rows,0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,header_recognized,true
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,preface.length,0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,schema_known,true
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,schema_source,named header
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.priority,3
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.regressions,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.regression,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.control,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.declaration control,15
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.scoped source calls,2
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.actual prototype,2
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.source-profile compile,2
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.canonical compile,2
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.result,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.image,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.publication trap,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.control setup,1
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,counts.kind.identity,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,outcomes.length,0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows.length,42
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0][0],priority
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0][1],do_arch_prctl_64
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0][3],841
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[0][4],assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1][0],priority
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1][1],preempt_schedule_notrace_thunk
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1][3],841
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[1][4],dependency not compiled
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2][0],priority
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2][1],preempt_schedule_thunk
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2][3],841
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[2][4],dependency not compiled
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3][0],regressions
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3][1],P-owned WK admission losses
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3][3],0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[3][4],WK 140427Z completed run; current image registration causes canonical preparation failure separately
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4][0],regression
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4][1],canonical native preparation
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4][2],SIGABRT unsupported source scalar result
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4][3],prepared
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[4][4],"C _Bool source debug/BTF objects have eight bits, LLVM register return one bit; exact boolean encodings required"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5][0],control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5][1],boolean width
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5][2],expected baseline refusal
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5][3],candidate exact frame import
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[5][4],"one generic C family control, no native Linux entry test/execution"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6][0],control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6][1],source-encoding
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6][3],refused
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[6][4],original frame remains executable and complete graph/type/checksum comparison stays required
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7][0],control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7][1],source-width
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7][3],refused
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[7][4],original frame remains executable and complete graph/type/checksum comparison stays required
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8][0],control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8][1],checksum
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8][3],refused
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[8][4],original frame remains executable and complete graph/type/checksum comparison stays required
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9][0],control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9][1],comparison
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9][3],refused
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[9][4],original frame remains executable and complete graph/type/checksum comparison stays required
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10][1],ordinary
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[10][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11][1],spelling
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[11][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12][1],encoded
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[12][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13][1],notrace
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[13][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14][1],not-declared
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[14][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15][1],return-value
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[15][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16][1],argument
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[16][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17][1],existing
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[17][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18][1],conflict
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[18][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19][1],unregistered
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[19][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20][1],no-call
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[20][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21][1],set-DF
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[21][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22][1],wrong-register
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[22][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23][1],stack-from-argument
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[23][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24][0],declaration control
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24][1],narrow-stack
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24][3],PASS
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[24][4],"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25][0],scoped source calls
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25][1],before
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25][3],0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[25][4],bound preempt_schedule_thunk void() calls; 2 inline preemption calls remain
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26][0],actual prototype
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26][1],before
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26][3],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[26][4],"image FUNC_PROTO void(), zero args; no generated return/stack value"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27][0],scoped source calls
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27][1],after
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27][3],2
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[27][4],bound preempt_schedule_thunk void() calls; 0 inline preemption calls remain
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28][0],actual prototype
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28][1],after
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28][3],"declare !dbg !35722 !ebpfos.native.entry !35723 void @preempt_schedule_thunk() local_unnamed_addr section "".ksyms"""
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[28][4],"image FUNC_PROTO void(), zero args; no generated return/stack value"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29][0],source-profile compile
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29][1],before do_arch_prctl_64
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29][3],assembly-requirements
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[29][4],rc=1; embly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2148048633
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30][0],source-profile compile
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30][1],after do_arch_prctl_64
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30][3],assembly-requirements
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[30][4],rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 at line 2148048633
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31][0],canonical compile
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31][1],canonical-before do_arch_prctl_64
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31][3],assembly-requirements
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[31][4],rc=1; uires side effects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32][0],canonical compile
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32][1],canonical-after do_arch_prctl_64
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32][3],assembly-requirements
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[32][4],rc=1; uires side effects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33][0],result
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33][1],newly admitted
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33][2],0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33][3],0
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[33][4],no source body emits in this step; no guest or full batch started
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34][0],image
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34][1],native registry
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34][2],207 declared / 150 registered / 57 unavailable
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34][3],unchanged 278cb70f36ce
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[34][4],.build/p-native-core-boundaries-20261013/image; WK handoff unchanged
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35][0],publication trap
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35][1],f90f92f86d41b5489739bd2fb9ae2a09215c2961
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35][2],hook present
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35][3],new header absent
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[35][4],"{""commit"": ""f90f92f86d41b5489739bd2fb9ae2a09215c2961"", ""hooks"": [""#include \""native_set/call_declarations.h\"""", ""    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);"", ""    if(assemblyDeclarations) outs()<<\""{\\\""native_assembly_declarations\\\"":\""<<assemblyDeclarations<<\""}\\n\"";""], ""missing_header_diagnostic"": ""fatal: path 'tools/componentizer/native_set/call_declarations.h' exists on disk, but not in 'f90f92f86'\n"", ""new_header_in_commit"": false, ""recovery"": ""preserve committed shared file, publish verified header and tests; no reset or rollback""}"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36][0],control setup
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36][1],small raw BTF
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36][2],pointer storage mismatch
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36][3],ELF BTF matches
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[36][4],pahole -J embeds the same source BTF in its actual 64-bit object; no product layout check changed
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37][0],identity
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37][1],frozen source
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37][3],f90f92f86d41b5489739bd2fb9ae2a09215c2961
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[37][4],"both declaration arms retain V fixed instruction reader changes, same kernel/BTF/recipe; original old canonical failure retained"
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38][0],identity
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38][1],baseline-types.so
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38][3],575b4b6770d30e66844cd714e72f4324cebdf3b4d3ba778dbb09595b13139d04
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[38][4],candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39][0],identity
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39][1],candidate-types.so
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39][3],9fc0eade52fcc03500239da6e1ae871b5486545369f09fccd039ef9bcdcd8cd4
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[39][4],candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40][0],identity
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40][1],fixed-baseline-types.so
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40][3],3b560cd8ed65c88277cb8ac996be3788f8e9be18a604f0b1194173cd411d29fd
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[40][4],candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41].length,5
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41][0],identity
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41][1],fixed-candidate-types.so
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41][2],
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41][3],5a0f569ec2845f25ce2145930b401aeff7986416df6a73dbd00376e8ac8570e6
+p-native-call-declarations-20261013/key-data.csv.gz,0,json,small_rows[41][4],candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+p-native-call-declarations-20261013/after-0-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,call_parameters,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,field_accesses,4
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,pointer_values,4
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-call-declarations-20261013/after-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-call-declarations-20261013/identity.json.gz,0,json,shared_source_commit,f90f92f86d41b5489739bd2fb9ae2a09215c2961
+p-native-call-declarations-20261013/identity.json.gz,0,json,compiler_scope,"same frozen committed source in both arms, differing only in call-declaration hook/header use"
+p-native-call-declarations-20261013/identity.json.gz,0,json,kernel_image,/workspaces/repository/.build/p-native-core-boundaries-20261013/image
+p-native-call-declarations-20261013/identity.json.gz,0,json,kernel_image_sha256,278cb70f36cebcbe09047cbe9c0b66d00e0bf321fb31d955d7826c1d57c65fee
+p-native-call-declarations-20261013/identity.json.gz,0,json,recipe,wk-20261013T140427Z
+p-native-call-declarations-20261013/identity.json.gz,0,json,tools_sha256./tmp/p-native-call-declarations-20261013/baseline-types.so,575b4b6770d30e66844cd714e72f4324cebdf3b4d3ba778dbb09595b13139d04
+p-native-call-declarations-20261013/identity.json.gz,0,json,tools_sha256./tmp/p-native-call-declarations-20261013/candidate-types.so,9fc0eade52fcc03500239da6e1ae871b5486545369f09fccd039ef9bcdcd8cd4
+p-native-call-declarations-20261013/identity.json.gz,0,json,host_only,true
+p-native-call-declarations-20261013/identity.json.gz,0,json,new_guest,false
+p-native-call-declarations-20261013/identity.json.gz,0,json,canonical_inputs,read in place
+p-native-call-declarations-20261013/before-0-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,call_parameters,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,field_accesses,4
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,pointer_values,4
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-call-declarations-20261013/before-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].arm,before
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv.length,9
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[0],python3
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[1],/workspaces/repository/tools/componentizer/native_set/test_boolean_frames.py
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[2],--plugin
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[4],--work
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[5],/tmp/p-native-call-declarations-20261013/boolean-before
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[6],--pahole
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[7],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].argv[8],--expect-width-refusal
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].arm,after
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv.length,8
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[0],python3
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[1],/workspaces/repository/tools/componentizer/native_set/test_boolean_frames.py
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[2],--plugin
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-call-declarations-20261013/fixed-candidate-types.so
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[4],--work
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-call-declarations-20261013/boolean-after
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[6],--pahole
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].argv[7],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-call-declarations-20261013/boolean-final-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[0].arm,before
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[0].function,do_arch_prctl_64
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[0].stage,assembly-requirements
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[0].rc,1
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2148048633
+"
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[1].arm,after
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[1].function,do_arch_prctl_64
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[1].stage,assembly-requirements
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[1].rc,1
+p-native-call-declarations-20261013/scoped-compile-results.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 at line 2148048633
+"
+p-native-call-declarations-20261013/publication.json.gz,0,json,parent,033a1162960cca44b7d8833de153cfb4eb8846aa
+p-native-call-declarations-20261013/publication.json.gz,0,json,commit,7903ca075a732a47aa164f585540b74d59f110b0
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs.length,10
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[0],tools/componentizer/native_set/call_declarations.h
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[1],tools/componentizer/native_set/test_call_declarations.cpp
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[2],tools/componentizer/native_set/test_boolean_frames.py
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[3],tools/componentizer/btf_type_pass.cpp
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[4],experiments/p-asm-files/STATUS.md
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[5],experiments/p-asm-files/native-call-declarations-20261013.md
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[6],experiments/p-asm-files/native-call-declarations-20261013.csv
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[7],docs/lessons/btf-integer-encoding.md
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[8],docs/lessons/raw-btf-pointer-width-inference.md
+p-native-call-declarations-20261013/publication.json.gz,0,json,pathspecs[9],docs/lessons/shared-checkout-commits.md
+p-native-call-declarations-20261013/publication.json.gz,0,json,foreign_index_and_shared_hunks_preserved,true
+p-native-call-declarations-20261013/before-0-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+p-native-call-declarations-20261013/before-0-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,5,observation,text,LLVM ERROR: native inline __preempt_count_dec_and_test: unsupported source scalar result
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,8,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/p-native-call-declarations-20261013/baseline-types.so -passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify /tmp/p-native-call-declarations-20261013/canonical.bc -o /tmp/p-native-call-declarations-20261013/canonical-before.bc"
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,8,field,load-pass-plugin,/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,8,field,passes,"ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,18,observation,text,"#9 0x000077936d19657f (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,19,observation,text,"#10 0x000077936d191294 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-call-declarations-20261013/canonical-before-binding.log.gz,20,observation,text,"#11 0x000077936d190e64 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-call-declarations-20261013/final-controls.log.gz,1,observation,text,ordinary PASS
+p-native-call-declarations-20261013/final-controls.log.gz,2,observation,text,spelling PASS
+p-native-call-declarations-20261013/final-controls.log.gz,3,observation,text,encoded PASS
+p-native-call-declarations-20261013/final-controls.log.gz,4,observation,text,notrace PASS
+p-native-call-declarations-20261013/final-controls.log.gz,5,observation,text,not-declared PASS
+p-native-call-declarations-20261013/final-controls.log.gz,6,observation,text,return-value PASS
+p-native-call-declarations-20261013/final-controls.log.gz,7,observation,text,argument PASS
+p-native-call-declarations-20261013/final-controls.log.gz,8,observation,text,existing PASS
+p-native-call-declarations-20261013/final-controls.log.gz,9,observation,text,conflict PASS
+p-native-call-declarations-20261013/final-controls.log.gz,10,observation,text,unregistered PASS
+p-native-call-declarations-20261013/final-controls.log.gz,11,observation,text,no-call PASS
+p-native-call-declarations-20261013/final-controls.log.gz,12,observation,text,set-DF PASS
+p-native-call-declarations-20261013/final-controls.log.gz,13,observation,text,wrong-register PASS
+p-native-call-declarations-20261013/final-controls.log.gz,14,observation,text,stack-from-argument PASS
+p-native-call-declarations-20261013/final-controls.log.gz,15,observation,text,narrow-stack PASS
+p-native-call-declarations-20261013/ranking.json.gz,0,json,run,wk-20261013T140427Z
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox.length,3
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[0].callee,do_arch_prctl_64
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[0].functions,841
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[0].state,not compiled
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[0].cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[0].owner,P
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[1].callee,preempt_schedule_notrace_thunk
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[1].functions,841
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[1].state,not_checked
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[1].cause,dependency not compiled
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[1].owner,V
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[2].callee,preempt_schedule_thunk
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[2].functions,841
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[2].state,not_checked
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[2].cause,dependency not compiled
+p-native-call-declarations-20261013/ranking.json.gz,0,json,busybox[2].owner,V
+p-native-call-declarations-20261013/ranking.json.gz,0,json,p_losses.length,0
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].arm,before
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv.length,6
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[0],opt-18
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-call-declarations-20261013/scope.bc
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[4],-o
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].argv[5],/tmp/p-native-call-declarations-20261013/before.bc
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].arm,after
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv.length,6
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/candidate-types.so
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-call-declarations-20261013/scope.bc
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[4],-o
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-call-declarations-20261013/after.bc
+p-native-call-declarations-20261013/binding-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,.length,2
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].arm,canonical-before
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv.length,6
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[0],opt-18
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/fixed-baseline-types.so
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-call-declarations-20261013/canonical.bc
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[4],-o
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].argv[5],/tmp/p-native-call-declarations-20261013/canonical-before.bc
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].arm,canonical-after
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv.length,6
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/fixed-candidate-types.so
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-call-declarations-20261013/canonical.bc
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[4],-o
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-call-declarations-20261013/canonical-after.bc
+p-native-call-declarations-20261013/boolean-fixed-canonical-binding-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,commit,f90f92f86d41b5489739bd2fb9ae2a09215c2961
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,hooks.length,3
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,hooks[0],"#include ""native_set/call_declarations.h"""
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,hooks[1],"    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);"
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,hooks[2],"    if(assemblyDeclarations) outs()<<""{\""native_assembly_declarations\"":""<<assemblyDeclarations<<""}\n"";"
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,new_header_in_commit,false
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,missing_header_diagnostic,"fatal: path 'tools/componentizer/native_set/call_declarations.h' exists on disk, but not in 'f90f92f86'
+"
+p-native-call-declarations-20261013/publication-gap.json.gz,0,json,recovery,"preserve committed shared file, publish verified header and tests; no reset or rollback"
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,call_parameters,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,field_accesses,4
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,pointer_values,4
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-call-declarations-20261013/canonical-after-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv.length,8
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[0],python3
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[1],/workspaces/repository/tools/componentizer/native_set/test_boolean_frames.py
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[2],--plugin
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[3],/tmp/p-native-call-declarations-20261013/fixed-candidate-types.so
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[4],--work
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[5],/tmp/p-native-call-declarations-20261013/boolean-after
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[6],--pahole
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,argv[7],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-call-declarations-20261013/boolean-controls-command.json.gz,0,json,rc,1
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,call_parameters,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,field_accesses,4
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,pointer_values,4
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-call-declarations-20261013/canonical-before-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,.length,16
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].label,before-units
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv.length,5
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv[0],/tmp/p-native-segment-callers-20261013/wk-tools/units
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv[1],--input
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv[2],/tmp/p-native-call-declarations-20261013/before.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv[3],--out
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].argv[4],/tmp/p-native-call-declarations-20261013/before
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[0].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].label,before-0-idioms
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv.length,9
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[6],/tmp/p-native-call-declarations-20261013/before/0.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[7],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].argv[8],/tmp/p-native-call-declarations-20261013/before/0/idioms.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[1].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].label,before-0-assembly
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv.length,7
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[4],/tmp/p-native-call-declarations-20261013/before/0/idioms.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[5],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].argv[6],/tmp/p-native-call-declarations-20261013/before/0/assembly.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[2].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].label,before-0-optimize
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv.length,11
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[8],/tmp/p-native-call-declarations-20261013/before/0/assembly.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[9],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].argv[10],/tmp/p-native-call-declarations-20261013/before/0/optimize.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[3].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].label,before-0-memory-lowering
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv.length,6
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[2],-passes=p-x86-memory-lower
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[3],/tmp/p-native-call-declarations-20261013/before/0/optimize.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[4],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].argv[5],/tmp/p-native-call-declarations-20261013/before/0/memory-lowering.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[4].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].label,before-0-refine
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv.length,13
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[10],/tmp/p-native-call-declarations-20261013/before/0/memory-lowering.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[11],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].argv[12],/tmp/p-native-call-declarations-20261013/before/0/refine.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[5].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].label,before-0-types
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv.length,11
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/baseline-types.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[8],/tmp/p-native-call-declarations-20261013/before/0/refine.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[9],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].argv[10],/tmp/p-native-call-declarations-20261013/before/0/types.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[6].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].label,before-0-assembly-requirements
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv.length,6
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[3],/tmp/p-native-call-declarations-20261013/before/0/types.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[4],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].argv[5],/tmp/p-native-call-declarations-20261013/before/0/assembly-requirements.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[7].rc,1
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].label,after-units
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv.length,5
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv[0],/tmp/p-native-segment-callers-20261013/wk-tools/units
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv[1],--input
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv[2],/tmp/p-native-call-declarations-20261013/after.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv[3],--out
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].argv[4],/tmp/p-native-call-declarations-20261013/after
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[8].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].label,after-0-idioms
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv.length,9
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[6],/tmp/p-native-call-declarations-20261013/after/0.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[7],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].argv[8],/tmp/p-native-call-declarations-20261013/after/0/idioms.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[9].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].label,after-0-assembly
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv.length,7
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[4],/tmp/p-native-call-declarations-20261013/after/0/idioms.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[5],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].argv[6],/tmp/p-native-call-declarations-20261013/after/0/assembly.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[10].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].label,after-0-optimize
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv.length,11
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[8],/tmp/p-native-call-declarations-20261013/after/0/assembly.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[9],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].argv[10],/tmp/p-native-call-declarations-20261013/after/0/optimize.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[11].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].label,after-0-memory-lowering
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv.length,6
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[2],-passes=p-x86-memory-lower
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[3],/tmp/p-native-call-declarations-20261013/after/0/optimize.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[4],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].argv[5],/tmp/p-native-call-declarations-20261013/after/0/memory-lowering.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[12].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].label,after-0-refine
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv.length,13
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[10],/tmp/p-native-call-declarations-20261013/after/0/memory-lowering.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[11],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].argv[12],/tmp/p-native-call-declarations-20261013/after/0/refine.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[13].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].label,after-0-types
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv.length,11
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[1],-load-pass-plugin=/tmp/p-native-call-declarations-20261013/candidate-types.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[8],/tmp/p-native-call-declarations-20261013/after/0/refine.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[9],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].argv[10],/tmp/p-native-call-declarations-20261013/after/0/types.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[14].rc,0
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].label,after-0-assembly-requirements
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv.length,6
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[0],opt-18
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/assembly.so
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[3],/tmp/p-native-call-declarations-20261013/after/0/types.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[4],-o
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].argv[5],/tmp/p-native-call-declarations-20261013/after/0/assembly-requirements.bc
+p-native-call-declarations-20261013/scoped-compile-commands.json.gz,0,json,[15].rc,1
+p-native-call-declarations-20261013/canonical-before-0-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+p-native-call-declarations-20261013/canonical-before-0-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-call-declarations-20261013/boolean-before-final.log.gz,1,observation,text,boolean object/register width baseline refusal PASS
+p-native-call-declarations-20261013/canonical-after-0-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64
+p-native-call-declarations-20261013/canonical-after-0-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-call-declarations-20261013:artifact-counts,0,json,regular_files,87
+p-native-call-declarations-20261013:artifact-counts,0,json,member_bytes,21128658
+p-native-call-declarations-20261013:artifact-counts,0,json,extensions..gz,87

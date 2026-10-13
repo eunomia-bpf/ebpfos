@@ -1,0 +1,1156 @@
+member,line_in_preview,record,key,value
+proto-utf16-conversion-20261013-05/status-addition.txt.gz,1,observation,text,"[UTF16 conversion with partial output/CSV](../experiments/proto/utf16-conversion-verified-steps/README.md): utf16s_to_utf8s and actual utf32_to_utf8 callee cut completed/ignored input, width search and continuation stores. Exact four edges and required saved source values recorded for U; malformed high-surrogate peeks remain unconsumed and partial UTF8 bytes are preserved. Step/group admit at 804/867; 3,952 separate-native KVM comparisons preserve 255,416 reads, 122,008 writes and every pending output prefix, zero errors. WK 140427Z records 841 overlapping BusyBox paths; original gain zero. Limits/encoding unchanged, no new KOperation."
+proto-utf16-conversion-20261013-05/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/1.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/codegen-1.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-utf16-conversion-20261013-05/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-utf16-conversion-20261013-05/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-utf16-conversion-20261013-05/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/qemu.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/0.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/shape-0.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/reduced.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/0.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/stack-0.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,rows,7
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,columns.length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows.length,7
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[0].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[0][2],result
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[0][3],raw
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[1].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[1][0],inspection
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[1][1],scoped source/layout inspection
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[1][2],success; no KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[1][3],results/proto-utf16-conversion-inspect-20261013
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[2].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[2][1],C++ shape build
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[2][2],truncated layout lambda; no KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[2][3],results/proto-utf16-conversion-20261013-01
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[3].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[3][0],02
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[3][1],separate native and compiled KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[3][2],native passes; finite writer rejects unbounded map index at751 processed; no BPF execution
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[3][3],results/proto-utf16-conversion-20261013-02
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[4].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[4][0],03
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[4][1],separate native and compiled KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[4][2],native passes; relative expression retains same writer refusal; no BPF execution
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[4][3],results/proto-utf16-conversion-20261013-03
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[5].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[5][0],04
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[5][1],separate native and compiled KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[5][2],native passes; libbpf missing outlined store function info -ENOENT before verifier; no BPF execution
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[5][3],results/proto-utf16-conversion-20261013-04
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[6].length,4
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[6][0],05
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[6][1],separate native and compiled KVM
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[6][2],unsplit complexity rejection; both finite forms admit and all3952 comparisons match
+proto-utf16-conversion-20261013-05/published-attempts.csv.gz,0,json,small_rows[6][3],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-README.md.gz,11,observation,text,actual callee. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
+proto-utf16-conversion-20261013-05/published-README.md.gz,20,observation,text,"**Result.** Unsplit rejects its 8,193-jump sequence after 49,197 processed"
+proto-utf16-conversion-20261013-05/published-README.md.gz,25,observation,text,"multibyte characters, while the final result remains unpublished. Input/table"
+proto-utf16-conversion-20261013-05/published-README.md.gz,26,observation,text,bytes and output guards remain unchanged. Done and invalid phases leave all
+proto-utf16-conversion-20261013-05/published-README.md.gz,29,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-utf16-conversion-20261013-05/published-README.md.gz,53,observation,text,"| 1 | `utf16s_to_utf8s.bb.15` → `utf16s_to_utf8s.bb.2` | Store remaining input `%118`, next input `%119`, remaining output capacity `%120` and next output `%121` into header PHIs `%22`, `%21`, `%20`, `%19`. Both counts passed their positive checks. Resume the next completed-character iteration; do not repeat its predecessor's stores. |"
+proto-utf16-conversion-20261013-05/published-README.md.gz,77,observation,text,"units/pairs do not exercise that helper error. This is measured coverage, not"
+proto-utf16-conversion-20261013-05/published-README.md.gz,78,observation,text,an unexecuted error-path claim.
+proto-utf16-conversion-20261013-05/published-README.md.gz,86,observation,text,"`utf16s_to_utf8s.bb.16`. Status is pending 0, complete 1, invalid phase/null"
+proto-utf16-conversion-20261013-05/published-README.md.gz,115,observation,text,python3 experiments/proto/utf16-conversion-verified-steps/run.py --out results/<fresh-run>
+proto-utf16-conversion-20261013-05/published-README.md.gz,116,observation,text,python3 experiments/proto/utf16-conversion-verified-steps/extract.py --raw results/<fresh-run>
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,rows,1
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns.length,7
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[0],function
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[3],cause
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,counts.cause.verifier_limit: The sequence of # jumps is too complex.,1
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,outcomes.length,1
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,outcomes[0].function,utf16s_to_utf8s
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,outcomes[0].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows.length,1
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][0],utf16s_to_utf8s
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][2],841
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][3],verifier_limit: The sequence of # jumps is too complex.
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-utf16-conversion-20261013-05/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-utf16-conversion-20261013-05/published-confirmation.json.gz,0,json,commit,0cb3d5992d4c0df1a0436f10028b6da6e3c2de28
+proto-utf16-conversion-20261013-05/published-confirmation.json.gz,0,json,origin_main_contains_commit,true
+proto-utf16-conversion-20261013-05/published-confirmation.json.gz,0,json,prototype_clean,true
+proto-utf16-conversion-20261013-05/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-utf16-conversion-20261013-05/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/native-ir.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/native-ir.log.gz,223,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,rows,1976
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns.length,23
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[0],id
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[2],endian
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[3],inlen
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[4],maxout
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[5],units
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[6],null_input
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[7],null_output
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[8],result
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[9],reads
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[10],writes
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[11],input_consumed
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[12],characters
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[13],low_ignored
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[14],invalid_high
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[15],pair_peeks
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[16],pairs
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[17],phase1
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[18],phase2
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[19],phase3
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[20],phase4
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[21],reason
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,columns[22],raw
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.kind.0,936
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.kind.1,208
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.kind.2,64
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.kind.3,768
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.0,736
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.1,256
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.2,96
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.4,200
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.3,136
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.7,12
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.6,12
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.14,12
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.12,36
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.15,32
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.21,24
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.18,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.13,12
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.11,12
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.16,120
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.17,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.34,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.32,24
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.51,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.48,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.33,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.31,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.5,24
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.65,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.64,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.130,16
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.128,24
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.195,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.192,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.126,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.257,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.256,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.514,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.512,24
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.771,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.768,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.513,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.511,8
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.result.85,16
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.guard,448
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.capacity_end,400
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.input_end,416
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.nul,192
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.output_overflow,288
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.incomplete_pair,152
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,counts.reason.ignored_input_end,80
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.length,1976
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.guard,448
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.capacity_end,400
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.input_end,416
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.nul,192
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.output_overflow,288
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.incomplete_pair,152
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,outcomes.counts.reason.ignored_input_end,80
+proto-utf16-conversion-20261013-05/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-utf16-conversion-20261013-05/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/traced.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-utf16-conversion-20261013-05/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-utf16-conversion-20261013-05/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native.o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/control""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/control-build.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/control-build.log.gz,1,field,std,"c++17"","
+proto-utf16-conversion-20261013-05/published-analysis.md.gz,11,observation,text,of a multibyte character; final length remains unpublished. Done and invalid
+proto-utf16-conversion-20261013-05/published-analysis.md.gz,16,observation,text,processed instructions and 740 states. Step/group admit after 804/867 instructions
+proto-utf16-conversion-20261013-05/published-analysis.md.gz,47,observation,text,uses an unbounded offset. Attempt `-03/` rewrites the relative expression but
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,rows,3953
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns.length,21
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[3],column_4
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[4],column_5
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[5],column_6
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[6],column_7
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[7],column_8
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[8],column_9
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[9],column_10
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[10],column_11
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[11],column_12
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[12],column_13
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[13],column_14
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[14],column_15
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[15],column_16
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[16],column_17
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[17],column_18
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[18],column_19
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[19],column_20
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,columns[20],column_21
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/published-cases.csv.gz,0,json,small_rows.length,0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,rows,4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns.length,23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][1],-7
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][7],4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][9],49197
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][11],740
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][12],740
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][21],The sequence of 8193 jumps is too complex.
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][2],549
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][3],3088
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][4],200800
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][5],544
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][6],62
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][7],4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][8],4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][9],804
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][11],46
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][12],46
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][15],1976
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][16],127708
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][17],61004
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][18],80160
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][19],1027
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][2],612
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][3],3373
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][4],200800
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][5],544
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][6],62
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][7],4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][8],4
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][9],867
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][11],54
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][12],54
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][15],1976
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][16],127708
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][17],61004
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][18],4580
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][19],64
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-utf16-conversion-20261013-05/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/ir-16.log.gz,278,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-utf16-conversion-20261013-05/ir-16.log.gz,866,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1034,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1035,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1039,observation,text,"!7 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1045,observation,text,"!13 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1897af581d3ab839fb7ff9ae760f3c7e"")"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1067,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-utf16-conversion-20261013-05/ir-16.log.gz,1080,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-utf16-conversion-20261013-05/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/1.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/shape-1.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/compiled-host-guest.json.gz,0,json,returncode,0
+proto-utf16-conversion-20261013-05/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-utf16-conversion-20261013-05/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/ir-1.log.gz,278,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-utf16-conversion-20261013-05/ir-1.log.gz,866,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-utf16-conversion-20261013-05/ir-1.log.gz,907,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,908,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,912,observation,text,"!7 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,918,observation,text,"!13 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1897af581d3ab839fb7ff9ae760f3c7e"")"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,940,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-utf16-conversion-20261013-05/ir-1.log.gz,953,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-utf16-conversion-20261013-05/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/16.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/stack-16.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/compiler.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv.length,16
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[3],host
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[4],-smp
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[5],4
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[6],-m
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[7],1024
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/compiled-guest/initramfs.gz
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[12],-append
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-utf16-conversion-20261013-05/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-utf16-conversion-20261013-05/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/reader.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/reader-build.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/lesson-additions.json.gz,0,json,docs/lessons/px2-guarded-count-range-lost-before-loop.md,"
+## UTF16 output-writer recurrence, 2026-10-13
+
+The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+repeats the checked-operand loss in its private byte writer. Attempt `-02/`
+rejects after 751 processed instructions: the guard narrows the offset relative
+to the output start while the map addition uses an offset relative to the input
+base, whose minimum remains unbounded. Rewriting the relative expression in
+`-03/` preserves the same refusal after Clang arithmetic folding. Outlining
+the byte store behind its relative-index argument makes the checked scalar the
+actual store index, with all original extent/width checks retained. After the
+separate function-info repair, `-05/` admits the unchanged four-cut source forms
+and matches 3,952 separate-native KVM comparisons, 255,416 reads and 122,008 byte
+writes. Raw `results/proto-utf16-conversion-20261013-02/` through `-05/` and the
+[attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+retain both writer refusals and the final result. This changes only private
+fixture proof correspondence, not Linux conversion, saved-state encoding or
+live buffer authority.
+"
+proto-utf16-conversion-20261013-05/lesson-additions.json.gz,0,json,docs/lessons/unnamed-btf-function-parameters.md,"
+## Outlined fixture-store recurrence, 2026-10-13
+
+The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+adds an ordinary C outlined byte store to keep a checked relative index in its
+map address. Its debug cleanup preserved readers and writers but omitted the
+new `write_byte` function, stripping its existing C function description. In
+`results/proto-utf16-conversion-20261013-04/`, native passes; libbpf returns
+`-ENOENT` while relocating both objects with `missing .BTF.ext function info`.
+Verifier logs are empty and no BPF entry executes. Preserving that C helper's
+original description in `-05/` completes both loads and all 3,952 comparisons
+against separate native KVM. No BTF is dropped or fabricated, and source loop
+cuts/encoding remain unchanged. The [attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+keeps the relocation failure distinct from the preceding private-writer
+verifier refusals and the final named global checks.
+"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/ir-0.log.gz,205,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !180"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,428,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,434,observation,text,"switch i64 %134, label %invalid ["
+proto-utf16-conversion-20261013-05/ir-0.log.gz,463,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,464,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,468,observation,text,"!7 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""bbc9b446998d4eb64e91e7e0a19d6212"")"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,474,observation,text,"!13 = !DIFile(filename: ""results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1897af581d3ab839fb7ff9ae760f3c7e"")"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,496,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-utf16-conversion-20261013-05/ir-0.log.gz,509,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-utf16-conversion-20261013-05/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/traced.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/traced-shape.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/0.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/codegen-0.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-utf16-conversion-20261013-05/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-utf16-conversion-20261013-05/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv.length,28
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[3],803428
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[7],240s
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[11],0
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[15],host
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[17],4
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[18],-m
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[19],1024
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native-guest/initramfs.gz
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[24],-append
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-utf16-conversion-20261013-05/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[3],803428
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/compiled-guest/initramfs.gz
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-utf16-conversion-20261013-05/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-utf16-conversion-20261013-05/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/native-codegen.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-utf16-conversion-20261013-05/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,function,utf16s_to_utf8s
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-utf16-conversion-20261013-05/context.json.gz,0,json,scope,UTF16 conversion preserves surrogate handling output capacity and ordered byte stores; private source objects; no new operation or full batch
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,commit,0cb3d5992d4c0df1a0436f10028b6da6e3c2de28
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,previous,f821aac83d1eff805c568d573f755e9960e0ad4b
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths.length,20
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[0],experiments/proto/utf16-conversion-verified-steps/README.md
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[1],experiments/proto/utf16-conversion-verified-steps/analysis.md
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[2],experiments/proto/utf16-conversion-verified-steps/attempts.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[3],experiments/proto/utf16-conversion-verified-steps/boundaries.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[4],experiments/proto/utf16-conversion-verified-steps/cases.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[5],experiments/proto/utf16-conversion-verified-steps/cases.h
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[6],experiments/proto/utf16-conversion-verified-steps/control.cpp
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[7],experiments/proto/utf16-conversion-verified-steps/coverage.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[8],experiments/proto/utf16-conversion-verified-steps/extract.py
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[9],experiments/proto/utf16-conversion-verified-steps/fixture.h
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[10],experiments/proto/utf16-conversion-verified-steps/measurements.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[11],experiments/proto/utf16-conversion-verified-steps/native-edges.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[12],experiments/proto/utf16-conversion-verified-steps/native.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[13],experiments/proto/utf16-conversion-verified-steps/priority.csv
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[14],experiments/proto/utf16-conversion-verified-steps/reader.bpf.c
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[15],experiments/proto/utf16-conversion-verified-steps/run.py
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[16],experiments/proto/utf16-conversion-verified-steps/shape.cpp
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[17],docs/implementation.md
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[18],docs/lessons/px2-guarded-count-range-lost-before-loop.md
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,paths[19],docs/lessons/unnamed-btf-function-parameters.md
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,foreign_staged_preserved.length,0
+proto-utf16-conversion-20261013-05/publication.json.gz,0,json,output,"[main 0cb3d5992] proto: preserve UTF16 input progress and partial output across cuts
+ 20 files changed, 8627 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/README.md
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/analysis.md
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/attempts.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/boundaries.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/cases.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/cases.h
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/control.cpp
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/coverage.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/extract.py
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/fixture.h
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/measurements.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/native-edges.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/native.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/priority.csv
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/reader.bpf.c
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/run.py
+ create mode 100644 experiments/proto/utf16-conversion-verified-steps/shape.cpp
+"
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv.length,16
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[2],-cpu
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[3],host
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[4],-smp
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[5],4
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[6],-m
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[7],1024
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[8],-kernel
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[10],-initrd
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native-guest/initramfs.gz
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[12],-append
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[14],-nographic
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-utf16-conversion-20261013-05/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-utf16-conversion-20261013-05/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/members"", ""--entry"", ""utf16s_to_utf8s"", ""--out"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source-graph.tsv""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/source-extraction.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source.bc"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/combined.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/reader-link.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/source-ir.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/source-ir.log.gz,223,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-utf16-conversion-20261013-05/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/shape-build.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/shape-build.log.gz,1,field,std,"c++17"","
+proto-utf16-conversion-20261013-05/shape-build.log.gz,1,field,std,"c++17"","
+proto-utf16-conversion-20261013-05/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/shape.cpp:3:
+proto-utf16-conversion-20261013-05/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/sources/utf16-conversion-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-utf16-conversion-20261013-05/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/16.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/codegen-16.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-utf16-conversion-20261013-05/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-utf16-conversion-20261013-05/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-utf16-conversion-20261013-05/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-utf16-conversion-20261013-05/native-serial.log.gz,2376,observation,text,PROTO_RESULTS_END
+proto-utf16-conversion-20261013-05/native-host-guest.json.gz,0,json,returncode,0
+proto-utf16-conversion-20261013-05/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-utf16-conversion-20261013-05/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-utf16-conversion-20261013-05/compiled-serial.log.gz,4398,observation,text,PROTO_RESULTS_END
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,rows,14
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns.length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[0],category
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[1],cases
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[2],reads
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[3],writes
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[4],backedges
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,columns[5],raw
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.guard,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.nul,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.output_overflow,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.incomplete_pair,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.ignored_low,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.invalid_high,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.valid_pair,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.continuation_cut,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.big_endian,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.default_endian,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.null_argument,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.257_units,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.large_input_count,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,counts.category.large_output_count,1
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows.length,14
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][0],guard
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][1],448
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][2],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][3],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][4],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[0][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][0],nul
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][1],192
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][2],612
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][3],184
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][4],320
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[1][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][0],output_overflow
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][1],288
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][2],2544
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][3],860
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][4],1232
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[2][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][0],incomplete_pair
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][1],152
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][2],16908
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][3],7436
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][4],12356
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[3][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][0],ignored_low
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][1],248
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][2],9492
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][3],2332
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][4],6952
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[4][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][0],invalid_high
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][1],328
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][2],10064
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][3],2464
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][4],7176
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[5][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][0],valid_pair
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][1],344
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][2],46732
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][3],23168
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][4],32304
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[6][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][0],continuation_cut
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][1],452
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][2],81124
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][3],40428
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][4],55156
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[7][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][0],big_endian
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][1],494
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][2],31927
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][3],15251
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][4],20040
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[8][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][0],default_endian
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][1],494
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][2],31927
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][3],15251
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][4],20040
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[9][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][0],null_argument
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][1],48
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][2],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][3],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][4],0
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[10][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][0],257_units
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][1],192
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][2],89640
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][3],43304
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][4],57016
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[11][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][0],large_input_count
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][1],416
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][2],1232
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][3],364
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][4],580
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[12][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13].length,6
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][0],large_output_count
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][1],224
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][2],58576
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][3],28360
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][4],37148
+proto-utf16-conversion-20261013-05/published-coverage.csv.gz,0,json,small_rows[13][5],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/16.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/shape-16.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.function,utf16s_to_utf8s
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.compiled,true
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.admitted,false
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.closure_complete,false
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.verifier_class,verifier_limit
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.verifier_message,The sequence of 8193 jumps is too complex.
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,blocker.callee,utf16s_to_utf8s
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,blocker.functions,841
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,blocker.state,rejected
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,blocker.owner,U
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-utf16-conversion-20261013-05/selection.json.gz,0,json,new_operations,0
+proto-utf16-conversion-20261013-05/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/shape"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/native.bc""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/native-shape.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,rows,4
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns.length,8
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[2],header
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,columns[7],raw
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows.length,4
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0].length,8
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][1],utf16s_to_utf8s.bb.15 -> utf16s_to_utf8s.bb.2
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][2],utf16s_to_utf8s.bb.2
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][3],27144
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][4],1004
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][5],next input %119 remaining input %118 next output %121 remaining capacity %120; assign PHIs %21 %22 %19 %20
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][6],begin next completed-character iteration with new input/output state
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[0][7],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1].length,8
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][1],utf16s_to_utf8s.bb.7 -> utf16s_to_utf8s.bb.3
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][2],utf16s_to_utf8s.bb.3
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][3],4868
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][4],388
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][5],input %40 remaining %39 into PHIs %23 %24; preserve output %19 capacity %20 endian %18
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][6],read current input again after ignored surrogate; invalid high leaves its peeked successor unconsumed before resumption
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[1][7],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2].length,8
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][1],utf32_to_utf8.bb.7.i -> utf32_to_utf8.bb.4.i
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][2],utf32_to_utf8.bb.4.i
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][3],33160
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][4],764
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][5],next table entry %105 into PHI %71 incremented width %73 into PHI %72; codepoint %63 table limit %70 output/input state
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][6],read next table mask; output bytes remain untouched by width search
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[2][7],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3].length,8
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][0],4
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][1],utf32_to_utf8.bb.6.i -> utf32_to_utf8.bb.6.i
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][2],utf32_to_utf8.bb.6.i
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][3],14988
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][4],452
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][5],decremented shift %96 and advanced output %97 into PHIs %94 %95; codepoint %63 chosen width %73 and outer input/output state
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][6],write next continuation byte after existing prefix; do not repeat leading or previous continuation byte
+proto-utf16-conversion-20261013-05/published-boundaries.csv.gz,0,json,small_rows[3][7],results/proto-utf16-conversion-20261013-05
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,rows,1976
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns.length,15
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[0],id
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[1],kind
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[2],endian
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[3],inlen
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[4],maxout
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[5],units
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[6],null_input
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[7],null_output
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[8],result
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[9],traced_result
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[10],expected
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[11],events
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[12],input_errors
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[13],output_errors
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,columns[14],errors
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.kind.0,936
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.kind.1,208
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.kind.2,64
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.kind.3,768
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.0,736
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.1,256
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.2,96
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.4,200
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.3,136
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.7,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.6,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.14,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.12,36
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.15,32
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.21,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.18,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.13,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.11,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.16,120
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.17,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.34,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.32,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.51,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.48,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.33,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.31,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.5,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.65,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.64,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.130,16
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.128,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.195,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.192,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.126,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.257,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.256,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.514,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.512,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.771,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.768,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.513,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.511,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.result.85,16
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.0,736
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.1,256
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.2,96
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.4,200
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.3,136
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.7,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.6,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.14,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.12,36
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.15,32
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.21,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.18,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.13,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.11,12
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.16,120
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.17,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.34,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.32,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.51,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.48,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.33,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.31,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.5,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.65,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.64,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.130,16
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.128,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.195,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.192,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.126,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.257,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.256,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.514,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.512,24
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.771,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.768,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.513,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.511,8
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,counts.traced_result.85,16
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,outcomes.length,1976
+proto-utf16-conversion-20261013-05/published-native.csv.gz,0,json,small_rows.length,0
+proto-utf16-conversion-20261013-05/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-utf16-conversion-20261013-05/work/1.o""], ""rc"": 0}"
+proto-utf16-conversion-20261013-05/stack-1.log.gz,1,json_log_field,rc,0
+proto-utf16-conversion-20261013-05/compiled/1-verifier.log.gz,2868,observation,text,stack depth 0+0+0+0+0+0
+proto-utf16-conversion-20261013-05/compiled/1-verifier.log.gz,2869,observation,text,processed 804 insns (limit 1000000) max_states_per_insn 3 total_states 46 peak_states 46 mark_read 0
+proto-utf16-conversion-20261013-05/compiled/0-verifier.log.gz,58448,observation,text,stack depth 0+80+0+0+0+0
+proto-utf16-conversion-20261013-05/compiled/0-verifier.log.gz,58449,observation,text,processed 49197 insns (limit 1000000) max_states_per_insn 4 total_states 740 peak_states 740 mark_read 0
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,rows,3953
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns.length,21
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-utf16-conversion-20261013-05/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-utf16-conversion-20261013-05/compiled/kernel.log.gz,272,observation,text,[    1.415170] kwatchdog (53) used greatest stack depth: 15072 bytes left
+proto-utf16-conversion-20261013-05/compiled/kernel.log.gz,352,observation,text,"[    2.129428] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-utf16-conversion-20261013-05/compiled/kernel.log.gz,359,observation,text,[    2.150891] busybox (68) used greatest stack depth: 13848 bytes left
+proto-utf16-conversion-20261013-05/compiled/kernel.log.gz,361,observation,text,[   11.547965] control (74) used greatest stack depth: 13000 bytes left
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,rows,4
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns.length,6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][3],549
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][4],3088
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[2][5],200800
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][3],612
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][4],3373
+proto-utf16-conversion-20261013-05/compiled/admission.csv.gz,0,json,small_rows[3][5],200800
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,rows,2
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[1][0],3952
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-utf16-conversion-20261013-05/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,68,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,87,observation,text,libbpf: prog 'reference_entry': BPF program load failed: -E2BIG
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,88,observation,text,libbpf: prog 'reference_entry': failed to load: -E2BIG
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,89,observation,text,libbpf: failed to load object '/0.o'
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,157,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-utf16-conversion-20261013-05/compiled/control.log.gz,260,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-utf16-conversion-20261013-05/compiled/16-verifier.log.gz,3206,observation,text,stack depth 0+0+0+0+0+0+0
+proto-utf16-conversion-20261013-05/compiled/16-verifier.log.gz,3207,observation,text,processed 867 insns (limit 1000000) max_states_per_insn 3 total_states 54 peak_states 54 mark_read 0
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,rows,1976
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns.length,15
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[0],id
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[1],kind
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[2],endian
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[3],inlen
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[4],maxout
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[5],units
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[6],null_input
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[7],null_output
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[8],result
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[9],traced_result
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[10],expected
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[11],events
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[12],input_errors
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[13],output_errors
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,columns[14],errors
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,malformed_rows,0
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,header_recognized,true
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,preface.length,0
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,schema_known,true
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,schema_source,named header
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.kind.0,936
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.kind.1,208
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.kind.2,64
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.kind.3,768
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.0,736
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.1,256
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.2,96
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.4,200
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.3,136
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.7,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.6,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.14,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.12,36
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.15,32
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.21,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.18,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.13,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.11,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.16,120
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.17,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.34,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.32,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.51,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.48,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.33,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.31,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.5,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.65,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.64,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.130,16
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.128,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.195,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.192,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.126,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.257,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.256,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.514,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.512,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.771,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.768,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.513,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.511,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.result.85,16
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.0,736
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.1,256
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.2,96
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.4,200
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.3,136
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.7,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.6,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.14,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.12,36
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.15,32
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.21,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.18,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.13,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.11,12
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.16,120
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.17,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.34,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.32,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.51,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.48,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.33,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.31,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.5,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.65,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.64,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.130,16
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.128,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.195,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.192,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.126,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.257,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.256,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.514,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.512,24
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.771,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.768,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.513,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.511,8
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,counts.traced_result.85,16
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,outcomes.length,1976
+proto-utf16-conversion-20261013-05/native/cases.csv.gz,0,json,small_rows.length,0
+proto-utf16-conversion-20261013-05/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-utf16-conversion-20261013-05/native/kernel.log.gz,349,observation,text,"[    1.438118] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-utf16-conversion-20261013-05/native/kernel.log.gz,356,observation,text,[    1.448227] busybox (68) used greatest stack depth: 13848 bytes left
+proto-utf16-conversion-20261013-05:artifact-counts,0,json,regular_files,105
+proto-utf16-conversion-20261013-05:artifact-counts,0,json,member_bytes,3423154
+proto-utf16-conversion-20261013-05:artifact-counts,0,json,extensions..gz,105

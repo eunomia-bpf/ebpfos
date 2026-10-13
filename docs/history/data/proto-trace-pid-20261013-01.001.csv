@@ -1,0 +1,72 @@
+member,line_in_preview,record,key,value
+proto-trace-pid-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-trace-pid-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-trace-pid-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-trace-pid-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-trace-pid-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-trace-pid-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-trace-pid-20261013-01/work/reader.bc""], ""rc"": 1}"
+proto-trace-pid-20261013-01/reader-build.log.gz,1,json_log_field,rc,1
+proto-trace-pid-20261013-01/reader-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/reader.bpf.c:2:
+proto-trace-pid-20261013-01/reader-build.log.gz,3,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:24:59: error: unknown type name 'bool'
+proto-trace-pid-20261013-01/reader-build.log.gz,6,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:26:2: error: use of undeclared identifier 'bool'
+proto-trace-pid-20261013-01/reader-build.log.gz,9,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:29:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,12,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:29:14: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/reader-build.log.gz,15,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:30:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,18,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:30:14: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/reader-build.log.gz,21,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:30:19: error: use of undeclared identifier 'upper'
+proto-trace-pid-20261013-01/reader-build.log.gz,24,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:31:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,27,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:31:14: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/reader-build.log.gz,30,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:31:19: error: use of undeclared identifier 'lower'
+proto-trace-pid-20261013-01/reader-build.log.gz,33,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:10: error: use of undeclared identifier 'upper'
+proto-trace-pid-20261013-01/reader-build.log.gz,36,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:21: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,39,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:25: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/reader-build.log.gz,42,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:10: error: use of undeclared identifier 'lower'
+proto-trace-pid-20261013-01/reader-build.log.gz,45,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:21: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,48,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:25: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/reader-build.log.gz,51,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:34:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,54,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:35:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/reader-build.log.gz,57,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:36:11: error: use of undeclared identifier 'upper'
+proto-trace-pid-20261013-01/reader-build.log.gz,60,observation,text,"fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+proto-trace-pid-20261013-01/reader-build.log.gz,60,field,ferror-limit,]
+proto-trace-pid-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-pid-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-pid-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-trace-pid-20261013-01/source-ir.log.gz,91,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-pid-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-trace-pid-20261013-01/work/shape""], ""rc"": 0}"
+proto-trace-pid-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-trace-pid-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-pid-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-pid-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/shape.cpp:3:
+proto-trace-pid-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-trace-pid-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.function,trace_pid_list_is_set
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-trace-pid-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-trace-pid-20261013-01/selection.json.gz,0,json,blocker.callee,trace_pid_list_is_set
+proto-trace-pid-20261013-01/selection.json.gz,0,json,blocker.functions,841
+proto-trace-pid-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-trace-pid-20261013-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-trace-pid-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-trace-pid-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-trace-pid-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-trace-pid-20261013-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/trace-pid-verified-steps/run.py"", line 40, in main"
+proto-trace-pid-20261013-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/trace-pid-verified-steps/run.py"", line 10, in command"
+proto-trace-pid-20261013-01/failure.log.gz,7,observation,text,RuntimeError: reader-build: rk/sources/trace-pid-verified-steps/fixture.h:31:14: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/failure.log.gz,10,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:31:19: error: use of undeclared identifier 'lower'
+proto-trace-pid-20261013-01/failure.log.gz,13,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:10: error: use of undeclared identifier 'upper'
+proto-trace-pid-20261013-01/failure.log.gz,16,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:21: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/failure.log.gz,19,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:32:25: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/failure.log.gz,22,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:10: error: use of undeclared identifier 'lower'
+proto-trace-pid-20261013-01/failure.log.gz,25,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:21: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/failure.log.gz,28,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:33:25: error: use of undeclared identifier 'true'
+proto-trace-pid-20261013-01/failure.log.gz,31,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:34:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/failure.log.gz,34,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:35:10: error: use of undeclared identifier 'bit'
+proto-trace-pid-20261013-01/failure.log.gz,37,observation,text,/workspaces/repository/results/proto-trace-pid-20261013-01/work/sources/trace-pid-verified-steps/fixture.h:36:11: error: use of undeclared identifier 'upper'
+proto-trace-pid-20261013-01/failure.log.gz,40,observation,text,"fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+proto-trace-pid-20261013-01/failure.log.gz,40,field,ferror-limit,]
+proto-trace-pid-20261013-01:artifact-counts,0,json,regular_files,16
+proto-trace-pid-20261013-01:artifact-counts,0,json,member_bytes,23868
+proto-trace-pid-20261013-01:artifact-counts,0,json,extensions..gz,16

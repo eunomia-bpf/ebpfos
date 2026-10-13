@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,wk_archive,/workspaces/repository/results/wk-history/wk-20261013T140427Z.tar.gz
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,blocker.callee,xas_next_entry
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,blocker.functions,841
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.function,xas_next_entry
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.compiled,true
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.admitted,false
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.closure_complete,false
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.failure_cause,verifier_limit: The sequence of # jumps is too complex.
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.failure_owner,U
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,verdict.own_body_verdict,rejected
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-xas-next-entry-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-xas-next-entry-20261013-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/xas-next-entry-verified-steps/run.py"", line 24, in main"
+proto-xas-next-entry-20261013-01/failure.log.gz,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/proto-xas-next-entry-20261013-preflight/leaf.bc.gz'
+proto-xas-next-entry-20261013-01:artifact-counts,0,json,regular_files,8
+proto-xas-next-entry-20261013-01:artifact-counts,0,json,member_bytes,16163
+proto-xas-next-entry-20261013-01:artifact-counts,0,json,extensions..gz,8

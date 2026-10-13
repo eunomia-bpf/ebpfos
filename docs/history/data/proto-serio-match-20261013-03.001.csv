@@ -1,0 +1,777 @@
+member,line_in_preview,record,key,value
+proto-serio-match-20261013-03/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/1.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/codegen-1.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-serio-match-20261013-03/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-serio-match-20261013-03/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-serio-match-20261013-03/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-serio-match-20261013-03/qemu.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-serio-match-20261013-03/work/shape"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/0.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/shape-0.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/0.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/stack-0.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,rows,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns.length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows.length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][1],outcome
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][2],native_calls
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][3],compiled_comparisons
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][0],preflight
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][1],literal LLVM ID record name absent; layout report aborts before BPF
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][2],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][4],results/proto-serio-match-20261013-preflight
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][1],copied runner requested unsupported separate traced mode before KVM
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][2],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][4],results/proto-serio-match-20261013-01
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3].length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][0],02
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][1],unused copied C++ helper rejected under Werror before KVM
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][2],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][3],0
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][4],results/proto-serio-match-20261013-02
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4].length,5
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][0],03
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][1],both guests complete; two admissions; zero errors; extract label assertion repaired from retained output
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][2],2240
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][3],4480
+proto-serio-match-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][4],results/proto-serio-match-20261013-03
+proto-serio-match-20261013-03/published-README.md.gz,16,observation,text,**Result.** Unsplit rejects at instruction 70 after 208 processed instructions.
+proto-serio-match-20261013-03/published-README.md.gz,42,observation,text,bypasses its corresponding port-field read. The first mismatch advances once;
+proto-serio-match-20261013-03/published-README.md.gz,50,observation,text,| 4 / 5 | Resumption phase / completed result; result stays sentinel while pending. |
+proto-serio-match-20261013-03/published-README.md.gz,59,observation,text,"0, complete 1, invalid/null record 2. The sixteen-call wrapper stops on source"
+proto-serio-match-20261013-03/published-README.md.gz,61,observation,text,length cap. Done and invalid-phase re-entry preserve every byte. This records
+proto-serio-match-20261013-03/published-README.md.gz,69,observation,text,assertion remain distinct; they supply no verifier verdict.
+proto-serio-match-20261013-03/published-README.md.gz,77,observation,text,python3 experiments/proto/serio-match-verified-steps/run.py --out results/<fresh-run> --source results/proto-serio-match-20261013-preflight/leaf.bc.gz
+proto-serio-match-20261013-03/published-README.md.gz,78,observation,text,python3 experiments/proto/serio-match-verified-steps/extract.py --raw results/<fresh-run>
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,rows,1
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns.length,7
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[0],function
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[3],cause
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,header_recognized,true
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,schema_known,true
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,schema_source,named header
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,outcomes.length,1
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,outcomes[0].function,serio_match_port
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows.length,1
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][0],serio_match_port
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][2],4
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-serio-match-20261013-03/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-serio-match-20261013-03/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-serio-match-20261013-03/native-ir.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/native-ir.log.gz,188,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,rows,2240
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns.length,24
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[0],id
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[1],rows
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[2],mask
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[3],position
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[4],profile
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[5],visited
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[6],backedges
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[7],result
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[8],events
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[9],sentinel_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[10],repeated_proto_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[11],type_port_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[12],proto_port_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[13],extra_port_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[14],id_port_reads
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[15],type_wildcards
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[16],proto_wildcards
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[17],extra_wildcards
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[18],id_wildcards
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[19],type_mismatches
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[20],proto_mismatches
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[21],extra_mismatches
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[22],id_mismatches
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,columns[23],raw
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,schema_known,true
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.result.0,872
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.result.1,1368
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.0,960
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.1,400
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.2,240
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.4,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.5,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.8,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.16,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.32,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.64,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.type_mismatches.65,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.0,1200
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.1,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.2,240
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.4,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.8,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.16,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.32,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.proto_mismatches.64,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.0,1280
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.1,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.2,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.4,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.8,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.15,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.16,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.32,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.extra_mismatches.64,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.0,1360
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.1,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.2,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.4,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.7,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.15,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.32,80
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,counts.id_mismatches.64,160
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,outcomes.length,2240
+proto-serio-match-20261013-03/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-03/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/control""], ""rc"": 0}"
+proto-serio-match-20261013-03/control-build.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/control-build.log.gz,1,field,std,"c++17"","
+proto-serio-match-20261013-03/published-analysis.md.gz,3,observation,text,Completed WK `140427Z` records `serio_match_port` compiled but rejected for an
+proto-serio-match-20261013-03/published-analysis.md.gz,4,observation,text,"infinite loop, blocking four overlapping BusyBox paths. Existing READMEs were"
+proto-serio-match-20261013-03/published-analysis.md.gz,10,observation,text,"existing `184705Z` linker, with command/result and selected graph retained"
+proto-serio-match-20261013-03/published-analysis.md.gz,22,observation,text,"1,000,000 processed-instruction limit. This differs from WK's L1 image and"
+proto-serio-match-20261013-03/published-analysis.md.gz,28,observation,text,208 processed instructions. One-step/group forms independently admit at
+proto-serio-match-20261013-03/published-analysis.md.gz,29,observation,text,310/361 processed instructions with 24/31 states. Objects have 194/257 BPF
+proto-serio-match-20261013-03/published-analysis.md.gz,32,observation,text,"has fourteen source cells. These are static costs, not a timing result."
+proto-serio-match-20261013-03/published-analysis.md.gz,36,observation,text,source bytes and pending read prefixes. Every pending result stays sentinel;
+proto-serio-match-20261013-03/published-analysis.md.gz,37,observation,text,"done/invalid phases are byte-preserving. Histories include all wildcard masks,"
+proto-serio-match-20261013-03/published-analysis.md.gz,46,observation,text,"Attempt `-01/` emits BPF objects, then stops on a copied runner's unsupported"
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,rows,4481
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns.length,23
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[5],column_6
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[6],column_7
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[7],column_8
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[8],column_9
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[9],column_10
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[10],column_11
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[11],column_12
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[12],column_13
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[13],column_14
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[14],column_15
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[15],column_16
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[16],column_17
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[17],column_18
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[18],column_19
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[19],column_20
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[20],column_21
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[21],column_22
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,columns[22],column_23
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/published-cases.csv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,rows,4
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns.length,24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,columns[23],column_24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0].length,24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][8],remaining_loops
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][9],cuts
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][10],processed
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][11],limit
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][12],total_states
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][13],peak_states
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][14],max_states_per_insn
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][15],independently_verified_step
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][16],independently_verified_group
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][17],cases
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][18],events
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][19],pending
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][20],maximum_pending
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][21],errors
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][22],rejection
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][23],raw
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1].length,24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][8],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][9],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][10],208
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][11],1000000
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][12],22
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][13],22
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][14],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][21],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][22],infinite loop detected at insn 70
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][23],results/proto-serio-match-20261013-03
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2].length,24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][2],194
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][3],1048
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][4],205856
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][5],160
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][6],14
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][8],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][9],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][10],310
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][11],1000000
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][12],24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][13],24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][14],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][15],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][16],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][17],2240
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][18],343536
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][19],68720
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][20],257
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][21],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][22],
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][23],results/proto-serio-match-20261013-03
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3].length,24
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][2],257
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][3],1333
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][4],205856
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][5],160
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][6],14
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][8],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][9],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][10],361
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][11],1000000
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][12],31
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][13],31
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][15],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][16],1
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][17],2240
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][18],343536
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][19],3920
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][20],16
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][21],0
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][22],
+proto-serio-match-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][23],results/proto-serio-match-20261013-03
+proto-serio-match-20261013-03/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-serio-match-20261013-03/ir-16.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/ir-16.log.gz,166,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-serio-match-20261013-03/ir-16.log.gz,355,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-serio-match-20261013-03/ir-16.log.gz,510,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-serio-match-20261013-03/ir-16.log.gz,511,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-16.log.gz,516,observation,text,"!8 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cf3128576dd7e2492f0c26b8b629a9ed"")"
+proto-serio-match-20261013-03/ir-16.log.gz,521,observation,text,"!13 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-16.log.gz,546,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-serio-match-20261013-03/ir-16.log.gz,559,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-serio-match-20261013-03/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-serio-match-20261013-03/work/shape"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/1.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/shape-1.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/compiled-host-guest.json.gz,0,json,returncode,0
+proto-serio-match-20261013-03/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-serio-match-20261013-03/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-serio-match-20261013-03/ir-1.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/ir-1.log.gz,166,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-serio-match-20261013-03/ir-1.log.gz,355,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-serio-match-20261013-03/ir-1.log.gz,383,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-serio-match-20261013-03/ir-1.log.gz,384,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-1.log.gz,389,observation,text,"!8 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cf3128576dd7e2492f0c26b8b629a9ed"")"
+proto-serio-match-20261013-03/ir-1.log.gz,394,observation,text,"!13 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-1.log.gz,419,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-serio-match-20261013-03/ir-1.log.gz,432,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-serio-match-20261013-03/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/16.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/stack-16.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/push-readback.json.gz,0,json,commits.length,2
+proto-serio-match-20261013-03/push-readback.json.gz,0,json,commits[0],be8037d4cf5ee8ddfc801ee46f1dfd1616623d4b
+proto-serio-match-20261013-03/push-readback.json.gz,0,json,commits[1],cf0bc0abfedfd67abd1d2ae88593cc6855633a2e
+proto-serio-match-20261013-03/push-readback.json.gz,0,json,published_on_origin_main,true
+proto-serio-match-20261013-03/push-readback.json.gz,0,json,prototype_paths_clean,true
+proto-serio-match-20261013-03/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-serio-match-20261013-03/compiler.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv.length,16
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[3],host
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[4],-smp
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[5],4
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[6],-m
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[7],1024
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-serio-match-20261013-03/work/compiled-guest/initramfs.gz
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[12],-append
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-serio-match-20261013-03/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-serio-match-20261013-03/extract-first-error.json.gz,0,json,stage,host CSV extraction after both successful guests
+proto-serio-match-20261013-03/extract-first-error.json.gz,0,json,reason,Copied extractor required inlining/promotion labels absent from this no-helper shape
+proto-serio-match-20261013-03/extract-first-error.json.gz,0,json,exception,AssertionError
+proto-serio-match-20261013-03/extract-first-error.json.gz,0,json,line,59
+proto-serio-match-20261013-03/extract-first-error.json.gz,0,json,guest_rerun,false
+proto-serio-match-20261013-03/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/reader.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/reader-build.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-serio-match-20261013-03/ir-0.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/ir-0.log.gz,141,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-serio-match-20261013-03/ir-0.log.gz,241,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-serio-match-20261013-03/ir-0.log.gz,247,observation,text,"switch i64 %4, label %invalid ["
+proto-serio-match-20261013-03/ir-0.log.gz,275,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-serio-match-20261013-03/ir-0.log.gz,276,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-0.log.gz,281,observation,text,"!8 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""cf3128576dd7e2492f0c26b8b629a9ed"")"
+proto-serio-match-20261013-03/ir-0.log.gz,286,observation,text,"!13 = !DIFile(filename: ""results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""05a51286ffa391305db4fc08ebf8958f"")"
+proto-serio-match-20261013-03/ir-0.log.gz,311,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-serio-match-20261013-03/ir-0.log.gz,324,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-serio-match-20261013-03/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/0.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/codegen-0.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-serio-match-20261013-03/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-serio-match-20261013-03/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv.length,28
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[3],835487
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[7],240s
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[11],0
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[15],host
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[17],4
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[18],-m
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[19],1024
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-serio-match-20261013-03/work/native-guest/initramfs.gz
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[24],-append
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-serio-match-20261013-03/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[3],835487
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-serio-match-20261013-03/work/compiled-guest/initramfs.gz
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-serio-match-20261013-03/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-serio-match-20261013-03/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/native.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/native-codegen.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-serio-match-20261013-03/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-serio-match-20261013-03/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-serio-match-20261013-03/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-serio-match-20261013-03/context.json.gz,0,json,source,results/proto-serio-match-20261013-preflight/leaf.bc.gz
+proto-serio-match-20261013-03/context.json.gz,0,json,function,serio_match_port
+proto-serio-match-20261013-03/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-serio-match-20261013-03/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-serio-match-20261013-03/context.json.gz,0,json,scope,"Source ID table lookup with wildcards and short-circuit fields; private source objects, no registration or full batch"
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths.length,17
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[0],experiments/proto/serio-match-verified-steps/README.md
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[1],experiments/proto/serio-match-verified-steps/analysis.md
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[2],experiments/proto/serio-match-verified-steps/attempts.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[3],experiments/proto/serio-match-verified-steps/boundaries.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[4],experiments/proto/serio-match-verified-steps/cases.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[5],experiments/proto/serio-match-verified-steps/control.cpp
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[6],experiments/proto/serio-match-verified-steps/extract.py
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[7],experiments/proto/serio-match-verified-steps/fixture.h
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[8],experiments/proto/serio-match-verified-steps/measurements.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[9],experiments/proto/serio-match-verified-steps/native-edges.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[10],experiments/proto/serio-match-verified-steps/native.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[11],experiments/proto/serio-match-verified-steps/priority.csv
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[12],experiments/proto/serio-match-verified-steps/reader.bpf.c
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[13],experiments/proto/serio-match-verified-steps/run.py
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[14],experiments/proto/serio-match-verified-steps/shape.cpp
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[15],docs/lessons/llvm-gep-layout-is-not-source-field-identity.md
+proto-serio-match-20261013-03/publication.json.gz,0,json,explicit_paths[16],docs/implementation.md
+proto-serio-match-20261013-03/publication.json.gz,0,json,shared_index_preserved,true
+proto-serio-match-20261013-03/publication.json.gz,0,json,parent,cf2f1998784903bf5cbdad51403e3be6257378e2
+proto-serio-match-20261013-03/publication.json.gz,0,json,foreign_staged_paths.length,0
+proto-serio-match-20261013-03/publication.json.gz,0,json,commit,cf0bc0abfedfd67abd1d2ae88593cc6855633a2e
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv.length,16
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[2],-cpu
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[3],host
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[4],-smp
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[5],4
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[6],-m
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[7],1024
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[8],-kernel
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[10],-initrd
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-serio-match-20261013-03/work/native-guest/initramfs.gz
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[12],-append
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[14],-nographic
+proto-serio-match-20261013-03/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-serio-match-20261013-03/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-serio-match-20261013-03/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/source.bc"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/combined.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/reader-link.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-serio-match-20261013-03/source-ir.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/source-ir.log.gz,99,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-serio-match-20261013-03/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/shape""], ""rc"": 0}"
+proto-serio-match-20261013-03/shape-build.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-serio-match-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-serio-match-20261013-03/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/shape.cpp:3:
+proto-serio-match-20261013-03/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-serio-match-20261013-03/work/sources/serio-match-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-serio-match-20261013-03/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/16.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/codegen-16.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-serio-match-20261013-03/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-serio-match-20261013-03/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-serio-match-20261013-03/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-serio-match-20261013-03/native-serial.log.gz,7793,observation,text,PROTO_RESULTS_END
+proto-serio-match-20261013-03/native-host-guest.json.gz,0,json,returncode,0
+proto-serio-match-20261013-03/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-serio-match-20261013-03/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-serio-match-20261013-03/compiled-serial.log.gz,806,observation,text,PROTO_RESULTS_END
+proto-serio-match-20261013-03/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-serio-match-20261013-03/work/shape"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/16.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/shape-16.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.function,serio_match_port
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.compiled,true
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.admitted,false
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.closure_complete,false
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.failure_owner,U
+proto-serio-match-20261013-03/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-serio-match-20261013-03/selection.json.gz,0,json,blocker.callee,serio_match_port
+proto-serio-match-20261013-03/selection.json.gz,0,json,blocker.functions,4
+proto-serio-match-20261013-03/selection.json.gz,0,json,blocker.state,rejected
+proto-serio-match-20261013-03/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-serio-match-20261013-03/selection.json.gz,0,json,blocker.owner,U
+proto-serio-match-20261013-03/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-serio-match-20261013-03/selection.json.gz,0,json,new_operations,0
+proto-serio-match-20261013-03/status-addition.json.gz,0,json,addition,"[Short-circuit ID table/CSV](../experiments/proto/serio-match-verified-steps/README.md): serio_match_port cuts after the four-byte cursor advance and PHI stores; resumption reads the next type while preserving fixed port-field addresses and wildcard/field order. Step/group admit at 310/361 with unchanged limits; 4,480 separate-native KVM comparisons preserve 687,072 ordered reads, complete inputs and pending prefixes, zero errors. Exact edge and fourteen existing saved cells recorded for U; four BusyBox paths, original gain zero. All wildcard masks, 257-row tables and post-sentinel matches covered; LLVM merged-layout and pre-guest setup failures retained. No new KOperation or encoding change. "
+proto-serio-match-20261013-03/status-addition.json.gz,0,json,marker, | [Sparse PID lookup/CSV]
+proto-serio-match-20261013-03/status-addition.json.gz,0,json,replacement_suffix,[Sparse PID lookup/CSV]
+proto-serio-match-20261013-03/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-serio-match-20261013-03/work/shape"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/native.bc""], ""rc"": 0}"
+proto-serio-match-20261013-03/native-shape.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,rows,2
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns.length,9
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[5],column_6
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[6],column_7
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[7],column_8
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,columns[8],column_9
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows.length,2
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][0],source_latch
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][1],source_header
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][2],condition
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][3],resumption
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][4],executed_backedges
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][5],required_saved_values
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][6],private_saved_cells
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][7],record_bytes
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][8],raw
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][0],serio_match_port.bb.10
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][1],serio_match_port.bb.1
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][2],first mismatching compared field
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][3],read type from advanced four-byte ID record
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][4],68720
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][5],advanced ID pointer; four precomputed port-field addresses; phase; generic source exit cells
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][6],14
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][7],160
+proto-serio-match-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-serio-match-20261013-03
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,rows,2240
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns.length,12
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[0],id
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[1],rows
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[2],mask
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[3],position
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[4],profile
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[5],sentinel
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[6],result
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[7],traced
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[8],expected
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[9],events
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[10],input_errors
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,columns[11],errors
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,header_recognized,true
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,schema_known,true
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,schema_source,named header
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,counts.result.0,872
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,counts.result.1,1368
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,outcomes.length,2240
+proto-serio-match-20261013-03/published-native.csv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-03/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-serio-match-20261013-03/work/1.o""], ""rc"": 0}"
+proto-serio-match-20261013-03/stack-1.log.gz,1,json_log_field,rc,0
+proto-serio-match-20261013-03/compiled/1-verifier.log.gz,1123,observation,text,stack depth 0+0+0+0
+proto-serio-match-20261013-03/compiled/1-verifier.log.gz,1124,observation,text,processed 310 insns (limit 1000000) max_states_per_insn 1 total_states 24 peak_states 24 mark_read 0
+proto-serio-match-20261013-03/compiled/0-verifier.log.gz,760,observation,text,infinite loop detected at insn 70
+proto-serio-match-20261013-03/compiled/0-verifier.log.gz,764,observation,text,stack depth 0+32+0+0
+proto-serio-match-20261013-03/compiled/0-verifier.log.gz,765,observation,text,processed 208 insns (limit 1000000) max_states_per_insn 1 total_states 22 peak_states 22 mark_read 0
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,rows,4481
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns.length,23
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-03/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-serio-match-20261013-03/compiled/kernel.log.gz,349,observation,text,"[    0.616974] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-serio-match-20261013-03/compiled/kernel.log.gz,356,observation,text,[    0.633354] busybox (71) used greatest stack depth: 13848 bytes left
+proto-serio-match-20261013-03/compiled/kernel.log.gz,357,observation,text,[    0.635334] busybox (72) used greatest stack depth: 13808 bytes left
+proto-serio-match-20261013-03/compiled/kernel.log.gz,359,observation,text,[    7.587355] control (76) used greatest stack depth: 13008 bytes left
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,rows,4
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns.length,6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][3],194
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][4],1048
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][5],205856
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][3],257
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][4],1333
+proto-serio-match-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][5],205856
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,rows,2
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][0],4480
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-serio-match-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-serio-match-20261013-03/compiled/control.log.gz,56,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-serio-match-20261013-03/compiled/control.log.gz,72,observation,text,libbpf: prog 'id_match_entry': BPF program load failed: -EINVAL
+proto-serio-match-20261013-03/compiled/control.log.gz,73,observation,text,libbpf: prog 'id_match_entry': failed to load: -EINVAL
+proto-serio-match-20261013-03/compiled/control.log.gz,74,observation,text,libbpf: failed to load object '/0.o'
+proto-serio-match-20261013-03/compiled/control.log.gz,130,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-serio-match-20261013-03/compiled/control.log.gz,218,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-serio-match-20261013-03/compiled/16-verifier.log.gz,1446,observation,text,stack depth 0+0+0+0+0
+proto-serio-match-20261013-03/compiled/16-verifier.log.gz,1447,observation,text,processed 361 insns (limit 1000000) max_states_per_insn 1 total_states 31 peak_states 31 mark_read 0
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,rows,2240
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns.length,12
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[0],id
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[1],rows
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[2],mask
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[3],position
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[4],profile
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[5],sentinel
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[6],result
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[7],traced
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[8],expected
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[9],events
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[10],input_errors
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,columns[11],errors
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,malformed_rows,0
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,header_recognized,true
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,preface.length,0
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,schema_known,true
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,schema_source,named header
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,counts.result.0,872
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,counts.result.1,1368
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,outcomes.length,2240
+proto-serio-match-20261013-03/native/cases.csv.gz,0,json,small_rows.length,0
+proto-serio-match-20261013-03/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-serio-match-20261013-03/native/kernel.log.gz,349,observation,text,"[    0.617772] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-serio-match-20261013-03/native/kernel.log.gz,356,observation,text,[    0.620123] busybox (70) used greatest stack depth: 13848 bytes left
+proto-serio-match-20261013-03/native/kernel.log.gz,357,observation,text,[    0.631117] busybox (73) used greatest stack depth: 13808 bytes left
+proto-serio-match-20261013-03:artifact-counts,0,json,regular_files,97
+proto-serio-match-20261013-03:artifact-counts,0,json,member_bytes,3849153
+proto-serio-match-20261013-03:artifact-counts,0,json,extensions..gz,97

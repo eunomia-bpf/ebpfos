@@ -1,0 +1,274 @@
+member,line_in_preview,record,key,value
+proto-rt-pushable-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/1.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/0.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/native-ir.log.gz,124,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rt-pushable-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/control""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/ir-16.log.gz,177,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rt-pushable-20261013-02/ir-16.log.gz,368,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rt-pushable-20261013-02/ir-16.log.gz,524,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-02/ir-16.log.gz,525,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-16.log.gz,530,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-02/ir-16.log.gz,535,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-16.log.gz,560,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-02/ir-16.log.gz,573,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/ir-1.log.gz,177,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rt-pushable-20261013-02/ir-1.log.gz,368,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rt-pushable-20261013-02/ir-1.log.gz,397,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-02/ir-1.log.gz,398,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-1.log.gz,403,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-02/ir-1.log.gz,408,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-1.log.gz,433,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-02/ir-1.log.gz,446,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/16.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/interruption.json.gz,0,json,reason,obsolete shape.cpp snapshot repeated first preparation defect; SIGINT to owned runner during compiled guest
+proto-rt-pushable-20261013-02/interruption.json.gz,0,json,signal,2
+proto-rt-pushable-20261013-02/interruption.json.gz,0,json,runner_exit,130
+proto-rt-pushable-20261013-02/interruption.json.gz,0,json,guest_cleanup,GuestProcess transport finally reclaimed owned guest
+proto-rt-pushable-20261013-02/interruption.json.gz,0,json,compiled_verdict,unavailable
+proto-rt-pushable-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rt-pushable-20261013-02/work/compiled-guest/initramfs.gz
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-rt-pushable-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/ir-0.log.gz,158,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-rt-pushable-20261013-02/ir-0.log.gz,289,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-rt-pushable-20261013-02/ir-0.log.gz,295,observation,text,"switch i64 %65, label %invalid ["
+proto-rt-pushable-20261013-02/ir-0.log.gz,324,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-rt-pushable-20261013-02/ir-0.log.gz,325,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-0.log.gz,330,observation,text,"!8 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c561c51ac98c394de830c6e77ba0866e"")"
+proto-rt-pushable-20261013-02/ir-0.log.gz,335,observation,text,"!13 = !DIFile(filename: ""results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""92de08c6470b0c488952efb902a5e3ee"")"
+proto-rt-pushable-20261013-02/ir-0.log.gz,360,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-02/ir-0.log.gz,373,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rt-pushable-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/0.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[3],818566
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native-guest/initramfs.gz
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rt-pushable-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],818566
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rt-pushable-20261013-02/work/compiled-guest/initramfs.gz
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rt-pushable-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rt-pushable-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rt-pushable-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-02/context.json.gz,0,json,source,results/proto-rt-pushable-20261013-preflight/leaf.bc.gz
+proto-rt-pushable-20261013-02/context.json.gz,0,json,function,pick_next_pushable_task
+proto-rt-pushable-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-rt-pushable-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-rt-pushable-20261013-02/context.json.gz,0,json,scope,"First non-running scheduler task through nested successor; private source objects, no registration or full batch"
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native-guest/initramfs.gz
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-rt-pushable-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rt-pushable-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/source-ir.log.gz,124,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rt-pushable-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rt-pushable-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/shape.cpp:3:
+proto-rt-pushable-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rt-pushable-20261013-02/work/sources/rt-pushable-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rt-pushable-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/16.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-rt-pushable-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-rt-pushable-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-rt-pushable-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rt-pushable-20261013-02/native-serial.log.gz,400,observation,text,PROTO_RESULTS_END
+proto-rt-pushable-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-rt-pushable-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rt-pushable-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.function,pick_next_pushable_task
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.failure_owner,U
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,blocker.callee,pick_next_pushable_task
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-rt-pushable-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-rt-pushable-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rt-pushable-20261013-02/work/1.o""], ""rc"": 0}"
+proto-rt-pushable-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,rows,384
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns.length,12
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[1],nodes
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[2],pattern
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[3],cpu
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[4],layout
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[5],result
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[6],traced
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[7],expected
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[8],events
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[9],input_errors
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[10],traps
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,columns[11],errors
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.0,144
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971392,76
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294973760,36
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294985600,8
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294978496,8
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976128,2
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294983232,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294980864,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295006912,14
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294990336,6
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294987968,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295004544,6
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4294992704,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295042432,10
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295040064,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295009280,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295118208,10
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295044800,8
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295115840,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295047168,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295269760,8
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295120576,8
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295267392,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,counts.result.4295122944,4
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,outcomes.length,384
+proto-rt-pushable-20261013-02/native/cases.csv.gz,0,json,small_rows.length,384
+proto-rt-pushable-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rt-pushable-20261013-02/native/kernel.log.gz,329,observation,text,[    2.243385] kwatchdog (65) used greatest stack depth: 15344 bytes left
+proto-rt-pushable-20261013-02/native/kernel.log.gz,351,observation,text,"[    2.528659] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rt-pushable-20261013-02/native/kernel.log.gz,358,observation,text,[    2.543188] busybox (69) used greatest stack depth: 13848 bytes left
+proto-rt-pushable-20261013-02/native/kernel.log.gz,359,observation,text,[    2.558276] busybox (72) used greatest stack depth: 13808 bytes left
+proto-rt-pushable-20261013-02/native/kernel.log.gz,360,observation,text,[    2.581983] control (74) used greatest stack depth: 13680 bytes left
+proto-rt-pushable-20261013-02:artifact-counts,0,json,regular_files,68
+proto-rt-pushable-20261013-02:artifact-counts,0,json,member_bytes,2333599
+proto-rt-pushable-20261013-02:artifact-counts,0,json,extensions..gz,68

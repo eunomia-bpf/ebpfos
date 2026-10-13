@@ -1,0 +1,54 @@
+member,line_in_preview,record,key,value
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.head,c34338b880c830be79609a7039299a660fb644c5
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay.length,5
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay[0],tools/componentizer/native_set/memory_effects.h
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay[1],tools/componentizer/idioms/native_memory_effects.h
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay[2],tools/componentizer/static_calls/indirect_calls.h
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay[3],tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.owned_overlay[4],tools/componentizer/btf_type_pass.cpp
+sc-native-write-effects-20261013/context.json.gz,0,json,snapshot.shared_pass_overlay,native read-only marker only; foreign TypeRecovery hunks excluded
+sc-native-write-effects-20261013/context.json.gz,0,json,latest_head,1f0426b835b291730f95ced901d2ffa47eec9555
+sc-native-write-effects-20261013/context.json.gz,0,json,scope,10 lazily materialized affected bodies only; existing shared compiler controls; saved WK graph readback; no whole-image compiler/discovery/admission run
+sc-native-write-effects-20261013/context.json.gz,0,json,provider,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/kernel/ebpfos/native_inline.o
+sc-native-write-effects-20261013/context.json.gz,0,json,provider_image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux
+sc-native-write-effects-20261013/context.json.gz,0,json,baseline,WK 20261013T140427Z
+sc-native-write-effects-20261013/context.json.gz,0,json,affected_sites_source,WK 20261013T184705Z/field-bindings.json.gz
+sc-native-write-effects-20261013/context.json.gz,0,json,canonical_copies,0
+sc-native-write-effects-20261013/context.json.gz,0,json,new_kvm_runs,0
+sc-native-write-effects-20261013/context.json.gz,0,json,original_admission,pending WK
+sc-native-write-effects-20261013/context.json.gz,0,json,initial_failure,effect-controls.log: volatile-load positive assertion 96; shell diagnostic reported abort 134; final controls pass
+sc-native-write-effects-20261013/context.json.gz,0,json,selected_query,"compiled before moving the new read-only fallback after precise scalar summaries; all 13 sites have no scalar summary, as checked against the retained actual provider; final generic control verifies scalar precedence"
+sc-native-write-effects-20261013/context.json.gz,0,json,foreign_btf_hunks,excluded from compiler snapshot and intended staged pass
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,commit,426236d71115897ba83eb99181853b37c5427c33
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,prior_head,0cb3d5992d4c0df1a0436f10028b6da6e3c2de28
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths.length,11
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/volatile-load-effect-summary.md
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/native-read-effects-20261013.csv
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[4],tools/componentizer/btf_type_pass.cpp
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[5],tools/componentizer/idioms/native_memory_effects.h
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[6],tools/componentizer/indirect_calls/README.md
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[7],tools/componentizer/native_set/memory_effects.h
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[8],tools/componentizer/native_set/test_memory_effects.cpp
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[9],tools/componentizer/native_set/test_memory_effects.py
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,paths[10],tools/componentizer/static_calls/indirect_calls.h
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/memory_effects.h,3cb1ddd74b40d818472febead152c52064eb861ae1235fa3ec0b341520c5809d
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/idioms/native_memory_effects.h,a975b6ba6e0caf4e68be007220106943c38e59b4d5e31b4eac7b34ac2bbf713f
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/indirect_calls.h,bb3119723578f62c5593f2eb440cfa1c8d2d3a5f87cc9f1b3a7bd4ccc6bdc94a
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,f5a3b231cc92d2833aa145a295527bea86a6547c210d0b35047e6c00280f159c
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_memory_effects.cpp,c650f6997c8d342a79cbad1d42b9cf3c0a9e30a23ef96147adb5e332f3f97ff7
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_memory_effects.py,5abadc122fd87a3c0f055e9b341ba57ea006225005a4c22f0384b163c2beedf1
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/indirect_calls/README.md,287d72bc11f2a3f5a53ba2e65165474009f5fc191731a6cca0689f6863b1829f
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/volatile-load-effect-summary.md,6c0eeae5bbec469d9b6c63afa965c1c779ed250646da6a2fab0f68e71178c409
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,03b2d3f9db642337edf11be6e7a96fb29064f86ee0ad21b0f5e1c114621d88ce
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md,555944582b06adc681daeafd6b4218359462fcf8c69489c965eb50ff7896dee8
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/native-read-effects-20261013.csv,1431c81b36b95556a79ac2c278e384729336dbf6b25295d42550296aeb322208
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-native-write-effects-20261013/parent-publication.json.gz,0,json,kernel_gitlink,f99b9b3df07f3fcacd225157e2de202b0547c05b
+sc-native-write-effects-20261013:artifact-counts,0,json,regular_files,4
+sc-native-write-effects-20261013:artifact-counts,0,json,member_bytes,17877772
+sc-native-write-effects-20261013:artifact-counts,0,json,extensions..gz,4

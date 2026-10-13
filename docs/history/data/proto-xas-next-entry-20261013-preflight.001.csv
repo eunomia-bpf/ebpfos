@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,rows,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,columns.length,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,columns[0],caller
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,columns[1],callee
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,columns[2],kind
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,malformed_rows,0
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,header_recognized,true
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,preface.length,0
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,schema_known,true
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,schema_source,named header
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,counts.kind.compiled_direct,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,outcomes.length,0
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows.length,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[0].length,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[0][0],xas_next_entry
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[0][1],xas_find
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[0][2],compiled_direct
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[1].length,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[1][0],xas_load
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[1][1],xas_start
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[1][2],compiled_direct
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[2].length,3
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[2][0],xas_find
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[2][1],xas_load
+proto-xas-next-entry-20261013-preflight/graph.tsv,0,json,small_rows[2][2],compiled_direct
+proto-xas-next-entry-20261013-preflight/reduction.log.gz,1,observation,text,"{""argv"": [""results/proto-xas-next-entry-20261013-preflight/shape"", ""results/proto-xas-next-entry-20261013-preflight/source.bc"", ""source"", ""0"", ""results/proto-xas-next-entry-20261013-preflight/reduced.bc""], ""rc"": 4}"
+proto-xas-next-entry-20261013-preflight/reduction.log.gz,1,json_log_field,rc,4
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv.length,11
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261013T184705Z/linker
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[1],--input
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[3],--members
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[4],results/proto-xas-next-entry-20261013-preflight/members
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[5],--entry
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[6],xas_next_entry
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[7],--out
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[8],results/proto-xas-next-entry-20261013-preflight/source.bc
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[9],--graph
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,argv[10],results/proto-xas-next-entry-20261013-preflight/graph.tsv
+proto-xas-next-entry-20261013-preflight/extraction.json.gz,0,json,rc,0
+proto-xas-next-entry-20261013-preflight/reduction-diagnostic.log.gz,1,observation,text,"{""argv"": [""results/proto-xas-next-entry-20261013-preflight/shape"", ""results/proto-xas-next-entry-20261013-preflight/source.bc"", ""source"", ""0"", ""results/proto-xas-next-entry-20261013-preflight/reduced.bc""], ""rc"": 4}"
+proto-xas-next-entry-20261013-preflight/reduction-diagnostic.log.gz,1,json_log_field,rc,4
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,regular_files,7
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,member_bytes,71773066
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,extensions..bc,1
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,extensions..tsv,1
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,extensions..gz,3
+proto-xas-next-entry-20261013-preflight:artifact-counts,0,json,extensions.[no suffix],2
