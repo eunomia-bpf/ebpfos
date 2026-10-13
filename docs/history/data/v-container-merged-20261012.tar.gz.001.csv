@@ -1,0 +1,708 @@
+member,line_in_preview,record,key,value
+v-container-merged-20261012/wrong-offset-runner.log.gz,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-container-merged-20261012/differential/comparison.json.gz,0,json,entry,read_task_offset
+v-container-merged-20261012/differential/comparison.json.gz,0,json,paired_cases,2048
+v-container-merged-20261012/differential/comparison.json.gz,0,json,differences,0
+v-container-merged-20261012/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-container-merged-20261012/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-container-merged-20261012/differential/comparison.json.gz,0,json,observation_start,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,observation_selector,false
+v-container-merged-20261012/differential/comparison.json.gz,0,json,writer_view,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_726561645f7461736b5f6f6666736574
+v-container-merged-20261012/differential/comparison.json.gz,0,json,distinct_results.length,1648
+v-container-merged-20261012/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-container-merged-20261012/differential/comparison.json.gz,0,json,first_argument_range[0],0
+v-container-merged-20261012/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-container-merged-20261012/differential/comparison.json.gz,0,json,vcpus,4
+v-container-merged-20261012/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-container-merged-20261012/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-container-merged-20261012/differential/comparison.json.gz,0,json,linker_map,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/offset-task-control.c
+v-container-merged-20261012/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-container-20261012/native-control-final-source.bc
+v-container-merged-20261012/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-container-merged-20261012/differential/comparison.json.gz,0,json,bpf_unit,null
+v-container-merged-20261012/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-container-20261012/bpf-control-final-source.bc
+v-container-merged-20261012/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/differential/comparison.json.gz,0,json,image_sha256,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7
+v-container-merged-20261012/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-container-merged-20261012/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-container-merged-20261012/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-container-merged-20261012/differential/commands.json.gz,0,json,.length,8
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-merged-control-20261012/native.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-merged-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-merged-control-20261012/bpf.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-merged-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-merged-control-20261012/bpf.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-merged-control-20261012/fixed.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-merged-control-20261012/fixed.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-merged-control-20261012/program.o
+v-container-merged-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-merged-control-20261012/native.bc
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-merged-control-20261012/native
+v-container-merged-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-merged-control-20261012/bpf
+v-container-merged-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-merged-control-20261012/native-initramfs.gz
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-merged-20261012/differential/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-merged-control-20261012/bpf-initramfs.gz
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-merged-20261012/differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-merged-20261012/differential/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3580129 (timeout)
+v-container-merged-20261012/differential/stock-verifier.log.gz,145,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-container-merged-20261012/differential/bpf-kvm.log.gz,11,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=28
+v-container-merged-20261012/differential/bpf-kvm.log.gz,11,field,btf,13
+v-container-merged-20261012/differential/bpf-kvm.log.gz,11,field,functions,2
+v-container-merged-20261012/differential/bpf-kvm.log.gz,11,field,globals,2
+v-container-merged-20261012/differential/bpf-kvm.log.gz,11,field,instructions,28
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,.length,8
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].label,native-source
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].argv.length,4
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/native.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[0].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].label,bpf-source
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].argv.length,4
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/bpf.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[1].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv.length,8
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/bpf.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[6],-o
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/fixed.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[2].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].label,bpf-object
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv.length,7
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/fixed.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[5],-o
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/program.o
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[3].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].label,native-runner
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv.length,8
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[2],-static
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/native.bc
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[6],-o
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/native
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[4].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv.length,14
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[2],-static
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[4],-I
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[6],-I
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[12],-o
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/bpf
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[5].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].label,native-kvm
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv.length,16
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[3],host
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[5],4
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[6],-m
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[7],1024
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/native-initramfs.gz
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[12],-append
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv.length,16
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[3],host
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[5],4
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[6],-m
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[7],1024
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-merged-wrong-offset-20261012/bpf-initramfs.gz
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[12],-append
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].returncode,0
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-merged-20261012/wrong-offset/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-merged-20261012/wrong-offset/native-kvm.log.gz,30,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3581769 (timeout)
+v-container-merged-20261012/wrong-offset/stock-verifier.log.gz,96,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f7461736b5f6f6666736574')
+v-container-merged-20261012/wrong-offset/stock-verifier.log.gz,97,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-merged-20261012/wrong-offset/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-merged-20261012/wrong-offset/bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-merged-20261012/wrong-offset/bpf-kvm.log.gz,13,observation,text,libbpf: failed to load object '/program.o'
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,.length,8
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].label,native-source
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].argv.length,4
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/native.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[0].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].label,bpf-source
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].argv.length,4
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/bpf.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[1].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv.length,8
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/bpf.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[6],-o
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/fixed.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[2].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].label,bpf-object
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv.length,7
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/fixed.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[5],-o
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/program.o
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[3].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].label,native-runner
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv.length,8
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[2],-static
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/native.bc
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[6],-o
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/native
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[4].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv.length,14
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[2],-static
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[4],-I
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[6],-I
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[12],-o
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/bpf
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[5].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].label,native-kvm
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv.length,16
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[3],host
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[5],4
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[6],-m
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[7],1024
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/native-initramfs.gz
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[12],-append
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv.length,16
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[3],host
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[5],4
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[6],-m
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[7],1024
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-merged-wrong-parent-20261012/bpf-initramfs.gz
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[12],-append
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].returncode,0
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-merged-20261012/wrong-parent/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-merged-20261012/wrong-parent/native-kvm.log.gz,30,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3582071 (timeout)
+v-container-merged-20261012/wrong-parent/stock-verifier.log.gz,96,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f7461736b5f6f6666736574')
+v-container-merged-20261012/wrong-parent/stock-verifier.log.gz,97,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-merged-20261012/wrong-parent/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-merged-20261012/wrong-parent/bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-merged-20261012/wrong-parent/bpf-kvm.log.gz,13,observation,text,libbpf: failed to load object '/program.o'
+v-container-merged-20261012/wrong-parent-runner.log.gz,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-container-merged-20261012/identity.json.gz,0,json,kernel_commit,6cb6b4ac3c631f613bf3e46f4c6cd0a0d06f3edb
+v-container-merged-20261012/identity.json.gz,0,json,kernel_dirty,
+v-container-merged-20261012/identity.json.gz,0,json,pahole,1.31
+v-container-merged-20261012/identity.json.gz,0,json,image_sha256,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7
+v-container-merged-20261012/identity.json.gz,0,json,btf_sha256,30431b234a38fc880894e78d3b3cba1ccc9cac891f69c10319054ab7ecdbc596
+v-container-merged-20261012/identity.json.gz,0,json,native_entries.length,20
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[0],_copy_from_user
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[1],copy_from_kernel_nofault
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[2],__mod_zone_page_state
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[3],_prb_read_valid
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[4],__SCT__apic_call_read
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[5],__SCT__apic_call_write
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[6],__const_udelay
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[7],ktime_get_with_offset
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[8],native_read_cr4
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[9],native_write_cr4
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[10],native_save_fl
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[11],native_read_msr_safe
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[12],__rdmsr
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[13],native_irq_disable
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[14],strncpy_from_user
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[15],strnlen_user
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[16],check_zeroed_user
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[17],ktime_get
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[18],ktime_get_ts64
+v-container-merged-20261012/identity.json.gz,0,json,native_entries[19],ktime_get_real_ts64
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.size,16
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.arg_type,0
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.mem_size_reg,4
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.user_address,5
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.nonnull,6
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.has_btf_offset,7
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.btf_offset,8
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.bpf_subprog_arg_info.members.,12
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.size,2368
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.thread_info,0
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.__state,24
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.saved_state,28
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.stack,32
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.usage,40
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.flags,44
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ptrace,48
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.on_cpu,52
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.wake_entry,56
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.wakee_flips,72
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.wakee_flip_decay_ts,80
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.last_wakee,88
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.recent_used_cpu,96
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.wake_cpu,100
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.on_rq,104
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.prio,108
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.static_prio,112
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.normal_prio,116
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rt_priority,120
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.se,128
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rt,384
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.dl,432
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.dl_server,704
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_class,712
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.stats,768
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.policy,768
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.max_allowed_capacity,776
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nr_cpus_allowed,784
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.cpus_ptr,792
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.user_cpus_ptr,800
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.cpus_mask,808
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.migration_pending,816
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.migration_disabled,824
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.migration_flags,826
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_nvcsw,832
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_holdout,840
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_idx,841
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_idle_cpu,844
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_holdout_list,848
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_exit_cpu,864
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_tasks_exit_list,872
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.trc_reader_nesting,888
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.trc_reader_scp,896
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_info,904
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.tasks,904
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pushable_tasks,920
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pushable_dl_tasks,960
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.mm,984
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.active_mm,992
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.exit_state,1000
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.exit_code,1004
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.exit_signal,1008
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pdeath_signal,1012
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.jobctl,1016
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.personality,1024
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_reset_on_fork,1028
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_contributes_to_load,1028
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_migrated,1028
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_task_hot,1028
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_remote_wakeup,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sched_rt_mutex,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.user_dumpable,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.in_execve,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.in_iowait,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.restore_sigmask,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.in_nf_duplicate,1032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.atomic_flags,1040
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.restart_block,1048
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pid,1104
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.tgid,1108
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.real_parent,1112
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.parent,1120
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.children,1128
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sibling,1144
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.group_leader,1160
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ptraced,1168
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ptrace_entry,1184
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.thread_pid,1200
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pid_links,1208
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.thread_node,1272
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.vfork_done,1288
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.set_child_tid,1296
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.clear_child_tid,1304
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.worker_private,1312
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.utime,1320
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.stime,1328
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.gtime,1336
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.prev_cputime,1344
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nvcsw,1368
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nivcsw,1376
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.start_time,1384
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.start_boottime,1392
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.min_flt,1400
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.maj_flt,1408
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.posix_cputimers,1416
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ptracer_cred,1416
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.real_cred,1424
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.cred,1432
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.comm,1440
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nameidata,1456
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.fs,1464
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.files,1472
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nsproxy,1480
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.signal,1488
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sighand,1496
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.blocked,1504
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.real_blocked,1512
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.saved_sigmask,1520
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pending,1528
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sas_ss_sp,1552
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sas_ss_size,1560
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.sas_ss_flags,1568
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.task_works,1576
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.seccomp,1584
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.syscall_dispatch,1584
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.parent_exec_id,1616
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.self_exec_id,1624
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.alloc_lock,1632
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_lock,1636
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.wake_q,1640
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_waiters,1648
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_top_task,1664
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_blocked_on,1672
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.blocked_on,1680
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.blocked_lock,1688
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.journal_info,1696
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.bio_list,1704
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.plug,1712
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.reclaim_state,1720
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.io_context,1728
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ptrace_message,1736
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.last_siginfo,1744
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ioac,1752
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.robust_list,1752
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_state_list,1760
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pi_state_cache,1776
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.futex_exit_mutex,1784
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.futex_state,1808
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.perf_recursion,1812
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.perf_event_ctxp,1816
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.perf_event_mutex,1824
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.perf_event_list,1848
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.perf_ctx_data,1864
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rseq,1872
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.mm_cid,1872
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.tlb_ubc,1872
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.splice_pipe,1896
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.task_frag,1904
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nr_dirtied,1920
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.nr_dirtied_pause,1924
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.dirty_paused_when,1928
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.timer_slack_ns,1936
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.default_timer_slack_ns,1944
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.curr_ret_stack,1952
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.curr_ret_depth,1956
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ret_stack,1960
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ftrace_timestamp,1968
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.ftrace_sleeptime,1976
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.trace_overrun,1984
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.tracing_graph_pause,1988
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.trace_recursion,1992
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.utask,2000
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.kmap_ctrl,2008
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu,2008
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.rcu_users,2024
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.pagefault_disabled,2028
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.oom_reaper_list,2032
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.oom_reaper_timer,2040
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.stack_vm_area,2080
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.stack_refcount,2088
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.bpf_storage,2096
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.bpf_ctx,2104
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.bpf_net_context,2112
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.l1d_flush_kill,2120
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.unwind_info,2136
+v-container-merged-20261012/identity.json.gz,0,json,btf_layouts.task_struct.members.thread,2176
+v-container-merged-20261012/identity.json.gz,0,json,native_inline.o_sha256,912c7c6e4535c611bcbe8eea637b803ba7c23cd85c61a307b03fcb24910bf9d4
+v-container-merged-20261012/identity.json.gz,0,json,libbpf.a_sha256,e69a0fa5f77b4c7a98890bc62049ba7694a73784f392abe846fcfc335409e4bf
+v-container-merged-20261012/negative-summary.json.gz,0,json,.length,2
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].label,wrong-offset
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv.length,30
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[0],python3
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[1],experiments/v-verifier/run-scalar-differential.py
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[2],--canonical
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[3],/workspaces/canonical/20261006-2d3e88d9f
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[4],--plugin
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[5],.build/v-buffer-stos-20261012/subprograms.so
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[6],--image
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[7],.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[8],--native-image
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[10],--control-source
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[11],experiments/v-verifier/offset-task-control.c
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[12],--bpf-control-bitcode
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[13],.build/v-container-20261012/wrong_offset.bc
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[14],--native-control-bitcode
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[15],.build/v-container-20261012/native-control-final-source.bc
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[16],--entry
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[17],read_task_offset
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[18],--verifier-entry
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[19],__wk_btf_726561645f7461736b5f6f6666736574
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[20],--cases
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[21],16
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[22],--first-min
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[23],0
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[24],--first-max
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[25],64
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[26],--build
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[27],.build/v-container-merged-wrong-offset-20261012
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[28],--out
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].argv[29],results/v-container-merged-20261012/wrong-offset
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].returncode,1
+v-container-merged-20261012/negative-summary.json.gz,0,json,[0].expected_rejection,requires BTF object offset 8
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].label,wrong-parent
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv.length,30
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[0],python3
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[1],experiments/v-verifier/run-scalar-differential.py
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[2],--canonical
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[3],/workspaces/canonical/20261006-2d3e88d9f
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[4],--plugin
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[5],.build/v-buffer-stos-20261012/subprograms.so
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[6],--image
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[7],.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[8],--native-image
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[10],--control-source
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[11],experiments/v-verifier/offset-task-control.c
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[12],--bpf-control-bitcode
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[13],.build/v-container-20261012/wrong_parent.bc
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[14],--native-control-bitcode
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[15],.build/v-container-20261012/native-control-final-source.bc
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[16],--entry
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[17],read_task_offset
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[18],--verifier-entry
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[19],__wk_btf_726561645f7461736b5f6f6666736574
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[20],--cases
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[21],16
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[22],--first-min
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[23],0
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[24],--first-max
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[25],64
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[26],--build
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[27],.build/v-container-merged-wrong-parent-20261012
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[28],--out
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].argv[29],results/v-container-merged-20261012/wrong-parent
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].returncode,1
+v-container-merged-20261012/negative-summary.json.gz,0,json,[1].expected_rejection,task_struct but vm_area_struct is expected
+v-container-merged-20261012.tar.gz:artifact-counts,0,json,regular_files,37
+v-container-merged-20261012.tar.gz:artifact-counts,0,json,member_bytes,12803256
+v-container-merged-20261012.tar.gz:artifact-counts,0,json,extensions..gz,36
+v-container-merged-20261012.tar.gz:artifact-counts,0,json,extensions..def,1

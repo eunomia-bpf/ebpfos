@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+proto-proc-subdir-20261013-preflight/extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=pde_subdir_find"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/tmp/proc-subdir-qnhfzxfa/source.bc""], ""rc"": 0}"
+proto-proc-subdir-20261013-preflight/extraction.log.gz,1,json_log_field,rc,0
+proto-proc-subdir-20261013-preflight/extraction.log.gz,1,field,func,"pde_subdir_find"","
+proto-proc-subdir-20261013-preflight:artifact-counts,0,json,regular_files,4
+proto-proc-subdir-20261013-preflight:artifact-counts,0,json,member_bytes,11021270
+proto-proc-subdir-20261013-preflight:artifact-counts,0,json,extensions..gz,4

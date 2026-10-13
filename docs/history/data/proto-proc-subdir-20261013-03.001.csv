@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+proto-proc-subdir-20261013-03/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/proc-subdir-verified-steps/run.py"", line 20, in main"
+proto-proc-subdir-20261013-03/failure.log.gz,14,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-history/wk-20261012T212637Z.tar.gz'
+proto-proc-subdir-20261013-03:artifact-counts,0,json,regular_files,8
+proto-proc-subdir-20261013-03:artifact-counts,0,json,member_bytes,19936
+proto-proc-subdir-20261013-03:artifact-counts,0,json,extensions..gz,8
