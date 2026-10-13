@@ -1,0 +1,65 @@
+left,right,result,reads,sequence
+empty,empty,1,2,L+0:0 R+0:0
+empty,newline,1,3,L+0:0 R+0:10 R+1:0
+empty,two_newlines,0,3,L+0:0 R+0:10 R+1:10
+empty,x,0,2,L+0:0 R+0:120
+empty,y,0,2,L+0:0 R+0:121
+empty,carriage_return,0,2,L+0:0 R+0:13
+empty,cr_newline,0,2,L+0:0 R+0:13
+empty,newline_a,0,3,L+0:0 R+0:10 R+1:97
+newline,empty,1,3,L+0:10 R+0:0 L+1:0
+newline,newline,1,4,L+0:10 R+0:10 L+1:0 R+1:0
+newline,two_newlines,1,5,L+0:10 R+0:10 L+1:0 R+1:10 R+2:0
+newline,x,0,3,L+0:10 R+0:120 L+1:0
+newline,y,0,3,L+0:10 R+0:121 L+1:0
+newline,carriage_return,0,3,L+0:10 R+0:13 L+1:0
+newline,cr_newline,0,3,L+0:10 R+0:13 L+1:0
+newline,newline_a,0,4,L+0:10 R+0:10 L+1:0 R+1:97
+two_newlines,empty,0,3,L+0:10 R+0:0 L+1:10
+two_newlines,newline,1,5,L+0:10 R+0:10 L+1:10 R+1:0 L+2:0
+two_newlines,two_newlines,1,6,L+0:10 R+0:10 L+1:10 R+1:10 L+2:0 R+2:0
+two_newlines,x,0,3,L+0:10 R+0:120 L+1:10
+two_newlines,y,0,3,L+0:10 R+0:121 L+1:10
+two_newlines,carriage_return,0,3,L+0:10 R+0:13 L+1:10
+two_newlines,cr_newline,0,3,L+0:10 R+0:13 L+1:10
+two_newlines,newline_a,0,5,L+0:10 R+0:10 L+1:10 R+1:97 L+2:0
+x,empty,0,2,L+0:120 R+0:0
+x,newline,0,2,L+0:120 R+0:10
+x,two_newlines,0,2,L+0:120 R+0:10
+x,x,1,4,L+0:120 R+0:120 L+1:0 R+1:0
+x,y,0,2,L+0:120 R+0:121
+x,carriage_return,0,2,L+0:120 R+0:13
+x,cr_newline,0,2,L+0:120 R+0:13
+x,newline_a,0,2,L+0:120 R+0:10
+y,empty,0,2,L+0:121 R+0:0
+y,newline,0,2,L+0:121 R+0:10
+y,two_newlines,0,2,L+0:121 R+0:10
+y,x,0,2,L+0:121 R+0:120
+y,y,1,4,L+0:121 R+0:121 L+1:0 R+1:0
+y,carriage_return,0,2,L+0:121 R+0:13
+y,cr_newline,0,2,L+0:121 R+0:13
+y,newline_a,0,2,L+0:121 R+0:10
+carriage_return,empty,0,2,L+0:13 R+0:0
+carriage_return,newline,0,2,L+0:13 R+0:10
+carriage_return,two_newlines,0,2,L+0:13 R+0:10
+carriage_return,x,0,2,L+0:13 R+0:120
+carriage_return,y,0,2,L+0:13 R+0:121
+carriage_return,carriage_return,1,4,L+0:13 R+0:13 L+1:0 R+1:0
+carriage_return,cr_newline,1,5,L+0:13 R+0:13 L+1:0 R+1:10 R+2:0
+carriage_return,newline_a,0,2,L+0:13 R+0:10
+cr_newline,empty,0,2,L+0:13 R+0:0
+cr_newline,newline,0,2,L+0:13 R+0:10
+cr_newline,two_newlines,0,2,L+0:13 R+0:10
+cr_newline,x,0,2,L+0:13 R+0:120
+cr_newline,y,0,2,L+0:13 R+0:121
+cr_newline,carriage_return,1,5,L+0:13 R+0:13 L+1:10 R+1:0 L+2:0
+cr_newline,cr_newline,1,6,L+0:13 R+0:13 L+1:10 R+1:10 L+2:0 R+2:0
+cr_newline,newline_a,0,2,L+0:13 R+0:10
+newline_a,empty,0,3,L+0:10 R+0:0 L+1:97
+newline_a,newline,0,4,L+0:10 R+0:10 L+1:97 R+1:0
+newline_a,two_newlines,0,4,L+0:10 R+0:10 L+1:97 R+1:10
+newline_a,x,0,3,L+0:10 R+0:120 L+1:97
+newline_a,y,0,3,L+0:10 R+0:121 L+1:97
+newline_a,carriage_return,0,3,L+0:10 R+0:13 L+1:97
+newline_a,cr_newline,0,3,L+0:10 R+0:13 L+1:97
+newline_a,newline_a,1,6,L+0:10 R+0:10 L+1:97 R+1:97 L+2:0 R+2:0

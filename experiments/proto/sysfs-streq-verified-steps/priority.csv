@@ -1,0 +1,2 @@
+function,wk_run,cause,trace_root,trace_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,raw
+sysfs_streq,wk-20261013T025513Z,loop_bound: infinite loop detected at insn #,kmem_cache_alloc_noprof,1089,kmem_cache_alloc_noprof -> kernel_init -> kernel_init_freeable -> async_init -> __ebpfos_direct_varargs_alloc_workqueue_noprof -> alloc_workqueue_va -> workqueue_sysfs_register -> wq_affn_scope_store -> sysfs_streq,843,0,results/proto-sysfs-streq-20261013-01

@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved,resume
+1,original 10 / sysfs_streq.bb.2,original .preheader / sysfs_streq.bb.1,equal current bytes; next left byte already read and nonzero,advanced left/right pointers; cached next left byte; original args and exit joins,read right byte at advanced pointer; compare with saved left byte
