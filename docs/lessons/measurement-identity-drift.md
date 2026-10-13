@@ -4,6 +4,17 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [October 13 joined preparation readback/CSV](../history/wk-runs/wk-20261013T140427Z-load-preparation.md)
+first uses the post-transformation `source-functions.tsv.gz` as its original
+cohort. That file already contains 661 auxiliaries: 21,626 entries, rather
+than 20,965 originals. The count assertion stops before publication; the failed
+script/log remain under `preparation-checkpoint-readback/`. Use the source
+inventory captured before transformations (`original/functions-0.tsv`) for
+the original/auxiliary split. The corrected partition matches all 18,966
+compiled IDs against 17,227 ready, 1,738 refused and one failed preparation;
+this establishes readiness counts, not admission or closure. Cache misses
+schedule KVM work and are not completed guest verdicts.
+
 The [October 13 native-inventory readback/CSV](../history/wk-runs/wk-20261013T132940Z-native-inventory.md)
 initially says SC's assembly repair awaits another compiler boundary. The
 frozen `140427Z` binary already differs from the failed runs, and its saved
