@@ -1,0 +1,925 @@
+member,line_in_preview,record,key,value
+proto-ftrace-reference-20261013-03/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/1.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/codegen-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-reference-20261013-03/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-reference-20261013-03/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-ftrace-reference-20261013-03/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/qemu.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/0.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/shape-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/reduced.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/0.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/stack-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,rows,5
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns.length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,columns[5],column_6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows.length,5
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0].length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][2],outcome
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][3],native_kvm
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][4],compiled_kvm
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[0][5],raw
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1].length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][0],1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][1],controller build
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][2],local oracle vector shadows expected result function
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[1][5],results/proto-ftrace-reference-20261013-01
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2].length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][0],2
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][1],controller link
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][2],omitted original ftrace_lookup_ip body; unresolved source callee
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][4],0
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[2][5],results/proto-ftrace-reference-20261013-02
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3].length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][0],3
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][1],scoped source pair and separate guests
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][2],1767 native calls and 3534 compiled comparisons; zero errors
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][3],1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][4],1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[3][5],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4].length,6
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][0],3
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][1],report extraction
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][2],ordered gates and both mismatch phases match; zero errors
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][3],1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][4],1
+proto-ftrace-reference-20261013-03/published-attempts.csv.gz,0,json,small_rows[4][5],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-README.md.gz,7,observation,text,paths**. The [earlier lookup](../ftrace-lookup-verified-steps/README.md) measured
+proto-ftrace-reference-20261013-03/published-README.md.gz,13,observation,text,split form inlines its actual body. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
+proto-ftrace-reference-20261013-03/published-README.md.gz,20,observation,text,**Result.** Unsplit rejects its loop at instruction 166 after 188 processed
+proto-ftrace-reference-20261013-03/published-README.md.gz,24,observation,text,prefix matches native with the result sentinel unpublished. Done and invalid
+proto-ftrace-reference-20261013-03/published-README.md.gz,27,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-ftrace-reference-20261013-03/published-README.md.gz,52,observation,text,"Each mismatch takes one cut, including the last mismatching entry in a failed"
+proto-ftrace-reference-20261013-03/published-README.md.gz,64,observation,text,| 17 | Exclusion-absence result `%109`. |
+proto-ftrace-reference-20261013-03/published-README.md.gz,66,observation,text,| 20 / 21 | Exclusion result-entry PHI `%108`; final boolean PHI `%110`. |
+proto-ftrace-reference-20261013-03/published-README.md.gz,70,observation,text,"`ops_references_ip.bb.14`. Status is pending 0, complete 1, invalid phase/null"
+proto-ftrace-reference-20261013-03/published-README.md.gz,101,observation,text,python3 experiments/proto/ftrace-reference-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-ftrace-reference-20261013-03/published-README.md.gz,102,observation,text,python3 experiments/proto/ftrace-reference-verified-steps/extract.py --raw results/<fresh-run>
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,rows,1
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns.length,7
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[0],function
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[3],cause
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,outcomes.length,1
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,outcomes[0].function,ops_references_ip
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows.length,1
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][0],ops_references_ip
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-ftrace-reference-20261013-03/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-ftrace-reference-20261013-03/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-ftrace-reference-20261013-03/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/native-ir.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/native-ir.log.gz,179,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,rows,1767
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns.length,25
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[0],id
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[2],enabled
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[3],ip
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[4],filter_nodes
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[5],notrace_nodes
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[6],filter_count
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[7],notrace_count
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[8],filter_flags
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[9],notrace_flags
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[10],filter_null
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[11],notrace_null
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[12],alias
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[13],gated_null
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[14],result
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[15],reads
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[16],positive_entered
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[17],exclusion_entered
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[18],positive_visited
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[19],exclusion_visited
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[20],positive_backedges
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[21],exclusion_backedges
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[22],exclusion_start
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[23],reason
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,columns[24],raw
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.kind.0,1458
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.kind.1,288
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.kind.2,16
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.kind.3,2
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.kind.4,3
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.result.0,1533
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.result.1,234
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.reason.disabled,731
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.reason.traces_all,66
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.reason.filter_miss,304
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.reason.allowed,168
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,counts.reason.excluded,498
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.length,1767
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.counts.reason.disabled,731
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.counts.reason.traces_all,66
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.counts.reason.filter_miss,304
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.counts.reason.allowed,168
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,outcomes.counts.reason.excluded,498
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.filter_count.count,1767
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.filter_count.min,0.0
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.filter_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.filter_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.notrace_count.count,1767
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.notrace_count.min,0.0
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.notrace_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,numeric.notrace_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-ftrace-reference-20261013-03/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/traced.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ftrace-reference-20261013-03/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-ftrace-reference-20261013-03/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native.o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/control""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/control-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/control-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-reference-20261013-03/published-analysis.md.gz,7,observation,text,"filter result model. All 3,534 compiled comparisons preserve **359,872 ordered"
+proto-ftrace-reference-20261013-03/published-analysis.md.gz,9,observation,text,"invalid-phase calls leave all storage unchanged. [Measurements](measurements.csv),"
+proto-ftrace-reference-20261013-03/published-analysis.md.gz,15,observation,text,processed instructions and seventeen states. Step/group admit after 435/494
+proto-ftrace-reference-20261013-03/published-analysis.md.gz,23,observation,text,"The README names both exact mismatch edges, cursor PHIs and saved cells."
+proto-ftrace-reference-20261013-03/published-analysis.md.gz,43,observation,text,its local oracle vector shadows the expected-result function. Attempt `-02/`
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,rows,3535
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns.length,17
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[3],column_4
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[4],column_5
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[5],column_6
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[6],column_7
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[7],column_8
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[8],column_9
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[9],column_10
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[10],column_11
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[11],column_12
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[12],column_13
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[13],column_14
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[14],column_15
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[15],column_16
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,columns[16],column_17
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/published-cases.csv.gz,0,json,small_rows.length,0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,rows,4
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns.length,23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][7],2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][9],188
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][11],17
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][12],17
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 166
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][2],303
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][3],1544
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][4],71248
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][5],176
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][6],16
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][7],2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][8],2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][9],435
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][11],35
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][12],35
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][15],1767
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][16],179936
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][17],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][18],83670
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][19],513
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][2],366
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][3],1829
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][4],71248
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][5],176
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][6],16
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][7],2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][8],2
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][9],494
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][11],44
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][12],44
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][15],1767
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][16],179936
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][17],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][18],5085
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][19],32
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-ftrace-reference-20261013-03/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/ir-16.log.gz,140,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-reference-20261013-03/ir-16.log.gz,448,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-reference-20261013-03/ir-16.log.gz,606,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,607,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,611,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,617,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b309d8fcc34dc87085f1bd3ca1927d55"")"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,640,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-reference-20261013-03/ir-16.log.gz,653,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-reference-20261013-03/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/1.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/shape-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/compiled-host-guest.json.gz,0,json,returncode,0
+proto-ftrace-reference-20261013-03/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ftrace-reference-20261013-03/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/ir-1.log.gz,140,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-reference-20261013-03/ir-1.log.gz,448,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-reference-20261013-03/ir-1.log.gz,479,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,480,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,484,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,490,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b309d8fcc34dc87085f1bd3ca1927d55"")"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,513,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-reference-20261013-03/ir-1.log.gz,526,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-reference-20261013-03/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/16.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/stack-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/compiler.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv.length,16
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[3],host
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[5],4
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[6],-m
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[7],1024
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/compiled-guest/initramfs.gz
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[12],-append
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-reference-20261013-03/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-reference-20261013-03/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/reader.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/reader-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/ir-0.log.gz,113,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !116"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,298,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,304,observation,text,"switch i64 %115, label %invalid ["
+proto-ftrace-reference-20261013-03/ir-0.log.gz,331,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,332,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,336,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,342,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b309d8fcc34dc87085f1bd3ca1927d55"")"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,365,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-reference-20261013-03/ir-0.log.gz,378,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-reference-20261013-03/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/traced.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/traced-shape.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/publication.log.gz,0,limitation,unread_bytes,oversized single log line
+proto-ftrace-reference-20261013-03/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/0.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/codegen-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-reference-20261013-03/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-reference-20261013-03/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv.length,28
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[3],625999
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[7],240s
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[11],0
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[15],host
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[17],4
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[18],-m
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[19],1024
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native-guest/initramfs.gz
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[24],-append
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ftrace-reference-20261013-03/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[3],625999
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/compiled-guest/initramfs.gz
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ftrace-reference-20261013-03/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ftrace-reference-20261013-03/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/native-codegen.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ftrace-reference-20261013-03/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,function,ops_references_ip
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-ftrace-reference-20261013-03/context.json.gz,0,json,scope,Positive filter and exclusion filter ordering through separate hash searches; private source objects; no new operation or full batch
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv.length,16
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[3],host
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[5],4
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[6],-m
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[7],1024
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native-guest/initramfs.gz
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[12],-append
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-reference-20261013-03/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-reference-20261013-03/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/members"", ""--entry"", ""ops_references_ip"", ""--out"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source-graph.tsv""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/source-extraction.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source.bc"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/combined.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/reader-link.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/source-ir.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/source-ir.log.gz,179,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-reference-20261013-03/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/shape-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-reference-20261013-03/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-reference-20261013-03/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/shape.cpp:3:
+proto-ftrace-reference-20261013-03/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/sources/ftrace-reference-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-ftrace-reference-20261013-03/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/16.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/codegen-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-reference-20261013-03/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-reference-20261013-03/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-ftrace-reference-20261013-03/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-reference-20261013-03/native-serial.log.gz,3055,observation,text,PROTO_RESULTS_END
+proto-ftrace-reference-20261013-03/native-host-guest.json.gz,0,json,returncode,0
+proto-ftrace-reference-20261013-03/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ftrace-reference-20261013-03/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-reference-20261013-03/compiled-serial.log.gz,871,observation,text,PROTO_RESULTS_END
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,rows,13
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns.length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[0],category
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[1],cases
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[2],reads
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[3],positive_backedges
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[4],exclusion_backedges
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[5],positive
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,columns[6],raw
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.disabled,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.traces_all,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.filter_miss,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.excluded,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.allowed,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.both_walks,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.same_hash,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.null_hash,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.count_one_long_chain,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.zero_count_modified,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.257_nodes,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.duplicate_keys,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,counts.category.gated_null_pair,1
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows.length,13
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][0],disabled
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][1],731
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][2],731
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][3],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][5],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[0][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][0],traces_all
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][1],66
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][2],504
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][5],66
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[1][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][0],filter_miss
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][1],304
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][2],53460
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][3],25652
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][5],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[2][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][0],excluded
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][1],498
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][2],85232
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][3],18741
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][4],20371
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][5],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[3][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][0],allowed
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][1],168
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][2],40009
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][3],6247
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][4],12659
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][5],168
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[4][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][0],both_walks
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][1],663
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][2],125201
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][3],24988
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][4],33030
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][5],165
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[5][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][0],same_hash
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][1],144
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][2],27688
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][3],9840
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][4],3260
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][5],24
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[6][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][0],null_hash
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][1],12
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][2],80
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][3],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][5],10
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[7][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][0],count_one_long_chain
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][1],96
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][2],24588
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][3],7872
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][4],3924
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][5],12
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[8][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][0],zero_count_modified
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][1],56
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][2],12424
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][3],3936
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][4],1962
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][5],10
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[9][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][0],257_nodes
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][1],385
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][2],129823
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][3],38476
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][4],24997
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][5],53
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[10][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][0],duplicate_keys
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][1],3
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][2],42
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][3],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][5],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[11][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12].length,7
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][0],gated_null_pair
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][1],2
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][2],2
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][3],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][4],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][5],0
+proto-ftrace-reference-20261013-03/published-coverage.csv.gz,0,json,small_rows[12][6],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/16.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/shape-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.function,ops_references_ip
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.compiled,true
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.admitted,false
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.closure_complete,false
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 140
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,blocker.callee,ops_references_ip
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,blocker.functions,838
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,blocker.state,rejected
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,blocker.owner,U
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-ftrace-reference-20261013-03/selection.json.gz,0,json,new_operations,0
+proto-ftrace-reference-20261013-03/status-addition.json.gz,0,json,addition,"[Serial filter searches/CSV](../experiments/proto/ftrace-reference-verified-steps/README.md): ops_references_ip cuts both mismatching-entry edges; resume by reading the saved current entry next link, with positive/exclusion phases kept distinct. Step/group admit at 435/494; 3,534 separate-native KVM comparisons preserve 359,872 ordered reads, zero errors. Exact edges and sixteen saved cells recorded for U; 838 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation. "
+proto-ftrace-reference-20261013-03/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/shape"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/native.bc""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/native-shape.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/extract.log.gz,1,observation,text,"{""original_native_calls"": 1767, ""compiled_comparisons"": 3534, ""reads"": 359872, ""positive_backedges"": 50640, ""exclusion_backedges"": 33030, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-22"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 2, ""cuts"": 0, ""processed"": 188, ""limit"": 1000000, ""total_states"": 17, ""peak_states"": 17, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""writes"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""infinite loop detected at insn 166"", ""raw"": ""results/proto-ftrace-reference-20261013-03""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""303"", ""jit_bytes"": ""1544"", ""map_bytes"": ""71248"", ""record_bytes"": 176, ""spills"": 16, ""source_loops"": 2, ""cuts"": 2, ""processed"": 435, ""limit"": 1000000, ""total_states"": 35, ""peak_states"": 35, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 1767, ""reads"": 179936, ""writes"": 0, ""pending"": 83670, ""maximum_pending"": 513, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ftrace-reference-20261013-03""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""366"", ""jit_bytes"": ""1829"", ""map_bytes"": ""71248"", ""record_bytes"": 176, ""spills"": 16, ""source_loops"": 2, ""cuts"": 2, ""processed"": 494, ""limit"": 1000000, ""total_states"": 44, ""peak_states"": 44, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 1767, ""reads"": 179936, ""writes"": 0, ""pending"": 5085, ""maximum_pending"": 32, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ftrace-reference-20261013-03""}]}"
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,original_native_calls,1767
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,compiled_comparisons,3534
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,reads,359872
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,positive_backedges,50640
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,exclusion_backedges,33030
+proto-ftrace-reference-20261013-03/extract.log.gz,1,json_log_field,errors,0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,rows,2
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns.length,9
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[2],header
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[7],source_writes
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows.length,2
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][1],ops_references_ip.bb.12 -> ops_references_ip.bb.11
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][2],ops_references_ip.bb.11
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][3],50640
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][4],708
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][5],mismatching current entry %66 as next-link address in PHI %63; original query %5 and hash pair %14
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][6],read saved entry next link; then compare the next non-NULL entry IP
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][1],ftrace_lookup_ip.bb.5.i -> ftrace_lookup_ip.bb.4.i
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][2],ftrace_lookup_ip.bb.4.i
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][3],33030
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][4],471
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][5],mismatching current entry %102 as next-link address in PHI %99; original query %5; source exit PHIs
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][6],read saved entry next link; then compare the next non-NULL entry IP
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][7],0
+proto-ftrace-reference-20261013-03/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-ftrace-reference-20261013-03
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,rows,1767
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns.length,22
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[0],id
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[1],kind
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[2],enabled
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[3],ip
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[4],filter_bits
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[5],notrace_bits
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[6],filter_nodes
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[7],notrace_nodes
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[8],filter_count
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[9],notrace_count
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[10],filter_flags
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[11],notrace_flags
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[12],filter_null
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[13],notrace_null
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[14],alias
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[15],gated_null
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[16],result
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[17],traced_result
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[18],expected
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[19],events
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[20],input_errors
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,columns[21],errors
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.kind.0,1458
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.kind.1,288
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.kind.2,16
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.kind.3,2
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.kind.4,3
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.result.0,1533
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.result.1,234
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.traced_result.0,1533
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,counts.traced_result.1,234
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,outcomes.length,1767
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.filter_count.count,1767
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.filter_count.min,0.0
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.filter_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.filter_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.notrace_count.count,1767
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.notrace_count.min,0.0
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.notrace_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,numeric.notrace_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/published-native.csv.gz,0,json,small_rows.length,0
+proto-ftrace-reference-20261013-03/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-reference-20261013-03/work/1.o""], ""rc"": 0}"
+proto-ftrace-reference-20261013-03/stack-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-reference-20261013-03/compiled/1-verifier.log.gz,1562,observation,text,stack depth 0+0+0
+proto-ftrace-reference-20261013-03/compiled/1-verifier.log.gz,1563,observation,text,processed 435 insns (limit 1000000) max_states_per_insn 0 total_states 35 peak_states 35 mark_read 0
+proto-ftrace-reference-20261013-03/compiled/0-verifier.log.gz,1102,observation,text,infinite loop detected at insn 166
+proto-ftrace-reference-20261013-03/compiled/0-verifier.log.gz,1106,observation,text,stack depth 0+16+0
+proto-ftrace-reference-20261013-03/compiled/0-verifier.log.gz,1107,observation,text,processed 188 insns (limit 1000000) max_states_per_insn 0 total_states 17 peak_states 17 mark_read 0
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,rows,3535
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns.length,17
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-ftrace-reference-20261013-03/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-reference-20261013-03/compiled/kernel.log.gz,349,observation,text,"[    1.651808] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-reference-20261013-03/compiled/kernel.log.gz,356,observation,text,[    1.662500] busybox (67) used greatest stack depth: 13848 bytes left
+proto-ftrace-reference-20261013-03/compiled/kernel.log.gz,358,observation,text,[    3.404603] control (72) used greatest stack depth: 13000 bytes left
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,rows,4
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns.length,6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][3],303
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][4],1544
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[2][5],71248
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][3],366
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][4],1829
+proto-ftrace-reference-20261013-03/compiled/admission.csv.gz,0,json,small_rows[3][5],71248
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,rows,2
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][0],3534
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-ftrace-reference-20261013-03/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,65,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,91,observation,text,libbpf: prog 'reference_entry': BPF program load failed: -EINVAL
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,92,observation,text,libbpf: prog 'reference_entry': failed to load: -EINVAL
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,93,observation,text,libbpf: failed to load object '/0.o'
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,158,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-reference-20261013-03/compiled/control.log.gz,265,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-reference-20261013-03/compiled/16-verifier.log.gz,1894,observation,text,stack depth 0+0+0+0
+proto-ftrace-reference-20261013-03/compiled/16-verifier.log.gz,1895,observation,text,processed 494 insns (limit 1000000) max_states_per_insn 0 total_states 44 peak_states 44 mark_read 0
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,rows,1767
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns.length,22
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[0],id
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[1],kind
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[2],enabled
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[3],ip
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[4],filter_bits
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[5],notrace_bits
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[6],filter_nodes
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[7],notrace_nodes
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[8],filter_count
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[9],notrace_count
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[10],filter_flags
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[11],notrace_flags
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[12],filter_null
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[13],notrace_null
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[14],alias
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[15],gated_null
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[16],result
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[17],traced_result
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[18],expected
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[19],events
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[20],input_errors
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,columns[21],errors
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,header_recognized,true
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,schema_known,true
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,schema_source,named header
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.kind.0,1458
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.kind.1,288
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.kind.2,16
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.kind.3,2
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.kind.4,3
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.result.0,1533
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.result.1,234
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.traced_result.0,1533
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,counts.traced_result.1,234
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,outcomes.length,1767
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.filter_count.count,1767
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.filter_count.min,0.0
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.filter_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.filter_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.notrace_count.count,1767
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.notrace_count.min,0.0
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.notrace_count.max,1.8446744073709552e+19
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,numeric.notrace_count.sum,1.770887431076117e+21
+proto-ftrace-reference-20261013-03/native/cases.csv.gz,0,json,small_rows.length,0
+proto-ftrace-reference-20261013-03/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-reference-20261013-03/native/kernel.log.gz,349,observation,text,"[    1.706330] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-reference-20261013-03/native/kernel.log.gz,356,observation,text,[    1.728124] busybox (68) used greatest stack depth: 13848 bytes left
+proto-ftrace-reference-20261013-03/native/kernel.log.gz,357,observation,text,[    1.732203] busybox (69) used greatest stack depth: 13840 bytes left
+proto-ftrace-reference-20261013-03/native/kernel.log.gz,359,observation,text,[    1.841967] control (73) used greatest stack depth: 13592 bytes left
+proto-ftrace-reference-20261013-03:artifact-counts,0,json,regular_files,105
+proto-ftrace-reference-20261013-03:artifact-counts,0,json,member_bytes,3061806
+proto-ftrace-reference-20261013-03:artifact-counts,0,json,extensions..gz,105

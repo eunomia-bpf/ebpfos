@@ -1,0 +1,1521 @@
+member,line_in_preview,record,key,value
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,.length,1
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].id,1
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].callees,restore_fpregs_from_fpstate
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].indirect,0
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].assembly,0
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].native_callees,restore_fpregs_from_fpstate
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].native_entry,
+p-native-fpu-callers-20261013/caller-load-selection.json.gz,0,json,[0].object,/tmp/p-native-fpu-callers-20261013/after/1/load.o
+p-native-fpu-callers-20261013/callers.serial.log.gz,95,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 635424 (timeout)
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,.length,18
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[0].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[0].function,__switch_to
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[0].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[0].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to
+unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[1].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[1].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[1].stage,compiled
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[1].diagnostic,
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[2].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[2].function,fpu_sync_fpstate
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[2].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[2].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[2].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[3].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[3].function,fpu_clone
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[3].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[3].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[3].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[4].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[4].function,switch_fpu_return
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[4].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[4].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[4].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[5].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[5].function,fpregs_lock_and_load
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[5].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[5].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[5].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[6].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[6].function,copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[6].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[6].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[6].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[7].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[7].function,__xfd_enable_feature
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[7].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[7].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[7].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[8].arm,object-before
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[8].function,fixup_exception
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[8].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[8].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[8].diagnostic,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[9].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[9].function,__switch_to
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[9].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[9].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[9].diagnostic,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to
+unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[10].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[10].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[10].stage,compiled
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[10].rc,0
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[10].diagnostic,
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[11].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[11].function,fpu_sync_fpstate
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[11].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[11].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[11].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[12].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[12].function,fpu_clone
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[12].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[12].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[12].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[13].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[13].function,switch_fpu_return
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[13].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[13].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[13].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[14].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[14].function,fpregs_lock_and_load
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[14].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[14].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[14].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[15].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[15].function,copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[15].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[15].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[15].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[16].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[16].function,__xfd_enable_feature
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[16].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[16].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[16].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+"
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[17].arm,object-after
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[17].function,fixup_exception
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[17].stage,assembly-requirements
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[17].rc,1
+p-native-fpu-callers-20261013/object-scoped-compile-results.json.gz,0,json,[17].diagnostic,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+"
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,pointer_values,3
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-6-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-1-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-6-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/after-6-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":1,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,native_global_object_arguments,1
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-1-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,field_accesses,1
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,pointer_values,2
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,typed_object_parameters,1
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-2-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/candidate-build.log.gz,1,observation,text,In file included from /tmp/p-native-fpu-callers-20261013/compiler-source/tools/componentizer/btf_type_pass.cpp:41:
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":19,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""integer_pointer_values"":3,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,field_accesses,19
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,integer_pointer_values,3
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,pointer_values,23
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-0-types.log.gz,4,observation,text,pointer_result_abi __switch_to
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,pointer_values,8
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-3-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-0-assembly-requirements.log.gz,1,observation,text,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to"
+p-native-fpu-callers-20261013/after-0-assembly-requirements.log.gz,1,field,opcode,MOV32sr;
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":19,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""integer_pointer_values"":3,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,field_accesses,19
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,integer_pointer_values,3
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,pointer_values,23
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-0-types.log.gz,4,observation,text,pointer_result_abi __switch_to
+p-native-fpu-callers-20261013/after-3-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+p-native-fpu-callers-20261013/after-3-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-before-6-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/object-before-6-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-4-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+p-native-fpu-callers-20261013/object-after-4-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,pointer_values,8
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-3-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":68,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":12,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":52,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,field_accesses,68
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,integer_pointer_values,12
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,pointer_values,52
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,4,observation,text,pointer_result_abi search_exception_tables
+p-native-fpu-callers-20261013/object-before-8-types.log.gz,5,observation,text,pointer_result_abi insn_get_addr_ref
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,.length,2
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].label,driver
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv.length,9
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/driver
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[1],--input
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[2],/tmp/p-native-fpu-callers-20261013/after/1/types.bc
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[3],--entry
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[4],fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[5],--btf
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[6],/workspaces/repository/.build/p-native-gs-boundary-20261013/image/vmlinux
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[7],--out
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].argv[8],/tmp/p-native-fpu-callers-20261013/after/1/driver.bc
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[0].rc,0
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].label,codegen
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv.length,7
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[0],llc-18
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[2],-mcpu=v3
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[3],-filetype=obj
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[4],/tmp/p-native-fpu-callers-20261013/after/1/driver.bc
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[5],-o
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].argv[6],/tmp/p-native-fpu-callers-20261013/after/1/load.o
+p-native-fpu-callers-20261013/caller-load-prepare-commands.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/callers.guest.json.gz,0,json,complete,true
+p-native-fpu-callers-20261013/callers.guest.json.gz,0,json,returncode,0
+p-native-fpu-callers-20261013/callers.guest.json.gz,0,json,elapsed_seconds,9.068230411969125
+p-native-fpu-callers-20261013/callers.guest.json.gz,0,json,host_reclaimed,true
+p-native-fpu-callers-20261013/callers.guest.json.gz,0,json,source_admission_claim,false
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":68,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":5,""indexed_object_arguments"":0,""integer_pointer_values"":12,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":52,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,field_accesses,68
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,import_prototypes,5
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,integer_pointer_values,12
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,pointer_values,52
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-8-types.log.gz,4,observation,text,pointer_result_abi search_exception_tables
+p-native-fpu-callers-20261013/before-8-types.log.gz,5,observation,text,pointer_result_abi insn_get_addr_ref
+p-native-fpu-callers-20261013/object-before-3-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+p-native-fpu-callers-20261013/object-before-3-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,1,observation,text,scalar_field PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,2,observation,text,fixed_array PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,3,observation,text,complete_array_pair PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,4,observation,text,enum PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,5,observation,text,volatile PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,6,observation,text,unread_callback_prototype PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,7,observation,text,partial_integer PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,8,observation,text,pointer_cell PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,9,observation,text,writer PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,10,observation,text,escape PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,11,observation,text,dynamic_array PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,12,observation,text,atomic PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,13,observation,text,member_name_mismatch PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,14,observation,text,member_width_mismatch PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,15,observation,text,missing_var PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,16,observation,text,freed_init_storage PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,17,observation,text,numeric_union_views PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,18,observation,text,pointer_union_view PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,19,observation,text,bitfield_cell PASS
+p-native-fpu-callers-20261013/scalar-controls-final.log.gz,20,observation,text,real_definition PASS
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,.length,2
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].label,object
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv.length,6
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[0],python3
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[1],/workspaces/repository/tools/componentizer/native_set/test_object_arguments.py
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[2],--plugin
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-fpu-callers-20261013/candidate-types.so
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[4],--pahole
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[0].rc,0
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].label,scalar
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv.length,6
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[0],python3
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[1],/workspaces/repository/tools/componentizer/native_set/test_read_globals.py
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[2],--plugin
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-fpu-callers-20261013/candidate-types.so
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[4],--pahole
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-fpu-callers-20261013/controls-commands.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/object-controls-final.log.gz,1,observation,text,whole_object PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,2,observation,text,constant_object PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,3,observation,text,aliased_metadata PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,4,observation,text,repeated_calls PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,5,observation,text,unknown_call PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,6,observation,text,other_pointee PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,7,observation,text,opaque_pointee PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,8,observation,text,user_address PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,9,observation,text,field_address PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,10,observation,text,offset_address PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,11,observation,text,mixed_read PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,12,observation,text,mixed_write PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,13,observation,text,pointer_store PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,14,observation,text,pointer_return PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,15,observation,text,selected_pointer PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,16,observation,text,init_storage PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,17,observation,text,percpu_storage PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,18,observation,text,missing_var PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,19,observation,text,source_member_name PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,20,observation,text,source_signedness PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,21,observation,text,source_extent PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,22,observation,text,stale_function PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,23,observation,text,stale_prototype PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,24,observation,text,missing_call_contract PASS
+p-native-fpu-callers-20261013/object-controls-final.log.gz,25,observation,text,no_debug PASS
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,.length,1
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].id,1
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].rc,-95
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].errno,95
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].stage,open
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].load_instructions,0
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].global_functions,0
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].verifier_log_capacity,8388608
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].verifier_log_bytes,0
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].verifier_log_full,false
+p-native-fpu-callers-20261013/load-results.json.gz,0,json,[0].verifier_log_level,2
+p-native-fpu-callers-20261013/before-2-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+p-native-fpu-callers-20261013/before-2-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-5-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-scoped-compile-commands.json.gz,0,json,.length,130
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":5,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,import_prototypes,5
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,pointer_values,8
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-3-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-4-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":68,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":12,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":1,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":52,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,field_accesses,68
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,integer_pointer_values,12
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,native_global_object_arguments,1
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,pointer_values,52
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,4,observation,text,pointer_result_abi search_exception_tables
+p-native-fpu-callers-20261013/object-after-8-types.log.gz,5,observation,text,pointer_result_abi insn_get_addr_ref
+p-native-fpu-callers-20261013/object-after-0-assembly-requirements.log.gz,1,observation,text,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to"
+p-native-fpu-callers-20261013/object-after-0-assembly-requirements.log.gz,1,field,opcode,MOV32sr;
+p-native-fpu-callers-20261013/object-after-8-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+p-native-fpu-callers-20261013/object-after-8-assembly-requirements.log.gz,1,field,opcode,MOV64ri;
+p-native-fpu-callers-20261013/object-before-5-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+p-native-fpu-callers-20261013/object-before-5-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":68,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":12,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":52,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,field_accesses,68
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,integer_pointer_values,12
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,pointer_values,52
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-8-types.log.gz,4,observation,text,pointer_result_abi search_exception_tables
+p-native-fpu-callers-20261013/after-8-types.log.gz,5,observation,text,pointer_result_abi insn_get_addr_ref
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":12,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,field_accesses,4
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,pointer_values,12
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-7-types.log.gz,4,observation,text,pointer_result_abi __vmalloc_node_noprof
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-4-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":19,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""integer_pointer_values"":3,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,field_accesses,19
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,integer_pointer_values,3
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,pointer_values,23
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-0-types.log.gz,4,observation,text,pointer_result_abi __switch_to
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,.length,2
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].arm,candidate
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv.length,21
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[2],-std=c++17
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[3],-fno-exceptions
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[4],-funwind-tables
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[5],-D_GNU_SOURCE
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[9],-L/usr/lib/llvm-18/lib
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[10],-lLLVM-18
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[11],-std=c++17
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[12],-fPIC
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[13],-shared
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[14],-I/tmp/p-native-fpu-callers-20261013/include
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[15],/tmp/p-native-fpu-callers-20261013/compiler-source/tools/componentizer/btf_type_pass.cpp
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[16],-o
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[17],/tmp/p-native-fpu-callers-20261013/candidate-types.so
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[18],-l:libbpf.so.1
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[19],-lelf
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].argv[20],-lz
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[0].rc,0
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].arm,baseline
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv.length,21
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[0],clang++-18
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[1],-I/usr/lib/llvm-18/include
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[2],-std=c++17
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[3],-fno-exceptions
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[4],-funwind-tables
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[5],-D_GNU_SOURCE
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[6],-D__STDC_CONSTANT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[7],-D__STDC_FORMAT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[8],-D__STDC_LIMIT_MACROS
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[9],-L/usr/lib/llvm-18/lib
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[10],-lLLVM-18
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[11],-std=c++17
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[12],-fPIC
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[13],-shared
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[14],-I/tmp/p-native-fpu-callers-20261013/include
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[15],/tmp/p-native-fpu-callers-20261013/compiler-source/tools/componentizer/baseline-type-pass.cpp
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[16],-o
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[17],/tmp/p-native-fpu-callers-20261013/baseline-types.so
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[18],-l:libbpf.so.1
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[19],-lelf
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].argv[20],-lz
+p-native-fpu-callers-20261013/compiler-build-commands.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/object-before-7-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+p-native-fpu-callers-20261013/object-before-7-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-6-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/object-after-6-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/before-5-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+p-native-fpu-callers-20261013/before-5-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-before-4-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+p-native-fpu-callers-20261013/object-before-4-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-5-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":12,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,field_accesses,4
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,pointer_values,12
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-7-types.log.gz,4,observation,text,pointer_result_abi __vmalloc_node_noprof
+p-native-fpu-callers-20261013/object-before-2-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+p-native-fpu-callers-20261013/object-before-2-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":19,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":3,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,field_accesses,19
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,integer_pointer_values,3
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,pointer_values,23
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-0-types.log.gz,4,observation,text,pointer_result_abi __switch_to
+p-native-fpu-callers-20261013/before-6-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/before-6-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,pointer_values,3
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-6-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":5,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":12,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,field_accesses,4
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,import_prototypes,5
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,pointer_values,12
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-7-types.log.gz,4,observation,text,pointer_result_abi __vmalloc_node_noprof
+p-native-fpu-callers-20261013/object-controls.log.gz,1,observation,text,whole_object PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,2,observation,text,constant_object PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,3,observation,text,repeated_calls PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,4,observation,text,unknown_call PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,5,observation,text,other_pointee PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,6,observation,text,opaque_pointee PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,7,observation,text,user_address PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,8,observation,text,field_address PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,9,observation,text,offset_address PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,10,observation,text,mixed_read PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,11,observation,text,mixed_write PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,12,observation,text,pointer_store PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,13,observation,text,pointer_return PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,14,observation,text,selected_pointer PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,15,observation,text,init_storage PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,16,observation,text,percpu_storage PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,17,observation,text,missing_var PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,18,observation,text,source_member_name PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,19,observation,text,source_signedness PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,20,observation,text,source_extent PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,21,observation,text,stale_function PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,22,observation,text,stale_prototype PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,23,observation,text,missing_call_contract PASS
+p-native-fpu-callers-20261013/object-controls.log.gz,24,observation,text,no_debug PASS
+p-native-fpu-callers-20261013/after-8-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+p-native-fpu-callers-20261013/after-8-assembly-requirements.log.gz,1,field,opcode,MOV64ri;
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,.length,18
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[0].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[0].function,__switch_to
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[0].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[0].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to
+unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[1].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[1].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[1].stage,compiled
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[1].diagnostic,
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[2].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[2].function,fpu_sync_fpstate
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[2].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[2].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[2].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[3].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[3].function,fpu_clone
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[3].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[3].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[3].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[4].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[4].function,switch_fpu_return
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[4].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[4].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[4].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[5].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[5].function,fpregs_lock_and_load
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[5].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[5].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[5].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[6].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[6].function,copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[6].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[6].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[6].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[7].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[7].function,__xfd_enable_feature
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[7].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[7].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[7].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[8].arm,before
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[8].function,fixup_exception
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[8].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[8].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[8].diagnostic,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[9].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[9].function,__switch_to
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[9].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[9].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[9].diagnostic,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to
+unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to
+unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to
+unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[10].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[10].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[10].stage,compiled
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[10].rc,0
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[10].diagnostic,
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[11].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[11].function,fpu_sync_fpstate
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[11].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[11].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[11].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[12].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[12].function,fpu_clone
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[12].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[12].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[12].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[13].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[13].function,switch_fpu_return
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[13].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[13].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[13].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[14].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[14].function,fpregs_lock_and_load
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[14].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[14].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[14].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[15].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[15].function,copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[15].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[15].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[15].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[16].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[16].function,__xfd_enable_feature
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[16].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[16].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[16].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+"
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[17].arm,after
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[17].function,fixup_exception
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[17].stage,assembly-requirements
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[17].rc,1
+p-native-fpu-callers-20261013/scoped-compile-results.json.gz,0,json,[17].diagnostic,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+"
+p-native-fpu-callers-20261013/object-after-5-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+p-native-fpu-callers-20261013/object-after-5-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,field_accesses,1
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,pointer_values,2
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,typed_object_parameters,1
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-2-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-7-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+p-native-fpu-callers-20261013/before-7-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,pointer_values,3
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-6-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,field_accesses,1
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,pointer_values,2
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,typed_object_parameters,1
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-2-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-0-assembly-requirements.log.gz,1,observation,text,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to"
+p-native-fpu-callers-20261013/before-0-assembly-requirements.log.gz,1,field,opcode,MOV32sr;
+p-native-fpu-callers-20261013/object-after-3-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+p-native-fpu-callers-20261013/object-after-3-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-4-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-4-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+p-native-fpu-callers-20261013/before-4-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-4-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking.length,2
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[0].callee,save_fpregs_to_fpstate
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[0].functions,839
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[0].state,not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[0].cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[0].owner,P
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[1].callee,restore_fpregs_from_fpstate
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[1].functions,838
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[1].state,not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[1].cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4"
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,ranking[1].owner,P
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts.length,9
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].function,__switch_to
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].compiled,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].failure_cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0"
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].failure_owner,P
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[0].own_body_verdict,not_compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].function,fpu_reset_from_exception_fixup
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[1].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].function,fpu_sync_fpstate
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[2].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].function,fpu_clone
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[3].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].function,switch_fpu_return
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[4].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].function,fpregs_lock_and_load
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[5].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].function,copy_fpstate_to_sigframe
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].compiled,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].failure_cause,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].failure_owner,P
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[6].own_body_verdict,not_compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].function,__xfd_enable_feature
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].compiled,true
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].failure_cause,dependency not compiled
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].failure_owner,V
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[7].own_body_verdict,not_checked
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].function,fixup_exception
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].compiled,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].admitted,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].closure_complete,false
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].failure_cause,assembly: typed CPU/context storage binding required
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].failure_owner,U
+p-native-fpu-callers-20261013/wk-selection.json.gz,0,json,original_verdicts[8].own_body_verdict,not_compiled
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,.length,2
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].arm,before
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv.length,6
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[0],opt-18
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/tmp/p-native-global-reads-20261013/final-types.so
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-set,default<O2>,verify"
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-fpu-callers-20261013/scope.bc
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[4],-o
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].argv[5],/tmp/p-native-fpu-callers-20261013/before.bc
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[0].rc,0
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].arm,after
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv.length,6
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-global-reads-20261013/final-types.so
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-set,default<O2>,verify"
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-fpu-callers-20261013/scope.bc
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[4],-o
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-fpu-callers-20261013/after.bc
+p-native-fpu-callers-20261013/binding-commands.json.gz,0,json,[1].rc,0
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,head,629166a5ab48bbfd901f50be0a7a45bffb993bda
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command.length,21
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[0],clang++-18
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[1],-I/usr/lib/llvm-18/include
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[2],-std=c++17
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[3],-fno-exceptions
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[4],-funwind-tables
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[5],-D_GNU_SOURCE
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[6],-D__STDC_CONSTANT_MACROS
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[7],-D__STDC_FORMAT_MACROS
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[8],-D__STDC_LIMIT_MACROS
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[9],-L/usr/lib/llvm-18/lib
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[10],-lLLVM-18
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[11],-std=c++17
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[12],-fPIC
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[13],-shared
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[14],-I/tmp/p-native-fpu-callers-20261013/include
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[15],/tmp/p-native-fpu-callers-20261013/compiler-source/tools/componentizer/btf_type_pass.cpp
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[16],-o
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[17],/tmp/p-native-fpu-callers-20261013/candidate-types.so
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[18],-l:libbpf.so.1
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[19],-lelf
+p-native-fpu-callers-20261013/compiler.json.gz,0,json,command[20],-lz
+p-native-fpu-callers-20261013/before-3-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+p-native-fpu-callers-20261013/before-3-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,rows,0
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,columns.length,4
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,columns[0],function
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,columns[1],btf_id
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,columns[2],offset
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,columns[3],size
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,malformed_rows,0
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,header_recognized,true
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,preface.length,0
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,schema_known,true
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,schema_source,named header
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,outcomes.length,0
+p-native-fpu-callers-20261013/zero-field-authority.tsv.gz,0,json,small_rows.length,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-5-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/after-1-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-1-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-8-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+p-native-fpu-callers-20261013/before-8-assembly-requirements.log.gz,1,field,opcode,MOV64ri;
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":12,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,call_parameters,1
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,field_accesses,4
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,pointer_values,12
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-7-types.log.gz,4,observation,text,pointer_result_abi __vmalloc_node_noprof
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,import_prototypes,1
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,pointer_values,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-after-5-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/after-4-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+p-native-fpu-callers-20261013/after-4-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/after-2-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+p-native-fpu-callers-20261013/after-2-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-7-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+p-native-fpu-callers-20261013/object-after-7-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/after-7-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+p-native-fpu-callers-20261013/after-7-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/scoped-compile-commands.json.gz,0,json,.length,130
+p-native-fpu-callers-20261013/after-5-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+p-native-fpu-callers-20261013/after-5-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/object-after-2-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+p-native-fpu-callers-20261013/object-after-2-assembly-requirements.log.gz,1,field,opcode,MOV64rm;
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,field_accesses,1
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,import_prototypes,4
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,pointer_values,2
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,typed_object_parameters,1
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-2-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/object-before-0-assembly-requirements.log.gz,1,observation,text,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to"
+p-native-fpu-callers-20261013/object-before-0-assembly-requirements.log.gz,1,field,opcode,MOV32sr;
+p-native-fpu-callers-20261013/object-before-8-assembly-requirements.log.gz,1,observation,text,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception
+p-native-fpu-callers-20261013/object-before-8-assembly-requirements.log.gz,1,field,opcode,MOV64ri;
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv.length,16
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[2],-cpu
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[3],host
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[4],-smp
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[5],4
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[6],-m
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[7],1024
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[8],-kernel
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-gs-boundary-20261013/image/arch/x86/boot/bzImage
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[10],-initrd
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[11],/tmp/p-native-fpu-callers-20261013/callers.initramfs.gz
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[12],-append
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[14],-nographic
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,argv[15],-no-reboot
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,image_sha256,9cd3b57d8af9df17d58614d1737056b5fe44396ae60952ae56a953063f124448
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,inputs.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,inputs.fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+p-native-fpu-callers-20261013/callers.command.json.gz,0,json,inputs.1.o,ddcf13360121f1144864ea882d1f38b2e9c004c1cf55e405146dd03aa6213106
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":3,""indexed_object_arguments"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":3,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,import_prototypes,3
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,native_global_scalar_reads,3
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,pointer_values,8
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/object-before-3-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_scalar_reads"":2,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,call_parameters,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,container_relations,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,field_accesses,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,forward_enums,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,integer_pointer_values,1
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,native_global_scalar_reads,2
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,pointer_values,3
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,prototypes,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-fpu-callers-20261013/before-6-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-fpu-callers-20261013/callers/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-fpu-callers-20261013/callers/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-fpu-callers-20261013/callers/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,rc,-95
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,errno,95
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,stage,open
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,load_instructions,0
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,global_functions,0
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,verifier_log_capacity,8388608
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,verifier_log_bytes,0
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,verifier_log_full,false
+p-native-fpu-callers-20261013/callers/1.json.gz,0,json,verifier_log_level,2
+p-native-fpu-callers-20261013:artifact-counts,0,json,regular_files,309
+p-native-fpu-callers-20261013:artifact-counts,0,json,member_bytes,17276922
+p-native-fpu-callers-20261013:artifact-counts,0,json,extensions..gz,309

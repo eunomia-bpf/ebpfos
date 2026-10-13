@@ -160,3 +160,6 @@ v-copy-nullability-20261012,2026-10-13T16:54Z
 p-sgdt-20261012,2026-10-13T17:57Z
 u-field-source-nonnull,2026-10-13T17:57Z
 v-copy-nonnull-order-20261012,2026-10-13T17:57Z
+p-lgdt-20261012,2026-10-13T18:03Z
+u-system-index-regression,2026-10-13T18:03Z
+v-buffer-reader-20261012,2026-10-13T18:03Z

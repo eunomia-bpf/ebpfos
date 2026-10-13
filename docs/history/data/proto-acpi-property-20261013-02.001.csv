@@ -1,0 +1,937 @@
+member,line_in_preview,record,key,value
+proto-acpi-property-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/1.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-acpi-property-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-acpi-property-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-acpi-property-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-acpi-property-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/reduced.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/0.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,rows,4
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns.length,6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,columns[5],column_6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows.length,4
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0].length,6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][2],outcome
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][3],native_kvm
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][4],compiled_kvm
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][5],raw
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1].length,6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][0],1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][1],source layout validation
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][2],incorrect 56-byte fixture expectation; actual source record is 48 bytes
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][4],0
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][5],results/proto-acpi-property-20261013-01
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2].length,6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][0],2
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][1],scoped source pair and separate guests
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][2],1278 native calls and 2556 compiled comparisons; zero errors
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][3],1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][4],1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][5],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3].length,6
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][0],2
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][1],report extraction
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][2],ordered accesses and all three phase counts match; zero errors
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][3],1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][4],1
+proto-acpi-property-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][5],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-README.md.gz,12,observation,text,body and reuses the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
+proto-acpi-property-20261013-02/published-README.md.gz,16,observation,text,"65-property packages, optional NULL output, type mismatch, duplicates and the"
+proto-acpi-property-20261013-02/published-README.md.gz,17,observation,text,source's invalid-argument gates. Original and observed native calls match an
+proto-acpi-property-20261013-02/published-README.md.gz,18,observation,text,independent result and output-address model.
+proto-acpi-property-20261013-02/published-README.md.gz,20,observation,text,"**Result.** Unsplit rejects its 8,193-jump sequence after 101,034 processed"
+proto-acpi-property-20261013-02/published-README.md.gz,24,observation,text,zero errors. Every pending prefix matches native while the result and caller's
+proto-acpi-property-20261013-02/published-README.md.gz,25,observation,text,output slot remain unpublished. Done and invalid-phase calls leave storage unchanged.
+proto-acpi-property-20261013-02/published-README.md.gz,27,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-acpi-property-20261013-02/published-README.md.gz,39,observation,text,No pending return may expose a candidate that could still fail its type check.
+proto-acpi-property-20261013-02/published-README.md.gz,62,observation,text,"| 26–30 | List PHI `%29`, index PHI `%46`, comparison cursor PHIs `%55`/`%56`, comparison-result PHI `%69`. |"
+proto-acpi-property-20261013-02/published-README.md.gz,63,observation,text,"| 31–32 | Matched pair exit PHI `%.lcssa`, function-result PHI `%80`. |"
+proto-acpi-property-20261013-02/published-README.md.gz,68,observation,text,"the original 32-bit result and completes. Status is pending 0, complete 1,"
+proto-acpi-property-20261013-02/published-README.md.gz,69,observation,text,invalid phase/null record 2. A sixteen-call wrapper stops on completion and
+proto-acpi-property-20261013-02/published-README.md.gz,75,observation,text,"checks the value's type, returning `-EPROTO` on mismatch. **`bb.10`** handles"
+proto-acpi-property-20261013-02/published-README.md.gz,77,observation,text,returns 0. Exhaustion or invalid source arguments return `-EINVAL` without a
+proto-acpi-property-20261013-02/published-README.md.gz,96,observation,text,python3 experiments/proto/acpi-property-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-acpi-property-20261013-02/published-README.md.gz,97,observation,text,python3 experiments/proto/acpi-property-verified-steps/extract.py --raw results/<fresh-run>
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,rows,1
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns.length,7
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[0],function
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[3],cause
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,counts.cause.verifier_limit: The sequence of # jumps is too complex.,1
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,outcomes.length,1
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,outcomes[0].function,acpi_data_get_property
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,outcomes[0].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows.length,1
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][0],acpi_data_get_property
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][3],verifier_limit: The sequence of # jumps is too complex.
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-acpi-property-20261013-02/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-acpi-property-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-acpi-property-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-property-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/native-ir.log.gz,132,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,rows,1278
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns.length,23
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[0],id
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[2],groups
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[3],count
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[4],length
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[5],requested
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[6],actual
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[7],match
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[8],null_output
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[9],prefix
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[10],duplicate
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[11],gate
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[12],result
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[13],position
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[14],reads
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[15],writes
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[16],visited
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[17],first_match
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[18],list_backedges
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[19],package_backedges
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[20],string_backedges
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[21],reason
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,columns[22],raw
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.0,1200
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.1,36
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.2,24
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.3,12
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.4,6
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.result.18446744073709551594,504
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.result.0,324
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.result.18446744073709551545,450
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.absent_or_invalid,504
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.success,324
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.wrong_type,450
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,outcomes.length,1278
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.absent_or_invalid,504
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.success,324
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.wrong_type,450
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,numeric.count.count,1278
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,numeric.count.min,0.0
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,numeric.count.max,65.0
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,numeric.count.sum,11298.0
+proto-acpi-property-20261013-02/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-acpi-property-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-acpi-property-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-acpi-property-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/control""], ""rc"": 0}"
+proto-acpi-property-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-acpi-property-20261013-02/published-analysis.md.gz,7,observation,text,"independent result/output model. All 2,556 compiled comparisons preserve"
+proto-acpi-property-20261013-02/published-analysis.md.gz,10,observation,text,"invalid phases leave all storage unchanged. [Measurements](measurements.csv),"
+proto-acpi-property-20261013-02/published-analysis.md.gz,15,observation,text,"processed instructions and 1,382 states. Step/group admit after 585/648"
+proto-acpi-property-20261013-02/published-analysis.md.gz,34,observation,text,invalid calls. Optional NULL output receives no writes. Twelve duplicate-name
+proto-acpi-property-20261013-02/published-analysis.md.gz,35,observation,text,"cases retain the first pair's result, including type failures before a later"
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,rows,2557
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns.length,21
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[3],column_4
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[4],column_5
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[5],column_6
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[6],column_7
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[7],column_8
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[8],column_9
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[9],column_10
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[10],column_11
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[11],column_12
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[12],column_13
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[13],column_14
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[14],column_15
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[15],column_16
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[16],column_17
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[17],column_18
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[18],column_19
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[19],column_20
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,columns[20],column_21
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/published-cases.csv.gz,0,json,small_rows.length,0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,rows,4
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns.length,23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][1],-7
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][7],3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][9],101034
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][11],1382
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][12],1382
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][21],The sequence of 8193 jumps is too complex.
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][2],331
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][3],1805
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][4],235120
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][5],296
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][6],31
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][7],3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][8],3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][9],585
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][11],42
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][12],42
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][15],1278
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][16],135084
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][17],170
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][18],49620
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][19],2142
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][2],394
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][3],2090
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][4],235120
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][5],296
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][6],31
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][7],3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][8],3
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][9],648
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][11],50
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][12],50
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][15],1278
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][16],135084
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][17],170
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][18],2784
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][19],133
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-acpi-property-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-property-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/ir-16.log.gz,205,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-acpi-property-20261013-02/ir-16.log.gz,520,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-acpi-property-20261013-02/ir-16.log.gz,683,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-acpi-property-20261013-02/ir-16.log.gz,684,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-16.log.gz,688,observation,text,"!7 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-16.log.gz,694,observation,text,"!13 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3882f06c951f140f5f46d7bb286be69b"")"
+proto-acpi-property-20261013-02/ir-16.log.gz,717,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-property-20261013-02/ir-16.log.gz,730,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-acpi-property-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-acpi-property-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-acpi-property-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-property-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/ir-1.log.gz,205,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-acpi-property-20261013-02/ir-1.log.gz,520,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-acpi-property-20261013-02/ir-1.log.gz,556,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-acpi-property-20261013-02/ir-1.log.gz,557,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-1.log.gz,561,observation,text,"!7 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-1.log.gz,567,observation,text,"!13 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3882f06c951f140f5f46d7bb286be69b"")"
+proto-acpi-property-20261013-02/ir-1.log.gz,590,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-property-20261013-02/ir-1.log.gz,603,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-acpi-property-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/16.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-acpi-property-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-acpi-property-20261013-02/work/compiled-guest/initramfs.gz
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-acpi-property-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-acpi-property-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-property-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/ir-0.log.gz,163,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !153"
+proto-acpi-property-20261013-02/ir-0.log.gz,306,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-acpi-property-20261013-02/ir-0.log.gz,312,observation,text,"switch i64 %85, label %invalid ["
+proto-acpi-property-20261013-02/ir-0.log.gz,340,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-acpi-property-20261013-02/ir-0.log.gz,341,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-0.log.gz,345,observation,text,"!7 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e0bddda119663a60c84d9ff1ee492185"")"
+proto-acpi-property-20261013-02/ir-0.log.gz,351,observation,text,"!13 = !DIFile(filename: ""results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3882f06c951f140f5f46d7bb286be69b"")"
+proto-acpi-property-20261013-02/ir-0.log.gz,374,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-property-20261013-02/ir-0.log.gz,387,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-acpi-property-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/publication.log.gz,0,limitation,unread_bytes,oversized single log line
+proto-acpi-property-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/0.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-acpi-property-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-acpi-property-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[3],632411
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-acpi-property-20261013-02/work/native-guest/initramfs.gz
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-acpi-property-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],632411
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-acpi-property-20261013-02/work/compiled-guest/initramfs.gz
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-acpi-property-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-acpi-property-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/native.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-acpi-property-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-acpi-property-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-acpi-property-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-acpi-property-20261013-02/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-acpi-property-20261013-02/context.json.gz,0,json,function,acpi_data_get_property
+proto-acpi-property-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-acpi-property-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-acpi-property-20261013-02/context.json.gz,0,json,scope,Property list and package lookup; first match type check and optional pointer publication; private source objects; no new operation or full batch
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-acpi-property-20261013-02/work/native-guest/initramfs.gz
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-acpi-property-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-acpi-property-20261013-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/members"", ""--entry"", ""acpi_data_get_property"", ""--out"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source-graph.tsv""], ""rc"": 0}"
+proto-acpi-property-20261013-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-property-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/source-ir.log.gz,132,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-property-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape""], ""rc"": 0}"
+proto-acpi-property-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-acpi-property-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-acpi-property-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/shape.cpp:3:
+proto-acpi-property-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-acpi-property-20261013-02/work/sources/acpi-property-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-acpi-property-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/16.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-acpi-property-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-acpi-property-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-acpi-property-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-acpi-property-20261013-02/native-serial.log.gz,2142,observation,text,PROTO_RESULTS_END
+proto-acpi-property-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-acpi-property-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-acpi-property-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-acpi-property-20261013-02/compiled-serial.log.gz,6308,observation,text,PROTO_RESULTS_END
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,rows,13
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns.length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[0],category
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[1],cases
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[2],reads
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[3],writes
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[4],list_backedges
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[5],package_backedges
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[6],string_backedges
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,columns[7],raw
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.success,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.wrong_type,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.absent_or_invalid,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.optional_output,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.empty_list,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.empty_package,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.empty_name,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.long_common_prefix,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.duplicate_name,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.null_data,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.null_name,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.null_data_pointer,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,counts.category.65_properties,1
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows.length,13
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][0],success
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][1],324
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][2],46718
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][3],170
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][4],160
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][5],2832
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][6],15516
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][0],wrong_type
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][1],450
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][2],37936
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][4],224
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][5],3528
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][6],8766
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][0],absent_or_invalid
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][1],504
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][2],50430
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][4],326
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][5],4192
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][6],14076
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][0],optional_output
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][1],621
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][2],30226
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][4],346
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][5],4916
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][6],1365
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][0],empty_list
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][1],160
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][2],320
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][4],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][5],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][0],empty_package
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][1],120
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][2],720
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][4],80
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][5],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][0],empty_name
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][1],600
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][2],25208
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][3],72
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][4],340
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][5],4400
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][0],long_common_prefix
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][1],36
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][2],74632
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][3],16
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][4],18
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][5],720
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][6],35628
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][0],duplicate_name
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][1],12
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][2],668
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][3],4
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][4],12
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][5],72
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][6],84
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][0],null_data
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][1],2
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][2],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][4],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][5],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][0],null_name
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][1],2
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][2],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][4],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][5],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][0],null_data_pointer
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][1],2
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][2],2
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][3],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][4],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][5],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][6],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12].length,8
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][0],65_properties
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][1],24
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][2],4326
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][3],6
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][4],0
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][5],960
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][6],126
+proto-acpi-property-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][7],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.function,acpi_data_get_property
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.verifier_class,verifier_limit
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.verifier_message,The sequence of 8193 jumps is too complex.
+proto-acpi-property-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-acpi-property-20261013-02/selection.json.gz,0,json,blocker.callee,acpi_data_get_property
+proto-acpi-property-20261013-02/selection.json.gz,0,json,blocker.functions,838
+proto-acpi-property-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-acpi-property-20261013-02/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-acpi-property-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-acpi-property-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-acpi-property-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-acpi-property-20261013-02/status-addition.json.gz,0,json,addition,"[First-match property lookup/CSV](../experiments/proto/acpi-property-verified-steps/README.md): acpi_data_get_property cuts list/package/name backedges; retains the candidate pair through first-match type checking and writes optional output only on success. Step/group admit at 585/648; 2,556 separate-native KVM comparisons preserve 270,168 reads and 340 pointer writes, zero errors. Exact three edges and thirty-one saved cells recorded for U; 838 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation. "
+proto-acpi-property-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-property-20261013-02/work/shape"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-acpi-property-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/extract.log.gz,1,observation,text,"{""original_native_calls"": 1278, ""compiled_comparisons"": 2556, ""reads"": 270168, ""writes"": 340, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-7"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 3, ""cuts"": 0, ""processed"": 101034, ""limit"": 1000000, ""total_states"": 1382, ""peak_states"": 1382, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""writes"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""The sequence of 8193 jumps is too complex."", ""raw"": ""results/proto-acpi-property-20261013-02""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""331"", ""jit_bytes"": ""1805"", ""map_bytes"": ""235120"", ""record_bytes"": 296, ""spills"": 31, ""source_loops"": 3, ""cuts"": 3, ""processed"": 585, ""limit"": 1000000, ""total_states"": 42, ""peak_states"": 42, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 1278, ""reads"": 135084, ""writes"": 170, ""pending"": 49620, ""maximum_pending"": 2142, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-acpi-property-20261013-02""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""394"", ""jit_bytes"": ""2090"", ""map_bytes"": ""235120"", ""record_bytes"": 296, ""spills"": 31, ""source_loops"": 3, ""cuts"": 3, ""processed"": 648, ""limit"": 1000000, ""total_states"": 50, ""peak_states"": 50, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 1278, ""reads"": 135084, ""writes"": 170, ""pending"": 2784, ""maximum_pending"": 133, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-acpi-property-20261013-02""}]}"
+proto-acpi-property-20261013-02/extract.log.gz,1,json_log_field,original_native_calls,1278
+proto-acpi-property-20261013-02/extract.log.gz,1,json_log_field,compiled_comparisons,2556
+proto-acpi-property-20261013-02/extract.log.gz,1,json_log_field,reads,270168
+proto-acpi-property-20261013-02/extract.log.gz,1,json_log_field,writes,340
+proto-acpi-property-20261013-02/extract.log.gz,1,json_log_field,errors,0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,rows,3
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns.length,9
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[2],header
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[7],output_writes_before_pending
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows.length,3
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][1],acpi_data_get_property.bb.3 -> acpi_data_get_property.bb.4
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][2],acpi_data_get_property.bb.4
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][3],710
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][4],430
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][5],already-read next properties node %27; list sentinel %20; source query %6/type %9/output %12
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][6],header PHI %29 takes next node; read its properties and count
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][1],acpi_data_get_property.bb.6 -> acpi_data_get_property.bb.7
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][2],acpi_data_get_property.bb.7
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][3],10552
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][4],546
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][5],incremented property index %44; elements %42/count %43; enclosing list node and call arguments
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][6],header PHI %46 takes next index; load that property pair and name
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][7],0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2].length,9
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][1],strcmp.bb.3.i -> strcmp.bb.1.i
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][2],strcmp.bb.1.i
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][3],38358
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][4],426
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][5],advanced query/name cursors %67/%66 after equal nonzero bytes; current pair %50; outer indexes and call arguments
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][6],header PHIs %55/%56 take advanced cursors; compare next bytes
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][7],0
+proto-acpi-property-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][8],results/proto-acpi-property-20261013-02
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,rows,1278
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns.length,20
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[0],id
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[1],kind
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[2],groups
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[3],count
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[4],length
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[5],requested
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[6],actual
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[7],match
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[8],null_output
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[9],prefix
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[10],duplicate
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[11],gate
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[12],result
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[13],traced_result
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[14],expected
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[15],position
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[16],expected_position
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[17],events
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[18],input_errors
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,columns[19],errors
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.kind.0,1200
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.kind.1,36
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.kind.2,24
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.kind.3,12
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.kind.4,6
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.result.18446744073709551594,504
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.result.0,324
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.result.18446744073709551545,450
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.traced_result.18446744073709551594,504
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.traced_result.0,324
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,counts.traced_result.18446744073709551545,450
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,outcomes.length,1278
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,numeric.count.count,1278
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,numeric.count.min,0.0
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,numeric.count.max,65.0
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,numeric.count.sum,11298.0
+proto-acpi-property-20261013-02/published-native.csv.gz,0,json,small_rows.length,0
+proto-acpi-property-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-acpi-property-20261013-02/work/1.o""], ""rc"": 0}"
+proto-acpi-property-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-acpi-property-20261013-02/compiled/1-verifier.log.gz,1938,observation,text,stack depth 0+0+0+0+0
+proto-acpi-property-20261013-02/compiled/1-verifier.log.gz,1939,observation,text,processed 585 insns (limit 1000000) max_states_per_insn 2 total_states 42 peak_states 42 mark_read 0
+proto-acpi-property-20261013-02/compiled/0-verifier.log.gz,137319,observation,text,stack depth 0+72+0+0+0
+proto-acpi-property-20261013-02/compiled/0-verifier.log.gz,137320,observation,text,processed 101034 insns (limit 1000000) max_states_per_insn 4 total_states 1382 peak_states 1382 mark_read 0
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,rows,2557
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns.length,21
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-acpi-property-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-acpi-property-20261013-02/compiled/kernel.log.gz,349,observation,text,"[    1.988692] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-acpi-property-20261013-02/compiled/kernel.log.gz,356,observation,text,[    2.012544] busybox (69) used greatest stack depth: 13848 bytes left
+proto-acpi-property-20261013-02/compiled/kernel.log.gz,357,observation,text,[    2.027283] busybox (71) used greatest stack depth: 13808 bytes left
+proto-acpi-property-20261013-02/compiled/kernel.log.gz,363,observation,text,[   10.947504] control (74) used greatest stack depth: 13032 bytes left
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],331
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1805
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],235120
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],394
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],2090
+proto-acpi-property-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],235120
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],2556
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-acpi-property-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-acpi-property-20261013-02/compiled/control.log.gz,66,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-acpi-property-20261013-02/compiled/control.log.gz,87,observation,text,libbpf: prog 'property_entry': BPF program load failed: -E2BIG
+proto-acpi-property-20261013-02/compiled/control.log.gz,88,observation,text,libbpf: prog 'property_entry': failed to load: -E2BIG
+proto-acpi-property-20261013-02/compiled/control.log.gz,89,observation,text,libbpf: failed to load object '/0.o'
+proto-acpi-property-20261013-02/compiled/control.log.gz,155,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-acpi-property-20261013-02/compiled/control.log.gz,258,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-acpi-property-20261013-02/compiled/16-verifier.log.gz,2276,observation,text,stack depth 0+0+0+0+0+0
+proto-acpi-property-20261013-02/compiled/16-verifier.log.gz,2277,observation,text,processed 648 insns (limit 1000000) max_states_per_insn 2 total_states 50 peak_states 50 mark_read 0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,rows,1278
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns.length,20
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[1],kind
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[2],groups
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[3],count
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[4],length
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[5],requested
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[6],actual
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[7],match
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[8],null_output
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[9],prefix
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[10],duplicate
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[11],gate
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[12],result
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[13],traced_result
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[14],expected
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[15],position
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[16],expected_position
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[17],events
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[18],input_errors
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,columns[19],errors
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,1200
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,36
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,24
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,12
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.kind.4,6
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.result.18446744073709551594,504
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.result.0,324
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.result.18446744073709551545,450
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.18446744073709551594,504
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.0,324
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.18446744073709551545,450
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,outcomes.length,1278
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,numeric.count.count,1278
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,numeric.count.min,0.0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,numeric.count.max,65.0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,numeric.count.sum,11298.0
+proto-acpi-property-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-acpi-property-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-acpi-property-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.340237] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-acpi-property-20261013-02/native/kernel.log.gz,356,observation,text,[    1.354992] busybox (68) used greatest stack depth: 13848 bytes left
+proto-acpi-property-20261013-02/native/kernel.log.gz,357,observation,text,[    1.363180] busybox (69) used greatest stack depth: 13752 bytes left
+proto-acpi-property-20261013-02:artifact-counts,0,json,regular_files,105
+proto-acpi-property-20261013-02:artifact-counts,0,json,member_bytes,3684929
+proto-acpi-property-20261013-02:artifact-counts,0,json,extensions..gz,105
