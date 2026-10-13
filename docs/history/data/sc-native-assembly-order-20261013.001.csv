@@ -1,0 +1,228 @@
+member,line_in_preview,record,key,value
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,admission_measured,false
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,assembly_aliases,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,auxiliary_definitions.length,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,caller_variants,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,definitions.length,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,definitions[0],nop_func
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,existing_ir_bodies,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions.length,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].abi_failure,
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].closures_blocked,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].decode_failure,
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].decoded_instructions,2
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].direction_flag_clear_on_entry,true
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].failure,
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].function,nop_func
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].lifted,true
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].missing_source_object,.build/p-asm-files/alternative-module.o
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].object,linked image extent
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].opcodes.ENDBR64,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].opcodes.RET64,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].rebound_single_call_sites,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].size,5
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].status,lifted
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,functions[0].unresolved_inline_call_sites,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,lifted,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,native_inline_register_sites,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,rebound_callers.length,0
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,schema,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,selected,1
+sc-native-assembly-order-20261013/nop-before-image.json.gz,0,json,unavailable,0
+sc-native-assembly-order-20261013/nop-check.log.gz,10,observation,text,"""-load-pass-plugin=/workspaces/repository/.build/sc-native-assembly-order-20261013/before.so"","
+sc-native-assembly-order-20261013/nop-check.log.gz,10,field,load-pass-plugin,"/workspaces/repository/.build/sc-native-assembly-order-20261013/before.so"","
+sc-native-assembly-order-20261013/nop-check.log.gz,36,observation,text,"""-load-pass-plugin=/workspaces/repository/.build/sc-native-assembly-order-20261013/batch.so"","
+sc-native-assembly-order-20261013/nop-check.log.gz,36,field,load-pass-plugin,"/workspaces/repository/.build/sc-native-assembly-order-20261013/batch.so"","
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,admission_measured,false
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,assembly_aliases,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,auxiliary_definitions.length,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,caller_variants,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,definitions.length,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,existing_ir_bodies,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,failure_clusters.No such file or directory,1
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions.length,1
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].abi_failure,no observed caller ABI
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].closures_blocked,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].decode_failure,No such file or directory
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].decoded_instructions,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].direction_flag_clear_on_entry,false
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].failure,No such file or directory
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].function,nop_func
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].lifted,false
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].object,.build/p-asm-files/alternative-module.o
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].rebound_single_call_sites,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].size,5
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].status,unavailable
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,functions[0].unresolved_inline_call_sites,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,lifted,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,native_inline_register_sites,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,rebound_callers.length,0
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,schema,1
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,selected,1
+sc-native-assembly-order-20261013/nop-before-corrected.json.gz,0,json,unavailable,1
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261013T134808Z
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,output_modes.unit,420
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,outputs.unit,79db1cbbc021328be24588ed6c10401a69e60f5484515fd9d1d622b988b7f525
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,rc,0
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv.length,6
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[0],opt-18
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[1],-load-pass-plugin=types.so
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[3],$INPUT:unit
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[4],-o
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.argv[5],$OUTPUT:unit
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries.length,2
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[0].length,2
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[0][0],opt-18
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[0][1],67ebe8635087b5ebe22d8f085d5e5857e431f86be9ed76576e59b86b9743c0fb
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[1].length,2
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[1][0],types.so
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.binaries[1][1],378094ea1e5857318d6ce8237c416144c4545c6178f37f348c134802ce6c3de4
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.btf,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.image,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.libbpf,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.native_inline,c1357a7fcde9d7955a74f19404dac9fbc79cc65be3af2f5568ed29393a420d19
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.native_set,639e602d1dcd27b2ec80e863797ef6838232b79b44c888faa8cf4f94861dc44c
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_ASM_FILES_FEATURES,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_LIBBPF_ARCHIVE,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_NATIVE_INLINE_IR,$INPUT:native-inline
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_NATIVE_SET,$INPUT:native-set
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_STATIC_CALL_BTF,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.EBPFOS_TYPE_BTF,$INPUT:btf
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.environment.P_X86_TABLE,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.inputs.btf,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.inputs.native-inline,c1357a7fcde9d7955a74f19404dac9fbc79cc65be3af2f5568ed29393a420d19
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.inputs.native-set,639e602d1dcd27b2ec80e863797ef6838232b79b44c888faa8cf4f94861dc44c
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.inputs.unit,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.kind,image/native-set
+sc-native-assembly-order-20261013/native-record.json.gz,0,json,recipe.stdin,null
+sc-native-assembly-order-20261013/publication-check-failure.log.gz,1,observation,text,Initial git diff --cached --check refused CSV CRLF line terminators as trailing whitespace; CSV normalized to LF before publication. No commit was made by the failed attempt.
+sc-native-assembly-order-20261013/all-batch-controls.log.gz,3,observation,text,Ran 18 tests in 5.160s
+sc-native-assembly-order-20261013/all-batch-controls.log.gz,5,observation,text,OK
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,admission_measured,false
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,assembly_aliases,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,auxiliary_definitions.length,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,caller_variants,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,definitions.length,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,existing_ir_bodies,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions.length,1
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].closures_blocked,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].function,nop_func
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].lifted,false
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].rebound_single_call_sites,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].size,5
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].status,declared native entry
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,functions[0].unresolved_inline_call_sites,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,lifted,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,native_inline_register_sites,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,rebound_callers.length,0
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,schema,1
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,selected,1
+sc-native-assembly-order-20261013/nop-after-image.json.gz,0,json,unavailable,0
+sc-native-assembly-order-20261013/nop-before.log.gz,1,observation,text,LLVM ERROR: cannot read machine features
+sc-native-assembly-order-20261013/nop-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=.build/sc-native-assembly-order-20261013/before.so -passes=ebpfos-asm-file-batch,verify .build/sc-native-assembly-order-20261013/nop-native.bc -o .build/sc-native-assembly-order-20261013/nop-before.bc"
+sc-native-assembly-order-20261013/nop-before.log.gz,4,field,load-pass-plugin,.build/sc-native-assembly-order-20261013/before.so
+sc-native-assembly-order-20261013/nop-before.log.gz,4,field,passes,"ebpfos-asm-file-batch,verify"
+sc-native-assembly-order-20261013/new-controls.log.gz,3,observation,text,ERROR: test_declared_native_entries_keep_their_declaration (tools.componentizer.plan.test_asm_file_batch.AssemblyBatch.test_declared_native_entries_keep_their_declaration)
+sc-native-assembly-order-20261013/new-controls.log.gz,7,observation,text,"subprocess.run(['opt-18','-load-pass-plugin',BUILD/'batch.so',"
+sc-native-assembly-order-20261013/new-controls.log.gz,10,observation,text,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin', PosixPath('/workspaces/repository/.build/sc-native-assembly-order-20261013/batch.so'), '-passes=ebpfos-asm-file-batch,verify', PosixPath('/tmp/tmpa1_epbt9/input.ll'), '-S', '-o', PosixPath('/tmp/tmpa1_epbt9/output.ll')]' returned non-zero exit status 1."
+sc-native-assembly-order-20261013/new-controls.log.gz,10,field,passes,"ebpfos-asm-file-batch,verify',"
+sc-native-assembly-order-20261013/new-controls.log.gz,13,observation,text,Ran 1 test in 0.051s
+sc-native-assembly-order-20261013/new-controls.log.gz,15,observation,text,FAILED (errors=1)
+sc-native-assembly-order-20261013/new-controls.log.gz,15,field,errors,1)
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,commit,577bc745ff5e99db56e2c0a71164c75a53e7d748
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,prior_head,cdc22be7d043c489d391447173752baf00945e80
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths.length,6
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/native-imports.md
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/native-assembly-order-20261013.csv
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[4],tools/componentizer/plan/asm_file_batch.h
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,paths[5],tools/componentizer/plan/test_asm_file_batch.py
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/plan/asm_file_batch.h,b404037827eb6a9bf6994c4f83654b75168211802aacecea15203995f9eb542b
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/plan/test_asm_file_batch.py,990dd5706bc7907d4c8cf8ba7c1647f9e13af26ac6e09aa85b4f06964b06be18
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/native-imports.md,d6205bca3f19ef16b7576dc3d2bacfb638872c67c6330c2a8defae92a4d85942
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,a6ce5b381d8b0b4b96215d32b3ac149bf941d4bed8b4be9f512c4d40a704e311
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md,3ef0315a3218f5fd678769e9f9568ece0b1af6fe479b5e6e924c0706c050e5af
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/native-assembly-order-20261013.csv,f75056c5f5b432b32737935c65e301f20279970721d211358e58d0787c282dca
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-native-assembly-order-20261013/parent-publication.json.gz,0,json,kernel_gitlink,f37bb9351a217bc92a5ea39d2672e6e2d32fdca7
+sc-native-assembly-order-20261013/build-before-plugin.log.gz,5,observation,text,.build/sc-native-assembly-order-20261013/src/componentizer/plan/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+sc-native-assembly-order-20261013/build-before-plugin.log.gz,8,observation,text,1 error generated.
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records.length,2
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].arm,before
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].lifted,true
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].status,lifted
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].inventory_rc,1
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands.length,2
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0].length,7
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][0],opt-18
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][1],-load-pass-plugin=/workspaces/repository/.build/sc-native-assembly-order-20261013/before.so
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][2],"-passes=ebpfos-asm-file-batch,verify"
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][3],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-selected.bc
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][4],-S
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][5],-o
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[0][6],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-before-image.ll
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1].length,6
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][0],/workspaces/repository/.build/wk-whole-kernel/20261013T134808Z/units
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][1],--input
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][2],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-before-image.ll
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][3],--out
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][4],/workspaces/repository/.build/sc-native-assembly-order-20261013/before-inventory
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].commands[1][5],--inventory
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[0].image_sha256,6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].arm,after
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].lifted,false
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].status,declared native entry
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].inventory_rc,0
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands.length,2
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0].length,7
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][0],opt-18
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][1],-load-pass-plugin=/workspaces/repository/.build/sc-native-assembly-order-20261013/batch.so
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][2],"-passes=ebpfos-asm-file-batch,verify"
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][3],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-selected.bc
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][4],-S
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][5],-o
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[0][6],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-after-image.ll
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1].length,6
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][0],/workspaces/repository/.build/wk-whole-kernel/20261013T134808Z/units
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][1],--input
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][2],/workspaces/repository/.build/sc-native-assembly-order-20261013/nop-after-image.ll
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][3],--out
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][4],/workspaces/repository/.build/sc-native-assembly-order-20261013/after-inventory
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].commands[1][5],--inventory
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,records[1].image_sha256,6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4
+sc-native-assembly-order-20261013/nop-check.json.gz,0,json,native_declaration_byte_equal,true
+sc-native-assembly-order-20261013/new-controls-corrected.log.gz,3,observation,text,Ran 1 test in 0.209s
+sc-native-assembly-order-20261013/new-controls-corrected.log.gz,5,observation,text,OK
+sc-native-assembly-order-20261013/before-controls.log.gz,3,observation,text,FAIL: test_declared_native_entries_keep_their_declaration (tools.componentizer.plan.test_asm_file_batch.AssemblyBatch.test_declared_native_entries_keep_their_declaration)
+sc-native-assembly-order-20261013/before-controls.log.gz,8,observation,text,"AssertionError: True != False : ('imported', {'abi_failure': '', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 8, 'direction_flag_clear_on_entry': True, 'failure': '', 'function': 'sum_loop', 'lifted': True, 'object': '/tmp/tmppde9v0oc/fixture.o', 'opcodes': {'ADD64rr': 1, 'DEC64r': 1, 'JCC_1': 2, 'MOV64rr': 1, 'RET64': 1, 'TEST64rr': 1, 'XOR32rr': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'lifted', 'unresolved_inline_call_sites': 0})"
+sc-native-assembly-order-20261013/before-controls.log.gz,11,observation,text,Ran 1 test in 0.043s
+sc-native-assembly-order-20261013/before-controls.log.gz,13,observation,text,FAILED (failures=1)
+sc-native-assembly-order-20261013/before-controls.log.gz,13,field,failures,1)
+sc-native-assembly-order-20261013/build-before.log.gz,5,observation,text,.build/sc-native-assembly-order-20261013/src/componentizer/plan/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+sc-native-assembly-order-20261013/build-before.log.gz,8,observation,text,1 error generated.
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions.length,1
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].address,FFFFFFFF81001870
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].closures_blocked,0
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].function,nop_func
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].size,5
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].source_candidates.length,1
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].source_candidates[0].nonrelocated_bytes_match,true
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].source_candidates[0].object,.build/p-asm-files/alternative-module.o
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,functions[0].source_candidates[0].source,kernel/arch/x86/kernel/alternative.c
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,source_archive,results/p-asm-attribution-20261007.tar.gz
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,source_catalog_csv,/workspaces/repository/experiments/p-asm-files/canonical-catalog.csv
+sc-native-assembly-order-20261013/nop-catalog.json.gz,0,json,source_member,p-asm-attribution-20261007/census-with-module.json
+sc-native-assembly-order-20261013:artifact-counts,0,json,regular_files,41
+sc-native-assembly-order-20261013:artifact-counts,0,json,member_bytes,13753205
+sc-native-assembly-order-20261013:artifact-counts,0,json,extensions..gz,41

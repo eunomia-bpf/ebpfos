@@ -131,3 +131,10 @@ p-control-writes,2026-10-13T11:37Z
 u-cpu-core-followup,2026-10-13T11:37Z
 u-loop-priority,2026-10-13T11:37Z
 u-narrow-ir-bits,2026-10-13T11:37Z
+p-idtr-20261012,2026-10-13T13:46Z
+sc-fixed-memory,2026-10-13T13:46Z
+u-euclidean-loops,2026-10-13T13:46Z
+u-required-native-arguments,2026-10-13T13:46Z
+u-subtraction-followup,2026-10-13T13:46Z
+v-buffer-cursor-20261012,2026-10-13T13:46Z
+v-buffer-mov-20261012,2026-10-13T13:46Z

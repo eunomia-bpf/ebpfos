@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+proto-timekeeping-hres-20261013-preflight/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=timekeeping_valid_for_hres"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-timekeeping-hres-20261013-preflight/source.bc""], ""rc"": 0}"
+proto-timekeeping-hres-20261013-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-timekeeping-hres-20261013-preflight/extract.log.gz,1,field,func,"timekeeping_valid_for_hres"","
+proto-timekeeping-hres-20261013-preflight:artifact-counts,0,json,regular_files,3
+proto-timekeeping-hres-20261013-preflight:artifact-counts,0,json,member_bytes,10923851
+proto-timekeeping-hres-20261013-preflight:artifact-counts,0,json,extensions..gz,3
