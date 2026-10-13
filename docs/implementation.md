@@ -1101,3 +1101,19 @@ product pass, registration, new KOperation or full-run admission gain.
 Live source/caller authority, context, state placement and replacement remain
 open. Next distinct BusyBox candidate: `trace_probe_match_command_args`'s
 jump-limit failure on 843 completed-WK paths, subject to re-ranking.
+
+PX2's [clocksource-flag prototype and core/RT handoff](../experiments/proto/timekeeping-hres-verified-steps/README.md)
+adds the distinct `timekeeping_valid_for_hres` question from completed WK
+`025513Z` (843 overlapping BusyBox paths). The existing two-edge split admits
+at 250/313 processed instructions with unchanged limits and an unchanged
+88-byte record; uncut rejects at instruction 10. All 240 separate-native/JIT
+comparisons preserve 21,780 ordered reads and exact 0/32 results, zero errors;
+240 original stable calls match the flags model. Clocksource changes invalidate
+an earlier candidate; permanent-odd controls remain pending with result untouched.
+The compiler handoff gives both exact edges and resumption without replay.
+Its analysis reuses the scheduler, allocator and tree measurements and rereads
+RT's retained KVM archive: 13,635 matching observations and 24 reproduced
+summaries, idle close/inspection/reopen totals 510/1,740/6,620 ns for 8/32/128
+binding records. No repeated question, carried-state refinement, memory-copy
+work, product change or full run. Diagnostic field adapters leave live lifetime,
+ordering, typed authority and compiled re-entry open; no WK admission gain.

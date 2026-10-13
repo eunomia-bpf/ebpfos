@@ -1,0 +1,25 @@
+kind,area,function,historical_compiled_callers,historical_rank_run,wk_busybox_paths,wk_body_admitted,form,processed,limit,comparisons,errors,entries,phase,median_ns,min_load_median_ns,max_load_median_ns,evidence,raw,raw_retained
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,close,220,210,220,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,idle_scan,80,80,80,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,reopen,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,close_scan_reopen,510,510,510,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,close,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,drained_scan,100,100,100,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,reopen,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,close_scan_reopen,520,520,520,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,close,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,idle_scan,200,200,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,reopen,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,close_scan_reopen,1740,1730,1750,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,close,760,760,760,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,drained_scan,240,240,250,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,reopen,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,close_scan_reopen,1780,1770,1780,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,close,2980,2970,2980,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,idle_scan,640,600,680,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,reopen,3010,3010,3010,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,close_scan_reopen,6620,6590,6670,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,close,2980,2970,2980,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,drained_scan,770,770,800,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,reopen,3010,3010,3010,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,close_scan_reopen,6760,6760,6780,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1

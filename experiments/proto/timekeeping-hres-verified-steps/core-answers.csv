@@ -1,0 +1,9 @@
+area,function,wk_run,busybox_paths,cause,form,processed,comparisons,errors,evidence
+scheduler,__dequeue_entity,wk-20261013T025513Z,844,loop_bound: infinite loop detected at insn #,1,3826,867,0,../fair-dequeue-verified-steps/README.md
+scheduler,__dequeue_entity,wk-20261013T025513Z,844,loop_bound: infinite loop detected at insn #,16,3889,867,0,../fair-dequeue-verified-steps/README.md
+timekeeping,ktime_get_coarse_real_ts64_mg,wk-20261013T025513Z,846,loop_bound: infinite loop detected at insn #,1,436,294,0,../coarse-clock-verified-steps/README.md
+timekeeping,ktime_get_coarse_real_ts64_mg,wk-20261013T025513Z,846,loop_bound: infinite loop detected at insn #,16,501,294,0,../coarse-clock-verified-steps/README.md
+allocator,pcpu_chunk_refresh_hint,wk-20261013T025513Z,847,loop_bound: infinite loop detected at insn #,1,57046,480,0,../percpu-hint-verified-steps/README.md
+allocator,pcpu_chunk_refresh_hint,wk-20261013T025513Z,847,loop_bound: infinite loop detected at insn #,16,57109,480,0,../percpu-hint-verified-steps/README.md
+list/tree,__radix_tree_lookup,wk-20261013T025513Z,844,loop_bound: infinite loop detected at insn #,1,519,320,0,../radix-lookup-verified-steps/README.md
+list/tree,__radix_tree_lookup,wk-20261013T025513Z,844,loop_bound: infinite loop detected at insn #,16,567,320,0,../radix-lookup-verified-steps/README.md

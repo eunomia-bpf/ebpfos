@@ -1,0 +1,4 @@
+attempt,stage,native,compiled,raw
+preflight,single canonical function extraction,unrun,unrun,results/proto-timekeeping-hres-20261013-preflight
+01,C++ mixed auto declaration fails before KVM,unrun,unrun,results/proto-timekeeping-hres-20261013-01
+02,separate native and JIT completed,0,0,results/proto-timekeeping-hres-20261013-02

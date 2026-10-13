@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,pending,errors,raw
+0,-22,infinite loop detected at insn 10,0,0,48,0,2,0,44,1000000,4,4,0,0,0,0,0,0,results/proto-timekeeping-hres-20261013-02
+1,0,,196,1051,88,5,2,2,250,1000000,21,21,1,0,120,10890,9120,0,results/proto-timekeeping-hres-20261013-02
+16,0,,259,1336,88,5,2,2,313,1000000,29,29,1,1,120,10890,550,0,results/proto-timekeeping-hres-20261013-02

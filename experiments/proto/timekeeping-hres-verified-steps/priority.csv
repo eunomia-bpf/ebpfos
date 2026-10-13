@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,wk_image_scope
+timekeeping_valid_for_hres,wk-20261013T025513Z,843,loop_bound: infinite loop detected at insn #,different diagnostic image; no WK admission gain
