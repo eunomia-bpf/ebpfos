@@ -315,7 +315,10 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
         row.pop('uncompiled_callees', None)
         row.pop('blocking_dependencies', None)
         row.pop('unresolved_compiled_callees', None)
-        if not row['compiled'] or row['admitted']: continue
+        # A named body can admit in another load while its source closure
+        # still needs an uncompiled callee. Rank that missing dependency
+        # without replacing the body's real admission verdict.
+        if not row['compiled']: continue
         symbols = re.findall(r"(?:find BTF for extern|bad call relo against|undefined symbol|resolve extern) '([^']+)'",
                              row.get('load_verifier_message', row.get('verifier_message', '')))
         row['unresolved_load_symbols'] = list(dict.fromkeys(symbols))

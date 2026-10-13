@@ -274,3 +274,17 @@ bodies; preparation output supplies neither compilation nor admission counts.
 The operator’s current-stage [native-set plan](../native-set.md) is measured by the [WK accounting controls and ranked readback/CSV](../history/wk-runs/wk-native-set-accounting-20261012.md). A name-only allowlist would incorrectly close the unlowered caller in the host counterexample. Record actual direct `.ksyms` imports carrying the compiler’s native-entry metadata per caller; unmarked and mixed calls remain ordinary dependencies. Retain deleted native source names as declaration-only inventory rows, emitting no placeholder unit and claiming neither eBPF compilation nor own-body admission. Only the caller’s real named verifier success can contribute admission, and rejected/indirect/ordinary unadmitted dependencies still block closure. These controls add no KVM result; SC registration and the matching-image admission effect remain pending.
 
 The [BusyBox-path coverage/CSV](../history/wk-runs/wk-busybox-coverage-20261012.md) joins 1,012 trace names to saved original-function flags: 53 admit with closure, versus 58 own-body admissions. Compact history no longer retains every auxiliary verdict. Use its audited closure flags for historical coverage, keep unretained auxiliary names separate from observed failures, and use full live auxiliary rows in each new report. A listed native candidate cannot close an old unlowered call, and static closure qualification does not establish executed replacement or boot.
+
+## Named admission did not satisfy missing closure dependencies, 2026-10-13
+
+The [blocker-ranking repair/CSV](../history/wk-runs/wk-blocker-rank-20261013.md)
+finds 27 original bodies in completed `163930Z` with named admission but an
+uncompiled original or external source dependency. The report skipped admitted
+bodies when ranking missing callees, hiding their closure blockers. Include
+every compiled root in that ranking while preserving its own-body verdict;
+the completed-run audit uses the same expanded population. The selected-root
+readback adds 1,358 overlapping dependency rows, independently checked by
+graph traversal. The regression fails on the old reporter; 91 host controls
+pass after repair. Baseline 18,309 / 3,184 / 2,872 flags remain unchanged; no
+compiler or KVM run is added. Compact history omits auxiliary compile flags
+and load diagnostics, so this readback does not reconstruct their verdicts.

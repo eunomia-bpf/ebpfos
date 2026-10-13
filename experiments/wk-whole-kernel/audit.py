@@ -179,7 +179,7 @@ def audit(run):
 
     blocked, bound = defaultdict(set), defaultdict(set)
     for row in allrows:
-        if not row['compiled'] or row['admitted']:
+        if not row['compiled']:
             continue
         for name in row.get('blocking_dependencies', []):
             assert name not in byname or not byname[name]['compiled']

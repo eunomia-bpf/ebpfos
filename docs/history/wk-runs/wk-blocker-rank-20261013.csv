@@ -1,0 +1,65 @@
+scope,metric,value,unit,raw_source
+saved original source-graph readback,original_functions,20965,observation,readback.json.gz
+saved original source-graph readback,compiled,18309,observation,readback.json.gz
+saved original source-graph readback,own_body_admitted,3184,observation,readback.json.gz
+saved original source-graph readback,closure_complete,2872,observation,readback.json.gz
+saved original source-graph readback,own_body_admitted_closure_blocked,312,observation,readback.json.gz
+saved original source-graph readback,omitted_original_count,27,observation,readback.json.gz
+saved original source-graph readback,omitted_dependency_count,1358,observation,readback.json.gz
+saved original source-graph readback,before_ranked_dependencies,0,observation,readback.json.gz
+saved original source-graph readback,after_ranked_dependencies,1358,observation,readback.json.gz
+saved original source-graph readback,tests_passed,91,observation,readback.json.gz
+saved original source-graph readback,headline_flags_unchanged,True,observation,readback.json.gz
+saved original source-graph readback,new_KVM_loads,0,observation,readback.json.gz
+omitted admitted original,emulate_vsyscall_gp,1,function,readback.json.gz
+omitted admitted original,write_cr0,1,function,readback.json.gz
+omitted admitted original,BUG_func,1,function,readback.json.gz
+omitted admitted original,native_write_cr0,1,function,readback.json.gz
+omitted admitted original,__initstub__kmod_common__505_435_cpu_finalize_pre_userspace7,1,function,readback.json.gz
+omitted admitted original,bp_init_aperfmperf,1,function,readback.json.gz
+omitted admitted original,ap_init_aperfmperf,1,function,readback.json.gz
+omitted admitted original,branch_post_xol_op,1,function,readback.json.gz
+omitted admitted original,update_cache_mode_entry,1,function,readback.json.gz
+omitted admitted original,mm_free_global_asid,1,function,readback.json.gz
+omitted admitted original,cpu_cache_invalidate_memregion,1,function,readback.json.gz
+omitted admitted original,emit_spectre_bhb_barrier,1,function,readback.json.gz
+omitted admitted original,abort,1,function,readback.json.gz
+omitted admitted original,task_set_jobctl_pending,1,function,readback.json.gz
+omitted admitted original,mayday_cursor_func,1,function,readback.json.gz
+omitted admitted original,pick_task_rt,1,function,readback.json.gz
+omitted admitted original,switching_to_idle,1,function,readback.json.gz
+omitted admitted original,prio_changed_idle,1,function,readback.json.gz
+omitted admitted original,yield_task_stop,1,function,readback.json.gz
+omitted admitted original,switching_to_stop,1,function,readback.json.gz
+omitted admitted original,prio_changed_stop,1,function,readback.json.gz
+omitted admitted original,bpf_ebpfos_effect_fatal_bug,1,function,readback.json.gz
+omitted admitted original,mincore_hugetlb,1,function,readback.json.gz
+omitted admitted original,lockref_mark_dead,1,function,readback.json.gz
+omitted admitted original,amd_pstate_init_boost_support,1,function,readback.json.gz
+omitted admitted original,amd_pstate_init_floor_perf,1,function,readback.json.gz
+omitted admitted original,intel_pstate_disable_hwp_interrupt,1,function,readback.json.gz
+omitted-root dependency contribution (overlapping),__WARN_trap,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),___ratelimit,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),___slab_alloc,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__access_remote_vm,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__bpf_free_used_maps,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__cancel_work,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__clockevents_update_freq,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__clocksource_unstable,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__const_udelay,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__cpufreq_driver_target,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__d_alloc,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__d_lookup_rcu_op_compare,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__d_unalias,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__dentry_kill,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__device_attach_driver,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__disable_irq_nosync,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__do_SAK,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__do_fault,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__do_trace_devres_log,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__driver_attach,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__ebpfos_bound_amd_pmu_branch_add,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__ebpfos_bound_amd_pmu_branch_del,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__ebpfos_bound_amd_pmu_test_overflow,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__ebpfos_bound_apic_call_eoi,27,compiled original functions,readback.json.gz
+omitted-root dependency contribution (overlapping),__ebpfos_bound_apic_call_icr_read,27,compiled original functions,readback.json.gz

@@ -59,6 +59,27 @@ class NativeDependencies(unittest.TestCase):
         self.assertEqual(row['own_body_verdict'], 'native')
         self.assertEqual(cause(row), 'native_entry: original native body; kfunc call boundary')
 
+    def test_named_admission_keeps_uncompiled_closure_blockers_ranked(self):
+        graph = {
+            'admitted': dict(callees='missing,native', native_callees='native', indirect='0'),
+            'unchecked': dict(callees='missing', indirect='0'),
+            'closed': dict(callees='native', native_callees='native', indirect='0'),
+            'missing': dict(callees='', indirect='0'),
+            'native': dict(callees='missing', native_entry='native', indirect='0')}
+        rows = [dict(function=name, compiled=name not in {'missing','native'},
+                     admitted=name in {'admitted','closed'},
+                     own_body_verdict='admitted' if name in {'admitted','closed'} else 'not_checked')
+                for name in graph]
+        ranked = dependency_rank(rows, graph)
+        self.assertEqual([(r['callee'],r['functions'],r['examples']) for r in ranked],
+                         [('missing',2,['admitted','unchecked'])])
+        admitted = rows[0]
+        self.assertTrue(admitted['admitted'])
+        self.assertEqual(admitted['own_body_verdict'],'admitted')
+        self.assertNotIn('dependency_status',admitted)
+        self.assertEqual(admitted['blocking_dependencies'],['missing'])
+        self.assertEqual(complete_functions(rows,graph),{'closed'})
+
 
 if __name__ == '__main__':
     unittest.main()
