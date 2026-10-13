@@ -609,6 +609,70 @@ struct Analysis {
     unsigned result=objectTypeImpl(v,depth);
     objectTypePath.erase(v);return result;
   }
+  unsigned sourceCallPrototype(CallBase *call,unsigned depth) {
+    if(depth>24 || call->isInlineAsm() || call->hasOperandBundles() ||
+       call->getFunctionType()->isVarArg())return 0;
+    auto *value=call->getCalledOperand()->stripPointerCastsAndAliases();unsigned id=0;
+    if(auto *callee=function(value))id=prototype(callee);
+    else if(auto *load=dyn_cast<LoadInst>(value)) {
+      auto *pointer=btf.type(btf.strip(addressType(load->getPointerOperand(),depth+1,load)));
+      if(pointer && btf_is_ptr(pointer))id=btf.strip(pointer->type);
+    } else if(auto *argument=dyn_cast<Argument>(value)) {
+      auto *owner=btf.type(prototype(argument->getParent()));int index=sourceParameter(argument);
+      auto *pointer=owner && btf_is_func_proto(owner) && index>=0 ?
+        btf.type(btf.strip(btf_params(owner)[index].type)) : nullptr;
+      if(pointer && btf_is_ptr(pointer))id=btf.strip(pointer->type);
+    }
+    auto *source=btf.type(id);
+    if(!source || !btf_is_func_proto(source) || btf_vlen(source)!=call->arg_size() ||
+       !abiType(btf,call->getType(),source->type))return 0;
+    for(unsigned index=0;index<call->arg_size();++index)
+      if(!abiType(btf,call->getArgOperand(index)->getType(),btf_params(source)[index].type))return 0;
+    // This is the source signature, never a callee set or a return capability.
+    // Unknown producers and all target compatibility obligations remain.
+    return id;
+  }
+  unsigned embeddedObjectType(GEPOperator *gep,unsigned root) {
+    auto *first=dyn_cast<ConstantInt>(gep->idx_begin()->get());
+    if(!first || !first->isZero() || gep->getPointerAddressSpace() ||
+       !isa<StructType>(gep->getResultElementType()))return 0;
+    if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+    // The native parent comes from the source value, not the LLVM record
+    // spelling. With a zero instance index and a constant byte displacement,
+    // unrelated representations of preceding members do not select this
+    // subobject. Check its full storage below against the actual BTF member.
+    APInt offset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+    if(!gep->accumulateConstantOffset(m.getDataLayout(),offset) || offset.isNegative() ||
+       offset.getActiveBits()>63)return 0;
+    std::set<unsigned> candidates,active;bool complete=true;
+    std::function<void(unsigned,uint64_t,unsigned)> visit=[&](unsigned id,uint64_t at,unsigned depth) {
+      id=btf.strip(id);auto *record=btf.type(id);auto bytes=btf__resolve_size(btf.data,id);
+      if(depth>24 || !record || bytes<0){complete=false;return;}
+      if(at>=uint64_t(bytes))return;
+      if(btf_is_union(record)){complete=false;return;}
+      if(!active.insert(id).second){complete=false;return;}
+      auto leave=make_scope_exit([&]{active.erase(id);});
+      if(!at && btf_is_struct(record) &&
+         matchesStorage(*sourceTypes,gep->getResultElementType(),id))candidates.insert(id);
+      if(btf_is_array(record)) {
+        auto *array=btf_array(record);auto element=btf__resolve_size(btf.data,array->type);
+        if(element<=0){complete=false;return;}
+        visit(array->type,at%element,depth+1);
+      } else if(btf_is_struct(record))
+        for(unsigned index=0;index<btf_vlen(record);++index) {
+          auto member=btf_members(record)[index];uint64_t bit=btf_member_bit_offset(record,index);
+          if(btf_member_bitfield_size(record,index) || bit%8)continue;
+          auto extent=btf__resolve_size(btf.data,member.type);
+          if(extent<0 || bit/8>uint64_t(bytes) || uint64_t(extent)>uint64_t(bytes)-bit/8) {
+            complete=false;return;
+          }
+          if(at>=bit/8 && at-bit/8<uint64_t(extent))visit(member.type,at-bit/8,depth+1);
+        }
+    };
+    visit(root,offset.getZExtValue(),0);
+    // Ambiguous union views cannot select a nominal record from its layout.
+    return complete && candidates.size()==1 ? *candidates.begin() : 0;
+  }
   unsigned assemblyReadObjectType(CallBase *call,unsigned depth) {
     auto found=assemblyReadAddresses.find(call);
     if(found==assemblyReadAddresses.end()) {
@@ -778,9 +842,13 @@ struct Analysis {
       return found!=localStorage.end() ? found->second : 0;
     }
     if(auto *gep=dyn_cast<GEPOperator>(v)) {
+      // A constant embedded projection follows the source object's BTF graph.
+      if(gep->getNumIndices()>1) {
+        unsigned root=objectType(gep->getPointerOperand(),depth+1);
+        return root ? embeddedObjectType(gep,root) : 0;
+      }
       // Advancing a record pointer selects another instance of its native
-      // type. Use the actual seed, not the name of a merged LLVM record.
-      // Member/byte arithmetic and changed physical strides supply no fact.
+      // type. Use the actual seed and its complete physical stride.
       if(gep->getNumIndices()!=1 || gep->getPointerAddressSpace()!=0 ||
          !isa<StructType>(gep->getSourceElementType()))return 0;
       unsigned root=objectType(gep->getPointerOperand(),depth+1);
@@ -816,8 +884,10 @@ struct Analysis {
         // load. This supplies no lifetime, bounds, non-NULL or write authority.
         return call->getType()->isPointerTy() ? assemblyReadObjectType(call,depth) : 0;
       }
-      if(auto *callee=function(call->getCalledOperand())) {
-      auto *p=btf.type(prototype(callee));auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
+      {
+      auto *callee=function(call->getCalledOperand());
+      auto *p=btf.type(callee ? prototype(callee) : sourceCallPrototype(call,depth));
+      auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
       return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;
       }
     }

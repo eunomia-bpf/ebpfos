@@ -117,3 +117,19 @@ with no read promotion, admission credit or new KVM execution; publication
 phases and complete writer coverage remain required.
 
 The [debug-type follow-up](../history/data/proto-debug-list-tree-field-identity-20261010.md) retains interrupted host attempts separately. Partial dominating source-debug claims recover some hlist identities where equal-layout LLVM names differ, and identify an out-of-target hlist_bl_node. One analyzer is explicitly stopped; another session disappears without an exit record. Those candidate rows neither complete selected coverage nor grant pointer validity or write authority. Source-debug recovery must preserve inline-frame scope, ambiguous/unavailable identities and incomplete execution separately from byte layout.
+
+The [callback-result follow-up/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+recovers the namespace ops field from a source callback's BTF result and an
+exact embedded-record displacement. The initial full-parent-layout check
+refuses `user_namespace` despite equal 832-byte extents, while the selected
+`ns_common` record matches. A zero instance index and
+constant displacement can instead follow the independently typed parent's
+BTF members, requiring the selected record's complete storage match. Union
+paths, ambiguous records, changed offsets and missing callback signatures
+refuse. Two actual namespace bodies recover `proc_ns_operations.owner`, but
+its unknown writers remain; typing does not close its target set or grant
+return/write authority. Thirteen controls and 102 existing callback controls
+pass, with unchanged source IR and no new KVM admission. Raw includes the
+initial layout refusal and failed controls; the first assertion incorrectly
+treated a known immutable initializer's target as unknown, then retained a
+mutable source slot to check the actual open-set obligation.

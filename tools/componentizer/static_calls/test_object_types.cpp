@@ -4454,4 +4454,103 @@ int main(int argc,char **argv) {
     outs()<<"Returned argument spans retain exact offsets and actual parent storage; callback/overrun/ambiguous/frozen/public/copied inputs refuse and other callee writes remain: pass\n";
   }
 
+  // Ops callbacks retain their source result type without acquiring a target
+  // set, return capability or write authority. Embedded records require the
+  // exact source byte displacement and one complete nominal source projection.
+  for(StringRef mode:{"field","formal","cycle","equivalent-prefix","wrong-argument","wrong-result","variadic",
+                       "bundle","untyped","freeze","wrong-layout","stride","ambiguous"}) {
+    Module results("callback_object_results",context);results.setDataLayout(module->getDataLayout());
+    results.setTargetTriple("x86_64-pc-linux-gnu");IRBuilder<> build(context);
+    auto *pointer=build.getPtrTy();auto *word=build.getInt64Ty();
+    auto *child=cast<StructType>(add->getValueType());
+    auto *parent=StructType::get(context,{word,child});
+    auto *physical=mode=="wrong-layout" ? StructType::get(context,{word,word,child}) :
+      mode=="equivalent-prefix" ? StructType::get(context,{build.getInt32Ty(),build.getInt32Ty(),child}) : parent;
+    auto *factory=Function::Create(FunctionType::get(pointer,{pointer},false),GlobalValue::ExternalLinkage,
+      "result_factory",results);
+    auto *opsType=StructType::get(context,ArrayRef<Type *>{pointer});
+    auto *ops=new GlobalVariable(results,opsType,false,GlobalValue::InternalLinkage,
+      ConstantStruct::get(opsType,{factory}),"result_ops");
+    auto *caller=Function::Create(FunctionType::get(build.getVoidTy(),{pointer,pointer,build.getInt1Ty()},false),
+      GlobalValue::ExternalLinkage,"result_caller",results);
+    auto *entry=BasicBlock::Create(context,"entry",caller);build.SetInsertPoint(entry);
+    Value *callee=mode=="formal" || mode=="untyped" ? (Value *)caller->getArg(0) : build.CreateLoad(pointer,ops);
+    if(mode=="freeze")callee=build.CreateFreeze(callee);
+    PHINode *input=nullptr;BasicBlock *loop=nullptr;
+    if(mode=="cycle") {
+      loop=BasicBlock::Create(context,"loop",caller);build.CreateBr(loop);build.SetInsertPoint(loop);
+      input=build.CreatePHI(pointer,2);input->addIncoming(caller->getArg(1),entry);
+    }
+    auto *returnType=mode=="wrong-result" ? (Type *)word : (Type *)pointer;
+    auto *argumentType=mode=="wrong-argument" ? (Type *)build.getInt32Ty() : (Type *)pointer;
+    auto *signature=FunctionType::get(returnType,{argumentType},mode=="variadic");
+    Value *argument=mode=="wrong-argument" ? (Value *)build.getInt32(0) : input ? (Value *)input : caller->getArg(1);
+    SmallVector<OperandBundleDef,1> bundles;
+    if(mode=="bundle")bundles.emplace_back("deopt",ArrayRef<Value *>{});
+    auto *call=build.CreateCall(signature,callee,{argument},bundles);
+    Value *projection=call;
+    if(returnType->isPointerTy())
+      projection=build.CreateGEP(physical,call,{build.getInt64(mode=="stride" ? 1 : 0),build.getInt32(physical->getNumElements()-1)});
+    if(input) {
+      auto *finish=BasicBlock::Create(context,"finish",caller);
+      input->addIncoming(projection,loop);build.CreateCondBr(caller->getArg(2),loop,finish);build.SetInsertPoint(finish);
+    }
+    build.CreateRetVoid();Analysis native(results,argv[2],false);
+    int integer=btf__add_int(native.btf.data,"result_word",8,0);
+    int container=btf__add_struct(native.btf.data,"result_parent",16);
+    if(integer<0 || container<0 || btf__add_field(native.btf.data,"prefix",integer,0,0)<0 ||
+       btf__add_field(native.btf.data,"child",expected,64,0)<0)return 2;
+    int resultPointer=btf__add_ptr(native.btf.data,container),childPointer=btf__add_ptr(native.btf.data,expected);
+    int callback=btf__add_func_proto(native.btf.data,resultPointer);
+    if(resultPointer<0 || childPointer<0 || callback<0 ||
+       btf__add_func_param(native.btf.data,"input",childPointer)<0)return 2;
+    int callbackPointer=btf__add_ptr(native.btf.data,callback);
+    int operation=btf__add_struct(native.btf.data,"result_operations",8);
+    if(callbackPointer<0 || operation<0 || btf__add_field(native.btf.data,"make",callbackPointer,0,0)<0)return 2;
+    int boolean=btf__add_int(native.btf.data,"result_bool",1,BTF_INT_BOOL),owner=btf__add_func_proto(native.btf.data,0);
+    if(owner<0 || boolean<0 || btf__add_func_param(native.btf.data,"make",callbackPointer)<0 ||
+       btf__add_func_param(native.btf.data,"input",childPointer)<0 ||
+       btf__add_func_param(native.btf.data,"condition",boolean)<0)return 2;
+    native.prototypes[factory]=callback;native.prototypes[caller]=mode=="untyped" ? 0 : unsigned(owner);
+    native.sourceStorage[ops]={unsigned(operation),0};
+    if(mode=="ambiguous") {
+      int other=btf__add_struct(native.btf.data,"result_other_child",8);
+      auto *layout=native.btf.type(expected);auto member=btf_members(layout)[0];
+      if(other<0 || btf__add_field(native.btf.data,"run",member.type,0,0)<0)return 2;
+      int overlay=btf__add_union(native.btf.data,"result_overlay",8);
+      if(overlay<0 ||
+         btf__add_field(native.btf.data,"first",expected,0,0)<0 ||
+         btf__add_field(native.btf.data,"second",other,0,0)<0)return 2;
+      // Refresh the callback result as a source parent with two nominal
+      // records at its selected byte offset, both with the same layout.
+      int ambiguous=btf__add_struct(native.btf.data,"result_ambiguous_parent",16);
+      if(ambiguous<0 || btf__add_field(native.btf.data,"prefix",integer,0,0)<0 ||
+         btf__add_field(native.btf.data,"child",overlay,64,0)<0)return 2;
+      int ambiguousPointer=btf__add_ptr(native.btf.data,ambiguous);
+      int replacement=btf__add_func_proto(native.btf.data,ambiguousPointer);
+      if(ambiguousPointer<0 || replacement<0 || btf__add_func_param(native.btf.data,"input",childPointer)<0)return 2;
+      native.prototypes[factory]=replacement;
+      // The loaded slot uses the same replacement callback prototype.
+      int replacementPointer=btf__add_ptr(native.btf.data,replacement);
+      int replacementOps=btf__add_struct(native.btf.data,"result_ambiguous_ops",8);
+      if(replacementPointer<0 || replacementOps<0 ||
+         btf__add_field(native.btf.data,"make",replacementPointer,0,0)<0)return 2;
+      native.sourceStorage[ops]={unsigned(replacementOps),0};
+    }
+    uint32_t size=0;auto *raw=btf__raw_data(native.btf.data,&size);
+    auto path=std::string(argv[2])+".call-results.btf";std::error_code error;
+    raw_fd_ostream output(path,error);if(error || !raw)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    native.sourceTypes=std::make_unique<ImageTypes>(path.c_str(),results.getDataLayout());
+    bool accepted=mode=="field" || mode=="formal" || mode=="cycle" || mode=="equivalent-prefix";
+    if((native.objectType(projection)==expected)!=accepted ||
+       (input && native.objectType(input)!=expected) || verifyModule(results,&errs())) {
+      errs()<<"Callback result control failed: "<<mode<<"\n";return 1;
+    }
+    IndirectAnalysis effects(native);effects.discover();
+    if(effects.sites.empty() || effects.sites.front().closed) {
+      errs()<<"Source result typing closed an unknown caller: "<<mode<<"\n";return 1;
+    }
+    outs()<<"Callback result "<<mode<<": pass\n";
+  }
 }

@@ -10,6 +10,11 @@ On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) 
 
 Configuration is part of the source ABI: enabling features can change members, offsets and reachable BTF definitions. Reusing an image did not preserve that ABI.
 
+The [October 13 callback-result readback/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+again finds default `pahole` exiting zero with 376 `Unknown kind 17` warnings.
+Its diagnostic output is retained as `pahole-diagnostic.log.gz` in that raw
+directory; the compiler's libbpf reader supplies the source type evidence.
+
 ## Options and trade-offs
 
 Reuse saves build effort and disk but is valid only for compatible source/layout inputs. Building the isolated control from the canonical config costs time; comparing actual layouts remains necessary where source or L1 changes can affect them. Configuration hashes alone are not a layout proof. This protects the observed P4 mismatch, changes no stock verifier rule and supplies no performance gain. Canonical files remain read in place.
