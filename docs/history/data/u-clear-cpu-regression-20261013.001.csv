@@ -1,0 +1,75 @@
+member,line_in_preview,record,key,value
+u-clear-cpu-regression-20261013/WK-loss-10557-record.json.gz,0,json,kind,verdict
+u-clear-cpu-regression-20261013/WK-loss-10557-record.json.gz,0,json,origin.archive,69.tar.gz
+u-clear-cpu-regression-20261013/WK-loss-10557-record.json.gz,0,json,origin.load_id,10557
+u-clear-cpu-regression-20261013/WK-loss-10557-record.json.gz,0,json,origin.run,/workspaces/repository/results/wk-20261012T212637Z
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv.length,16
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[2],-cpu
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[3],host
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[4],-smp
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[5],4
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[6],-m
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[7],1024
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[8],-kernel
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[10],-initrd
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clear-cpu-regression/guests/clear-scope-initramfs.gz
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[12],-append
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[14],-nographic
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,argv[15],-no-reboot
+u-clear-cpu-regression-20261013/clear-scope-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clear-cpu-regression-20261013/WK-loss-1405-record.json.gz,0,json,kind,verdict
+u-clear-cpu-regression-20261013/WK-loss-1405-record.json.gz,0,json,origin.archive,8.tar.gz
+u-clear-cpu-regression-20261013/WK-loss-1405-record.json.gz,0,json,origin.load_id,1405
+u-clear-cpu-regression-20261013/WK-loss-1405-record.json.gz,0,json,origin.run,/workspaces/repository/results/wk-20261012T212637Z
+u-clear-cpu-regression-20261013/clear-scope-serial.log.gz,17,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3715517 (timeout)
+u-clear-cpu-regression-20261013/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/fields"", ""--report"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/sites""], ""rc"": 0}"
+u-clear-cpu-regression-20261013/fields.log.gz,1,json_log_field,rc,0
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv.length,16
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[1],-enable-kvm
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[2],-cpu
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[3],host
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[4],-smp
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[5],4
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[6],-m
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[7],4096
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[8],-kernel
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[10],-initrd
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clear-cpu-regression/guests/clear-scope4-initramfs.gz
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[12],-append
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[14],-nographic
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,argv[15],-no-reboot
+u-clear-cpu-regression-20261013/clear-scope4-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,rc,0
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,errno,0
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,stage,load
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,load_instructions,23
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,global_functions,2
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,verifier_log_capacity,8388608
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,verifier_log_bytes,10047
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,verifier_log_full,false
+u-clear-cpu-regression-20261013/clear4-body.json.gz,0,json,verifier_log_level,2
+u-clear-cpu-regression-20261013/WK-loss-1757-record.json.gz,0,json,kind,verdict
+u-clear-cpu-regression-20261013/WK-loss-1757-record.json.gz,0,json,origin.archive,10.tar.gz
+u-clear-cpu-regression-20261013/WK-loss-1757-record.json.gz,0,json,origin.load_id,1757
+u-clear-cpu-regression-20261013/WK-loss-1757-record.json.gz,0,json,origin.run,/workspaces/repository/results/wk-20261012T212637Z
+u-clear-cpu-regression-20261013/WK-loss-12921-record.json.gz,0,json,kind,verdict
+u-clear-cpu-regression-20261013/WK-loss-12921-record.json.gz,0,json,origin.archive,86.tar.gz
+u-clear-cpu-regression-20261013/WK-loss-12921-record.json.gz,0,json,origin.load_id,12921
+u-clear-cpu-regression-20261013/WK-loss-12921-record.json.gz,0,json,origin.run,/workspaces/repository/results/wk-20261012T212637Z
+u-clear-cpu-regression-20261013/object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/driver.o""], ""rc"": 0}"
+u-clear-cpu-regression-20261013/object.log.gz,1,json_log_field,rc,0
+u-clear-cpu-regression-20261013/object.log.gz,1,field,mtriple,"bpf"","
+u-clear-cpu-regression-20261013/object.log.gz,1,field,mcpu,"v3"","
+u-clear-cpu-regression-20261013/object.log.gz,1,field,filetype,"obj"","
+u-clear-cpu-regression-20261013/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-clear-cpu-regression/lower/types.bc"", ""--entry"", ""bpf_cpumask_clear_cpu"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-clear-cpu-regression/scope/driver.bc""], ""rc"": 0}"
+u-clear-cpu-regression-20261013/driver.log.gz,1,json_log_field,rc,0
+u-clear-cpu-regression-20261013:artifact-counts,0,json,regular_files,38
+u-clear-cpu-regression-20261013:artifact-counts,0,json,member_bytes,18701
+u-clear-cpu-regression-20261013:artifact-counts,0,json,extensions..gz,38

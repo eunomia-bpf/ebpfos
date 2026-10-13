@@ -1,0 +1,541 @@
+member,line_in_preview,record,key,value
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv.length,16
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[2],-cpu
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[3],host
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[4],-smp
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[5],4
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[6],-m
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[7],1024
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[8],-kernel
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-cpu-20261013-image/arch/x86/boot/bzImage
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[10],-initrd
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/final-originals.initramfs.gz
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[12],-append
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[14],-nographic
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,argv[15],-no-reboot
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,image_sha256,e4451893682821dd8d15b71fc7c3f5721a154ffc17f27bd80da7c30e8a99789c
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,objects.native_send_call_func_ipi_before,ae829de6b356d07f2dc4953b0a514f0431fcc77be34125f3785734087d87ef02
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,objects.native_send_call_func_ipi_after,3a6f97984d37dded5244712bffed37a747ac579cec9b900771342d79d61c52be
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,elapsed_seconds,7.5730436677113175
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,complete,true
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,guest_rc,0
+sc-stock-cpu-20261013/final-originals.identity.json.gz,0,json,executed,false
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command.length,12
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[0],clang-18
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[1],-O2
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[2],-static
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[3],tools/componentizer/native_set/stock_helper_cpu_execute.c
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[4],-Ikernel/tools/lib
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[5],-Ikernel/tools/include
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[6],.build/libbpf-syscall-probe/build/libbpf.a
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[7],-lelf
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[8],-lz
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[9],-lzstd
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[10],-o
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,command[11],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/execute
+sc-stock-cpu-20261013/cpu-link-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/stock-effects.log.gz,1,observation,text,opt-18: unknown pass name 'ebpfos-indirect-call-analyze'
+sc-stock-cpu-20261013/originals.serial.log.gz,12,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-stock-cpu-20261013/originals.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-stock-cpu-20261013/originals.serial.log.gz,14,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_before.o'
+sc-stock-cpu-20261013/originals.serial.log.gz,15,observation,text,/native_send_call_func_ipi_before.o PASS rc=-13 stage=load executed=false
+sc-stock-cpu-20261013/originals.serial.log.gz,15,field,rc,-13
+sc-stock-cpu-20261013/originals.serial.log.gz,15,field,stage,load
+sc-stock-cpu-20261013/originals.serial.log.gz,15,field,executed,false
+sc-stock-cpu-20261013/originals.serial.log.gz,18,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+sc-stock-cpu-20261013/originals.serial.log.gz,19,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+sc-stock-cpu-20261013/originals.serial.log.gz,20,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_after.o'
+sc-stock-cpu-20261013/originals.serial.log.gz,21,observation,text,/native_send_call_func_ipi_after.o FAIL rc=-22 stage=load executed=false
+sc-stock-cpu-20261013/originals.serial.log.gz,21,field,rc,-22
+sc-stock-cpu-20261013/originals.serial.log.gz,21,field,stage,load
+sc-stock-cpu-20261013/originals.serial.log.gz,21,field,executed,false
+sc-stock-cpu-20261013/originals.serial.log.gz,22,observation,text,NATIVE_CONTROL_FAILURES=1
+sc-stock-cpu-20261013/originals.serial.log.gz,22,field,NATIVE_CONTROL_FAILURES,1
+sc-stock-cpu-20261013/stock-host-controls.log.gz,1,observation,text,exact PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,2,observation,text,equivalent_spelling PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,3,observation,text,other_symbol PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,4,observation,text,private_symbol PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,5,observation,text,other_section PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,6,observation,text,volatile PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,7,observation,text,memory_barrier PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,8,observation,text,wrong_segment PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,9,observation,text,changed_result PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,10,observation,text,shifted_source PASS
+sc-stock-cpu-20261013/stock-host-controls.log.gz,11,observation,text,missing_provider PASS
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command.length,26
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[0],clang++-18
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[1],-O2
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[2],-fPIC
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[3],-shared
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler/tools/componentizer/btf_type_pass.cpp
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[9],-lbpf
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[10],-lelf
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[11],-lz
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[12],-lzstd
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[14],-std=c++17
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[15],-fno-exceptions
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[16],-funwind-tables
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[22],-lLLVM-18
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[23],-std=c++17
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[24],-o
+sc-stock-cpu-20261013/types-command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/types-command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,.length,4
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command.length,8
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[0],clang-18
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[1],-O1
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[2],-g
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[3],-emit-llvm
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[4],-c
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.c
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[6],-o
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].command[7],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.bc
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[0].rc,0
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command.length,6
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[0],opt-18
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[1],-load-pass-plugin=/workspaces/repository/.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[2],"-passes=ebpfos-native-set,verify"
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.bc
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[4],-o
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[1].rc,0
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command.length,6
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[0],llc-18
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[1],-march=bpf
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[2],-filetype=obj
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[4],-o
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.o
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[2].rc,0
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command.length,11
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[0],clang-18
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[1],-O2
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[2],-static
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[3],tools/componentizer/native_set/stock_helper_cpu_execute.c
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[4],-Ikernel/tools/lib
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[5],-Ikernel/tools/include
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[6],.build/libbpf-syscall-probe/build/libbpf.a
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[7],-lelf
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[8],-lz
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[9],-o
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].command[10],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/execute
+sc-stock-cpu-20261013/cpu-build-retry-commands.json.gz,0,json,[3].rc,1
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,.length,4
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command.length,9
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[0],/workspaces/repository/.build/sc-global-scalar-20261013/driver
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[1],-input
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[2],/workspaces/repository/.build/sc-stock-cpu-20261013/final-callers/native_send_call_func_ipi/before/assembly-requirements.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[3],-entry
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[4],native_send_call_func_ipi
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[5],-btf
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[6],/workspaces/repository/.build/sc-stock-cpu-20261013/image/vmlinux
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[7],-out
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].command[8],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_before.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[0].rc,0
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command.length,6
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[0],llc-18
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[1],-march=bpf
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[2],-filetype=obj
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_before.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[4],-o
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_before.o
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[1].rc,0
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command.length,9
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[0],/workspaces/repository/.build/sc-global-scalar-20261013/driver
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[1],-input
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[2],/workspaces/repository/.build/sc-stock-cpu-20261013/final-callers/native_send_call_func_ipi/after/assembly-requirements.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[3],-entry
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[4],native_send_call_func_ipi
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[5],-btf
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[6],/workspaces/repository/.build/sc-stock-cpu-20261013/image/vmlinux
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[7],-out
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].command[8],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_after.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[2].rc,0
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command.length,6
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[0],llc-18
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[1],-march=bpf
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[2],-filetype=obj
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_after.bc
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[4],-o
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/final-original-load/native_send_call_func_ipi_after.o
+sc-stock-cpu-20261013/final-driver-commands.json.gz,0,json,[3].rc,0
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv.length,16
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[2],-cpu
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[3],host
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[4],-smp
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[5],4
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[6],-m
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[7],1024
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[8],-kernel
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-cpu-20261013-image/arch/x86/boot/bzImage
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[10],-initrd
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-stock-cpu-20261013/original-load/originals.initramfs.gz
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[12],-append
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[14],-nographic
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,argv[15],-no-reboot
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,image_sha256,e4451893682821dd8d15b71fc7c3f5721a154ffc17f27bd80da7c30e8a99789c
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,objects.native_send_call_func_ipi_before,ce17f99f06ba5503e33fc0c6e9a2ef85da3bd54740de381ec36a30317f95d388
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,objects.native_send_call_func_ipi_after,d68f02a6fc2141d30b3700431ef9a009279cf0cd558391302d499e55a0c79c4a
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,elapsed_seconds,7.540153167210519
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,complete,true
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,guest_rc,0
+sc-stock-cpu-20261013/originals.identity.json.gz,0,json,executed,false
+sc-stock-cpu-20261013/static-host-final.log.gz,1,observation,text,"Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass"
+sc-stock-cpu-20261013/static-host-final.log.gz,2,observation,text,"Key mutation producers: atomic targets, full clears/copies, partial/unknown refusals and disjoint metadata controls: pass"
+sc-stock-cpu-20261013/static-host-final.log.gz,3,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-stock-cpu-20261013/static-host-final.log.gz,4,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-stock-cpu-20261013/static-host-final.log.gz,5,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,6,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-stock-cpu-20261013/static-host-final.log.gz,7,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,8,observation,text,Symbolic module/inline assembly writers keep private update destinations open without dropping known keys: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,9,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,10,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,11,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,12,observation,text,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,13,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-stock-cpu-20261013/static-host-final.log.gz,14,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command.length,7
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[0],python3
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[1],-P
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[2],tools/componentizer/native_set/test_stock_helper_reads.py
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[3],--plugin
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[4],.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[5],--vmlinux
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,command[6],.build/sc-stock-cpu-20261013/image/vmlinux
+sc-stock-cpu-20261013/stock-host-controls.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/cpu-differential.serial.log.gz,37,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3755360 (timeout)
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,assembly_body_calls.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,callback_arguments.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,calls.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,fields.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,global_callback_writes.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,llvm,18.1.3
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,object_effects.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,schema,1
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,scoped_unknown_writes.length,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,source_bodies_unmaterialized,0
+sc-stock-cpu-20261013/stock-effects-final.json.gz,0,json,unattributed_writes.length,0
+sc-stock-cpu-20261013/initial-build-tool-transcript.json.gz,0,json,source,"captured exec session 75787 tool response, transcribed"
+sc-stock-cpu-20261013/initial-build-tool-transcript.json.gz,0,json,exit_code,1
+sc-stock-cpu-20261013/initial-build-tool-transcript.json.gz,0,json,output,"Traceback (most recent call last):
+  File ""/workspaces/repository/.build/sc-stock-cpu-20261013/build_plugins.py"", line 11, in <module>
+types 1
+    assert result.returncode==0,result.stderr.decode()[-2200:]
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: /workspaces/repository/.build/sc-stock-cpu-20261013/compiler/tools/componentizer/btf_type_pass.cpp:23:10: fatal error: 'idioms/forwarded_buffer_arguments.h' file not found
+   23 | #include ""idioms/forwarded_buffer_arguments.h""
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+
+"
+sc-stock-cpu-20261013/initial-build-tool-transcript.json.gz,0,json,limitation,"Original compressed compiler stderr was overwritten by the successful retry; this preserves the returned tool transcript, not a recreated original file."
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,head,d82b3e783585c39cf36096861b8aca1ab3239daa
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths.length,7
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[0],tools/componentizer/btf_type_pass.cpp
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[1],tools/componentizer/native_set/relink_registered_image.py
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[2],tools/componentizer/static_calls/indirect_calls.h
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[3],tools/componentizer/static_calls/pass.cpp
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[4],tools/componentizer/native_set/stock_helper_reads.h
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[5],tools/componentizer/idioms/stock_helper_reads.h
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,owned_paths[6],tools/componentizer/native_set/test_stock_helper_reads.py
+sc-stock-cpu-20261013/final-snapshot.json.gz,0,json,foreign_worktree_changes_excluded,true
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command.length,7
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[0],python3
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[1],-P
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler-final/tools/componentizer/static_calls/test.py
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[3],--plugin
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/bindings.so
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[5],--out
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,command[6],/workspaces/repository/.build/sc-stock-cpu-20261013/static-host-final
+sc-stock-cpu-20261013/static-host-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command.length,5
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command[0],python3
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command[1],-P
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command[2],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler-final/tools/componentizer/native_set/test_native_set.py
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command[3],--plugin
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/native-host-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command.length,6
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[0],opt-18
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[1],-load-pass-plugin=/workspaces/repository/.build/sc-stock-cpu-20261013/bindings.so
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[2],"-passes=ebpfos-indirect-discovery,verify"
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[4],-o
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/classified.bc
+sc-stock-cpu-20261013/stock-effects-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,.length,2
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].function,native_send_call_func_ipi
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].variant,before
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].native_rc,0
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].status,compiled
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].diagnostic,
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-stock-cpu-20261013/final-callers/native_send_call_func_ipi/before/program.o
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].function,native_send_call_func_ipi
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].variant,after
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].native_rc,0
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].status,compiled
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].diagnostic,
+sc-stock-cpu-20261013/final-callers.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-stock-cpu-20261013/final-callers/native_send_call_func_ipi/after/program.o
+sc-stock-cpu-20261013/native-host-final.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,28,observation,text,native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,29,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,30,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,31,observation,text,configured_count_zero_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,32,observation,text,configured_count_negative_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,33,observation,text,configured_count_mismatched_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,34,observation,text,configured_count_overflow_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,35,observation,text,disabled_noop PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,36,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,36,field,positives,3
+sc-stock-cpu-20261013/native-host-final.log.gz,36,field,excluded,15
+sc-stock-cpu-20261013/native-host-final.log.gz,37,observation,text,static_call_schema PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,38,observation,text,renamed_mapping_existing_native_definition PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,39,observation,text,no_debug_input_extern_btf PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,40,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,41,observation,text,width_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,42,observation,text,space_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,43,observation,text,aggregate_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,44,observation,text,variadic_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,45,observation,text,callsite_abi_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,46,observation,text,native_initializer_pointer_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,47,observation,text,native_initializer_aggregate_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,48,observation,text,native_initializer_integer_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,49,observation,text,native_initializer_llvm.used_retention PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,50,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,51,observation,text,fastcc_width_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,52,observation,text,target_convention_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,53,observation,text,fastcc_byval_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,54,observation,text,fastcc_inreg_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,55,observation,text,fastcc_address_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,56,observation,text,fastcc_musttail_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,57,observation,text,fastcc_call_convention_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,58,observation,text,missing_tag_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,59,observation,text,missing_user_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,60,observation,text,sentinel_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,61,observation,text,missing_function_refusal PASS
+sc-stock-cpu-20261013/native-host-final.log.gz,62,observation,text,grammar_refusal PASS
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv.length,16
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[2],-cpu
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[3],host
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[4],-smp
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[5],4
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[6],-m
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[7],1024
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[8],-kernel
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-cpu-20261013-image/arch/x86/boot/bzImage
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[10],-initrd
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/cpu.initramfs.gz
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[12],-append
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[14],-nographic
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,argv[15],-no-reboot
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,complete,true
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,guest_rc,0
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,elapsed_seconds,7.567907893098891
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,image_sha256,e4451893682821dd8d15b71fc7c3f5721a154ffc17f27bd80da7c30e8a99789c
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,object_sha256,fdd96b7cda099aee8efb7e1314ed3220bb9133f4808a50c9f6741fb713abe1f8
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,executor_sha256,e5d66377421718f6e79981c0f94dc9674b2b404b1a5ecb1edf48397b2af894f5
+sc-stock-cpu-20261013/cpu-differential.identity.json.gz,0,json,executed,true
+sc-stock-cpu-20261013/cpu-build-2.log.gz,1,repeated_observation,occurrences,2
+sc-stock-cpu-20261013/cpu-build-2.log.gz,1,repeated_observation,last_source_line,3
+sc-stock-cpu-20261013/cpu-build-2.log.gz,1,observation,text,<unknown>:0: error: symbol 'license' is already defined
+sc-stock-cpu-20261013/cpu-build-2.log.gz,2,observation,text,<unknown>:0: error: license changed binding to STB_GLOBAL
+sc-stock-cpu-20261013/final-originals.serial.log.gz,12,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-stock-cpu-20261013/final-originals.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-stock-cpu-20261013/final-originals.serial.log.gz,14,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_before.o'
+sc-stock-cpu-20261013/final-originals.serial.log.gz,15,observation,text,/native_send_call_func_ipi_before.o PASS rc=-13 stage=load executed=false
+sc-stock-cpu-20261013/final-originals.serial.log.gz,15,field,rc,-13
+sc-stock-cpu-20261013/final-originals.serial.log.gz,15,field,stage,load
+sc-stock-cpu-20261013/final-originals.serial.log.gz,15,field,executed,false
+sc-stock-cpu-20261013/final-originals.serial.log.gz,18,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+sc-stock-cpu-20261013/final-originals.serial.log.gz,19,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+sc-stock-cpu-20261013/final-originals.serial.log.gz,20,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_after.o'
+sc-stock-cpu-20261013/final-originals.serial.log.gz,21,observation,text,/native_send_call_func_ipi_after.o PASS rc=-22 stage=load executed=false
+sc-stock-cpu-20261013/final-originals.serial.log.gz,21,field,rc,-22
+sc-stock-cpu-20261013/final-originals.serial.log.gz,21,field,stage,load
+sc-stock-cpu-20261013/final-originals.serial.log.gz,21,field,executed,false
+sc-stock-cpu-20261013/final-originals.serial.log.gz,22,observation,text,NATIVE_CONTROL_FAILURES=0
+sc-stock-cpu-20261013/final-originals.serial.log.gz,22,field,NATIVE_CONTROL_FAILURES,0
+sc-stock-cpu-20261013/final-originals.serial.log.gz,102,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3757584 (timeout)
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command.length,26
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[0],clang++-18
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[1],-O2
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[2],-fPIC
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[3],-shared
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler/tools/componentizer/static_calls/pass.cpp
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[9],-lbpf
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[10],-lelf
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[11],-lz
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[12],-lzstd
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[14],-std=c++17
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[15],-fno-exceptions
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[16],-funwind-tables
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[22],-lLLVM-18
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[23],-std=c++17
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[24],-o
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-stock-cpu-20261013/bindings.so
+sc-stock-cpu-20261013/bindings-command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,.length,3
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command.length,8
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[0],clang-18
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[1],-O1
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[2],-g
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[3],-emit-llvm
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[4],-c
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.c
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[6],-o
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].command[7],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.bc
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[0].rc,0
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command.length,6
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[0],opt-18
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[1],-load-pass-plugin=/workspaces/repository/.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[2],"-passes=ebpfos-native-set,verify"
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/source.bc
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[4],-o
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[1].rc,0
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command.length,6
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[0],llc-18
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[1],-march=bpf
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[2],-filetype=obj
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[4],-o
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.o
+sc-stock-cpu-20261013/cpu-build-commands.json.gz,0,json,[2].rc,1
+sc-stock-cpu-20261013/callers.json.gz,0,json,.length,2
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].function,native_send_call_func_ipi
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].variant,before
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].native_rc,0
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].status,compiled
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].diagnostic,
+sc-stock-cpu-20261013/callers.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-stock-cpu-20261013/native_send_call_func_ipi/before/program.o
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].function,native_send_call_func_ipi
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].variant,after
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].native_rc,0
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].status,compiled
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].diagnostic,
+sc-stock-cpu-20261013/callers.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-stock-cpu-20261013/native_send_call_func_ipi/after/program.o
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command.length,26
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[0],clang++-18
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[1],-O2
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[2],-fPIC
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[3],-shared
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler-final/tools/componentizer/btf_type_pass.cpp
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[9],-lbpf
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[10],-lelf
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[11],-lz
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[12],-lzstd
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[14],-std=c++17
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[15],-fno-exceptions
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[16],-funwind-tables
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[22],-lLLVM-18
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[23],-std=c++17
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[24],-o
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-stock-cpu-20261013/types.so
+sc-stock-cpu-20261013/types-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013/cpu-build-retry-3.log.gz,19,observation,text,clang-18: error: linker command failed with exit code 1 (use -v to see invocation)
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command.length,6
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[0],opt-18
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[1],-load-pass-plugin=/workspaces/repository/.build/sc-stock-cpu-20261013/bindings.so
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[2],"-passes=ebpfos-indirect-call-analyze,verify"
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[3],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/compiled.bc
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[4],-o
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,command[5],/workspaces/repository/.build/sc-stock-cpu-20261013/cpu-execute/classified.bc
+sc-stock-cpu-20261013/stock-effects.command.json.gz,0,json,rc,1
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command.length,26
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[0],clang++-18
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[1],-O2
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[2],-fPIC
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[3],-shared
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[4],/workspaces/repository/.build/sc-stock-cpu-20261013/compiler-final/tools/componentizer/static_calls/pass.cpp
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[5],-I/workspaces/repository/kernel/tools/lib
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[6],-I/workspaces/repository/kernel/tools/include
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[7],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[8],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[9],-lbpf
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[10],-lelf
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[11],-lz
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[12],-lzstd
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[13],-I/usr/lib/llvm-18/include
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[14],-std=c++17
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[15],-fno-exceptions
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[16],-funwind-tables
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[17],-D_GNU_SOURCE
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[18],-D__STDC_CONSTANT_MACROS
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[19],-D__STDC_FORMAT_MACROS
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[20],-D__STDC_LIMIT_MACROS
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[21],-L/usr/lib/llvm-18/lib
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[22],-lLLVM-18
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[23],-std=c++17
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[24],-o
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,command[25],/workspaces/repository/.build/sc-stock-cpu-20261013/bindings.so
+sc-stock-cpu-20261013/bindings-final.command.json.gz,0,json,rc,0
+sc-stock-cpu-20261013:artifact-counts,0,json,regular_files,87
+sc-stock-cpu-20261013:artifact-counts,0,json,member_bytes,43938
+sc-stock-cpu-20261013:artifact-counts,0,json,extensions..gz,87
