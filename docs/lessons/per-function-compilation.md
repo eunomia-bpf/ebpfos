@@ -2,6 +2,17 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [emitted-dependency preparation controls/CSV](../history/wk-runs/wk-load-dependencies-20261013.md)
+distinguish a real unresolved direct BPF call from exception-entry metadata
+reported by the same dependency reader. The active `native_write_cr0` object
+emits 14 instructions and retains `.ebpfos.exceptions`; an unavailable event
+handler can block closure without preventing the own-body check. Stop early
+only for known uncompiled emitted eBPF callees in objects without exception
+or native-import sections. Preserve later named checks from other real loads.
+All 149 host controls pass; the initial fixture's tuple/set mismatch and its
+repair are retained. This orchestration diagnostic supplies no new KVM
+verdict or measured speedup.
+
 The [October 12 key-mutation control/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
 first fails while building a BTF descriptor: BPF codegen cannot expand variable
 memset. The diagnostic descriptor then keeps the same types and prototype with

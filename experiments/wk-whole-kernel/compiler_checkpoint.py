@@ -60,6 +60,10 @@ def publish_checkpoint(run, original_names, inventory, rows, metrics):
     if (run/'summary.json.gz').exists():
         return
     data, saved = record(run, original_names, inventory, rows, metrics)
+    dependency_path = run/'load-dependency-refusals.json.gz'
+    if dependency_path.exists():
+        data['emitted_call_dependency_refusals'] = json.loads(
+            gzip.decompress(dependency_path.read_bytes()))['functions']
     fields = ('id', 'function', 'compiled', 'compiler_stage', 'compiler_message',
               'compiler_cause', 'compiler_diagnostic', 'input_ir_hash', 'instructions')
     packed_rows(run/'compilation-only.jsonl.gz',

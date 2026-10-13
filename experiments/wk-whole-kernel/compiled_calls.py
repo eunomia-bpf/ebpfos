@@ -1,7 +1,9 @@
 """Join actual emitted call dependencies without dropping source obligations."""
 import csv
 import gzip
+import hashlib
 import io
+import json
 from pathlib import Path
 import tempfile
 
@@ -12,6 +14,36 @@ def join(inventory, calls):
     return [dict(row, callees=','.join(sorted(
         set(filter(None, row['callees'].split(','))) | calls.get(int(row['id']), set()))))
         for row in inventory]
+
+
+def refuse_missing_calls(inventory, rows, calls, object_bytes):
+    """An unresolved emitted eBPF call needs a real body before a load can work."""
+    by_name = {row['function']: row for row in rows.values()}
+    graph = {row['function']: row for row in inventory}
+    refused = []
+    for index, row in rows.items():
+        if not row['compiled'] or row['verification'] != 'pending':
+            continue
+        native = set(filter(None, graph[row['function']].get('native_callees', '').split(',')))
+        missing = sorted(name for name in calls.get(index, ())
+                         if name not in native and name in by_name
+                         and not by_name[name]['compiled'] and not by_name[name].get('native_entry'))
+        if not missing:
+            continue
+        obj = object_bytes(index)
+        # The frozen call reader also records hardware event-entry obligations.
+        # Those do not necessarily stop BPF_PROG_LOAD. Keep this conservative:
+        # a source exception dependency may block closure after body admission.
+        # A .ksyms import may instead bind to a registered native prototype.
+        if b'.ebpfos.exceptions\0' in obj or b'.ksyms\0' in obj:
+            continue
+        row.update(verification='dependency_not_compiled', own_body_verdict='not_checked',
+                   dependency_status='dependency not compiled', verifier_class='uncompiled_callee',
+                   verifier_message='', stock_verifier_attempted=False,
+                   emitted_uncompiled_callees=missing)
+        refused.append(dict(id=index, function=row['function'], callees=missing,
+                            object_sha256=hashlib.sha256(obj).hexdigest()))
+    return refused
 
 
 def retain(runner, build, run, inventory, rows):
@@ -60,6 +92,14 @@ def retain(runner, build, run, inventory, rows):
         with gzip.open(source, 'rt') as stream:
             original = list(csv.DictReader(stream, delimiter='\t'))
         joined = join(original, calls)
+        refusals = refuse_missing_calls(joined, rows, calls,
+            lambda index: gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
+            if (run/'objects'/f'{index}.o.gz').is_file()
+            else gzip.decompress(objects.read(f'{index}.o.gz')))
+        runner.packed(run/'load-dependency-refusals.json.gz', json.dumps(dict(
+            scope='host emitted-call dependency check; no verifier rejection',
+            functions=len(refusals), rows=refusals), sort_keys=True).encode())
+        runner.packed(run/'load-dependency-screen.py.gz', Path(__file__).read_bytes())
         output = io.StringIO()
         writer = csv.DictWriter(output, fieldnames=list(original[0]), delimiter='\t',
                                 lineterminator='\n')

@@ -117,6 +117,16 @@ class Checkpoint(unittest.TestCase):
         failure = json.loads(gzip.decompress((self.run/'compiler-checkpoint-publication-failure.json.gz').read_bytes()))
         self.assertEqual(failure, dict(error='git push failed', raw_retained=True))
 
+    def test_emitted_call_refusals_are_host_preparation_feedback(self):
+        packed(self.run/'load-dependency-refusals.json.gz', b'{"functions":1,"rows":[]}')
+        with patch('evidence.publish'):
+            checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
+        text, table = render(self.run.name, metadata(self.root, self.run))
+        self.assertIn('1 load preparations stop at actual emitted calls', text)
+        self.assertIn('No placeholder or KVM rejection', text)
+        self.assertIn('host load preparation,known uncompiled emitted callees,1,functions', table)
+        self.assertTrue(all(row['verification'] == 'pending' for row in self.rows.values()))
+
     def test_shared_inputs_and_outcome_submit_in_one_publication(self):
         from unittest.mock import Mock
         observed=[]

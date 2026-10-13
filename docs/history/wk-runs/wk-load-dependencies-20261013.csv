@@ -1,0 +1,17 @@
+scope,metric,value,unit,evidence
+host controls,final passed,149,tests,results/wk-20261013T025513Z/dependency-screen-controls-final.log.gz
+host fixture failure,initial assertion errors,6,errors,results/wk-20261013T025513Z/dependency-screen-controls.log.gz
+host emitted-call control,actual Clang BPF unresolved target,missing,symbol,results/wk-20261013T025513Z/dependency-screen-test_compiled_calls.py.gz
+host emitted-call control,early state,dependency_not_compiled,state,results/wk-20261013T025513Z/dependency-screen-test_compiled_calls.py.gz
+host emitted-call control,own body,not_checked,state,results/wk-20261013T025513Z/dependency-screen-test_compiled_calls.py.gz
+host emitted-call control,verifier attempted,False,boolean,results/wk-20261013T025513Z/dependency-screen-test_compiled_calls.py.gz
+active object readback,function,native_write_cr0,name,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
+active object readback,instructions,14,instructions,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
+active object readback,exception section,True,boolean,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
+active object readback,native import section,False,boolean,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
+active object readback,object sha256,87ea8ba84a53cad8270e3c66fa80e22f6445b21546298c0dcfd74c34f6cf7a04,sha256,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
+active fixed context,compiler recipe,80d5401cc09f,sha256 prefix,results/wk-20261013T025513Z/identity.json.gz
+active fixed context,image,11d33b167c3e,sha256 prefix,results/wk-20261013T025513Z/identity.json.gz
+full-run measurement,refusal count,pending,functions,results/wk-20261013T025513Z/
+full-run measurement,admission delta,pending,functions,results/wk-20261013T025513Z/
+full-run measurement,runtime saving,pending,seconds,results/wk-20261013T025513Z/

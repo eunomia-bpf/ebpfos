@@ -352,7 +352,8 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
         # An extern with no inventory body is also an unavailable dependency;
         # this includes storage bindings, not only function bodies.
         stage = row.get('load_verifier_class') or row.get('verifier_class')
-        if row.get('own_body_verdict', 'not_checked') == 'not_checked' and stage == 'unresolved_symbol':
+        if row.get('own_body_verdict', 'not_checked') == 'not_checked' and (
+                stage == 'unresolved_symbol' or row.get('verification') == 'dependency_not_compiled'):
             if missing: row['dependency_status'] = 'dependency not compiled'
             elif row['unresolved_compiled_callees']: row['dependency_status'] = 'dependency binding unresolved'
         for dependency in missing: groups[dependency].add(row['function'])

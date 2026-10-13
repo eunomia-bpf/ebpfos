@@ -1,0 +1,134 @@
+"""Stop only real unresolved calls; preserve exception and native load paths."""
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+from compiled_calls import join, refuse_missing_calls, retain
+from report import cause, complete_functions, dependency_rank
+from subprograms import collect_evidence
+from run import packed
+
+
+class MissingCalls(unittest.TestCase):
+    def setUp(self):
+        self.inventory = [dict(id='0', function='caller', callees='missing',
+                               native_callees='', indirect='0'),
+                          dict(id='1', function='missing', callees='',
+                               native_callees='', indirect='0')]
+        self.rows = {i: dict(id=i, function=record['function'], compiled=i == 0,
+                            admitted=False, verification='pending')
+                     for i, record in enumerate(self.inventory)}
+
+    def screen(self, targets=('missing',), obj=b'object'):
+        return refuse_missing_calls(self.inventory, self.rows, {0: set(targets)},
+                                    lambda index: obj)
+
+    def test_known_uncompiled_direct_call_has_no_verifier_claim(self):
+        self.assertEqual(self.screen(), [dict(id=0, function='caller', callees=['missing'],
+            object_sha256=hashlib.sha256(b'object').hexdigest())])
+        row = self.rows[0]
+        self.assertEqual(row['verification'], 'dependency_not_compiled')
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertFalse(row['stock_verifier_attempted'])
+        graph = {record['function']: record for record in self.inventory}
+        self.assertEqual(dependency_rank(list(self.rows.values()), graph)[0]['callee'], 'missing')
+        self.assertEqual(cause(row), 'dependency not compiled')
+        self.assertEqual(complete_functions(list(self.rows.values()), graph), set())
+
+    def test_source_only_dependency_keeps_load_path(self):
+        self.assertEqual(self.screen(targets=()), [])
+        self.assertEqual(self.rows[0]['verification'], 'pending')
+
+    def test_native_edges_and_declarations_keep_load_path(self):
+        self.inventory[0]['native_callees'] = 'missing'
+        self.assertEqual(self.screen(), [])
+        self.inventory[0]['native_callees'] = ''
+        self.rows[1]['native_entry'] = 'missing'
+        self.assertEqual(self.screen(), [])
+
+    def test_compiled_or_unknown_target_keeps_load_path(self):
+        self.rows[1]['compiled'] = True
+        self.assertEqual(self.screen(), [])
+        self.assertEqual(self.screen(targets=('external',)), [])
+
+    def test_exception_and_native_import_objects_keep_load_path(self):
+        for marker in (b'.ebpfos.exceptions\0', b'.ksyms\0'):
+            with self.subTest(marker=marker):
+                self.assertEqual(self.screen(obj=b'ELF'+marker), [])
+                self.assertEqual(self.rows[0]['verification'], 'pending')
+
+    def test_terminal_state_is_not_overwritten(self):
+        self.rows[0]['verification'] = 'admitted'
+        self.rows[0]['admitted'] = True
+        self.assertEqual(self.screen(), [])
+        self.assertTrue(self.rows[0]['admitted'])
+
+    def test_other_load_named_checks_override_screen_without_closing_dependency(self):
+        for verdict in ('rejected', 'admitted'):
+            with self.subTest(verdict=verdict):
+                self.setUp()
+                self.screen()
+                context = dict(id=2, function='context', compiled=True, admitted=False,
+                    subprogram_verdicts=[dict(function='caller', subprogram=1,
+                        verdict=verdict, message='infinite loop detected at insn 3', instruction=3)])
+                collect_evidence([*self.rows.values(), context])
+                graph = {record['function']: record for record in self.inventory}
+                dependency_rank(list(self.rows.values()), graph)
+                self.assertEqual(self.rows[0]['own_body_verdict'], verdict)
+                self.assertNotIn('dependency_status', self.rows[0])
+                self.assertEqual(self.rows[0]['admitted'], verdict == 'admitted')
+                self.assertEqual(complete_functions(list(self.rows.values()), graph), set())
+
+
+class EmittedObjects(unittest.TestCase):
+    setUp = MissingCalls.setUp
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        cls.build = cls.root/'build'; cls.build.mkdir()
+        source = Path(__file__).resolve().parents[2]/'tools/componentizer/whole_kernel/compiled_calls.cpp'
+        subprocess.run(['g++', '-std=c++17', '-O2', str(source), '-o',
+                        str(cls.build/'compiled-calls'), '-lelf', '-lz'], check=True)
+        fixture = cls.root/'call.c'
+        fixture.write_text('extern int missing(int); int caller(int x) { return missing(x); }\n')
+        cls.obj = cls.root/'call.o'
+        subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-c', str(fixture),
+                        '-o', str(cls.obj)], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_real_elf_relocation_and_retained_refusal(self):
+        with tempfile.TemporaryDirectory(dir=self.root) as folder:
+            run = Path(folder); (run/'objects').mkdir()
+            packed(run/'objects/0.o.gz', self.obj.read_bytes())
+            packed(run/'functions.tsv.gz', b'id\tfunction\tcallees\tnative_callees\tindirect\n'
+                   b'0\tcaller\t\t\t0\n1\tmissing\t\t\t0\n')
+            class Runner:
+                packed = staticmethod(packed)
+                @staticmethod
+                def cached_command(name, argv, log, inputs, outputs, timeout):
+                    result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+                    packed(log, result.stdout.encode()+result.stderr.encode())
+                    return result.returncode, result.stdout+result.stderr
+            actual = retain(Runner(), self.build, run, self.inventory, self.rows)
+            with gzip.open(run/'compiled-calls.tsv.gz', 'rt') as stream:
+                self.assertEqual(list(csv.DictReader(stream, delimiter='\t')),
+                                 [dict(id='0', callees='missing')])
+            self.assertEqual(actual, join(self.inventory, {0: {'missing'}}))
+            data = json.loads(gzip.decompress((run/'load-dependency-refusals.json.gz').read_bytes()))
+            self.assertEqual(data['functions'], 1)
+            self.assertEqual(data['rows'][0]['object_sha256'], hashlib.sha256(self.obj.read_bytes()).hexdigest())
+            self.assertEqual(self.rows[0]['verification'], 'dependency_not_compiled')
+            self.assertIn(b'def refuse_missing_calls', gzip.decompress((run/'load-dependency-screen.py.gz').read_bytes()))
+
+
+if __name__ == '__main__':
+    unittest.main()

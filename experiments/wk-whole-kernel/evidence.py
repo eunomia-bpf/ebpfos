@@ -69,6 +69,10 @@ def render(name, data):
         writer.writerow(['incomplete run','stock_admission_complete',False,'boolean','no summary.json.gz'])
         checkpoint=data.get('compiler-checkpoint.json.gz')
         if checkpoint:
+            if 'emitted_call_dependency_refusals' in checkpoint:
+                writer.writerow(['host load preparation', 'known uncompiled emitted callees',
+                    checkpoint['emitted_call_dependency_refusals'], 'functions',
+                    'load-dependency-refusals.json.gz'])
             for metric,value in checkpoint.get('cache_input_links',{}).items():
                 writer.writerow(['published immutable input retention',metric,value,'bytes' if metric=='released_bytes' else 'files','compiler-checkpoint.json.gz'])
             for metric in ['compiled_originals','compiled_auxiliary','original_denominator','compiled_total']:
@@ -112,6 +116,12 @@ def render(name, data):
                    'The compiler-checkpoint script and compressed compilation-only table retain the calculation. '
                    'Source dependency reach is not a verifier verdict or predicted admission gain. '
                    'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
+            if checkpoint.get('emitted_call_dependency_refusals'):
+                text += (f'{checkpoint["emitted_call_dependency_refusals"]} load preparations stop at actual '
+                         'emitted calls to known uncompiled eBPF bodies. No placeholder or KVM rejection '
+                         'is substituted. Native imports and objects with exception-entry dependencies '
+                         'retain their existing preparation path. Named checks in other loads can still '
+                         'provide own-body evidence.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
         if data.get('abandoned.json.gz'):
