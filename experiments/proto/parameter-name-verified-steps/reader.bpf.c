@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "fixture.h"
+struct Store storage;
+__attribute__((noinline)) U64 probe_read(U64 address,U64 width,U64 pointer) {
+ U64 off=address-ADDRESS_BASE,value=0;
+ if(width==1 && !pointer && off<INPUT_BYTES)value=storage.input[off];else storage.control[0]++;
+ U64 n=storage.control[1]++;
+ if(n<TRACE_EVENTS){storage.trace[n][0]=off;storage.trace[n][1]=2;storage.trace[n][2]=value;}else storage.control[0]++;
+ return value;
+}
+char parameter_name_license[] __attribute__((section("license")))="GPL";

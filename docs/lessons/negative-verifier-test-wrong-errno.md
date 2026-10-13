@@ -1,5 +1,17 @@
 # The negative load oracle expected the wrong verifier errno
 
+The [parameter-name prototype](../../experiments/proto/parameter-name-verified-steps/README.md)
+repeats this on October 13: the uncut stock load returns `-E2BIG` (-7),
+with `BPF program is too large. Processed 1000001 insn`. Both native/JIT
+KVM guests pass, but the first extract expects `-EINVAL` (-22) for that
+baseline and stops. The corrected report retains the actual return and raw
+processing-limit cause; it changes no source/object and runs no new guest.
+[Measurements](../../experiments/proto/parameter-name-verified-steps/measurements.csv)
+retain the rejected baseline and both admitted forms. Compressed
+`results/proto-parameq-20261013-01/initial-extraction{.py,.json}.gz` keeps the
+failed expectation. Loop and processing-limit rejection codes need not agree;
+use the actual pinned load path rather than a generic denial code.
+
 A rejected program does not necessarily return EPERM. A negative load test must identify the intended rejected operation and its actual load-path error; otherwise it can reject its own correct verifier outcome or accept an unrelated setup failure. The [July 28 plan review](https://github.com/eunomia-bpf/ebpfos/blob/1f5d0c9d699163cd70284dd21a4da6dbf02803bc/docs/tmp/2026-07-28-agent-workspace-rq3-boundary-plan-review.md) found exactly that mismatch before execution.
 
 ## What happened

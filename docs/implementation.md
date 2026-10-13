@@ -1130,5 +1130,20 @@ exact latches, saved state and resumption; selector precedence/NULL exits,
 event-before-system reads and positive exit before the next link are preserved.
 First builds/guests pass. No state refinement, bound cap, new KOperation,
 product edit, full run or admission gain; live typing/lifetime/locking and
-compiled re-entry remain open. The distinct parameter-name `parameq` question
-is in progress under `experiments/proto/parameter-name-verified-steps/`.
+compiled re-entry remain open. The distinct parameter-name result follows.
+
+PX2's [parameter-name prototype](../experiments/proto/parameter-name-verified-steps/README.md)
+uses canonical `parameq`, an unmeasured 838-path processing-limit blocker in
+completed WK `084455Z`. Real `strlen` inlines before the existing comparison;
+the unchanged two-edge split admits at 237/300 processed instructions with
+a 152-byte record. Uncut returns -E2BIG at 1,000,001 processed instructions.
+All 180 separate-native/JIT comparisons preserve 258,014 ordered reads,
+input bytes and exact Boolean results, zero errors; 90 original calls match
+a normalization/read-order model. Native-derived length/comparison counts
+52,057/38,297 match single-step phases. The README gives U both exact edges,
+saved values and resumption without repeating length or byte reads. First
+builds/guests pass; a later report's -EINVAL assumption is corrected from the
+same raw without guest repetition. No state refinement, source cap, new
+KOperation, product edit, full run or admission gain; live memory authority,
+lifetime and compiled re-entry remain open. Next distinct candidates are
+`property_entry_get` and `xas_find`, subject to WK re-ranking and prior READMEs.

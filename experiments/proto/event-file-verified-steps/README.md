@@ -13,7 +13,7 @@ Separate four-vCPU, 1-GiB KVM guests run original native source and compiled
 forms over 159 private circular-list requests: 0–128 nodes, names through
 4,095 bytes, first/last/middle/duplicate matches, NULL names/classes/tracepoints,
 event-only matches, empty identifiers and unsigned bytes. All three name
-selector paths execute, including static-name precedence when both selector
+selector paths execute, including custom-name precedence when both selector
 bits are set. The original and an observation clone match an independent
 fixture model; every compiled read prefix matches that clone.
 

@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,pending,errors,raw
+0,-7,BPF program is too large. Processed 1000001 insn,0,0,48,0,0,1000001,1000000,33213,140,0,0,0,0,0,0,results/proto-parameq-20261013-01
+1,0,,161,831,152,13,2,237,1000000,18,18,1,0,90,129007,90354,0,results/proto-parameq-20261013-01
+16,0,,224,1116,152,13,2,300,1000000,26,26,1,1,90,129007,5606,0,results/proto-parameq-20261013-01
