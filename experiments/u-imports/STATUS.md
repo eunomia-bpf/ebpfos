@@ -8,13 +8,13 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current verified step: [private source progress/CSV](private-loop-progress-20261013.md).
-Original iter_div_u64_rem moves from infinite-loop rejection to named admission
-on the same image; one focused original gain. 2,050 separate-native results,
-including two actual quotient wraps, match. Source controls13; clock object
-byte-identical. Manual annotations+0/total1, source loop facts1, KOperations0.
-Next WK acceptance and BusyBox counts remain pending; typed records/context
-completion and zone/ring obligations remain open.
+Current verified step: [relative cursors/CSV](relative-cursors-20261013.md).
+Four scoped Linux cursors save exact offsets; both string variants admit and
+4,096 before/after comparisons match separate native Linux. String records
+shrink16 bytes each, allocator child grows8/caller16; verifier work rises.
+Six priority implementations retain actual KVM verdicts with identical inputs.
+Manual annotations+0/total1, new contracts/KOperations0, original/BusyBox gains0.
+Typed records, context completion and next WK acceptance remain open.
 
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original

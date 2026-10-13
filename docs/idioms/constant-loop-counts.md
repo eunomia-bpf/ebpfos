@@ -107,6 +107,20 @@ parameter types, names and checked BTF contracts at the same argument indices.
 The physical step/group cannot retain the source's `nocapture` promise:
 an argument may now live in the private record after a pending return.
 
+A cursor PHI with one initial pure base and constant-stride GEP backedges
+may instead save its byte offset and rebuild the exact pointer from that
+base. Retaining a cursor is a zero displacement. Integer width, signed
+displacements and wrapping follow the source data layout; duplicate edges
+from one predecessor reuse their incoming scalar value. Existing integer
+casts are rebuilt only for these cursor bases, without replaying their
+producers or granting pointer authority. Genuine typed pointer loads and
+unsupported strides retain their pointer-storage obligations. No range or
+nonnull fact follows from the scalar offset. Original bounds, lifetimes,
+argument qualifiers and context must still be checked. Private layout
+changes require fresh invocation records and the existing whole-call epoch
+rules. The [relative cursor compiler and separate-native control](../../experiments/u-imports/relative-cursors-20261013.md)
+record both reduced and increased storage costs; original entries stay intact.
+
 Entering a header directly can bypass an existing dominating argument NULL
 check. Before mutation the compiler captures those exact branch facts; only
 active resumption repeats the checks on the original immutable arguments.

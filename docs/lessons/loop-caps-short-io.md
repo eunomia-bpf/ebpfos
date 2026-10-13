@@ -270,3 +270,14 @@ named original admission on the same image; all 2,050 separate-native results
 match, including two actual quotient wraps beyond four billion iterations.
 The repaired clock object stays byte-identical. No new source exit or cap,
 annotation, native provider, kernel change or verifier budget follows.
+
+The [relative cursor compiler/CSV](../../experiments/u-imports/relative-cursors-20261013.md)
+removes absolute pointer storage when exact constant-stride source progress
+can be represented by an offset from the original base. It changes no source
+completion or bound. All 4,096 before/after comparisons match separate native
+Linux; the string records shrink16 bytes, while the allocator child grows8.
+An initial broad cast reconstruction also changed unrelated cursor-free
+code; the final rule restricts it to accepted cursor bases. A mutable-field
+control preserves its single capture, and duplicated switch edges keep equal
+PHI incoming values. Offset storage supplies no bounds, lifetime or field
+nullability permission; private layouts and call epochs remain obligations.

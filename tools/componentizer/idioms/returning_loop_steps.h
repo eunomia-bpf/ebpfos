@@ -6,6 +6,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include "image_nonnull_arguments.h"
+#include "relative_pointer_cursors.h"
 #include <functional>
 
 namespace ebpfos::returning_steps {
@@ -14,6 +15,7 @@ namespace ebpfos::returning_steps {
 struct Plan {
   unsigned loops = 0, cuts = 0, slots = 0;
   unsigned sourceChecks = 0;
+  unsigned relativeCursors = 0;
   llvm::SmallVector<llvm::Type *, 32> fields;
   llvm::DenseMap<llvm::BasicBlock *, unsigned> resumePhases;
   std::string error;
@@ -116,6 +118,8 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       if (cross && !carried(inst.getType())) return refuse("unsupported_carried_type");
     }
   }
+  SmallPtrSet<Value *, 16> cursorIntegerOrigins;
+  plan.relativeCursors = normalizeRelativeCursors(function, sourceLoops, cursorIntegerOrigins);
   // Nothing below can refuse. Keep edge stores before the pending return;
   // in particular, resuming a nested header must not replay outer effects.
   SmallVector<Instruction *, 32> debug;
@@ -129,18 +133,9 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   for (Instruction *inst : debug) inst->eraseFromParent();
   // Rebuild pure argument-relative addresses at their uses. This retains the
   // typed base argument instead of storing it in an untyped scalar cell.
-  std::function<bool(Value *)> relative = [&](Value *value) {
-    if (isa<Argument>(value) || isa<Constant>(value)) return true;
-    auto *inst = dyn_cast<Instruction>(value);
-    if (!inst || (!isa<GetElementPtrInst>(inst) && !isa<BitCastInst>(inst) &&
-                  !isa<AddrSpaceCastInst>(inst))) return false;
-    for (Value *operand : inst->operands())
-      if (operand->getType()->isPointerTy() && !relative(operand)) return false;
-    return true;
-  };
   SmallVector<Instruction *, 16> addresses;
   for (BasicBlock &block : function) for (Instruction &inst : block)
-    if (inst.getType()->isPointerTy() && relative(&inst)) addresses.push_back(&inst);
+    if (inst.getType()->isPointerTy() && relativeAddress(&inst, &cursorIntegerOrigins)) addresses.push_back(&inst);
   std::function<Value *(Value *, Instruction *)> rebuild = [&](Value *value, Instruction *before) -> Value * {
     if (isa<Argument>(value) || isa<Constant>(value) || !value->getType()->isPointerTy()) return value;
     auto *copy = cast<Instruction>(value)->clone();

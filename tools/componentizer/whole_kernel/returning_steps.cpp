@@ -175,6 +175,7 @@ static ebpfos::returning_steps::Child emit(Function *source,
   outs() << "source,step,record_bytes,source_loops,cuts,quantum\n" << source->getName() << ','
          << selected->getName() << ',' << plan.slots * 8 << ',' << plan.loops << ',' << plan.cuts << ',' << (groupRoot ? Quantum : 1) << '\n';
   outs() << "source_null_checks," << source->getName() << ',' << plan.sourceChecks << '\n';
+  outs() << "relative_cursors," << source->getName() << ',' << plan.relativeCursors << '\n';
   return {step, plan};
 }
 

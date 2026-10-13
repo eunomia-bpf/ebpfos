@@ -58,6 +58,11 @@ exits, restored header facts, aliased arguments, completed idempotence and
 invalid active NULL resumption. Host checks are diagnostics; the linked rule
 records the separate-native KVM evidence and remaining original-entry work.
 
+`test_relative_cursors.py --tool PATH --out DIRECTORY` checks constant-stride
+cursor state, reverse and paired scans, duplicate edges and a mutable field
+captured once. Unknown strides and genuinely loaded pointers retain typed
+storage; no integer offset gains pointer or bounds authority.
+
 `test-function-units.py --splitter PATH --linker PATH --out DIRECTORY`
 checks single-body units, alias resolution, complete direct closures,
 compiled linking, host differential execution and BPF codegen. The
