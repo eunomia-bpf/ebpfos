@@ -1,0 +1,28 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,unused,,results/proto-keyboard-shift-20261013-01
+1,8,unused,,results/proto-keyboard-shift-20261013-01
+2,16,unused,,results/proto-keyboard-shift-20261013-01
+3,24,unused,,results/proto-keyboard-shift-20261013-01
+4,32,phase 0 initial / 1 next key / 2 next bitmap word / 3 complete,1; 2; 3,results/proto-keyboard-shift-20261013-01
+5,40,diagnostic completion cell; source returns void,0,results/proto-keyboard-shift-20261013-01
+6,48,key_maps[0] pointer sampled once after clearing counters,%do_compute_shiftstate.bb.0.v2,results/proto-keyboard-shift-20261013-01
+7,56,next-bit start low 32 bits,%do_compute_shiftstate.bb.1.v2,results/proto-keyboard-shift-20261013-01
+8,64,initial bitmap word index,%_find_next_bit.bb.1.i.v2,results/proto-keyboard-shift-20261013-01
+9,72,masked initial bitmap word,%_find_next_bit.bb.1.i.v6,results/proto-keyboard-shift-20261013-01
+10,80,initial word base bit index,%_find_next_bit.bb.2.i.v0,results/proto-keyboard-shift-20261013-01
+11,88,next bitmap word index,%_find_next_bit.bb.3.i.v1,results/proto-keyboard-shift-20261013-01
+12,96,next bitmap word base bit index,%_find_next_bit.bb.3.i.v2,results/proto-keyboard-shift-20261013-01
+13,104,newly loaded bitmap word,%_find_next_bit.bb.4.i.v2,results/proto-keyboard-shift-20261013-01
+14,112,helper selected bit index,%_find_next_bit.bb.5.i.v40,results/proto-keyboard-shift-20261013-01
+15,120,selected raw key symbol,%do_compute_shiftstate.bb.2.v3,results/proto-keyboard-shift-20261013-01
+16,128,new shift accumulator,%do_compute_shiftstate.bb.3.v14,results/proto-keyboard-shift-20261013-01
+17,136,selected key index plus one,%do_compute_shiftstate.bb.4.v1,results/proto-keyboard-shift-20261013-01
+18,144,outer-loop shift accumulator PHI,0; reload word 24,results/proto-keyboard-shift-20261013-01
+19,152,outer-loop next key index PHI,0; reload word 17,results/proto-keyboard-shift-20261013-01
+20,160,inner-loop most recently examined bitmap word index PHI,reload word 11; reload word 8,results/proto-keyboard-shift-20261013-01
+21,168,selected word base bit index PHI,reload word 10; reload word 12,results/proto-keyboard-shift-20261013-01
+22,176,selected nonzero word PHI,reload word 13; reload word 9,results/proto-keyboard-shift-20261013-01
+23,184,helper result PHI; selected key or 256,256; reload word 14,results/proto-keyboard-shift-20261013-01
+24,192,shift accumulator after current key PHI,reload word 16; reload word 25,results/proto-keyboard-shift-20261013-01
+25,200,cross-block shift accumulator PHI reload; preserved during nested word scan,reload word 18,results/proto-keyboard-shift-20261013-01
+26,208,cross-block helper result PHI reload,reload word 23,results/proto-keyboard-shift-20261013-01

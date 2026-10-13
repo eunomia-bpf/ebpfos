@@ -1,0 +1,7 @@
+stage,raw,outcome
+root inspection,results/proto-keyboard-shift-20261013-preflight/extraction.log.gz,actual _find_next_bit call and source global fields identified
+real helper extraction,results/proto-keyboard-shift-20261013-preflight/extraction-closure.log.gz,canonical root and bitmap helper retained; no guest
+existing compiler preparation,results/proto-keyboard-shift-20261013-01,existing LLVM MC pass lifts one instruction; existing zero-count pass lowers one intrinsic; no new KOperation
+native KVM,results/proto-keyboard-shift-20261013-01/native/,5376 original calls and 5376 observations; zero errors
+compiled KVM,results/proto-keyboard-shift-20261013-01/compiled/,10752 comparisons; step and group independent; unsplit exceeds unchanged million-instruction budget
+initial report,results/proto-keyboard-shift-20261013-01/extract-initial-replay.log.gz,report-only variable shadowing TypeError; fixed extract reads same completed guests; replay is not a guest rerun

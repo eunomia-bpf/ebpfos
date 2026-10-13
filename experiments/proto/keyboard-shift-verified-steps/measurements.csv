@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-28,0,0,0,48,0,2,2,0,1000001,1000000,46815,367,52,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-keyboard-shift-20261013-01
+1,0,394,1968,55328,216,21,2,0,2,751,1000000,55,55,3,1,0,5376,272390,88132,69168,256,0,,results/proto-keyboard-shift-20261013-01
+16,0,457,2253,55328,216,21,2,0,2,814,1000000,63,63,3,1,1,5376,272390,88132,3104,16,0,,results/proto-keyboard-shift-20261013-01

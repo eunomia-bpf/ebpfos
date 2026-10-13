@@ -8,6 +8,18 @@ The [September 9 slab-generation record](https://github.com/eunomia-bpf/ebpfos/b
 
 ## Root cause
 
+The [keyboard bitmap prototype](../../experiments/proto/keyboard-shift-verified-steps/analysis.md)
+repeats this local-name failure in an October 13 report. Both guests have
+completed with zero errors, but decoding a key symbol assigns an integer to
+`raw`, which previously held the result-directory Path. The later verdict
+read fails with `unsupported operand type(s) for /: 'int' and 'str'`.
+Renaming the symbol local to `encoded` extracts all CSVs from the same
+retained output; no guest is rerun. The archived initial report source and
+report-only replay in `results/proto-keyboard-shift-20261013-01/` preserve
+the binding and failure. Final extraction retains 10,752 comparisons,
+544,780 accesses and 176,264 writes. This is a reporting failure after
+successful execution, not a compiler or verifier rejection.
+
 The report explicitly attributes the failed generation to local shadowing, but its retained Markdown does not expose the precise binding. Inference: using the same local name for distinct generator roles obscured their value lifetimes.
 
 ## Options and trade-offs
