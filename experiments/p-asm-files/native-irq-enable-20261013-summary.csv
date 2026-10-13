@@ -24,3 +24,7 @@ guest,candidate:elapsed_seconds,9.068720903247595,pass
 guest,candidate:host_reclaimed,True,pass
 permission,no_boot:diagnostic,destructive kfunc calls require CAP_SYS_BOOT capability,observed
 permission,ordinary:diagnostic,calling kernel function native_save_fl is not allowed,observed
+contracts,prior registered prototypes/tags unchanged,17,pass
+image,bzImage SHA256,726b8225b4514ee0d8366cbc692670ec75e6b165ba8448c1b2cf352d8c5453e1,actual
+image,concurrent APIC imports,5,excluded from frozen 21-entry image
+disk,generated link intermediates retired after evidence push,270348560,final ELF/image/templates retained
