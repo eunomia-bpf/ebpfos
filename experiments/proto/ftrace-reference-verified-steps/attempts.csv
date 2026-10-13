@@ -1,0 +1,5 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,controller build,local oracle vector shadows expected result function,0,0,results/proto-ftrace-reference-20261013-01
+2,controller link,omitted original ftrace_lookup_ip body; unresolved source callee,0,0,results/proto-ftrace-reference-20261013-02
+3,scoped source pair and separate guests,1767 native calls and 3534 compiled comparisons; zero errors,1,1,results/proto-ftrace-reference-20261013-03
+3,report extraction,ordered gates and both mismatch phases match; zero errors,1,1,results/proto-ftrace-reference-20261013-03

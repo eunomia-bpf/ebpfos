@@ -1,0 +1,14 @@
+category,cases,reads,positive_backedges,exclusion_backedges,positive,raw
+disabled,731,731,0,0,0,results/proto-ftrace-reference-20261013-03
+traces_all,66,504,0,0,66,results/proto-ftrace-reference-20261013-03
+filter_miss,304,53460,25652,0,0,results/proto-ftrace-reference-20261013-03
+excluded,498,85232,18741,20371,0,results/proto-ftrace-reference-20261013-03
+allowed,168,40009,6247,12659,168,results/proto-ftrace-reference-20261013-03
+both_walks,663,125201,24988,33030,165,results/proto-ftrace-reference-20261013-03
+same_hash,144,27688,9840,3260,24,results/proto-ftrace-reference-20261013-03
+null_hash,12,80,0,0,10,results/proto-ftrace-reference-20261013-03
+count_one_long_chain,96,24588,7872,3924,12,results/proto-ftrace-reference-20261013-03
+zero_count_modified,56,12424,3936,1962,10,results/proto-ftrace-reference-20261013-03
+257_nodes,385,129823,38476,24997,53,results/proto-ftrace-reference-20261013-03
+duplicate_keys,3,42,0,0,0,results/proto-ftrace-reference-20261013-03
+gated_null_pair,2,2,0,0,0,results/proto-ftrace-reference-20261013-03

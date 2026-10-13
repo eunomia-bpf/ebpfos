@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,2,0,188,1000000,17,17,0,0,0,0,0,0,0,0,infinite loop detected at insn 166,results/proto-ftrace-reference-20261013-03
+1,0,303,1544,71248,176,16,2,2,435,1000000,35,35,1,0,1767,179936,0,83670,513,0,,results/proto-ftrace-reference-20261013-03
+16,0,366,1829,71248,176,16,2,2,494,1000000,44,44,1,1,1767,179936,0,5085,32,0,,results/proto-ftrace-reference-20261013-03
