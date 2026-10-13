@@ -13,6 +13,19 @@ and [later diagnostics displacing the first blocker](first-emitted-failure-attri
 Their raw evidence remains in `results/p-core-rmw-20261010.tar.gz`;
 neither diagnostic correction added admission credit.
 
+The [deadline candidate prototype/CSV](../../experiments/proto/deadline-next-verified-steps/analysis.md)
+repeats the backend refusal with unused module assembly rather than an operation
+inside the selected function. Its canonical leaf contains no assembly or
+external callee, but extraction retains native return thunks from other
+translation units. LLVM BPF reports `invalid register/token name` and fails to
+write a native NOP sequence before any guest. Clearing that unrelated module
+text repairs the diagnostic; all source function instructions remain, including
+its volatile reads. Separate native/eBPF KVM then matches 600 candidate searches
+and 34,268 ordered reads. Raw preparation is retained under
+`results/proto-deadline-next-20261013-01/`, execution under `-02/`.
+This supplies neither an assembly lowering nor permission to remove assembly
+used by a selected source body.
+
 ## Root cause
 
 The original constraints refer to x86 registers and flags unavailable to BPF register allocation. Inference: treating inline assembly as opaque C let source-target obligations survive until the wrong backend.

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,3,3,0,53,1000000,5,5,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 45,17045,results/proto-deadline-next-20261013-02,unrun
+1,0,202,1102,203488,168,15,3,0,3,333,1000000,25,25,3,1,0,300,17134,0,5456,4556,124,0,,66321,results/proto-deadline-next-20261013-02,results/proto-deadline-next-20261013-02
+16,0,265,1387,203488,168,15,3,0,3,396,1000000,33,33,3,1,1,300,17134,0,1112,212,7,0,,77250,results/proto-deadline-next-20261013-02,results/proto-deadline-next-20261013-02

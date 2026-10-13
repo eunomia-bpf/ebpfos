@@ -1,0 +1,13 @@
+quantum,section,identical,fresh_bytes,measured_bytes,scope,raw
+0,.text,1,1256,1256,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+0,tc,1,32,32,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+0,.BTF,0,1703,1738,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+0,.BTF.ext,0,632,632,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+1,.text,1,1584,1584,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+1,tc,1,32,32,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+1,.BTF,0,1984,2019,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+1,.BTF.ext,0,648,648,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+16,.text,1,2088,2088,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+16,tc,1,32,32,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+16,.BTF,0,2032,2067,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce
+16,.BTF.ext,0,688,688,host fresh extraction; no execution,results/proto-deadline-next-20261013-reproduce

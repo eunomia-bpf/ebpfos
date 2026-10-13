@@ -1,0 +1,5 @@
+attempt,stage,native,compiled,raw
+preflight,"one leaf extracted, source layouts checked, debug and unused declarations removed",unrun,unrun,results/proto-deadline-next-20261013-preflight
+01,unrelated translation-unit assembly prevents BPF codegen,unrun,unrun,results/proto-deadline-next-20261013-01
+02,separate native and compiled KVM completed,0,0,results/proto-deadline-next-20261013-02
+reproduce,host full-object equality fails on debug paths; instruction sections match,unrun,unrun,results/proto-deadline-next-20261013-reproduce

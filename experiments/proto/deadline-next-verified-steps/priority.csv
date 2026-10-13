@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,compiled_callers,all_recorded_callers,cause,original_admitted,original_admission_gain,new_operations
+pick_next_pushable_dl_task,wk-20261013T084455Z,838,12944,15416,loop_bound: infinite loop detected at insn #,0,0,0
