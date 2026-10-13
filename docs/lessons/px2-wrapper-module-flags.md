@@ -30,6 +30,13 @@ Prototype work is listed in [implementation.md](../implementation.md); native/ho
 
 Compare module flags and calling conventions before linking wrapper IR.
 
+The [original division control/CSV](../../experiments/u-imports/private-loop-progress-20261013.md)
+repeats this trap on 2026-10-13: its ordinary BPF diagnostic wrapper first
+fails the `wchar_size` link. Matching `-fshort-wchar` repairs it; the compressed
+failure remains `results/u-private-loop-progress-20261013/diff-link-wchar-failure.log.gz`.
+The kernel module flags are retained. Separate-native execution then matches
+2,050 results; the wrapper flag itself establishes no compiler admission gain.
+
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [debug type recovery](debug-type-recovery.md).

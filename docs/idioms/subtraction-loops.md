@@ -27,8 +27,16 @@ The first lowering stage may capture the original loop's progress promise
 with `source_loop_progress.h`. It accepts only one-block source loops whose
 loop metadata says `llvm.loop.mustprogress` and whose instructions are pure
 PHIs, arithmetic, casts, comparisons, selects and branches (debug records
-excluded). Calls, memory accesses and other effects refuse, even when a later
-pass could erase them. This audit runs before section, assembly and effect
+excluded), or operations on an exclusively private scalar stack word.
+That word must be a single fixed integer allocation; every address use must
+be an ordinary nonvolatile, nonatomic scalar load/store, a debug/lifetime
+record or a checked empty operand binding. Aliases, escaping addresses and
+unknown uses refuse. The empty binding has no machine instruction, side
+effect, unwind or stack-alignment effect; every pointer operand is indirect
+private scalar storage, and every output is tied to an input of its exact
+scalar type. Memory clobbers and other operand shapes refuse. Ordinary calls,
+shared memory and other effects still refuse, even when a later pass could
+erase them. This audit runs before section, assembly and effect
 lowering. Its fact stays on the source backedge for the subtraction rule.
 
 In a source-pure loop, zero D cannot make observable progress or take the
@@ -40,6 +48,12 @@ progress flag, a function-only promise, an unpromised source loop or an
 effectful source iteration supplies no such fact: their zero path remains.
 The [clock regression check](../../experiments/u-imports/clock-progress-20261012.md)
 records two captured source facts and checks an erased-effect counterexample.
+The [private-word control](../../experiments/u-imports/private-loop-progress-20261013.md)
+adds the source's private operand-binding case. Its original division body
+admits in a same-image compiler pair, with 2,050 separate-native matches;
+observable/escaping controls refuse. Private scalar memory does not supply
+observable progress in an infinite execution. Its final output store stays
+after source completion and retains its existing checked argument contract.
 
 The existing freeze of selected SSA operands keeps the source entry comparison
 and arithmetic consistent for undef choices. It changes no defined arithmetic.

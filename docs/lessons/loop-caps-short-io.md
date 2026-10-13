@@ -259,3 +259,14 @@ preserve the private image. An unchecked loop remains byte-identical and
 rejected. Real `count_strings_kernel` still rejects when a saved task pointer
 reloads as scalar; `bpf_prog_array_length` cannot open without its referenced
 data binding. Source nullability is not typed-record storage or closure.
+
+The [private scalar-progress control/CSV](../../experiments/u-imports/private-loop-progress-20261013.md)
+finds the opposite source-audit mistake: an exclusively private stack word
+and an empty tied operand binding make no observable iteration progress.
+The existing source loop promise therefore excludes the division helper's
+infinite zero path. Shared, volatile, atomic, escaped and opaque cases remain
+excluded. `iter_div_u64_rem` moves from the instruction15 loop rejection to
+named original admission on the same image; all 2,050 separate-native results
+match, including two actual quotient wraps beyond four billion iterations.
+The repaired clock object stays byte-identical. No new source exit or cap,
+annotation, native provider, kernel change or verifier budget follows.

@@ -8,13 +8,13 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current verified step: [resume source NULL checks/CSV](resume-null-checks-20261013.md).
-Six fixture bodies and six BusyBox loop/caller implementations admit;
-2,049 separate-native results and 128 invalid
-NULL resumes pass. Unchecked code stays byte-identical and rejected.
-Manual annotations+0/total1, new contracts/KOperations0. Real count and
-array loops retain typed-record/data-binding barriers; original/BusyBox gains0.
-Compiled completion and next WK acceptance remain open.
+Current verified step: [private source progress/CSV](private-loop-progress-20261013.md).
+Original iter_div_u64_rem moves from infinite-loop rejection to named admission
+on the same image; one focused original gain. 2,050 separate-native results,
+including two actual quotient wraps, match. Source controls13; clock object
+byte-identical. Manual annotations+0/total1, source loop facts1, KOperations0.
+Next WK acceptance and BusyBox counts remain pending; typed records/context
+completion and zone/ring obligations remain open.
 
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original
@@ -35,7 +35,7 @@ fixture before/after both admit at94 processed; no original admission gain or
 new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
 pending, real callees and publication/lifetime remain open.
 
-The latest completed WK115821 cohort has190 loop bounds and179 verifier
+The latest completed WK163930 cohort has192 loop bounds and178 verifier
 complexity failures; the post-native-set ranking is unmeasured. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.
 Historical `235356Z` and earlier results retain their original contexts in
