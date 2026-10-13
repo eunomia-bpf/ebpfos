@@ -62,3 +62,33 @@ host controls,reader expectations,earlier,failure,"75 expected,78 observed; stal
 final recipe,is_free_buddy_page,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz
 final recipe,set_ps_flags,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz
 final recipe,parse_header,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz
+scoped KVM,array_map_meta_equal,baseline,load_rc,-22,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,baseline,processed_instructions,7,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,bpf_map_meta_equal,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,btf_record_equal,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,bcmp,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,memcmp,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,baseline,exact_stop,"invalid access to memory, mem_size=0 off=0 size=320",results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,early-abi,load_rc,0,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,early-abi,processed_instructions,2498,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,array_map_meta_equal,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,bpf_map_meta_equal,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,btf_record_equal,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,bcmp,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/records.json.gz
+scoped KVM,memcmp,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/records.json.gz
+WK containing table,array_map_meta_equal,140427Z,own_body_admitted,0,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,array_map_meta_equal,140427Z,closure_complete,0,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,bpf_map_meta_equal,140427Z,own_body_admitted,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,bpf_map_meta_equal,140427Z,closure_complete,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,btf_record_equal,140427Z,own_body_admitted,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,btf_record_equal,140427Z,closure_complete,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,bcmp,140427Z,own_body_admitted,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,bcmp,140427Z,closure_complete,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,memcmp,140427Z,own_body_admitted,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+WK containing table,memcmp,140427Z,closure_complete,1,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+delta,array_map_meta_equal,scope,regression_recovery,1,results/v-read-forwarding-regression-20261013/records.json.gz
+delta,other four originals,scope,new_admission_credit,0,results/v-read-forwarding-regression-20261013/wk-selected.json.gz
+delta,array_map_meta_equal,full image,containing_run,pending,experiments/wk-whole-kernel/STATUS.md
+representative differential,existing loop-reader family,separate native,paired_cases,2048,results/v-read-before-loop-20261013/differential/comparison.json.gz
+representative differential,existing loop-reader family,separate native,differences,0,results/v-read-before-loop-20261013/differential/comparison.json.gz

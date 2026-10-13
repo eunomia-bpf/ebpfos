@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Convert closed source read-address graphs before callback storage hides them | Three scoped regression recoveries: `is_free_buddy_page`, `set_ps_flags`, `parse_header`; containing WK pending | 2,048 separate-native KVM pairs, zero differences; 1,902 distinct results |
+| Convert closed source read-address graphs before callback storage and BTF recovery obscure their interfaces | Four scoped regression recoveries: `is_free_buddy_page`, `set_ps_flags`, `parse_header`, `array_map_meta_equal`; containing WK pending | 2,048 separate-native KVM pairs, zero differences; 1,902 distinct results |
 
 The shared pipeline runs the existing scalar argument conversion before loop
 callbacks. Address bits reach independently verified read-only helpers; they
@@ -13,6 +13,13 @@ Same-image paired KVM rejects the baselines at 34/7/36 instructions and admits
 the candidates at 310/372/762. `set_ps_flags` retains its real
 `is_free_buddy_page` callee. Final product-pipeline ELFs match these three
 loaded objects. Original bodies were loaded, never executed.
+
+The follow-up retains all five real bodies in the map-metadata comparison
+chain. Its baseline rejects a zero-sized memory argument passed to a 320-byte
+callee contract at seven instructions; the pushed rule admits the whole scoped
+load at 2,498. WK already admitted the other four callees, so only
+`array_map_meta_equal` receives recovery credit. Raw:
+`results/v-read-forwarding-regression-20261013/`; originals remain unexecuted.
 
 The existing loop-reader family separately executes on L1 `533673dfcfd0` and
 native Linux `b068d04e3e74`; its result includes the byte read, comparison,
