@@ -1,5 +1,14 @@
 # Existing hardware-service registration — paused by coordinator
 
+[Later buffer/common-hook check](buffer-registration-20261013.md): kernel
+f99b9b3df reuses the same syscall-only registration rule for the existing
+buffer family. The new image de9f4517e75f also contains the earlier MSR/window
+repair; actual KVM initcalls for both MSRs and the window now return0. Twelve
+buffer proof services execute, twelve raw-tracepoint calls reject. This adds
+no earlier original-caller admission credit: the final xstate check still
+cannot open its unresolved __raw_xsave_addr dependency. The historical build
+interruption and its lack of repaired-image evidence below remain unchanged.
+
 The baseline WK image (`533673dfcfd0`) returns `-E2BIG` from all three
 MSR/read, MSR/write and access-window initialization routines in a real KVM
 boot with `initcall_debug`. These account for ten named U registration losses.

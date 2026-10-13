@@ -1,5 +1,14 @@
 # U — generic effect compiler rules
 
+[Buffer registration/CSV](buffer-registration-20261013.md): kernel f99b9b3df
+moves the existing family to the common hook with the same syscall-only
+filter. Paired KVM init changes -E2BIG to0;12 syscall services execute and12
+raw-tracepoint calls reject at the intended permission check. No budgets,
+descriptors or annotations change. Current native binding admits romsignature26
+on both images; linked PCI reaches loop157/165 processed, xstate still cannot
+open unresolved __raw_xsave_addr. Core allocator nullable md_blocks and caller
+restart remain. Image de9f4517e75f is available for WK; containing credit pending.
+
 [Source-call effects/CSV](source-field-effects-20261013.md): actual allocator
 helpers preserve the md_blocks slot; loaded-child aliases keep constructors
 unresolved.36 new controls and existing suites pass;2048 helper-writing
