@@ -1,0 +1,3 @@
+attempt,outcome,native_histories,compiled_comparisons,raw
+1,C fixture build failed before KVM; missing Boolean header and obsolete clock-field names,0,0,results/proto-trace-pid-20261013-01
+2,both KVM guests complete; two forms independently admit; zero errors,1594,3188,results/proto-trace-pid-20261013-02

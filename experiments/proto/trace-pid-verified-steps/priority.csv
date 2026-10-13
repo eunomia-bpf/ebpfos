@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,original_admitted,original_admission_gain,new_operations
+trace_pid_list_is_set,wk-20261013T140427Z,841,loop_bound: infinite loop detected at insn #,0,0,0
