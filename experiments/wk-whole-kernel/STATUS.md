@@ -16,7 +16,7 @@ Last completed `wk-20261012T212637Z`: **18,314 compiled / 3,243 own-body admitte
 
 BusyBox: **55/1,012 (5.43%) admitted with closure**; 80% target 810, gap 755. Largest overlapping blockers: `vma_interval_tree_augment_rotate` 849 (V); `_find_next_bit` 848 (U); `pcpu_next_md_free_region` 848 (U). Boot and executed replacement remain untested.
 
-Completed native callers without own-body admission (297): dependency not compiled 179; unresolved indirect targets 44 (SC); small-return ABI 9 (V); byte-buffer authority 7 (V); other causes 58. Eleven registered entries supply 393 marked edges on 342 original callers: 45 own-body admitted, 32 closed, included above. [Ranking/CSV](../../docs/history/wk-runs/wk-native-callers-20261013.md).
+Completed native callers without own-body admission (297): dependency not compiled 179; unresolved indirect targets 44 (SC); small-return ABI 9 (V); byte-buffer authority 7 (V); other causes 58. Eleven registered entries supply 393 marked edges on 342 original callers: 45 own-body admitted, 32 closed, included above. [Ranking/CSV](../../docs/history/wk-runs/wk-native-callers-20261013.md). P `2ae9fe284` repairs 215 lost typed declarations across 179 callers; [handoff/CSV](../../docs/history/wk-runs/wk-declaration-handoff-20261013.md), next boundary only; admission pending.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
