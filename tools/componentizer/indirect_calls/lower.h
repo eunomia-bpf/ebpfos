@@ -97,7 +97,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           if(found==calls.end() || !found->second->closed || !isa<CallInst>(call) ||
              call->hasOperandBundles() || cast<CallInst>(call)->isMustTailCall() ||
              call->getFunctionType()->isVarArg() || !scalarABI(*call) ||
-             (found->second->values.targets.size()>1 && call->arg_size()>=5))return false;
+             (found->second->values.targets.size()>1 && call->arg_size()>5))return false;
         }
         for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value) {
           auto *callee=function(call->getCalledOperand());
@@ -356,7 +356,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       }
       for(auto &s:analysis.sites)if(s.fields.count(field))
         okay &= isa<CallInst>(s.call) && !s.call->hasOperandBundles() && !cast<CallInst>(s.call)->isMustTailCall() &&
-          !s.call->getFunctionType()->isVarArg() && scalarABI(*s.call) && s.call->arg_size()<5;
+          !s.call->getFunctionType()->isVarArg() && scalarABI(*s.call) && s.call->arg_size()<=5;
       if(okay)++it;else it=selected.erase(it);
     }
     for(auto it=encodedArguments.begin();it!=encodedArguments.end();) {
@@ -370,7 +370,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           if(call->getCalledOperand()==arg)okay &= calls.count(call) && calls[call]->closed &&
             isa<CallInst>(call) && !call->hasOperandBundles() && !cast<CallInst>(call)->isMustTailCall() &&
             !call->getFunctionType()->isVarArg() && scalarABI(*call) &&
-            (calls[call]->values.targets.size()==1 || call->arg_size()<5);
+            (calls[call]->values.targets.size()==1 || call->arg_size()<=5);
           for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==arg) {
             auto *callee=function(call->getCalledOperand());
             okay &= callee && index<callee->arg_size() && encodedArguments.count(callee->getArg(index));
@@ -432,7 +432,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &s:analysis.sites) {
       auto *old=dyn_cast<CallInst>(s.call);bool field=fieldsEncoded(s.fields);
       if(!s.closed || !old || old->hasOperandBundles() || old->isMustTailCall() || s.call->getFunctionType()->isVarArg() || !scalarABI(*s.call) ||
-         (s.values.targets.size()>1 && ((!field && !scalarFlow(s.call->getCalledOperand())) || s.call->arg_size()>=5))) {
+         (s.values.targets.size()>1 && ((!field && !scalarFlow(s.call->getCalledOperand())) || s.call->arg_size()>5))) {
         // Keep the source reason on the call through extraction and ABI
         // lowering, so final code generation diagnoses the unresolved set
         // rather than emitting callx for the stock verifier to reject.
@@ -464,7 +464,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(field)selector=builder.CreatePtrToInt(old->getCalledOperand(),builder.getInt64Ty(),"entry.identity");
         else {DenseMap<Value *,Value *> cache;selector=encode(old->getCalledOperand(),old,cache);}
         auto *entry=dispatch(a,s,ordinal++);
-        if(field)for(auto input:s.fields)dispatchers[input].insert(entry);
+        bool inlineDispatch=old->arg_size()==5;
+        auto *owner=old->getFunction();
+        if(field)for(auto input:s.fields)dispatchers[input].insert(inlineDispatch ? owner : entry);
         SmallVector<Value *> arguments{selector};
         for(auto &arg:old->args())arguments.push_back(arg);
         auto *call=builder.CreateCall(entry,arguments);call->setDebugLoc(old->getDebugLoc());
@@ -473,6 +475,19 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         call->setAttributes(AttributeList::get(m.getContext(),old->getAttributes().getFnAttrs(),
           old->getAttributes().getRetAttrs(),attributes));
         call->setMetadata("ebpfos.binding",md);old->replaceAllUsesWith(call);old->eraseFromParent();
+        if(inlineDispatch) {
+          // The selector would be a sixth formal. Inline only the generated
+          // switch; real targets keep their original five-argument ABI and
+          // independent bodies. All source arguments were already evaluated.
+          for(auto &instruction:instructions(entry))if(auto *invoke=dyn_cast<CallBase>(&instruction))
+            if(!invoke->isInlineAsm() && function(invoke->getCalledOperand()))
+              invoke->setMetadata("ebpfos.binding",md);
+          InlineFunctionInfo information;
+          if(!InlineFunction(*call,information).isSuccess())
+            report_fatal_error("cannot inline closed five-argument callback dispatch");
+          if(!entry->use_empty())report_fatal_error("inline callback dispatcher retains a code use");
+          entry->eraseFromParent();
+        }
       }
       ++lowered;
     }

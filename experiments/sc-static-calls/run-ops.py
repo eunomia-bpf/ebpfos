@@ -23,6 +23,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--image', type=Path, required=True)
+    p.add_argument('--plugin', type=Path)
+    p.add_argument('--subprograms', type=Path)
     p.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
     args = p.parse_args()
     run = args.out.resolve()
@@ -38,8 +40,8 @@ def main():
     for compiler in ('clang','clang++','opt','llc'):
         command(compiler+'-version',[compiler,'--version'])
     fixture = ROOT/'tools/componentizer/indirect_calls/fixture.c'
-    plugin = build/'indirect.so'
-    command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
+    plugin = args.plugin.resolve() if args.plugin else build/'indirect.so'
+    if not args.plugin: command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
     command('source-ir',['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',build/'source.bc'])
     command('source-btf',['clang','-target','bpf','-O1','-g','-c',fixture,'-o',build/'types.o'])
     env = {**os.environ,'EBPFOS_STATIC_CALL_BTF':str(build/'types.o'),
@@ -58,9 +60,11 @@ def main():
     command('private',['opt','-passes=internalize,globaldce,verify','-internalize-public-api-list=ops_driver',
                        row['unit'],'-o',build/'private.bc'])
     flags = subprocess.check_output(['llvm-config','--cxxflags','--ldflags','--libs','core','passes'],text=True).split()
-    command('subprograms',['clang++','-shared','-fPIC',ROOT/'tools/componentizer/component_link/subprograms.cpp',
-                           '-o',build/'subprograms.so',*flags,'-Wl,-z,defs'])
-    command('caller-context',['opt','-load-pass-plugin='+str(build/'subprograms.so'),
+    subprograms = args.subprograms.resolve() if args.subprograms else build/'subprograms.so'
+    if not args.subprograms:
+        command('subprograms',['clang++','-shared','-fPIC',ROOT/'tools/componentizer/component_link/subprograms.cpp',
+                           '-o',subprograms,*flags,'-Wl,-z,defs'])
+    command('caller-context',['opt','-load-pass-plugin='+str(subprograms),
                               '-passes=ebpfos-component-subprograms,verify',build/'private.bc','-o',build/'ready.bc'])
     command('bpf',['llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'ready.bc','-o',build/'closure.o'])
     command('native',['clang','-O2','-static','-DNATIVE_ORACLE',fixture,HERE/'ops_driver.c','-o',build/'oracle'])
@@ -122,20 +126,26 @@ echo OPS_RC=$status
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
     native = guest('native',images['execution'])
     bpf = guest('bpf',images['execution'])
-    if len(native)!=7168 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
+    if len(native)!=8704 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
     for line in bpf:
         _,function,seed,x,result,add,xor = line.split()
         function,seed,x,result,add,xor = map(int,(function,seed,x,result,add,xor))
         assert x==seed-256 and add==x+7 and xor==x^85
-        choice=0 if function==13 else function-10 if function>=10 else function-7 if function>=7 else function%3
-        assert result==(3*xor if function==6 else -99 if choice==2 else 3*(xor if choice else add))
+        if function>=14:
+            weighted=[x,3*(x+1),5*(x+2),7*(x+3),11*(x+4)]
+            expected=sum(weighted) if function==14 else weighted[0]^weighted[1]^weighted[2]^weighted[3]^weighted[4]
+            assert result==(-99 if function==16 else expected+500000)
+        else:
+            choice=0 if function==13 else function-10 if function>=10 else function-7 if function>=7 else function%3
+            assert result==(3*xor if function==6 else -99 if choice==2 else 3*(xor if choice else add))
     guest('canonical',images['canonical_admission'])
     summary = {'fixture':'synthetic source ops-table closure','paired_cases':len(bpf),'differences':0,
                'choices':['immutable add','immutable xor','immutable NULL guard',
                           'stored add','stored xor','stored NULL guard','stack-initialized xor',
                           'callback argument add','callback argument xor','callback argument NULL guard',
                           'copied field add','copied field xor','copied field NULL guard',
-                          'copy from known add object'],
+                          'copy from known add object','five arguments add with effects',
+                          'five arguments xor with effects','five arguments NULL guard'],
                'canonical_stock_admission':True,'configured_source_credit_added':0,
                'live_component_republication_tested':False}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')

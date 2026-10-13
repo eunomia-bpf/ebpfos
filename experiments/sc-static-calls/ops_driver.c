@@ -13,12 +13,16 @@ extern const struct copied_operations *get_copied_operations(unsigned);
 extern long copy_ops_caller(const struct copied_operations *,long);
 extern long object_copy_caller(long);
 extern long target_add(long),target_xor(long);
+struct five_operations { long (*run)(long,long,long,long,long); };
+extern const struct five_operations *get_five_operations(unsigned);
+extern long five_ops_caller(const struct five_operations *,long);
 struct answer ops_answer SEC(".bss.answer");
 SEC("syscall") int ops_driver(const struct request *request)
 {
     long x = (long)request->seed - 256;
     ops_answer.input = x;
-    if (request->function == 13) ops_answer.result = object_copy_caller(x);
+    if (request->function >= 14) ops_answer.result = five_ops_caller(get_five_operations(request->function-14),x);
+    else if (request->function == 13) ops_answer.result = object_copy_caller(x);
     else if (request->function >= 10) ops_answer.result = copy_ops_caller(get_copied_operations(request->function-10),x);
     else if (request->function >= 7) ops_answer.result = callback_caller(request->function-7,x);
     else if (request->function == 6) ops_answer.result = stack_ops_caller(x);
@@ -36,7 +40,7 @@ char ops_license[] SEC("license") = "GPL";
 #include <stdio.h>
 int main(void)
 {
-    for (unsigned function = 0; function < 14; ++function)
+    for (unsigned function = 0; function < 17; ++function)
         for (unsigned seed = 0; seed < 512; ++seed) {
             struct request request = {function,seed};
             if (ops_driver(&request)) return 1;

@@ -5,6 +5,30 @@ __attribute__((noinline)) long target_xor(long x) { return x ^ 85; }
 const struct operations add_operations = {target_add};
 const struct operations xor_operations = {target_xor};
 const struct operations null_operations = {0};
+/* A closed callback still uses all five BPF argument registers. */
+struct five_operations { long (*run)(long,long,long,long,long); };
+__attribute__((noinline)) long five_target_add(long a,long b,long c,long d,long e) {
+    return a + 3*b + 5*c + 7*d + 11*e;
+}
+__attribute__((noinline)) long five_target_xor(long a,long b,long c,long d,long e) {
+    return a ^ (3*b) ^ (5*c) ^ (7*d) ^ (11*e);
+}
+const struct five_operations five_add = {five_target_add}, five_xor = {five_target_xor}, five_null = {0};
+static unsigned five_evaluations;
+static __attribute__((noinline)) long five_argument(long value) {
+    ++five_evaluations;
+    return value;
+}
+__attribute__((noinline)) const struct five_operations *get_five_operations(unsigned which) {
+    return which==2 ? &five_null : which ? &five_xor : &five_add;
+}
+__attribute__((noinline)) long five_ops_caller(const struct five_operations *ops,long x) {
+    five_evaluations=0;
+    if(!ops->run)return -99;
+    long result=ops->run(five_argument(x),five_argument(x+1),five_argument(x+2),
+                         five_argument(x+3),five_argument(x+4));
+    return result + 100000*five_evaluations;
+}
 /* Private scalar state does not share storage with an ops-table method. */
 static long private_counter;
 void private_count(long x) { __builtin_assume(x>=0); private_counter+=x; }

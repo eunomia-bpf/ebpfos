@@ -1,0 +1,36 @@
+kind,subject,metric,value,scope
+differential,shared ops,paired_cases,8704,synthetic shared regression; no original credit
+differential,shared ops,differences,0,synthetic shared regression; no original credit
+differential,shared ops,canonical_stock_admission,True,synthetic shared regression; no original credit
+differential,shared ops,configured_source_credit_added,0,synthetic shared regression; no original credit
+admission,bpf,functions,25,
+admission,bpf,jit_bytes,1584,
+admission,bpf,processed_instructions,463,
+admission,bpf,unchanged_limit,1000000,
+admission,canonical,functions,25,
+admission,canonical,jit_bytes,1584,
+admission,canonical,processed_instructions,463,
+admission,canonical,unchanged_limit,1000000,
+image,execution,sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+image,canonical_admission,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+wide-field,before,closed,true,same source prototype; inlined consumer ownership
+wide-field,before,encoded,false,same source prototype; inlined consumer ownership
+wide-field,before,targets,"[""five_target_add"", ""five_target_xor""]",same source prototype; inlined consumer ownership
+wide-field,before,dispatchers,[],same source prototype; inlined consumer ownership
+wide-field,after,closed,true,same source prototype; inlined consumer ownership
+wide-field,after,encoded,true,same source prototype; inlined consumer ownership
+wide-field,after,targets,"[""five_target_add"", ""five_target_xor""]",same source prototype; inlined consumer ownership
+wide-field,after,dispatchers,"[""five_ops_caller""]",same source prototype; inlined consumer ownership
+refusal,six arguments,reason,unsupported_dispatch_abi_or_representation,complete host source BTF; no globals
+regression,callback suite,rc,0,controls-final.log.gz
+original,before,instruction 21,"[""no_function_targets"", ""unattributed_memory_writes""]",scoped original; source producers outside the unit unread
+original,before,instruction 39,"[""no_function_targets"", ""unattributed_memory_writes""]",scoped original; source producers outside the unit unread
+original,after,instruction 21,"[""no_function_targets"", ""unattributed_memory_writes""]",scoped original; source producers outside the unit unread
+original,after,instruction 39,"[""no_function_targets"", ""unattributed_memory_writes""]",scoped original; source producers outside the unit unread
+original,fwnode_property_read_int_array,source_call_arguments,5,both original call sites
+original,fwnode_property_read_int_array,new_admissions,0,WK pending; original target/effect ledger open
+original,fwnode_property_read_int_array,llvm_diff_rc,0,before/after open original unchanged
+rank,fwnode_property_read_int_array,core,1584,completed WK 212637; overlapping reach
+rank,fwnode_property_read_int_array,original,14978,completed WK 212637; overlapping reach
+rank,fwnode_property_read_int_array,busybox,843,completed WK 212637; overlapping reach
+rank,fwnode_property_read_int_array,wk_compiled_blockers_including_auxiliaries,13275,completed WK 212637; overlapping reach

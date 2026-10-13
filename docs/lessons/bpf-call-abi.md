@@ -4,6 +4,18 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [five-register dispatch check/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
+finds a closed five-argument callback refused because its dispatcher adds a
+sixth identity formal. Inlining only that generated switch preserves every
+actual argument, target prototype and target body; 8,704 separate-native
+observations match and canonical stock admission passes at 463 instructions.
+The six-argument refusal control must generate source BTF from host DWARF:
+BPF code generation rejects its intentional stack argument before SC runs.
+Pahole's missing global VARs then poison a stateful control's effects; the
+existing argument-only control avoids that incomplete metadata. Both failed
+attempts remain in the compressed raw directory. Open original fwnode effects
+remain open; this is no original admission claim or verifier-budget change.
+
 The [unchecked MSR follow-up/CSVs](../../experiments/p-asm-files/native-msr-apic-20261012.md)
 catches a missing integration check in the prior safe-reader handoff: native
 registration/direct-call support did not imply argument-bearing inline-frame

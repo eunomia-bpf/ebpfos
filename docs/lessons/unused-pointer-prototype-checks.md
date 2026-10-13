@@ -8,6 +8,15 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
+The [five-register shared regression/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
+repeats the emitted-name harness stop: the program loads, but its runner looks
+for plain source names while BTF retains `__wk_btf_` names. Exact encoding of
+the expected source names restores the complete-body audit. The first object
+matches the repaired run byte for byte; its successful load and runner failure
+remain separate from the 8,704 executed pairs. Generated dispatcher ordinals
+also shift when an earlier switch is inlined; tests retain actual target and
+reader checks while deriving the helper from the caller's recorded edge.
+
 The [October 13 table-identity repair/CSV](../../experiments/v-verifier/IDENTITY-TABLE-ABI-20261013.md)
 finds the same six-argument body retained by a constant operation table in
 `xattr_resolve_name`. A standalone unused-input ABI did not survive its

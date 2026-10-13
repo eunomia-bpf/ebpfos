@@ -48,6 +48,23 @@ def main():
     assert not unknown['nullable'] and 'parameter_flow' in unknown['unknown']
     assert {r['function'] for r in unknown['targets']} == {'guarded_add', 'guarded_xor'}
     data = discover('fixture')
+    # A sixth callback argument remains a refusal; five must retain both real
+    # targets without introducing a six-formal dispatcher into the object.
+    run(['clang','-O1','-g','-DOPS_SIX_ARGUMENTS','-mllvm','-funcspec-max-iters=0','-emit-llvm','-c',here/'argument_fixture.c',
+         '-o',out/'six-argument.bc'])
+    # Host DWARF/BTF retains this source prototype without asking the BPF
+    # backend to emit the intentionally unsupported six-register call first.
+    run(['clang','-O1','-g','-DOPS_SIX_ARGUMENTS','-mllvm','-funcspec-max-iters=0','-c',here/'argument_fixture.c',
+         '-o',out/'six-argument.o'])
+    run(['pahole','-J',out/'six-argument.o'])
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-indirect-lower,verify',
+         out/'six-argument.bc','-disable-output'],env={**os.environ,
+         'EBPFOS_STATIC_CALL_BTF':str(out/'six-argument.o'),
+         'EBPFOS_FIELD_BINDINGS_OUT':str(out/'six-argument.json')})
+    six=json.loads((out/'six-argument.json').read_text())
+    refusal=next(row for row in six['unresolved_calls'] if row['function']=='invoke')
+    assert refusal['unknown']==['unsupported_dispatch_abi_or_representation']
+    assert not six['fields']
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
         'core', 'analysis', 'passes', 'transformutils', 'irreader', 'mc', 'mcparser', 'x86'], text=True).split()
     run(['clang++', '-O1', here/'test_asm_memory_effects.cpp', '-o', out/'asm-memory-effects', *flags])
@@ -479,6 +496,10 @@ def main():
         run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
              '-passes=ebpfos-indirect-lower,verify', out/(stem+'.bc'), '-o', out/(stem+'-lowered.bc')], env=env)
     entries = json.loads((out/'fixture-bindings.json').read_text())['fields']
+    wide=next(row for row in entries if row['field']=='struct five_operations.run')
+    assert wide['closed'] and wide['encoded']
+    assert wide['targets']==['five_target_add','five_target_xor']
+    assert wide['dispatchers']==['five_ops_caller']
     tables=json.loads((out/'fixture-bindings.json').read_text())['globals']
     table=next(r for r in tables if r['object']=='callback_table')
     assert table['closed'] and table['encoded'] and table['btf_variable'] and table['prototype']
@@ -504,7 +525,8 @@ def main():
     assert set(entry['writers'])=={'store_callback','stack_ops_caller'}
     assert set(entry['initializer_objects'])=={'add_operations','xor_operations','null_operations','mutable_operations'}
     assert entry['readers']==['erased_ops_caller','ops_caller']
-    assert entry['dispatchers']==['__ebpfos_dispatch_0','__ebpfos_dispatch_1']
+    assert len(entry['dispatchers'])==2
+    assert all(name.startswith('__ebpfos_dispatch_') for name in entry['dispatchers'])
     copy_entries={r['field']:r for r in entries if r['field'] in copies}
     assert all(r['encoded'] and r['source_fields'] for r in copy_entries.values())
     assert set(copy_entries['struct relay_operations.invoke']['readers'])=={'copy_back'}
@@ -618,12 +640,15 @@ def main():
         assert graph(out/'open_fixture-lowered.bc')['escaped_storage_caller']['indirect_sites']==1
         assert graph(out/'escape_fixture-lowered.bc')['table_caller']['indirect_sites']==1
         assert graph(out/'open_fixture-lowered.bc')['open_caller']['indirect_sites'] == 1
-        assert set(g['__ebpfos_dispatch_0']['callees']) == {'target_add', 'target_xor'}
-        assert not g['__ebpfos_dispatch_0']['declaration']
+        dispatchers=[name for name in g['ops_caller']['callees'] if name.startswith('__ebpfos_dispatch_')]
+        assert len(dispatchers)==1
+        dispatcher=dispatchers[0]
+        assert set(g[dispatcher]['callees']) == {'target_add', 'target_xor'}
+        assert not g[dispatcher]['declaration']
         import sys
         sys.path.insert(0, str(here.parents[2]/'experiments/m2-busybox-set'))
         from closure_analysis import admitted_closures
-        bodies = ['ops_caller', '__ebpfos_dispatch_0', 'target_add', 'target_xor']
+        bodies = ['ops_caller', dispatcher, 'target_add', 'target_xor']
         evidence = {'compiled_source_functions': bodies, 'admitted_source_functions': bodies[:],
                     'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
         assert 'ops_caller' in admitted_closures(g, [evidence])

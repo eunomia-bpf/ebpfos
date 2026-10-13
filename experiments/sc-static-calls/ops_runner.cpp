@@ -10,6 +10,13 @@
 struct Request { unsigned function,seed; };
 struct Answer { long input,result,add,xorValue; };
 static char verifier[4*1024*1024];
+static std::string emitted_name(const char *source) {
+  std::string name="__wk_btf_";
+  for(unsigned char byte:std::string(source)) {
+    name+="0123456789abcdef"[byte>>4];name+="0123456789abcdef"[byte&15];
+  }
+  return name;
+}
 int main(int argc,char **argv) {
   bool loadOnly=argc==2 && !std::strcmp(argv[1],"--load-only");
   LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_level=1);
@@ -41,14 +48,15 @@ int main(int argc,char **argv) {
   for(auto name:{"ops_driver","ops_caller","stack_ops_caller","get_operations","get_mutable_operations",
                  "store_callback","callback_caller","callback_relay","callback_invoke",
                  "get_copied_operations","copy_forward","copy_back","copy_ops_caller",
-                 "copy_object","object_copy_caller","target_add","target_xor"})
-    if(!names.count(name)){std::printf("OPS_MISSING_BODY function=%s\n",name);return 1;}
+                 "copy_object","object_copy_caller","target_add","target_xor",
+                 "get_five_operations","five_ops_caller","five_argument","five_target_add","five_target_xor"})
+    if(!names.count(name) && !names.count(emitted_name(name))){std::printf("OPS_MISSING_BODY function=%s\n",name);return 1;}
   btf__free(types);std::printf("OPS_ADMITTED functions=%u jited=%u\n",bodies.nr_func_info,info.jited_prog_len);
   if(!loadOnly) {
     auto *answer=bpf_object__find_map_by_name(object,".bss.answer");
     if(!answer){bpf_map *map;bpf_object__for_each_map(map,object)if(bpf_map__value_size(map)==sizeof(Answer))answer=map;}
     if(!answer || bpf_map__value_size(answer)!=sizeof(Answer))return 1;
-    for(unsigned function=0;function<14;++function)for(unsigned seed=0;seed<512;++seed) {
+    for(unsigned function=0;function<17;++function)for(unsigned seed=0;seed<512;++seed) {
       Request request{function,seed};LIBBPF_OPTS(bpf_test_run_opts,run,.ctx_in=&request,.ctx_size_in=sizeof(request));
       if(bpf_prog_test_run_opts(fd,&run) || run.retval)return 1;
       unsigned key=0;Answer value;if(bpf_map_lookup_elem(bpf_map__fd(answer),&key,&value))return 1;
