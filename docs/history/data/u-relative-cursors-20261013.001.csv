@@ -1,0 +1,198 @@
+member,line_in_preview,record,key,value
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,load_instructions,86
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,global_functions,3
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,verifier_log_bytes,16016
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strcmp-after-step.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,load_instructions,174
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,global_functions,4
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,verifier_log_bytes,31371
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strnlen-after-group.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/strcmp-before-group-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/unit.bc"", ""--entry"", ""strcmp.group"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-group-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-group-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-group-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-step-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strnlen.step"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-step-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-step-extract.log.gz,1,field,func,"strnlen.step"","
+u-relative-cursors-20261013/strnlen-before-group-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strnlen.group"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-group-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-before-group-extract.log.gz,1,field,func,"strnlen.group"","
+u-relative-cursors-20261013/strnlen-before-group-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/unit.bc"", ""--entry"", ""strnlen.group"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-group-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-resume-null-checks/returning-steps"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/types.bc"", ""--function"", ""strcmp"", ""--quantum"", ""16"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-steps.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-cut.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,load_instructions,79
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,global_functions,3
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,verifier_log_bytes,14103
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strnlen-after-step.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,load_instructions,83
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,global_functions,3
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,verifier_log_bytes,15467
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strcmp-before-step.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/strcmp-after-group-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/unit.bc"", ""--entry"", ""strcmp.group"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-group-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-before-step-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-step-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-group-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-group-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-group-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-group-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-group-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strcmp-before-group-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strcmp-before-group-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strcmp-after-group-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strcmp.group"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-group-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-group-extract.log.gz,1,field,func,"strcmp.group"","
+u-relative-cursors-20261013/strnlen-after-step-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/unit.bc"", ""--entry"", ""strnlen.step"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-step-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-step-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-step-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-step-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strcmp-after-step-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strcmp-after-step-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strcmp-before-step-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strcmp.step"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-step-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-step-extract.log.gz,1,field,func,"strcmp.step"","
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,load_instructions,162
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,global_functions,4
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,verifier_log_bytes,30090
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strcmp-before-group.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,load_instructions,74
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,global_functions,3
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,verifier_log_bytes,13164
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strnlen-before-step.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/strnlen-after-step-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-step-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-step-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strnlen-after-step-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strnlen-after-step-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strnlen-before-group-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-group-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-group-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-group/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-group-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-group-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strcmp-after-group-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strcmp-after-group-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strnlen-after-group-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/unit.bc"", ""--entry"", ""strnlen.group"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-group-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-group-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strcmp.group"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-group-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-group-extract.log.gz,1,field,func,"strcmp.group"","
+u-relative-cursors-20261013/strcmp-before-step-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-step-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-group-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-group-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-group-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strnlen-after-group-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strnlen-after-group-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strnlen-before-step-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/unit.bc"", ""--entry"", ""strnlen.step"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-step-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,load_instructions,165
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,global_functions,4
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,verifier_log_bytes,30577
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strcmp-after-group.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/strnlen-before-step-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-step-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-before-step-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strnlen-before-step-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strnlen-before-step-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strnlen-before-step-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strnlen.step"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-step/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-step-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-before-step-extract.log.gz,1,field,func,"strnlen.step"","
+u-relative-cursors-20261013/strnlen-before-group-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-group/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-group-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-before-group-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strnlen-before-group-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strnlen-before-group-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strcmp-after-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-relative-cursors/returning-steps"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/types.bc"", ""--function"", ""strcmp"", ""--quantum"", ""16"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-steps.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-cut.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-step-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strcmp.step"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-step-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-step-extract.log.gz,1,field,func,"strcmp.step"","
+u-relative-cursors-20261013/strnlen-after-group-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=strnlen.group"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-steps.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-group/unit.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-group-extract.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-group-extract.log.gz,1,field,func,"strnlen.group"","
+u-relative-cursors-20261013/strnlen-before-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-resume-null-checks/returning-steps"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/types.bc"", ""--function"", ""strnlen"", ""--quantum"", ""16"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/before-steps.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-before-cut.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-step-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-step/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-step-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-step-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/unit.bc"", ""--entry"", ""strcmp.step"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-step-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-group-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-group/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-group-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strnlen-after-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-relative-cursors/returning-steps"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/types.bc"", ""--function"", ""strnlen"", ""--quantum"", ""16"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strnlen/after-steps.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strnlen-after-cut.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-after-step-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/unit.bc"", ""--entry"", ""strcmp.step"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/driver.bc""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-step-driver.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv.length,16
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[2],-cpu
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[3],host
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[4],-smp
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[5],4
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[6],-m
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[7],1024
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[8],-kernel
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[10],-initrd
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-relative-cursors/guests/relative-scope-initramfs.gz
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[12],-append
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[14],-nographic
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,argv[15],-no-reboot
+u-relative-cursors-20261013/relative-scope-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,rc,0
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,errno,0
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,stage,load
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,load_instructions,169
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,global_functions,4
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,verifier_log_capacity,8388608
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,verifier_log_bytes,30422
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,verifier_log_full,false
+u-relative-cursors-20261013/relative-scope-strnlen-before-group.json.gz,0,json,verifier_log_level,2
+u-relative-cursors-20261013/strcmp-before-step-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/before-step/driver.o""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-before-step-object.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013/strcmp-before-step-object.log.gz,1,field,mtriple,"bpf"","
+u-relative-cursors-20261013/strcmp-before-step-object.log.gz,1,field,mcpu,"v3"","
+u-relative-cursors-20261013/strcmp-before-step-object.log.gz,1,field,filetype,"obj"","
+u-relative-cursors-20261013/strcmp-after-step-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-loop-progress/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/fields"", ""--report"", ""/workspaces/repository/.build/u-relative-cursors/strcmp/after-step/sites""], ""rc"": 0}"
+u-relative-cursors-20261013/strcmp-after-step-fields.log.gz,1,json_log_field,rc,0
+u-relative-cursors-20261013:artifact-counts,0,json,regular_files,79
+u-relative-cursors-20261013:artifact-counts,0,json,member_bytes,84176
+u-relative-cursors-20261013:artifact-counts,0,json,extensions..gz,79
