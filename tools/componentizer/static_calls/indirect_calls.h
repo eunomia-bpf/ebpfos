@@ -811,6 +811,9 @@ struct IndirectAnalysis {
     // This helper selects a per-CPU instance; it does not load or store its
     // fields. Keep the invocation and ordinary LLVM effects unchanged.
     if(ebpfos::cpuSelectionSource(*call))return {false,false,{}};
+    // Imported bodies retain their proven callback-storage effects even
+    // after the native boundary becomes a declaration. Keep LLVM ordering.
+    if(ebpfos::nativeAddressableMemoryFree(*call))return {false,false,{}};
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
     // relative to other state changes. Retain those attributes and the call;

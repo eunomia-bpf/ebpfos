@@ -31,6 +31,7 @@
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/initializer_references.h"
+#include "native_set/memory_effects.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -633,6 +634,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
       return PreservedAnalyses::all();
     }
+    ebpfos::native_set::NativeMemoryEffects nativeEffects(imagePath);
     if(!module.getNamedMetadata("llvm.dbg.cu"))
       debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
     if(!module.getModuleFlag("Debug Info Version"))
@@ -640,7 +642,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto number=[&](unsigned value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),value));};
     auto *inventory=module.getOrInsertNamedMetadata("ebpfos.native.entries");
     auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
-    unsigned bodies=0,calls=0;
+    unsigned bodies=0,calls=0,nativeMemoryFree=0;
     ebpfos::native_set::NativeAddressParameters addressParameters;
     ebpfos::native_set::ScalarBounds scalarBounds;
     for(auto &entry:imports) {
@@ -687,6 +689,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       target->setCallingConv(CallingConv::C);
       target->setDSOLocal(false);target->setComdat(nullptr);target->setSection(".ksyms");
       target->setMetadata("ebpfos.binding",nullptr);target->setMetadata("ebpfos.native.entry",record);
+      bool noAddressableMemory=nativeEffects.addressableMemoryFree(entry.native,target->getFunctionType());
+      target->setMetadata("ebpfos.native.addressable-memory-free",
+          noAddressableMemory ? MDNode::get(context,{}) : nullptr);
+      nativeMemoryFree+=noAddressableMemory;
       // Body-derived optimization summaries must not describe an external
       // declaration. Parameter/return ABI attributes and callsites survive.
       target->setAttributes(target->getAttributes().removeFnAttributes(context));
@@ -737,6 +743,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
+          <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
           <<",\"native_inline_frames\":"<<inlineFrames<<",\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
     return PreservedAnalyses::none();
   }

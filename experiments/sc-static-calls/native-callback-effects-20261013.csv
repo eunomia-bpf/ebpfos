@@ -1,0 +1,59 @@
+kind,name,arm,value,detail,raw_relative_path
+ranking,ktime_get_real_ts64,core,1586,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,ktime_get_real_ts64,original,14974,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,ktime_get_real_ts64,busybox,845,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,ktime_get_real_ts64,compiled_original_reach,12867,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,ktime_get_real_ts64,wk_compiled_blockers_including_auxiliaries,13271,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_property_read_int_array,core,1584,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_property_read_int_array,original,14978,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_property_read_int_array,busybox,843,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_property_read_int_array,compiled_original_reach,12871,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_property_read_int_array,wk_compiled_blockers_including_auxiliaries,13275,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_get_next_child_node,core,1584,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_get_next_child_node,original,14974,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_get_next_child_node,busybox,843,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_get_next_child_node,compiled_original_reach,12866,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,fwnode_get_next_child_node,wk_compiled_blockers_including_auxiliaries,13270,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,do_swap,core,1584,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,do_swap,original,14973,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,do_swap,busybox,843,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,do_swap,compiled_original_reach,12866,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,do_swap,wk_compiled_blockers_including_auxiliaries,13272,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,dr_node_release,core,1584,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,dr_node_release,original,14969,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,dr_node_release,busybox,843,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,dr_node_release,compiled_original_reach,12862,overlapping source reach; not predicted admissions,rankings.json.gz
+ranking,dr_node_release,wk_compiled_blockers_including_auxiliaries,13277,overlapping source reach; not predicted admissions,rankings.json.gz
+saved_writer_projection,@native_irq_disable,potentially_discharged,373,saved sites; next WK must measure actual difference,saved-import-writers.json.gz
+saved_writer_projection,@native_irq_enable,potentially_discharged,454,saved sites; next WK must measure actual difference,saved-import-writers.json.gz
+saved_writer_projection,@native_read_cr4,potentially_discharged,7,saved sites; next WK must measure actual difference,saved-import-writers.json.gz
+host_check,effects-test-final,rc,0,,effects-test-final.log.gz
+host_check,shared-callback-controls,rc,0,,shared-callback-controls.log.gz
+host_check,native-regressions,rc,0,,native-regressions.log.gz
+host_check,static-regressions,rc,0,,static-regressions.log.gz
+shared_control_field,struct operations.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct operations.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct copied_operations.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct copied_operations.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct relay_operations.invoke,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct relay_operations.invoke,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct object_methods.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct object_methods.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct object_destination.invoke,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct object_destination.invoke,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct one_operation.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct one_operation.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct unrelated_operation.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct unrelated_operation.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct linked_methods.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct linked_methods.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct cpu_method_storage.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct cpu_method_storage.run,after_closed,1,,shared-controls.tar.gz
+shared_control_field,struct other_linked_methods.run,before_closed,0,,shared-controls.tar.gz
+shared_control_field,struct other_linked_methods.run,after_closed,1,,shared-controls.tar.gz
+host_check,llvm-diff,rc,0,instructions and LLVM attributes unchanged,shared-controls.tar.gz
+scope,original_functions_newly_admitted,this_step,0,no original KVM admission or execution claimed,snapshot.json.gz
+scope,effect_controls,passed,22,,effects-test-final.log.gz
+preparation_failure,consumer_declaration_metadata,rc,-6,declaration metadata precedes return type; repaired test syntax,effects-test.log.gz
+preparation_failure,copied_scalar_driver,executed,0,copyfile lost execute mode; corrected chmod,differential-preparation-failures.json.gz
+differential_limit,nonleaf_callback_unit,rc,2,existing scalar driver requires a complete leaf; no KVM differential ran,driver-final-native.log.gz

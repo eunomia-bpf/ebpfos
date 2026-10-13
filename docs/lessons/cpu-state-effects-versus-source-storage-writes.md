@@ -48,3 +48,24 @@ Name which state an effect describes: registers, CPU state or addressable source
 ## Related lessons
 
 [Scalar port effects](scalar-port-callback-effects.md), [future descriptor reads](descriptor-operand-versus-later-cpu-reads.md), [descriptor writes](descriptor-store-complete-destination-span.md), [LLVM memory domains](inaccessible-effects-versus-source-writes.md), [assembly write census](assembly-write-destination-census.md).
+
+## Native imports discarded the effect proof, 2026-10-13
+
+The [native callback-effect check/CSV](../../experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md)
+finds the same false writer after importing the original operation as a kfunc.
+The declaration loses its body, so IRQ enable/disable and CR4 reads become
+opaque callback-storage writers. NativeSet now proves the complete retained
+body's effects and carries that fact to callback analysis, preserving LLVM
+attributes, ordering and the actual call. Loads, stores, atomics, unknown
+callees/assembly, temporary-stack effects and missing bodies stay conservative.
+
+22 effect/refusal controls pass; the existing shared callback controls close
+ten fields after three imported false writers disappear, with identical
+LLVM instructions/attributes. 834 saved image call sites are a projection,
+not a measured whole-image difference. Other source writers keep the five
+CORE hubs open. The declaration-metadata control initially places attachments
+after the signature; LLVM requires them before its return type. A copied
+scalar driver first lacks execute mode, then rejects the nonleaf callback
+unit. Both failures remain in `results/sc-native-callback-effects-20261013/`;
+no KVM differential or original admission is claimed, and no stand-in callee
+is supplied. WK alone measures the next full run.
