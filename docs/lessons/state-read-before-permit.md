@@ -98,3 +98,25 @@ remain direct and inspect neither registry nor reservation metadata. This
 covers layout-independent parked inputs at known exported entries; an already
 captured old-layout object remains a holder to drain, and unknown Linux queues,
 rearm producers, deadlines and physical reclamation are unresolved.
+
+## Registered selection also needs accepted-input ownership, October 13
+
+The [registered-input differential](../../experiments/rt-component-runtime/registered-input-analysis.md)
+extends the compiled boundary operation to conserved inputs. Selecting/reserving
+a registered target and then claiming the input separately yields two valid but
+different tickets: execution 23 and input claimant 25 in both separate KVM
+guests. After actual current-version source work, bound completion correctly
+returns stale and changes neither record. The primitives are valid; that pairing
+is incompatible with a finish interface requiring one owner ticket.
+
+The compound product C operation claims the exact waiting input, selects the
+current registration and reserves execution under the existing writer. The same
+positive ticket names both holders. Per-invocation output descriptors avoid a
+shared reply/selection word. Eight accepted inputs per guest preserve all bytes
+through copying, cancellation, registration rollback and publication, return
+to waiting only before source execution, reacquire a fresh ticket/selection and
+complete once after actual return. Old owners cannot finish the replacement
+claim, and executing inputs cannot defer. The existing registered-only API and
+held journal-retention checks still pass. These are layout-independent scalar
+inputs; captured object layouts, arbitrary queues/producers and reclamation
+still require the existing complete holder/closure obligations.

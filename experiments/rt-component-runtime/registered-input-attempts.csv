@@ -1,0 +1,2 @@
+run,stage,diagnostic
+rt-registered-input-unsafe-20261013-01,host build; no guest,"RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:237:33: error: variable 'old_queued_acceptance' set but not used [-Werror,-Wunused-but-set-variable]"

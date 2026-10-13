@@ -1061,3 +1061,23 @@ python3 experiments/rt-component-runtime/run_load.py --registered-entry --out re
 python3 experiments/rt-component-runtime/run_load.py --registered-entry --program-retention --out results/RT-REGISTERED-JOURNAL
 python3 experiments/rt-component-runtime/extract_registered_entry.py --run results/RT-REGISTERED --counterexample results/RT-SAMPLED-TARGET --regression results/RT-REGISTERED-JOURNAL
 ```
+
+## Accepted inputs dispatched through registered exports
+
+`ebpfos_arrival_begin_registered` claims the exact accepted input, selects its
+current registered target and reserves pending execution under one writer.
+Its ticket works with bound completion and pre-execution deferral. The
+separate-ticket diagnostic correctly refuses bound completion after actual
+source work; the compound path preserves the input through migration/rollback,
+returns it to waiting, obtains fresh selection and completes it once. Separate
+native/eBPF KVM, combined journal retention and the existing registered-entry
+regression pass. [Analysis and 19 CSVs](registered-input-analysis.md) retain all
+seven raw roots. Live BusyBox replacement remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --unsafe-registered-arrivals --out results/RT-SEPARATE-TICKETS
+python3 experiments/rt-component-runtime/run_load.py --registered-arrivals --out results/RT-REGISTERED-INPUT
+python3 experiments/rt-component-runtime/run_load.py --registered-arrivals --program-retention --out results/RT-REGISTERED-INPUT-JOURNAL
+python3 experiments/rt-component-runtime/run_load.py --registered-entry --out results/RT-ENTRY-REGRESSION
+python3 experiments/rt-component-runtime/extract_registered_input.py --run results/RT-REGISTERED-INPUT --counterexample results/RT-SEPARATE-TICKETS --regression results/RT-REGISTERED-INPUT-JOURNAL --entry-regression results/RT-ENTRY-REGRESSION
+```

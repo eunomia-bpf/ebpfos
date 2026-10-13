@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "registered_entry.h"
 #include "execution_writer.h"
+#include "registered_entry_writer.h"
 long long ebpfos_execution_begin_registered(struct ebpfos_execution_inventory *inventory,
  struct ebpfos_execution_slot *execution,struct ebpfos_entry_binding *binding,
  const struct ebpfos_effect_registry *registry,struct ebpfos_registered_entry *entry)
@@ -18,11 +19,11 @@ long long ebpfos_execution_begin_registered(struct ebpfos_execution_inventory *i
  if(__sync_val_compare_and_swap(&binding->closed,0,0))result=-EAGAIN;
  else if(!binding->code_version)result=-ENODEV;
  else {
-  const struct ebpfos_effect_cell *cell=&registry->cells[selected_slot];
-  if(!cell->target || cell->owner!=binding->code_version || cell->incarnation!=binding->incarnation)result=-ESTALE;
-  else {
-   result=reserve_execution(execution,cell->owner,kind,generation);
-   if(result>0){entry->target=cell->target;entry->registration=cell->incarnation;}
+  struct ebpfos_effect_cell selected={0};
+  result=select_registered_target(binding,registry,selected_slot,&selected);
+  if(!result){
+   result=reserve_execution(execution,selected.owner,kind,generation);
+   if(result>0){entry->target=selected.target;entry->registration=selected.incarnation;}
   }
  }
  release(inventory,generation);return result;

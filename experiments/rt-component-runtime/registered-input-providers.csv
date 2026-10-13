@@ -1,0 +1,13 @@
+run,version,source_object_sha256,comparison
+rt-registered-input-20261013-02,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-20261013-02,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run
+rt-registered-input-unsafe-20261013-02,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-unsafe-20261013-02,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run
+rt-registered-input-retention-20261013-02,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-retention-20261013-02,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run
+rt-registered-input-entry-regression-20261013-01,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-entry-regression-20261013-01,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run
+rt-registered-input-20261013-01,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-20261013-01,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run
+rt-registered-input-retention-20261013-01,1,e28d85b23d4e8865ecce0d3931852b570e94ff739118d322ff2cfc26d04cbcf0,byte-identical to selected version from earlier allocator run
+rt-registered-input-retention-20261013-01,2,9b383f8a2f50f4aa940fcfe7611fe1d76b3d7b5e955bb20806cb04c91b3cf220,byte-identical to selected version from earlier allocator run

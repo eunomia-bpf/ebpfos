@@ -158,12 +158,17 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 #endif
 #ifdef RT_REGISTERED_ENTRY
  case RT_REF_REGISTERED_BEGIN:
+#ifdef RT_REGISTERED_ARRIVALS
+  request->dispatch.acceptance=request->expected;request->dispatch.selection.slot=request->from;request->dispatch.selection.kind=request->to;
+  result=ebpfos_arrival_begin_registered(&data->domain,&data->slots[index],rt_reference_registry(data),&data->arrivals[index],&request->dispatch);break;
+#else
   data->registered_entries[index].slot=request->from;data->registered_entries[index].kind=request->to;
   result=ebpfos_execution_begin_registered(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),rt_reference_registry(data),&data->registered_entries[index]);break;
 #endif
+#endif
  case RT_REF_BEGIN:result=ebpfos_execution_begin_bound(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_REF_CHANGE:result=ebpfos_execution_change(rt_reference_inventory(data),&data->slots[index],request->expected,request->from,request->to);break;
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
  case RT_REF_ARRIVAL_ACCEPT:{
   struct ebpfos_arrival_arguments arguments={request->from,request->to};
 #ifdef RT_REFERENCE_DATA_ARRIVALS
@@ -177,6 +182,10 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
   result=ebpfos_arrival_begin_bound(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),&data->arrivals[index],&entry);break;
  }
  case RT_REF_ARRIVAL_COMPLETE:result=ebpfos_arrival_complete(rt_reference_inventory(data),&data->arrivals[index],request->expected);break;
+#endif
+#ifdef RT_REGISTERED_ARRIVALS
+ case RT_REF_REGISTERED_COMPLETE:result=ebpfos_arrival_complete_bound(rt_reference_inventory(data),&data->slots[index],&data->arrivals[index],request->expected);break;
+ case RT_REF_REGISTERED_DEFER:result=ebpfos_arrival_defer_bound(rt_reference_inventory(data),&data->slots[index],&data->arrivals[index],request->expected);break;
 #endif
  default:return -22;
  }

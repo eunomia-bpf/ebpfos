@@ -4,6 +4,9 @@
 #include "load_fixture.h"
 #include "../../runtime/compiled/program.h"
 #include "reference_call.h"
+#ifdef RT_REGISTERED_ARRIVALS
+#include "../../runtime/compiled/registered_arrival.h"
+#endif
 #ifdef RT_REGISTERED_ENTRY
 #include "../../runtime/compiled/registered_entry.h"
 #endif
@@ -13,7 +16,7 @@
 #ifdef RT_REFERENCE_DATA_ARRIVALS
 #include "../../runtime/compiled/storage_arrivals.h"
 #endif
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
 #include "../../runtime/compiled/arrival.h"
 #endif
 #ifdef RT_REFERENCE_EFFECTS
@@ -49,7 +52,7 @@ struct rt_reference_data {
 #ifdef RT_REGISTERED_ENTRY
  struct ebpfos_registered_entry registered_entries[2];
 #endif
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
  struct ebpfos_arrival_record arrivals[2];
 #endif
  struct ebpfos_drain_scan scan;
@@ -63,10 +66,13 @@ enum rt_reference_operation { RT_REF_LOAD,RT_REF_SELECT,RT_REF_CLOSE,RT_REF_SCAN
  RT_REF_REGISTRY_DAMAGE,RT_REF_MIG_COPY,RT_REF_MIG_ABORT,RT_REF_MIG_PUBLISH,RT_REF_MIG_PREFIX,
  RT_REF_ARRIVAL_ACCEPT,RT_REF_ARRIVAL_BEGIN,RT_REF_ARRIVAL_COMPLETE,
  RT_REF_STORAGE_ACQUIRE,RT_REF_STORAGE_RELEASE,RT_REF_SCAN_ABSENT,RT_REF_ACTIVATE,
- RT_REF_DATA_SCAN,RT_REF_DATA_REMOVE,RT_REF_REGISTERED_BEGIN };
+ RT_REF_DATA_SCAN,RT_REF_DATA_REMOVE,RT_REF_REGISTERED_BEGIN,RT_REF_REGISTERED_COMPLETE,RT_REF_REGISTERED_DEFER };
 struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected;
 #if defined(RT_PROGRAM_RETENTION) || defined(RT_REGISTERED_ENTRY)
  long long response;
+#endif
+#ifdef RT_REGISTERED_ARRIVALS
+ struct ebpfos_registered_arrival_entry dispatch;
 #endif
 };
 #if defined(RT_PROGRAM_RETENTION) || defined(RT_REGISTERED_ENTRY)

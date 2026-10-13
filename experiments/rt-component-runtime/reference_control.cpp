@@ -89,18 +89,37 @@ int main(int argc,char **argv)
  }
  auto read=[&](){if(compiled)manager_memory.read(&data,sizeof(data));else data=native_reference_data;};
  auto write=[&](){if(compiled)manager_memory.write(&data,sizeof(data));else native_reference_data=data;};
- auto invoke_raw=[&](unsigned operation,unsigned index,ebpfos_u64 expected,unsigned from,unsigned to){
-  rt_reference_request request={};request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;
+ auto invoke_raw=[&](unsigned operation,unsigned index,ebpfos_u64 expected,unsigned from,unsigned to
+#ifdef RT_REGISTERED_ARRIVALS
+ ,struct ebpfos_registered_arrival_entry *selection=nullptr
+#endif
+ ){
+  rt_reference_request request={};
+#ifdef RT_REGISTERED_ARRIVALS
+  if(selection)request.dispatch=*selection;
+#endif
+  request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&run) || run.retval)std::exit(5);}
   else if(native_reference_manager(&request))std::exit(5);
+#ifdef RT_REGISTERED_ARRIVALS
+  if(selection)*selection=request.dispatch;
+#endif
 #if defined(RT_PROGRAM_RETENTION) || defined(RT_REGISTERED_ENTRY)
   return request.response;
 #else
   read();return data.result;
 #endif
  };
- auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){
-  auto result=invoke_raw(operation,index,expected,from,to);read();return result;
+ auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0
+#ifdef RT_REGISTERED_ARRIVALS
+ ,struct ebpfos_registered_arrival_entry *selection=nullptr
+#endif
+ ){
+  auto result=invoke_raw(operation,index,expected,from,to
+#ifdef RT_REGISTERED_ARRIVALS
+   ,selection
+#endif
+   );read();return result;
  };
  unsigned failures=0,calls=0,publications=0,closed=0,stale=0,reused=0,blocked=0,failed_loads=0,loads=0;
 #ifdef RT_REFERENCE_STORAGE
@@ -225,6 +244,24 @@ int main(int argc,char **argv)
   failures+=request.before!=variants[index] || request.after!=variants[index];calls+=(request.before!=0)+(request.after!=0);
  };
 #ifdef RT_REGISTERED_ENTRY
+#ifdef RT_REGISTERED_ARRIVALS
+ struct ebpfos_registered_arrival_entry queued_dispatch={};
+ ebpfos_u64 queued_acceptance=0;
+#ifndef RT_UNSAFE_REGISTERED_ARRIVALS
+ ebpfos_u64 old_queued_acceptance=0;
+#endif
+ unsigned registered_accepted=0,registered_completed=0,registered_input_refusals=0,registered_deferred=0;
+ struct ebpfos_arrival_record queued_initial_input={};
+ std::ofstream registered_inputs("/output/registered-inputs.csv");
+ registered_inputs<<"trial,event,acceptance,claimant,state,ticket,holder,target,registration,result,source_calls,input_storage,execution_storage,selection_storage,old_storage,new_storage\n";
+#endif
+ auto registered_selected=[&]()->const ebpfos_registered_entry &{
+#ifdef RT_REGISTERED_ARRIVALS
+  return queued_dispatch.selection;
+#else
+  return data.registered_entries[1];
+#endif
+ };
  unsigned registered_calls=0,registered_closed=0,registered_busy=0,registered_blockers=0,registered_stale=0,registered_removals=0;
  #ifndef RT_UNSAFE_REGISTERED_ENTRY
  ebpfos_u64 previous_registered=0;
@@ -233,12 +270,20 @@ int main(int argc,char **argv)
  registered<<"trial,event,binding,closed,generation,target,registration,source_version,holder,ticket,result,source_calls,registry_storage,execution_storage,entry_storage,old_storage,new_storage\n";
  registered_times<<"trial,wait_to_admission_ns,registered_source_ns\n";
  auto observe_registered=[&](unsigned trial,const char *event,long long result){
-  read();auto &entry=data.registered_entries[1];auto &slot=data.slots[1];
+  read();auto &entry=registered_selected();auto &slot=data.slots[1];
   registered<<trial<<','<<event<<','<<data.domain.binding.code_version<<','<<data.domain.binding.closed<<','<<data.domain.inventory.generation<<','<<entry.target<<','<<entry.registration<<','<<slot.record.code_version<<','<<slot.record.holders<<','<<slot.incarnation<<','<<result<<','<<calls;
   auto hex=[&](const void *pointer,unsigned count){registered<<',';static const char digits[]="0123456789abcdef";auto *bytes=(const unsigned char *)pointer;for(unsigned i=0;i<count;++i)registered<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   hex(rt_reference_registry(&data),sizeof(ebpfos_effect_registry));hex(&slot,sizeof(slot));hex(&entry,sizeof(entry));
   for(unsigned variant=1;variant<=2;++variant){auto bytes=storage(variant);hex(bytes.data(),bytes.size());}registered<<'\n';registered.flush();
  };
+#ifdef RT_REGISTERED_ARRIVALS
+ auto observe_registered_input=[&](unsigned trial,const char *event,long long result){
+  read();auto &input=data.arrivals[1];auto &slot=data.slots[1];auto &selection=registered_selected();
+  registered_inputs<<trial<<','<<event<<','<<input.acceptance<<','<<input.claimant<<','<<input.state<<','<<slot.incarnation<<','<<slot.record.holders<<','<<selection.target<<','<<selection.registration<<','<<result<<','<<calls;
+  auto hex=[&](const void *pointer,unsigned count){registered_inputs<<',';static const char digits[]="0123456789abcdef";auto *bytes=(const unsigned char *)pointer;for(unsigned i=0;i<count;++i)registered_inputs<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&input,sizeof(input));hex(&slot,sizeof(slot));hex(&queued_dispatch,sizeof(queued_dispatch));for(unsigned variant=1;variant<=2;++variant){auto bytes=storage(variant);hex(bytes.data(),bytes.size());}registered_inputs<<'\n';registered_inputs.flush();
+ };
+#endif
  auto registered_hold_read=[&](){struct rt_program_hold value={};if(compiled)registered_memory.read(&value,sizeof(value));else{
   value.armed=__sync_val_compare_and_swap(&native_registered_hold.armed,0,0);value.entered=__sync_val_compare_and_swap(&native_registered_hold.entered,0,0);
   value.stop=__sync_val_compare_and_swap(&native_registered_hold.stop,0,0);value.timed_out=__sync_val_compare_and_swap(&native_registered_hold.timed_out,0,0);}return value;};
@@ -392,15 +437,37 @@ int main(int argc,char **argv)
   auto incarnation=invoke(RT_REF_BEGIN,0);if(incarnation<=0)return 9;expect(invoke(RT_REF_CHANGE,0,incarnation,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute old");
   struct rt_reference_hold hold={};if(compiled)holds[current].write(&hold,sizeof(hold));else {native_reference_hold.entered=0;native_reference_hold.stop=0;native_reference_hold.turns=0;native_reference_hold.timed_out=0;}
 #ifdef RT_REGISTERED_ENTRY
+#ifdef RT_REGISTERED_ARRIVALS
+  queued_dispatch={};
+#ifndef RT_UNSAFE_REGISTERED_ARRIVALS
+  old_queued_acceptance=queued_acceptance;
+#endif
+  queued_acceptance=invoke(RT_REF_ARRIVAL_ACCEPT,1,9000+trial,32+trial,96+trial);if((long long)queued_acceptance<=0)std::exit(23);++registered_accepted;
+  queued_initial_input=data.arrivals[1];observe_registered_input(trial,"accepted_before_switch",queued_acceptance);
+#else
   read();data.registered_entries[1]={};write();
+#endif
   struct rt_program_hold registered_hold={1,0,0,0};
   if(compiled)registered_memory.write(&registered_hold,sizeof(registered_hold));else{
    native_registered_hold.entered=0;native_registered_hold.stop=0;native_registered_hold.timed_out=0;__sync_lock_test_and_set(&native_registered_hold.armed,1);}
   long long registered_ticket=0;std::atomic<bool> registered_done{false};auto registered_start=std::chrono::steady_clock::now();
-  std::thread registered_worker([&](){registered_ticket=invoke_raw(RT_REF_REGISTERED_BEGIN,1,0,trial%2,EBPFOS_TASK_SEGMENT);registered_done.store(true);});
+  std::thread registered_worker([&](){registered_ticket=invoke_raw(RT_REF_REGISTERED_BEGIN,1,
+#ifdef RT_REGISTERED_ARRIVALS
+    queued_acceptance,
+#else
+    0,
+#endif
+    trial%2,EBPFOS_TASK_SEGMENT
+#ifdef RT_REGISTERED_ARRIVALS
+    ,&queued_dispatch
+#endif
+    );registered_done.store(true);});
   auto registered_deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
   while(!registered_hold_read().entered){if(registered_done.load() || std::chrono::steady_clock::now()>registered_deadline){release_registered();registered_worker.join();std::exit(20);}std::this_thread::yield();}
   observe_registered(trial,"entry_waits_before_switch",0);
+#ifdef RT_REGISTERED_ARRIVALS
+  observe_registered_input(trial,"held_before_registered_reservation",0);
+#endif
 #endif
   rt_reference_call request={};
 #ifdef RT_REFERENCE_VM
@@ -441,9 +508,16 @@ int main(int argc,char **argv)
   expect(invoke(RT_REF_RELEASE,current,old_handle),-16,"current reference release");++blocked;failures+=!alive(old_fd);
   auto switch_started=std::chrono::steady_clock::now();expect(invoke(RT_REF_CLOSE),0,"close entries");expect(invoke(RT_REF_BEGIN,1),-11,"park new entry");
 #ifdef RT_REGISTERED_ENTRY
-  auto before_entry=data.registered_entries[1];auto before_slot=data.slots[1];
-  expect(invoke(RT_REF_REGISTERED_BEGIN,1,0,trial%2,EBPFOS_TASK_SEGMENT),-11,"closed registered entry defers");++registered_closed;
-  failures+=memcmp(&before_entry,&data.registered_entries[1],sizeof(before_entry)) || memcmp(&before_slot,&data.slots[1],sizeof(before_slot));observe_registered(trial,"closed_entry_refused",-11);
+  auto before_entry=registered_selected();auto before_slot=data.slots[1];
+#ifdef RT_REGISTERED_ARRIVALS
+  auto parked_input=data.arrivals[1];
+  auto closed_registered=invoke(RT_REF_REGISTERED_BEGIN,1,queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT);
+  expect(closed_registered,-11,"closed registered input defers without claiming");
+  failures+=memcmp(&parked_input,&data.arrivals[1],sizeof(parked_input));observe_registered_input(trial,"closed_input_preserved",closed_registered);
+#else
+  auto closed_registered=invoke(RT_REF_REGISTERED_BEGIN,1,0,trial%2,EBPFOS_TASK_SEGMENT);expect(closed_registered,-11,"closed registered entry defers");
+#endif
+  ++registered_closed;failures+=memcmp(&before_entry,&registered_selected(),sizeof(before_entry)) || memcmp(&before_slot,&data.slots[1],sizeof(before_slot));observe_registered(trial,"closed_entry_refused",closed_registered);
 #endif
   expect(invoke(RT_REF_SCAN,0,old_handle),-16,"live old drain");expect(invoke(RT_REF_SELECT,candidate),0,"select candidate");
   expect(invoke(RT_REF_PUBLISH,candidate),-16,"publish during old call");++blocked;observe(trial,"publication_refused_with_old_stack");
@@ -468,6 +542,9 @@ int main(int argc,char **argv)
   expect(invoke(RT_REF_RELEASE,candidate,rt_reference_program(&data,candidate)->handle),-11,"migration pins loaded candidate");
   expect(invoke(RT_REF_BEGIN,1),-11,"migration keeps arrivals closed");
   expect(invoke(RT_REF_MIG_COPY,candidate,cancelled_token),0,"copy actual owned object before cancellation");observe_migration(trial,"copied_before_cancel");
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_copied_cancellation_preparation",0);
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   auto unaccepted=data.arrivals[1];expect(invoke(RT_REF_ARRIVAL_ACCEPT,1,1001+trial*2,64+trial*4,72+trial*4),-11,"input defers while copier owns writer");++deferred;
   failures+=memcmp(&unaccepted,&data.arrivals[1],sizeof(unaccepted))!=0;observe_arrival(trial,"preserved_during_reserved_copy",0);
@@ -480,6 +557,9 @@ int main(int argc,char **argv)
   ++cancelled_copies;
   failures+=storage(variants[current])!=completed || memcmp(&before_registry,rt_reference_registry(&data),sizeof(before_registry))!=0 ||
    rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);observe_migration(trial,"cancel_preserved_completed_old_state");
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_cancellation",0);
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"preserved_after_copy_cancel",0);
   accept_operation(trial,1,1001+trial*2,64+trial*4,72+trial*4);auto second_input=data.arrivals[1];
@@ -510,6 +590,9 @@ int main(int argc,char **argv)
   expect(invoke(RT_REF_MIG_PUBLISH,candidate,rollback_token),-116,"partial migration publication rollback");++rollbacks;
   failures+=storage(variants[current])!=completed || memcmp(&before_registry,rt_reference_registry(&data),sizeof(before_registry))!=0 ||
    rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);observe_migration(trial,"publication_rollback_preserved_old_state");observe_effects(trial,"rolled_back_with_loaded_candidate");
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_registration_rollback",0);
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
   observe_arrival(trial,"preserved_after_publication_rollback",0);observe_arrival(trial,"preserved_after_publication_rollback",1);
@@ -556,39 +639,113 @@ int main(int argc,char **argv)
   observe_migration(trial,"published_loaded_layout");
 #endif
 #ifdef RT_REGISTERED_ENTRY
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_layout_publication",0);
+#ifndef RT_UNSAFE_REGISTERED_ARRIVALS
+  if(old_queued_acceptance){auto current_input=data.arrivals[1];auto current_slot=data.slots[1];expect(invoke(RT_REF_REGISTERED_BEGIN,1,old_queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT),-116,"stale acceptance cannot claim current registered input");++registered_input_refusals;failures+=memcmp(&current_input,&data.arrivals[1],sizeof(current_input)) || memcmp(&current_slot,&data.slots[1],sizeof(current_slot));observe_registered_input(trial,"old_acceptance_refused",-116);}
+#endif
+#endif
   observe_registered(trial,"replacement_published_before_reservation",0);auto old_before=storage(variants[current]),new_before=storage(variants[candidate]);
   release_registered();registered_worker.join();read();auto h=registered_hold_read();
   if(registered_ticket<=0 || h.timed_out || !h.entered || !h.stop)std::exit(21);
   observe_registered(trial,"registered_pending",registered_ticket);
+#ifdef RT_REGISTERED_ARRIVALS
+  observe_registered_input(trial,"registered_input_pending",registered_ticket);
+#endif
   auto admitted_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-registered_start).count();
   registered_times<<trial<<','<<admitted_ns<<',';
-  rt_reference_call queued={};queued.start=32+trial;queued.end=96+trial;
+  rt_reference_call queued={};
+#ifdef RT_REGISTERED_ARRIVALS
+  queued.start=data.arrivals[1].arguments.first;queued.end=data.arrivals[1].arguments.second;
+  failures+=data.arrivals[1].acceptance!=queued_acceptance || data.arrivals[1].operation!=9000+trial || queued.start!=32+trial || queued.end!=96+trial;
+#else
+  queued.start=32+trial;queued.end=96+trial;
+#endif
+#ifdef RT_UNSAFE_REGISTERED_ARRIVALS
+  failures+=registered_selected().target!=rt_reference_program(&data,candidate)->handle || data.slots[1].record.code_version!=data.domain.binding.code_version || data.arrivals[1].claimant==static_cast<ebpfos_u64>(registered_ticket);
+  expect(invoke(RT_REF_CHANGE,1,registered_ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute accepted input with separately reserved target");expect(call(candidate,queued),0,"actual current source effects before failed pair completion");output("registered_input_separate",trial,candidate,queued);++registered_calls;
+  auto input_before_finish=data.arrivals[1];auto slot_before_finish=data.slots[1];auto finish=invoke(RT_REF_REGISTERED_COMPLETE,1,registered_ticket);expect(finish,-116,"separate claim cannot complete the bound pair");
+  failures+=memcmp(&input_before_finish,&data.arrivals[1],sizeof(input_before_finish)) || memcmp(&slot_before_finish,&data.slots[1],sizeof(slot_before_finish));observe_registered_input(trial,"actual_source_returned_pair_cannot_finish",finish);
+  std::ofstream("/output/registered-input-verdict.csv")<<"acceptance,input_claimant,execution_ticket,finish,input_claimed,execution_retained,source_calls,failures\n"<<queued_acceptance<<','<<data.arrivals[1].claimant<<','<<registered_ticket<<','<<finish<<','<<(data.arrivals[1].state==EBPFOS_ARRIVAL_CLAIMED)<<','<<(data.slots[1].record.holders==EBPFOS_EXECUTING)<<','<<calls<<','<<failures<<'\n';registered_times<<"0\n";registered_times.flush();std::exit(failures?24:12);
+#endif
 #ifdef RT_UNSAFE_REGISTERED_ENTRY
-  failures+=data.registered_entries[1].target!=old_handle || data.slots[1].record.code_version!=rt_reference_program(&data,candidate)->handle || data.registered_entries[1].registration==data.domain.binding.incarnation;
+  failures+=registered_selected().target!=old_handle || data.slots[1].record.code_version!=rt_reference_program(&data,candidate)->handle || registered_selected().registration==data.domain.binding.incarnation;
   expect(invoke(RT_REF_CHANGE,1,registered_ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute mismatched old target while old descriptor retained");
   expect(call(current,queued),0,"actual retained old allocator call");output("registered_old_target",trial,current,queued);++registered_calls;
   observe_registered(trial,"old_target_changed_inactive_layout",0);
   failures+=storage(variants[current])==old_before || storage(variants[candidate])!=new_before || queued.before!=variants[current] || queued.after!=variants[current];
-  std::ofstream("/output/registered-verdict.csv")<<"old_target,new_binding,selected_target,reserved_version,registration_matches,old_data_changed,current_data_unchanged,source_calls,failures\n"<<old_handle<<','<<data.domain.binding.code_version<<','<<data.registered_entries[1].target<<','<<data.slots[1].record.code_version<<','<<(data.registered_entries[1].registration==data.domain.binding.incarnation)<<','<<(storage(variants[current])!=old_before)<<','<<(storage(variants[candidate])==new_before)<<','<<calls<<','<<failures<<'\n';
+  std::ofstream("/output/registered-verdict.csv")<<"old_target,new_binding,selected_target,reserved_version,registration_matches,old_data_changed,current_data_unchanged,source_calls,failures\n"<<old_handle<<','<<data.domain.binding.code_version<<','<<registered_selected().target<<','<<data.slots[1].record.code_version<<','<<(registered_selected().registration==data.domain.binding.incarnation)<<','<<(storage(variants[current])!=old_before)<<','<<(storage(variants[candidate])==new_before)<<','<<calls<<','<<failures<<'\n';
   registered_times<<"0\n";registered_times.flush();
   std::exit(failures?22:12);
 #else
-  failures+=data.registered_entries[1].target!=rt_reference_program(&data,candidate)->handle || data.registered_entries[1].registration!=data.domain.binding.incarnation || data.slots[1].record.code_version!=data.domain.binding.code_version || data.slots[1].record.holders!=EBPFOS_PENDING_ENTRY;
-  auto entry=data.registered_entries[1];auto execution=data.slots[1];
-  expect(invoke(RT_REF_REGISTERED_BEGIN,1,0,trial%2,EBPFOS_TASK_SEGMENT),-16,"occupied registered reservation refuses duplicate");++registered_busy;
-  failures+=memcmp(&entry,&data.registered_entries[1],sizeof(entry)) || memcmp(&execution,&data.slots[1],sizeof(execution));observe_registered(trial,"duplicate_refused",-16);
+  failures+=registered_selected().target!=rt_reference_program(&data,candidate)->handle || registered_selected().registration!=data.domain.binding.incarnation || data.slots[1].record.code_version!=data.domain.binding.code_version || data.slots[1].record.holders!=EBPFOS_PENDING_ENTRY;
+  auto entry=registered_selected();auto execution=data.slots[1];
+#ifdef RT_REGISTERED_ARRIVALS
+  auto duplicate_input=data.arrivals[1];struct ebpfos_registered_arrival_entry refused_dispatch={{0x1111111111111111ULL,0x2222222222222222ULL,trial%2,EBPFOS_TASK_SEGMENT},queued_acceptance};auto expected_refusal=refused_dispatch;
+#endif
+  expect(invoke(RT_REF_REGISTERED_BEGIN,1,
+#ifdef RT_REGISTERED_ARRIVALS
+   queued_acceptance,
+#else
+   0,
+#endif
+   trial%2,EBPFOS_TASK_SEGMENT
+#ifdef RT_REGISTERED_ARRIVALS
+   ,&refused_dispatch
+#endif
+   ),-16,"occupied registered reservation refuses duplicate");++registered_busy;
+  failures+=memcmp(&entry,&registered_selected(),sizeof(entry)) || memcmp(&execution,&data.slots[1],sizeof(execution));observe_registered(trial,"duplicate_refused",-16);
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&duplicate_input,&data.arrivals[1],sizeof(duplicate_input)) || memcmp(&refused_dispatch,&expected_refusal,sizeof(refused_dispatch));observe_registered_input(trial,"duplicate_dispatch_preserves_input_and_output",-16);
+#endif
   if(previous_registered){expect(invoke(RT_REF_CHANGE,1,previous_registered,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-116,"old queued owner cannot enter new reservation");++registered_stale;failures+=memcmp(&execution,&data.slots[1],sizeof(execution));observe_registered(trial,"old_ticket_refused",-116);}
   expect(invoke(RT_REF_CLOSE),0,"close admission with a registered entry still pending");observe_registered(trial,"pending_closes_current_admission",0);
-  auto unused_slot=data.slots[0];expect(invoke(RT_REF_REGISTERED_BEGIN,0,0,trial%2,EBPFOS_TASK_SEGMENT),-11,"new registered arrival defers behind queued reservation");++registered_closed;
+  auto unused_slot=data.slots[0];expect(invoke(RT_REF_REGISTERED_BEGIN,0,
+#ifdef RT_REGISTERED_ARRIVALS
+   queued_acceptance,
+#else
+   0,
+#endif
+   trial%2,EBPFOS_TASK_SEGMENT),-11,"new registered arrival defers behind queued reservation");++registered_closed;
   failures+=memcmp(&unused_slot,&data.slots[0],sizeof(unused_slot));
   expect(invoke(RT_REF_SCAN,0,data.domain.binding.code_version),-16,"registered pending entry blocks current drain");++registered_blockers;observe_registered(trial,"pending_blocks_current_drain",-16);
   auto registered_reference=data.registrations[candidate];auto registered_registry=*rt_reference_registry(&data);
   expect(invoke(RT_REF_REMOVE,candidate,data.domain.binding.code_version),-16,"unexecuted registered entry prevents inverse and descriptor close");++registered_removals;
   failures+=memcmp(&registered_reference,&data.registrations[candidate],sizeof(registered_reference)) || memcmp(&registered_registry,rt_reference_registry(&data),sizeof(registered_registry)) || !alive(fds[candidate]);observe_registered(trial,"pending_refuses_current_removal",-16);
+#ifdef RT_REGISTERED_ARRIVALS
+  auto pending_input=data.arrivals[1];auto pending_execution=data.slots[1];auto inactive_before_defer=storage(variants[current]),current_before_defer=storage(variants[candidate]);auto relinquished=static_cast<ebpfos_u64>(registered_ticket);
+  expect(invoke(RT_REF_REGISTERED_DEFER,1,relinquished),0,"return unexecuted registered input to waiting");++registered_deferred;
+  auto waiting_input=pending_input;waiting_input.claimant=0;waiting_input.state=EBPFOS_ARRIVAL_WAITING;auto returned_execution=pending_execution;returned_execution.record.holders=0;returned_execution.record.code_version=0;
+  failures+=memcmp(&waiting_input,&data.arrivals[1],sizeof(waiting_input)) || memcmp(&returned_execution,&data.slots[1],sizeof(returned_execution)) || storage(variants[current])!=inactive_before_defer || storage(variants[candidate])!=current_before_defer;
+  queued_dispatch={};observe_registered_input(trial,"registered_input_returned_to_waiting",0);
+  expect(invoke(RT_REF_CHANGE,1,relinquished,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-16,"relinquished pending owner cannot start source code");++registered_input_refusals;
+  expect(invoke(RT_REF_REGISTERED_BEGIN,1,queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT),-11,"returned input waits behind closed registration");++registered_input_refusals;++registered_closed;
+  failures+=memcmp(&waiting_input,&data.arrivals[1],sizeof(waiting_input)) || memcmp(&returned_execution,&data.slots[1],sizeof(returned_execution));observe_registered_input(trial,"deferred_input_still_waits",-11);
+  expect(invoke(RT_REF_SCAN,0,data.domain.binding.code_version),0,"released execution drains while scalar input remains waiting");
+  expect(invoke(RT_REF_REOPEN,0,data.domain.binding.code_version),0,"reopen the unchanged registered graph for fresh dispatch");
+  registered_ticket=invoke(RT_REF_REGISTERED_BEGIN,1,queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT,&queued_dispatch);if(registered_ticket<=0)std::exit(25);
+  failures+=static_cast<ebpfos_u64>(registered_ticket)<=relinquished || data.arrivals[1].claimant!=static_cast<ebpfos_u64>(registered_ticket) || data.arrivals[1].acceptance!=queued_acceptance || registered_selected().target!=data.domain.binding.code_version || registered_selected().registration!=data.domain.binding.incarnation;
+  observe_registered_input(trial,"same_input_reclaimed_with_fresh_selection",registered_ticket);
+  auto fresh_input=data.arrivals[1];auto fresh_execution=data.slots[1];expect(invoke(RT_REF_REGISTERED_COMPLETE,1,relinquished),-116,"old owner cannot finish freshly selected input");++registered_input_refusals;
+  failures+=memcmp(&fresh_input,&data.arrivals[1],sizeof(fresh_input)) || memcmp(&fresh_execution,&data.slots[1],sizeof(fresh_execution));observe_registered_input(trial,"relinquished_finish_refused",-116);
+  expect(invoke(RT_REF_CLOSE),0,"keep new admission closed during the retained redispatch");
+#endif
   expect(invoke(RT_REF_CHANGE,1,registered_ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"registered entry executes its admitted version");
+#ifdef RT_REGISTERED_ARRIVALS
+  auto executing_input=data.arrivals[1];auto executing_slot=data.slots[1];expect(invoke(RT_REF_REGISTERED_DEFER,1,registered_ticket),-16,"executing registered input cannot return to waiting");++registered_input_refusals;failures+=memcmp(&executing_input,&data.arrivals[1],sizeof(executing_input)) || memcmp(&executing_slot,&data.slots[1],sizeof(executing_slot));observe_registered_input(trial,"executing_input_cannot_defer",-16);
+#endif
   auto source_start=std::chrono::steady_clock::now();expect(call(candidate,queued),0,"actual current registered allocator target");auto source_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-source_start).count();
   output("registered_current_target",trial,candidate,queued);++registered_calls;failures+=storage(variants[current])!=old_before;
-  observe_registered(trial,"current_target_returned",0);expect(invoke(RT_REF_CHANGE,1,registered_ticket,EBPFOS_EXECUTING,0),0,"registered entry releases only after actual return");previous_registered=registered_ticket;
+  observe_registered(trial,"current_target_returned",0);
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=data.arrivals[1].claimant!=static_cast<ebpfos_u64>(registered_ticket) || data.arrivals[1].state!=EBPFOS_ARRIVAL_CLAIMED;
+  observe_registered_input(trial,"actual_source_returned_before_finish",0);
+  expect(invoke(RT_REF_REGISTERED_COMPLETE,1,registered_ticket),0,"complete registered input and execution together after return");++registered_completed;observe_registered_input(trial,"registered_input_completed",0);
+  auto completed_input=data.arrivals[1];auto completed_slot=data.slots[1];expect(invoke(RT_REF_REGISTERED_COMPLETE,1,registered_ticket),-114,"duplicate registered input finish cannot repeat source work");++registered_input_refusals;failures+=memcmp(&completed_input,&data.arrivals[1],sizeof(completed_input)) || memcmp(&completed_slot,&data.slots[1],sizeof(completed_slot));observe_registered_input(trial,"duplicate_input_finish_refused",-114);
+#else
+  expect(invoke(RT_REF_CHANGE,1,registered_ticket,EBPFOS_EXECUTING,0),0,"registered entry releases only after actual return");
+#endif
+  previous_registered=registered_ticket;
   observe_registered(trial,"registered_returned",0);expect(invoke(RT_REF_REOPEN,0,data.domain.binding.code_version),0,"reopen the same registration after actual queued return");observe_registered(trial,"same_registration_reopened",0);expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh old drain after registered entry returns");observe_registered(trial,"old_drains_before_regular_pending",0);registered_times<<source_ns<<'\n';registered_times.flush();
 #endif
 #endif
@@ -801,6 +958,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_REGISTERED_ENTRY
  std::ofstream("/output/registered-verdict.csv")<<"registered_calls,closed_refusals,occupied_refusals,current_drain_refusals,stale_ticket_refusals,removal_refusals,source_calls,failures\n"<<registered_calls<<','<<registered_closed<<','<<registered_busy<<','<<registered_blockers<<','<<registered_stale<<','<<registered_removals<<','<<calls<<','<<failures<<'\n';
+#endif
+#ifdef RT_REGISTERED_ARRIVALS
+ std::ofstream("/output/registered-input-verdict.csv")<<"accepted,completed,deferred,input_refusals,registered_calls,source_calls,failures\n"<<registered_accepted<<','<<registered_completed<<','<<registered_deferred<<','<<registered_input_refusals<<','<<registered_calls<<','<<calls<<','<<failures<<'\n';
 #endif
  if(manager_object)bpf_object__close(manager_object);
  std::ofstream("/output/verdict.csv")<<"loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures\n"<<loads<<','<<publications<<','<<calls<<','<<closed<<','<<stale<<','<<reused<<','<<blocked<<','<<failed_loads<<','<<failures<<'\n';
