@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Matching layouts did not resolve a native BTF argument](lessons/duplicate-native-btf-record-contracts.md) — Three VMA records pass layout matching; nominal ambiguity withholds the enclosing-object contract.
+
 - [Boot-patched runtime constants](lessons/runtime-constant-placeholder.md) — Actual user-copy bytecode retained a placeholder; bind the captured instruction value, not a mutable global read or guessed limit.
 
 - [A temporary analysis GEP died before its consumer](lessons/temporary-analysis-gep-lifetime.md) — Retaining footprint ownership through field extraction fixes the canonical SRCU analysis crash without granting authority.

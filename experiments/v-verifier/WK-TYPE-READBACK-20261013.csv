@@ -1,0 +1,39 @@
+scope,function,metric,value,evidence
+WK completed,regsafe,own_body_verdict,admitted,readback.json
+WK completed,regs_exact,own_body_verdict,admitted,readback.json
+WK completed,init_scattered_cpuid_features,own_body_verdict,admitted,readback.json
+WK completed,inat_get_avx_attribute,own_body_verdict,admitted,readback.json
+WK completed,is_x86_event,own_body_verdict,admitted,readback.json
+WK completed,context_equiv,own_body_verdict,admitted,readback.json
+WK completed,shmem_match,own_body_verdict,admitted,readback.json
+WK completed,vma_interval_tree_augment_rotate,own_body_verdict,rejected,readback.json
+WK completed,vma_interval_tree_augment_rotate,stop,access beyond struct rb_node at off 24 size 8,readback.json
+WK completed,__anon_vma_interval_tree_augment_rotate,own_body_verdict,not_checked,readback.json
+WK completed,__anon_vma_interval_tree_augment_rotate,stop,Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465'),readback.json
+WK completed,free_vmap_area_rb_augment_cb_rotate,own_body_verdict,not_checked,readback.json
+WK completed,free_vmap_area_rb_augment_cb_rotate,stop,Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465'),readback.json
+WK completed,pcpu_block_refresh_hint,own_body_verdict,rejected,readback.json
+WK completed,pcpu_block_refresh_hint,stop,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",readback.json
+WK completed,pcpu_block_update_hint_alloc,own_body_verdict,rejected,readback.json
+WK completed,pcpu_block_update_hint_alloc,stop,"R6 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",readback.json
+WK completed,pcpu_chunk_relocate,own_body_verdict,rejected,readback.json
+WK completed,pcpu_chunk_relocate,stop,R5 invalid mem access 'untrusted_ptr_or_null_',readback.json
+WK completed,xattr_resolve_name,own_body_verdict,rejected,readback.json
+WK completed,xattr_resolve_name,stop,R6 invalid mem access 'scalar',readback.json
+WK completed,__bitmap_clear,own_body_verdict,rejected,readback.json
+WK completed,__bitmap_clear,stop,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",readback.json
+WK completed,__default_send_IPI_dest_field,own_body_verdict,rejected,readback.json
+WK completed,__default_send_IPI_dest_field,stop,R1 invalid mem access 'scalar',readback.json
+WK completed,__put_unused_fd,own_body_verdict,rejected,readback.json
+WK completed,__put_unused_fd,stop,R7 invalid mem access 'mem_or_null',readback.json
+L1 BTF,vm_area_struct,same_named_192_byte_record,52431,duplicate-records.json
+L1 BTF,vm_area_struct,same_named_192_byte_record,52432,duplicate-records.json
+L1 BTF,vm_area_struct,same_named_192_byte_record,52433,duplicate-records.json
+scoped source,vma_interval_tree_augment_rotate,embedded_offset,136,views.csv
+scoped saved compiler,vma_interval_tree_augment_rotate,argument_contracts,0,wk-types.log; views.csv
+scoped source,__anon_vma_interval_tree_augment_rotate,embedded_offset,32,views.csv
+scoped saved compiler,__anon_vma_interval_tree_augment_rotate,argument_contracts,2,wk-types.log; views.csv
+scoped source,free_vmap_area_rb_augment_cb_rotate,embedded_offset,16,views.csv
+scoped saved compiler,free_vmap_area_rb_augment_cb_rotate,argument_contracts,2,wk-types.log; views.csv
+scope,,new_KVM_runs,0,readback.json
+scope,,new_whole_image_runs,0,readback.json

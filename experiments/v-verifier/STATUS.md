@@ -1,6 +1,6 @@
 # Verifier lane status
 
-Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `212637` has 3,243 own-body admissions and 2,905 closed originals, across changed compiler/image context. V candidates below await a containing full run.
+Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `025513Z` has 3,202 own-body admissions and 2,876 closed originals, across changed compiler/image context. [Named readback/CSV](WK-TYPE-READBACK-20261013.md) retains seven admitted regression/control bodies; the newer V rules await a containing run.
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
@@ -9,9 +9,9 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 | [Required output memory](REQUIRED-MEMORY-STORES-20261013.md) | Pending WK; 33 additional contracts across 31 failures, including 20 beyond the read rule | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Required memory objects](REQUIRED-MEMORY-20261013.md) | Pending WK; 280 checked arguments change in 268 of the 359 `mem_or_null` failures | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Checked buffer forwarding](FORWARDED-BUFFERS-20261013.md) | Pending WK; split copy-helper prototype repaired, instructions unchanged | 2,048 separate-native pairs, zero differences |
-| [Identity-only table ABI](IDENTITY-TABLE-ABI-20261013.md) | Pending WK; xattr linked codegen clears | 2,048 separate-native pairs, zero differences |
-| [Checked container arguments](CONTAINER-ARGUMENTS-20261012.md) | Pending WK; three rejected rotates retain six contracts | 2,048 separate-native pairs, zero differences |
-| Historical V regression repairs | Four original repairs remain admitted in `212637`; `is_x86_event` PMU phase failure stays open | Existing rule-specific controls |
+| [Identity-only table ABI](IDENTITY-TABLE-ABI-20261013.md) | 0 in containing `025513Z`; xattr now stops at a scalar-pointer access | 2,048 separate-native pairs, zero differences |
+| [Checked container arguments](CONTAINER-ARGUMENTS-20261012.md) | 0 in containing `025513Z`; VMA nominal ambiguity and anon/vmap caller failures remain | 2,048 separate-native pairs, zero differences |
+| Historical V regression repairs | Four original repairs remain admitted in `025513Z`; `is_x86_event`, `context_equiv`, `shmem_match` admit across changed context | Existing rule-specific controls |
 | [Saved regression/native-caller causes](TYPE-REGRESSION-CAUSES-20261013.md) | 0; two caller BTF mismatches, nine unbound native get-user interfaces; no production candidate | Local nominal allocation rejects; 256 native cases, zero differential pairs |
 | [Opaque scalar-record parameter views](OPAQUE-RECORD-ARGUMENTS-20261011.md) | **1: `acpi_get_resource_memory`**, also newly closure-complete in WK `235356`; whole-context gain | 8,192 pairs, zero differences |
 | [Literal index-table arguments](CONSTANT-INDEX-ARGUMENTS-20261011.md) | 0 across four callers in containing WK `210138` | 8,192 pairs, zero differences |
@@ -22,4 +22,4 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 | [Inlined scalar output register ABI](REGISTER-OUTPUT-ABI-20261012.md) | Pending next containing WK run; four measured helpers gain eight-byte output prototypes, unchanged executable bytes | 8,192 pairs, zero differences; NULL/scalar callers reject |
 | Largest memory-null type cluster | No new rule; sampled source/L1 layouts differ | Source diagnostics only |
 
-Priority: the largest whole-image type causes, beginning with `mem_or_null`. Required memory contracts extend U's shared nullability code at the coordinator's direction; original gains await WK. Container, xattr and buffer rules also await a containing run. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.
+Priority: the largest whole-image type causes, beginning with 355 `mem_or_null` failures. Required memory contracts extend U's shared nullability code at the coordinator's direction; original gains await WK. Container/xattr containing-run gains are zero; newer buffer and object rules remain pending. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.
