@@ -1,0 +1,8 @@
+function,current_id,previous_compiled,previous_cause,current_codegen_rc,current_codegen_status,current_log_sha256,admission_recovery
+bpf_mprog_pos_after,9512,False,codegen: LLVM crash during DWARF finalization,0,completed host emission,93c92b834b2be7a97fe856a598fcd417a156ca1d94bc916ed7bd79b6ab4d95c0,pending KVM
+bpf_mprog_pos_before,9511,False,codegen: LLVM crash during DWARF finalization,0,completed host emission,03074c46dc65c8354f13d61c7a69d225964edb6333b6d72a2adc9c50ceb03d8b,pending KVM
+copy_map_value,8493,False,codegen: LLVM crash during DWARF finalization,0,completed host emission,bbdfb77538d319d460f97b7a10c5f9a25ffcc16921c769675042b7ab5c51d83f,pending KVM
+swiotlb_init_io_tlb_pool,6103,False,codegen: LLVM crash during DWARF finalization,0,completed host emission,e5ff6d18ac6d8fe2404e758bb135898969e675732d166d4988e5fbe0d49450ee,pending KVM
+tnum_sbin,9013,False,codegen: LLVM crash during DWARF finalization,0,completed host emission,5b13788f56b58cca13200e352bc792a96e2b7be515e04c11387ded9cb24c0273,pending KVM
+vgacon_adjust_height,15844,False,codegen: LLVM crash during DWARF finalization,,not yet observed,,pending KVM
+vgacon_do_font_op,15843,False,codegen: LLVM crash during DWARF finalization,,not yet observed,,pending KVM

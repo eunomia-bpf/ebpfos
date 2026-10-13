@@ -2,6 +2,13 @@
 
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
+The [active October 13 adoption readback/CSV](../history/wk-runs/wk-20261013T184705Z-callback-metadata-adoption.md)
+records five prior DWARF crashes returning codegen exit 0 in the frozen full
+batch, including `tnum_sbin`; two VGA functions are still pending. This
+confirms observed emitter recovery after the paired metadata repair without
+claiming recovered admission before KVM or isolated attribution of the new
+compiler context.
+
 The [returning-step check](../../experiments/u-imports/returning-steps-20261012.md)
 recurs on 2026-10-12 with an added continuation parameter. Newly described
 parameters initially had no retained variables/debug values; BTF rejected
