@@ -129,7 +129,7 @@ def render(name, data):
             text += 'This preparation attempt is explicitly abandoned: '+note['reason']+'. Zero KVM loads ran.\n\n'
             writer.writerow(['abandoned preparation','KVM_loads',0,'loads','abandoned.json.gz'])
         if checkpoint and checkpoint.get('cache_input_links'):
-            text+='After the joined compilation table was pushed, immutable unit/object paths reuse byte-identical existing compressed CAS blobs. Missing/invalid blobs retain original files. The adjacent CSV records actual storage outcomes; compiler/verifier inputs and verdicts do not change.\n\n'
+            text+='Immutable unit/object paths reuse byte-identical existing compressed CAS blobs while the raw bytes remain available through those paths. Missing/invalid blobs retain original files. The adjacent CSV records actual storage outcomes; compiler/verifier inputs and verdicts do not change. Publication can still be queued.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'
         if control and control.get('archive_metadata'):
             text+='A host archive control lost three metadata fields before repair, including the host-test CSV row. After repair, live and archived analysis/CSV agree exactly. `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz` and the compressed reproduction script retain this diagnostic; it is not a stock load.\n\n'

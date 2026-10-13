@@ -4,6 +4,14 @@ Many lanes storing their own images, IR and expanded logs can fill the shared vo
 
 ## What happened
 
+The [October 13 joined-checkpoint readback/CSV](../history/wk-runs/wk-20261013T184705Z-compile-delta.md)
+finds a reporting-order error: the draft described its compilation table
+as pushed while the batched publication was queued. Describe byte-identical
+CAS sharing and continued raw-byte availability independently of completed
+publication. The before/after draft and unchanged count CSV retain that
+counterexample; retiring raw still requires the analysis and extracts to
+be pushed. No compiler/verifier input or measured verdict changes.
+
 The [coordination runbook](../history/before-end-state/coordination.md) records 2026-10-02 disk use reaching 100% and assistant starts failing with `No space left on device`. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) records gzip members bundled into ZIP to reduce filesystem-block overhead, compact history retention and two full raw runs. The current [implementation](../implementation.md) specifies a shared 125 GB disk and no canonical IR/BTF/image copies.
 
 The 2026-10-01 RNG image link already failed with an LLD bus error when the workspace volume filled. [2fd38cd5](https://github.com/eunomia-bpf/ebpfos/commit/2fd38cd5) and [the RNG live record](../history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/virtio-rng-live-summary.md) distinguish the failed `results/m3-vq-rng-live-20261001/image-build.log` from the successful `image-retry.log`: moving this lane's isolated generated build output to `/tmp` freed workspace space. The subsequent KVM callback run is evidence for that historical native route only. A linker bus error alone does not identify a compiler bug; in this case the report identifies exhausted storage. Today's no-copy/compression policy avoids repeating that failure, while `/tmp` remains unsuitable for the sole durable canonical input or raw evidence.
