@@ -1,0 +1,354 @@
+member,line_in_preview,record,key,value
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,raw,results/wk-history/wk-20261012T212637Z.tar.gz
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,run,wk-20261012T212637Z
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,target.callee,bitmap_find_next_zero_area_off
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,target.functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,target.state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,target.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,target.owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,busybox.denominator,1012
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,busybox.compiled,828
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,busybox.own_body_admitted,57
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,busybox.closure_complete,55
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates.length,65
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[0].callee,_find_next_bit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[0].functions,848
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[0].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[0].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[0].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[1].callee,pcpu_next_md_free_region
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[1].functions,848
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[1].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[1].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[1].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[2].callee,_find_next_zero_bit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[2].functions,847
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[2].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[2].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[2].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[3].callee,pcpu_chunk_refresh_hint
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[3].functions,847
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[3].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[3].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[3].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[4].callee,_find_last_bit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[4].functions,846
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[4].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[4].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[4].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[5].callee,ktime_get_coarse_real_ts64_mg
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[5].functions,846
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[5].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[5].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[5].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[6].callee,strcmp
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[6].functions,846
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[6].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[6].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[6].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[7].callee,__lookup_mnt
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[7].functions,845
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[7].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[7].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[7].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[8].callee,chacha_permute
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[8].functions,845
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[8].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[8].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[8].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[9].callee,pcpu_next_fit_region
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[9].functions,845
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[9].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[9].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[9].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[10].callee,__dequeue_entity
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[10].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[10].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[10].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[10].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[11].callee,__radix_tree_lookup
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[11].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[11].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[11].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[11].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[12].callee,__zone_watermark_ok
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[12].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[12].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[12].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[12].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[13].callee,chacha_block_generic
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[13].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[13].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[13].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[13].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[14].callee,count_mounts
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[14].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[14].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[14].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[14].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[15].callee,find_filesystem
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[15].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[15].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[15].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[15].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[16].callee,hrtimer_active
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[16].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[16].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[16].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[16].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[17].callee,ktime_expiry_to_cycles
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[17].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[17].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[17].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[17].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[18].callee,lookup_constant
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[18].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[18].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[18].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[18].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[19].callee,name_to_int
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[19].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[19].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[19].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[19].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[20].callee,pcpu_find_block_fit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[20].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[20].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[20].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[20].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[21].callee,sane_fdtable_size
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[21].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[21].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[21].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[21].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[22].callee,set_dumpable
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[22].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[22].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[22].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[22].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[23].callee,strncmp
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[23].functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[23].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[23].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[23].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[24].callee,__acpi_acquire_global_lock
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[24].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[24].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[24].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[24].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[25].callee,__bitmap_weight
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[25].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[25].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[25].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[25].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[26].callee,__find_event_file
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[26].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[26].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[26].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[26].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[27].callee,__power_supply_is_supplied_by
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[27].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[27].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[27].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[27].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[28].callee,__region_intersects
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[28].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[28].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[28].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[28].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[29].callee,__resolve_freq
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[29].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[29].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[29].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[29].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[30].callee,_find_first_and_bit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[30].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[30].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[30].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[30].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[31].callee,_parse_integer_limit
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[31].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[31].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[31].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[31].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[32].callee,acpi_data_get_property
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[32].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[32].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[32].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[32].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[33].callee,acpi_info_matches_ids
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[33].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[33].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[33].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[33].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[34].callee,acpi_map_vaddr_lookup
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[34].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[34].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[34].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[34].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[35].callee,acpi_ns_get_internal_name_length
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[35].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[35].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[35].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[35].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[36].callee,acpi_pm_read_verified
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[36].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[36].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[36].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[36].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[37].callee,acpi_pnp_match
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[37].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[37].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[37].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[37].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[38].callee,acpi_ps_get_arg
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[38].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[38].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[38].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[38].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[39].callee,anon_vma_interval_tree_iter_first
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[39].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[39].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[39].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[39].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[40].callee,anon_vma_interval_tree_iter_next
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[40].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[40].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[40].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[40].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[41].callee,auxiliary_match_id
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[41].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[41].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[41].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[41].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[42].callee,bitmap_find_next_zero_area_off
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[42].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[42].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[42].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[42].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[43].callee,bpf_ksym_find
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[43].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[43].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[43].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[43].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[44].callee,cacheinfo_amd_init_llc_id
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[44].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[44].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[44].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[44].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[45].callee,choose_mountpoint_rcu
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[45].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[45].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[45].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[45].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[46].callee,count_strings_kernel
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[46].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[46].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[46].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[46].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[47].callee,cpufreq_table_index_unsorted
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[47].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[47].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[47].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[47].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[48].callee,data_push_tail
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[48].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[48].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[48].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[48].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[49].callee,delay_with_tsc
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[49].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[49].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[49].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[49].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[50].callee,do_compute_shiftstate
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[50].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[50].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[50].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[50].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[51].callee,do_kernel_range_flush
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[51].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[51].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[51].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[51].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[52].callee,fetch_store_strlen.8814
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[52].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[52].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[52].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[52].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[53].callee,fetch_store_strlen_user
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[53].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[53].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[53].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[53].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[54].callee,fgraph_retrieve_parent_data
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[54].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[54].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[54].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[54].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[55].callee,filter_assign_type
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[55].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[55].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[55].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[55].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[56].callee,find_deepest_state
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[56].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[56].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[56].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[56].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[57].callee,find_equiv_id
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[57].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[57].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[57].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[57].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[58].callee,find_isa_irq_apic
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[58].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[58].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[58].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[58].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[59].callee,find_isa_irq_pin
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[59].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[59].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[59].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[59].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[60].callee,find_uprobe_rcu
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[60].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[60].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[60].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[60].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[61].callee,folio_pte_batch
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[61].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[61].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[61].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[61].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[62].callee,ftrace_find_tramp_ops_next
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[62].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[62].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[62].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[62].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[63].callee,ftrace_lookup_ip
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[63].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[63].state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[63].cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[63].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[64].callee,get_call_len
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[64].functions,843
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[64].state,not_checked
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[64].cause,verifier_limit: BPF program is too large. Processed # insn
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidates[64].owner,U
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidate.callee,__dequeue_entity
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidate.functions,844
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidate.state,rejected
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidate.cause,loop_bound: infinite loop detected at insn #
+proto-bitmap-area-20261013-preflight/wk-selection.json.gz,0,json,next_candidate.owner,U
+proto-bitmap-area-20261013-preflight/wk-selected-row.json.gz,0,json,function,bitmap_find_next_zero_area_off
+proto-bitmap-area-20261013-preflight/wk-selected-row.json.gz,0,json,compiled,true
+proto-bitmap-area-20261013-preflight/wk-selected-row.json.gz,0,json,admitted,false
+proto-bitmap-area-20261013-preflight/wk-selected-row.json.gz,0,json,closure_complete,false
+proto-bitmap-area-20261013-preflight/wk-raw-retired-read.log.gz,1,observation,text,Initial query of results/wk-20261012T212637Z/per-function.jsonl.gz and compiler/cttz.so.gz found FileNotFoundError: WK raw retired during prototype setup. Read retained compact archive and reuse existing frozen plugin artifacts. No compiler/guest result in this diagnostic.
+proto-bitmap-area-20261013-preflight/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=bitmap_find_next_zero_area_off"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-bitmap-area-20261013-preflight/source.bc""], ""rc"": 0}"
+proto-bitmap-area-20261013-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-bitmap-area-20261013-preflight/extract.log.gz,1,field,func,"bitmap_find_next_zero_area_off"","
+proto-bitmap-area-20261013-preflight:artifact-counts,0,json,regular_files,6
+proto-bitmap-area-20261013-preflight:artifact-counts,0,json,member_bytes,10925460
+proto-bitmap-area-20261013-preflight:artifact-counts,0,json,extensions..gz,6

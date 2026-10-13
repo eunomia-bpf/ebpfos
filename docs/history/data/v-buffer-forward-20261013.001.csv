@@ -1,0 +1,1187 @@
+member,line_in_preview,record,key,value
+v-buffer-forward-20261013/differential.log.gz,1,observation,text,"{""entry"": ""forward_copy"", ""paired_cases"": 2048, ""differences"": 0, ""distinct_results"": 2039}"
+v-buffer-forward-20261013/differential.log.gz,1,json_log_field,entry,forward_copy
+v-buffer-forward-20261013/differential.log.gz,1,json_log_field,paired_cases,2048
+v-buffer-forward-20261013/differential.log.gz,1,json_log_field,differences,0
+v-buffer-forward-20261013/differential.log.gz,1,json_log_field,distinct_results,2039
+v-buffer-forward-20261013/identities.json.gz,0,json,.build/v-buffer-forward-20261013/types.so,70815f7b0a105bbd48ab05a0bfb43e4d29264a39ead0b74fc0049218d567bea8
+v-buffer-forward-20261013/identities.json.gz,0,json,.build/v-buffer-forward-20261013/baseline-types.so,dab3f0fb6f09446e692e22d22161efd2330d16ede77b16780587857919eb5c71
+v-buffer-forward-20261013/identities.json.gz,0,json,.build/v-buffer-forward-20261013/abi.so,5d06588d730cb6e60d857860895d7ca1f2b50dd66e56808b8864b5d5864f9e76
+v-buffer-forward-20261013/identities.json.gz,0,json,.build/v-buffer-forward-20261013/subprograms.so,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b
+v-buffer-forward-20261013/identities.json.gz,0,json,tools/componentizer/idioms/forwarded_buffer_arguments.h,642276ba0c4e526a860bf63cd60d2a8dcaa4561a7d6a41b0f4f40edbe669562e
+v-buffer-forward-20261013/identities.json.gz,0,json,tools/componentizer/btf_type_pass.cpp,3414973d48a49eefe8c9f4e25fd1db8ea50b8b51caae4fcc81ecec64c61d7bb5
+v-buffer-forward-20261013/identities.json.gz,0,json,.build/v-buffer-forward-20261013/differential/program.o,abc3c65f7671ef9c5872658ec4d6c8a4e693b9d162899610c7769d4f48b059e0
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,rows,4
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,columns.length,1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,columns[0],column_1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,malformed_rows,0
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,header_recognized,false
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,preface.length,0
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,schema_known,false
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,schema_source,unknown
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,outcomes.length,0
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows.length,4
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[0].length,1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[0][0],copy_from_bpfptr.9709 dst=0 count=3 arity=4 debug=4 source=missing
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[1].length,1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[1][0],copy_from_bpfptr dst=0 count=3 arity=4 debug=4 source=missing
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[2].length,1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[2][0],copy_from_bpfptr.9709 dst=0 count=3 arity=4 debug=4 source=missing
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[3].length,1
+v-buffer-forward-20261013/exact-caller-query.tsv.gz,0,json,small_rows[3][0],copy_from_bpfptr dst=0 count=3 arity=4 debug=4 source=missing
+v-buffer-forward-20261013/control-commands.json.gz,0,json,.length,5
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].label,control-source
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv.length,9
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[1],-O2
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[2],-g
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[3],-fno-delete-null-pointer-checks
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[4],-emit-llvm
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[5],-c
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[6],experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[7],-o
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].argv[8],/workspaces/repository/.build/v-buffer-forward-20261013/control-source.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[0].rc,0
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].label,control-baseline
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv.length,6
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/baseline-types.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/control-source.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[4],-o
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/control-baseline.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[1].rc,0
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].label,lower-baseline
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv.length,7
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=.build/v-buffer-contract-20261012/kop-bindings.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=.build/v-buffer-contract-20261012/assembly.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/control-baseline.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[5],-o
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/lower-baseline.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[2].rc,0
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].label,control-candidate
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv.length,6
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/control-source.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[4],-o
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/control-candidate.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[3].rc,0
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].label,lower-candidate
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv.length,7
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[0],opt-18
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=.build/v-buffer-contract-20261012/kop-bindings.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[2],-load-pass-plugin=.build/v-buffer-contract-20261012/assembly.so
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/control-candidate.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[5],-o
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/lower-candidate.bc
+v-buffer-forward-20261013/control-commands.json.gz,0,json,[4].rc,0
+v-buffer-forward-20261013/preparation-notes.txt.gz,1,observation,text,Initial terminal-only host failures: shared linking of the image's executable libbpf archive rejected R_X86_64_TPOFF32 against libbpf_errstr.buf; -lbpf then lacked a development alias. The working build uses -l:libbpf.so.1. A Python script beside types.so selected it as stdlib types (PyInit_types); python3 -P repaired lookup. KOperation binding first lacked EBPFOS_TYPE_BTF; rerun supplies the matching image. Premature -mtriple=bpf prevented the existing x86 DF proof; keeping the source triple until the instruction pass gives changed=1/unmapped=0. The retired WK linkage plugin caused a host FileNotFoundError; the coherent frozen source was rebuilt. No guest was launched by those preparation failures. These notes quote observed terminal diagnostics; separate initial log files were not retained. The initial empty-only KVM corpus remains in differential-empty; the corrected buffer corpus remains in differential-buffers; differential is the final address-plus-buffer corpus.
+v-buffer-forward-20261013/preparation-notes.txt.gz,1,field,mtriple,bpf
+v-buffer-forward-20261013/preparation-notes.txt.gz,1,field,changed,1/unmapped=0.
+v-buffer-forward-20261013/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=5 globals=4 instructions=282
+v-buffer-forward-20261013/differential/bpf-kvm.log,13,field,btf,13
+v-buffer-forward-20261013/differential/bpf-kvm.log,13,field,functions,5
+v-buffer-forward-20261013/differential/bpf-kvm.log,13,field,globals,4
+v-buffer-forward-20261013/differential/bpf-kvm.log,13,field,instructions,282
+v-buffer-forward-20261013/differential/commands.json,0,json,.length,8
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].label,native-source
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv.length,8
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[1],-O2
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[2],-g
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[4],-c
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[6],-o
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[0].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].label,bpf-source
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].argv.length,4
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-forward-20261013/differential/commands.json,0,json,[1].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv.length,8
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[6],-o
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[2].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].label,bpf-object
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv.length,7
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[5],-o
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/differential/program.o
+v-buffer-forward-20261013/differential/commands.json,0,json,[3].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].label,native-runner
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv.length,8
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[1],-O2
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[2],-static
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[6],-o
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native
+v-buffer-forward-20261013/differential/commands.json,0,json,[4].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].label,bpf-runner
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv.length,14
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[1],-O2
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[2],-static
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[4],-I
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[6],-I
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[10],-lz
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[12],-o
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf
+v-buffer-forward-20261013/differential/commands.json,0,json,[5].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].label,native-kvm
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv.length,16
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[3],host
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[4],-smp
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[5],4
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[6],-m
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[7],1024
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native-initramfs.gz
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[12],-append
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-forward-20261013/differential/commands.json,0,json,[6].host_reclaimed,true
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv.length,16
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[3],host
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[4],-smp
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[5],4
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[6],-m
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[7],1024
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[9],/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf-initramfs.gz
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[12],-append
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].returncode,0
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-forward-20261013/differential/commands.json,0,json,[7].host_reclaimed,true
+v-buffer-forward-20261013/differential/comparison.json,0,json,entry,forward_copy
+v-buffer-forward-20261013/differential/comparison.json,0,json,paired_cases,2048
+v-buffer-forward-20261013/differential/comparison.json,0,json,differences,0
+v-buffer-forward-20261013/differential/comparison.json,0,json,writer_address_input_mask,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,scalar_input_limit,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-buffer-forward-20261013/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-buffer-forward-20261013/differential/comparison.json,0,json,observation_start,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,observation_selector,false
+v-buffer-forward-20261013/differential/comparison.json,0,json,writer_view,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,verifier_entry,__wk_btf_666f72776172645f636f7079
+v-buffer-forward-20261013/differential/comparison.json,0,json,distinct_results.length,2039
+v-buffer-forward-20261013/differential/comparison.json,0,json,first_argument_range.length,2
+v-buffer-forward-20261013/differential/comparison.json,0,json,first_argument_range[0],0
+v-buffer-forward-20261013/differential/comparison.json,0,json,first_argument_range[1],64
+v-buffer-forward-20261013/differential/comparison.json,0,json,vcpus,4
+v-buffer-forward-20261013/differential/comparison.json,0,json,input_seed_stride,67
+v-buffer-forward-20261013/differential/comparison.json,0,json,scalar_global_words.length,0
+v-buffer-forward-20261013/differential/comparison.json,0,json,linker_map,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,linker_map_sha256,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential/comparison.json,0,json,native_control_bitcode,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-buffer-forward-20261013/differential/comparison.json,0,json,bpf_unit,null
+v-buffer-forward-20261013/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-forward-20261013/lower-candidate.bc
+v-buffer-forward-20261013/differential/comparison.json,0,json,image,/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential/comparison.json,0,json,image_sha256,57f7ab4a0c858960b4e9b80d6b760d6b9685f38b4c17ed43ae28534e373713fc
+v-buffer-forward-20261013/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-forward-20261013/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-forward-20261013/differential/comparison.json,0,json,plugin_sha256,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b
+v-buffer-forward-20261013/differential/stock-verifier.log,8448,observation,text,processed 851 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 12 mark_read 0
+v-buffer-forward-20261013/differential/native-kvm.log,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3709020 (timeout)
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=4 globals=3 instructions=270
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,13,field,btf,13
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,13,field,functions,4
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,13,field,globals,3
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,13,field,instructions,270
+v-buffer-forward-20261013/differential-empty/bpf-kvm.log,2307,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3707358 (timeout)
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,.length,8
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].label,native-source
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv.length,8
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[1],-O2
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[2],-g
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[3],-emit-llvm
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[4],-c
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[6],-o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[0].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].label,bpf-source
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].argv.length,4
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[1].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv.length,8
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[6],-o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[2].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].label,bpf-object
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv.length,7
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[5],-o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/differential/program.o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[3].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].label,native-runner
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv.length,8
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[1],-O2
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[2],-static
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[6],-o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[4].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].label,bpf-runner
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv.length,14
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[1],-O2
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[2],-static
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[4],-I
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[6],-I
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[10],-lz
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[12],-o
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[5].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].label,native-kvm
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv.length,16
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[3],host
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[4],-smp
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[5],4
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[6],-m
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[7],1024
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native-initramfs.gz
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[12],-append
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[6].host_reclaimed,true
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv.length,16
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[3],host
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[4],-smp
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[5],4
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[6],-m
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[7],1024
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[9],/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf-initramfs.gz
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[12],-append
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].returncode,0
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-forward-20261013/differential-empty/commands.json,0,json,[7].host_reclaimed,true
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,entry,forward_copy
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,paired_cases,2048
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,differences,0
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,writer_address_input_mask,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,scalar_input_limit,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,scalar_argument_masks.length,0
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,percpu_scalar_storage,false
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,observation_start,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,observation_selector,false
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,writer_view,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,pinned_guest_cpu,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,verifier_entry,__wk_btf_666f72776172645f636f7079
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,distinct_results.length,1
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,distinct_results[0],919f6265a330d680
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,first_argument_range.length,2
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,first_argument_range[0],0
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,first_argument_range[1],64
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,vcpus,4
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,input_seed_stride,65
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,scalar_global_words.length,0
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,linker_map,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,linker_map_sha256,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,native_control_bitcode,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,bpf_unit,null
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-forward-20261013/lower-candidate.bc
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,image,/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,image_sha256,57f7ab4a0c858960b4e9b80d6b760d6b9685f38b4c17ed43ae28534e373713fc
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-forward-20261013/differential-empty/comparison.json,0,json,plugin_sha256,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b
+v-buffer-forward-20261013/differential-empty/stock-verifier.log,8370,observation,text,processed 838 insns (limit 1000000) max_states_per_insn 4 total_states 14 peak_states 11 mark_read 0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,call_parameters,1
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/9113-candidate-types.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,rows,2
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,columns.length,3
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,columns[0],caller
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,columns[1],callee
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,columns[2],kind
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,malformed_rows,0
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,header_recognized,true
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,preface.length,0
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,schema_known,true
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,schema_source,named header
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,counts.kind.import_boundary,2
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,outcomes.length,0
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows.length,2
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[0].length,3
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[0][0],copy_from_bpfptr.9709
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[0][1],_copy_from_user
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[0][2],import_boundary
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[1].length,3
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[1][0],copy_from_bpfptr.9709
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[1][1],copy_from_kernel_nofault
+v-buffer-forward-20261013/scoped/9113-graph.tsv.gz,0,json,small_rows[1][2],import_boundary
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv.length,6
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[0],opt-18
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/baseline-types.so
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[2],"-passes=ebpfos-btf-object-types,verify"
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/8498/refine.bc
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[4],-o
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-types.bc
+v-buffer-forward-20261013/scoped/8498-baseline-command.json.gz,0,json,rc,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,call_parameters,1
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/9113-types.log.gz,2,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,.length,8
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv.length,8
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-types.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[6],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[0].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv.length,7
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[0],llc-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[5],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-program.o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[1].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv.length,8
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-types.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[2].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv.length,7
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-program.o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[3].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv.length,8
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/9113/baseline-types.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/9113/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[4].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv.length,7
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[0],llc-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/9113/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[5],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/9113/baseline-program.o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[5].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv.length,8
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/9113/candidate-types.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[6],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/9113/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[6].rc,0
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv.length,7
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[0],llc-18
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/9113/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[5],-o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/9113/candidate-program.o
+v-buffer-forward-20261013/scoped/9113-codegen-commands.json.gz,0,json,[7].rc,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,call_parameters,1
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/9113-baseline-types.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,call_parameters,1
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/8498-types.log.gz,2,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv.length,6
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[0],opt-18
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[2],"-passes=ebpfos-btf-object-types,verify"
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/8498/refine.bc
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[4],-o
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-types.bc
+v-buffer-forward-20261013/scoped/8498-candidate-command.json.gz,0,json,rc,0
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv.length,6
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[2],"-passes=ebpfos-btf-object-types,verify"
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/9113/refine.bc
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[4],-o
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/9113/candidate-types.bc
+v-buffer-forward-20261013/scoped/9113-candidate-command.json.gz,0,json,rc,0
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv.length,6
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[0],opt-18
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/baseline-types.so
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[2],"-passes=ebpfos-btf-object-types,verify"
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/9113/refine.bc
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[4],-o
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/9113/baseline-types.bc
+v-buffer-forward-20261013/scoped/9113-baseline-command.json.gz,0,json,rc,0
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,rows,2
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,columns.length,3
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,columns[0],caller
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,columns[1],callee
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,columns[2],kind
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,malformed_rows,0
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,header_recognized,true
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,preface.length,0
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,schema_known,true
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,schema_source,named header
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,counts.kind.import_boundary,2
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,outcomes.length,0
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows.length,2
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[0].length,3
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[0][0],copy_from_bpfptr
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[0][1],_copy_from_user
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[0][2],import_boundary
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[1].length,3
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[1][0],copy_from_bpfptr
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[1][1],copy_from_kernel_nofault
+v-buffer-forward-20261013/scoped/8498-graph.tsv.gz,0,json,small_rows[1][2],import_boundary
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,call_parameters,1
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/8498-baseline-types.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,call_parameters,2
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,container_relations,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,field_accesses,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,forward_enums,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,pointer_values,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,prototypes,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,read_chain_loads,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-forward-20261013/scoped/8498-candidate-types.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,.length,4
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv.length,8
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-types.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[6],-o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[0].rc,0
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv.length,7
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[0],llc-18
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-fixed.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[5],-o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/8498/baseline-program.o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[1].rc,0
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv.length,8
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/abi.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-identity-table-20261013/arg-packets.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-types.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[2].rc,0
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv.length,7
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-fixed.bc
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/8498/candidate-program.o
+v-buffer-forward-20261013/scoped/8498-codegen-commands.json.gz,0,json,[3].rc,0
+v-buffer-forward-20261013/host/existing-host-source-ir.log.gz,466,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/existing-host-source-ir.log.gz,488,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,.length,12
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].label,source
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv.length,12
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[1],-target
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[2],bpf
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[3],-O1
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[4],-g
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[5],-fvisibility=hidden
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[6],-fno-delete-null-pointer-checks
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[7],-emit-llvm
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[8],-c
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[9],.build/v-buffer-forward-20261013/existing-host/source.c
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[10],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].argv[11],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[0].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].label,source-ir
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].argv.length,4
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].argv[1],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].argv[2],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].argv[3],-
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[1].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].label,explicit-promise
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv.length,5
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv[1],-passes=verify
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv[2],.build/v-buffer-forward-20261013/existing-host/source.ll
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv[3],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].argv[4],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[2].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].label,describe
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv.length,6
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[3],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[4],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].argv[5],.build/v-buffer-forward-20261013/existing-host/described.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[3].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].label,source-type-only
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv.length,6
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[0],llvm-extract-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[1],--delete
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[2],--func=stored_user
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[3],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[4],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].argv[5],.build/v-buffer-forward-20261013/existing-host/source-type-only.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[4].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].label,described-type-only
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv.length,6
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[0],llvm-extract-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[1],--delete
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[2],--func=stored_user
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[3],.build/v-buffer-forward-20261013/existing-host/described.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[4],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].argv[5],.build/v-buffer-forward-20261013/existing-host/described-type-only.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[5].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].label,instructions
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].argv.length,3
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].argv[0],llvm-diff-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].argv[1],.build/v-buffer-forward-20261013/existing-host/source-type-only.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].argv[2],.build/v-buffer-forward-20261013/existing-host/described-type-only.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[6].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].label,repeat
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv.length,6
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[0],opt-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[3],.build/v-buffer-forward-20261013/existing-host/described.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[4],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].argv[5],.build/v-buffer-forward-20261013/existing-host/twice.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[7].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].label,described-ir
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].argv.length,4
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].argv[1],.build/v-buffer-forward-20261013/existing-host/described.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].argv[2],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].argv[3],-
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[8].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].label,twice-ir
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].argv.length,4
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].argv[1],.build/v-buffer-forward-20261013/existing-host/twice.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].argv[2],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].argv[3],-
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[9].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].label,legacy-image
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv.length,6
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[0],opt-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[3],.build/v-buffer-forward-20261013/existing-host/source.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[4],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].argv[5],.build/v-buffer-forward-20261013/existing-host/legacy.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[10].rc,0
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].label,legacy-ir
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].argv.length,4
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].argv[1],.build/v-buffer-forward-20261013/existing-host/legacy.bc
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].argv[2],-o
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].argv[3],-
+v-buffer-forward-20261013/host/existing-host-commands.json.gz,0,json,[11].rc,0
+v-buffer-forward-20261013/host/existing-host-twice-ir.log.gz,467,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/existing-host-twice-ir.log.gz,489,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/host-described-ir.log.gz,191,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/host-described-ir.log.gz,204,observation,text,"!13 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/existing-host-described-ir.log.gz,467,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/existing-host-described-ir.log.gz,489,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/host-twice-ir.log.gz,191,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/host-twice-ir.log.gz,204,observation,text,"!13 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,.length,7
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].label,source
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv.length,12
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[1],-target
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[2],bpf
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[3],-O1
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[4],-g
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[5],-fvisibility=hidden
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[6],-fno-delete-null-pointer-checks
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[7],-emit-llvm
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[8],-c
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[9],.build/v-buffer-forward-20261013/host/source.c
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[10],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].argv[11],.build/v-buffer-forward-20261013/host/source.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[0].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].label,describe
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv.length,6
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[3],.build/v-buffer-forward-20261013/host/source.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[4],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].argv[5],.build/v-buffer-forward-20261013/host/described.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[1].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].label,instructions
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].argv.length,3
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].argv[0],llvm-diff-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].argv[1],.build/v-buffer-forward-20261013/host/source.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].argv[2],.build/v-buffer-forward-20261013/host/described.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[2].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].label,repeat
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv.length,6
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[3],.build/v-buffer-forward-20261013/host/described.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[4],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].argv[5],.build/v-buffer-forward-20261013/host/twice.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[3].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].label,described-ir
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].argv.length,4
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].argv[1],.build/v-buffer-forward-20261013/host/described.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].argv[2],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].argv[3],-
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[4].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].label,twice-ir
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].argv.length,4
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].argv[0],llvm-dis-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].argv[1],.build/v-buffer-forward-20261013/host/twice.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].argv[2],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].argv[3],-
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[5].rc,0
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].label,legacy
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv.length,6
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[0],opt-18
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-forward-20261013/types.so
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[3],.build/v-buffer-forward-20261013/host/source.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[4],-o
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].argv[5],.build/v-buffer-forward-20261013/host/legacy.bc
+v-buffer-forward-20261013/host/host-commands.json.gz,0,json,[6].rc,0
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,positive_functions,4
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,excluded_functions,12
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,independent_user_address_functions,2
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,excluded_address_functions,5
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,instructions_identical,true
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,idempotent,true
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,existing_user_storage_lowering_preserved,true
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,retained_nonnull_promise_refused,true
+v-buffer-forward-20261013/host/existing-host-summary.json.gz,0,json,user_address_nondereferenceable_contract,true
+v-buffer-forward-20261013/host/existing-host-legacy-ir.log.gz,467,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-forward-20261013/host/existing-host-legacy-ir.log.gz,489,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-forward-20261013/host/host-summary.json.gz,0,json,positives,4
+v-buffer-forward-20261013/host/host-summary.json.gz,0,json,refusals,12
+v-buffer-forward-20261013/host/host-summary.json.gz,0,json,unchanged_instructions,true
+v-buffer-forward-20261013/host/host-summary.json.gz,0,json,idempotent,true
+v-buffer-forward-20261013/host/host-summary.json.gz,0,json,legacy_gate,true
+v-buffer-forward-20261013/differential-buffers/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=4 globals=3 instructions=270
+v-buffer-forward-20261013/differential-buffers/bpf-kvm.log,12,field,btf,13
+v-buffer-forward-20261013/differential-buffers/bpf-kvm.log,12,field,functions,4
+v-buffer-forward-20261013/differential-buffers/bpf-kvm.log,12,field,globals,3
+v-buffer-forward-20261013/differential-buffers/bpf-kvm.log,12,field,instructions,270
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,.length,8
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].label,native-source
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv.length,8
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[0],clang-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[1],-O2
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[2],-g
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[3],-emit-llvm
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[4],-c
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[6],-o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[0].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].label,bpf-source
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].argv.length,4
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[1].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv.length,8
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[6],-o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[2].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].label,bpf-object
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv.length,7
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-forward-20261013/differential/fixed.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[5],-o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-forward-20261013/differential/program.o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[3].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].label,native-runner
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv.length,8
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[1],-O2
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[2],-static
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native.bc
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[6],-o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[4].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].label,bpf-runner
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv.length,14
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[1],-O2
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[2],-static
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[4],-I
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[6],-I
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[10],-lz
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[12],-o
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[5].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].label,native-kvm
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv.length,16
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[3],host
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[4],-smp
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[5],4
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[6],-m
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[7],1024
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/native-initramfs.gz
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[12],-append
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[6].host_reclaimed,true
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv.length,16
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[3],host
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[4],-smp
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[5],4
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[6],-m
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[7],1024
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[9],/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-forward-20261013/differential/bpf-initramfs.gz
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[12],-append
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].returncode,0
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-forward-20261013/differential-buffers/commands.json,0,json,[7].host_reclaimed,true
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,entry,forward_copy
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,paired_cases,2048
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,differences,0
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,writer_address_input_mask,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,scalar_input_limit,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,scalar_argument_masks.length,0
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,percpu_scalar_storage,false
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,observation_start,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,observation_selector,false
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,writer_view,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,pinned_guest_cpu,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,verifier_entry,__wk_btf_666f72776172645f636f7079
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,distinct_results.length,502
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,first_argument_range.length,2
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,first_argument_range[0],0
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,first_argument_range[1],64
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,vcpus,4
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,input_seed_stride,67
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,scalar_global_words.length,0
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,linker_map,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,linker_map_sha256,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-size-control.c
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,native_control_bitcode,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,bpf_unit,null
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-forward-20261013/lower-candidate.bc
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,image,/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,image_sha256,57f7ab4a0c858960b4e9b80d6b760d6b9685f38b4c17ed43ae28534e373713fc
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-forward-20261013/differential-buffers/comparison.json,0,json,plugin_sha256,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b
+v-buffer-forward-20261013/differential-buffers/stock-verifier.log,8370,observation,text,processed 838 insns (limit 1000000) max_states_per_insn 4 total_states 14 peak_states 11 mark_read 0
+v-buffer-forward-20261013:artifact-counts,0,json,regular_files,167
+v-buffer-forward-20261013:artifact-counts,0,json,member_bytes,55597822
+v-buffer-forward-20261013:artifact-counts,0,json,extensions..gz,134
+v-buffer-forward-20261013:artifact-counts,0,json,extensions..log,27
+v-buffer-forward-20261013:artifact-counts,0,json,extensions..json,6
