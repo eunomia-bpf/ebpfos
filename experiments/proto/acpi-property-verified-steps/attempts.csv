@@ -1,0 +1,4 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,source layout validation,incorrect 56-byte fixture expectation; actual source record is 48 bytes,0,0,results/proto-acpi-property-20261013-01
+2,scoped source pair and separate guests,1278 native calls and 2556 compiled comparisons; zero errors,1,1,results/proto-acpi-property-20261013-02
+2,report extraction,ordered accesses and all three phase counts match; zero errors,1,1,results/proto-acpi-property-20261013-02

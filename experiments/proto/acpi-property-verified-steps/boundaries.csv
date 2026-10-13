@@ -1,0 +1,4 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,output_writes_before_pending,raw
+1,acpi_data_get_property.bb.3 -> acpi_data_get_property.bb.4,acpi_data_get_property.bb.4,710,430,already-read next properties node %27; list sentinel %20; source query %6/type %9/output %12,header PHI %29 takes next node; read its properties and count,0,results/proto-acpi-property-20261013-02
+2,acpi_data_get_property.bb.6 -> acpi_data_get_property.bb.7,acpi_data_get_property.bb.7,10552,546,incremented property index %44; elements %42/count %43; enclosing list node and call arguments,header PHI %46 takes next index; load that property pair and name,0,results/proto-acpi-property-20261013-02
+3,strcmp.bb.3.i -> strcmp.bb.1.i,strcmp.bb.1.i,38358,426,advanced query/name cursors %67/%66 after equal nonzero bytes; current pair %50; outer indexes and call arguments,header PHIs %55/%56 take advanced cursors; compare next bytes,0,results/proto-acpi-property-20261013-02

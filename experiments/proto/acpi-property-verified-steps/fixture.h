@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+typedef unsigned long long U64;
+#define FRAME_WORDS 128
+#define MAX_GROUPS 4
+#define MAX_PER_GROUP 65
+#define MAX_SLOTS (MAX_GROUPS*MAX_PER_GROUP)
+#define POS_OFFSET 16
+#define DATA_OFFSET 64
+#define GROUP_OFFSET 256
+#define GROUP_STRIDE 64
+#define PACKAGE_OFFSET 1024
+#define ELEMENT_OFFSET 2048
+#define PAIR_OFFSET (ELEMENT_OFFSET+MAX_SLOTS*24)
+#define NAME_OFFSET (PAIR_OFFSET+MAX_SLOTS*48)
+#define NAME_STRIDE 64
+#define QUERY_OFFSET (NAME_OFFSET+MAX_SLOTS*NAME_STRIDE)
+#define INPUT_BYTES (QUERY_OFFSET+NAME_STRIDE)
+#define TRACE_EVENTS 8192
+#define ADDRESS_BASE 0x100000000ULL
+#define RESULT_SENTINEL 0xa55a1234deadcafeULL
+#define OUTPUT_SENTINEL 0xface9876deadbeefULL
+struct Store {U64 frame[FRAME_WORDS];unsigned char input[INPUT_BYTES];U64 control[2],trace[TRACE_EVENTS][3];};

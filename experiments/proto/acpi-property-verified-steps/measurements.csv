@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,3,0,101034,1000000,1382,1382,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-acpi-property-20261013-02
+1,0,331,1805,235120,296,31,3,3,585,1000000,42,42,1,0,1278,135084,170,49620,2142,0,,results/proto-acpi-property-20261013-02
+16,0,394,2090,235120,296,31,3,3,648,1000000,50,50,1,1,1278,135084,170,2784,133,0,,results/proto-acpi-property-20261013-02

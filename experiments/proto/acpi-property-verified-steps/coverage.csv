@@ -1,0 +1,14 @@
+category,cases,reads,writes,list_backedges,package_backedges,string_backedges,raw
+success,324,46718,170,160,2832,15516,results/proto-acpi-property-20261013-02
+wrong_type,450,37936,0,224,3528,8766,results/proto-acpi-property-20261013-02
+absent_or_invalid,504,50430,0,326,4192,14076,results/proto-acpi-property-20261013-02
+optional_output,621,30226,0,346,4916,1365,results/proto-acpi-property-20261013-02
+empty_list,160,320,0,0,0,0,results/proto-acpi-property-20261013-02
+empty_package,120,720,0,80,0,0,results/proto-acpi-property-20261013-02
+empty_name,600,25208,72,340,4400,0,results/proto-acpi-property-20261013-02
+long_common_prefix,36,74632,16,18,720,35628,results/proto-acpi-property-20261013-02
+duplicate_name,12,668,4,12,72,84,results/proto-acpi-property-20261013-02
+null_data,2,0,0,0,0,0,results/proto-acpi-property-20261013-02
+null_name,2,0,0,0,0,0,results/proto-acpi-property-20261013-02
+null_data_pointer,2,2,0,0,0,0,results/proto-acpi-property-20261013-02
+65_properties,24,4326,6,0,960,126,results/proto-acpi-property-20261013-02
