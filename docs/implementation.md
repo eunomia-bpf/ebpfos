@@ -1077,3 +1077,27 @@ KOperation or whole-run gain. Live runqueue locking/context, entity lifetime,
 typed field/write authority and compiled caller admission remain open. Next
 distinct BusyBox candidate: `chacha_permute`'s program-size failure on 845 paths,
 subject to the next completed WK ranking and existing measurements.
+
+The [ChaCha round prototype/CSVs](../experiments/proto/chacha-round-verification/README.md)
+uses `chacha_permute`, a processing-limit blocker on 845 completed-WK BusyBox
+paths. Four scalar rotate helpers alone still reach 1,000,001 processed
+instructions; the original/outlined objects have only 588/593 function slots.
+The unchanged one-edge cut admits at 1,307 processed, its sixteen-call group
+at 1,370, and the group with rotate helpers at 1,073. Outlining adds 45 slots,
+486 JIT bytes and 40 local stack bytes to the admitted group; no timing claim.
+All 1,824 corrected separate-native/JIT comparisons preserve 46,080 accesses
+and 23,040 writes, zero errors. Original, outlined and observation native
+bodies each match a quarter-round model on 608 requests. Usual 12/20 counts
+are separate from finite negative/odd/large diagnostics through 1,024.
+All 37,248 pending returns retain the sixteen original reads and unchanged
+input bytes: output stores remain deferred until source completion. The README
+gives U the exact edge, 83 full-width spills in the unchanged 712-byte record
+and direct resumption from cached words/counter. The first successful pair
+inherits hidden visibility and lacks independent step checks; corrected
+external/default visibility gives named step/group/rotate checks with identical
+executable sections and case/read/call streams. Both pairs and the report
+filename repair remain scoped separately. No source cap, state refinement,
+product pass, registration, new KOperation or full-run admission gain.
+Live source/caller authority, context, state placement and replacement remain
+open. Next distinct BusyBox candidate: `trace_probe_match_command_args`'s
+jump-limit failure on 843 completed-WK paths, subject to re-ranking.

@@ -1,0 +1,2 @@
+function,completed_run,busybox_paths,cause,owner,next_candidate,next_busybox_paths,next_cause
+chacha_permute,wk-20261012T212637Z,845,verifier_limit: BPF program is too large. Processed # insn,U,trace_probe_match_command_args,843,verifier_limit: The sequence of # jumps is too complex.

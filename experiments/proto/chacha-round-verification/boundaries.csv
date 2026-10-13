@@ -1,0 +1,4 @@
+form,phase,latch,header,original_depth,source_operation,pending,maximum_pending,record_bytes,spills,source_backedge_count,raw
+step,1,source.bb.2,source.bb.2,1,next double round after i += 2 and signed i < nrounds,33536,511,712,83,33536,results/proto-chacha-rounds-20261013-global
+group,1,source.bb.2,source.bb.2,1,next double round after i += 2 and signed i < nrounds,1856,31,712,83,33536,results/proto-chacha-rounds-20261013-global
+outlined-group,1,source.bb.2,source.bb.2,1,next double round after i += 2 and signed i < nrounds,1856,31,712,83,33536,results/proto-chacha-rounds-20261013-global

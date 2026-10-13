@@ -1,0 +1,9 @@
+category,original_calls,compiled_comparisons,native_accesses,native_writes,pending,errors,raw
+normal_12_or_20,64,192,2048,1024,448,0,results/proto-chacha-rounds-20261013-global
+nonpositive_no_access,128,384,0,0,0,0,results/proto-chacha-rounds-20261013-global
+odd_positive_diagnostic,224,672,7168,3584,3296,0,results/proto-chacha-rounds-20261013-global
+512_or_1024_diagnostic,64,192,2048,1024,27456,0,results/proto-chacha-rounds-20261013-global
+all_zero_state,19,57,480,240,1164,0,results/proto-chacha-rounds-20261013-global
+all_ones_state,19,57,480,240,1164,0,results/proto-chacha-rounds-20261013-global
+single_high_bit,304,912,7680,3840,18624,0,results/proto-chacha-rounds-20261013-global
+random_words,228,684,5760,2880,13968,0,results/proto-chacha-rounds-20261013-global

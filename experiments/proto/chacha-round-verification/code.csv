@@ -1,0 +1,11 @@
+form,section,bytes,identical_after_visibility_repair,initial_raw,corrected_raw
+uncut,.text,4680,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+uncut,tc,32,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+outlined,.text,4720,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+outlined,tc,32,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+step,.text,6720,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+step,tc,32,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+group,.text,7224,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+group,tc,32,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+outlined-group,.text,7584,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global
+outlined-group,tc,32,1,results/proto-chacha-rounds-20261013,results/proto-chacha-rounds-20261013-global

@@ -102,3 +102,26 @@ Raw: `results/proto-bitmap-popcount-boundary-20261011/`; the adjacent admission,
 shape, named-check and native CSVs preserve counts. Initial unnamed-parameter
 loads discarded BTF and failed at a scalar read before the loop; the
 [parameter lesson](unnamed-btf-function-parameters.md) records that correction.
+
+## Real scalar rotate boundary after a loop cut, 2026-10-13
+
+The [ChaCha prototype](../../experiments/proto/chacha-round-verification/analysis.md)
+compares one complete source loop with 32 constant i32 rotate sites, four
+outlined scalar helpers, and the unchanged source back-edge cut. Both uncut
+forms reach 1,000,001 processed instructions despite only 588/593 emitted
+function slots. Outlining arithmetic alone does not settle the loop extent.
+
+After cutting the loop, the independently checked sixteen-step group processes
+1,370 instructions; outlining the rotates reduces this to 1,073. It increases
+emitted slots 906→951, JIT bytes 3,998→4,484 and LLVM local stack 112→152
+bytes. All 1,824 compiled comparisons preserve 46,080 source accesses and
+23,040 deferred final stores against separate native KVM, zero errors. The
+unchanged record has 83 spills/712 bytes; no carried-state encoding is refined.
+The initial inherited-hidden step has caller-context proof and is retained
+separately from the corrected global checks, as recorded in
+[global attribution](global-verification-attribution.md). Raw is compressed
+under `results/proto-chacha-rounds-20261013{,-global}/`.
+
+This is a proof-work/code-size trade-off, not a runtime speed measurement or
+WK gain. Global scalar contracts make the arithmetic reusable for verification;
+they do not make an unrestricted source loop small enough by themselves.

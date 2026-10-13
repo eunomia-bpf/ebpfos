@@ -224,3 +224,22 @@ under `results/wk-20261011T175901Z/regression-checkpoint/`; no second guest or
 new helper admission is inferred from ELF binding or whole-load aggregates.
 
 The October 12 [copy-count differential/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) admits three globals, including the copy body and scalar-count helper, but its initial source-name query reports `MISSING_GLOBAL_ROOT copy_clear_suffix` and executes zero eBPF cases. The corrected emitted BTF-name query checks the named global success before execution. Preserve the successful load and failed harness record separately from the completed paired comparison.
+
+## ChaCha clone visibility recurrence, 2026-10-13
+
+The [ChaCha arithmetic prototype](../../experiments/proto/chacha-round-verification/analysis.md)
+loads and executes three returning forms, but `CloneFunctionInto` copies the
+source's hidden visibility. The generated step is `GLOBAL HIDDEN`; libbpf
+checks it in caller context, with no named independent step success. Raw:
+`results/proto-chacha-rounds-20261013/`.
+
+Explicit external/default visibility on the generated record interface repairs
+that boundary in `results/proto-chacha-rounds-20261013-global/`. All executable
+sections, native oracles and 1,824-case/read/call streams are identical.
+One/sixteen-step work changes 1,308/18,895→1,307/1,370; the outlined group
+changes 13,668→1,073. Loaded/JIT sizes stay equal. The corrected logs name the
+step, both groups and four rotate helpers independently. The first admission
+and execution remain real, but do not establish the intended independent
+step contract. No instruction, verifier semantics or budget is changed by
+this visibility repair. Adjacent metadata, symbol and code CSVs retain the
+actual boundary comparison.

@@ -1,0 +1,3 @@
+attempt,raw,native_calls,compiled_comparisons,load_only_forms,admitted_forms,independent_step,errors,outcome
+inherited_hidden,results/proto-chacha-rounds-20261013,608,1824,2,3,0,0,successful caller-context execution; excluded from independent-step result
+corrected_default,results/proto-chacha-rounds-20261013-global,608,1824,2,3,1,0,same executable sections and streams; three named independent step checks
