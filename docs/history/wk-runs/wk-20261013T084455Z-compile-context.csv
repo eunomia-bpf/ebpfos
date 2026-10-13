@@ -1,0 +1,22 @@
+metric,value,scope,raw_source
+utc,2026-10-13T10:21:26Z,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+current_run,results/wk-20261013T084455Z,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+previous,results/wk-20261013T025513Z,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+canonical_source_match,True,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+image_changed,True,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_originals,18430,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_auxiliary,534,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_total,18964,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+original_denominator,20965,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+inventory,21628,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_delta,-8,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_gained,7,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+compiled_lost,15,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+native_body_exclusions,7,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+other_compiler_losses,8,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+native_callback_address_losses,5,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+LLVM_DWARF_crash_rc,-11,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+tests_passed,49,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+new_compiler_calls,0,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+new_KVM_loads,0,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz
+codegen_log_sha256,cbce5bc2d72241922a77733afdaa5c944fd9cf0ae2822d9ea705db590b5adcb1,joined compilation / saved-row readback,results/wk-20261013T084455Z/compile-context-readback/readback.json.gz

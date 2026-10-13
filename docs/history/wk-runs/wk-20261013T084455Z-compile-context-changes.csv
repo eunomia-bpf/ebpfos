@@ -1,0 +1,39 @@
+direction,function,previous_compiled,current_compiled,previous_own_body_admitted,previous_closure_complete,classification,cause,triage_owner,native_entry,diagnostic,attribution
+gained,__early_make_pgtable,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,__x64_sys_uprobe,True,False,False,False,compiler failure,types: unmaterialized native function address,SC,,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,compiler/native-image context; causal commit not isolated
+lost,_install_special_mapping,True,False,False,False,compiler failure,types: unmaterialized native function address,SC,,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,compiler/native-image context; causal commit not isolated
+lost,_prb_commit,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),_prb_commit,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+lost,check_fastcall_stack_contract,True,False,False,False,compiler failure,codegen: LLVM crash during DWARF finalization,WK,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/source-units/8766/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/source-units/8766/program.o
+ #0 0x000075d7439833bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075d7439814f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075d743983b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075d74278d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075d7442917c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x000075d7442a7d5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x000075d7442a8794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x000075d744279c5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x000075d743ada3d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x000075d743ad4f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x00006145d8ae627f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x000075d7427721ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x000075d74277228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x00006145d8ae0d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)",compiler/native-image context; causal commit not isolated
+gained,check_null_seg_clears_base,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,current_save_fsgs,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),current_save_fsgs,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+gained,gup_fast_fallback,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+gained,initialize_tlbstate_and_flush,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,intel_pmu_drain_pebs_nhm,True,False,False,False,compiler failure,codegen: BPF stack limit exceeded,U,,BPF stack limit exceeded,compiler/native-image context; causal commit not isolated
+lost,is_optimized,True,False,False,False,compiler failure,types: unmaterialized native function address,SC,,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,compiler/native-image context; causal commit not isolated
+lost,kernel_fpu_end,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),kernel_fpu_end,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+gained,load_trampoline_pgtable,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,map_vdso_once,True,False,False,False,compiler failure,types: unmaterialized native function address,SC,,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,compiler/native-image context; causal commit not isolated
+gained,mm_release,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,native_write_cr0,True,False,True,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),native_write_cr0,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+lost,play_dead_common,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),play_dead_common,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+lost,sha256_finup_2x_sequential,True,False,False,False,compiler failure,codegen: unsupported argument ABI,V,,too many arguments or unsupported stack arguments,compiler/native-image context; causal commit not isolated
+lost,vma_is_special_mapping,True,False,False,False,compiler failure,types: unmaterialized native function address,SC,,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,compiler/native-image context; causal commit not isolated
+gained,x86_64_start_kernel,False,True,False,False,newly compiled,compiled,,,,compiler/native-image context; causal commit not isolated
+lost,x86_gsbase_read_cpu_inactive,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),x86_gsbase_read_cpu_inactive,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated
+lost,x86_gsbase_write_cpu_inactive,True,False,False,False,native body exclusion,native boundary: body excluded from eBPF compilation,P/SC (native boundary),x86_gsbase_write_cpu_inactive,original native body; kfunc call boundary,compiler/native-image context; causal commit not isolated

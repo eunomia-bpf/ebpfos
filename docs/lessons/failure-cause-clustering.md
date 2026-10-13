@@ -4,6 +4,15 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [October 13 compiler-context readback/CSVs](../history/wk-runs/wk-20261013T084455Z-compile-context.md)
+finds native callback symbols embedded in the cause key and a debug-emitter
+crash grouped by LLVM's generic bug-report preamble. Normalize native address
+materialization by the cause alone, retaining each symbol in diagnostics.
+An observed DWARF-finalization stack is a host compiler crash, not an opcode
+refusal or verifier rejection. Forty-nine host controls preserve the full
+crash diagnostic and semantic-error precedence; compilation/verdict counts
+are unchanged by this reporting repair.
+
 The [completed `145603Z` named delta/CSV](../history/wk-runs/wk-20261011T145603Z-completed-name-delta.md)
 retains an observer mistake: passing the successful label “own-body admitted”
 to the failure-owner classifier assigned SC to three admissions. The original

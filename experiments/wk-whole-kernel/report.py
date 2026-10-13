@@ -192,6 +192,8 @@ def owner(cause, candidates):
     if category == 'assembly_decode': return 'P'
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
+    if 'LLVM crash during DWARF finalization' in cause: return 'WK'
+    if 'unmaterialized native function address' in cause: return 'SC'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
@@ -234,6 +236,13 @@ def compiler_cause(row, text):
         return 'assembly: '+detail, detail
     if 'unimplemented opcode' in text:
         return stage+': unimplemented opcode', 'unimplemented opcode'
+    if 'unmaterialized native function address' in text:
+        diagnostic = next(line.strip() for line in text.splitlines()
+                          if 'unmaterialized native function address' in line)
+        return stage+': unmaterialized native function address', diagnostic
+    if ('PLEASE submit a bug report' in text and
+            ('llvm::DIE::getUnitDie()' in text or 'llvm::DwarfDebug::finalizeModuleInfo()' in text)):
+        return stage+': LLVM crash during DWARF finalization', text.strip()
     details = [('invalid register/token name', 'invalid register/token name'),
                ('{@cc', 'flag constraint {@cc..}'), ('{ax}', 'register constraint {ax}'),
                ('{cx}', 'register constraint {cx}'), ('invalid operand', 'invalid operand'),

@@ -74,6 +74,33 @@ class LinkedCompilerCauses(unittest.TestCase):
                 ("error: couldn't allocate output register for constraint 'q'", 'codegen: x86 inline assembly reached BPF backend')]:
             self.assertEqual(cause(self.row('codegen',text)),expected)
 
+    def test_observed_debug_emitter_crash_is_not_a_generic_bug_report_cause(self):
+        for address in ['0x1234', '0x9876']:
+            text=('PLEASE submit a bug report and include the crash backtrace.\n'
+                  f'#4 {address} llvm::DIE::getUnitDie() const\n'
+                  f'#5 {address} llvm::DwarfDebug::finalizeModuleInfo()')
+            normalized, diagnostic=compiler_cause(dict(compiler_stage='codegen',compiled=False),text)
+            self.assertEqual(normalized,'codegen: LLVM crash during DWARF finalization')
+            self.assertEqual(diagnostic,text)
+            self.assertEqual(owner(normalized,[]),'WK')
+            self.assertEqual(compiler_cause(dict(compiler_stage='codegen',compiled=False),
+                'LLVM ERROR: unimplemented opcode\n'+text)[0], 'codegen: unimplemented opcode')
+
+    def test_native_callback_addresses_rank_by_cause_without_splitting_symbols(self):
+        rows=[]
+        for symbol in ['special_mapping_close', 'other_native_callback']:
+            text=f'LLVM ERROR: native function {symbol}: unmaterialized native function address'
+            normalized, diagnostic=compiler_cause(dict(compiler_stage='types',compiled=False),text)
+            self.assertEqual(normalized,'types: unmaterialized native function address')
+            self.assertEqual(diagnostic,text)
+            self.assertEqual(owner(normalized,[]),'SC')
+            rows.append(dict(function=symbol,compiled=False,admitted=False,
+                compiler_cause=normalized,compiler_diagnostic=diagnostic,idiom_candidates=[]))
+        clusters=failure_clusters(rows)
+        self.assertEqual([(row['cause'],row['functions'],row['owner']) for row in clusters],
+            [('types: unmaterialized native function address',2,'SC')])
+        self.assertEqual(len(clusters[0]['diagnostic_breakdown']),2)
+
     def test_dependencies_process_stops_and_named_verdicts_keep_priority(self):
         text='error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required'
         row=self.row('assembly-requirements',text,dependency_status='dependency not compiled')

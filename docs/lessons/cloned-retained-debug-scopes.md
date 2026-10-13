@@ -17,6 +17,15 @@ When merging descriptions, BTF tag tuples are ordinary metadata nodes;
 LLVM18's typed DINodeArray iterator asserts on them. Read the tuple's raw
 operands instead. The final four core objects retain their tested bytes.
 
+The [October 13 joined compiler readback/CSVs](../history/wk-runs/wk-20261013T084455Z-compile-context.md)
+retains a related emitter failure in `check_fastcall_stack_contract`: codegen
+exits −11 with `DIE::getUnitDie` and `DwarfDebug::finalizeModuleInfo` frames.
+This locates the failing emitter phase, not the producer of bad metadata or
+a causal commit. Keep the exact failed command and stack; no retry or debug
+stripping is credited as compilation. Forty-nine host reporting controls
+normalize the crash separately from semantic LLVM errors; the active batch's
+compiler, instructions and verifier remain unchanged.
+
 ## What happened
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
