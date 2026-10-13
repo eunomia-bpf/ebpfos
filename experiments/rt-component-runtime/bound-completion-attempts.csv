@@ -1,0 +1,2 @@
+run,native_counterexample,compiled_source_executed,reason,processed
+rt-completion-pair-unsafe-20261013-01,True,False,slot selector reloaded after a call; retain checked pointer before the call,1673

@@ -39,4 +39,12 @@ struct ebpfos_arrival_entry { ebpfos_u64 acceptance; unsigned int kind; };
  * nonoverlapping storage and owner-supplied context/entry authority. */
 long long ebpfos_arrival_begin_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,
  struct ebpfos_entry_binding *,struct ebpfos_arrival_record *,const struct ebpfos_arrival_entry *);
+/* The source entry has returned its terminal result. Validate the retained
+ * bound claim and execution ticket before completing either record; release
+ * the execution holder and mark the input done in one writer interval.
+ * A failed finish changes neither record. Retry this finish, never the source
+ * effect, after a writer refusal. A matching completed pair returns EALREADY.
+ * Membership, lifetime and disjoint storage are supplied by the entry owner. */
+int ebpfos_arrival_complete_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,
+ struct ebpfos_arrival_record *,ebpfos_u64 claimant);
 #endif

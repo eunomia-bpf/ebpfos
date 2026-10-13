@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-bound-completion-20261013-01,native,pcpu_block_update,8056,4656
+rt-bound-completion-20261013-01,compiled,pcpu_block_update,8446,5003
+rt-bound-completion-runtime-20261013-01,native,pcpu_block_update,11245,6144
+rt-bound-completion-runtime-20261013-01,compiled,pcpu_block_update,12035,6800

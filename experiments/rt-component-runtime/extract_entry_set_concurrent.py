@@ -53,6 +53,7 @@ def main():
     parser.add_argument('--interrupted', type=Path)
     parser.add_argument('--state-baseline', type=Path)
     parser.add_argument('--slot-counterexample', type=Path)
+    parser.add_argument('--completion-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -80,6 +81,8 @@ def main():
             streams += ('claim-states.csv', 'claim-verdict.csv')
         if configuration.get('slot_tokens'):
             streams += ('slot-tokens.csv', 'slot-verdict.csv')
+        if configuration.get('bound_completion'):
+            streams += ('completion-verdict.csv',)
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -123,6 +126,10 @@ def main():
                 record = rows(directory, 'slot-verdict.csv')[0]
                 assert [int(record[k]) for k in ('pairs', 'refusals', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 16, count, count, count * 2, 0]
                 results.append(dict(run=run.name, mode=mode, stream='slot-verdict.csv', **record))
+            if configuration.get('bound_completion'):
+                record = rows(directory, 'completion-verdict.csv')[0]
+                assert [int(record[k]) for k in ('completed', 'wrong_pair_refusals', 'pending_refusals', 'raced_pairs', 'source_calls', 'failures')] == [count, 8 if configuration.get('completion_checks') else 0, count, 8 if configuration.get('racing_completions') else 0, count*2, 0]
+                results.append(dict(run=run.name, mode=mode, stream='completion-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
                 log = gzip.decompress(path.read_bytes()).decode()
@@ -195,6 +202,8 @@ def main():
         # Opaque execution tickets changed. Compare Linux state and multiplicity;
         # each guest's full ticket/holder histories remain independently checked.
         regression_streams = DATA_STREAMS + ('runtime-verdict.csv', 'handover.csv')
+    if regression_configuration.get('bound_completion'):
+        regression_streams = DATA_STREAMS + ('runtime-verdict.csv',)
     for mode in ('native', 'compiled'):
         for name in regression_streams:
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
@@ -318,7 +327,7 @@ def main():
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference='inventory-wide execution tickets' if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference=('bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -377,6 +386,64 @@ def main():
         assert gzip.decompress((args.run / 'runtime-contract1.bin.gz').read_bytes()) == gzip.decompress((args.run / 'runtime-contract2.bin.gz').read_bytes())
         write('contracts', contracts)
     attempts = []
+    completion_rows, completion_pairs, completion_attempts = [], [], []
+    for run in (args.run, args.regression):
+        configuration = json.loads(raw(run, 'context.json'))
+        if not configuration.get('bound_completion'):
+            continue
+        completion_count = 168 if configuration.get('racing_arrivals') else 160
+        for mode in ('native', 'compiled'):
+            directory = run / mode
+            states = rows(directory, 'completion-states.csv')
+            assert len(states) == completion_count
+            operations_done = rows(directory, 'operations.csv')
+            for state in states:
+                token = int(state['claimant'])
+                before, after = bytes.fromhex(state['record_before']), bytes.fromhex(state['record_after'])
+                old = struct.unpack('<QQQQQII', before);new = struct.unpack('<QQQQQII', after)
+                assert old[2] == int(state['operation']) and old[4:6] == (token, 2)
+                assert new == old[:5] + (3, old[6])
+                slot_before = struct.unpack('<QIIQ', bytes.fromhex(state['slot_before']))
+                slot_after = struct.unpack('<QIIQ', bytes.fromhex(state['slot_after']))
+                assert slot_before[0] > 0 and slot_before[1:3] == (1, 2) and slot_before[3] == token
+                assert slot_after == (0, 0, slot_before[2], token)
+                assert len([r for r in operations_done if r['operation'] == state['operation'] and r['claimant'] == state['claimant']]) == 1
+            pairs = rows(directory, 'completion-pairs.csv')
+            assert len(pairs) == (8 if configuration.get('completion_checks') else 0)
+            for pair in pairs:
+                assert pair['result'] == '-116' and pair['first_returned'] == '1' and pair['second_returned'] == '0'
+                assert all(pair[k+'_before'] == pair[k+'_after'] for k in ('input','slot','peer'))
+                assert struct.unpack('<QQQQQII', bytes.fromhex(pair['input_before']))[5] == 2
+                assert struct.unpack('<QIIQ', bytes.fromhex(pair['slot_before']))[1] == struct.unpack('<QIIQ', bytes.fromhex(pair['peer_before']))[1] == 1
+            if configuration.get('racing_completions'):
+                calls = rows(directory, 'completion-attempts.csv');assert len(calls) == 16
+                for trial in range(8):
+                    group = [r for r in calls if int(r['trial']) == trial]
+                    assert len(group) == 2 and {r['actor'] for r in group} == {'0','1'}
+                    assert sorted(int(r['result']) for r in group) == [-114,0]
+                    raced = [r for r in states if int(r['trial']) == trial and r['raced'] == '1']
+                    assert len(raced) == 1 and all(r['claimant'] == raced[0]['claimant'] and int(r['attempts']) >= 1 for r in group)
+                completion_attempts.extend(dict(run=run.name,mode=mode,**r) for r in calls)
+            completion_rows.extend(dict(run=run.name,mode=mode,**r) for r in states)
+            completion_pairs.extend(dict(run=run.name,mode=mode,**r) for r in pairs)
+    if completion_rows:
+        write('completion-states',completion_rows);write('completion-pairs',completion_pairs)
+    if completion_attempts:
+        write('completion-attempts',completion_attempts)
+    if args.completion_counterexample:
+        diagnostic = []
+        for mode in ('native','compiled'):
+            directory=args.completion_counterexample/mode
+            assert raw(directory,'control.rc').strip() == '12' and raw(directory,'workload.rc').strip() == '143'
+            verdict=rows(directory,'completion-counterexample.csv')[0]
+            assert [int(verdict[k]) for k in ('result','input_done','source_returned','peer_running','source_holder','peer_holder','failures')] == [-116,1,1,1,1,1,0]
+            pair=rows(directory,'completion-pairs.csv')[0]
+            old=struct.unpack('<QQQQQII',bytes.fromhex(pair['input_before']));new=struct.unpack('<QQQQQII',bytes.fromhex(pair['input_after']))
+            assert old[5] == 2 and new == old[:5]+(3,old[6])
+            assert pair['slot_before'] == pair['slot_after'] and pair['peer_before'] == pair['peer_after']
+            assert verdict['result'] == pair['result']
+            diagnostic.append(dict(run=args.completion_counterexample.name,mode=mode,**{**verdict,**pair}))
+        write('completion-counterexample',diagnostic)
     if json.loads(raw(args.run, 'context.json')).get('racing_claims'):
         all_attempts, all_claims = [], []
         for mode in ('native', 'compiled'):
@@ -530,6 +597,13 @@ def main():
     for run in args.attempts:
         guest = (run / 'native').exists()
         if guest:
+            if run.name.startswith('rt-completion-pair-unsafe-'):
+                assert raw(run/'native','control.rc').strip()=='12' and raw(run/'compiled','control.rc').strip()=='4'
+                assert raw(run/'native','workload.rc').strip()==raw(run/'compiled','workload.rc').strip()=='143'
+                log=raw(run/'compiled','manager-verifier.log')
+                assert 'R2 unbounded memory access' in log and 'processed 1673 insns' in log and "ebpfos_execution_change" in log
+                attempts.append(dict(run=run.name,native_counterexample=True,compiled_source_executed=False,reason='slot selector reloaded after a call; retain checked pointer before the call',processed=1673))
+                continue
             if run.name.startswith('rt-percpu-runtime-'):
                 assert raw(run / 'native', 'control.rc').strip() == '20'
                 assert raw(run / 'native', 'workload.rc').strip() == '143'

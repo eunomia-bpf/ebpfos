@@ -56,7 +56,7 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
  if(!request || request->index>=RT_SET_ACTORS)return -EINVAL;
  if(request->index>1 && request->operation!=RT_SET_ENTER && request->operation!=RT_SET_CHANGE &&
     request->operation!=RT_SET_ARRIVAL_ACCEPT && request->operation!=RT_SET_ARRIVAL_BEGIN &&
-    request->operation!=RT_SET_ARRIVAL_COMPLETE)return -EINVAL;
+    request->operation!=RT_SET_ARRIVAL_COMPLETE && request->operation!=RT_SET_COMPLETION_PAIR)return -EINVAL;
  struct rt_entry_set_data *data=&rt_entry_set_data;
  struct ebpfos_entry_set *set=request->active?rt_set_active(data):rt_set_candidate(data);
 #ifdef RT_SET_EFFECTS
@@ -177,7 +177,24 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
   struct ebpfos_arrival_entry entry={request->expected,EBPFOS_TASK_SEGMENT};
   result=ebpfos_arrival_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),&data->arrivals[request->index],&entry);break;
  }
- case RT_SET_ARRIVAL_COMPLETE:result=ebpfos_arrival_complete(rt_set_inventory(data),&data->arrivals[request->index],request->expected);break;
+ case RT_SET_ARRIVAL_COMPLETE:
+#ifdef RT_BOUND_COMPLETION
+  result=ebpfos_arrival_complete_bound(rt_set_inventory(data),&data->slots[request->index],&data->arrivals[request->index],request->expected);break;
+#else
+  result=ebpfos_arrival_complete(rt_set_inventory(data),&data->arrivals[request->index],request->expected);break;
+#endif
+ case RT_SET_COMPLETION_PAIR:{
+  unsigned completing_index=request->from;
+  if(completing_index>=RT_SET_ACTORS){result=-EINVAL;break;}
+  struct ebpfos_execution_slot *completing_slot=&data->slots[completing_index];
+#ifdef RT_BOUND_COMPLETION
+  result=ebpfos_arrival_complete_bound(rt_set_inventory(data),completing_slot,&data->arrivals[request->index],request->expected);
+#else
+  result=ebpfos_arrival_complete(rt_set_inventory(data),&data->arrivals[request->index],request->expected);
+  if(!result)result=ebpfos_execution_change(rt_set_inventory(data),completing_slot,request->expected,EBPFOS_EXECUTING,0);
+#endif
+  break;
+ }
 #endif
 #ifdef RT_REFERENCE_HANDOVER
  case RT_SET_RUNTIME_HOLD:

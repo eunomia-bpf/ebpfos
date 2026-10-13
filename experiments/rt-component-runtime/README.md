@@ -841,3 +841,31 @@ The negative mode restores only three small old runtime sources for compiled
 replay. Execution tickets now differ from old histories; extraction compares
 conserved Linux state/counts to those baselines and checks each new guest's
 complete ticket/holder histories against its native oracle.
+
+[Finish input and execution together/CSVs](bound-completion-analysis.md)
+add product `ebpfos_arrival_complete_bound`, now the allocator arrival mode's
+default terminal operation. It validates both records before completing either.
+The previous composition changes input state before a wrong-slot release fails;
+the negative KVM pair retains that partial result. Both repaired guests refuse
+eight mismatches and 168 pending completions, finish 168 inputs/336 original
+calls and produce one success/one already-done result in eight finisher races.
+Actual manager replacement passes on the new path. Live BusyBox binding remains
+open. Each source effect must finish first; retry completion alone.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-completion \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-COUNTEREXAMPLE
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-completions \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --completion-checks --concurrent --runtime-handover \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --regression results/NEW-REGRESSION \
+  --baseline results/rt-slot-runtime-regression-20261013-01 \
+  --state-baseline results/rt-slot-tokens-20261013-01 \
+  --completion-counterexample results/NEW-COUNTEREXAMPLE \
+  --attempts results/rt-completion-pair-unsafe-20261013-01 --prefix bound-completion
+```

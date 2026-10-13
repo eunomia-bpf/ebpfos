@@ -365,6 +365,7 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   return result;
  };
 #endif
+ unsigned pending_completion_refusals=0,completion_pair_checks=0;
  auto begin_operation=[&](unsigned trial,unsigned index){stale_operation(trial,index);long long result=0;bool contended=false;
 #ifdef RT_REFERENCE_CLAIMS
   unsigned sequence=operation[index]&0xffffffff;
@@ -376,15 +377,44 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   failures+=data.arrivals[index].state!=EBPFOS_ARRIVAL_CLAIMED || data.arrivals[index].claimant!=claimant[index] || data.slots[index].record.code_version!=rt_set_binding(&data)->code_version;
   auto conserved=data.arrivals[index];auto slot=data.slots[index];if(!contended)expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),-EBUSY,"claimed operation refuses duplicate entry");++occupied_refusals;
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
+#ifdef RT_BOUND_COMPLETION
+  expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),-EBUSY,"pending source entry cannot complete input");++pending_completion_refusals;
+  failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
+#endif
   observe_arrival(trial,"claimed_in_published_set",index);return data.slots[index].incarnation;};
+ unsigned raced_completions=0;
+#ifdef RT_RACING_COMPLETION
+ std::ofstream completion_attempts("/output/completion-attempts.csv");completion_attempts<<"trial,actor,claimant,result,attempts\n";
+ auto race_completion=[&](unsigned trial,unsigned index){
+  std::atomic<unsigned> ready{0};std::atomic<bool> go{false};long long answers[2]={};unsigned attempts[2]={};
+  auto finish=[&](unsigned actor){cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+actor)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   ready.fetch_add(1);while(!go.load())std::this_thread::yield();auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+   do{answers[actor]=private_command(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]);++attempts[actor];if(answers[actor]!=-EAGAIN)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline);
+  };
+  std::thread threads[2]={std::thread(finish,0),std::thread(finish,1)};auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while(ready.load()!=2 && std::chrono::steady_clock::now()<deadline)std::this_thread::yield();if(ready.load()!=2)std::exit(19);go=true;threads[0].join();threads[1].join();read();
+  if((answers[0]==0)+(answers[1]==0)!=1 || (answers[0]==-EALREADY)+(answers[1]==-EALREADY)!=1)std::exit(19);
+  for(unsigned actor=0;actor<2;++actor)completion_attempts<<trial<<','<<actor<<','<<claimant[index]<<','<<answers[actor]<<','<<attempts[actor]<<'\n';completion_attempts.flush();++raced_completions;
+ };
+#endif
+ std::ofstream completion_states("/output/completion-states.csv");completion_states<<"trial,operation,claimant,raced,record_before,record_after,slot_before,slot_after\n";
  auto complete_operation=[&](unsigned trial,unsigned index,unsigned entry,unsigned variant,const rt_reference_call &call){
   auto conserved=data.arrivals[index];auto slot=data.slots[index];
   if(previous_claimant[index]){expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,previous_claimant[index]),-ESTALE,"old completion cannot finish successor");++stale_completions;}
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
-  expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),0,"complete accepted operation");++completed_operations;
+  bool raced=false;
+#ifdef RT_RACING_COMPLETION
+  raced=index==0 && (operation[index]&0xffffffff)==1001+trial*3;
+  if(raced)race_completion(trial,index);else
+#endif
+  {expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),0,"complete accepted operation");}
+  ++completed_operations;
+  completion_states<<trial<<','<<operation[index]<<','<<claimant[index]<<','<<raced;
+  auto hex_complete=[&](const void *pointer,unsigned size){completion_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)completion_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex_complete(&conserved,sizeof(conserved));hex_complete(&data.arrivals[index],sizeof(conserved));hex_complete(&slot,sizeof(slot));hex_complete(&data.slots[index],sizeof(slot));completion_states<<'\n';completion_states.flush();
   auto completed_record=data.arrivals[index];auto completed_slot=data.slots[index];
   long long replay_error=rt_set_binding(&data)->closed?-EAGAIN:-EALREADY;
-  expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),-EALREADY,"duplicate completion refuses");++occupied_refusals;
+  if(!raced)expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),-EALREADY,"duplicate completion refuses");++occupied_refusals;
   expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),replay_error,"completed operation refuses duplicate execution");++occupied_refusals;
   failures+=memcmp(&completed_record,&data.arrivals[index],sizeof(completed_record))!=0 || memcmp(&completed_slot,&data.slots[index],sizeof(completed_slot))!=0;
   operations<<trial<<','<<operation[index]<<','<<index<<','<<entry<<','<<variant<<','<<first[index]<<','<<second[index]<<','<<acceptance[index]<<','<<claimant[index]<<','<<outer_calls*2<<',';
@@ -393,7 +423,13 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifndef RT_REFERENCE_ARRIVALS
  auto activate_slot=[&](unsigned index){auto token=invoke(RT_SET_ENTER,index);if(token<=0)std::exit(9);expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"enter executable segment");return token;};
 #endif
- auto leave_slot=[&](unsigned index,ebpfos_u64 token){expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_EXECUTING,0),0,"complete executable segment");};
+ auto leave_slot=[&](unsigned index,ebpfos_u64 token){
+#ifdef RT_BOUND_COMPLETION
+  failures+=data.arrivals[index].state!=EBPFOS_ARRIVAL_DONE || data.arrivals[index].claimant!=token || data.slots[index].incarnation!=token || data.slots[index].record.holders || data.slots[index].record.code_version;
+#else
+  expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_EXECUTING,0),0,"complete executable segment");
+#endif
+ };
  auto saved=[&](unsigned variant){expect(invoke(RT_SET_SAVE),0,"retain complete published set");active_object=candidate;candidate=nullptr;active_owned=candidate_owned;active_hold=candidate_hold;active_variant=variant;for(unsigned i=0;i<2;++i)active_fds[i]=data.active_members[i].program.fd;};
  prepare(1);load(99,0,1,false);load(99,1,1,false);auto initial=(*rt_set_candidate(&data)).handle;
  expect(invoke(RT_SET_FINISH,0,0,initial),0,"seal initial entries");expect(invoke(RT_SET_SELECT),0,"typed original export");
@@ -616,6 +652,26 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   hold.stop=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.stop,1);
 #endif
   worker.join();failures+=held.after!=active_variant;
+#ifdef RT_REFERENCE_COMPLETION
+  auto input_before=data.arrivals[1];auto slot_before=data.slots[1];auto peer_before=data.slots[2];
+  auto wrong_pair=invoke(RT_SET_COMPLETION_PAIR,1,0,claimant[1],2);
+  std::ofstream pair_log("/output/completion-pairs.csv",trial?std::ios::app:std::ios::out);
+  if(!trial)pair_log<<"trial,result,first_returned,second_returned,input_before,input_after,slot_before,slot_after,peer_before,peer_after\n";
+  pair_log<<trial<<','<<wrong_pair<<','<<returned.load()<<','<<other_returned.load();
+  auto hex_pair=[&](const void *pointer,unsigned size){pair_log<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)pair_log<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex_pair(&input_before,sizeof(input_before));hex_pair(&data.arrivals[1],sizeof(input_before));hex_pair(&slot_before,sizeof(slot_before));hex_pair(&data.slots[1],sizeof(slot_before));hex_pair(&peer_before,sizeof(peer_before));hex_pair(&data.slots[2],sizeof(peer_before));pair_log<<'\n';pair_log.flush();
+  expect(wrong_pair,-ESTALE,"completion pair refuses another execution record");
+  ++completion_pair_checks;
+#ifdef RT_UNSAFE_COMPLETION
+  failures+=data.arrivals[1].state!=EBPFOS_ARRIVAL_DONE || memcmp(&slot_before,&data.slots[1],sizeof(slot_before)) || memcmp(&peer_before,&data.slots[2],sizeof(peer_before)) || !returned.load() || other_returned.load();
+  std::ofstream("/output/completion-counterexample.csv")<<"result,input_done,source_returned,peer_running,source_holder,peer_holder,failures\n"<<wrong_pair<<','<<(data.arrivals[1].state==EBPFOS_ARRIVAL_DONE)<<','<<returned.load()<<','<<!other_returned.load()<<','<<data.slots[1].record.holders<<','<<data.slots[2].record.holders<<','<<failures<<'\n';
+  if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));hold.cpu_stop[operation[2]>>32]=1;
+  if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.cpu_stop[operation[2]>>32],1);
+  other_worker.join();if(failures)std::exit(19);std::exit(12);
+#else
+  failures+=memcmp(&input_before,&data.arrivals[1],sizeof(input_before)) || memcmp(&slot_before,&data.slots[1],sizeof(slot_before)) || memcmp(&peer_before,&data.slots[2],sizeof(peer_before));
+#endif
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   complete_operation(trial,1,held_entry,active_variant,held);leave_slot(1,segment);
 #else
@@ -939,6 +995,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_TICKETS
  std::ofstream("/output/slot-verdict.csv")<<"pairs,refusals,accepted,completed,source_calls,failures\n"<<ticket_pairs<<','<<ticket_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_ARRIVALS
+ std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);
 #ifdef RT_REFERENCE_HANDOVER

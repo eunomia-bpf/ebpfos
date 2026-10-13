@@ -86,6 +86,18 @@ retain the rejection, source change and complete result. No verifier rule or
 budget changes; keeping source values outside callback-exposed storage preserves
 the checked relation without assuming a callback cannot write its context.
 
+## Checked slot pointer across a mutating call, 2026-10-13
+
+The first [bound-completion diagnostic](../../experiments/rt-component-runtime/bound-completion-analysis.md)
+checks a request slot selector, completes the input and then reloads that
+selector for execution release. The compiled manager rejects at 1,673 processed
+instructions: `R2 unbounded memory access`, invalid `ebpfos_execution_change`
+arguments. The native counterexample executes, but the compiled source entry
+does not. Taking the checked slot pointer before the call preserves the actual
+bounded address; the second attempt admits and executes in both guests.
+No source mask, argument substitute or verifier change is added. The earlier
+check alone cannot justify a different load after a call.
+
 ## Related lessons
 
 [regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [caller and PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).

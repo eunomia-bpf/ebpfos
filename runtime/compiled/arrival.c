@@ -11,6 +11,22 @@ long long ebpfos_arrival_accept(struct ebpfos_execution_inventory *inventory,
  long long result=accept_record(record,operation,first,second,generation);
  release(inventory,generation);return result;
 }
+int ebpfos_arrival_complete_bound(struct ebpfos_execution_inventory *inventory,
+ struct ebpfos_execution_slot *slot,struct ebpfos_arrival_record *record,ebpfos_u64 claimant)
+{
+ if(!inventory || !slot || !record || !claimant)return -EINVAL;
+ ebpfos_u64 generation;int error=claim(inventory,&generation);if(error)return error;
+ if(record->claimant!=claimant || slot->incarnation!=claimant)error=-ESTALE;
+ else if(record->state==EBPFOS_ARRIVAL_DONE)
+  error=(!slot->record.holders && !slot->record.code_version)?-EALREADY:-ESTALE;
+ else if(record->state!=EBPFOS_ARRIVAL_CLAIMED)error=-ESTALE;
+ else if(slot->record.holders!=EBPFOS_EXECUTING)error=-EBUSY;
+ else if(!slot->record.code_version || slot->record.kind<EBPFOS_CPU_SEGMENT || slot->record.kind>EBPFOS_DEVICE_SEGMENT)error=-EINVAL;
+ else{
+  record->state=EBPFOS_ARRIVAL_DONE;slot->record.holders=0;slot->record.code_version=0;
+ }
+ release(inventory,generation);return error;
+}
 long long ebpfos_arrival_claim(struct ebpfos_execution_inventory *inventory,
  struct ebpfos_arrival_record *record, ebpfos_u64 acceptance)
 {

@@ -438,6 +438,17 @@ Public layouts remain fixed. Inventory lifetime and membership must stay stable;
 old local-counter reservations must finish before adopting the new protocol.
 General holder discovery and live BusyBox entry binding remain open.
 
+[Bound input and execution completion/CSVs](../experiments/rt-component-runtime/bound-completion-analysis.md)
+replace the allocator entry's separate input completion and execution release
+with product C `ebpfos_arrival_complete_bound`. Both tickets and states are
+checked under one writer before either record changes. Wrong-slot and pending
+finishes refuse unchanged; matching duplicate completion returns already-done.
+Both KVM guests finish 168 inputs/336 original calls with eight concurrent
+single-success finish pairs, and fresh actual manager replacement passes.
+The caller retains the actual terminal result and retries only completion.
+Public layouts remain fixed; general source-return discovery and live BusyBox
+entry binding remain open.
+
 [Runtime handover over CPU-local allocator records/CSVs](../experiments/rt-component-runtime/percpu-runtime-analysis.md)
 combine actual manager replacement with two retained source pointers and the
 four-record layout epoch. Four saved manager continuations complete successful
