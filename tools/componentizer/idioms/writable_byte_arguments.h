@@ -212,6 +212,74 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
   return byteMemoryExtent(argument,source,completeView);
 }
 inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DIType *source) {
-  return byteMemoryExtent(argument,source,false,true);
+  using namespace llvm;
+  uint64_t extent=byteMemoryExtent(argument,source,false,true);
+  if(extent)return extent;
+  // An instruction's bounded footprint is a minimum caller requirement,
+  // independently of other uses of this address. It is not a proof that the
+  // source object has these bytes. Keep optional and const scalar buffers:
+  // NULL branches and qualifications survive in the physical description,
+  // and every non-NULL caller must supply the required existing span. Other
+  // accesses/calls still undergo their own verifier checks. Never turn a
+  // nominal record, pointer slot or annotated address into byte storage.
+  auto strip=[](DIType *type) {
+    SmallPtrSet<DIType *,8> seen;
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      if(!seen.insert(type).second || !derived->getAnnotations().empty())return (DIType *)nullptr;
+      auto tag=derived->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=derived->getBaseType();
+    }
+    return type;
+  };
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+      argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+      argument.hasPreallocatedAttr() || !pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
+      pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
+  auto *basic=dyn_cast_or_null<DIBasicType>(strip(pointer->getBaseType()));
+  if(pointer->getBaseType() && (!basic || !basic->getSizeInBits() ||
+      basic->getSizeInBits()%8 || basic->getSizeInBits()>64 ||
+      (basic->getEncoding()!=dwarf::DW_ATE_signed && basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
+       basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char)))return 0;
+  extent=basic ? basic->getSizeInBits()/8 : 0;
+  bool instructionRead=false;
+  // Late scalar rewrites can leave dead arms in the IR until code generation.
+  // Do not impose their footprints on callers. Follow only literal branch
+  // decisions; parameter values and source NULL checks remain unknown here.
+  SmallPtrSet<BasicBlock *,32> reachable;
+  SmallVector<BasicBlock *,16> pending{&argument.getParent()->getEntryBlock()};
+  while(!pending.empty()) {
+    auto *block=pending.pop_back_val();if(!reachable.insert(block).second)continue;
+    auto *terminator=block->getTerminator();
+    if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional()) {
+      if(auto *condition=dyn_cast<ConstantInt>(branch->getCondition())) {
+        pending.push_back(branch->getSuccessor(condition->isZero() ? 1:0));continue;
+      }
+    }
+    if(auto *selection=dyn_cast<SwitchInst>(terminator)) {
+      if(auto *condition=dyn_cast<ConstantInt>(selection->getCondition())) {
+        pending.push_back(selection->findCaseValue(condition)->getCaseSuccessor());continue;
+      }
+    }
+    for(auto *next:successors(block))pending.push_back(next);
+  }
+  for(Instruction &instruction:instructions(*argument.getParent())) {
+    if(!reachable.contains(instruction.getParent()))continue;
+    auto *call=dyn_cast<CallBase>(&instruction);if(!call)continue;
+    for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use);memory && !memory->writes) {
+      // Constant offsets are sufficient for this minimum requirement. An
+      // unknown/negative offset supplies no new bound and is checked normally.
+      int64_t offset=0;
+      if(GetPointerBaseWithConstantOffset(use.get(),offset,layout)!=&argument || offset<0 ||
+          uint64_t(offset)>UINT32_MAX-memory->bytes)continue;
+      extent=std::max(extent,uint64_t(offset)+memory->bytes);
+      instructionRead=true;
+    }
+  }
+  return instructionRead ? extent : 0;
 }
 } // namespace ebpfos

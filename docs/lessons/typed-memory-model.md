@@ -539,3 +539,17 @@ nullable and literal NULL never becomes non-null. All44 field controls stay
 effectively nullable; the66-instruction global fixture matches2048 separate
 native records. A new BusyBox-traced argument fact belongs to an already
 admitted body, so it cannot be counted as a new admission.
+
+The [optional instruction-buffer repair/CSV](../../experiments/v-verifier/OPTIONAL-INSTRUCTION-BUFFERS-20261013.md)
+finds a qualified, NULL-sensitive input left at one byte despite an existing
+eight-byte protected load. A decoded scalar footprint supplies a minimum
+caller-checked span independently of address observations; it never proves
+allocation or non-nullness. Retain the original pointee size, qualifications,
+annotations and NULL branches. Literal dead IR arms first inflated the console
+requirements to24/40 bytes; following constant branches yields16/32 without
+source assumptions. The old measurement entry still allocated one byte before
+lowering: prepare the real bodies before constructing its checked arguments.
+Console's own body admits, but its real strcmp callee then rejects a loop at341.
+All27 reader controls preserve these distinctions;2,048 separate-native pairs
+cover NULL and actual reads. Body success is separate from full-load/closure
+success. Raw: `results/v-console-regression-20261013/`.

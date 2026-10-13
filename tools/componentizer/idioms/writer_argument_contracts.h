@@ -17,7 +17,8 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       !scope || !scope->getType())return 0;
   auto signature=scope->getType()->getTypeArray();
   if(signature.size()!=function.arg_size()+1)return 0;
-  SmallVector<std::pair<unsigned,uint64_t>,4> writers;
+  struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;};
+  SmallVector<Requirement,4> writers;
   for(Argument &argument:function.args()) {
     auto *source=scalarArgumentSource(argument);
     auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
@@ -27,7 +28,6 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
         writableEnclosingRecordExtent(argument,source);
     if(!extent && !instructionReaders)extent=writableByteExtent(argument,source,includeLocal);
     if(instructionReaders) {
-      if(!requiresIncomingMemoryObject(argument,extent))continue;
       auto existing=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.instruction.reader.extent");
       if(existing.isStringAttribute() && existing.getValueAsString()==std::to_string(extent))continue;
       // Original declaration roles/qualifiers are independent obligations.
@@ -44,7 +44,8 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       }
       if(annotated)continue;
     }
-    if(extent)writers.push_back({argument.getArgNo()+1,extent});
+    if(extent)writers.push_back({argument.getArgNo()+1,extent,
+        !instructionReaders || requiresIncomingMemoryObject(argument,extent),source});
   }
   if(writers.empty())return 0;
   auto &context=function.getContext();
@@ -57,11 +58,23 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   for(Metadata *type:signature)physical.push_back(type);
   auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
   DenseMap<unsigned,DIType *> replacements;
-  for(auto [index,extent]:writers) {
-    auto *storage=debug.createArrayType(extent*8,8,byte,
+  DenseMap<unsigned,bool> nonnull;
+  for(auto [index,extent,required,source]:writers) {
+    DIType *storage=debug.createArrayType(extent*8,8,byte,
         debug.getOrCreateArray({debug.getOrCreateSubrange(0,extent)}));
+    if(instructionReaders) {
+      auto *pointer=cast<DIDerivedType>(mutableStorageType(source));
+      SmallVector<unsigned,4> qualifiers;
+      for(auto *type=pointer->getBaseType();auto *derived=dyn_cast_or_null<DIDerivedType>(type);) {
+        auto tag=derived->getTag();
+        if(tag==dwarf::DW_TAG_const_type || tag==dwarf::DW_TAG_volatile_type ||
+            tag==dwarf::DW_TAG_restrict_type)qualifiers.push_back(tag);
+        type=derived->getBaseType();
+      }
+      for(unsigned tag:llvm::reverse(qualifiers))storage=debug.createQualifiedType(tag,storage);
+    }
     auto *pointer=debug.createPointerType(storage,function.getParent()->getDataLayout().getPointerSizeInBits(0));
-    replacements[index]=pointer;physical[index]=pointer;
+    replacements[index]=pointer;physical[index]=pointer;nonnull[index]=required;
   }
   DenseMap<DILocalVariable *,DILocalVariable *> variables;
   auto remap=[&](DILocalVariable *variable) {
@@ -69,8 +82,9 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
     if(variable->getScope()!=scope || type==replacements.end())return variable;
     auto [found,inserted]=variables.try_emplace(variable,nullptr);
     if(inserted) {
-      SmallVector<Metadata *,2> tags{MDTuple::get(context,{
-          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")})};
+      SmallVector<Metadata *,2> tags;
+      if(nonnull[variable->getArg()])tags.push_back(MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")}));
       // Existing scalar KOperation proof prototypes check both read and
       // write access. Keep that complete memory requirement at callers even
       // when the decoded source instruction itself only reads these bytes.
@@ -90,7 +104,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
       scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
   scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
-  if(instructionReaders)for(auto [index,extent]:writers)
+  if(instructionReaders)for(auto [index,extent,required,source]:writers)
     function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
   return writers.size();
 }

@@ -582,3 +582,14 @@ tree repair the diagnostic. The completed old compiler control returns 1
 because its static target dictionary is absent; candidate controls pass. These
 are separate build and behavioral failures, retained in
 `results/sc-static-target-references-20261013/`, with no KVM result.
+
+The [optional instruction-buffer repair/CSV](../../experiments/v-verifier/OPTIONAL-INSTRUCTION-BUFFERS-20261013.md)
+loses WK's temporary `184705Z` compiler directory between its initial scoped
+check and candidate construction. The missing loop-counts plugin stops before
+compilation/KVM. Restore the exact other plugins from the already-retained
+`results/v-read-before-loop-20261013/compiler-artifacts.tar.gz`, retaining the
+owned candidate driver/type plugin and existing canonical inputs in place.
+The completed baseline/candidate receipts and actual restored artifacts are
+compressed in `results/v-console-regression-20261013/`; final measured ELFs
+match rebuilt outputs. This repairs a tool lifetime failure, not a verifier
+rejection, and does not require another whole-image build.

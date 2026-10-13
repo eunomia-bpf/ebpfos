@@ -2,6 +2,8 @@
 typedef unsigned long word;
 #ifdef KOP_REQUIRED_BYTE_READER
 typedef unsigned char input_element;
+#elif defined(KOP_OPTIONAL_BYTE_READER)
+typedef const unsigned char input_element;
 #else
 typedef const word input_element;
 #endif
@@ -28,7 +30,11 @@ __attribute__((noinline)) word koperation_read_control(word first, word second)
     return koperation_scalar_read((input_element *)short_input) ^ first ^ second;
 #else
     word words[2] = {first * 0x9e3779b97f4a7c15UL, second};
+#ifdef KOP_OPTIONAL_BYTE_READER
+    return koperation_scalar_read(second & 3 ? (input_element *)(words + (second & 1)) : 0) ^ first;
+#else
     return koperation_scalar_read((input_element *)(words + (second & 1))) ^ first;
+#endif
 #endif
 }
 #if defined(KOP_READER_NULL_INPUT) || defined(KOP_READER_SHORT_INPUT)
