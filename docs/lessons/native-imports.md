@@ -4,6 +4,15 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [refreshed SC ranking/CSV](../../experiments/sc-static-calls/TARGET-BARRIERS-20261013.md)
+initially labels 22 declaration-only native inventory rows as indirect calls
+because their source names also occur in the earlier discovery report. The
+structured inventory distinguishes these code-value obligations from actual
+callback calls. Correcting only that label preserves every candidate, target,
+failure and reach count; no native declaration acquires a compiled body or
+admission credit. Such references remain blockers even when marked direct
+native calls to the same symbol are satisfied.
+
 SC's [assembly import preservation/CSV](../../experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md)
 reproduces the inventory conflict from WK's actual imported `nop_func`
 declaration and original ELF bytes. The assembly lifter recreated a body in

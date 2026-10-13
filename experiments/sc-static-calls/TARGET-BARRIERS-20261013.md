@@ -2,31 +2,19 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---:|---|
-| Rank every SC dependency barrier from completed WK `025513` | 0; saved headline 3,202 admitted / 2,876 closed of 20,965 | Ten leading counts agree with independent reverse traversal; no compilation or KVM |
+| Rank completed WK `084455`; distinguish native code values using its inventory | 0; saved headline 3,185 admitted / 2,924 closed of 20,965 | All 2,301 reach rows unchanged by classification; 22 native rows correctly distinguished; ten reverse-traversal checks; no KVM |
 
-| Priority caller | BusyBox roots | Frozen CORE roots | Image roots | WK compiled blockers |
-|---|---:|---:|---:|---:|
-| `__vfs_getxattr` | 845 | 1579 | 14953 | 13378 |
-| `__wake_up_common` | 844 | 1580 | 14954 | 13379 |
-| `__ns_ref_active_get` | 844 | 1579 | 14954 | 13379 |
-| `__ns_ref_active_put` | 844 | 1579 | 14954 | 13379 |
-| `__d_lookup_rcu_op_compare` | 844 | 1579 | 14952 | 13377 |
+| Priority call | Kind | BusyBox roots | CORE roots | Image roots | WK compiled blockers |
+|---|---|---:|---:|---:|---:|
+| `__vfs_getxattr` | indirect | 840 | 1579 | 14938 | 13361 |
+| `__wake_up_common` | indirect | 839 | 1580 | 14939 | 13362 |
+| `__follow_mount_rcu` | indirect | 839 | 1579 | 14936 | 13359 |
+| `d_same_name` | indirect | 839 | 1579 | 14936 | 13359 |
+| `__sort_r` | indirect | 838 | 1579 | 14948 | 13370 |
+| `fwnode_property_read_int_array` | indirect | 838 | 1579 | 14946 | 13368 |
+| `dr_node_release` | indirect | 838 | 1579 | 14937 | 13370 |
+| `__ebpfos_bound_amd_pmu_branch_add` | static | 838 | 1579 | 14935 | 13359 |
 
-| Static binding `__SCK__amd_pmu_branch_add` | 843 | 1579 | 14950 | 13376 |
+[All ranked barriers](target-barriers-20261013.csv): 1,951 indirect, 328 static and 22 native code-value obligations. Counts overlap. Native direct-call credit does not materialize a stored function value. Xattr and wait callbacks lead; unattributed writes remain their common blocker. CORE uses the fixed 1,928 image members; BusyBox uses 1,012 recorded paths. Compilation and current source checkpoints supply no original admission gain.
 
-[All 2,320 ranked barriers](target-barriers-20261013.csv), including 1,991 indirect and 329 static
-binding barriers, known targets and open producer reasons. Counts overlap; image/CORE reach includes
-uncompiled originals, while WK counts compiled callers including auxiliaries.
-Native-import edges use WK’s existing graph rules. Largest ops/callback
-clusters precede the earlier firmware/devres/sort hubs. Unattributed writes
-remain the common blocker; no initial-only target set is published.
-
-Raw readback: `results/sc-target-barriers-20261013/` (compressed), reading
-`results/wk-20261013T025513Z/` without copying canonical inputs.
-[Reader](../../tools/componentizer/indirect_calls/barrier_report.py).
-WK `081005` stops in discovery; [cache repair](EFFECT-CACHE-20261013.md)
-awaits the next containing full run. BusyBox execution remains untested.
-
-WK `084455` has completed binding preparation: 23,180 unattributed writes,
-3,539 unresolved calls; both leading fields remain open. This is a combined
-preparation delta, with no new admission result. [Prepared counts](target-barriers-preparation-20261013.csv).
+Raw readback: `results/sc-helper-graph-regressions-20261013/`, reading completed `084455` reports in place. [Reader](../../tools/componentizer/indirect_calls/barrier_report.py); [regression checks](HELPER-GRAPH-REGRESSIONS-20261013.md). Prior `025513` ranking/evidence remains at `results/sc-target-barriers-20261013/`; earlier preparation counts at [CSV](target-barriers-preparation-20261013.csv). No full compiler round or guest is launched.

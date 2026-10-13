@@ -296,3 +296,14 @@ controls and 54 paired graph checks pass. The earlier fixture runner guessed
 a shared-library suffix for an executable and failed before testing; its raw
 setup receipt remains in `results/sc-helper-graph-20261013/`. No new KVM or
 original admission follows from these host results.
+
+The [three-loss readback/CSV](../../experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md)
+identifies that same misclassification in two real functions in WK `084455`:
+it opens all three SC-owned lost callers' otherwise closed source graphs and
+forces standalone loads with unresolved externs. On identical extracted inputs,
+the frozen old/current readers count one/zero indirect calls; their callee,
+native-call and assembly columns agree. The queued repair is already present
+in `140427` preparation. IRQ affinity's source graph closes; the two APIC
+callers instead reach the still-open delay binding. All three emit, but their
+admission recovery remains pending. Do not assign rejected callee verdicts as
+the cause when those same callees already rejected before the caller loss.

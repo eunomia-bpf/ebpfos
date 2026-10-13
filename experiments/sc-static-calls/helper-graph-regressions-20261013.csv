@@ -1,0 +1,39 @@
+scope,cohort,function,indirect,members,compiled,own_body,detail
+source graph,025513,__irq_msi_compose_msg,0,21,True,admitted,
+source graph,025513,irq_affinity_setup,0,7,True,admitted,
+source graph,025513,x86_vector_select,0,31,True,admitted,
+source graph,084455,__irq_msi_compose_msg,1,21,True,not_checked,default_send_IPI_mask_allbutself_phys
+source graph,084455,irq_affinity_setup,1,7,True,not_checked,irq_affinity_setup
+source graph,084455,x86_vector_select,1,31,True,not_checked,default_send_IPI_mask_allbutself_phys
+source graph,084455 with only matched helper counts repaired,__irq_msi_compose_msg,0,21,,,
+source graph,084455 with only matched helper counts repaired,irq_affinity_setup,0,7,,,
+source graph,084455 with only matched helper counts repaired,x86_vector_select,0,31,,,
+source graph,140427 preparation checkpoint,__irq_msi_compose_msg,1,23,True,pending,__const_udelay
+source graph,140427 preparation checkpoint,irq_affinity_setup,0,6,True,pending,
+source graph,140427 preparation checkpoint,x86_vector_select,1,32,True,pending,__const_udelay
+identical source reader comparison,before,default_send_IPI_mask_allbutself_phys,1,,,,"{""assembly"": ""2"", ""callees"": ""__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"", ""native_callees"": ""native_irq_disable,native_irq_enable"", ""reader_sha256"": ""64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b"", ""source_sha256"": ""90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5""}"
+identical source reader comparison,after,default_send_IPI_mask_allbutself_phys,0,,,,"{""assembly"": ""2"", ""callees"": ""__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"", ""native_callees"": ""native_irq_disable,native_irq_enable"", ""reader_sha256"": ""71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866"", ""source_sha256"": ""90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5""}"
+identical source reader comparison,before,irq_affinity_setup,1,,,,"{""assembly"": ""1"", ""callees"": ""bitmap_parselist"", ""native_callees"": """", ""reader_sha256"": ""64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b"", ""source_sha256"": ""f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a""}"
+identical source reader comparison,after,irq_affinity_setup,0,,,,"{""assembly"": ""1"", ""callees"": ""bitmap_parselist"", ""native_callees"": """", ""reader_sha256"": ""71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866"", ""source_sha256"": ""f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a""}"
+classification only,084455,special_mapping_close,,14937,,,native function value; CORE=1579; BusyBox=839
+classification only,084455,special_mapping_fault,,14937,,,native function value; CORE=1579; BusyBox=839
+classification only,084455,special_mapping_mremap,,14937,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,default_idle,,14936,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,mwait_idle,,14936,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_eoi,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_icr_read,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_icr_write,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_native_eoi,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_read,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI_all,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI_allbutself,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI_mask,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI_mask_allbutself,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_send_IPI_self,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_wait_icr_idle,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,__SCT__apic_call_write,,14935,,,native function value; CORE=1579; BusyBox=838
+classification only,084455,write_ibpb,,4,,,native function value; CORE=0; BusyBox=1
+classification only,084455,ktime_get_real_ts64,,3,,,native function value; CORE=1; BusyBox=0
+classification only,084455,clear_bhb_loop,,17,,,native function value; CORE=0; BusyBox=0
+classification only,084455,nop_func,,9,,,native function value; CORE=0; BusyBox=0

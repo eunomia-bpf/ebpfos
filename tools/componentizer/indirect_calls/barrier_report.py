@@ -65,13 +65,18 @@ def rank(run, core, trace, output):
     ranked = []
     for name, row in candidates.items():
         binding = static_names.get(name)
+        # A native inventory row has no compiled body. An ordinary source
+        # reference to its code value remains an obligation even when marked
+        # direct native calls are satisfied; it is not an open callback call.
+        native_value = bool(graph.get(name, {}).get('native_entry'))
         source_targets = set(targets[name])
         source_unknown = set(reasons[name])
         if binding:
             source_targets.update(binding['targets'])
             source_unknown.update(binding['unknown'])
         ranked.append(dict(function=name,
-            kind='static' if binding else 'indirect' if name in reasons else 'other SC dependency',
+            kind='native function value' if native_value else
+                 'static' if binding else 'indirect' if name in reasons else 'other SC dependency',
             binding_key=binding['key'] if binding else '',
             busybox=counts['busybox'][name], core=counts['core'][name],
             image=counts['image'][name], compiled_original=counts['compiled_original'][name],
