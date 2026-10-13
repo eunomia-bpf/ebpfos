@@ -432,6 +432,9 @@ int main(int argc,char **argv)
  observe_storage(0,"initial_storage");
 #endif
 #ifdef RT_REGISTERED_STORAGE
+#ifdef RT_STORAGE_ROTATION
+#include "storage_rotation.h"
+#endif
 #include "registered_storage.h"
 #endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
@@ -1022,6 +1025,9 @@ int main(int argc,char **argv)
  failures+=memcmp(&ended_record,&data.arrivals[0],sizeof(ended_record))!=0 || memcmp(&ended_slot,&data.slots[0],sizeof(ended_slot))!=0;
  observe_data_scan(8,"destroyed_object_refuses_input");
  std::ofstream("/output/data-verdict.csv")<<"pending_refusals,stale_scans,stale_handles,ended_input_refusals,failures\n"<<pending_data_refusals<<','<<stale_data_scans<<','<<stale_data_handles<<','<<ended_input_refusals<<','<<failures<<'\n';
+#endif
+#ifdef RT_STORAGE_ROTATION
+ std::ofstream("/output/storage-rotation-verdict.csv")<<"absent_rotations,acquisition_refusals,close_failures,stale_refusals,source_calls,failures\n"<<absent_rotations<<','<<rotation_acquire_failures<<','<<rotation_close_failures<<','<<rotation_stale<<','<<calls<<','<<failures<<'\n';
 #endif
  std::ofstream("/output/storage-verdict.csv")<<"reactivations,storage_acquisitions,storage_releases,stale_storage_refusals,storage_fd_reuse,unowned_map_losses,failures\n"<<reactivations<<','<<storage_acquisitions<<','<<storage_releases<<','<<stale_storage<<','<<storage_fd_reuse<<','<<unowned_losses<<','<<failures<<'\n';
 #endif

@@ -61,3 +61,14 @@ int ebpfos_storage_remove(struct ebpfos_execution_inventory *inventory,struct eb
  if(!error)error=ebpfos_storage_release(storage,expected);
  release(inventory,generation);return error;
 }
+int ebpfos_storage_rotate(struct ebpfos_execution_inventory *inventory,struct ebpfos_storage_owner *owner,
+ struct ebpfos_storage_reference *storage,struct ebpfos_storage_reference *replacement,ebpfos_u64 expected)
+{
+ if(!inventory || !owner || !storage || !replacement || storage==replacement)return -EINVAL;
+ ebpfos_u64 generation;int error=claim(inventory,&generation);if(error)return error;
+ if(!expected || storage->handle!=expected)error=-ESTALE;
+ else error=ebpfos_storage_acquire(owner,replacement,storage->map_id);
+ if(!error)error=ebpfos_storage_release(storage,expected);
+ if(!error){*storage=*replacement;replacement->handle=0;replacement->fd=0;replacement->map_id=0;}
+ release(inventory,generation);return error;
+}

@@ -1139,3 +1139,18 @@ python3 experiments/rt-component-runtime/run_load.py --registered-storage --libb
 python3 experiments/rt-component-runtime/run_load.py --registered-direct --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-STORAGE-LAYOUT
 python3 experiments/rt-component-runtime/extract_registered_storage.py --run results/RT-REGISTERED-STORAGE --regression results/RT-STORAGE-LAYOUT --attempt results/rt-registered-storage-20261013-01
 ```
+
+## Rotate the sole owned-data reference while code is absent
+
+[Analysis and CSVs](storage-rotation-analysis.md): product C acquires a new map
+descriptor before closing the old one, then publishes its fresh ownership handle
+under the input/data writer. Failed old close retains an explicit owned spare
+for cleanup; no error return loses an acquired descriptor. Separate native/eBPF
+KVM passes eight absent-code rotations with waiting input and complete accounting
+bytes preserved, sixteen acquisition/capacity refusals, eight close-failure
+cleanups and forty stale commands. All 145 accepted inputs complete once through
+338 original Linux calls; 128 requests come from BusyBox. Allocator regression
+passes both generated layout directions and rollback, with sixteen unchanged
+lifecycle streams. Fifty-one full-stream comparisons pass. Actual manager work
+is 7,710, regression 11,668, with unchanged limits. Rotation medians are
+1.455/2.865 us native/compiled; no live BusyBox replacement is claimed.

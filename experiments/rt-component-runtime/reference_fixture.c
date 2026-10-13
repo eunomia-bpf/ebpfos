@@ -100,6 +100,21 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
  case RT_REF_STORAGE_ACQUIRE:result=ebpfos_storage_acquire(&data->storage_owner,&data->storage,request->from);break;
  case RT_REF_STORAGE_RELEASE:result=ebpfos_storage_release(&data->storage,request->expected);break;
 #if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
+#ifdef RT_STORAGE_ROTATION
+ case RT_REF_STORAGE_ROTATE:result=ebpfos_storage_rotate(rt_reference_inventory(data),&data->storage_owner,&data->storage,&data->storage_replacement,request->expected);break;
+ /* Deliberate syscall/capacity failures on private copies. The actual current
+  * owner/reference stays intact; a newly acquired spare remains visible. */
+ case RT_REF_ROTATE_MISSING:case RT_REF_ROTATE_CAPACITY:case RT_REF_ROTATE_CLOSE_FAILURE:{
+  struct ebpfos_storage_reference old=data->storage;
+  struct ebpfos_storage_owner owner=data->storage_owner;
+  if(request->operation==RT_REF_ROTATE_MISSING)old.map_id=~0U;
+  if(request->operation==RT_REF_ROTATE_CLOSE_FAILURE)old.fd=~0U;
+  if(request->operation==RT_REF_ROTATE_CAPACITY)owner.next_handle=~0ULL;
+  result=ebpfos_storage_rotate(rt_reference_inventory(data),
+   request->operation==RT_REF_ROTATE_CAPACITY?&owner:&data->storage_owner,&old,&data->storage_replacement,request->expected);break;
+ }
+ case RT_REF_ROTATE_DISCARD:result=ebpfos_storage_release(&data->storage_replacement,request->expected);break;
+#endif
  case RT_REF_DATA_SCAN:{
   long long generation=ebpfos_execution_snapshot(rt_reference_inventory(data));
   if(generation<0){result=generation;break;}

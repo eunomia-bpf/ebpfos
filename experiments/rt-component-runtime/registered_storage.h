@@ -29,6 +29,9 @@ auto accept_without_code=[&](unsigned trial){
  failures+=data.data_scan.executions.blockers || data.data_scan.pending!=1 || !data.data_scan.finished;
  expect(invoke(RT_REF_DATA_REMOVE,0,reference.handle),-16,"waiting input keeps object alive after all code closes");++registered_storage_pending;
  failures+=memcmp(&waiting,&data.arrivals[0],sizeof(waiting)) || memcmp(&reference,&data.storage,sizeof(reference));registered_storage_record(trial,"waiting_input_blocks_data_destruction",-16);
+#ifdef RT_STORAGE_ROTATION
+ rotate_absent_storage(trial);
+#endif
 };
 auto preserve_absent_input=[&](unsigned trial,const char *event){
  failures+=data.arrivals[0].acceptance!=absent_acceptance || data.arrivals[0].operation!=30000+trial || data.arrivals[0].arguments.first!=2 || data.arrivals[0].arguments.second!=trial+3 || data.arrivals[0].claimant || data.arrivals[0].state!=EBPFOS_ARRIVAL_WAITING || data.slots[0].record.holders;

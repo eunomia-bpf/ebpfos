@@ -1,0 +1,52 @@
+run,stream,rows,comparison,verdict
+rt-storage-rotation-20261013-01,verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,cases.csv,169,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,policy.csv,73,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,inflight.csv,24,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,effects.csv,66,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,effect-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered.csv,103,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered-inputs.csv,127,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered-input-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,held-state.csv,32,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,ordinary-registered.csv,128,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,ordinary-registered-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,storage.csv,51,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,storage-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered-storage.csv,87,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,registered-storage-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,storage-rotation.csv,104,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-20261013-01,storage-rotation-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,cases.csv,146,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,policy.csv,57,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,inflight.csv,24,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,effects.csv,42,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,effect-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered.csv,103,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered-inputs.csv,143,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered-input-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,migrations.csv,36,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,migration-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered-handoff.csv,33,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,registered-handoff-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,retention.csv,96,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,retention-verdict.csv,1,complete unprojected separate native/eBPF stream,pass
+rt-storage-rotation-layout-20261013-01,verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,cases.csv,146,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,policy.csv,57,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,inflight.csv,24,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,effects.csv,42,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,effect-verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered.csv,103,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered-verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered-inputs.csv,143,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered-input-verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,migrations.csv,36,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,migration-verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered-handoff.csv,33,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,registered-handoff-verdict.csv,1,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,retention.csv,96,unchanged preceding allocator control,pass
+rt-storage-rotation-layout-20261013-01,retention-verdict.csv,1,unchanged preceding allocator control,pass

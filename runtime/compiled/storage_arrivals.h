@@ -29,4 +29,14 @@ int ebpfos_storage_scan_finish(struct ebpfos_storage_scan *,ebpfos_u64 generatio
  * the owner's obligation; an ID or these records cannot discover it. */
 int ebpfos_storage_remove(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
  const struct ebpfos_storage_scan *,struct ebpfos_storage_reference *,ebpfos_u64 expected_handle);
+/* Rotate the owner's descriptor without ending the associated object lifetime.
+ * Acquire an independently owned replacement before closing the old descriptor;
+ * publish its fresh handle under the acceptance/removal writer. The serialized
+ * owner supplies an empty, distinct replacement record. Acquisition failure
+ * leaves both references unchanged. If the old close fails, the old reference
+ * stays current and the replacement stays owned for explicit release/retry.
+ * Success transfers the replacement into storage and clears the spare record.
+ * This preserves a reference even when no component program holds the object. */
+int ebpfos_storage_rotate(struct ebpfos_execution_inventory *,struct ebpfos_storage_owner *,
+ struct ebpfos_storage_reference *,struct ebpfos_storage_reference *replacement,ebpfos_u64 expected_handle);
 #endif
