@@ -912,7 +912,8 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
   return true;
 }
 
-// Read-only kernel object arguments use existing untrusted BTF contracts.
+// Read-only kernel object arguments use existing untrusted BTF contracts,
+// including functions that write through other arguments or global storage.
 // Writers still need typed caller producers before their contract can change.
 // These tags do not establish field non-nullness, ownership or live phase.
 static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
@@ -928,9 +929,9 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
     // Ordinary BPF globals still return scalar registers. Pointer exports and
     // pointer-producing calls need their own verified producer contracts.
     auto *result=function.getReturnType();
-    if (function.isDeclaration() || function.hasLocalLinkage() || !function.onlyReadsMemory() || !scope ||
+    if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
         !(result->isVoidTy() || (result->isIntegerTy() && result->getIntegerBitWidth()<=64)) ||
-        !scope->getType() || !matches(types,function,proto))continue;
+        !scope->getType() || (proto && !matches(types,function,proto)))continue;
     if (any_of(instructions(function),[](Instruction &value) {
           return isa<CallBase>(value) && value.getType()->isPointerTy();
         }))continue;
@@ -952,7 +953,12 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
             return isa<DbgInfoIntrinsic>(user);
           })) {retained.push_back(node);continue;}
       auto *source=dyn_cast_or_null<DIType>(signature[index]);
-      unsigned id=types.image.strip(btf_params(proto)[index-1].type,false);
+      // A new compiled interface may have no native function of that name.
+      // Its exact retained parameter and complete source object layout still
+      // bind the existing kernel BTF type; the full read-use walk below must
+      // close before any tag is added. Never override a mismatched prototype.
+      unsigned id=types.image.strip(proto ? btf_params(proto)[index-1].type :
+          types.fromDebug(source),false);
       auto *pointer=types.image.type(id);
       unsigned target=pointer && btf_is_ptr(pointer) ? types.image.strip(pointer->type,false) : 0;
       auto *record=types.image.type(target);

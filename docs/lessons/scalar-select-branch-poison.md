@@ -22,6 +22,13 @@ Keeping selections preserves their existing IR semantics but retains the measure
 
 ## Notice it early
 
+The [October 13 typed-reader control/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
+first selects a stack pointer or NULL. LLVM 18 emits a negated Boolean mask
+ANDed with the pointer; KVM rejects at 27 processed instructions with
+`R7 bitwise operator &= on pointer prohibited`. That backend stop is separate
+from argument typing. The fixed-topology control isolates typed reads; the
+failed object and serial remain in its compressed raw, with no BPF execution.
+
 The [SC caller-path control/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
 keeps a frozen selector unconstrained while checking private input/edge
 correlations. Its initial C++ control build fails because LLVM 18's

@@ -2,6 +2,12 @@
 
 A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
 
+The [read-only object follow-up/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
+changes eight arguments in WK's scalar-failure cluster. Its shared control gains
+an actual typed BTF view, but the older outlined-reader ABI also passes 64 native
+cases. The 2,048 candidate matches establish compatibility; original admission
+still requires WK's containing verdicts, including any later barriers.
+
 V's [October 13 required-memory control/CSV](../../experiments/v-verifier/REQUIRED-MEMORY-20261013.md)
 initially matched 2,048 pairs through an older fault-safe byte-reader ABI, with
 no new contract. Retaining a mixed record view exercises the actual requirement:

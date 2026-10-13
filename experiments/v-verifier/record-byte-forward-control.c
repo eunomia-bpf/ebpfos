@@ -1,5 +1,11 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
+struct list_head { struct list_head *next,*prev; };
+__attribute__((noinline)) word read_link_with_output(struct list_head *head,word *output) {
+ if(!head || !head->next) { *output=7; return 3; }
+ *output=(head->next->prev==head) ^ (head->next->next==head);
+ return *output ^ (word)(head->prev==head->next);
+}
 __attribute__((noinline)) void store_bytes(void *destination,word a,word b) {
  unsigned char *p=destination;
  for(unsigned i=0;i<16;++i)p[i]=(unsigned char)((a>>(i&7))^(b>>(7-(i&7)))^(29*i));
@@ -19,7 +25,12 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  struct bytes bytes;
  store_marker(&bytes,a);
  forward_bytes(&bytes,a,b);
- return fold_bytes(&bytes);
+ struct list_head first,second;
+ first.next=&second; first.prev=&second;
+ second.next=&first; second.prev=&first;
+ word output;
+ word links=read_link_with_output(&first,&output);
+ return fold_bytes(&bytes)^links^(output*129);
 }
 char control_license[] __attribute__((section("license")))="GPL";
 struct request { word argument[5], result; };

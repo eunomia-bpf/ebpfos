@@ -2,6 +2,12 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [October 13 focused type query/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
+initially adds `noinline` to an `alwaysinline` definition (`decode_bug`); LLVM
+refuses the contradictory attributes before emitting its scoped module. The
+corrected diagnostic preserves `alwaysinline`. This is extraction repair,
+not a product compiler change or admission; both query outputs are retained.
+
 The [private GS-boundary selection/CSV](../history/wk-runs/wk-native-gs-boundary-selection-20261013.md)
 finds that the registered public writer cannot satisfy an ordinary private call
 from `__switch_to`. The existing out-of-line `__wrgsbase_inactive` retains the

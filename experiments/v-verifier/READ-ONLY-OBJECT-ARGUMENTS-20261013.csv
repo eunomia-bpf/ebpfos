@@ -1,0 +1,170 @@
+scope,function,argument,metric,value,evidence
+WK saved scalar failure,__default_send_IPI_dest_field,,processed,18,__default_send_IPI_dest_field.verifier.gz
+WK saved scalar failure,__default_send_IPI_shortcut,,processed,15,__default_send_IPI_shortcut.verifier.gz
+WK saved scalar failure,__device_links_queue_sync_state,,processed,9,__device_links_queue_sync_state.verifier.gz
+WK saved scalar failure,__find_governor,,processed,19,__find_governor.verifier.gz
+WK saved scalar failure,__ftrace_hash_rec_update,,processed,92,__ftrace_hash_rec_update.verifier.gz
+WK saved scalar failure,__init_page_from_nid,,processed,48,__init_page_from_nid.verifier.gz
+WK saved scalar failure,__insert_resource,,processed,18,__insert_resource.verifier.gz
+WK saved scalar failure,__ioapic_write_entry,,processed,30,__ioapic_write_entry.verifier.gz
+WK saved scalar failure,__move_freepages_block,,processed,32,__move_freepages_block.verifier.gz
+WK saved scalar failure,__pause_named_trigger,,processed,21,__pause_named_trigger.verifier.gz
+WK saved scalar failure,__set_pfnblock_flags_mask,,processed,18,__set_pfnblock_flags_mask.verifier.gz
+WK saved scalar failure,acpi_global_event_handler,,processed,30,acpi_global_event_handler.verifier.gz
+WK saved scalar failure,acpi_memory_hotplug_init,,processed,10,acpi_memory_hotplug_init.verifier.gz
+WK saved scalar failure,acpi_ns_find_ini_methods,,processed,19,acpi_ns_find_ini_methods.verifier.gz
+WK saved scalar failure,acpi_pnp_init,,processed,10,acpi_pnp_init.verifier.gz
+WK saved scalar failure,acpi_scan_add_handler,,processed,11,acpi_scan_add_handler.verifier.gz
+WK saved scalar failure,acpi_ut_update_interfaces,,processed,20,acpi_ut_update_interfaces.verifier.gz
+WK saved scalar failure,adjust_btf_func,,processed,6,adjust_btf_func.verifier.gz
+WK saved scalar failure,apic_mem_wait_icr_idle,,processed,5,apic_mem_wait_icr_idle.verifier.gz
+WK saved scalar failure,arch_set_cpu_capacity,,processed,29,arch_set_cpu_capacity.verifier.gz
+WK saved scalar failure,bpf_dynptr_from_mem,,processed,18,bpf_dynptr_from_mem.verifier.gz
+WK saved scalar failure,bpf_read_branch_records,,processed,90,bpf_read_branch_records.verifier.gz
+WK saved scalar failure,bpf_seq_write,,processed,18,bpf_seq_write.verifier.gz
+WK saved scalar failure,btf_check_sorted,,processed,38,btf_check_sorted.verifier.gz
+WK saved scalar failure,buffer_pipe_buf_get,,processed,7,buffer_pipe_buf_get.verifier.gz
+WK saved scalar failure,clear_buffer_attributes,,processed,14,clear_buffer_attributes.verifier.gz
+WK saved scalar failure,clear_pfnblock_bit,,processed,21,clear_pfnblock_bit.verifier.gz
+WK saved scalar failure,cmdline_parse_core,,processed,20,cmdline_parse_core.verifier.gz
+WK saved scalar failure,cmdline_parse_stack_guard_gap,,processed,12,cmdline_parse_stack_guard_gap.verifier.gz
+WK saved scalar failure,collect_cpu_info_amd,,processed,31,collect_cpu_info_amd.verifier.gz
+WK saved scalar failure,copy_uabi_to_xstate,,processed,938,copy_uabi_to_xstate.verifier.gz
+WK saved scalar failure,cp_data_write,,processed,153,cp_data_write.verifier.gz
+WK saved scalar failure,cpu_vm_stats_fold,,processed,68,cpu_vm_stats_fold.verifier.gz
+WK saved scalar failure,cpuidle_find_governor,,processed,22,cpuidle_find_governor.verifier.gz
+WK saved scalar failure,current_is_workqueue_rescuer,,processed,17,current_is_workqueue_rescuer.verifier.gz
+WK saved scalar failure,current_work,,processed,17,current_work.verifier.gz
+WK saved scalar failure,d_flags_for_inode,,processed,16,d_flags_for_inode.verifier.gz
+WK saved scalar failure,date_str,,processed,56,date_str.verifier.gz
+WK saved scalar failure,decode_bug,,processed,14,decode_bug.verifier.gz
+WK saved scalar failure,do_collect,,processed,20,do_collect.verifier.gz
+WK saved scalar failure,do_header,,processed,16,do_header.verifier.gz
+WK saved scalar failure,do_reset,,processed,12,do_reset.verifier.gz
+WK saved scalar failure,early_initrdmem,,processed,12,early_initrdmem.verifier.gz
+WK saved scalar failure,ebpfos_executor_root_lease_try_begin_slot_rcu,,processed,37,ebpfos_executor_root_lease_try_begin_slot_rcu.verifier.gz
+WK saved scalar failure,emit_align,,processed,50,emit_align.verifier.gz
+WK saved scalar failure,emit_cfi,,processed,11,emit_cfi.verifier.gz
+WK saved scalar failure,emit_indirect_jump,,processed,24,emit_indirect_jump.verifier.gz
+WK saved scalar failure,emit_insn_suffix_SIB,,processed,40,emit_insn_suffix_SIB.verifier.gz
+WK saved scalar failure,emit_ldx,,processed,46,emit_ldx.verifier.gz
+WK saved scalar failure,emit_ldx_index,,processed,43,emit_ldx_index.verifier.gz
+WK saved scalar failure,emit_mov_imm32,,processed,29,emit_mov_imm32.verifier.gz
+WK saved scalar failure,emit_mov_imm64,,processed,50,emit_mov_imm64.verifier.gz
+WK saved scalar failure,emit_mov_reg,,processed,46,emit_mov_reg.verifier.gz
+WK saved scalar failure,emit_store_stack_imm64,,processed,17,emit_store_stack_imm64.verifier.gz
+WK saved scalar failure,emit_stx,,processed,46,emit_stx.verifier.gz
+WK saved scalar failure,emit_stx_index,,processed,45,emit_stx_index.verifier.gz
+WK saved scalar failure,event_enable_count_probe,,processed,17,event_enable_count_probe.verifier.gz
+WK saved scalar failure,event_enable_probe,,processed,17,event_enable_probe.verifier.gz
+WK saved scalar failure,event_enable_trigger,,processed,17,event_enable_trigger.verifier.gz
+WK saved scalar failure,exclusive_event_init,,processed,6,exclusive_event_init.verifier.gz
+WK saved scalar failure,find_canonical_prog_ctx_type,,processed,33,find_canonical_prog_ctx_type.verifier.gz
+WK saved scalar failure,fn_bare_num,,processed,11,fn_bare_num.verifier.gz
+WK saved scalar failure,fn_caps_on,,processed,11,fn_caps_on.verifier.gz
+WK saved scalar failure,fn_caps_toggle,,processed,11,fn_caps_toggle.verifier.gz
+WK saved scalar failure,format_flags,,processed,45,format_flags.verifier.gz
+WK saved scalar failure,ftrace_find_event,,processed,13,ftrace_find_event.verifier.gz
+WK saved scalar failure,ftrace_find_rec_direct,,processed,7,ftrace_find_rec_direct.verifier.gz
+WK saved scalar failure,ftrace_find_tramp_ops_any,,processed,13,ftrace_find_tramp_ops_any.verifier.gz
+WK saved scalar failure,ftrace_find_unique_ops,,processed,14,ftrace_find_unique_ops.verifier.gz
+WK saved scalar failure,ftrace_hash_rec_update_modify,,processed,34,ftrace_hash_rec_update_modify.verifier.gz
+WK saved scalar failure,ftrace_rec_iter_start,,processed,12,ftrace_rec_iter_start.verifier.gz
+WK saved scalar failure,get_links,,processed,132,get_links.verifier.gz
+WK saved scalar failure,get_trace_buf,,processed,12,get_trace_buf.verifier.gz
+WK saved scalar failure,hex_range,,processed,24,hex_range.verifier.gz
+WK saved scalar failure,hex_string,,processed,82,hex_string.verifier.gz
+WK saved scalar failure,hpet_clkevt_set_next_event,,processed,34,hpet_clkevt_set_next_event.verifier.gz
+WK saved scalar failure,hpet_clkevt_set_state_oneshot,,processed,29,hpet_clkevt_set_state_oneshot.verifier.gz
+WK saved scalar failure,hpet_clkevt_set_state_shutdown,,processed,29,hpet_clkevt_set_state_shutdown.verifier.gz
+WK saved scalar failure,hpet_disable,,processed,17,hpet_disable.verifier.gz
+WK saved scalar failure,hpet_restart_counter,,processed,15,hpet_restart_counter.verifier.gz
+WK saved scalar failure,hpet_setup,,processed,17,hpet_setup.verifier.gz
+WK saved scalar failure,htab_lru_map_lookup_elem,,processed,19,htab_lru_map_lookup_elem.verifier.gz
+WK saved scalar failure,htab_lru_percpu_map_lookup_elem,,processed,19,htab_lru_percpu_map_lookup_elem.verifier.gz
+WK saved scalar failure,htab_lru_percpu_map_lookup_percpu_elem,,processed,25,htab_lru_percpu_map_lookup_percpu_elem.verifier.gz
+WK saved scalar failure,hybrid_set_cpu_capacity,,processed,58,hybrid_set_cpu_capacity.verifier.gz
+WK saved scalar failure,i8042_kbd_bind_notifier,,processed,18,i8042_kbd_bind_notifier.verifier.gz
+WK saved scalar failure,idr_get_next_ul,,processed,32,idr_get_next_ul.verifier.gz
+WK saved scalar failure,inflate_fast,,processed,72,inflate_fast.verifier.gz
+WK saved scalar failure,insn_get_code_seg_params,,processed,46,insn_get_code_seg_params.verifier.gz
+WK saved scalar failure,intel_pmu_pebs_data_source_adl,,processed,15,intel_pmu_pebs_data_source_adl.verifier.gz
+WK saved scalar failure,intel_pmu_pebs_data_source_arl_h,,processed,15,intel_pmu_pebs_data_source_arl_h.verifier.gz
+WK saved scalar failure,intel_pmu_pebs_data_source_lnl,,processed,15,intel_pmu_pebs_data_source_lnl.verifier.gz
+WK saved scalar failure,intel_pmu_pebs_data_source_mtl,,processed,15,intel_pmu_pebs_data_source_mtl.verifier.gz
+WK saved scalar failure,intel_pmu_setup_lbr_filter,,processed,40,intel_pmu_setup_lbr_filter.verifier.gz
+WK saved scalar failure,ip4_addr_string_sa,,processed,134,ip4_addr_string_sa.verifier.gz
+WK saved scalar failure,is_named_trigger,,processed,17,is_named_trigger.verifier.gz
+WK saved scalar failure,k_lock,,processed,20,k_lock.verifier.gz
+WK saved scalar failure,lock_mnt_tree,,processed,46,lock_mnt_tree.verifier.gz
+WK saved scalar failure,lookup_mountpoint,,processed,23,lookup_mountpoint.verifier.gz
+WK saved scalar failure,memblock_insert_region,,processed,38,memblock_insert_region.verifier.gz
+WK saved scalar failure,memblock_trim_memory,,processed,18,memblock_trim_memory.verifier.gz
+WK saved scalar failure,memmap_init_range,,processed,66,memmap_init_range.verifier.gz
+WK saved scalar failure,memparse,,processed,13,memparse.verifier.gz
+WK saved scalar failure,mte_dead_walk,,processed,12,mte_dead_walk.verifier.gz
+WK saved scalar failure,mtree_range_walk,,processed,107,mtree_range_walk.verifier.gz
+WK saved scalar failure,native_apic_mem_eoi,,processed,6,native_apic_mem_eoi.verifier.gz
+WK saved scalar failure,native_apic_mem_write,,processed,13,native_apic_mem_write.verifier.gz
+WK saved scalar failure,native_io_apic_read,,processed,23,native_io_apic_read.verifier.gz
+WK saved scalar failure,nbcon_cpu_emergency_enter,,processed,18,nbcon_cpu_emergency_enter.verifier.gz
+WK saved scalar failure,nr_free_zone_pages,,processed,19,nr_free_zone_pages.verifier.gz
+WK saved scalar failure,overlap_memmap_init,,processed,43,overlap_memmap_init.verifier.gz
+WK saved scalar failure,page_cache_next_miss,,processed,57,page_cache_next_miss.verifier.gz
+WK saved scalar failure,page_cache_prev_miss,,processed,52,page_cache_prev_miss.verifier.gz
+WK saved scalar failure,populate_pte,,processed,63,populate_pte.verifier.gz
+WK saved scalar failure,pty_open,,processed,16,pty_open.verifier.gz
+WK saved scalar failure,pvm_determine_end_from_reverse,,processed,19,pvm_determine_end_from_reverse.verifier.gz
+WK saved scalar failure,rb_erase,,processed,16,rb_erase.verifier.gz
+WK saved scalar failure,rb_insert_color,,processed,9,rb_insert_color.verifier.gz
+WK saved scalar failure,refresh_zone_stat_thresholds,,processed,45,refresh_zone_stat_thresholds.verifier.gz
+WK saved scalar failure,restore_override_callbacks,,processed,9,restore_override_callbacks.verifier.gz
+WK saved scalar failure,save_args,,processed,100,save_args.verifier.gz
+WK saved scalar failure,screen_glyph,,processed,9,screen_glyph.verifier.gz
+WK saved scalar failure,set_pfnblock_bit,,processed,21,set_pfnblock_bit.verifier.gz
+WK saved scalar failure,set_vsyscall_pgtable_user_bits,,processed,26,set_vsyscall_pgtable_user_bits.verifier.gz
+WK saved scalar failure,shmem_next_opt,,processed,17,shmem_next_opt.verifier.gz
+WK saved scalar failure,sparse_init_early_section,,processed,27,sparse_init_early_section.verifier.gz
+WK saved scalar failure,sparse_init_subsection_map,,processed,36,sparse_init_subsection_map.verifier.gz
+WK saved scalar failure,swiotlb_init_io_tlb_pool,,processed,39,swiotlb_init_io_tlb_pool.verifier.gz
+WK saved scalar failure,time_str,,processed,34,time_str.verifier.gz
+WK saved scalar failure,timespec64_str,,processed,45,timespec64_str.verifier.gz
+WK saved scalar failure,traceoff_trigger,,processed,11,traceoff_trigger.verifier.gz
+WK saved scalar failure,traceon_trigger,,processed,11,traceon_trigger.verifier.gz
+WK saved scalar failure,traceprobe_split_symbol_offset,,processed,24,traceprobe_split_symbol_offset.verifier.gz
+WK saved scalar failure,update_traceon_count,,processed,20,update_traceon_count.verifier.gz
+WK saved scalar failure,update_vsyscall,,processed,10,update_vsyscall.verifier.gz
+WK saved scalar failure,update_vsyscall_tz,,processed,8,update_vsyscall_tz.verifier.gz
+WK saved scalar failure,vc_uniscr_copy_area,,processed,67,vc_uniscr_copy_area.verifier.gz
+WK saved scalar failure,vmemmap_use_new_sub_pmd,,processed,24,vmemmap_use_new_sub_pmd.verifier.gz
+WK saved scalar failure,wq_calc_pod_cpumask,,processed,34,wq_calc_pod_cpumask.verifier.gz
+WK saved scalar failure,x86_perf_get_lbr,,processed,17,x86_perf_get_lbr.verifier.gz
+WK saved scalar failure,zlib_updatewindow,,processed,24,zlib_updatewindow.verifier.gz
+scoped delta,update_vsyscall,0,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,ftrace_hash_rec_update_modify,0,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,buffer_pipe_buf_get,1,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,__pause_named_trigger,0,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,ebpfos_executor_root_lease_try_begin_slot_rcu,3,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,clear_buffer_attributes,0,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,hybrid_set_cpu_capacity,0,typed read-only argument,1,scoped-candidate-arguments.csv
+scoped delta,insn_get_code_seg_params,0,typed read-only argument,1,scoped-candidate-arguments.csv
+check,,,WK_cluster_root_failures,141,summary.json
+check,,,arguments_changed,8,summary.json
+check,,,functions_affected,8,summary.json
+check,,,candidate_pairs,2048,summary.json
+check,,,candidate_differences,0,summary.json
+check,,,candidate_distinct_results,1240,summary.json
+check,,,candidate_safe_globals,8,summary.json
+check,,,candidate_processed,514,summary.json
+check,,,baseline_pairs,64,summary.json
+check,,,baseline_differences,0,summary.json
+check,,,host_controls,20,summary.json
+check,,,initial_mask_rejection_processed,27,summary.json
+check,,,first_query_rc,4,summary.json
+check,,,corrected_query_rc,0,summary.json
+identity,,,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,differential-final-logs/comparison.json
+identity,,,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final-logs/comparison.json
+identity,,,plugin_sha256,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b,differential-final-logs/comparison.json
+initial KVM,,,rejection,R7 bitwise operator &= on pointer prohibited,differential-logs/stock-verifier.log
+initial source query,decode_bug,,rejection,Attributes 'noinline and alwaysinline' are incompatible!,source-query.csv
+repeated typing,,,original instructions preserved,1,repeat-instructions.log
