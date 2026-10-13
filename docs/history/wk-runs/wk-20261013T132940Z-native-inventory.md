@@ -32,10 +32,13 @@ The frozen `140427Z` assembly report already records `nop_func` as `declared
 native entry`, with `lifted=false`; its assembly binary differs from the two
 failed runs. Thus the repair was adopted at this boundary before its commit,
 correcting the earlier claim that it still awaited another boundary. This
-locates completed assembly preparation only; current inventory, per-function
-compilation and KVM verdicts remain pending. No full-run admission recovery
-is inferred. The preceding analysis text and this exact report row remain in
-the compressed readback evidence.
+locates completed assembly preparation only. Subsequently the unchanged
+prepared inventory returns zero and records **21,626 rows** in
+`results/wk-20261013T140427Z/functions.tsv.gz`; per-function compilation is now
+running. Whole-image compilation and KVM verdicts remain pending, with no
+full-run admission recovery inferred. The preceding analysis text, exact
+assembly row and successful inventory command remain in the compressed
+readback evidence; the CSV retains both phase outcomes.
 
 Raw focused bitcode, text, readback/script and command record:
 `results/wk-20261013T132940Z/native-inventory-readback/`. The commands are

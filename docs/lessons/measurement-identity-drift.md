@@ -11,8 +11,9 @@ assembly report gives `nop_func` status `declared native entry`, with no
 lifted body. The working-source repair was captured before its commit.
 Commit chronology alone does not establish artifact adoption; inspect the
 actual frozen artifact and recorded phase output. The earlier analysis stays
-compressed, and the corrected CSV adds the observed status. Inventory and
-KVM remain pending; adoption of one phase establishes no admission recovery.
+compressed, and the corrected CSV adds the observed status. The later inventory
+succeeds; whole-image compilation and KVM remain pending. Adoption of one
+phase establishes no admission recovery.
 
 P's October 13 [fixed scalar effect check/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md)
 initially compares a previously prepared caller cohort with the current
