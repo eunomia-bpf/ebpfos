@@ -1,0 +1,2 @@
+run,scope,diagnostic
+rt-registered-storage-20261013-01,host preparation; no guest,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/rt-packed-reorder-20261012-03.tar.gz'

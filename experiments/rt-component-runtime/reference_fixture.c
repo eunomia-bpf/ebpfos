@@ -99,7 +99,7 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 #ifdef RT_REFERENCE_STORAGE
  case RT_REF_STORAGE_ACQUIRE:result=ebpfos_storage_acquire(&data->storage_owner,&data->storage,request->from);break;
  case RT_REF_STORAGE_RELEASE:result=ebpfos_storage_release(&data->storage,request->expected);break;
-#ifdef RT_REFERENCE_DATA_ARRIVALS
+#if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
  case RT_REF_DATA_SCAN:{
   long long generation=ebpfos_execution_snapshot(rt_reference_inventory(data));
   if(generation<0){result=generation;break;}
@@ -171,7 +171,7 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 #if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
  case RT_REF_ARRIVAL_ACCEPT:{
   struct ebpfos_arrival_arguments arguments={request->from,request->to};
-#ifdef RT_REFERENCE_DATA_ARRIVALS
+#if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
   result=ebpfos_storage_arrival_accept(rt_reference_inventory(data),&data->storage,&data->arrivals[index],request->expected,&arguments);break;
 #else
   result=ebpfos_arrival_accept(rt_reference_inventory(data),&data->arrivals[index],request->expected,&arguments);break;

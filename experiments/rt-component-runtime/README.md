@@ -1120,3 +1120,22 @@ python3 experiments/rt-component-runtime/run_load.py --vm --registered-direct --
 python3 experiments/rt-component-runtime/run_load.py --registered-direct --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-DIRECT-LAYOUT
 python3 experiments/rt-component-runtime/extract_registered_direct.py --run results/RT-VM-REGISTERED --regression results/RT-DIRECT-LAYOUT --prior results/rt-vm-registered-direct-20261013-01
 ```
+
+## Registered inputs retain owned data while code is absent
+
+`--registered-storage` joins object-bound acceptance and complete data inspection
+to registered dispatch. Eight waiting inputs retain completed accounting after
+every component program closes, then select fresh compatible code over the same
+object and complete once. A final claimed client input also retains data after
+its actual source frame ends. Separate native/eBPF KVM matches 145 inputs,
+338 original calls, 17 loads/closes and 16 publications. Nine pending destruction
+and nine stale-scan refusals protect the object; final completion permits removal.
+[Analysis and 24 CSVs](registered-storage-analysis.md) retain full state, actual
+map identity, timing, preparation recovery and the allocator layout regression.
+The product algorithms stay unchanged; live BusyBox entry binding remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --registered-storage --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-REGISTERED-STORAGE
+python3 experiments/rt-component-runtime/run_load.py --registered-direct --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-STORAGE-LAYOUT
+python3 experiments/rt-component-runtime/extract_registered_storage.py --run results/RT-REGISTERED-STORAGE --regression results/RT-STORAGE-LAYOUT --attempt results/rt-registered-storage-20261013-01
+```

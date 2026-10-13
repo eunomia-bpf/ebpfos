@@ -431,6 +431,9 @@ int main(int argc,char **argv)
 #endif
  observe_storage(0,"initial_storage");
 #endif
+#ifdef RT_REGISTERED_STORAGE
+#include "registered_storage.h"
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
  unsigned pending_data_refusals=0,stale_data_scans=0,stale_data_handles=0,ended_input_refusals=0;
  std::ofstream data_scans("/output/data-scan.csv");data_scans<<"trial,event,generation,storage_handle,scan_handle,execution_generation,execution_remaining,execution_blockers,arrival_remaining,pending,finished,error,binding,closed,source_calls,complete_scan\n";
@@ -829,6 +832,9 @@ int main(int argc,char **argv)
   bpf_object__close(objects[current]);objects[current]=nullptr;
   observe_storage(trial,"all_component_and_bootstrap_descriptors_closed");
   expect(invoke(RT_REF_BEGIN,0),-11,"absent entry remains closed");
+#ifdef RT_REGISTERED_STORAGE
+  accept_without_code(trial);
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"waiting_with_no_component_code",0);
   expect(invoke(RT_REF_DATA_SCAN),-16,"waiting input blocks data scan despite zero frames");observe_data_scan(trial,"pending_input_without_frames");
@@ -857,6 +863,9 @@ int main(int argc,char **argv)
   failures+=map_id(owned[current].fd)!=old_map_id;
 #endif
   observe_storage(trial,"fresh_code_loaded_over_owned_data");
+#ifdef RT_REGISTERED_STORAGE
+  preserve_absent_input(trial,"waiting_input_survives_fresh_code_loading");
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
   accept_operation(trial,1,1001+trial*2,2,trial+2);auto second_input=data.arrivals[1];
 #endif
@@ -867,6 +876,9 @@ int main(int argc,char **argv)
   failures+=rt_reference_binding(&data)->code_version || !rt_reference_binding(&data)->closed;
   for(auto &cell:rt_reference_registry(&data)->cells)failures+=cell.owner || cell.target || cell.incarnation;
   observe_effects(trial,"absent_publication_rollback");observe_storage(trial,"absent_publication_rollback_preserves_data");
+#ifdef RT_REGISTERED_STORAGE
+  preserve_absent_input(trial,"waiting_input_survives_activation_rollback");
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
   observe_arrival(trial,"absent_rollback_retains_input",0);observe_arrival(trial,"absent_rollback_retains_input",1);
@@ -876,6 +888,9 @@ int main(int argc,char **argv)
   auto activation_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-activation_started).count();
   auto absent_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-removal_started).count();++publications;++reactivations;
   observe(trial,"fresh_code_reactivated");observe_effects(trial,"fresh_exports_reactivated");observe_storage(trial,"reactivated_without_state_restore");
+#ifdef RT_REGISTERED_STORAGE
+  preserve_absent_input(trial,"waiting_input_survives_compatible_activation");resume_absent_input(trial);
+#endif
   rt_reference_call probe={};auto probe_entry=invoke(RT_REF_BEGIN,0);if(probe_entry<=0)return 16;
   expect(invoke(RT_REF_CHANGE,0,probe_entry,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute state probe");expect(call(current,probe),0,"original source observes retained counters");
   output("reloaded",trial,current,probe);expect(invoke(RT_REF_CHANGE,0,probe_entry,EBPFOS_EXECUTING,0),0,"finish state probe");
@@ -935,6 +950,9 @@ int main(int argc,char **argv)
 #ifdef RT_REGISTERED_HANDOFF
 #include "registered_handoff.h"
 #endif
+#ifdef RT_REGISTERED_STORAGE
+ hold_final_client();
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
  /* Source has returned, but its client has not completed the claimed input.
   * The execution holder can end while the accepted-operation holder remains. */
@@ -985,6 +1003,8 @@ int main(int argc,char **argv)
  failures+=fcntl(last_storage_fd,F_GETFD)<0;observe_data_scan(8,"stale_zero_scan_preserves_storage");
  expect(invoke(RT_REF_DATA_SCAN),0,"fresh data scan after delayed completion");
  expect(invoke(RT_REF_DATA_REMOVE,0,last_storage_handle),0,"end fully drained object lifetime");++storage_releases;
+#elif defined(RT_REGISTERED_STORAGE)
+ complete_final_client();
 #else
  expect(invoke(RT_REF_STORAGE_RELEASE,0,last_storage_handle),0,"end owned data lifetime");++storage_releases;
 #endif
@@ -992,6 +1012,10 @@ int main(int argc,char **argv)
  expect(invoke(RT_REF_STORAGE_RELEASE,0,last_storage_handle),-116,"duplicate data release refuses");++stale_storage;
 #endif
  observe_storage(8,"data_lifetime_ended");
+#ifdef RT_REGISTERED_STORAGE
+ auto ended_input=data.arrivals[0];expect(invoke(RT_REF_ARRIVAL_ACCEPT,0,40001,2,1),-19,"ended object refuses future registered input");++registered_storage_ended;failures+=memcmp(&ended_input,&data.arrivals[0],sizeof(ended_input));registered_storage_record(8,"ended_object_refuses_future_input",-19);
+ std::ofstream("/output/registered-storage-verdict.csv")<<"pending_destruction_refusals,stale_scan_refusals,absent_dispatch_refusals,resumed_inputs,ended_acceptance_refusals,source_calls,failures\n"<<registered_storage_pending<<','<<registered_storage_stale<<','<<registered_storage_absent<<','<<registered_storage_resumed<<','<<registered_storage_ended<<','<<calls<<','<<failures<<'\n';
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
  auto ended_record=data.arrivals[0];auto ended_slot=data.slots[0];
  expect(invoke(RT_REF_ARRIVAL_ACCEPT,0,9001,2,1),-19,"destroyed object rejects future input");++ended_input_refusals;

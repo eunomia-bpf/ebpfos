@@ -159,3 +159,20 @@ that same-content repair from instruction overlays. The operator interrupts the
 next build before completion; no fresh image or KVM is claimed. No
 canonical IR, BTF or image is copied. Retire the restored matching files after
 the family's analysis/CSV is pushed, preserving private edits and ready images.
+
+## Recover selected runtime inputs from recent retained work, October 13
+
+The [registered owned-data integration](../../experiments/rt-component-runtime/registered-storage-analysis.md)
+stops before KVM when shared cleanup removes its old frozen compiler pilot and
+outer archive. Recent published RT work archives still contain that same compiler
+and the selected original providers, native objects, named bitcode, BTF contracts
+and workload. The runner reads only those small members in place and exposes
+compiler/component run options; it does not reconstruct the full image or copy
+canonical inputs. Compiler records remain unchanged, and provider bytes match
+the recent archive. Both separate native/eBPF KVM and allocator regression pass.
+The failed preparation remains in `results/rt-registered-storage-20261013-01/`.
+
+Retained selected artifacts can recover a scoped experiment after its original
+pilot root is deleted; they do not replace the durable canonical image inputs
+needed by WK. Record the actual archive used and preserve the unexecuted attempt
+as preparation failure rather than verifier rejection.

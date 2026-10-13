@@ -159,3 +159,21 @@ entry still differ from a live Linux caller's object, task context and holders.
 The filtered native BusyBox trace is separate from submitted eBPF source calls.
 Full live entry/holder integration remains open; this supplies no live BusyBox
 replacement credit.
+
+## Object ownership outlives a registered code target, October 13
+
+The [registered storage differential](../../experiments/rt-component-runtime/registered-storage-analysis.md)
+uses the same private source-layout accounting object after every component
+program closes. Eight accepted inputs wait with zero execution holders, block
+object destruction, then select newly loaded compatible code and complete once.
+A final claimed client input keeps data alive after its actual frame returns
+and code closes. Complete client/input inspection permits the final object close;
+source progress remains 190/13/17/108. Separate native/eBPF KVM passes 145 inputs
+and 338 original source calls, with the unchanged allocator regression.
+
+The first report incorrectly treated dispatch arguments prepared by the C fixture
+as unchanged outputs. The corrected extraction distinguishes those supplied
+acceptance/slot/kind fields from selected-target outputs while retaining complete
+unprojected stream comparisons. Both object and invocation authorities are still
+explicitly associated fixture contracts; real Linux aliases, producers and live
+entry integration remain unmeasured.

@@ -22,6 +22,12 @@ struct ebpfos_registered_arrival_entry {
  * A deferred scalar record may span a layout epoch only when its arguments
  * are layout-independent and it retains no old object/target reference. The
  * complete layout-user set must still drain before migration/publication.
+ * Object-associated acceptance uses storage_arrival_accept and a complete
+ * storage scan counting this input until client completion. Compatible code
+ * may reload over the same retained object while its input waits without code.
+ * If client acknowledgement outlives actual source return, its owner may end
+ * the returned execution frame and retain the claimed input for arrival_complete;
+ * that input still holds the object even when no execution/code remains.
  * This does not discover queues, payload aliases, layout users or producers. */
 long long ebpfos_arrival_begin_registered(struct ebpfos_program_effect_domain *,
  struct ebpfos_execution_slot *,const struct ebpfos_effect_registry *,

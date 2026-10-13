@@ -13,7 +13,7 @@
 #ifdef RT_REFERENCE_STORAGE
 #include "../../runtime/compiled/storage.h"
 #endif
-#ifdef RT_REFERENCE_DATA_ARRIVALS
+#if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
 #include "../../runtime/compiled/storage_arrivals.h"
 #endif
 #if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
@@ -31,7 +31,7 @@ struct rt_reference_data {
 #ifdef RT_REFERENCE_STORAGE
  struct ebpfos_storage_owner storage_owner;
  struct ebpfos_storage_reference storage;
-#ifdef RT_REFERENCE_DATA_ARRIVALS
+#if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
  struct ebpfos_storage_scan data_scan;
 #endif
 #endif
