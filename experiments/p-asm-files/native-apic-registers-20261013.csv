@@ -1,0 +1,55 @@
+group,name,before,after,detail
+bulk,declared,197,200,
+bulk,registered,140,143,
+bulk,failed,57,57,
+image,sha256,,75764d09c4ff678fe4611e379c83cc92801503cdcdb0c3add6c1e3b27a488430,
+image,unchanged_archive_members,,1044,
+image,rebuilt_objects,,2,registration/header metadata only; original hardware objects reused
+image,configuration_equal,,True,
+KVM,registration_boot_rc,,0,native/MSR/window initcalls return 0; bounded owned guest powers off and exits
+KVM,caller_loads,0,0,
+admission,new_originals_measured,0,0,WK next-boundary result pending
+scope,graph_reference_roots,33,33,includes function addresses; not a count of direct call sites
+scope,native_calls,97,97,
+scope,native_inline_frames,25,25,
+scope,new_direct_imports,0,0,
+scope,output_byte_identical,,True,f0bddaa78b8d55bcca69da0ccd299df645fe11566f38193ccc855d393647c832
+BusyBox-source-reach,native_apic_mem_eoi,,838,15425 overlapping source roots; 24 graph reference roots
+BusyBox-source-reach,native_apic_mem_read,,838,15425 overlapping source roots; 24 graph reference roots
+BusyBox-source-reach,native_io_apic_read,,838,15417 overlapping source roots; 9 graph reference roots
+prototype,native_apic_mem_eoi,,0,FUNC 43261 / prototype 823; arg-1 bpf_kfunc
+prototype,native_apic_mem_read,,1,FUNC 43262 / prototype 22243; arg-1 bpf_kfunc; arg0 arg:align:16; arg0 arg:max:4092
+prototype,native_io_apic_read,,2,FUNC 43271 / prototype 22246; arg-1 bpf_kfunc; arg0 arg:max:127; arg1 arg:max:255
+caller,__eoi_ioapic_pin,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,__irq_msi_compose_msg,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,acpi_parse_mp_wake,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_free_vector,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_install_driver,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_read_boot_cpu_id,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_send_nmi_to_offline_cpu,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_setup_apic_calls,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,apic_update_irq_cfg,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,disable_local_APIC,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,end_local_APIC_setup,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,io_apic_level_ack_pending,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,ioapic_irq_get_chip_state,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,ioapic_read_entry,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,ioapic_resume,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,lapic_shutdown,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,mp_register_ioapic,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,native_kick_ap,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,native_machine_shutdown,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,native_restore_boot_irq_mode,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,native_stop_other_cpus,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,parse_topology,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,print_IO_APIC,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,print_local_APIC,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,restore_boot_irq_mode,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,restore_override_callbacks,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,setup_APIC_timer,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,setup_local_APIC,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,stop_this_cpu,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,unlock_ExtINT_logic,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,update_static_calls,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,x86_vector_msi_compose_msg,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC
+caller,x86_vector_select,no direct imported primitive,no direct imported primitive,source body byte-identical; code-value/dispatch remains SC

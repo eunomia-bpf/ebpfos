@@ -68,6 +68,12 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[APIC register bulk handoff/CSVs](../experiments/p-asm-files/native-apic-registers-20261013.md):
+all 200 declarations processed; 143 registered, 57 failures unchanged, image
+`75764d09c4ff`. Three additional original register primitives retain configured
+scalar bounds. One owned registration boot passes; 33 caller-reference roots
+have zero additional direct imports. Code values/dispatch remain SC; WK pending.
+
 [BusyBox APIC bulk handoff/CSVs](../experiments/p-asm-files/native-busybox-ipi-20261013.md):
 all 197 declarations processed, 140 registered in image `36307174e694`,
 57 preparation failures. Five original hardware boundaries include the
@@ -145,6 +151,9 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `apic_mem_wait_icr_idle` | Original xAPIC ICR completion polling; 838 saved WK BusyBox paths | P / V / SC |
 | `apic_mem_wait_icr_idle_timeout` | Original xAPIC bounded NMI ICR completion polling with retry accounting; 840 saved WK source paths | P / V / SC |
 | `native_apic_mem_write` | Original configured MMIO MOV/XCHG alternative; 838 saved WK BusyBox paths; retain exact header body | P / V / SC |
+| `native_apic_mem_eoi` | Original xAPIC EOI register write; 838 saved WK BusyBox paths and three unresolved native bindings; caller IRQ/context obligations remain | P / V / SC |
+| `native_apic_mem_read` | Original xAPIC MMIO register read; smallest hardware boundary alongside the EOI/write family on saved BusyBox closures | P / V / SC |
+| `native_io_apic_read` | Original I/O APIC index write and data read; 838 saved WK BusyBox paths; configured APIC index and register contracts, caller device/locking obligations remain | P / V / SC |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |

@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[APIC register bulk/CSVs](native-apic-registers-20261013.md): all 200 declarations /
+143 registered / 57 failures, image `75764d09c4ff`; original EOI/MMIO/I/O-APIC
+reads carry the existing checked scalar bounds. Registration boot passes;
+33 source-reference roots retain identical output and zero new direct imports.
+SC: EOI code-value/dispatch obligations remain; V: hardware accesses are native.
+No native-entry differentials or new KOperations; WK caller acceptance pending.
+
 [BusyBox APIC boundaries/CSVs](native-busybox-ipi-20261013.md): destination-field,
 shortcut, ICR wait/timeout and MMIO write join the native set. All 197 declared /
 140 registered / 57 failures; six direct IPI callers gain six checked native

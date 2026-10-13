@@ -228,3 +228,14 @@ FUNC exists. Missing code or ambiguous image FUNC records still refuse rather
 than falling back to another prototype. The original selection, failing link,
 zero/one FUNC readbacks and both ELF names remain compressed under
 `results/p-native-busybox-ipi-20261013/`; selector controls cover all three paths.
+
+The [APIC register bulk readback/CSV](../../experiments/p-asm-files/native-apic-registers-20261013.md)
+repeats the distinction between source references and imported calls. The
+saved graph has 24/24/9 references to EOI/MMIO/I/O-APIC reads, reaching 838
+overlapping BusyBox paths. Both compiler arms over their 33 roots are
+byte-identical: 97 existing native sites and zero added direct imports. The
+143-entry image registers successfully, but function values and their dispatch
+route remain SC obligations. A broader inline-frame candidate also changes
+zero sites and is withdrawn; its source, logs and outputs remain compressed.
+Count actual emitted calls separately from address references before
+crediting a native registration with caller or closure gains.
