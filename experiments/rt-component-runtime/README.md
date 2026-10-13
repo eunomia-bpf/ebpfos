@@ -1571,3 +1571,30 @@ python3 experiments/rt-component-runtime/run_time.py --wheel --layout --wheel-un
 python3 experiments/rt-component-runtime/run_time.py --wheel --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-layout-regression-new
 python3 experiments/rt-component-runtime/extract_wheel_layout.py --run results/rt-wheel-layout-new --regression results/rt-wheel-layout-regression-new
 ```
+
+## Timer-wheel input retained across layout changes
+
+`run_time.py --wheel --arrivals` includes the existing compiled C input owner in
+the wheel's migration closure. Eight actual BusyBox FIFO requests retain their
+unsigned expiry/clock arguments while entries close. An unstarted old selection
+blocks migration until it is deferred; the same accepted input survives canceled
+copies, partial publication rollback, publication and old-code release, then
+selects the new registration, runs the original source once and is acknowledged.
+Stale claims and duplicate dispatch/completion refuse without changing input or
+replaying its source effect. Both providers, both component executables, BTF
+contracts and generated migration remain unchanged.
+
+[Analysis and thirteen CSVs](wheel-arrivals-analysis.md) retain four passing
+separate native/eBPF KVM guests, complete input and execution histories, and the
+preceding layout regression. These are workload-derived private entries; real
+Linux timer queues, producers and live BusyBox entry routing remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --wheel --arrivals --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-arrivals-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --layout --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-arrivals-regression-new
+python3 experiments/rt-component-runtime/extract_wheel_arrivals.py --run results/rt-wheel-arrivals-new --regression results/rt-wheel-arrivals-regression-new
+```
+
+The extractor also checks that the retained complete controller executable is
+unchanged by the measured run's final EOF blank-line cleanup; that retained
+comparison is optional for new runs without a post-run cleanup.

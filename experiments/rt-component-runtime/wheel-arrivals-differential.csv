@@ -1,0 +1,34 @@
+run,stream,rows,comparison,verdict
+rt-wheel-arrivals-20261013-01,cases.csv,160,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,ownership.csv,111,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,held.csv,8,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,effects.csv,444,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,entries.csv,320,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,migrations.csv,111,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,arrivals.csv,215,complete native/eBPF stream,pass
+rt-wheel-arrivals-20261013-01,arrival-verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-arrivals-regression-20261013-01,cases.csv,160,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,ownership.csv,111,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,held.csv,8,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,verdict.csv,1,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,effects.csv,444,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,entries.csv,320,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,migrations.csv,111,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-wheel-arrivals-regression-20261013-01,manager.o,2,unchanged preceding layout executable,pass
+rt-wheel-arrivals-regression-20261013-01,v1.o,1,unchanged preceding layout executable,pass
+rt-wheel-arrivals-regression-20261013-01,v2.o,1,unchanged preceding layout executable,pass
+rt-wheel-arrivals-regression-20261013-01,component1.o,2,unchanged preceding layout executable,pass
+rt-wheel-arrivals-regression-20261013-01,component2.o,2,unchanged preceding layout executable,pass
+rt-wheel-arrivals-20261013-01,v1.o,1,unchanged source provider/component executable,pass
+rt-wheel-arrivals-20261013-01,v2.o,1,unchanged source provider/component executable,pass
+rt-wheel-arrivals-20261013-01,component1.o,2,unchanged source provider/component executable,pass
+rt-wheel-arrivals-20261013-01,component2.o,2,unchanged source provider/component executable,pass
+rt-wheel-arrivals-20261013-01,generated.c,1,unchanged generated migration/BTF contract,pass
+rt-wheel-arrivals-20261013-01,migration.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-arrivals-20261013-01,contract1.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-arrivals-20261013-01,contract2.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-arrivals-20261013-01,workload,128,byte-identical BusyBox workload producer,pass
+rt-wheel-arrivals-20261013-01,cases.csv,160,complete keyed source cases; exactly eight parked rows use the new version,pass
+rt-wheel-arrivals-20261013-01,control,4515104,entire rebuilt controller binary unchanged after EOF blank-line cleanup,pass
+rt-wheel-arrivals-regression-20261013-01,control,4474408,entire rebuilt controller binary unchanged after EOF blank-line cleanup,pass

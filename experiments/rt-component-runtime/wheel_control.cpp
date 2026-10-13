@@ -61,7 +61,19 @@ int main(int argc,char **argv)
  holds[0].locate(manager,shared_hold,".data.wheel.hold","rt_wheel_hold",sizeof(struct rt_wheel_hold));holds[1]=holds[0];
 #endif
  auto read=[&](){if(compiled)memory.read(&data,sizeof(data));else data=native_wheel_owner;};auto write=[&](){if(compiled)memory.write(&data,sizeof(data));else native_wheel_owner=data;};
- auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={operation,index,from,to,expected,0};if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&run)||run.retval)std::exit(5);}else if(native_wheel_manager(&request))std::exit(5);read();return request.response;};
+ auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0
+#ifdef RT_OWNER_ARRIVALS
+ ,rt_runtime_request *transport=nullptr
+#endif
+ ){rt_runtime_request request={};
+#ifdef RT_OWNER_ARRIVALS
+ if(transport)request=*transport;
+#endif
+ request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&run)||run.retval)std::exit(5);}else if(native_wheel_manager(&request))std::exit(5);read();
+#ifdef RT_OWNER_ARRIVALS
+ if(transport)*transport=request;
+#endif
+ return request.response;};
  auto value=[&](){rt_wheel_record result;
 #ifdef RT_WHEEL_LAYOUT
  if(current){rt_wheel_record_v2 next;if(compiled)owned[1].read(&next,sizeof(next));else next=native_wheel_layout_new;result.bucket_expiry=next.bucket_expiry;result.index=next.index;}else{if(compiled)owned[0].read(&result,sizeof(result));else result=native_wheel_layout_old;}
@@ -109,13 +121,27 @@ int main(int argc,char **argv)
  auto call=[&](rt_wheel_request &request){if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(data.references[current].fd,&run)||run.retval)std::exit(7);}else if(current?native_wheel_entry_2(&request):native_wheel_entry_1(&request))std::exit(7);};
  printf("iteration,trial,variant,expires,clock,bucket_expiry,index,before,after,owned_bucket_expiry,owned_index\n");
  auto output=[&](unsigned iteration,unsigned trial,const rt_wheel_request &request){auto state=value();++calls;failures+=request.before!=current+1 || request.after!=current+1 || request.result.index<0 || memcmp(&state,&request.result,sizeof(state));printf("%u,%u,%u,%lu,%lu,%lu,%ld,%u,%u,%lu,%ld\n",iteration,trial,current+1,request.expires,request.clock,request.result.bucket_expiry,request.result.index,request.before,request.after,state.bucket_expiry,state.index);};
+#ifdef RT_OWNER_ARRIVALS
+#include "wheel_arrival_control.h"
+#endif
  const unsigned long deltas[]={0,1,62,63,64,511,512,4095,4096,32767,32768,262143,262144,2097151,2097152,16777215,16777216,134217727,134217728,1073741823,1073741824,~0UL,1UL<<63};
  data.binding.closed=1;data.required=contracts[0];write();prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"initial absent drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial publication");++publications;observe(99,"initial");
  for(unsigned trial=0;trial<8;++trial){
-  for(unsigned j=0;j<16;++j){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+j+1)return 8;rt_wheel_request request={};request.clock=trial%2?~0UL-(seed%1024):seed;request.expires=request.clock+deltas[iteration%(sizeof(deltas)/sizeof(deltas[0]))];unsigned slot=iteration%2;auto ticket=enter(trial,slot);auto started=std::chrono::steady_clock::now();call(request);ordinary<<iteration<<','<<trial<<','<<current+1<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';leave(trial,slot,ticket);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
+#ifdef RT_OWNER_ARRIVALS
+ unsigned pending_iteration=0;rt_wheel_request pending_request={};
+#endif
+  for(unsigned j=0;j<16;++j){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+j+1)return 8;rt_wheel_request request={};request.clock=trial%2?~0UL-(seed%1024):seed;request.expires=request.clock+deltas[iteration%(sizeof(deltas)/sizeof(deltas[0]))];
+#ifdef RT_OWNER_ARRIVALS
+ if(j==15){pending_iteration=iteration;pending_request=request;continue;}
+#endif
+ unsigned slot=iteration%2;auto ticket=enter(trial,slot);auto started=std::chrono::steady_clock::now();call(request);ordinary<<iteration<<','<<trial<<','<<current+1<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';leave(trial,slot,ticket);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
   struct rt_wheel_hold hold={};if(compiled)holds[current].write(&hold,sizeof(hold));else{native_wheel_hold.entered=0;native_wheel_hold.stop=0;native_wheel_hold.timed_out=0;}
   auto ticket=enter(trial,0);rt_wheel_request request={};request.clock=trial%2?~0UL-31:1000+trial;request.expires=request.clock+deltas[trial*3];request.hold=1;std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);auto hold_read=[&](){struct rt_wheel_hold r={};if(compiled)holds[current].read(&r,sizeof(r));else{r.entered=__sync_val_compare_and_swap(&native_wheel_hold.entered,0,0);r.stop=__sync_val_compare_and_swap(&native_wheel_hold.stop,0,0);r.timed_out=__sync_val_compare_and_swap(&native_wheel_hold.timed_out,0,0);}return r;};while(!hold_read().entered){if(returned || std::chrono::steady_clock::now()>deadline)std::exit(9);std::this_thread::yield();}
-  unsigned next=current^1;auto prepare_ns=prepare(trial,next);expect(invoke(RT_RUNTIME_GATE),0,"close entries");auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held entry blocks drain");
+  unsigned next=current^1;auto prepare_ns=prepare(trial,next);expect(invoke(RT_RUNTIME_GATE),0,"close entries");
+#ifdef RT_OWNER_ARRIVALS
+ accept_pending(trial,pending_iteration,pending_request);
+#endif
+ auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held entry blocks drain");
 #ifdef RT_WHEEL_LAYOUT
  expect(invoke(RT_RUNTIME_MIG_BEGIN,next,0,1),-EBUSY,"held layout user blocks migration");
 #else
@@ -125,7 +151,12 @@ int main(int argc,char **argv)
 #ifdef RT_WHEEL_LAYOUT
  inverse_refusal(trial);expect(invoke(RT_RUNTIME_REOPEN,0,old),0,"old routes reopen after inverse refusal");expect(invoke(RT_RUNTIME_REOPEN,0,old),-EALREADY,"duplicate reopen refuses");++refusals;
  rt_wheel_request retry=request;retry.hold=0;auto retry_ticket=enter(trial,1);call(retry);leave(trial,1,retry_ticket);output(2000+trial,trial,retry);state=value();observe(trial,"old_reentered");
- expect(invoke(RT_RUNTIME_GATE),0,"close old routes again");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh post-reentry drain");
+#ifdef RT_OWNER_ARRIVALS
+ reserve_then_defer(trial);
+#else
+ expect(invoke(RT_RUNTIME_GATE),0,"close old routes again");
+#endif
+ expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh post-reentry drain");
 #include "wheel_layout_control.h"
 #else
   auto registry=data.registry;data.references[next].ledger.records[1].before.target^=1;write();expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"second route fails after first update");++refusals;++rollbacks;failures+=memcmp(&registry,&data.registry,sizeof(registry)) || data.binding.code_version!=old || !data.binding.closed || data.references[next].ledger.state!=EBPFOS_EFFECT_ROLLED_BACK || data.references[next].ledger.applied;auto rolled=value();failures+=memcmp(&state,&rolled,sizeof(state));observe(trial,"partial_rollback");expect(invoke(RT_RUNTIME_SELECT,next),0,"rebuild entry ledger");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh rollback drain");
@@ -140,7 +171,14 @@ int main(int argc,char **argv)
 #ifdef RT_WHEEL_LAYOUT
  layout_times<<trial<<','<<cancel_copy_ns<<','<<failed_copy_ns<<','<<publish_copy_ns<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(published_at-epoch_started).count()<<'\n';
 #endif
- ++publications;current=next;auto published=value();failures+=memcmp(&state,&published,sizeof(state));observe(trial,"published");rt_wheel_request continued={};continued.clock=request.clock;continued.expires=request.expires+1;auto new_ticket=enter(trial,1);call(continued);leave(trial,1,new_ticket);output(1000+trial,trial,continued);auto completed=value();expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
+ ++publications;current=next;
+#ifdef RT_OWNER_ARRIVALS
+ preserve_pending(trial,"publication_preserves_input");
+#endif
+ auto published=value();failures+=memcmp(&state,&published,sizeof(state));observe(trial,"published");rt_wheel_request continued={};continued.clock=request.clock;continued.expires=request.expires+1;auto new_ticket=enter(trial,1);call(continued);leave(trial,1,new_ticket);output(1000+trial,trial,continued);auto completed=value();expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
+#ifdef RT_OWNER_ARRIVALS
+ preserve_pending(trial,"old_retirement_preserves_input");finish_pending(trial,pending_iteration);
+#endif
  }
  expect(invoke(RT_RUNTIME_GATE),0,"final close");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final drain");
 #ifdef RT_WHEEL_LAYOUT
@@ -155,5 +193,9 @@ int main(int argc,char **argv)
 #ifdef RT_WHEEL_LAYOUT
  <<inverse_refusals<<','
 #endif
- <<failures<<'\n';bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
+ <<failures<<'\n';
+#ifdef RT_OWNER_ARRIVALS
+ std::ofstream("/output/arrival-verdict.csv")<<"accepted,deferred,completed,source_calls,acknowledged,failures\n"<<accepted_inputs<<','<<deferred_inputs<<','<<completed_inputs<<','<<accepted_source_calls<<','<<acknowledged_inputs<<','<<failures<<'\n';
+#endif
+ bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }

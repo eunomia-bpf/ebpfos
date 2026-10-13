@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-wheel-arrivals-20261013-01,native,calc_wheel_index,467,separate native kernel BusyBox activity; no component routing
+rt-wheel-arrivals-20261013-01,compiled,calc_wheel_index,465,separate native kernel BusyBox activity; no component routing
+rt-wheel-arrivals-regression-20261013-01,native,calc_wheel_index,448,separate native kernel BusyBox activity; no component routing
+rt-wheel-arrivals-regression-20261013-01,compiled,calc_wheel_index,338,separate native kernel BusyBox activity; no component routing
