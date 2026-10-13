@@ -12,3 +12,5 @@ host cache control,invalid_table_or_unknown_ELF,full protocol fallback,outcome,n
 actual verifier image,previous_image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,SHA256,native-caller-failures/cache-context.json.gz
 actual verifier image,completed_image,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e,SHA256,native-caller-failures/cache-context.json.gz
 actual verifier image,active_image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,SHA256,native-caller-failures/cache-context.json.gz
+resumed orchestration,frozen_artifacts_unchanged,34,artifacts,results/wk-20261013T025513Z/archive-baseline-recovery.json.gz
+resumed orchestration,object_scoped_protocol,adopted on frozen resume; KVM counts pending,outcome,results/wk-20261013T025513Z/archive-baseline-run.py.gz
