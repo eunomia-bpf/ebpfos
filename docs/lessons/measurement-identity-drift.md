@@ -466,3 +466,12 @@ Keep those distinct populations explicit instead of treating reverse source
 reach or an absent summary row as a measured runtime/zero-path result.
 One original GS wrapper admits in scoped KVM; no new BusyBox closure or native
 execution is inferred. Raw: `results/p-native-gs-boundary-20261013/`.
+
+V's [completed type readback/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261013.md)
+joins changed source-contract cohorts by name: 43 gains and three losses between
+WK `084455Z` and `140427Z`, without isolating a causal rule. Prepared source IDs
+differ from the earlier VMA scope (rotate 11791 versus 11802); saved receipt IDs
+come from the containing inventory. The frozen full-run VMA failure stays
+separate from the later coherent-image scoped leaf admission and its two failed
+real callers. Raw: `results/v-container-boundary-readback-20261013/wk-140427/`;
+this readback invokes no compiler or KVM guest.

@@ -32,5 +32,8 @@ read promotion, new KOperation, per-CPU change or kernel patch is added.
 the latest three-object KVM check and all source/tool/image identities.
 LLVM 18.1.3; scoped L1 source `412d5c22e643`, with 19 coherent header-dependent
 objects; selected source from WK `20261013T140427Z`. Canonical inputs stay in
-place. The active WK batch has an older frozen driver; containing full-run
+place. Completed WK `140427Z` froze before these repairs: rotate still rejects
+beyond `rb_node` at +24; callback 151 rejects nullable input at 9; callback 152
+rejects its scalar child at 12. [Saved receipts/CSV](WK-TYPE-READBACK-20261013.md)
+keep this context separate from the later scoped check. Containing full-run
 acceptance and the original differential remain pending. No whole-image run.

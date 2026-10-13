@@ -37,3 +37,704 @@ scoped source,free_vmap_area_rb_augment_cb_rotate,embedded_offset,16,views.csv
 scoped saved compiler,free_vmap_area_rb_augment_cb_rotate,argument_contracts,2,wk-types.log; views.csv
 scope,,new_KVM_runs,0,readback.json
 scope,,new_whole_image_runs,0,readback.json
+required memory reads,cohort,own_body_gained,3,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,cohort,own_body_lost,3,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,FSE_initDState,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,FSE_initDState,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,LZ4_decompress_fast_continue,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,LZ4_decompress_fast_continue,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,LZ4_decompress_safe_continue,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,LZ4_decompress_safe_continue,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ZSTD_initFseState,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ZSTD_initFseState,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__bpf_map_inc_not_zero,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__bpf_map_inc_not_zero,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__d_instantiate,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__d_instantiate,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__dec_node_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__dec_node_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__dec_zone_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__dec_zone_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__destroy_inode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__destroy_inode,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__futex_unqueue,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__futex_unqueue,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__futex_wake_mark,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__inc_node_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__inc_node_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__inc_zone_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__inc_zone_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__mod_node_page_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__mod_node_page_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__prepare_to_swait,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__prepare_to_swait,current_stop,other: pointer store: destination is not writable,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__put_unused_fd,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__put_unused_fd,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__remove_shared_vm_struct,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__remove_shared_vm_struct,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__rhashtable_walk_find_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__rhashtable_walk_find_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__seq_puts,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__seq_puts,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__show_smap,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__show_smap,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__tlb_gather_mmu,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__tlb_gather_mmu,current_stop,pointer_provenance: # invalid mem access '<symbol>',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__vma_link_file,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,__vma_link_file,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ex_unlink_mutex,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ex_unlink_mutex,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_processor_setup_cpuidle_dev,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_processor_setup_cpuidle_dev,current_stop,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_set_modalias,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_set_modalias,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_detect_hex_prefix,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_detect_hex_prefix,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_detect_octal_prefix,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_detect_octal_prefix,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_pop_generic_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_pop_generic_state,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_push_generic_state,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_hex_prefix,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_hex_prefix,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_leading_zeros,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_leading_zeros,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_whitespace,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,acpi_ut_remove_whitespace,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,add_event_to_ctx,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,add_event_to_ctx,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,add_page_to_zone_llist,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,add_page_to_zone_llist,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,adjust_jmp_off,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,amd_pstate_update_min_max_limit,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,amd_pstate_update_min_max_limit,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,anon_pipe_buf_try_steal,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,anon_pipe_buf_try_steal,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,anon_vma_interval_tree_insert,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,anon_vma_interval_tree_insert,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,arena_vm_open,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,arena_vm_open,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,attach_mnt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,attach_mnt,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,auxv_read,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,auxv_read,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_adj_branches,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_adj_branches,current_stop,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_array_map_seq_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_array_map_seq_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_get_kfunc_addr,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_get_kfunc_addr,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_insn_array_adjust_after_remove,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_insn_array_adjust_after_remove,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_iter_kmem_cache_show_fdinfo,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_iter_kmem_cache_show_fdinfo,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_link_inc_not_zero,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_link_inc_not_zero,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_map_inc_not_zero,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_map_inc_not_zero,current_stop,verifier_limit: The sequence of # jumps is too complex.,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_mprog_delete,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_mprog_delete,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_mprog_insert,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_mprog_insert,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_opt_hard_wire_dead_code_branches,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_opt_hard_wire_dead_code_branches,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_add,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_add,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_fill_jited_linfo,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_fill_jited_linfo,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc_misses_counter,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc_misses_counter,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc_not_zero,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_inc_not_zero,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_stream_init,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_stream_init,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_sub,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_prog_sub,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_remove_fastcall_spills_fills,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_remove_fastcall_spills_fills,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_selem_link_storage_nolock,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_selem_link_storage_nolock,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_stream_stage_commit,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_stream_stage_commit,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_task_acquire,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,bpf_task_acquire,current_stop,verifier_limit: The sequence of # jumps is too complex.,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,btf_parse_graph_root,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,btf_parse_graph_root,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,btf_type_id_size,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,btf_type_id_size,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,buffer_percent_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,buffer_percent_write,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,canon_copy_from_read_buf,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,canon_copy_from_read_buf,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,clear_all_pkt_pointers,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,clear_all_pkt_pointers,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,clear_nlink,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,clear_nlink,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,cmdline_proc_show,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,cmdline_proc_show,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,collect_events,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,collect_events,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,convert_pseudo_ld_imm64,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,copy_from_read_buf,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,copy_from_read_buf,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ctx_event_to_rotate,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ctx_event_to_rotate,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devinfo_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devinfo_next,current_stop,return_abi: At subprogram exit the register # is not a scalar value (mem),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devkmsg_llseek,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devkmsg_llseek,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devpts_reconfigure,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,devpts_reconfigure,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,dma_set_mask,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,dma_set_mask,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,drop_nlink,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,drop_nlink,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,early_serial8250_setup,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,early_serial8250_setup,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,early_serial8250_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,early_serial8250_write,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,echo_char,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,echo_char,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,env_stack_push,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,env_stack_push,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,exchange_tids,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,exchange_tids,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,execdomains_proc_show,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,execdomains_proc_show,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,extract_package,own_body_transition,1 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,extract_package,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,fault_in_iov_iter_readable,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,fault_in_iov_iter_readable,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,file_close_fd_locked,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,file_close_fd_locked,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,file_init_path,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,file_init_path,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,filter_parse_regex,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,find_pid_ns,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,find_task_by_pid_ns,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,flush_signal_handlers,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,flush_signal_handlers,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,folio_batch_remove_exceptionals,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,folio_batch_remove_exceptionals,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_reset_array_ops,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_reset_array_ops,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_traceoff,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_traceoff,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_traceon,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ftrace_traceon,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,g_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,g_next,current_stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,generic_pipe_buf_get,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,generic_pipe_buf_get,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_dev_from_fwnode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_dev_from_fwnode,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_kthread_comm,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_next_freq,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_next_freq,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_option,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_option,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_push_task,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,get_push_task,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,hidinput_setkeycode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,hidinput_setkeycode,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,hrtimer_reprogram,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,hrtimer_reprogram,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,i8042_set_reset,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,i8042_set_reset,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inc_nlink,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inc_nlink,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inode_init_always_gfp,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inode_init_always_gfp,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inode_nohighmem,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,inode_nohighmem,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_default_setkeycode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_default_setkeycode,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_handle_abs_event,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_handle_abs_event,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_handlers_seq_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_handlers_seq_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_mt_assign_slots,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_mt_assign_slots,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_mt_get_slot_by_key,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,input_mt_get_slot_by_key,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,insn_array_update_elem,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,insn_array_update_elem,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,install_unbound_pwq,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,install_unbound_pwq,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,int_seq_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,int_seq_next,current_stop,return_abi: At subprogram exit the register # is not a scalar value (mem),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,intel_commit_scheduling,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,intel_commit_scheduling,current_stop,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,intel_pmu_lbr_save_brstack,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,intel_pmu_lbr_save_brstack,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,intel_pmu_pebs_late_setup,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,invalidate_dynptr,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,invalidate_dynptr,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,invalidate_non_owning_refs,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,invalidate_non_owning_refs,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,io_apic_modify_irq,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,io_apic_modify_irq,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_advance,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_bvec_advance,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_bvec_advance,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_folioq_advance,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_folioq_advance,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,iov_iter_restore,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kill_device,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kill_device,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kthread_probe_data,own_body_transition,1 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kthread_probe_data,current_stop,pointer_provenance: # invalid mem access '<symbol>',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kthread_set_per_cpu,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,kthread_set_per_cpu,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_deactivate,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_deactivate,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_deactivate_file,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_deactivate_file,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_lazyfree,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_lazyfree,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_move_tail,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lru_move_tail,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lzma_len,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,lzma_len,current_stop,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,make_visible,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,make_visible,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_btf_func_reg_size,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_btf_func_reg_size,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_ptr_or_null_regs,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_ptr_or_null_regs,current_stop,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_reg_stack_read,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mark_reg_stack_read,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem16_serial_out,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem16_serial_out,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32_serial_out,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32_serial_out,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32be_serial_in,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32be_serial_in,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32be_serial_out,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem32be_serial_out,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem_serial_out,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mem_serial_out,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mmap_action_prepare,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mnt_add_to_ns,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mnt_add_to_ns,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mnt_set_mountpoint,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mnt_set_mountpoint,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mod_node_page_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mod_node_page_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mod_zone_page_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,mod_zone_page_state,current_stop,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,move_trip_to_sorted_list,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,move_trip_to_sorted_list,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,nbcon_context_can_proceed,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,next_arg,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,next_arg,current_stop,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,nvl_latency_data,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pagemap_scan_pte_hole,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pagemap_scan_pte_hole,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pagemap_scan_test_walk,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pagemap_scan_test_walk,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_bool,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_bool,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_bool_enable_only,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_bool_enable_only,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_byte,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_byte,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_hexint,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_hexint,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_int,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_int,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_long,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_long,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_short,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_short,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_uint,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_uint,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ullong,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ullong,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ulong,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ulong,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ushort,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,param_set_ushort,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pebs_update_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pebs_update_state,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_event_set_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_event_set_state,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_output_copy,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_output_copy,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_sched_cb_dec,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_sched_cb_dec,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_sched_cb_inc,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_sched_cb_inc,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_swevent_del,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,perf_swevent_del,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,proc_dir_llseek,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,propagate_has_child_subreaper,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,propagate_has_child_subreaper,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pt_event_addr_filters_sync,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pt_event_addr_filters_sync,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pt_update_head,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pt_update_head,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pty_remove,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,pty_remove,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,radix_tree_iter_tag_clear,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,radix_tree_iter_tag_clear,current_stop,btf_prototype: arg## fixed memory cannot erase typed write authority,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_advance_iter,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_advance_iter,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_inc_iter,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_inc_iter,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_iter_head_event,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_iter_head_event,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_iter_reset,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_iter_reset,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_move_tail,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_move_tail,current_stop,pointer_provenance: # invalid mem access '<symbol>',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_range_buffer,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_range_buffer,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_set_head_page,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_set_head_page,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_update_meta_page,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rb_update_meta_page,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rcu_watching_snap_save,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rcu_watching_snap_save,current_stop,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,read_ahead_kb_store,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,read_ahead_kb_store,current_stop,no_diagnostic,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_lock_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_lock_state,current_stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference_nomark,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference_nomark,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,release_reference_state,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,remove_hrtimer,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,remove_hrtimer,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,render_cap_t,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,render_cap_t,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,render_sigset_t,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,render_sigset_t,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,requeue_task_rt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,requeue_task_rt,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rhashtable_walk_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rhashtable_walk_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rhashtable_walk_peek,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rhashtable_walk_peek,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ring_buffer_nest_start,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,ring_buffer_nest_start,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rotate_ctx,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rq_offline_rt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rq_offline_rt,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rq_online_rt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,rq_online_rt,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,save_register_state,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,save_register_state,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,scrub_special_slot,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,scrub_special_slot,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_buf_print_seq,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_buf_print_seq,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_pad,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_pad,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_decimal_ll,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_decimal_ll,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_decimal_ull_width,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_decimal_ull_width,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_hex_ll,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_put_hex_ll,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_putc,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_putc,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,seq_write,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,serial8250_early_in,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,serial8250_early_in,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,serial8250_early_out,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,serial8250_early_out,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_ftrace_dump_on_oops,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_ftrace_dump_on_oops,current_stop,"memory_bounds: invalid access to map value, value_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_nlink,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_nlink,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_primary_fwnode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_primary_fwnode,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_secondary_fwnode,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_secondary_fwnode,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_task_stack_end_magic,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,set_task_stack_end_magic,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,show_vfsmnt_opts,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,show_vfsmnt_opts,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,show_vma_header_prefix,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_ioremap_prepare,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_strntoll,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_strntoll,current_stop,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_strtol,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_strtol,current_stop,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_transaction_read,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_transaction_read,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_transaction_set,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,simple_transaction_set,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,strreplace,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,strreplace,current_stop,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,strsep,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,strsep,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_func_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_func_next,current_stop,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_mod_start,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_mod_start,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_probe_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,t_probe_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,timer_list_next,own_body_transition,1 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,timer_list_next,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tlb_gather_mmu_vma,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tlb_gather_mmu_vma,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_append_boot_param,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_append_boot_param,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_ctxwake_bin,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_ctxwake_bin,current_stop,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_ctxwake_hex,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_ctxwake_hex,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_event_ignore_this_pid,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_event_ignore_this_pid,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_fn_bin,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_fn_bin,current_stop,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_fn_hex,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_fn_hex,current_stop,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_bputs_msg_only,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_bputs_msg_only,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_printk_msg_only,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_printk_msg_only,current_stop,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_seq,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,trace_print_seq,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_disable,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_disable,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_enable,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_enable,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_off,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_off,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_on,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracer_tracing_on,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracing_syscall_buf_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tracing_syscall_buf_write,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,transfer_propagation,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,transfer_propagation,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_init_termios,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_init_termios,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_ldiscs_seq_next,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_ldiscs_seq_next,current_stop,return_abi: At subprogram exit the register # is not a scalar value (mem),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_port_install,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_port_install,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_port_link_device,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_port_link_device,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_standard_install,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,tty_standard_install,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,uart_install,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,uart_install,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vm_area_register_early,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vm_area_register_early,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vma_interval_tree_insert,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vma_interval_tree_insert,current_stop,memory_bounds: access beyond BTF type bounds,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vma_interval_tree_insert_after,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vma_interval_tree_insert_after,current_stop,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vmstat_show,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,vmstat_show,current_stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,wb_io_lists_depopulated,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,wb_io_lists_depopulated,current_stop,memory_alignment: misaligned access off (#; #)+# size #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,wq_update_node_max_active,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,wq_update_node_max_active,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,write_iter_null,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_clear_mark,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_clear_mark,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_init_marks,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_init_marks,current_stop,pointer_provenance: # invalid mem access '<symbol>',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_set_mark,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xas_set_mark,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xattr_list_one,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xattr_list_one,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xol_fault,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,xol_fault,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,yield_task_rt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,yield_task_rt,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory reads,zone_set_pageset_high_and_batch,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,cohort,own_body_gained,1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,cohort,own_body_lost,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,acpi_ps_init_op,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,acpi_ps_init_op,current_stop,other: # type=scalar expected=fp,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,acpi_ut_push_generic_state,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,add_page_to_zone_llist,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,add_page_to_zone_llist,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,attach_mnt,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,attach_mnt,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,bpf_mprog_delete,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,bpf_mprog_delete,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,bpf_mprog_insert,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,bpf_mprog_insert,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,btf_set_base_btf,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,btf_set_base_btf,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,early_serial8250_rs2_setup,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,event_trigger_separate_filter,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,event_trigger_separate_filter,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,filter_parse_regex,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,find_vma_prev,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,init_file,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,inode_init_always_gfp,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,inode_init_always_gfp,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_bvec,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_discard,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_folio_queue,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_init,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_kvec,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,iov_iter_xarray,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,llist_add,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,llist_add,current_stop,loop_bound: infinite loop detected at insn #,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,llist_add.15339,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,llist_add.15339,current_stop,verifier_limit: The sequence of # jumps is too complex.,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,mmap_zero_private_success,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,mnt_add_to_ns,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,mnt_add_to_ns,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,mnt_set_mountpoint,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,mnt_set_mountpoint,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,of_phandle_args_to_fwspec,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,ps2_init,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,swiotlb_dev_init,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,tty_port_install,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,tty_port_install,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,vm_area_add_early,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,vm_area_add_early,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,xol_fault,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,xol_fault,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory stores,zone_pcp_init,own_body_transition,1 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,cohort,own_body_gained,1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,cohort,own_body_lost,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,__mutex_remove_waiter,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,__mutex_remove_waiter,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,collect_event,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,collect_event,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,insert_vmap_area,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,insert_vmap_area,current_stop,other: # is ptr_rb_node invalid negative access: off=-#,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+required memory alternative branches,post_alloc_hook,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,cohort,own_body_gained,21,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,cohort,own_body_lost,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,_aggregate_choices,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,_remove_hidden_choices,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,acpi_parse_sbf,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,array_map_gen_lookup,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,array_map_lookup_elem,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,array_of_map_gen_lookup,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,auxiliary_match,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,auxiliary_match,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,bpf_map_struct_ops_info_fill,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,eprobe_dyn_event_is_busy,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,eprobe_dyn_event_match,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,eprobe_dyn_event_match,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,events_ht_sysfs_show,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,hybrid_format_is_visible,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,insn_array_lookup_elem,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,internal_container_klist_get,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,map_lsapic_id,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,percpu_array_map_gen_lookup,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,percpu_array_map_lookup_elem,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,percpu_array_map_lookup_percpu_elem,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,perf_reg_value,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,pnp_bus_match,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,pnp_bus_match,current_stop,btf_prototype: Caller passes invalid args into func## ('<symbol>'),results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,power_supply_match_device_by_name,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,serio_bus_match,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,trace_uprobe_is_busy,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+enclosing readers and returned views and late writers,uprobe_multi_link_filter,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,cohort,own_body_gained,17,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,cohort,own_body_lost,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,__get_old_timespec32,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,__get_old_timespec32,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,_copy_to_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,_copy_to_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,arch_get_shadow_stack_status,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,arch_prctl_get_branch_landing_pad_state,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,bad_inode_readlink,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,bpf_dummy_read,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,bpf_dummy_write,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,bpf_prog_test_run_syscall,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,bpf_prog_test_run_tracing,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,default_read_file,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,default_write_file,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,fault_in_subpage_writeable,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,fault_in_subpage_writeable,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,generic_read_dir,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,get_old_timespec32,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,get_old_timespec32,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,get_timespec64,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,get_timespec64,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,get_xsave_addr_user,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,graph_depth_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,graph_depth_write,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtobool_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtobool_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoint_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoint_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtol_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtol_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoll_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoll_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtos16_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtos16_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtos8_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtos8_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtou16_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtou16_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtou8_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtou8_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtouint_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtouint_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoul_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoul_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoull_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,kstrtoull_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,post_copy_siginfo_from_user,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,post_copy_siginfo_from_user,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,read_null,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,strnlen_user_nofault,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,strnlen_user_nofault,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,syscall_user_dispatch_set_config,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,syscall_user_dispatch_set_config,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,token_get_info_by_fd,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,token_get_info_by_fd,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,tracing_err_log_write,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,tracing_free_buffer_write,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,tracing_nsecs_write,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,tracing_nsecs_write,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,tracing_write_stub,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,user_termio_to_kernel_termios,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,user_termio_to_kernel_termios,current_stop,koperation_registration: kfunc btf_id # is not registered as a KOperation,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,write_full,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+user address caller inputs,write_null,own_body_transition,0 to 1,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,cohort,own_body_gained,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,cohort,own_body_lost,0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,__pause_named_trigger,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,__pause_named_trigger,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,buffer_pipe_buf_get,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,buffer_pipe_buf_get,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,clear_buffer_attributes,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,clear_buffer_attributes,current_stop,pointer_provenance: # invalid mem access 'mem_or_null',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,ebpfos_executor_root_lease_try_begin_slot_rcu,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,ebpfos_executor_root_lease_try_begin_slot_rcu,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,ftrace_hash_rec_update_modify,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,ftrace_hash_rec_update_modify,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,hybrid_set_cpu_capacity,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,hybrid_set_cpu_capacity,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,insn_get_code_seg_params,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,insn_get_code_seg_params,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,update_vsyscall,own_body_transition,0 to 0,results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+read only object arguments,update_vsyscall,current_stop,pointer_provenance: # invalid mem access 'scalar',results/v-container-boundary-readback-20261013/wk-140427/readback.json.gz
+WK 140427 saved receipt,root_dev_setup,load_id,67,results/v-container-boundary-readback-20261013/wk-140427/root_dev_setup.verifier.gz
+WK 140427 saved receipt,root_dev_setup,processed_instructions,14,results/v-container-boundary-readback-20261013/wk-140427/root_dev_setup.json.gz
+WK 140427 saved receipt,set_trace_boot_clock,load_id,7121,results/v-container-boundary-readback-20261013/wk-140427/set_trace_boot_clock.verifier.gz
+WK 140427 saved receipt,set_trace_boot_clock,processed_instructions,14,results/v-container-boundary-readback-20261013/wk-140427/set_trace_boot_clock.json.gz
+WK 140427 saved receipt,set_cmdline_ftrace,load_id,7123,results/v-container-boundary-readback-20261013/wk-140427/set_cmdline_ftrace.verifier.gz
+WK 140427 saved receipt,set_cmdline_ftrace,processed_instructions,14,results/v-container-boundary-readback-20261013/wk-140427/set_cmdline_ftrace.json.gz
+WK 140427 saved receipt,acpi_backlight,load_id,15942,results/v-container-boundary-readback-20261013/wk-140427/acpi_backlight.verifier.gz
+WK 140427 saved receipt,acpi_backlight,processed_instructions,14,results/v-container-boundary-readback-20261013/wk-140427/acpi_backlight.json.gz
+WK 140427 saved receipt,vma_interval_tree_augment_rotate,load_id,11802,results/v-container-boundary-readback-20261013/wk-140427/vma_interval_tree_augment_rotate.verifier.gz
+WK 140427 saved receipt,vma_interval_tree_augment_rotate,processed_instructions,6,results/v-container-boundary-readback-20261013/wk-140427/vma_interval_tree_augment_rotate.json.gz
+WK 140427 saved receipt,__ebpfos_callback_151,load_id,21151,results/v-container-boundary-readback-20261013/wk-140427/__ebpfos_callback_151.verifier.gz
+WK 140427 saved receipt,__ebpfos_callback_151,processed_instructions,8,results/v-container-boundary-readback-20261013/wk-140427/__ebpfos_callback_151.json.gz
+WK 140427 saved receipt,__ebpfos_callback_152,load_id,21152,results/v-container-boundary-readback-20261013/wk-140427/__ebpfos_callback_152.verifier.gz
+WK 140427 saved receipt,__ebpfos_callback_152,processed_instructions,11,results/v-container-boundary-readback-20261013/wk-140427/__ebpfos_callback_152.json.gz
