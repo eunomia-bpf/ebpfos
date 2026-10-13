@@ -1,0 +1,22 @@
+scope,metric,value,unit,raw_source
+queued handoff,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,sha256,readback.json.gz
+queued handoff,btf_sha256,10b403d5df0eeb499b47251a9bd78f69a1e5c8ee04dec5c5c86492cb8e03f177,sha256,readback.json.gz
+queued handoff,native_set_sha256,bfae6897100b7f142b38fc54c56f4664e31b0444e5ad76570e4d8d8ce50cb98d,sha256,readback.json.gz
+queued handoff,native_inline_sha256,fe353bfc3f228498fc160fd340e09f40e6d24182b6c23409c8ccfdd12afc2166,sha256,readback.json.gz
+queued handoff,libbpf_sha256,e69a0fa5f77b4c7a98890bc62049ba7694a73784f392abe846fcfc335409e4bf,sha256,readback.json.gz
+handoff readback,registered_functions,32,observations,readback.json.gz
+handoff readback,ELF_set_bytes,264,observations,readback.json.gz
+handoff readback,configuration_changes,0,observations,readback.json.gz
+handoff readback,reviewed_final_controls,16,observations,readback.json.gz
+handoff readback,accepts,4,observations,readback.json.gz
+handoff readback,rejects,12,observations,readback.json.gz
+handoff readback,new_WK_KVM_loads,0,observations,readback.json.gz
+new queued import versus checked 26,__SCT__apic_call_send_IPI_all,1,function,readback.json.gz
+new queued import versus checked 26,__SCT__apic_call_send_IPI_allbutself,1,function,readback.json.gz
+new queued import versus checked 26,__SCT__apic_call_send_IPI_mask,1,function,readback.json.gz
+new queued import versus checked 26,__SCT__apic_call_send_IPI_mask_allbutself,1,function,readback.json.gz
+new queued import versus checked 26,__SCT__apic_call_send_IPI_self,1,function,readback.json.gz
+new queued import versus checked 26,default_idle,1,function,readback.json.gz
+SC saved original load,apic_send_IPI_allbutself_before,-13,load rc,readback.json.gz
+SC saved original load,apic_send_IPI_allbutself_after,0,load rc,readback.json.gz
+SC saved original load,native_send_call_func_ipi_after,-13,load rc,readback.json.gz

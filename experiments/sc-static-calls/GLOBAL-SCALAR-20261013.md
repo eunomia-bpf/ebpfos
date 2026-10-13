@@ -5,7 +5,7 @@ Raw: `results/sc-global-scalar-20261013/` (compressed, retained).
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Transport actual imported maxima through unchanged global formals; check every ordinary caller | `apic_send_IPI_allbutself`: +1 scoped original body | Same 31-import L1 image: baseline rejects the vector; annotated body loads at 24 processed instructions. Both originals retain identical executable body bytes. |
+| Transport actual imported maxima through unchanged global formals; check every ordinary caller | `apic_send_IPI_allbutself`: +1 scoped original body | Same 32-import L1 image: baseline rejects the vector; annotated body loads at 24 processed instructions. Both originals retain identical executable body bytes. |
 | Diagnostic entry checks its volatile scalar against the emitted contract | Included above | First entry rejected before the body; guarded entry loads. Final shared scalar matrix: 4 accept / 12 reject. |
 
 The affected APIC bindings each block **12,862 compiled roots** in saved WK
@@ -19,7 +19,7 @@ Kernel `607840eab`, image `11d33b167c3e`, LLVM 18.1.3; four-vCPU/1-GB KVM,
 load only, unchanged one-million-instruction limit. This is the approved generic
 L1 global-argument-contract extension, not an unchanged-stock-kernel verdict.
 The image reuses merged-container build `6cb6b4ac3` in place, replacing only
-BTF/verifier objects and rebuilding the same 31 native registrations. No new
+BTF/verifier objects and rebuilding the same 32 native registrations. No new
 native entry, KOperation, source-body instruction or execution claim. The
 complete physical scalar is checked; invalid type/bound/upper-bit controls
 reject. Ordinary callbacks retain the stock static-function gate; the tagged

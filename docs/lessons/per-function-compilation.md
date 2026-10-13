@@ -305,3 +305,11 @@ remain separate, and WK's active eleven-import wave and checked queued
 26-import image stay unchanged. Use the registration set's actual ELF extent
 for image counts, as P's [idle readback/CSVs](../../experiments/p-asm-files/native-idle-20261013.md)
 already does when correcting its earlier IRQ image count.
+
+The [global-scalar handoff readback/CSV](../history/wk-runs/wk-native-global-scalar-20261013.md)
+finds the same distinction at an image boundary: its prose says 31, but the
+frozen compiler/resolver lists and ELF header all contain 32, including P's
+already-declared `default_idle`. The 264-byte set and its 32 function symbols
+agree. Correct the prose from those actual artifacts before queuing the guest;
+the readback creates no fresh KVM verdict or whole-image gain. An unavailable
+optional Python ELF package is handled by the retained stdlib metadata reader.
