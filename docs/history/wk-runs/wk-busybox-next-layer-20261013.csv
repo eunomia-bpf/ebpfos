@@ -1,0 +1,19 @@
+scope,rank,function,BusyBox_paths_blocked,cause,owner,state,direct_source_callers,evidence
+hypothetical next layer,1,_find_next_zero_bit,847,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,2,pcpu_chunk_refresh_hint,847,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,3,__anon_vma_interval_tree_augment_rotate,846,memory_bounds: access beyond BTF type bounds,V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,4,__ebpfos_callback_151,846,pointer_provenance: # invalid mem access 'mem_or_null',V,rejected,vma_interval_tree_insert;vma_interval_tree_insert_after,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,5,_find_last_bit,846,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,6,ktime_get_coarse_real_ts64_mg,846,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,7,pcpu_block_refresh_hint,846,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,8,pcpu_chunk_relocate,846,pointer_provenance: # invalid mem access '<symbol>',V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,9,strcmp,846,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,10,xattr_resolve_name,846,codegen: unsupported argument ABI,V,not_checked,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,11,__bitmap_clear,845,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,12,__default_send_IPI_dest_field,845,pointer_provenance: # invalid mem access 'scalar',V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,13,__ebpfos_callback_152,845,pointer_provenance: # invalid mem access 'scalar',V,rejected,vma_interval_tree_remove,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,14,__lookup_mnt,845,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+hypothetical next layer,15,__put_unused_fd,845,pointer_provenance: # invalid mem access 'mem_or_null',V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+assumed own-body admission,,vma_interval_tree_augment_rotate,849,memory_bounds: access beyond BTF type bounds,V,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+assumed own-body admission,,_find_next_bit,848,loop_bound: infinite loop detected at insn #,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz
+assumed own-body admission,,pcpu_next_md_free_region,848,verifier_limit: The sequence of # jumps is too complex.,U,rejected,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz

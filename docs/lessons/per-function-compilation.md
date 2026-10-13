@@ -304,6 +304,14 @@ The operator’s current-stage [native-set plan](../native-set.md) is measured b
 
 The [BusyBox-path coverage/CSV](../history/wk-runs/wk-busybox-coverage-20261012.md) joins 1,012 trace names to saved original-function flags: 53 admit with closure, versus 58 own-body admissions. Compact history no longer retains every auxiliary verdict. Use its audited closure flags for historical coverage, keep unretained auxiliary names separate from observed failures, and use full live auxiliary rows in each new report. A listed native candidate cannot close an old unlowered call, and static closure qualification does not establish executed replacement or boot.
 
+The [next-layer readback/CSV](../history/wk-runs/wk-busybox-next-layer-20261013.md)
+uses the completed summary's full blocker ranking, which had every auxiliary
+verdict available, and checks 18 path counts against its saved graph. Assuming
+three own-body admissions removes only those named barriers; their callees and
+the rotate callers' two callback-body failures remain obligations. Overlapping
+path counts give repair priorities, not a projected closure gain. Compact
+original flags alone cannot reconstruct the callbacks' recorded failure causes.
+
 ## Named admission did not satisfy missing closure dependencies, 2026-10-13
 
 The [blocker-ranking repair/CSV](../history/wk-runs/wk-blocker-rank-20261013.md)
