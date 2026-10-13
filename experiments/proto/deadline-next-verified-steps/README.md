@@ -48,6 +48,27 @@ the original WK function is still rejected. The test image is Linux
 Its unchanged verifier/JIT and limits differ in context from WK's current L1
 image. No product change or whole-image run.
 
+## Exact compiler shape for U
+
+Use the original leaf's three loop edges; no helper outlining or new machine
+operation is needed. In the table, `bb.N` abbreviates the retained block name
+`pick_next_pushable_dl_task.bb.N`.
+
+| Phase | Taken edge | Saved source values | Resumption |
+|---:|---|---|---|
+| 1 | `bb.8` → `bb.2` | The completed successor (`%29` in the retained source) and cross-block inputs | Test that saved node's `on_cpu`; do not restart at the cached first node. |
+| 2 | `bb.5` → `bb.5` | The already-read non-NULL left child (`%19`) and enclosing successor state | Read this child's left field and continue the descent. |
+| 3 | `bb.7` → `bb.6` | The masked parent (`%24`), after comparing the former current node with the parent's right child | Make that parent current and read its packed parent field; do not repeat the preceding right-child read. |
+
+The unchanged cut stores predecessor PHI values before each pending return and
+spills all cross-block values conservatively: fifteen full-width spills in the
+168-byte record. Word 4 selects phase 0 (original entry), phases 1/2/3 (the
+headers above), or phase 4 (already complete). Word 5 stays unpublished until
+the original result path finishes both volatile task reads. Invalid phases
+refuse without changes. The sixteen-call wrapper resumes the same record and
+returns early on completion; its quantum imposes no source traversal limit.
+This shape is a readback of the published run, with no new execution.
+
 [Analysis](analysis.md), [measurements](measurements.csv), [cuts](boundaries.csv),
 [coverage](coverage.csv), [attempts](attempts.csv). Raw KVM output is compressed
 under `results/proto-deadline-next-20261013-02/`; failed preparation remains

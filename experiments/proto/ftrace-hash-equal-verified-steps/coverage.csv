@@ -1,0 +1,14 @@
+category,cases,reads,left_entries,right_entries,bucket_backedges,left_backedges,right_backedges,raw
+true,199,75223,3160,27661,11127,2361,24501,results/proto-ftrace-hash-equal-20261013-01
+false,204,29238,1089,11698,1992,678,10744,results/proto-ftrace-hash-equal-20261013-01
+equal_unique_sets,45,23940,918,9042,3096,564,8124,results/proto-ftrace-hash-equal-20261013-01
+missing_key,108,27864,1053,11271,1926,678,10326,results/proto-ftrace-hash-equal-20261013-01
+duplicate_left,36,7020,918,918,3096,882,0,results/proto-ftrace-hash-equal-20261013-01
+duplicate_right,36,2072,45,436,840,0,418,results/proto-ftrace-hash-equal-20261013-01
+count_mismatch,45,99,0,0,0,0,0,results/proto-ftrace-hash-equal-20261013-01
+alias,45,25812,918,9978,3096,564,9060,results/proto-ftrace-hash-equal-20261013-01
+empty_classification,64,1172,0,0,1020,0,0,results/proto-ftrace-hash-equal-20261013-01
+inconsistent_count,18,998,195,195,45,155,0,results/proto-ftrace-hash-equal-20261013-01
+collision,6,15484,202,7519,0,196,7317,results/proto-ftrace-hash-equal-20261013-01
+256_left_buckets,169,30981,1224,6554,12936,294,5375,results/proto-ftrace-hash-equal-20261013-01
+63_entries,74,69962,2442,30300,2919,1834,27894,results/proto-ftrace-hash-equal-20261013-01

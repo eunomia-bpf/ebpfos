@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,3,3,0,95637,1000000,1022,1022,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-ftrace-hash-equal-20261013-01
+1,0,257,1360,21776,256,26,3,0,3,416,1000000,31,31,1,0,403,104461,51403,3968,0,,results/proto-ftrace-hash-equal-20261013-01
+16,0,320,1645,21776,256,26,3,0,3,479,1000000,39,39,1,1,403,104461,3089,248,0,,results/proto-ftrace-hash-equal-20261013-01

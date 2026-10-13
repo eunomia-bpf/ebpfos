@@ -1,0 +1,3 @@
+attempt,stage,native,compiled,raw
+preflight,single original leaf extracted; no execution,unrun,unrun,results/proto-ftrace-hash-equal-20261013-preflight
+01,fresh scoped extraction and separate native/eBPF KVM complete,0,0,results/proto-ftrace-hash-equal-20261013-01

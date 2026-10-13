@@ -1,0 +1,4 @@
+phase,source_edge,header,loop_depth,executed_backedges,cases,saved_state,resume,raw
+1,ops_equal.bb.18 -> ops_equal.bb.12,ops_equal.bb.12,1,13119,133,incremented bucket index; captured left bucket array and size; right hash pointer,read next left bucket,results/proto-ftrace-hash-equal-20261013-01
+2,ops_equal.bb.17 -> ops_equal.bb.14,ops_equal.bb.14,2,3039,121,"already read next left entry; current bucket index; right bucket array, zero-exponent test and shift",read next left key; form right lookup bucket,results/proto-ftrace-hash-equal-20261013-01
+3,ops_equal.bb.16 -> ops_equal.bb.15,ops_equal.bb.15,3,35245,122,current mismatching right entry; captured left key and entry; bucket index and both hash parameters,read current right entry next field; compare following entry key,results/proto-ftrace-hash-equal-20261013-01
