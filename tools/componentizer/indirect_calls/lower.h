@@ -48,8 +48,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
   }
   uint64_t identity(Function *f) {
     auto old=identities.find(f);if(old!=identities.end())return old->second;
-    uint64_t id=14695981039346656037ULL;
-    for(unsigned char ch:f->getName()){id^=ch;id*=1099511628211ULL;}
+    uint64_t id=ebpfos::sourceFunctionIdentity(*f);
     if(!id || (identityOwners.count(id) && identityOwners[id]!=f))
       report_fatal_error("function entry identity collision");
     identityOwners[id]=f;return identities[f]=id;

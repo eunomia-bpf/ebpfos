@@ -26,6 +26,11 @@ without changing the call's instructions or ordering.
   completeness flag, candidate array and count. The entry declaration carries
   its actual LLVM function prototype and BTF id. Candidate arrays include
   mismatches as unresolved dependencies; they do not permit those links.
+  Candidate arrays use source identity/prototype pairs, with names in
+  `__ebpfos_static_function_references`, rather than function addresses in
+  data. They follow trampoline-to-entry replacement and retain exactly the
+  metadata target set. Publication resolves compatible verified exports;
+  source keys, initial values and selected-state values keep their meanings.
 * `ebpfos-static-call-bind` consumes a JSON object at
   `EBPFOS_STATIC_CALL_SELECTION` mapping source key names to selected function
   names. It resolves the calls and registry's selected target before codegen,

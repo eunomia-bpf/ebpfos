@@ -574,3 +574,11 @@ before compilation. Owned links stay on the repository filesystem, and the
 controller's actual tool directory is checked before retry. Evidence and
 source snapshots remain compressed under
 `results/p-native-segment-callers-20261013/`.
+
+The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+first moves a baseline control outside its include tree; its relative native
+header then fails to resolve (build return 1). Explicit paths within the frozen
+tree repair the diagnostic. The completed old compiler control returns 1
+because its static target dictionary is absent; candidate controls pass. These
+are separate build and behavioral failures, retained in
+`results/sc-static-target-references-20261013/`, with no KVM result.

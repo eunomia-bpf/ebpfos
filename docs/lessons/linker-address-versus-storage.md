@@ -118,3 +118,12 @@ every target dependency. Publication must still resolve a verified compatible
 export. The six-body source comparison changes no instruction, operand or
 call attribute; no target set or admission is declared complete. Raw:
 `results/sc-typed-target-descriptors-20261013/` (compressed).
+
+The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+finds the same false initializer in static-call candidate arrays. Source
+identity/prototype references remove 430 compiler initializer references from
+the two leading saved bindings, covering 215 targets; four caller bodies,
+source states, target metadata and completeness flags stay unchanged. Native
+`default_idle` and `mwait_idle` lose two such references each. Real source
+values are retained. Compiler controls pass; original admission awaits WK.
+Raw: `results/sc-static-target-references-20261013/` (compressed).

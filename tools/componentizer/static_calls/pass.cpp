@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "../btf_image_types.h"
 #include "binding.h"
+#include "function_references.h"
 #include "registered_objects.h"
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../indirect_calls/asm_body_calls.h"
@@ -2559,6 +2560,7 @@ struct Lower:PassInfoMixin<Lower> {
     auto *ptr=PointerType::getUnqual(c);
     auto *record=StructType::create(c,{ptr,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
     SmallVector<Constant *> table;
+    SmallVector<GlobalVariable *> candidateTables;
     unsigned lowered=0,blocked=0;json::Array bindingRows;
     SmallVector<std::pair<Function *,Function *>> references;
     SmallVector<StringRef> metadataKinds;c.getMDKindNames(metadataKinds);
@@ -2604,6 +2606,7 @@ struct Lower:PassInfoMixin<Lower> {
       auto *targetTable=new GlobalVariable(m,targetType,true,GlobalValue::InternalLinkage,
         ConstantArray::get(targetType,pointers),"__ebpfos_targets_"+key->getName());
       targetTable->setSection(".ebpfos.binding.targets");
+      candidateTables.push_back(targetTable);
       Constant *initial=b.initial && isa<Constant>(b.initial) ? cast<Constant>(b.initial) : ConstantPointerNull::get(ptr);
       table.push_back(ConstantStruct::get(record,{entry,key,initial,initial,integer(b.proto),integer(complete),targetTable,integer(pointers.size())}));
       for(auto *call:b.calls) {
@@ -2617,6 +2620,11 @@ struct Lower:PassInfoMixin<Lower> {
     // Rewrite after all rows exist: an initializer/candidate can itself
     // contain a binding reference, and must follow the same replacement.
     for(auto [trampoline,entry]:references)ebpfos::replaceBindingReferences(*trampoline,*entry);
+    // Build dependency references after replacing trampoline values: a
+    // candidate can itself denote another binding and must name that entry.
+    ebpfos::StaticTargetReferences targetReferences(m);
+    targetReferences.replaceTargetArrays(candidateTables,[&](Function *target){return a.prototype(target);});
+    targetReferences.publish();
     if(const char *report=std::getenv("EBPFOS_STATIC_BINDINGS_OUT")) {
       json::Array storage;
       for(auto &g:m.globals())if(!a.variable(&g)) {
@@ -2626,7 +2634,7 @@ struct Lower:PassInfoMixin<Lower> {
       }
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write static binding report");
-      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"bindings",std::move(bindingRows)},
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"target_schema",2},{"bindings",std::move(bindingRows)},
         {"debug_storage_objects",std::move(storage)},{"unassociated_updates",std::move(a.unassociated)}}));
     }
     errs()<<"static_calls_lowered="<<lowered<<" blocked_prototypes="<<blocked<<" binding_entries="<<table.size()<<"\n";

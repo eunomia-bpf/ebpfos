@@ -82,6 +82,25 @@ def main():
     print('Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass')
     run(['clang', '-O1', '-g', '-emit-llvm', '-c', fixture, '-o', out/'fixture.bc'])
     run(['clang', '-target', 'bpf', '-O1', '-g', '-c', fixture, '-o', out/'fixture.o'])
+    flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs', 'all'], text=True).split()
+    run(['clang++', '-O1', Path(__file__).with_name('test_registry_references.cpp'),
+         '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
+         '-o', out/'registry-references', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'registry-references', out/'fixture.bc', out/'fixture.o'])
+    run([out/'registry-references', out/'null.bc', out/'null.o'])
+    # A candidate may denote another binding; dictionary names must follow
+    # the same replacement as the target metadata. Empty sets stay empty.
+    (out/'reference-variants.c').write_text(fixture.read_text()+'''
+void install_binding_reference(void) {
+    __static_call_update(&__SCK__sample, __SCT__sample, __SCT__same);
+}
+extern long __SCT__empty(long);
+struct static_call_key __SCK__empty = { 0, 1 };
+long empty_caller(long value) { return __SCT__empty(value); }
+''')
+    run(['clang','-O1','-g','-emit-llvm','-c',out/'reference-variants.c','-o',out/'reference-variants.bc'])
+    run(['clang','-target','bpf','-O1','-g','-c',out/'reference-variants.c','-o',out/'reference-variants.o'])
+    run([out/'registry-references',out/'reference-variants.bc',out/'reference-variants.o'])
     env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/'fixture.o'),
            'EBPFOS_STATIC_CALL_OUT': str(out/'discovery.json')}
     run(['opt', '-passes=verify', out/'fixture.bc', '-o', out/'before.bc'])

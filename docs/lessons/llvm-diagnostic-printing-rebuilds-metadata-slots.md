@@ -86,3 +86,10 @@ pass attaches its checked entry description. The corrected diagnostic ignores
 only that metadata attachment; the separate C++ cleanup control checks actual
 instruction and operand identities. The initial failure is retained in
 `results/sc-discard-addressability-20261013/`.
+
+The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+repeats the `IRReader.h` incomplete-Module build failure before its four-body
+metadata inspection. The explicit `Module.h` include repairs that diagnostic;
+its failed build and completed query remain compressed under
+`results/sc-static-target-references-20261013/`. This is host preparation,
+with no guest or admission result.
