@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[IRQ-enable boundary/CSVs](native-irq-enable-20261013.md): original primitive
+registered; three originals (two BusyBox paths) move from STI refusal to
+compilation. Balanced regions match 4,096 candidate/1,024 native cases; both
+permission controls reject and both guests are reclaimed. WK admission pending.
+
 [TRAP boundary readback/CSV](native-trap-boundaries-20261013.md): original
 BUG/WARN declarations captured. `BUG_func` imports with zero calls; its
 alternative-patching address remains an obligation. WARN's varargs frame and

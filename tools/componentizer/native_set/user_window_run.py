@@ -57,7 +57,7 @@ def command(raw, argv, name, **kwargs):
     return result.stdout
 
 
-def guest(raw, work, image, files, launch, label):
+def guest(raw, work, image, files, launch, label, *, kernel_args=()):
     fs = work / (label + '-fs')
     for directory in ('bin', 'dev', 'proc', 'sys', 'output'):
         (fs / directory).mkdir(parents=True, exist_ok=True)
@@ -88,6 +88,8 @@ def guest(raw, work, image, files, launch, label):
             '-m', '1024', '-kernel', str(image), '-initrd', str(initrd),
             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
             '-nographic', '-no-reboot']
+    if kernel_args:
+        argv[argv.index('-append') + 1] += ' ' + ' '.join(kernel_args)
     packed(raw / (label + '.command.json.gz'), json.dumps(dict(
         argv=argv, image_sha256=sha(image), inputs={name: sha(path) for name, path in files.items()})).encode())
     serial = work / (label + '.serial.log')

@@ -11,10 +11,18 @@ struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[4]; };
 volatile struct answer closure_answer SEC(".bss.answer");
 volatile unsigned long irq_region_word SEC(".bss.irq_word");
+#ifdef IRQ_NATIVE_HEADERS
+#include <asm/irqflags.h>
+#define READ_FLAGS(word) do { (word) = native_save_fl(); } while (0)
+#define SAVE_FLAGS(word) READ_FLAGS(word)
+#define DISABLE() native_irq_disable()
+#define ENABLE() native_irq_enable()
+#else
 #define READ_FLAGS(word) asm volatile("pushfq; popq %0" : "=r"(word) : : "memory")
 #define SAVE_FLAGS(word) asm volatile("# irq-token-save\n pushfq; popq %0" : "=r"(word) : : "memory")
 #define DISABLE() asm volatile("cli" : : : "memory")
 #define ENABLE() asm volatile("sti" : : : "memory")
+#endif
 #ifdef IRQ_EXPORT_DRIVER
 #if defined(IRQ_EXPORT_MISSING_RESTORE) && defined(NATIVE_KERNEL_BUILTIN)
 #error "Missing-restore control is compile/load only; never execute it natively"

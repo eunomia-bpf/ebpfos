@@ -1,0 +1,26 @@
+kind,check,key_data,verdict
+family,distinct region/seed pairs,1024,pass
+family,native cases,1024,pass
+family,candidate cases,4096,pass
+family,IF/data differences,0,pass
+family,entry/final IF guard failures,0,pass
+permission,without CAP_SYS_BOOT,-13,reject
+permission,ordinary import,-13,reject
+source,native_irq_enable,void(void); 6 executable bytes,pass
+source,restored original frames,3,pass
+scope,BusyBox spin-unlock functions,2,compiled; WK admission pending
+scope,original functions compiled,3,compiled; WK admission pending
+image,registered imports,21,pass
+host,external oracle module build,CONFIG_MODULES disabled,failed; builtin oracle used
+caller,_raw_spin_unlock_irq:before,assembly-requirements,host
+caller,_raw_spin_unlock_irq:after,compiled,host
+caller,_raw_spin_unlock_irqrestore:before,assembly-requirements,host
+caller,_raw_spin_unlock_irqrestore:after,compiled,host
+caller,_prb_commit:before,assembly-requirements,host
+caller,_prb_commit:after,compiled,host
+guest,oracle:elapsed_seconds,8.035651881247759,pass
+guest,oracle:host_reclaimed,True,pass
+guest,candidate:elapsed_seconds,9.068720903247595,pass
+guest,candidate:host_reclaimed,True,pass
+permission,no_boot:diagnostic,destructive kfunc calls require CAP_SYS_BOOT capability,observed
+permission,ordinary:diagnostic,calling kernel function native_save_fl is not allowed,observed

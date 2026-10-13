@@ -24,6 +24,12 @@ Inspect the guest’s actual config, device and module-loading mode before inter
 
 ## Privileged native instruction oracle, 2026-10-11
 
+The [October 13 IRQ-enable check/CSVs](../../experiments/p-asm-files/native-irq-enable-20261013.md)
+repeats the unavailable-module trap: the retained configured image rejects
+the external oracle build because `CONFIG_MODULES=n`. Its existing built-in
+IRQ family supplies the separate native oracle. Raw retains the failed host
+attempt and both completed KVM guests; the product config stays unchanged.
+
 The selected cache-control guest has `CONFIG_MODULES=n`. A userspace oracle
 cannot execute privileged WBINVD/WBNOINVD, and a module is unavailable under
 that configuration. The representative source family was therefore built into
