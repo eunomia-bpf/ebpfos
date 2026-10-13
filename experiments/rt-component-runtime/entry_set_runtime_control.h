@@ -11,7 +11,9 @@ extern volatile struct rt_runtime_hold native_runtime_hold;
 }
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
-#ifdef RT_REFERENCE_ABORT_COMMAND
+#ifdef RT_REFERENCE_RETENTION
+ static constexpr unsigned map_count=6;
+#elif defined(RT_REFERENCE_ABORT_COMMAND)
  static constexpr unsigned map_count=5;
 #else
  static constexpr unsigned map_count=4;
@@ -64,6 +66,9 @@ struct RuntimeOwner {
    ".data.runtime.hold"
 #ifdef RT_REFERENCE_ABORT_COMMAND
    ,".data.mig.hold"
+#endif
+#ifdef RT_REFERENCE_RETENTION
+   ,".data.mig.result"
 #endif
   };
   for(unsigned i=0;i<map_count;++i){

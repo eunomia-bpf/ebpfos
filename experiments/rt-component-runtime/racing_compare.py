@@ -30,4 +30,14 @@ def projected_rows(name, text):
                     assert int.from_bytes(value[24:32], 'little') > 0
                     value[24:32] = bytes(8)
                     record[field] = value.hex()
+    if name == 'retention-commands.csv':
+        for record in records:
+            value = bytearray.fromhex(record['complete_arrivals'])
+            assert len(value) == 144
+            for offset in (0,48,96):
+                operation = int.from_bytes(value[offset+16:offset+24], 'little')
+                if raced_operation(operation):
+                    assert int.from_bytes(value[offset+24:offset+32], 'little') > 0
+                    value[offset+24:offset+32] = bytes(8)
+            record['complete_arrivals'] = value.hex()
     return records

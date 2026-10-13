@@ -21,9 +21,13 @@ long long ebpfos_entry_set_migration_begin(struct ebpfos_program_effect_domain *
  * entry and the new layout. Saved begin token and selected set bind commands
  * to this transaction. Abort retains every descriptor and post-drain old
  * data; an unavailable inverse retains the writer and migrating set for repair.
- * Completed actual journals are archived with the set before domain reuse. */
+ * Actual journals and set state are retained under the same command before
+ * binding publication or writer release; refused commands cannot retain them. */
 int ebpfos_entry_set_migration_publish(struct ebpfos_program_effect_domain *,struct ebpfos_entry_set_migration *,
  struct ebpfos_entry_set_registration *,ebpfos_u64 token);
 int ebpfos_entry_set_migration_abort(struct ebpfos_program_effect_domain *,struct ebpfos_entry_set_migration *,
  struct ebpfos_entry_set_registration *,ebpfos_u64 token,int error);
+#ifdef EBPFOS_TEST_MIGRATION_RETENTION_HOLD
+void ebpfos_test_migration_retention_hold(ebpfos_u64 token);
+#endif
 #endif

@@ -57,6 +57,18 @@ int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_en
  struct ebpfos_migration_domain *, ebpfos_u64 token, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *, ebpfos_u64 token);
+/* Composite owners retain their ready command through dependent metadata
+ * stores. Prepare returns the positive retained token only after journal work
+ * is complete; negative results confer no right to complete another command.
+ * The winning invocation archives its journal, then alone calls complete once.
+ * Complete publishes the binding / terminal phase and releases the writer.
+ * No migration-domain or registration stores may follow complete. */
+long long ebpfos_migration_abort_prepare(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token,int error);
+long long ebpfos_migration_publish_prepare(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token);
+int ebpfos_migration_complete(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token);
 #ifdef EBPFOS_TEST_MIGRATION_ABORT_HOLD
 /* Diagnostic scheduling only; absent from production builds. */
 void ebpfos_test_migration_abort_hold(ebpfos_u64 token);

@@ -312,3 +312,21 @@ release or reuse that command. A refused migrator releases only the command,
 not the transaction writer; a completed index refuses before stores. These
 stores-done boundaries do not make actual running code reclaimable, establish
 owner-death recovery, or discover unknown object/reference holders.
+
+## Component metadata retention must precede command release, 2026-10-13
+
+The [compiled allocator retention differential](../../experiments/rt-component-runtime/retention-analysis.md)
+reproduces a journal-reuse gap after core recovery finishes. The component
+wrapper selects the aborted disposition and holds before copying the journal.
+Another refused wrapper retains that old result, enabling a new begin. The held
+old wrapper then copies the newer journal and marks its in-progress set ready;
+its writer remains odd and copying refuses. Separate native/eBPF KVM reproduces
+token 51 interfering with token 53, with complete source data preserved.
+
+Recovery/publication now returns a positive prepared token while retaining
+command ownership and the inventory writer. The component archives its journal
+and state before completing the binding and releasing exclusion. A refused
+prepare carries no right to retain or complete another command. The winning
+invocation alone completes once; no domain/registration stores follow. This
+extends the cleanup boundary through metadata, while actual code lifetime still
+requires invocation return and owner-death recovery remains unresolved.

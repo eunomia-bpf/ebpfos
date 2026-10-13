@@ -496,3 +496,13 @@ so repair and retry still hold the transaction writer. The
 reproduces actual BTF-generated stores after a former abort returned, then
 checks the repaired protocol and actual manager replacement in separate KVM
 guests. Code retirement still waits for actual invocation return.
+
+Component migration now retains its actual registration journal and set state
+before completing the owned recovery/publication command. Prepare returns a
+positive retained token only after journal work; a refused command cannot retain
+another command's result. The composite owner archives metadata, then completes
+the binding and releases the writer, with no later domain/registration writes.
+[Journal-retention counterexample and KVM measurement](../experiments/rt-component-runtime/retention-analysis.md)
+shows the old wrapper marking a newer migration ready, and checks abort and
+publication retention with actual manager replacement. Code lifetime still
+extends to invocation return; ordinary component calls use the same direct code.

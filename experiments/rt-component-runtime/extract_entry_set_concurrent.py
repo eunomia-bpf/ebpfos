@@ -57,6 +57,7 @@ def main():
     parser.add_argument('--defer-counterexample', type=Path)
     parser.add_argument('--abort-counterexample', type=Path)
     parser.add_argument('--copy-counterexample', type=Path)
+    parser.add_argument('--retention-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -96,11 +97,13 @@ def main():
             streams += ('abort-commands.csv','abort-verdict.csv')
         if configuration.get('copy_ownership'):
             streams += ('copy-commands.csv','copy-verdict.csv')
+        if configuration.get('retention_ownership'):
+            streams += ('retention-commands.csv','retention-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
             native_text, compiled_text = raw(run / 'native', name), raw(run / 'compiled', name)
-            if racing and name in ('arrivals.csv', 'operations.csv', 'defer-states.csv'):
+            if racing and name in ('arrivals.csv', 'operations.csv', 'defer-states.csv','retention-commands.csv'):
                 assert projected_rows(name, native_text) == projected_rows(name, compiled_text), (run, name)
             else:
                 assert native_text == compiled_text, (run, name)
@@ -346,7 +349,7 @@ def main():
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference=('generated copy ownership' if json.loads(raw(args.run, 'context.json')).get('copy_ownership') else 'migration command phase ownership' if json.loads(raw(args.run, 'context.json')).get('abort_ownership') else 'return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference=('registration retention under command ownership' if json.loads(raw(args.run, 'context.json')).get('retention_ownership') else 'generated copy ownership' if json.loads(raw(args.run, 'context.json')).get('copy_ownership') else 'migration command phase ownership' if json.loads(raw(args.run, 'context.json')).get('abort_ownership') else 'return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -620,6 +623,83 @@ def main():
                 assert all(replay[k]==done[k] for k in ('generation','binding','closed','phase','error','completed','candidate_state','complete_transaction','complete_arrivals','old_storage','new_storage'))
             copy_rows.extend(dict(run=run.name,mode=mode,**r) for r in commands)
     if copy_rows:write('copy-commands',copy_rows)
+    retention_rows = {0:[],1:[]}
+    for run in (args.run,args.regression):
+        configuration=json.loads(raw(run,'context.json'))
+        if not configuration.get('retention_ownership'):continue
+        retention_source_calls=336 if configuration.get('racing_arrivals') else 320
+        for mode in ('native','compiled'):
+            directory=run/mode;verdict=rows(directory,'retention-verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('aborts','publications','abort_refusals','publish_refusals','copy_refusals','restart_refusals','source_calls','failures')]==[8,8,16,16,16,16,retention_source_calls,0]
+            results.append(dict(run=run.name,mode=mode,stream='retention-verdict.csv',**verdict))
+            records=rows(directory,'retention-commands.csv');assert len(records)==96
+            retention_operations=rows(directory,'operations.csv')
+            retention_offers=rows(directory,'offers.csv') if configuration.get('racing_arrivals') else []
+            for record in records:
+                data=bytes.fromhex(record['complete_arrivals']);assert len(data)==144
+                for offset in (0,48,96):
+                    value=struct.unpack('<QQQQQII',data[offset:offset+48])
+                    completed=[r for r in retention_operations if int(r['operation'])==value[2]]
+                    assert len(completed)==1 and int(completed[0]['acceptance'])==value[3]
+                    issued=[r for r in retention_offers if int(r['operation'])==value[2]]
+                    if issued:assert len(issued)==1 and int(issued[0]['acceptance'])==int(issued[0]['stored_acceptance'])==value[3]
+            for publishing in (0,1):
+                for trial in range(8):
+                    group={r['event']:r for r in records if int(r['trial'])==trial and int(r['publishing'])==publishing}
+                    assert set(group)=={'retention_held','abort_refused','publish_refused','copy_refused','restart_refused','retention_finished'}
+                    held=group['retention_held'];token=int(held['old_token'])
+                    assert int(held['generation'])==token and token&1 and held['phase']==str(5 if publishing else 4) and held['closed']=='1' and held['candidate_state']=='5'
+                    assert int(held['completed'])==(4 if publishing else 2) and held['error']==('0' if publishing else '-5') and held['journal_state']==str(2 if publishing else 3)
+                    for event,result in (('abort_refused',-16),('publish_refused',-16),('copy_refused',-16),('restart_refused',-11)):
+                        r=group[event];assert int(r['result'])==result
+                        assert all(r[k]==held[k] for k in ('generation','binding','closed','phase','error','completed','candidate_state','complete_transaction','complete_registration','complete_arrivals','old_storage','new_storage'))
+                    done=group['retention_finished'];assert int(done['generation'])==token+1 and done['phase']==str(3 if publishing else 2) and done['result']==('0' if publishing else '-5')
+                    assert done['candidate_state']==str(3 if publishing else 2) and done['closed']==str(0 if publishing else 1)
+                    before=bytes.fromhex(held['complete_transaction']);after=bytes.fromhex(done['complete_transaction']);assert len(before)==len(after)==720
+                    cursor=struct.unpack('<QQQQQIi',before[:48]);assert struct.unpack('<QQQQQIi',after[:48])==cursor[:5]+(3 if publishing else 2,cursor[6]) and before[48:]==after[48:]
+                    reg_before=bytes.fromhex(held['complete_registration']);reg_after=bytes.fromhex(done['complete_registration']);assert len(reg_before)==len(reg_after)==512
+                    assert reg_after[:24]==reg_before[:24] and struct.unpack('<Ii',reg_after[24:32])==(3 if publishing else 2,struct.unpack('<i',reg_before[28:32])[0]) and reg_after[32:]==after[240:]
+                    assert all(done[k]==held[k] for k in ('error','completed','complete_arrivals','old_storage','new_storage'))
+                    assert int(done['binding'])==(cursor[2] if publishing else cursor[1])
+                retention_rows[publishing].extend(dict(run=run.name,mode=mode,**r) for r in records if int(r['publishing'])==publishing)
+    for publishing,records in retention_rows.items():
+        if records:write('retention-publication' if publishing else 'retention-abort',records)
+    if regression_configuration.get('retention_ownership'):
+        ownership=[]
+        for mode in ('native','compiled'):
+            records=rows(args.regression/mode,'runtime.csv')
+            for trial in range(8):
+                group={r['event']:r for r in records if int(r['trial'])==trial}
+                for kind in ('abort','publication'):
+                    entered=group[kind+'_retention_entry'];returned=group[kind+'_retention_returned']
+                    assert entered['holder1']=='1' and entered['slot1']==entered['binding'] and int(entered['incarnation1'])>0
+                    assert returned['holder1']==returned['slot1']==returned['holder0']==returned['slot0']=='0' and returned['incarnation1']==entered['incarnation1'] and returned['binding']==entered['binding']
+                publication=group['publication_retention_entry']
+                if trial%2:
+                    reserved=group['retention_reserved_before_runtime_close']
+                    assert reserved['closed']=='0' and reserved['holder1']=='4' and reserved['slot1']==reserved['binding']
+                    assert publication['closed']=='1' and publication['incarnation1']==reserved['incarnation1'] and publication['slot1']==reserved['slot1']
+                else:assert publication['closed']=='0'
+            ownership.extend(dict(run=args.regression.name,mode=mode,**r) for r in records)
+        write('retention-runtime',ownership)
+    if args.retention_counterexample:
+        diagnostic=[]
+        for mode in ('native','compiled'):
+            directory=args.retention_counterexample/mode
+            assert raw(directory,'control.rc').strip()=='12' and raw(directory,'workload.rc').strip()=='143'
+            verdict=rows(directory,'retention-counterexample.csv')[0];old_token,new_token=int(verdict['old_token']),int(verdict['new_token'])
+            assert new_token>old_token and old_token&1 and new_token&1
+            assert [int(verdict[k]) for k in ('old_result','phase','candidate_state','new_copy','writer_odd','failures')]==[-5,1,2,-116,1,0]
+            records=rows(directory,'retention-commands.csv');assert len(records)==4
+            group={r['event']:r for r in records};held=group['retention_held'];peer=group['peer_retained'];new=group['new_transaction'];late=group['old_retention_overwrites_new']
+            assert held['phase']=='2' and held['candidate_state']=='5' and int(held['generation'])==old_token+1
+            assert peer['result']=='-116' and peer['candidate_state']=='2'
+            assert new['phase']==late['phase']=='1' and new['candidate_state']=='5' and late['candidate_state']=='2' and int(late['generation'])==new_token and late['result']=='-5'
+            assert all(new[k]==late[k] for k in ('generation','binding','closed','complete_transaction','complete_arrivals','old_storage','new_storage'))
+            before=bytes.fromhex(new['complete_registration']);after=bytes.fromhex(late['complete_registration'])
+            assert len(before)==len(after)==512 and before[:24]==after[:24] and before[28:]==after[28:] and struct.unpack('<I',before[24:28])[0]==5 and struct.unpack('<I',after[24:28])[0]==2
+            diagnostic.extend(dict(run=args.retention_counterexample.name,mode=mode,**r) for r in records)
+        write('retention-counterexample',diagnostic)
     if args.copy_counterexample:
         diagnostic=[]
         for mode in ('native','compiled'):
@@ -844,6 +924,18 @@ def main():
     for run in args.attempts:
         guest = (run / 'native').exists()
         if guest:
+            if run.name=='rt-retention-runtime-20261013-01':
+                assert raw(run/'native','control.rc').strip()=='21' and raw(run/'native','workload.rc').strip()=='143' and not (run/'compiled').exists()
+                attempt_source_calls=len(rows(run/'native','cpu-calls.csv'))*2;assert attempt_source_calls==44
+                runtime=rows(run/'native','runtime.csv');assert runtime[-1]['event']=='saved_runtime_refuses' and runtime[-1]['closed']=='1' and runtime[-1]['holder1']=='0'
+                attempts.append(dict(run=run.name,native_executed=True,compiled_executed=False,original_calls=attempt_source_calls,retention_new_entry_refused=True,reason='publication retention attempted a new runtime reservation after admission closed; pending entry must precede closure'))
+                continue
+            if run.name=='rt-retention-unsafe-20261013-01':
+                assert raw(run/'native','control.rc').strip()=='22' and raw(run/'native','workload.rc').strip()=='143' and not (run/'compiled').exists()
+                log=raw(run/'native','control.log');assert 'refused old abort still retains the terminal journal: -5 expected -116' in log
+                assert len(rows(run/'native','cpu-calls.csv'))==2
+                attempts.append(dict(run=run.name,native_executed=True,compiled_executed=False,original_calls=4,intended_retention_hold_established=False,reason='observer polled the preceding abort channel; native diagnostic reports unexpected ordering'))
+                continue
             if run.name=='rt-abort-command-20261013-01':
                 assert raw(run/'native','control.rc').strip()==raw(run/'native','workload.rc').strip()=='0'
                 assert raw(run/'compiled','control.rc').strip()=='21' and raw(run/'compiled','workload.rc').strip()=='143'

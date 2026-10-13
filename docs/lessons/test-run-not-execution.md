@@ -123,3 +123,12 @@ This recurrence removes that attribute and reads the private reply copied back
 through `ctx_in`. The manager had admitted at 10,654 processed instructions;
 admission did not establish that the rejected held call ran. Raw and CSV keep
 that partial guest separate from the successful rerun.
+
+## A retention observer read the previous hold channel, 2026-10-13
+
+The first [retention diagnostic](../../experiments/rt-component-runtime/retention-analysis.md)
+read the preceding abort channel's entered bit instead of its own retention
+channel. The native guest ran four original calls but reported three unexpected
+ordering results and exited 22; the intended hold was not established. The
+compiled guest was not launched. The corrected observer uses its actual channel;
+raw output retains the failed guest separately from the later counterexample.

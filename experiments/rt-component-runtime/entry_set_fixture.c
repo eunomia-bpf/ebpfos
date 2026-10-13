@@ -20,11 +20,17 @@ extern struct pcpu_block_md_v2 rt_reference_owned_v2;
 extern volatile struct rt_runtime_hold rt_runtime_hold;
 #ifdef EBPFOS_TEST_MIGRATION_ABORT_HOLD
 extern volatile struct rt_abort_hold rt_abort_hold;
+#ifdef EBPFOS_TEST_MIGRATION_RETENTION_HOLD
+extern volatile struct rt_abort_hold rt_retention_hold;
+#endif
 #endif
 #else
 struct rt_entry_set_data rt_entry_set_data;
 #ifdef EBPFOS_TEST_MIGRATION_ABORT_HOLD
 volatile struct rt_abort_hold rt_abort_hold __attribute__((section(".data.mig.hold")))={0};
+#ifdef EBPFOS_TEST_MIGRATION_RETENTION_HOLD
+volatile struct rt_abort_hold rt_retention_hold __attribute__((section(".data.mig.result")))={0};
+#endif
 #endif
 #ifdef RT_REFERENCE_PERCPU
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
@@ -78,6 +84,22 @@ void ebpfos_test_migration_abort_hold(ebpfos_u64 token)
  abort_loop(8388608,abort_released,(void *)0,0);
  if(!__sync_val_compare_and_swap(&rt_abort_hold.stop,0,0))__sync_lock_test_and_set(&rt_abort_hold.timed_out,1);
 }
+#ifdef EBPFOS_TEST_MIGRATION_RETENTION_HOLD
+static long retention_released(unsigned ordinal,void *unused)
+{
+ (void)ordinal;(void)unused;
+ if(__sync_val_compare_and_swap(&rt_retention_hold.stop,0,0))return 1;
+ for(unsigned i=0;i<128;++i)__sync_val_compare_and_swap(&rt_retention_hold.stop,0,0);
+ return 0;
+}
+void ebpfos_test_migration_retention_hold(ebpfos_u64 token)
+{
+ if(__sync_val_compare_and_swap(&rt_retention_hold.armed,0,0)!=token ||
+    __sync_val_compare_and_swap(&rt_retention_hold.entered,0,1))return;
+ abort_loop(8388608,retention_released,(void *)0,0);
+ if(!__sync_val_compare_and_swap(&rt_retention_hold.stop,0,0))__sync_lock_test_and_set(&rt_retention_hold.timed_out,1);
+}
+#endif
 #endif
 __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST_QUALIFIER struct rt_entry_set_request *request)
 {
@@ -261,7 +283,9 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
  }
 #ifdef RT_REFERENCE_HANDOVER
  data->runtime_after=RT_RUNTIME_VARIANT;
- data->runtime_continuation=data->migration.transaction.cursor.phase==EBPFOS_MIGRATION_COPYING;
+ unsigned phase=data->migration.transaction.cursor.phase;
+ data->runtime_continuation=phase==EBPFOS_MIGRATION_COPYING || phase==EBPFOS_MIGRATION_COPY_OWNED ||
+  phase==EBPFOS_MIGRATION_ABORTING || phase==EBPFOS_MIGRATION_PUBLISHING;
 #endif
 #ifdef RT_REFERENCE_RACING
  request->response=result;

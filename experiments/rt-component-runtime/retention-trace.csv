@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-retention-20261013-01,native,pcpu_block_update,9023,5288
+rt-retention-20261013-01,compiled,pcpu_block_update,10534,6641
+rt-retention-runtime-20261013-02,native,pcpu_block_update,17874,10482
+rt-retention-runtime-20261013-02,compiled,pcpu_block_update,18887,11040

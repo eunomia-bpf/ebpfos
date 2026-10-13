@@ -1,0 +1,3 @@
+run,native_executed,compiled_executed,original_calls,intended_retention_hold_established,reason,retention_new_entry_refused
+rt-retention-unsafe-20261013-01,True,False,4,False,observer polled the preceding abort channel; native diagnostic reports unexpected ordering,
+rt-retention-runtime-20261013-01,True,False,44,,publication retention attempted a new runtime reservation after admission closed; pending entry must precede closure,True

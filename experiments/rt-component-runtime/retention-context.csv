@@ -1,0 +1,71 @@
+run,field,value
+rt-retention-20261013-01,image,"""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage"""
+rt-retention-20261013-01,image_sha256,"""533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784"""
+rt-retention-20261013-01,libbpf,"""/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a"""
+rt-retention-20261013-01,libbpf_sha256,"""d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952"""
+rt-retention-20261013-01,compiler,"{""abi.so"": ""a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4"", ""arg-packets.so"": ""e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56"", ""asm-files.so"": ""c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a"", ""assembly.so"": ""7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6"", ""bindings.so"": ""022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719"", ""bounds.so"": ""4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6"", ""clamp.so"": ""84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49"", ""compiled-calls"": ""8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997"", ""cttz.so"": ""9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451"", ""driver"": ""e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e"", ""fences.so"": ""908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e"", ""field-tool"": ""7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be"", ""field_authority.o"": ""dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff"", ""field_authority_load.o"": ""3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30"", ""identities.so"": ""2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3"", ""induction.so"": ""69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f"", ""kop-bindings.so"": ""33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe"", ""linker"": ""c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036"", ""loader"": ""6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968"", ""loop-counts.so"": ""39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be"", ""memory.so"": ""bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78"", ""offsets.so"": ""09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c"", ""result-codec"": ""e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55"", ""returns.so"": ""bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b"", ""rounded.so"": ""cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47"", ""roundtrips.so"": ""78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c"", ""scalar-switches.so"": ""64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a"", ""scaled.so"": ""25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39"", ""sections.so"": ""9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f"", ""subprograms.so"": ""a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a"", ""tables.so"": ""6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e"", ""types.so"": ""6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e"", ""units"": ""a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93"", ""wide-integers.so"": ""f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784""}"
+rt-retention-20261013-01,stages,"[[""idioms"", [""sections"", ""clamp"", ""fences""], ""u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify""], [""assembly"", [""kop-bindings"", ""assembly""], ""ebpfos-koperation-bindings,p-x86-lower,verify""], [""optimize"", [""memory"", ""bounds"", ""cttz"", ""returns"", ""offsets"", ""loop-counts""], ""function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>""], [""memory-lowering"", [""assembly""], ""p-x86-memory-lower""], [""refine"", [""induction"", ""loop-counts"", ""scaled"", ""rounded"", ""identities"", ""roundtrips"", ""tables"", ""scalar-switches""], ""function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify""], [""types"", [""types"", ""abi"", ""arg-packets"", ""subprograms"", ""fences"", ""wide-integers""], ""ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify""], [""assembly-requirements"", [""assembly""], ""p-x86-require-lowered,verify""]]"
+rt-retention-20261013-01,effects,true
+rt-retention-20261013-01,unsafe_remove,false
+rt-retention-20261013-01,layout,true
+rt-retention-20261013-01,arrivals,true
+rt-retention-20261013-01,runtime_handover,false
+rt-retention-20261013-01,percpu,true
+rt-retention-20261013-01,concurrent,true
+rt-retention-20261013-01,racing_arrivals,true
+rt-retention-20261013-01,unsafe_response,false
+rt-retention-20261013-01,racing_claims,true
+rt-retention-20261013-01,slot_tokens,true
+rt-retention-20261013-01,legacy_slot_tokens,false
+rt-retention-20261013-01,inventory_tickets,true
+rt-retention-20261013-01,retention_ownership,true
+rt-retention-20261013-01,unsafe_retention,false
+rt-retention-20261013-01,copy_ownership,true
+rt-retention-20261013-01,unsafe_copy,false
+rt-retention-20261013-01,abort_ownership,true
+rt-retention-20261013-01,unsafe_abort,false
+rt-retention-20261013-01,pending_handoff,true
+rt-retention-20261013-01,defer_closed,false
+rt-retention-20261013-01,defer_checks,true
+rt-retention-20261013-01,racing_deferrals,true
+rt-retention-20261013-01,unsafe_defer,false
+rt-retention-20261013-01,unsafe_completion,false
+rt-retention-20261013-01,bound_completion,true
+rt-retention-20261013-01,completion_checks,true
+rt-retention-20261013-01,racing_completions,true
+rt-retention-20261013-01,scope,"""Original allocator source, two entries per separately loaded 32/40-byte component object; compiled complete-entry migration with actual journal and data, cancellation/rollback/checked inverse; real held old syscalls; private object without aliases; separate unmodified native oracle; live BusyBox replacement zero. Actual member-target entry journals; publication rollback and inverse-before-descriptor-close. Conserved accepted scalar inputs across complete-set loading, generated migration, cancellation, rollback and descriptor retirement."""
+rt-retention-runtime-20261013-02,image,"""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage"""
+rt-retention-runtime-20261013-02,image_sha256,"""533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784"""
+rt-retention-runtime-20261013-02,libbpf,"""/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a"""
+rt-retention-runtime-20261013-02,libbpf_sha256,"""d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952"""
+rt-retention-runtime-20261013-02,compiler,"{""abi.so"": ""a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4"", ""arg-packets.so"": ""e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56"", ""asm-files.so"": ""c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a"", ""assembly.so"": ""7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6"", ""bindings.so"": ""022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719"", ""bounds.so"": ""4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6"", ""clamp.so"": ""84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49"", ""compiled-calls"": ""8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997"", ""cttz.so"": ""9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451"", ""driver"": ""e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e"", ""fences.so"": ""908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e"", ""field-tool"": ""7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be"", ""field_authority.o"": ""dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff"", ""field_authority_load.o"": ""3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30"", ""identities.so"": ""2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3"", ""induction.so"": ""69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f"", ""kop-bindings.so"": ""33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe"", ""linker"": ""c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036"", ""loader"": ""6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968"", ""loop-counts.so"": ""39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be"", ""memory.so"": ""bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78"", ""offsets.so"": ""09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c"", ""result-codec"": ""e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55"", ""returns.so"": ""bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b"", ""rounded.so"": ""cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47"", ""roundtrips.so"": ""78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c"", ""scalar-switches.so"": ""64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a"", ""scaled.so"": ""25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39"", ""sections.so"": ""9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f"", ""subprograms.so"": ""a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a"", ""tables.so"": ""6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e"", ""types.so"": ""6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e"", ""units"": ""a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93"", ""wide-integers.so"": ""f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784""}"
+rt-retention-runtime-20261013-02,stages,"[[""idioms"", [""sections"", ""clamp"", ""fences""], ""u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify""], [""assembly"", [""kop-bindings"", ""assembly""], ""ebpfos-koperation-bindings,p-x86-lower,verify""], [""optimize"", [""memory"", ""bounds"", ""cttz"", ""returns"", ""offsets"", ""loop-counts""], ""function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>""], [""memory-lowering"", [""assembly""], ""p-x86-memory-lower""], [""refine"", [""induction"", ""loop-counts"", ""scaled"", ""rounded"", ""identities"", ""roundtrips"", ""tables"", ""scalar-switches""], ""function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify""], [""types"", [""types"", ""abi"", ""arg-packets"", ""subprograms"", ""fences"", ""wide-integers""], ""ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify""], [""assembly-requirements"", [""assembly""], ""p-x86-require-lowered,verify""]]"
+rt-retention-runtime-20261013-02,effects,true
+rt-retention-runtime-20261013-02,unsafe_remove,false
+rt-retention-runtime-20261013-02,layout,true
+rt-retention-runtime-20261013-02,arrivals,true
+rt-retention-runtime-20261013-02,runtime_handover,true
+rt-retention-runtime-20261013-02,percpu,true
+rt-retention-runtime-20261013-02,concurrent,true
+rt-retention-runtime-20261013-02,racing_arrivals,false
+rt-retention-runtime-20261013-02,unsafe_response,false
+rt-retention-runtime-20261013-02,racing_claims,false
+rt-retention-runtime-20261013-02,slot_tokens,false
+rt-retention-runtime-20261013-02,legacy_slot_tokens,false
+rt-retention-runtime-20261013-02,inventory_tickets,true
+rt-retention-runtime-20261013-02,retention_ownership,true
+rt-retention-runtime-20261013-02,unsafe_retention,false
+rt-retention-runtime-20261013-02,copy_ownership,true
+rt-retention-runtime-20261013-02,unsafe_copy,false
+rt-retention-runtime-20261013-02,abort_ownership,true
+rt-retention-runtime-20261013-02,unsafe_abort,false
+rt-retention-runtime-20261013-02,pending_handoff,true
+rt-retention-runtime-20261013-02,defer_closed,true
+rt-retention-runtime-20261013-02,defer_checks,true
+rt-retention-runtime-20261013-02,racing_deferrals,false
+rt-retention-runtime-20261013-02,unsafe_defer,false
+rt-retention-runtime-20261013-02,unsafe_completion,false
+rt-retention-runtime-20261013-02,bound_completion,true
+rt-retention-runtime-20261013-02,completion_checks,true
+rt-retention-runtime-20261013-02,racing_completions,false
+rt-retention-runtime-20261013-02,scope,"""Original allocator source, two entries per separately loaded 32/40-byte component object; compiled complete-entry migration with actual journal and data, cancellation/rollback/checked inverse; real held old syscalls; private object without aliases; separate unmodified native oracle; live BusyBox replacement zero. Actual member-target entry journals; publication rollback and inverse-before-descriptor-close. Conserved accepted scalar inputs across complete-set loading, generated migration, cancellation, rollback and descriptor retirement."""

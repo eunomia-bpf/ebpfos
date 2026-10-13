@@ -29,6 +29,9 @@ int native_set_manager(RT_SET_REQUEST_QUALIFIER rt_entry_set_request *);
 extern struct rt_entry_set_data native_set_data;
 #ifdef RT_REFERENCE_ABORT_COMMAND
 extern volatile struct rt_abort_hold native_abort_hold;
+#ifdef RT_REFERENCE_RETENTION
+extern volatile struct rt_abort_hold native_retention_hold;
+#endif
 #endif
 volatile struct rt_reference_hold native_reference_hold;
 int native_entry_a_1(rt_reference_call *);int native_entry_b_1(rt_reference_call *);
@@ -551,6 +554,112 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
  };
 #endif
+#ifdef RT_REFERENCE_RETENTION
+#ifdef RT_REFERENCE_HANDOVER
+ ebpfos_u64 retention_pending=0;
+#endif
+ unsigned retention_aborts=0,retention_publications=0,retention_abort_refusals=0,retention_publish_refusals=0,retention_copy_refusals=0,retention_restart_refusals=0;
+ std::ofstream retention_commands("/output/retention-commands.csv");
+ retention_commands<<"trial,event,old_token,publishing,result,generation,binding,closed,phase,error,completed,journal_state,journal_applied,candidate_state,complete_transaction,complete_registration,complete_arrivals,old_storage,new_storage\n";
+ auto observe_retention=[&](unsigned trial,const char *event,ebpfos_u64 old_token,bool publishing,long long result){read();
+  auto &transaction=data.migration.transaction;
+  retention_commands<<trial<<','<<event<<','<<old_token<<','<<publishing<<','<<result<<','<<rt_set_inventory(&data)->generation<<','<<rt_set_binding(&data)->code_version<<','<<rt_set_binding(&data)->closed<<','<<transaction.cursor.phase<<','<<transaction.cursor.error<<','<<transaction.cursor.completed<<','<<transaction.journal.state<<','<<transaction.journal.applied<<','<<rt_set_candidate(&data)->state;
+  auto hex=[&](const void *pointer,unsigned size){retention_commands<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)retention_commands<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&transaction,sizeof(transaction));hex(&data.candidate_registration,sizeof(data.candidate_registration));hex(data.arrivals,sizeof(data.arrivals));
+  for(unsigned v=1;v<=2;++v){auto bytes=storage(v);hex(bytes.data(),bytes.size());}
+  retention_commands<<'\n';retention_commands.flush();
+ };
+ auto retain_owned=[&](unsigned trial,ebpfos_u64 token,bool publishing)->long long{
+  Blob memory;struct rt_abort_hold control={};control.armed=token;
+  if(compiled){
+   bpf_map *map=
+#ifdef RT_REFERENCE_HANDOVER
+    runtime.map(5);
+#else
+    bpf_object__find_map_by_name(manager,".data.mig.result");
+#endif
+   memory.locate(manager,map,".data.mig.result","rt_retention_hold",sizeof(control));memory.write(&control,sizeof(control));
+  }else{native_retention_hold.armed=token;native_retention_hold.entered=0;native_retention_hold.stop=0;native_retention_hold.timed_out=0;}
+#ifdef RT_REFERENCE_HANDOVER
+  auto runtime_segment=retention_pending?static_cast<long long>(retention_pending):runtime.invoke(RT_RUNTIME_ENTER,1);retention_pending=0;if(runtime_segment<=0)std::exit(21);
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"retention call retains actual runtime");
+#endif
+#ifdef RT_REFERENCE_HANDOVER
+  runtime.observe(trial,publishing?"publication_retention_entry":"abort_retention_entry");
+#endif
+  int held_fd=manager_fd;std::atomic<bool> returned{false};std::atomic<long long> held_result{0};
+  rt_entry_set_request request={};request.operation=publishing?RT_SET_MIG_PUBLISH:RT_SET_MIG_ABORT;request.expected=token;
+#ifdef RT_REFERENCE_HANDOVER
+  unsigned held_variant=runtime.current;
+#endif
+  std::thread worker([&](){
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   int error=0;
+   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);
+    error=bpf_prog_test_run_opts(held_fd,&run);if(!error)error=run.retval;
+   }else{
+#ifdef RT_REFERENCE_HANDOVER
+    error=held_variant?native_set_manager_2(&request):native_set_manager(&request);
+#else
+    error=native_set_manager(&request);
+#endif
+   }
+   if(error){fprintf(stderr,"held retention entry error %d\n",error);++failures;}
+#ifdef RT_REFERENCE_RACING
+   held_result=request.response;
+#else
+   // The contender has returned before this held call is released.
+   if(compiled){struct rt_entry_set_data final={};manager_memory.read(&final,sizeof(final));held_result=final.result;}
+   else held_result=native_set_data.result;
+#endif
+   returned=true;
+  });
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  do{if(compiled)memory.read(&control,sizeof(control));else control.entered=__sync_val_compare_and_swap(&native_retention_hold.entered,0,0);
+   if(control.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
+  if(!control.entered || returned)std::exit(21);
+  observe_retention(trial,"retention_held",token,publishing,0);auto before=data.migration.transaction;
+  auto before_registration=data.candidate_registration;
+  auto second=invoke(RT_SET_MIG_ABORT,0,0,token);
+#ifdef RT_UNSAFE_RETENTION
+  expect(second,-ESTALE,"refused old abort still retains the terminal journal");observe_retention(trial,"peer_retained",token,false,second);
+  prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,rt_set_binding(&data)->code_version),0,"new scan after peer retention");
+  auto successor=invoke(RT_SET_MIG_BEGIN);if(successor<=0)std::exit(21);observe_retention(trial,"new_transaction",successor,false,successor);
+#else
+  expect(second,-EBUSY,"peer abort cannot retain another command journal");++retention_abort_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before)) || memcmp(&before_registration,&data.candidate_registration,sizeof(before_registration));
+  observe_retention(trial,"abort_refused",token,publishing,second);
+  auto publish=invoke(RT_SET_MIG_PUBLISH,0,0,token);expect(publish,-EBUSY,"publication waits for retained journal");++retention_publish_refusals;
+  observe_retention(trial,"publish_refused",token,publishing,publish);
+  auto copy=invoke(RT_SET_MIG_COPY,0,0,token,2,2);expect(copy,-EBUSY,"copy waits for retained journal");++retention_copy_refusals;
+  observe_retention(trial,"copy_refused",token,publishing,copy);
+  auto restart=invoke(RT_SET_MIG_BEGIN);expect(restart,-EAGAIN,"begin waits for retained journal");++retention_restart_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before)) || memcmp(&before_registration,&data.candidate_registration,sizeof(before_registration));
+  observe_retention(trial,"restart_refused",token,publishing,restart);
+#endif
+  if(compiled){memory.read(&control,sizeof(control));control.stop=1;memory.write(&control,sizeof(control));}
+  else __sync_lock_test_and_set(&native_retention_hold.stop,1);
+  worker.join();read();if(compiled)memory.read(&control,sizeof(control));else control.timed_out=__sync_val_compare_and_swap(&native_retention_hold.timed_out,0,0);
+  failures+=control.timed_out;expect(held_result,publishing?0:-EIO,"original retention call returns its own result");
+#ifdef RT_REFERENCE_HANDOVER
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_EXECUTING,0),0,"returned retention releases actual runtime");
+  if(runtime.segment)expect(invoke(RT_SET_MIG_PUBLISH,0,0,token),-ESTALE,"waiting parent observes completed command and returns");
+  runtime.observe(trial,publishing?"publication_retention_returned":"abort_retention_returned");
+#endif
+#ifdef RT_UNSAFE_RETENTION
+  failures+=before.cursor.token!=token || before_registration.set.state!=EBPFOS_SET_MIGRATING;
+  observe_retention(trial,"old_retention_overwrites_new",successor,false,held_result);
+  auto new_copy=invoke(RT_SET_MIG_COPY,0,0,successor,2,0);expect(new_copy,-ESTALE,"new copy stranded by old registration write");
+  std::ofstream("/output/retention-counterexample.csv")<<"old_token,new_token,old_result,phase,candidate_state,new_copy,writer_odd,failures\n"<<token<<','<<successor<<','<<held_result<<','<<data.migration.transaction.cursor.phase<<','<<data.candidate_registration.set.state<<','<<new_copy<<','<<(rt_set_inventory(&data)->generation&1)<<','<<failures<<'\n';
+  std::exit(failures?22:12);
+#else
+  failures+=data.migration.transaction.cursor.token!=token || rt_set_inventory(&data)->generation!=token+1 ||
+   memcmp(&data.candidate_registration.ledger,&data.migration.transaction.journal,sizeof(data.candidate_registration.ledger));
+  observe_retention(trial,"retention_finished",token,publishing,held_result);
+  if(publishing)++retention_publications;else ++retention_aborts;return held_result.load();
+#endif
+ };
+#endif
  unsigned pending_completion_refusals=0,completion_pair_checks=0;
 #ifdef RT_REFERENCE_PENDING_HANDOFF
 #ifdef RT_REFERENCE_CLAIMS
@@ -1050,6 +1159,12 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_COPY_COMMAND
   copy_owned(trial,cancelled_token,next);
 #endif
+#ifdef RT_REFERENCE_RETENTION
+  expect(retain_owned(trial,cancelled_token,false),-EIO,"retain abort journal before releasing its command");
+  prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh zero after complete retention");
+  cancelled_token=invoke(RT_SET_MIG_BEGIN);if(cancelled_token<=0)std::exit(21);
+  for(unsigned cpu=0;cpu<2;++cpu)expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next,cpu),0,"copy fresh prefix after journal retention");
+#endif
 #ifdef RT_REFERENCE_RACING
 #ifdef RT_REFERENCE_ABORT_COMMAND
   expect(abort_owned(trial,cancelled_token),-EIO,"exclusive abort before racing producers");
@@ -1160,6 +1275,10 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   if(trial%2){
    expect(invoke(RT_SET_MIG_COPY,0,0,final_token,next,0),0,"first CPU copy before saved-runtime closure");
    expect(invoke(RT_SET_MIG_PUBLISH,0,0,final_token),-EAGAIN,"one copied CPU cannot publish");++partial_copy_refusals;
+#ifdef RT_REFERENCE_RETENTION
+   auto pending_retention=runtime.invoke(RT_RUNTIME_ENTER,1);if(pending_retention<=0)std::exit(21);retention_pending=pending_retention;
+   runtime.observe(trial,"retention_reserved_before_runtime_close");
+#endif
    runtime.close_and_refuse(trial,next_runtime,"saved_runtime_refuses");++runtime.saved_calls;
    handover_state(trial,"saved_runtime_after_one_cpu_copy");
    copy_all(final_token,next,1);
@@ -1176,7 +1295,11 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
   auto pub_start=std::chrono::steady_clock::now();
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_RETENTION
+  expect(retain_owned(trial,final_token,true),0,"retain published journal before opening every entry");
+#else
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,final_token),0,"publish every entry and its layout");
+#endif
 #else
   expect(invoke(RT_SET_PUBLISH),0,"all-entry publication");
 #endif
@@ -1369,6 +1492,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_COPY_COMMAND
  std::ofstream("/output/copy-verdict.csv")<<"trials,abort_refusals,publish_refusals,copy_refusals,restart_refusals,replay_refusals,source_calls,failures\n"<<copy_trials<<','<<copy_abort_refusals<<','<<copy_publish_refusals<<','<<copy_copy_refusals<<','<<copy_restart_refusals<<','<<copy_replay_refusals<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_RETENTION
+ std::ofstream("/output/retention-verdict.csv")<<"aborts,publications,abort_refusals,publish_refusals,copy_refusals,restart_refusals,source_calls,failures\n"<<retention_aborts<<','<<retention_publications<<','<<retention_abort_refusals<<','<<retention_publish_refusals<<','<<retention_copy_refusals<<','<<retention_restart_refusals<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif

@@ -987,3 +987,35 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --baseline results/rt-abort-command-runtime-20261013-01 \
   --copy-counterexample results/rt-copy-command-unsafe-NEW --prefix copy-command
 ```
+
+The [journal retention measurement](retention-analysis.md) holds the component
+wrapper after it selects a recovery disposition, before retaining the journal.
+The historical wrapper releases ownership too early and marks a newer migration
+ready. Product C now prepares the journal under its owned command, retains
+component metadata, and completes the binding/writer last. Both abort and
+publication are held during this retention. Refused commands leave complete
+transaction, registration, inputs and data unchanged. The historical wrapper
+is diagnostic-only `entry_set_migration_legacy.c`. Live BusyBox binding remains
+open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-retention \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-retention-unsafe-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-deferrals \
+  --pending-handoff --retention-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-retention-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover \
+  --completion-checks --defer-closed --pending-handoff --retention-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-retention-runtime-NEW
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/rt-retention-NEW --regression results/rt-retention-runtime-NEW \
+  --state-baseline results/rt-copy-command-20261013-01 \
+  --baseline results/rt-copy-command-runtime-20261013-01 \
+  --retention-counterexample results/rt-retention-unsafe-NEW --prefix retention
+```

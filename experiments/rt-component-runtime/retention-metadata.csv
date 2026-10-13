@@ -1,0 +1,8 @@
+object,byte_identical,baseline,executable_sections_and_relocations_equal,difference
+v1.o,True,rt-busybox-pcpu-20261012-03,,
+v2.o,True,rt-busybox-pcpu-20261012-03,,
+manager.o.gz,False,rt-copy-command-20261013-01,False,registration retention under command ownership
+component1.o.gz,True,rt-copy-command-20261013-01,,
+component2.o.gz,True,rt-copy-command-20261013-01,,
+component1.o.gz,True,rt-entry-set-concurrent-20261013-04,,
+component2.o.gz,True,rt-entry-set-concurrent-20261013-04,,
