@@ -24,6 +24,7 @@
 #include "idioms/forwarded_buffer_arguments.h"
 #include "idioms/image_nonnull_contracts.h"
 #include "idioms/writable_byte_arguments.h"
+#include "idioms/writer_argument_contracts.h"
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
@@ -2171,58 +2172,6 @@ static unsigned memoryPointeeABI(Function &function,
     return changed.size();
 }
 
-static unsigned byteWriterParameters(Function &function) {
-    auto *scope=function.getSubprogram();
-    if(function.isDeclaration() || function.hasLocalLinkage() || !scope || !scope->getType())return 0;
-    auto signature=scope->getType()->getTypeArray();
-    if(signature.size()!=function.arg_size()+1)return 0;
-    SmallVector<std::pair<unsigned,uint64_t>,4> writers;
-    for(Argument &argument:function.args()) {
-      auto *source=ebpfos::scalarArgumentSource(argument);
-      uint64_t extent=ebpfos::writableEnclosingRecordExtent(argument,source);
-      if(!extent)extent=ebpfos::writableByteExtent(argument,source);
-      if(extent)writers.push_back({argument.getArgNo()+1,extent});
-    }
-    if(writers.empty())return 0;
-    auto &context=function.getContext();
-    if(!function.getMetadata("ebpfos.source.value-abi"))
-      function.setMetadata("ebpfos.source.value-abi",MDNode::get(context,{scope->getType()}));
-    auto *revised=MDNode::replaceWithDistinct(scope->clone());
-    ebpfos::rebaseDebugSubprogram(function,revised);scope=revised;
-    DIBuilder debug(*function.getParent(),true);
-    SmallVector<Metadata *,8> physical;
-    for(Metadata *type:signature)physical.push_back(type);
-    auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
-    DenseMap<unsigned,DIType *> replacements;
-    for(auto [index,extent]:writers) {
-      auto *storage=debug.createArrayType(extent*8,8,byte,
-          debug.getOrCreateArray({debug.getOrCreateSubrange(0,extent)}));
-      auto *pointer=debug.createPointerType(storage,function.getParent()->getDataLayout().getPointerSizeInBits(0));
-      replacements[index]=pointer;physical[index]=pointer;
-    }
-    DenseMap<DILocalVariable *,DILocalVariable *> variables;
-    auto remap=[&](DILocalVariable *variable) {
-      auto type=replacements.find(variable->getArg());
-      if(variable->getScope()!=scope || type==replacements.end())return variable;
-      auto [found,inserted]=variables.try_emplace(variable,nullptr);
-      if(inserted)found->second=DILocalVariable::get(context,scope,variable->getName(),
-          variable->getFile(),variable->getLine(),type->second,variable->getArg(),
-          variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,{
-              MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")})}));
-      return found->second;
-    };
-    SmallVector<Metadata *,8> retained;
-    for(DINode *node:scope->getRetainedNodes())
-      retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
-    for(Instruction &instruction:instructions(function)) {
-      if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))value->setVariable(remap(value->getVariable()));
-      for(DPValue &value:instruction.getDbgValueRange())value.setVariable(remap(value.getVariable()));
-    }
-    scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
-        scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
-    scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
-    return writers.size();
-}
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     // Older verifier images reject these new preconditions. Probe the actual
@@ -2230,7 +2179,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
-    for(Function &function:module)tagged+=byteWriterParameters(function);
+    for(Function &function:module)tagged+=ebpfos::describeByteWriterParameters(function);
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.

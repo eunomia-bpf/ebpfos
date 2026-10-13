@@ -2,6 +2,17 @@
 
 A compiler-imposed loop or byte cap can produce an admitted program that returns less work than native Linux for the same request.
 
+[The callback regression/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+shows a related proof loss without a source cap: outlining hides the original
+writer extent, then an independent saved record loses the counter's range.
+`tnum_sbin` first rejects nullable arithmetic at79; retaining its65-byte
+contract exposes an unbounded index. A local initialized step still rejects
+at95 because callback analysis widens scalars. Exact private encoding of the
+source intervals1..64 and0..63 retains all64 iterations and admits at166;
+2048 complete calls match separate native Linux. This changes private saved
+integers, not source fields or iteration limits. Allocator publication and
+outer restart remain open. The compiler rule stays in [constant-loop-counts.md](../idioms/constant-loop-counts.md).
+
 ## What happened
 
 The October13 [two-core bitmap check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)

@@ -159,6 +159,12 @@ allocation/alias remains unresolved. Both per-CPU chunk constructors now
 record their possible-NULL metadata-array stores; neither establishes a
 published non-null field. No read promotion or annotation is added.
 
+[Callback buffer requirements/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+preserve the existing numeric writable-object ABI before stores are outlined.
+Every call still checks non-NULLness and the complete incoming extent; NULL
+and undersized callers reject. These generated argument requirements infer
+neither a non-null pointer field nor allocation lifetime.
+
 [Typed object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
 emit actual untrusted global BTF contracts; canonical reads match 64/64
 separate-native results. Loaded task pointers pass the untrusted `task_prio`

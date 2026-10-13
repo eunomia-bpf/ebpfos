@@ -30,6 +30,15 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Saved-value and writer contracts](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+are retained before outlining hides source accesses. The existing bounded
+writer ABI supplies checked writable extent/non-NULL requirements to wrapper
+and step. A constant-start/stride affine header PHI with a nonwrapping unsigned
+range of2^b values uses private storage of `v-low` in b bits, decoded by adding
+`low`. This reconstructs every valid source resume and bounds every physical
+input to an independent step. Other ranges keep their representation. Linux
+fields, pointer capabilities, source checks and loop counts are unchanged.
+
 `bounded_loop_callbacks.h` handles a function's natural loops when the compiler proves
 a maximum backedge count for every loop. It uses the unpredicated ScalarEvolution maximum,
 or the unsigned recurrence `x -= min(x, C)` with constant positive C and a

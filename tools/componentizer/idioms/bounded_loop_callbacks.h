@@ -5,6 +5,7 @@
 #include "buffer_size_contracts.h"
 #include "scalar_packet_layout.h"
 #include "periodic_read_loops.h"
+#include "writer_argument_contracts.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -67,7 +68,8 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     return largest / divisor + (largest % divisor != 0) - 1;
   }
 
-  static bool lower(llvm::Function &source, const llvm::APInt &backedges) {
+  static bool lower(llvm::Function &source, const llvm::APInt &backedges,
+                    llvm::ScalarEvolution &evolution) {
     using namespace llvm;
     auto &context = source.getContext();
     Module &module = *source.getParent();
@@ -103,6 +105,10 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // needs its own identity/lifetime proof. Keep such functions unchanged.
     for (Instruction &inst : instructions(source))
       if (isa<AllocaInst>(inst)) return false;
+    // The wrapper saves arguments instead of accessing their original output
+    // buffers. Preserve the source's checked writable extent while those
+    // accesses are still visible; the step and wrapper keep the same contract.
+    describeByteWriterParameters(source, true);
     auto *old = source.getSubprogram();
     SmallVector<Metadata *, 8> retained;
     if (old) for (DINode *node : old->getRetainedNodes()) retained.push_back(node);
@@ -139,7 +145,33 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
           builder.CreateZExtOrTrunc(ret->getReturnValue(), builder.getInt64Ty()) : builder.getInt64(0);
       builder.CreateRet(result); ret->eraseFromParent();
     }
-    auto plan = returning_steps::cut(*step, *step->getArg(source.arg_size()));
+    DenseMap<Value *,returning_steps::IntegerCodec> integerCodecs;
+    bool numericStorage=true;
+    for (Instruction &inst:instructions(source))
+      if (isa<PtrToIntInst>(inst) || isa<IntToPtrInst>(inst))numericStorage=false;
+    for (Argument &argument:source.args())
+      if (argument.getType()->isIntegerTy() &&
+          (source.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.address.value") ||
+           source.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.read.graph")))numericStorage=false;
+    for (Instruction &inst:instructions(source))if (auto *phi=dyn_cast<PHINode>(&inst);
+        numericStorage && phi && phi->getType()->isIntegerTy() && phi->getType()->getIntegerBitWidth()<=64) {
+      auto *recurrence=dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(phi));
+      if (!recurrence || !recurrence->isAffine() ||
+          !isa<SCEVConstant>(recurrence->getStart()) ||
+          !isa<SCEVConstant>(recurrence->getStepRecurrence(evolution)))continue;
+      auto range=evolution.getUnsignedRange(recurrence);
+      if (range.isEmptySet() || range.isFullSet() || range.isWrappedSet())continue;
+      APInt low=range.getUnsignedMin(),size=range.getUnsignedMax()-low+1;
+      // A power-of-two interval has an exact representation: encode v-low
+      // in log2(size) bits and decode by adding low. This never changes a
+      // source value. Non-power-of-two or full-width intervals stay unchanged.
+      if (!size.isPowerOf2())continue;
+      unsigned bits=size.logBase2();
+      if (!bits || bits>=phi->getType()->getIntegerBitWidth())continue;
+      integerCodecs[values.lookup(phi)]={bits,low};
+      errs()<<"loop_integer_storage "<<source.getName()<<" bits="<<bits<<" base="<<low<<'\n';
+    }
+    auto plan = returning_steps::cut(*step, *step->getArg(source.arg_size()),2,0,1,&integerCodecs);
     // Leave room for the wrapper and caller's stack. This is a selection
     // heuristic; the stock verifier still checks the actual combined stack.
     unsigned slots = plan.slots + source.arg_size();
@@ -353,7 +385,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     }
     bool changed = false;
     for (auto [function, maximum] : plans) {
-      changed |= lower(*function, maximum);
+      changed |= lower(*function, maximum, functions.getResult<ScalarEvolutionAnalysis>(*function));
       functions.invalidate(*function, PreservedAnalyses::none());
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

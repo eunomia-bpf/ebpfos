@@ -11,6 +11,10 @@
 #include <functional>
 
 namespace ebpfos::returning_steps {
+struct IntegerCodec {
+  unsigned bits=0;
+  llvm::APInt base=llvm::APInt(64,0);
+};
 // A pending return is not a source return. The caller retains this private
 // record, the original arguments, their lifetimes and the execution context.
 struct Plan {
@@ -41,7 +45,8 @@ inline bool localCallUse(llvm::CallBase &call, llvm::Value &allocation) {
 
 inline Plan cut(llvm::Function &function, llvm::Argument &record,
                 unsigned reserved = 2, unsigned phaseSlot = 0,
-                unsigned resultSlot = 1) {
+                unsigned resultSlot = 1,
+                const llvm::DenseMap<llvm::Value *,IntegerCodec> *integerCodecs=nullptr) {
   using namespace llvm;
   Plan plan;
   auto refuse = [&](StringRef why) { plan.error = why.str(); return plan; };
@@ -248,7 +253,13 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   };
   collect(true);
   for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
-  for (PHINode *phi : phis) DemotePHIToStack(phi, anchor);
+  DenseMap<AllocaInst *,IntegerCodec> spillCodecs;
+  for (PHINode *phi : phis) {
+    IntegerCodec codec;
+    if (integerCodecs)codec=integerCodecs->lookup(phi);
+    auto *allocation=DemotePHIToStack(phi, anchor);
+    if (codec.bits)spillCodecs[allocation]=codec;
+  }
   collect(false); // Includes loads introduced when nested-header PHIs were demoted.
   for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
   // Demotion can split a critical latch edge. Cut after its PHI stores,
@@ -298,13 +309,34 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     SmallVector<Instruction *, 16> uses;
     for (User *user : allocation->users()) uses.push_back(cast<Instruction>(user));
     for (Instruction *use : uses) {
-      if (auto *load = dyn_cast<LoadInst>(use)) load->setOperand(0, fields[reserved + i]);
+      if (auto *load = dyn_cast<LoadInst>(use)) {
+        load->setOperand(0, fields[reserved + i]);
+        if (auto codec=spillCodecs.lookup(allocation);codec.bits) {
+          // Decode only compiler-private state. Every valid resume has the
+          // source-proved value; arbitrary incoming bits still decode to the
+          // complete supported interval instead of gaining a value fact.
+          SmallVector<Use *,8> users;
+          for (Use &operand:load->uses())users.push_back(&operand);
+          IRBuilder<> at(load->getNextNode());
+          Value *decoded=at.CreateZExt(at.CreateTrunc(load,at.getIntNTy(codec.bits)),type);
+          decoded=at.CreateAdd(decoded,ConstantInt::get(type,codec.base));
+          for (Use *operand:users)operand->set(decoded);
+        }
+      }
       else if (auto *call = dyn_cast<CallBase>(use)) {
         for (unsigned argument = 0; argument < call->arg_size(); ++argument)
           if (call->getArgOperand(argument) == allocation)
             call->setArgOperand(argument, fields[reserved + i]);
       }
-      else cast<StoreInst>(use)->setOperand(1, fields[reserved + i]);
+      else {
+        auto *store=cast<StoreInst>(use);store->setOperand(1, fields[reserved + i]);
+        if (auto codec=spillCodecs.lookup(allocation);codec.bits) {
+          IRBuilder<> at(store);
+          Value *encoded=at.CreateSub(store->getValueOperand(),ConstantInt::get(type,codec.base));
+          encoded=at.CreateZExt(at.CreateTrunc(encoded,at.getIntNTy(codec.bits)),type);
+          store->setOperand(0,encoded);
+        }
+      }
     }
     allocation->eraseFromParent();
   }

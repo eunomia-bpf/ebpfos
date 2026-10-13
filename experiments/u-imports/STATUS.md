@@ -1,5 +1,14 @@
 # U — generic effect compiler rules
 
+[Callback buffer regression/CSV](callback-buffer-regression-20261013.md):
+tnum_sbin's source65-byte writer contract survives outlining, and exact
+private6-bit counter encodings preserve both source intervals. Original
+admits at166;2048 full calls match separate native Linux. Seven emitter
+controls and four core/caller originals checked together; bitmap430/433
+retain admission, allocator nullable md_blocks60 and outer restart53 remain.
+NULL/undersized callers reject;768 host indexed calls and existing suites
+pass. One scoped recovery, annotations+0/total1; WK closure credit pending.
+
 [Constructor writers/CSV](allocator-writer-layout-20261013.md): original
 allocator constructors now contribute7/6 pointer writer records, including
 their possible-NULL md_blocks stores. Unresolved aliases stay28/29; all fields
