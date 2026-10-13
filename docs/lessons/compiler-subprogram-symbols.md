@@ -44,6 +44,17 @@ loaded verification boundary; original native helper interfaces are retained.
 
 ## Root cause
 
+The [October 13 callback repair/CSV](../../experiments/u-imports/callback-debug-20261013.md)
+finds a preparation counterpart: the compiler inlined Linux calls into a
+callback before creating its debug scope. LLVM discarded their locations;
+adding the scope later made 28 linked modules invalid. Creating the actual
+caller scope and call-site location before inlining restores all 28 objects.
+The source calls retain their inlined locations and the callback's two actual
+parameters. Three original bodies gain named KVM checks; two objects
+still stop later. Both scoped failures and 512 separate-native source-control
+matches remain in `results/u-callback-debug-20261013/`. Matching metadata repairs
+preparation; it supplies no pointer authority, loop bound or complete closure.
+
 On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../../experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.
 
 Lowering introduced a callable definition after earlier extraction/finalization. Ordinary compiler retention did not ensure the loader-visible symbol and BTF linkage matched that definition. The divergent component and per-function recipes exposed the missing late compiler step. [Archived finalizer design](../history/toolchain-before-end-state/component_link/README.md)

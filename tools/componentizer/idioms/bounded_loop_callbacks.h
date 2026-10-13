@@ -137,7 +137,27 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     auto *callback = Function::Create(FunctionType::get(Type::getInt64Ty(context),
         {Type::getInt32Ty(context), PointerType::getUnqual(context)}, false),
         GlobalValue::InternalLinkage, source.getName() + ".bounded.callback", module);
+    // Inlining into a caller without a debug scope discards the callee's
+    // locations. Describe the actual callback before importing source calls;
+    // otherwise adding its scope later leaves those calls without locations.
+    DIBuilder debug(module, true);
+    auto *file = old ? old->getFile() : debug.createFile("bounded_loop_callbacks", ".");
+    auto *unit = old ? old->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,
+        file, "LLVM bounded loop callbacks", false, "", 0);
+    auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
+    auto *index = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+    auto describeCallback = [&](Function &fn) {
+      std::string name = wk::btfFunctionName(fn.getName());
+      auto *scope = debug.createFunction(file, name, name, file, 1,
+          debug.createSubroutineType(debug.getOrCreateTypeArray({word, index,
+              debug.createPointerType(nullptr, 64)})), 1, DINode::FlagPrototyped,
+          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagLocalToUnit);
+      scope->replaceUnit(unit); fn.setSubprogram(scope);
+      return scope;
+    };
+    auto *callbackScope = describeCallback(*callback);
     IRBuilder<> body(BasicBlock::Create(context, "entry", callback));
+    body.SetCurrentDebugLocation(DILocation::get(context, 1, 0, callbackScope));
     Value *record = callback->getArg(1);
     SmallVector<Value *, 8> arguments;
     for (unsigned i = 0; i < source.arg_size(); ++i) {
@@ -170,11 +190,10 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
         step->removeParamAttr(i, Attribute::NoCapture);
       }
       returning_steps::describe(*step, source, plan);
-      call->setDebugLoc(DILocation::get(context, 1, 0, step->getSubprogram()));
     } else {
       InlineFunctionInfo info;
       if (!InlineFunction(*call, info).isSuccess()) {
-        callback->eraseFromParent(); step->eraseFromParent(); return false;
+        callback->eraseFromParent(); step->eraseFromParent(); debug.finalize(); return false;
       }
       step->eraseFromParent();
     }
@@ -207,22 +226,12 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       for (Function *generated : callbacks) generated->dropAllReferences();
       for (Function *generated : callbacks) generated->eraseFromParent();
       if (scalarState) step->eraseFromParent();
+      debug.finalize();
       return false;
     }
-    DIBuilder debug(module, true);
-    auto *file = old ? old->getFile() : debug.createFile("bounded_loop_callbacks", ".");
-    auto *unit = old ? old->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,
-        file, "LLVM bounded loop callbacks", false, "", 0);
-    auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
-    auto *index = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
     SmallVector<std::pair<DISubprogram *, MDTuple *>, 3> callbackParameters;
     for (Function *fn : callbacks) {
-      std::string debugName = wk::btfFunctionName(fn->getName());
-      auto *scope = debug.createFunction(file, debugName, debugName, file, 1,
-          debug.createSubroutineType(debug.getOrCreateTypeArray({word, index,
-              debug.createPointerType(nullptr, 64)})), 1, DINode::FlagPrototyped,
-          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagLocalToUnit);
-      scope->replaceUnit(unit); fn->setSubprogram(scope);
+      auto *scope = fn->getSubprogram() ? fn->getSubprogram() : describeCallback(*fn);
       auto *location = DILocation::get(context, 1, 0, scope);
       SmallVector<Metadata *, 2> callbackVariables;
       for (unsigned i = 0; i < 2; ++i) {

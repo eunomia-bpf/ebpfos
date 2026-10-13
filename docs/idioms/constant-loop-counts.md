@@ -89,6 +89,15 @@ casts and integer address arguments retain the static callback treatment.
 The global step is acyclic and every caller must satisfy its actual prototype;
 source completion still follows the original proved count and return.
 
+The compiler describes the actual callback before inlining source calls into
+it. Its call-site location lets LLVM preserve the source's inlined locations;
+adding a scope only afterward loses required direct-call descriptions. This
+changes debug construction, not source instructions, state or contracts.
+[The regression cohort and separate-native control/CSV](../../experiments/u-imports/callback-debug-20261013.md)
+retain 28 repaired preparation failures, three named original KVM successes
+and 512 matching complete source-control calls. Containing WK acceptance and
+remaining pointer/closure failures stay open.
+
 Wider source interfaces use the existing scalar argument packet ABI for the
 generated step as well as the original function. The loop compiler checks the
 shared physical layout before changing a body: memory pointers, the state

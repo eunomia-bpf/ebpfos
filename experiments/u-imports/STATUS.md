@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[Callback scope repair/CSV](callback-debug-20261013.md): all28 WK missing-call-
+location failures reproduce before and generate objects after. Three original
+bodies gain named KVM checks; one full object loads, two stop at later callees.
+512 complete static-callback control calls match separate native Linux,
+including10000 helper calls/stores each. One34-object group retains last-bit
+admission and five open BusyBox loops. Annotations+0/total1; containing WK and
+BusyBox acceptance pending.
+
 [Wider source interfaces/CSV](wide-loop-callbacks-20261013.md): original
 `__zone_watermark_ok` admits at446 processed after an8193-jump stop at323447.
 2048 complete calls match separate native Linux. Existing scalar packets keep
