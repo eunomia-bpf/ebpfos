@@ -21,6 +21,13 @@ search entry was removed. No compiler/verifier behavior changed and no guest
 was launched by the failed import. [Analysis/CSV](../../experiments/u-imports/subtraction-loops-20261010.md),
 raw `results/u-subtraction-loops-20261010.tar.gz:stdlib-shadowing.log`.
 
+The [October13 callback repair](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+hits the same `PyInit_types` error when its private commit script runs beside
+the LLVM `types.so` plugin. The import fails before staging or a guest call;
+`python3 -I` runs that standard-library-only script successfully. The completed
+KVM results remain unchanged. Keep orchestration imports isolated from compiler
+plugin directories; this is the same search-path trap, not a new verifier stop.
+
 ## Root cause
 
 The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import
@@ -95,6 +102,8 @@ or verifier result comes from that host failure.
 ## Sized-buffer recurrence, 2026-10-12
 
 [Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) repeats `types.so` shadowing Python’s standard `types` module before a guest launches. Moving the controller into an orchestration subdirectory fixes lookup. The failed import is retained alongside the completed guest controls.
+
+The October 13 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) again places `types.so` beside the scoped controller, causing `PyInit_types` before preparation. `python3 -P` repairs lookup; compressed preparation notes identify this terminal-only failure separately from the completed guests.
 
 The [IRQ frame controls/CSVs](../../experiments/p-asm-files/irq-family-20261013.md)
 repeat `PyInit_types` before any guest: the freshly built `types.so` sits beside
