@@ -1,0 +1,221 @@
+member,line_in_preview,record,key,value
+p-native-trap-20261013/commands.json.gz,0,json,.length,3
+p-native-trap-20261013/commands.json.gz,0,json,[0].name,capture-source
+p-native-trap-20261013/commands.json.gz,0,json,[0].argv.length,119
+p-native-trap-20261013/commands.json.gz,0,json,[0].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-trap-20261013/commands.json.gz,0,json,[0].rc,0
+p-native-trap-20261013/commands.json.gz,0,json,[1].name,capture-btf
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv.length,5
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv[0],/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv[1],-J
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv[2],-j1
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv[3],"--btf_features=encode_force,global_var"
+p-native-trap-20261013/commands.json.gz,0,json,[1].argv[4],/tmp/p-native-trap-20261013/capture.o
+p-native-trap-20261013/commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-trap-20261013/commands.json.gz,0,json,[1].rc,0
+p-native-trap-20261013/commands.json.gz,0,json,[2].name,capture-readback
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv.length,6
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[0],/tmp/p-native-irq-image-20261012/boundary-census
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[1],/tmp/p-native-trap-20261013/capture.o
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[2],--elf
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[3],/tmp/p-native-trap-20261013/capture.o
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[4],ebpfos_proto_BUG_func
+p-native-trap-20261013/commands.json.gz,0,json,[2].argv[5],ebpfos_proto___WARN_trap
+p-native-trap-20261013/commands.json.gz,0,json,[2].cwd,/workspaces/repository
+p-native-trap-20261013/commands.json.gz,0,json,[2].rc,0
+p-native-trap-20261013/summary.json.gz,0,json,capture.length,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbol_read_errors,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols.length,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols[0].address,0x40
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols[0].binding,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols[0].elf_type,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols[0].executable_extent,false
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].elf_symbols[0].size_bytes,8
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches.length,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain.length,3
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[0].id,26
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[0].kind,10
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[0].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[1].id,27
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[1].kind,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[1].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[2].id,28
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[2].kind,13
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.chain[2].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.id,26
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].declared_type.leaf_kind,13
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].id,54
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].kind,14
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].parameters.length,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].prototype_id,28
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].return.chain.length,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].matches[0].return.id,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[0].name,ebpfos_proto_BUG_func
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbol_read_errors,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols.length,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols[0].address,0x48
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols[0].binding,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols[0].elf_type,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols[0].executable_extent,false
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].elf_symbols[0].size_bytes,8
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches.length,1
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain.length,3
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[0].id,29
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[0].kind,10
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[0].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[1].id,30
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[1].kind,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[1].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[2].id,31
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[2].kind,13
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.chain[2].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.id,29
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].declared_type.leaf_kind,13
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].id,55
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].kind,14
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters.length,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain.length,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[0].id,32
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[0].kind,2
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[0].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[1].id,33
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[1].kind,7
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].chain[1].name,bug_entry
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].id,32
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].leaf_kind,7
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[0].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[1].chain.length,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[1].id,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].parameters[1].name,
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].prototype_id,31
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].return.chain.length,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].matches[0].return.id,0
+p-native-trap-20261013/summary.json.gz,0,json,capture[1].name,ebpfos_proto___WARN_trap
+p-native-trap-20261013/summary.json.gz,0,json,image.length,3
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbol_read_errors,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols[0].address,0xffffffff815c5e00
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols[0].binding,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols[0].elf_type,2
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols[0].executable_extent,true
+p-native-trap-20261013/summary.json.gz,0,json,image[0].elf_symbols[0].size_bytes,6
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].declaration_tags.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].id,21621
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].kind,12
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].parameters.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].prototype_id,823
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].return.chain.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].matches[0].return.id,0
+p-native-trap-20261013/summary.json.gz,0,json,image[0].name,BUG_func
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbol_read_errors,0
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols[0].address,0xffffffff815c4e30
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols[0].binding,0
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols[0].elf_type,2
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols[0].executable_extent,true
+p-native-trap-20261013/summary.json.gz,0,json,image[1].elf_symbols[0].size_bytes,58
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].declaration_tags.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].id,34061
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].kind,12
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain.length,2
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[0].id,1176
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[0].kind,2
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[0].name,
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[1].id,42145
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[1].kind,4
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].chain[1].name,pt_regs
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].id,1176
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].leaf_kind,4
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].name,regs
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].parameters[0].static_size_bytes,168
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].prototype_id,12912
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].return.chain.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[1].matches[0].return.id,0
+p-native-trap-20261013/summary.json.gz,0,json,image[1].name,exc_invalid_op
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbol_read_errors,0
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols.length,1
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols[0].address,0xffffffff815c4690
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols[0].binding,1
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols[0].elf_type,2
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols[0].executable_extent,true
+p-native-trap-20261013/summary.json.gz,0,json,image[2].elf_symbols[0].size_bytes,6
+p-native-trap-20261013/summary.json.gz,0,json,image[2].matches.length,0
+p-native-trap-20261013/summary.json.gz,0,json,image[2].name,__WARN_trap
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.native_entries,1
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.native_bodies,1
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.native_calls,0
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.forwarded_user_addresses,0
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.native_inline_frames,0
+p-native-trap-20261013/summary.json.gz,0,json,import_counts.native_inline_refusals,0
+p-native-trap-20261013/summary.json.gz,0,json,busybox_matches,0
+p-native-trap-20261013/identity.json.gz,0,json,parent,4a0180299c1e62f04bcdc205fb343c2120ad7861
+p-native-trap-20261013/identity.json.gz,0,json,kernel,6cb6b4ac3c631f613bf3e46f4c6cd0a0d06f3edb
+p-native-trap-20261013/identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+"
+p-native-trap-20261013/identity.json.gz,0,json,plugin_sha256,28a3ad9cc1ec966350d9ab8bbb79415a787747060b1a4a45b74be2ccc8728d0e
+p-native-trap-20261013/identity.json.gz,0,json,image_sha256,e54a79c4e9b90f77c8913e58425c3fc9844bdd80c7a85dad8cd2a1e3f90bda6c
+p-native-trap-20261013/identity.json.gz,0,json,scope_sha256,7a664d7c0ae9622b324a1efeca673038add80df517c6c9c723111fc3fe286036
+p-native-trap-20261013/identity.json.gz,0,json,config_bug_disabled,true
+p-native-trap-20261013/identity.json.gz,0,json,new_kvm_runs,0
+p-native-trap-20261013/identity.json.gz,0,json,registration_changed,false
+p-native-trap-20261013/native-readback.log.gz,694,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+p-native-trap-20261013/native-readback.log.gz,730,observation,text,"!38 = distinct !DICompileUnit(language: DW_LANG_C11, file: !39, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+p-native-trap-20261013/native-readback.log.gz,733,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-trap-20261013/native-readback.log.gz,1116,observation,text,"!424 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !425}"
+p-native-trap-20261013/native-readback.log.gz,1911,observation,text,"!1219 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1220}"
+p-native-trap-20261013/native-readback.log.gz,2007,observation,text,"!1315 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1316}"
+p-native-trap-20261013/native-readback.log.gz,2025,observation,text,"!1333 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1334}"
+p-native-trap-20261013/native-readback.log.gz,2139,observation,text,"!1447 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+p-native-trap-20261013/native-readback.log.gz,2404,observation,text,"!1712 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+p-native-trap-20261013/native-readback.log.gz,2436,observation,text,"!1744 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+p-native-trap-20261013/native-readback.log.gz,2442,observation,text,"!1750 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+p-native-trap-20261013/native-readback.log.gz,6336,observation,text,"!5644 = !{i32 0, i32 4133, !""struct rc.error"", !1775}"
+p-native-trap-20261013/llvm-version.log.gz,1,observation,text,Ubuntu LLVM version 18.1.3
+p-native-trap-20261013/llvm-version.log.gz,2,observation,text,Optimized build.
+p-native-trap-20261013/llvm-version.log.gz,3,observation,text,Default target: x86_64-pc-linux-gnu
+p-native-trap-20261013/llvm-version.log.gz,4,observation,text,Host CPU: znver2
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk.length,3
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].id,767
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].function,exc_invalid_op
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].callees,"handle_bug,handle_invalid_op,irqentry_enter,irqentry_exit"
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].indirect,0
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].assembly,0
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].native_callees,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[0].native_entry,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].id,1176
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].function,BUG_func
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].callees,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].indirect,0
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].assembly,1
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].native_callees,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[1].native_entry,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].id,1182
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].function,prep_patch_site
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].callees,"BUG_func,__apply_relocation,__ebpfos_direct_varargs__printk,nop_func"
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].indirect,0
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].assembly,2
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].native_callees,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,wk[2].native_entry,
+p-native-trap-20261013/affected-inventory.json.gz,0,json,busybox.length,0
+p-native-trap-20261013/kernel-head.log.gz,1,observation,text,6cb6b4ac3c631f613bf3e46f4c6cd0a0d06f3edb
+p-native-trap-20261013/initial-failure.json.gz,0,json,exception,IndexError: list index out of range
+p-native-trap-20261013/initial-failure.json.gz,0,json,cause_observed,capture-readback.log.gz contains two ELF objects but no BTF VAR matches
+p-native-trap-20261013/initial-failure.json.gz,0,json,correction,same source reencoded with existing .build/pahole-globals-upstream/build/pahole
+p-native-trap-20261013:artifact-counts,0,json,regular_files,32
+p-native-trap-20261013:artifact-counts,0,json,member_bytes,376603
+p-native-trap-20261013:artifact-counts,0,json,extensions..gz,21
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt8,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt5,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt9,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt4,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt6,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt1,3
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt7,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt3,1
+p-native-trap-20261013:artifact-counts,0,json,extensions..attempt2,1
