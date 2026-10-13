@@ -882,6 +882,52 @@ define i1 @caller(i64 %n) {
             run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
                 '-disable-output', env=env)
             print('native_initializer_' + name + '_retention PASS')
+        # A source-defined callback stays in the compiled source graph until
+        # its stored value is represented. Repeated passes and source-unit
+        # extraction must not turn that pending value into a native address.
+        (work / 'pending-set.def').write_text('''
+NATIVE_FUNCTION(native_bool, native_bool, 0)
+NATIVE_COUNT_MAX(native_bool, 0, CONTROL_COUNT)
+NATIVE_ALIAS(native_alias, native_bool)
+''')
+        pending_env = {**env, 'EBPFOS_NATIVE_SET': str(work / 'pending-set.def')}
+        (work / 'pending.c').write_text('''
+__attribute__((noinline)) _Bool native_bool(unsigned n) { return n != 0; }
+__attribute__((noinline)) _Bool native_alias(unsigned n) { return n == 0; }
+_Bool (*const pending_slot)(unsigned) = native_alias;
+_Bool pending_caller(unsigned n) { return pending_slot(n) ^ native_bool(n); }
+''')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'pending.c', '-o', work / 'pending.bc')
+        for name, passes in [('first', 'ebpfos-native-set'),
+                             ('repeat', 'ebpfos-native-set,ebpfos-native-set')]:
+            result = run('opt', plugin, '-passes=' + passes + ',verify', work / 'pending.bc',
+                         '-o', work / ('pending-' + name + '.bc'), env=pending_env)
+            ir = run('llvm-dis', work / ('pending-' + name + '.bc'), '-o', '-').stdout
+            assert '"native_deferred_initializers":2' in result.stdout, result.stdout
+            assert 'ptr @native_alias' in ir and 'section ".ksyms"' not in ir, ir
+            assert re.search(r'define .*@native_bool\(', ir) and re.search(r'define .*@native_alias\(', ir), ir
+            assert '"ebpfos.native.pending-initializer"="native_bool"' in ir, ir
+            assert '!ebpfos.native.entry' not in ir, ir
+            print('native_initializer_source_alias_group_' + name + ' PASS')
+        # Cutting just the callee body mirrors WK's ordinary unresolved source
+        # declaration. Keep the compiler's deferral attribute, not a ksym flag.
+        run('llvm-extract', '--delete', '--func=native_alias', work / 'pending-first.bc',
+            '-o', work / 'pending-cut-source.bc')
+        run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', work / 'pending-cut-source.bc',
+            '-o', work / 'pending-cut.bc', env=pending_env)
+        cut_ir = run('llvm-dis', work / 'pending-cut.bc', '-o', '-').stdout
+        assert 'section ".ksyms"' not in cut_ir and 'ptr @native_alias' in cut_ir
+        print('native_initializer_source_declaration_transport PASS')
+        # An already materialized callable value no longer postpones its call
+        # import. Removing this diagnostic slot supplies no execution credit.
+        run('llvm-extract', '--delete', '--glob=pending_slot', work / 'pending-first.bc',
+            '-o', work / 'pending-ready-source.bc')
+        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'pending-ready-source.bc',
+            '-o', work / 'pending-ready.bc', env=pending_env)
+        ready_ir = run('llvm-dis', work / 'pending-ready.bc', '-o', '-').stdout
+        assert re.search(r'declare .*@native_bool\(.*section ".ksyms"', ready_ir), ready_ir
+        assert '"ebpfos.native.pending-initializer"' not in ready_ir
+        print('native_initializer_materialized_call_import PASS')
         for name, source, expected in [
                 ('fastcc_width', 'declare fastcc i1 @native_bool(i64)', 'source ABI differs'),
                 ('target_convention', 'declare x86_fastcallcc i1 @native_bool(i32)', 'source ABI differs'),

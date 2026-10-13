@@ -1,0 +1,107 @@
+kind,name,arm,value,detail,instructions,busybox,core,raw_path
+source_body,map_vdso_once,before,types,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,,,,checks/before/map_vdso_once/
+source_body,__x64_sys_uprobe,before,types,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,,,,checks/before/__x64_sys_uprobe/
+source_body,is_optimized,before,types,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,,,,checks/before/is_optimized/
+source_body,vma_is_special_mapping,before,types,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,,,,checks/before/vma_is_special_mapping/
+source_body,_install_special_mapping,before,types,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops,,,,checks/before/_install_special_mapping/
+source_body,map_vdso_once,after,compiled,,116,,,checks/after/map_vdso_once/
+source_body,__x64_sys_uprobe,after,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_uprobe,,,,checks/after/__x64_sys_uprobe/
+source_body,is_optimized,after,compiled,,45,,,checks/after/is_optimized/
+source_body,vma_is_special_mapping,after,compiled,,26,,,checks/after/vma_is_special_mapping/
+source_body,_install_special_mapping,after,compiled,,104,,,checks/after/_install_special_mapping/
+priority,__x64_sys_uprobe,WK084455,3,overlapping original-source reach,,0,0,current-original-priority.json.gz
+priority,_install_special_mapping,WK084455,14935,overlapping original-source reach,,838,1579,current-original-priority.json.gz
+priority,is_optimized,WK084455,14935,overlapping original-source reach,,838,1579,current-original-priority.json.gz
+priority,map_vdso_once,WK084455,1,overlapping original-source reach,,0,0,current-original-priority.json.gz
+priority,vma_is_special_mapping,WK084455,1,overlapping original-source reach,,0,0,current-original-priority.json.gz
+priority,__vfs_getxattr,WK084455,14938,overlapping original-source reach,,840,1579,current-original-priority.json.gz
+priority,__wake_up_common,WK084455,14939,overlapping original-source reach,,839,1580,current-original-priority.json.gz
+host_control,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_opcode_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_flags_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_effect_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_explicit_notail_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_checksum_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_source_type_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_incomplete_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_intermediate_escape_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_foreign_instruction_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_split_frame_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_unused_result_preserves_complete_effect,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_template_calling_convention_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_mixed_module_restores_match_and_preserves_refused_frame,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_missing_template_unequal_names_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_effect_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_memory_clobber_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_checksum_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_incomplete_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_intermediate_escape_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_foreign_instruction_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_split_frame_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_inline_explicit_notail_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_void_cloned_complete_blocks_preserve_caller_branch,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_scalar_argument_recovered_multiblock_unchanged,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_repeated_formal_must_have_one_actual_value,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_computational_scalar_frame_keeps_existing_lowering,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_specialization_and_discarded_effect,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_discarded_result_must_have_nontrapping_suffix,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_unfolded_constant_graph_remains_supported,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_false_debug_constant_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_changed_assembly_operand_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_missing_debug_constant_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_constant_discarded_intermediate_escape_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_promoted_scalar_slots_direct_pointers_chains_and_stack_reuse,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_promoted_asm_clobber_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_promoted_pointee_encoding_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_promoted_all_output_fields_must_be_stored,final,pass,,,,,native-controls-final.log.gz
+host_control,native_inline_promoted_memory_facts_are_not_erased,final,pass,,,,,native-controls-final.log.gz
+host_control,native_static_call_data_initializer_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_static_call_lower_preserves_calls_references_candidates_relocations,final,pass,,,,,native-controls-final.log.gz
+host_control,unmarked_static_call_lower_default,final,pass,,,,,native-controls-final.log.gz
+host_control,unchanged_scalar_forwarding_preserves_actual_parameter_bound,final,pass,,,,,native-controls-final.log.gz
+host_control,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf,final,pass,,,,,native-controls-final.log.gz
+host_control,configured_count_zero_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,configured_count_negative_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,configured_count_mismatched_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,configured_count_overflow_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,disabled_noop,final,pass,,,,,native-controls-final.log.gz
+host_control,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved,final,pass,,,,,native-controls-final.log.gz
+host_control,static_call_schema,final,pass,,,,,native-controls-final.log.gz
+host_control,renamed_mapping_existing_native_definition,final,pass,,,,,native-controls-final.log.gz
+host_control,no_debug_input_extern_btf,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call,final,pass,,,,,native-controls-final.log.gz
+host_control,width_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,space_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,aggregate_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,variadic_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,callsite_abi_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_pointer_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_aggregate_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_integer_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_llvm.used_retention,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_llvm.compiler.used_retention,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_source_alias_group_first,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_source_alias_group_repeat,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_source_declaration_transport,final,pass,,,,,native-controls-final.log.gz
+host_control,native_initializer_materialized_call_import,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_width_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,target_convention_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_byval_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_inreg_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_address_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_musttail_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,fastcc_call_convention_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,missing_tag_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,missing_user_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,sentinel_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,missing_function_refusal,final,pass,,,,,native-controls-final.log.gz
+host_control,grammar_refusal,final,pass,,,,,native-controls-final.log.gz
+IR_differential,special_mapping_close,source_after,equal,,,,,body-diff-special_mapping_close.log.gz
+IR_differential,special_mapping_fault,source_after,equal,,,,,body-diff-special_mapping_fault.log.gz
+IR_differential,special_mapping_mremap,source_after,equal,,,,,body-diff-special_mapping_mremap.log.gz
+diagnostic,module_llvm_diff,initial,-11,Reduced function pairs match; no module-level equality claim,,,,callback-body-diff.log.gz
+diagnostic,priority_population,initial,21628,Prepared nodes included 663 auxiliaries; original-source ranking corrected to 20965,,,,current-priority.json.gz
+admission,new_original_admissions,unmeasured,,No new KVM; containing WK run pending,,,,

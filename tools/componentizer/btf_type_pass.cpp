@@ -793,6 +793,22 @@ struct NativeSet : PassInfoMixin<NativeSet> {
             attribute.hasAttribute(Attribute::SwiftError))return false;
       return true;
     };
+    // Import a declared boundary's calls after its stored source value has
+    // a supported representation. Deleting that body first loses the source
+    // producer graph and leaves an unrelocatable kfunc address in data.
+    // Alias groups share one native symbol, so a pending initializer on any
+    // member prevents another alias from replacing that symbol prematurely.
+    constexpr StringLiteral pendingInitializer="ebpfos.native.pending-initializer";
+    std::set<std::string> pendingSymbols;
+    for(auto &mapping:list.sources)
+      if(auto *source=module.getFunction(mapping.first))
+        if(ebpfos::native_set::nativeDataInitializer(*source)) {
+          auto prior=source->getFnAttribute(pendingInitializer);
+          if(!source->isDeclaration() ||
+             (prior.isStringAttribute() && prior.getValueAsString()==mapping.second))
+            pendingSymbols.insert(mapping.second);
+        }
+    unsigned deferredInitializers=0;
     // Validate each selected source before deleting any bodies. A previous
     // metadata record does not substitute for the actual image prototype.
     for(auto &mapping:list.sources) {
@@ -808,7 +824,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       // native import has the original FUNC's C boundary: normalize only its
       // direct outgoing calls, with unchanged primitive arguments/results.
       // Indirect uses and mandatory tail transfers need a separate ABI proof.
-      if(source->getCallingConv()==CallingConv::Fast && source->hasAddressTaken())
+      if(!pendingSymbols.count(mapping.second) &&
+         source->getCallingConv()==CallingConv::Fast && source->hasAddressTaken())
         fail(mapping.first,"fastcc import has address-taken uses");
       auto nativeTags=types.image.storageDeclTags.find(ids[0]);
       if(nativeTags!=types.image.storageDeclTags.end())for(auto &tag:nativeTags->second)
@@ -883,6 +900,12 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           found=tags->second.count({false,int32_t(index),expected});
         if(!found)fail(mapping.second,"image is missing declared parameter DECL_TAG");
       }
+      if(pendingSymbols.count(mapping.second)) {
+        if(ebpfos::native_set::nativeDataInitializer(*source))
+          source->addFnAttr(pendingInitializer,mapping.second);
+        ++deferredInitializers;continue;
+      }
+      source->removeFnAttr(pendingInitializer);
       declarations.supported=true;
       auto *signature=dyn_cast_or_null<DISubroutineType>(declarations.get(native->type));
       if(!signature || !declarations.supported)
@@ -891,8 +914,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     }
     if(imports.empty()) {
       debug.finalize();
-      if(stockReads) {
-        outs()<<"{\"native_entries\":0,\"stock_helper_reads\":"<<stockReads<<"}\n";
+      if(stockReads || deferredInitializers) {
+        outs()<<"{\"native_entries\":0,\"stock_helper_reads\":"<<stockReads
+              <<",\"native_deferred_initializers\":"<<deferredInitializers<<"}\n";
         return PreservedAnalyses::none();
       }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
@@ -1021,6 +1045,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
           <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
           <<",\"stock_helper_reads\":"<<stockReads
+          <<",\"native_deferred_initializers\":"<<deferredInitializers
           <<",\"native_inline_frames\":"<<inlineFrames<<",\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
     return PreservedAnalyses::none();
   }

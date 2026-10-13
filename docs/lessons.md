@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Reduced function comparisons](lessons/llvm-diff-reduced-function-scope.md) — LLVM's module comparison crashed; three reduced function pairs matched, with the enclosing graph still unproved.
+
 - [Matching layouts did not resolve a native BTF argument](lessons/duplicate-native-btf-record-contracts.md) — Three VMA records pass layout matching; nominal ambiguity withholds the enclosing-object contract.
 
 - [Boot-patched runtime constants](lessons/runtime-constant-placeholder.md) — Actual user-copy bytecode retained a placeholder; bind the captured instruction value, not a mutable global read or guessed limit.

@@ -4,6 +4,19 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October 13 callback import repair/CSV](../../experiments/sc-static-calls/NATIVE-INITIALIZER-REGRESSIONS-20261013.md)
+reproduces five new SC compilation losses after import deleted callbacks still
+referenced by `special_mapping_vmops`. A kfunc call declaration cannot
+materialize its stored address. Deferring the import preserves the original
+body, prototype and value until callable-value lowering is ready; alias groups
+and extracted declarations retain that ordering. Unavailable declarations
+still refuse. Five scoped bodies clear the recorded type stop, four emit,
+and the syscall reaches an assembly obligation. Three source callback bodies
+match in function-level IR comparisons; 83 host controls pass. No target set,
+stock admission or execution gain is claimed before the containing WK run.
+Raw setup failures and the corrected original-source ranking are retained.
+
+
 The [October 13 TRAP boundary readback/CSV](../../experiments/p-asm-files/native-trap-boundaries-20261013.md)
 repeats the code-address distinction: importing original `BUG_func` reports
 one removed native body and zero calls, while `prep_patch_site` retains its
