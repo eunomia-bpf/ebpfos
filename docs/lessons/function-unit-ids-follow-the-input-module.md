@@ -81,3 +81,8 @@ body with another body's compilation.
 ## Saved MOV-family recurrence, 2026-10-09
 
 The [MOV CFG recovery](../history/data/p-mov-cfg-20261009.tar.gz.md) preserves an initial numeric selection that actually named `strncpy_from_kernel_nofault` while reporting `copy_from_kernel_nofault`. Its corrected inventory names the requested body at module-local ID 11053; the final old/new checks both remain uncompiled on typed CPU/context and exception-result/recovery obligations. The [saved diagnostics and original narrative](../history/data/p-mov-cfg-20261009.tar.gz.inspection.001.csv) retain the mislabeled attempt, corrected inventory and missing extraction-path failure. Another body's diagnostic supplies no result for the requested name, and successful selection is not admission. No new compiler or KVM run was made during recovery.
+
+
+## Compilation-checkpoint denominator, 2026-10-13
+
+SC's [current ranking/CSV](../../experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md) initially joins all 21,626 prepared compilation rows against the original denominator of 20,965; the assertion stops the report. Reading WK's original named inventory excludes 661 generated/native entries and reproduces its 18,435 compiled originals. Ten reverse traversals agree; the completed-run reader remains byte-identical. Prepared inventory IDs and rows do not define the original cohort, and compilation supplies no admission verdict. Raw: `results/sc-target-checkpoint-20261013/`.

@@ -19,12 +19,21 @@ def read_json(path):
         return json.load(stream)
 
 
-def rank(run, core, trace, output):
-    summary = read_json(run / 'summary.json.gz')
-    with gzip.open(run / 'per-function.jsonl.gz', 'rt') as stream:
+def rank(run, core, trace, output, compilation_only=False, source_inventory=None):
+    summary = read_json(run / ('compiler-checkpoint.json.gz' if compilation_only else 'summary.json.gz'))
+    with gzip.open(run / ('compilation-only.jsonl.gz' if compilation_only else 'per-function.jsonl.gz'), 'rt') as stream:
         rows = [json.loads(line) for line in stream]
+    if compilation_only:
+        # Reuse WK's canonical source inventory. Prepared IDs additionally
+        # include generated and native entries, which are not originals.
+        if source_inventory is None:
+            raise ValueError('compilation-only ranking needs WK original source inventory')
+        with source_inventory.open() as stream:
+            source_names = {row['function'] for row in csv.DictReader(stream, delimiter='\t')}
+        rows = [row for row in rows if row['function'] in source_names]
     originals = {row['function'] for row in rows}
-    assert len(originals) == len(rows) == summary['denominator']
+    denominator = summary['original_denominator'] if compilation_only else summary['denominator']
+    assert len(originals) == len(rows) == denominator
     with gzip.open(run / 'functions.tsv.gz', 'rt') as stream:
         graph = {row['function']: row for row in csv.DictReader(stream, delimiter='\t')}
     with core.open() as stream:
@@ -32,9 +41,9 @@ def rank(run, core, trace, output):
                       if row['image_function'] == '1'}
     busybox = trace_names(trace)
     compiled = {row['function'] for row in rows if row['compiled']}
+    if compilation_only:
+        assert len(compiled) == summary['compiled_originals']
     # WK owns failure classification, dependency counts and closure verdicts.
-    candidates = {row['callee']: row for row in summary['blocking_callees']
-                  if row['owner'] == 'SC'}
     bindings = read_json(run / 'field-bindings.json.gz')
     static = read_json(run / 'static-bindings.json.gz')
     static_names = {}
@@ -51,6 +60,13 @@ def rank(run, core, trace, output):
         fields[name].update(row['fields'])
         reasons[name].update(row['unknown'])
         targets[name].update(row['targets'])
+    if compilation_only:
+        candidates = {row['callee']: row for row in summary['blocking_callees']
+                      if row['callee'] in static_names or row['callee'] in reasons or
+                      graph.get(row['callee'], {}).get('native_entry')}
+    else:
+        candidates = {row['callee']: row for row in summary['blocking_callees']
+                      if row['owner'] == 'SC'}
     counts = {key: Counter() for key in ('image', 'core', 'busybox', 'compiled_original')}
     reach = Reachability(graph)
     for root in sorted(originals | busybox):
@@ -104,12 +120,16 @@ def rank(run, core, trace, output):
         writer.writeheader()
         writer.writerows(ranked)
     assert output.stat().st_size <= 1_000_000
-    audit = dict(run=str(run), headline={key: summary[key] for key in
-        ('denominator', 'compiled', 'own_body_admitted', 'closure_complete')},
+    headline = (dict(denominator=denominator, compiled=summary['compiled_originals'],
+                     own_body_admitted=None, closure_complete=None) if compilation_only else
+                {key: summary[key] for key in
+                 ('denominator', 'compiled', 'own_body_admitted', 'closure_complete')})
+    audit = dict(run=str(run), headline=headline,
         candidates=len(ranked), core_members=len(core_names), busybox_roots=len(busybox),
         kinds=dict(Counter(row['kind'] for row in ranked)),
         reverse_checks=min(10, len(ranked)), csv_bytes=output.stat().st_size,
-        scope='saved WK records; overlapping reach counts; no compiler or KVM invocation',
+        scope=('saved WK compilation checkpoint; admission/closure pending; ' if compilation_only else
+               'saved completed WK records; ') + 'overlapping reach counts; no compiler or KVM invocation',
         top=ranked[:10])
     return audit
 
@@ -121,5 +141,12 @@ if __name__ == '__main__':
     parser.add_argument('--trace', type=Path,
                         default=Path('/workspaces/canonical/20261006-2d3e88d9f/canonical-executed.tsv'))
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--compilation-only', action='store_true',
+                        help='rank the saved WK compilation checkpoint without claiming admission')
+    parser.add_argument('--source-inventory', type=Path,
+                        help='WK original source functions TSV, required with --compilation-only')
     args = parser.parse_args()
-    print(json.dumps(rank(args.run, args.core, args.trace, args.out), indent=2))
+    if args.compilation_only and args.source_inventory is None:
+        parser.error('--compilation-only requires --source-inventory')
+    print(json.dumps(rank(args.run, args.core, args.trace, args.out,
+                         args.compilation_only, args.source_inventory), indent=2))
