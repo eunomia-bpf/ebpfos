@@ -150,6 +150,11 @@ unchanged. Proven source effects can bypass the decoder; reporting must not
 assume they populate its cache. This adds no operation, authority or budget;
 the containing whole-image run's verdicts remain pending.
 
+That same readback subsequently records the complete `084455Z` bindings
+command returning 0, including LLVM verification, before function-unit
+extraction. This clears the observed host preparation abort; it is not an
+own-body admission or closure result.
+
 The [read-only snapshot repair](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
 applies earlier in WK preparation: frame/return-address lowering runs before
 image call discovery. Saved WK reports contain 704 such false writer sites

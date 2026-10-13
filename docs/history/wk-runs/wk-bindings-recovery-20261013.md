@@ -2,8 +2,12 @@
 
 Whole-image `081005Z` stopped before per-function compilation in indirect
 discovery with `std::out_of_range`. SC's guarded lookup is now being consumed
-by run `084455Z`, with image `533673dfcfd0` and limits unchanged. Whole-image
-preparation and all admission/closure counts remain pending.
+by run `084455Z`, with image `533673dfcfd0` and limits unchanged. Its full
+bindings command now completes with return code 0 and LLVM verification;
+per-function extraction has completed and compilation is running. Final
+compilation and admission/closure counts remain pending. The actual command/output and small checkpoint are
+`results/wk-20261013T084455Z/bindings.gz` and
+`bindings-complete-readback.json.gz`; no canonical input is copied.
 
 Raw compiler/control commands, output, source fixture and compared headers:
 `results/wk-20261013T081005Z/bindings-recovery/`.
@@ -22,3 +26,9 @@ omits the x86 target triple; the second uses a code operand that already
 populates the MC cache. Their failure logs remain distinct from the final
 prior/fixed comparison. The final fixture and actual before/after control
 outputs are retained; these are host controls, not KVM admission evidence.
+
+At 2026-10-13T09:09:25Z, compilation had processed 3,500 of
+21,628 attempts and emitted 3,048 units, including auxiliaries.
+This is progress, not an original-function admission count; no new KVM load
+has started. `results/wk-20261013T084455Z/compile-progress-readback.json.gz`
+retains the observation.

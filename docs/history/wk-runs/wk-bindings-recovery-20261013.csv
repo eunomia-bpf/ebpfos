@@ -8,3 +8,18 @@ guard_only_header_difference,True,host control / active preparation,results/wk-2
 new_KVM_loads,0,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
 active_run,wk-20261013T084455Z,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
 bindings_completed,False,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+whole_image_run,wk-20261013T084455Z,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_bindings_rc,0,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_recipe,aa204a15a736cd09d9d9ee14f92927ad79c19075207cc4b056482e11b3ccc872,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_image,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_canonical_ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_stage,whole-image bindings complete; per-function extraction running,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+whole_image_new_KVM_loads,0,host preparation checkpoint,results/wk-20261013T084455Z/bindings-complete-readback.json.gz
+compile_progress_run,wk-20261013T084455Z,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_utc,2026-10-13T09:09:25Z,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_attempts,3500,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_candidates,21628,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_emitted_including_auxiliaries,3048,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_stage,per-function compilation running,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_new_KVM_loads,0,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
+compile_progress_scope,progress only; original-function admission totals pending,host compilation checkpoint,results/wk-20261013T084455Z/compile-progress-readback.json.gz
