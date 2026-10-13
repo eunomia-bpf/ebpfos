@@ -19,7 +19,7 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 		return -EFAULT;
 	count = data.request.count;
 	if (count > USER_WINDOW_BYTES ||
-	    (count < 0 && data.request.operation != USER_WINDOW_LENGTH))
+	    (count < 0 && data.request.operation <= USER_WINDOW_ZERO && data.request.operation != USER_WINDOW_LENGTH))
 		return -EINVAL;
 	source = (const void __user *)data.request.address;
 	data.observation.guard_before = USER_WINDOW_GUARD;
@@ -34,6 +34,18 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 		break;
 	case USER_WINDOW_ZERO:
 		data.observation.returned = check_zeroed_user(source, count);
+		break;
+	case USER_WINDOW_READ_1:
+		data.observation.returned = get_user(*((u8 *)data.observation.destination), (const u8 __user *)source);
+		break;
+	case USER_WINDOW_READ_2:
+		data.observation.returned = get_user(*((u16 *)data.observation.destination), (const u16 __user *)source);
+		break;
+	case USER_WINDOW_READ_4:
+		data.observation.returned = get_user(*((u32 *)data.observation.destination), (const u32 __user *)source);
+		break;
+	case USER_WINDOW_READ_8:
+		data.observation.returned = get_user(*((u64 *)data.observation.destination), (const u64 __user *)source);
 		break;
 	default:
 		return -EINVAL;

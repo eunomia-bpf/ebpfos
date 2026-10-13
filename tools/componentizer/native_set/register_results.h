@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+// Bind an existing assembler-register call to a declared C-callable boundary.
+// The original Linux macro performs the RAX/RDX call; no instruction is lifted.
+#include "declarations.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/IntrinsicInst.h"
+namespace ebpfos::native_set {
+inline unsigned bindUserReadResults(llvm::Module &module,const List &list) {
+ using namespace llvm;
+ SmallVector<CallInst *,16> calls;
+ for (Function &caller:module) for (Instruction &i:instructions(caller))
+  if (auto *call=dyn_cast<CallInst>(&i)) calls.push_back(call);
+ unsigned count=0;
+ for (auto *call:calls) {
+  auto *source=call->getCalledFunction();
+  if (!source || !source->hasFnAttribute("ebpfos.asm.register-abi") ||
+      !source->hasFnAttribute("ebpfos.asm.stack-identity") ||
+      source->isVarArg() || call->isMustTailCall() || call->getNumOperandBundles() ||
+      call->arg_size()!=1 || !call->getArgOperand(0)->getType()->isPointerTy() ||
+      call->getArgOperand(0)->getType()->getPointerAddressSpace()!=0) continue;
+  StringRef name=source->getName();
+  if (name.consume_front("__ebpfos_asm_role_")) {
+   // The existing source-domain specializer's one-user-address key.
+   if (!name.consume_back("_u_")) continue;
+  }
+  if (!name.consume_front("__get_user_")) continue;
+  unsigned width=0;
+  if (name.getAsInteger(10,width) || (width!=1 && width!=2 && width!=4 && width!=8)) continue;
+  auto *tuple=dyn_cast<StructType>(call->getType());
+  if (!tuple || tuple->isPacked() || tuple->getNumElements()!=2 ||
+      !tuple->getElementType(0)->isPointerTy() ||
+      tuple->getElementType(0)->getPointerAddressSpace()!=0 ||
+      !tuple->getElementType(1)->isIntegerTy(width*8)) continue;
+  bool status32=true;
+  for (User *use:call->users()) {
+   auto *field=dyn_cast<ExtractValueInst>(use);
+   if (!field || field->getNumIndices()!=1 || field->getIndices()[0]>1) {status32=false;break;}
+   if (field->getIndices()[0]!=0) continue;
+   for (User *statusUse:field->users()) {
+    if (auto *compare=dyn_cast<ICmpInst>(statusUse)) {
+     if (compare->isEquality() && (isa<ConstantPointerNull>(compare->getOperand(0)) ||
+                                 isa<ConstantPointerNull>(compare->getOperand(1)))) continue;
+    }
+    auto *integer=dyn_cast<PtrToIntInst>(statusUse);
+    if (!integer) {status32=false;break;}
+    if (integer->getType()->getIntegerBitWidth()<=32) continue;
+    for (User *integerUse:integer->users()) {
+     if (isa<DbgInfoIntrinsic>(integerUse)) continue;
+     if (auto *truncate=dyn_cast<TruncInst>(integerUse);truncate &&
+         truncate->getType()->getIntegerBitWidth()<=32) continue;
+     auto *mask=dyn_cast<BinaryOperator>(integerUse);
+     if (mask && mask->getOpcode()==Instruction::And) {
+      auto *constant=dyn_cast<ConstantInt>(mask->getOperand(0));
+      if (!constant) constant=dyn_cast<ConstantInt>(mask->getOperand(1));
+      if (constant && constant->getValue().getActiveBits()<=32) continue;
+     }
+     status32=false;break;
+    }
+    if (!status32) break;
+   }
+   if (!status32) break;
+  }
+  if (!status32) continue;
+  std::string native="ebpfos_native_get_user_"+std::to_string(width);
+  auto entry=list.sources.find(native);
+  if (entry==list.sources.end() || entry->second!=native) continue;
+  auto &context=module.getContext();auto *pointer=PointerType::get(context,0);
+  auto *signature=FunctionType::get(Type::getInt32Ty(context),{pointer,pointer},false);
+  auto *target=module.getFunction(native);
+  if (target && (target->getFunctionType()!=signature || !target->isDeclaration()))
+   report_fatal_error(Twine("native user-read boundary has an incompatible ABI: ")+native);
+  if (!target) target=Function::Create(signature,GlobalValue::ExternalLinkage,native,module);
+  IRBuilder<> allocation(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  auto *value=allocation.CreateAlloca(tuple->getElementType(1),nullptr,"user.read.value");
+  value->setAlignment(Align(width));
+  IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+  auto *status=builder.CreateCall(target,{call->getArgOperand(0),value},"user.read.status");
+  auto *loaded=builder.CreateLoad(tuple->getElementType(1),value,"user.read.result");
+  // The source asm projects EAX through its tied pointer operand. Only its
+  // low 32 status bits are defined by the original C output constraint.
+  auto *address=builder.CreateIntToPtr(builder.CreateZExt(status,Type::getInt64Ty(context)),tuple->getElementType(0));
+  Value *result=builder.CreateInsertValue(PoisonValue::get(tuple),address,0);
+  result=builder.CreateInsertValue(result,loaded,1);
+  call->replaceAllUsesWith(result);call->eraseFromParent();++count;
+ }
+ return count;
+}
+} // namespace ebpfos::native_set

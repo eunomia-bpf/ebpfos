@@ -5,6 +5,10 @@
 #define USER_WINDOW_COPY 1
 #define USER_WINDOW_LENGTH 2
 #define USER_WINDOW_ZERO 3
+#define USER_WINDOW_READ_1 4
+#define USER_WINDOW_READ_2 5
+#define USER_WINDOW_READ_4 6
+#define USER_WINDOW_READ_8 7
 #define USER_WINDOW_BYTES 64
 #define USER_WINDOW_GUARD 0x0123456789abcdefULL
 struct user_window_request {

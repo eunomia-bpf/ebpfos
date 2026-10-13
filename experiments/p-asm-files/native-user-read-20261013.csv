@@ -1,0 +1,25 @@
+metric,value
+declared,187
+registered,124
+additional,4
+originals newly compile,9
+original admission gain claimed,0
+differential pairs,1408
+differential mismatches,0
+valid ABI controls,3
+refused ABI controls,6
+successful guests,2
+setup-failure guests,1
+independent guest timeout seconds,240
+guest CPUs,4
+guest MiB,1024
+native guest seconds,3.920776640996337
+compiled guest seconds,7.535649853758514
+native forced reclamation,False
+compiled forced reclamation,True
+image SHA256,ff14c29a7e2f63a56bc34456841cc4b54a8264184e366dd0ae16612143edb3c3
+ELF SHA256,b561b516fe15f79b1920d61e3a0a882dc390df6fbf3d5fa17f451e64add81338
+native list SHA256,f55c09a9678b7976b8d10b85d8457a7e6e540d8f5246939e7575cba54496d882
+kernel commit,9f45cf4288666dba80a3e56602f9bb16d2d7fc7e
+new KOperations,0
+WK boundary,pending

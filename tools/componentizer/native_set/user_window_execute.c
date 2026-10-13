@@ -13,7 +13,7 @@
 #include "user_window_api.h"
 
 struct engine { int native, fd, map; struct bpf_object *object; };
-struct test_case { const char *name; unsigned offset; long count; int nul, nonzero, fault, null; };
+struct test_case { const char *name; unsigned offset; long count; int nul, nonzero, fault, null; unsigned long address; };
 static const struct test_case cases[] = {
 	{"empty_null", 0, 0, -1, -1, 0, 1},
 	{"empty_fault", 4096, 0, -1, -1, 1, 0},
@@ -35,6 +35,8 @@ static const struct test_case cases[] = {
 	{"fault_unaligned", 4093, 16, -1, -1, 1, 0},
 	{"nul_before_fault", 4093, 16, 2, -1, 1, 0},
 	{"zero_before_fault", 4085, 16, -1, -2, 1, 0},
+	{"kernel_address", 0, 0, -1, -1, 0, 0, 0xffff888000000000UL},
+	{"noncanonical_address", 0, 0, -1, -1, 0, 0, 0x0000800000000000UL},
 };
 
 static int initialize(struct engine *engine, const char *object_path)
@@ -89,21 +91,28 @@ static int execute(struct engine *engine, struct user_window_ioctl *data)
 
 int main(int argc, char **argv)
 {
-	if (argc != 3 || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
+	int reads = argc == 4 && !strcmp(argv[3], "reads");
+	if ((!reads && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
 	struct engine engine = { .native = !strcmp(argv[1], "native"), .fd = -1, .map = -1 };
 	int error = initialize(&engine, argv[2]);
 	if (error) { fprintf(stderr, "setup failed: %d\n", error); return 3; }
 	if (sysconf(_SC_PAGESIZE) != 4096) return 4;
 	unsigned char *memory = mmap(NULL, 8192, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	if (memory == MAP_FAILED) return 5;
+	if (reads) printf("seed,");
 	printf("case,operation,count,offset,returned,guard_before,guard_after,destination\n");
 	unsigned calls = 0;
+	for (unsigned seed = 0; seed < (reads ? 16u : 1u); seed++)
 	for (unsigned test = 0; test < sizeof(cases) / sizeof(cases[0]); test++) {
 		const struct test_case *c = &cases[test];
-		for (unsigned operation = 1; operation <= 3; operation++) {
-			if (c->count < 0 && operation != USER_WINDOW_LENGTH) continue;
+		if (!reads && c->address) continue;
+		for (unsigned operation = reads ? USER_WINDOW_READ_1 : USER_WINDOW_COPY;
+		     operation <= (reads ? USER_WINDOW_READ_8 : USER_WINDOW_ZERO); operation++) {
+			if (!reads && c->count < 0 && operation != USER_WINDOW_LENGTH) continue;
 			if (mprotect(memory + 4096, 4096, PROT_READ | PROT_WRITE)) return 6;
 			memset(memory, c->nonzero == -2 ? 0 : 'q', 8192);
+			if (reads && c->nonzero != -2)
+				for (unsigned byte = 0; byte < 8192; byte++) memory[byte] = (unsigned char)(seed * 17 + byte * 29);
 			if (c->nul >= 0) memory[c->offset + c->nul] = 0;
 			if (c->nonzero >= 0) {
 				memset(memory, 0, 8192);
@@ -111,10 +120,11 @@ int main(int argc, char **argv)
 			}
 			if (c->fault && mprotect(memory + 4096, 4096, PROT_NONE)) return 7;
 			struct user_window_ioctl data = {
-				.request = { operation, c->null ? 0 : (unsigned long)(memory + c->offset), c->count },
+				.request = { operation, c->address ? c->address : c->null ? 0 : (unsigned long)(memory + c->offset), c->count },
 			};
 			error = execute(&engine, &data);
 			if (error) { fprintf(stderr, "case=%s operation=%u execution_rc=%d\n", c->name, operation, error); return 8; }
+			if (reads) printf("%u,", seed);
 			printf("%s,%u,%ld,%u,%ld,%016lx,%016lx,", c->name, operation, c->count, c->offset,
 			       data.observation.returned, data.observation.guard_before, data.observation.guard_after);
 			for (unsigned i = 0; i < USER_WINDOW_BYTES; i++) printf("%02x", data.observation.destination[i]);

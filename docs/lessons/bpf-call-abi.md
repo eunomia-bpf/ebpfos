@@ -356,3 +356,17 @@ would change its interface. All 14 callers import against the actual BTF, and
 four strategies complete separate native/eBPF KVM. The first host readback
 assertion wrongly expected contiguous declaration text without retained debug
 and native-entry metadata; its failed output remains before the corrected check.
+
+The [user-read ABI repair/CSVs](../../experiments/p-asm-files/native-user-read-20261013.md)
+finds nine syscall/exec callers with custom `__get_user_{1,2,4,8}` register
+calls. Linux's `int(void)` declarations only name those symbols: the actual
+call takes RAX and returns status/value in RAX/RDX. Emit the original checked
+`do_get_user_call` macro as a C-callable status/sized-output boundary; do not
+register the `.S` entries with invented ordinary C parameters. The source
+status constraint defines 32 bits even when the old projection ties it to a
+pointer. Masked/truncated consumers bind; wide status, pointer dereferences,
+wrong widths and address spaces refuse. Nine scoped codegen checks, nine ABI
+controls and 1,408 separate-native observations pass. The initial replay of
+all unrelated inline imports hits a target mismatch in two already-lowered
+units; selecting only the getter family fixes the diagnostic scope. Raw:
+`results/p-native-user-read-20261013/`.

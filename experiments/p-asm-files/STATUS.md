@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Checked user-read ABI/CSVs](native-user-read-20261013.md): four original
+Linux macro boundaries registered, 124 total / 187 declared; all nine saved
+syscall/exec callers now compile. Three valid/nine total ABI controls and
+1,408 separate-native cases pass. No new KOperation; WK admission pending.
+Next-boundary image and failure list are in the report; 63 preparation
+failures remain. Both successful guests exit; one failed setup guest is retained.
+
 [Source prototype repair/CSVs](native-source-prototypes-20261013.md): all 183
 declarations processed; 120 register, three additional original assembly
 functions. The remaining 63 preparation failures are listed. Actual C

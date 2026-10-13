@@ -82,6 +82,11 @@ all 183 declarations processed; 120 register in image `533673dfcfd0`,
 with 63 preparation failures. Three original assembly declarations supply
 missing FUNC prototypes; array-decayed pointers remain refused. WK next boundary.
 
+[User-read register ABI/CSVs](../experiments/p-asm-files/native-user-read-20261013.md):
+187 declared / 124 registered, with the same 63 preparation failures; the
+four checked Linux macro boundaries preserve status and value. Nine saved
+callers compile and 1,408 separate-native observations match; WK admission pending.
+
 | Function | Blocking cause when added | Owner of the eBPF form |
 |---|---|---|
 | `_copy_from_user` | nullable pointer arithmetic after the access window | V / P |
@@ -266,11 +271,15 @@ missing FUNC prototypes; array-decayed pointers remain refused. WK next boundary
 | `special_mapping_fault` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `special_mapping_mremap` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `trace_init_iter` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `ebpfos_native_get_user_1` | Original checked `do_get_user_call` macro for 1-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
+| `ebpfos_native_get_user_2` | Original checked `do_get_user_call` macro for 2-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
+| `ebpfos_native_get_user_4` | Original checked `do_get_user_call` macro for 4-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
+| `ebpfos_native_get_user_8` | Original checked `do_get_user_call` macro for 8-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 
 The completed-compilation checkpoint `wk-20261013T025513Z` adds only
-`__wrgsbase_inactive`, giving **183 currently declared functions**. This existing
+`__wrgsbase_inactive`, giving **183 declarations before the four checked user-read boundaries**. This existing
 private hardware envelope also remains an ordinary call from `__switch_to`;
 the public GS wrapper does not replace that call. Its source reach includes
 843 BusyBox-path functions (699 currently compiled), with overlapping blockers.

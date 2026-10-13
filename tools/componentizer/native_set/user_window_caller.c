@@ -4,6 +4,10 @@
 extern long strncpy_from_user(char *, const char *, long);
 extern long strnlen_user(const char *, long);
 extern int check_zeroed_user(const void *, unsigned long);
+extern int ebpfos_native_get_user_1(const unsigned char *, unsigned char *);
+extern int ebpfos_native_get_user_2(const unsigned short *, unsigned short *);
+extern int ebpfos_native_get_user_4(const unsigned int *, unsigned int *);
+extern int ebpfos_native_get_user_8(const unsigned long long *, unsigned long long *);
 struct user_window_observation user_window_observation;
 
 __attribute__((section("syscall"))) int user_window_entry(struct user_window_request *request)
@@ -25,6 +29,14 @@ __attribute__((section("syscall"))) int user_window_entry(struct user_window_req
 		user_window_observation.returned = strnlen_user(source, count);
 	else if (operation == USER_WINDOW_ZERO)
 		user_window_observation.returned = check_zeroed_user(source, count);
+	else if (operation == USER_WINDOW_READ_1)
+		user_window_observation.returned = ebpfos_native_get_user_1((const unsigned char *)source, (unsigned char *)user_window_observation.destination);
+	else if (operation == USER_WINDOW_READ_2)
+		user_window_observation.returned = ebpfos_native_get_user_2((const unsigned short *)source, (unsigned short *)user_window_observation.destination);
+	else if (operation == USER_WINDOW_READ_4)
+		user_window_observation.returned = ebpfos_native_get_user_4((const unsigned int *)source, (unsigned int *)user_window_observation.destination);
+	else if (operation == USER_WINDOW_READ_8)
+		user_window_observation.returned = ebpfos_native_get_user_8((const unsigned long long *)source, (unsigned long long *)user_window_observation.destination);
 	else
 		user_window_observation.returned = -22;
 	return 0;

@@ -1,0 +1,10 @@
+function,before,final_import_rc,final_codegen_rc,own_body_admission
+__x64_sys_capset,only small returns supported,0,0,WK pending
+__x64_sys_mount,only small returns supported,0,0,WK pending
+__x64_sys_sched_setattr,only small returns supported,0,0,WK pending
+__x64_sys_settimeofday,only small returns supported,0,0,WK pending
+copy_mnt_id_req,only small returns supported,0,0,WK pending
+copy_strings,only small returns supported,0,0,WK pending
+is_prefetch,only small returns supported,0,0,WK pending
+perf_copy_attr,only small returns supported,0,0,WK pending
+vt_ioctl,only small returns supported,0,0,WK pending

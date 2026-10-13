@@ -1219,6 +1219,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Infrastructure
 
 - [A controller timeout did not own its KVM guest](lessons/orphaned-kvm-guests.md) — Controller death orphaned QEMU; independently timed, parent-owned guests and bounded shutdown reclaim them.
+- [A present guest runner still needed its ELF interpreter](lessons/guest-runner-library-dependencies.md) — BusyBox-only initramfs needed a static runner and libelf's actual zstd dependency; setup failure ran zero cases.
 
 - [BTF fields append to the last record](lessons/btf-builder-appends-last-record.md) — Interleaved struct construction left the first control record empty; finish its fields before adding another type.
 
