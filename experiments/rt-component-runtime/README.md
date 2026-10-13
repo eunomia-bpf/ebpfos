@@ -1171,3 +1171,19 @@ initialization error stops before KVM; its repaired pair passes. Actual manager
 work is 7,993, independent owner 1,404, with unchanged limits. Runtime publication
 medians are 24.720/6.581 us native/compiled, including boundary/transport work.
 No live BusyBox entry replacement is claimed.
+
+## Accept input while runtime admission is closed
+
+[Analysis and CSVs](runtime-parking-analysis.md): a stable compiled entry shares
+the typed input inventory and calls product object-bound acceptance independently
+of either replaceable manager. Both KVM guests accept eight scalar operations
+while an old runtime call is held and admission closed, preserve them through
+runtime replacement/source loading/registration rollback, and complete them once
+through original Linux code. All 153 inputs complete through 354 source calls;
+128 requests come from BusyBox. A complete scan counts both pending inputs and
+refuses data destruction. The initial native run finds an old fixture assumption
+of one waiter; corrected parking mode expects two, while fresh regression keeps
+one and all twenty-three preceding streams unchanged. There are 114 comparisons,
+including retained allocator layout/rollback evidence. Stable entry work is 113
+instructions, management remains 7,993, with unchanged limits. Acceptance medians
+are 1.070/3.260 us native/compiled. No live BusyBox entry binding is claimed.

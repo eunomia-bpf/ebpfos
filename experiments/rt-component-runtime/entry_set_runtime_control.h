@@ -3,6 +3,7 @@
 // decisions below are made by the separately loaded compiled C handover.
 #include "entry_set_runtime.h"
 #include <cstddef>
+#include <functional>
 extern "C" {
 int native_runtime_manager(const rt_runtime_request *);
 extern struct rt_runtime_owner native_runtime_owner;
@@ -133,7 +134,7 @@ struct RuntimeOwner {
   auto saved=data.slots[1];expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"new runtime entry parks");
   *failures+=memcmp(&saved,&data.slots[1],sizeof(saved))!=0;refusals+=4;observe(trial,event);
  }
- void held(unsigned trial,unsigned next){
+ void held(unsigned trial,unsigned next,const std::function<void()> &during_closed={}){
   struct rt_runtime_hold control={};if(compiled)hold.write(&control,sizeof(control));else memset((void *)&native_runtime_hold,0,sizeof(control));
   enter();unsigned version=current+1;int source_fd=fd();
 #ifdef RT_VM_MANAGER_HANDOVER
@@ -158,6 +159,7 @@ struct RuntimeOwner {
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
   do{if(compiled)hold.read(&control,sizeof(control));else memcpy(&control,(const void *)&native_runtime_hold,sizeof(control));if(control.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline&&!returned);
   if(!control.entered||returned)std::exit(20);close_and_refuse(trial,next,"held_runtime_refuses");*failures+=returned.load();
+  if(during_closed)during_closed();
   control.stop=1;if(compiled)hold.write(&control,sizeof(control));else __sync_lock_test_and_set(&native_runtime_hold.stop,1);worker.join();++held_calls;leave(0);observe(trial,"held_runtime_finished");
  }
  void publish(unsigned trial,unsigned next,long long prepare_ns){

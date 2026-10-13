@@ -217,3 +217,21 @@ must preserve that source fact; private record admission does not establish it.
 Both attempts remain compressed under `results/proto-acpi-map-20261013-01/`
 and `results/proto-acpi-map-20261013-02/`; the prototype analysis and extracts
 retain their distinct scope. No product/compiler/verifier rule changes.
+
+## Waiter cardinality belongs to the exercised inventory, October 13
+
+The [stable runtime parking entry](../../experiments/rt-component-runtime/runtime-parking-analysis.md)
+accepts an additional scalar operation while a real old runtime call is held and
+management admission is closed. Its first native guest finishes all 153 inputs
+and 354 source calls but reports eight fixture failures: descriptor rotation
+still expects one pending input. The complete supplied scan correctly sees two.
+The parking mode now checks two; the preceding mode still checks one and its
+fresh native/eBPF regression preserves all twenty-three histories. Fourteen
+complete native histories are unchanged by that assertion correction.
+
+This is a changed finite input inventory, not a product lost-input failure or a
+verifier rejection. Preserve the failed verdict and distinguish supplied record
+membership from real Linux producer discovery. The stable compiled entry shares
+a fixed typed state map; layout changes must also account for that entry. Raw:
+`results/rt-runtime-parking-20261013-01/` and the successful/regression roots named
+in the analysis. Live Linux entry/alias closure remains unestablished.

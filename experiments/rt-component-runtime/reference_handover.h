@@ -19,8 +19,19 @@ auto handover_absent_runtime=[&](unsigned trial){
  record("waiting_input_before_runtime_preparation");unsigned next=runtime.current^1;
  auto start=std::chrono::steady_clock::now();runtime.prepare(trial,next);
  auto prepared_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();record("new_runtime_prepared_over_same_state");
- runtime.held(trial,next);record("held_runtime_drained_without_source_replay");
+ #ifdef RT_RUNTIME_PARKING
+ runtime.held(trial,next,[&](){accept_parked_input(trial);});
+#else
+ runtime.held(trial,next);
+#endif
+ record("held_runtime_drained_without_source_replay");
  runtime.publish(trial,next,prepared_ns);
  if(compiled){manager_object=runtime.object();manager_fd=runtime.fd();manager_memory.locate(manager_object,runtime.map(0),".bss","rt_reference_data",sizeof(data));}
  ++reference_runtime_switches;record("old_runtime_closed_waiting_object_retained");
+#ifdef RT_RUNTIME_PARKING
+ preserve_parked_input(trial,"new_runtime_preserves_parked_input");
+ expect(invoke(RT_REF_DATA_SCAN),-16,"waiting and parked inputs retain data with source code absent");
+ failures+=data.data_scan.pending!=2 || data.data_scan.executions.blockers;
+ expect(invoke(RT_REF_DATA_REMOVE,0,data.storage.handle),-16,"both input holders forbid absent-code data destruction");++parking_data_blocks;parking_record(trial,"complete_absent_scan_counts_both_inputs",-16);
+#endif
 };

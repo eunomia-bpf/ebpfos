@@ -16,8 +16,14 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 #include "reference_fixture.h"
+#ifdef RT_RUNTIME_PARKING
+#include "reference_parking.h"
+#endif
 extern "C" {
 int native_reference_manager(rt_reference_request *);
+#ifdef RT_RUNTIME_PARKING
+int native_reference_park(rt_parking_request *);
+#endif
 extern struct rt_reference_data native_reference_data;
 #if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
 extern volatile struct rt_program_hold native_registered_hold;
@@ -460,6 +466,9 @@ int main(int argc,char **argv)
 #include "storage_rotation.h"
 #endif
 #ifdef RT_VM_MANAGER_HANDOVER
+#ifdef RT_RUNTIME_PARKING
+#include "reference_parking_control.h"
+#endif
 #include "reference_handover.h"
 #endif
 #include "registered_storage.h"
@@ -1075,6 +1084,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_VM_MANAGER_HANDOVER
  std::ofstream("/output/reference-handover-verdict.csv")<<"runtime_switches,source_calls,failures\n"<<reference_runtime_switches<<','<<calls<<','<<failures<<'\n';
+#ifdef RT_RUNTIME_PARKING
+ parking_finish();
+#endif
  runtime.finish();
 #else
  if(manager_object)bpf_object__close(manager_object);

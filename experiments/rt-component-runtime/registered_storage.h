@@ -39,6 +39,9 @@ auto accept_without_code=[&](unsigned trial){
 auto preserve_absent_input=[&](unsigned trial,const char *event){
  failures+=data.arrivals[0].acceptance!=absent_acceptance || data.arrivals[0].operation!=30000+trial || data.arrivals[0].arguments.first!=2 || data.arrivals[0].arguments.second!=trial+3 || data.arrivals[0].claimant || data.arrivals[0].state!=EBPFOS_ARRIVAL_WAITING || data.slots[0].record.holders;
  registered_storage_record(trial,event,0);
+#ifdef RT_RUNTIME_PARKING
+ preserve_parked_input(trial,event);
+#endif
 };
 auto resume_absent_input=[&](unsigned trial){
  auto ticket=invoke(RT_REF_REGISTERED_BEGIN,0,absent_acceptance,trial%2,EBPFOS_TASK_SEGMENT,&absent_dispatch);if(ticket<=0)std::exit(28);
@@ -47,6 +50,9 @@ auto resume_absent_input=[&](unsigned trial){
  rt_reference_call input={};input.flags=data.arrivals[0].arguments.first;input.pages=data.arrivals[0].arguments.second;input.retain=1;
  expect(call(current,input),0,"original source commits absent-code accepted input once");expected_accounting.total+=input.pages;expected_accounting.data+=input.pages;output("registered_absent_input",trial,current,input);registered_storage_record(trial,"accepted_source_returned_over_same_object",0);
  expect(invoke(RT_REF_REGISTERED_COMPLETE,0,ticket),0,"finish registered input after compatible code returns");++registered_completed;++registered_storage_resumed;registered_storage_record(trial,"absent_input_completed_once",0);
+#ifdef RT_RUNTIME_PARKING
+ resume_parked_input(trial);
+#endif
 };
 auto hold_final_client=[&](){
  absent_dispatch={};absent_acceptance=invoke(RT_REF_ARRIVAL_ACCEPT,0,40000,2,1);if((long long)absent_acceptance<=0)std::exit(28);++registered_accepted;

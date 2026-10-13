@@ -42,7 +42,13 @@ auto rotate_absent_storage=[&](unsigned trial){
  expect(invoke(RT_REF_DATA_REMOVE,0,original.handle),-116,"old data-removal handle cannot close replacement");++rotation_stale;record("old_removal_handle_refuses",-116);
  expect(invoke(RT_REF_DATA_REMOVE,0,fresh.handle),-116,"old scan names the previous storage ownership");++rotation_stale;record("old_scan_refuses_fresh_handle",-116);
  expect(invoke(RT_REF_DATA_SCAN),-16,"fresh scan still sees waiting input after rotation");
- failures+=data.data_scan.storage_handle!=fresh.handle || data.data_scan.pending!=1 || data.data_scan.executions.blockers;
+ constexpr unsigned pending_inputs=
+#ifdef RT_RUNTIME_PARKING
+  2;
+#else
+  1;
+#endif
+ failures+=data.data_scan.storage_handle!=fresh.handle || data.data_scan.pending!=pending_inputs || data.data_scan.executions.blockers;
  expect(invoke(RT_REF_DATA_REMOVE,0,fresh.handle),-16,"rotation does not cancel object-associated input");record("fresh_scan_preserves_waiting_object",-16);
  rotation_times<<trial<<','<<elapsed<<'\n';rotation_times.flush();
 };

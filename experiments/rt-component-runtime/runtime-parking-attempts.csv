@@ -1,0 +1,2 @@
+run,mode,control_rc,completed,source_calls,failures,diagnostic
+rt-runtime-parking-20261013-01,native only,13,153,354,8,rotation fixture expected one waiter; complete scan correctly sees two

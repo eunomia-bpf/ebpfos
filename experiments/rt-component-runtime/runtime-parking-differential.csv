@@ -1,0 +1,115 @@
+run,stream,rows,comparison,verdict
+rt-runtime-parking-20261013-02,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,cases.csv,177,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,runtime-parking.csv,105,fresh complete native/eBPF stream,pass
+rt-runtime-parking-20261013-02,runtime-parking-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,cases.csv,169,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,cases.csv,128,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,sets.csv,34,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,state.csv,58,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,effects.csv,36,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,effect-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,migrations.csv,44,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,migration-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,arrivals.csv,768,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,arrival-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,operations.csv,160,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,runtime.csv,70,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,runtime-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,cpu-calls.csv,160,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,percpu-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,concurrent.csv,32,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,concurrent-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,handover.csv,24,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,completion-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,defer-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,defer-closed.csv,8,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,pending-handoff.csv,80,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,pending-handoff-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,abort-commands.csv,40,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,abort-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,copy-commands.csv,56,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,copy-verdict.csv,1,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,retention-commands.csv,96,retained native/eBPF stream,pass
+rt-reference-runtime-layout-20261013-01,retention-verdict.csv,1,retained native/eBPF stream,pass
+rt-runtime-parking-regression-20261013-01,verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,cases.csv,169,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,policy.csv,73,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,inflight.csv,24,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,effects.csv,66,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,effect-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered.csv,103,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered-inputs.csv,127,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered-input-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,held-state.csv,32,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,ordinary-registered.csv,128,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,ordinary-registered-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,storage.csv,51,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,storage-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered-storage.csv,87,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,registered-storage-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,storage-rotation.csv,104,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,storage-rotation-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,runtime.csv,34,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,runtime-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,reference-handover.csv,32,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-regression-20261013-01,reference-handover-verdict.csv,1,unchanged preceding accounting/runtime stream,pass
+rt-runtime-parking-20261013-01,cases.csv,177,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,policy.csv,73,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,inflight.csv,24,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,effects.csv,66,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,registered.csv,103,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,registered-inputs.csv,127,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,held-state.csv,32,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,ordinary-registered.csv,128,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,storage.csv,51,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,registered-storage.csv,87,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,storage-rotation.csv,104,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,runtime.csv,34,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,reference-handover.csv,32,unchanged completed native history after waiter-count correction,pass
+rt-runtime-parking-20261013-01,runtime-parking.csv,105,unchanged completed native history after waiter-count correction,pass
