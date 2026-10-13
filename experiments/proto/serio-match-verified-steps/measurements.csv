@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,1,0,208,1000000,22,22,1,0,0,0,0,0,0,0,infinite loop detected at insn 70,results/proto-serio-match-20261013-03
+1,0,194,1048,205856,160,14,1,0,1,310,1000000,24,24,1,1,0,2240,343536,68720,257,0,,results/proto-serio-match-20261013-03
+16,0,257,1333,205856,160,14,1,0,1,361,1000000,31,31,1,1,1,2240,343536,3920,16,0,,results/proto-serio-match-20261013-03

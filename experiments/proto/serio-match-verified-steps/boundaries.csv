@@ -1,0 +1,2 @@
+source_latch,source_header,condition,resumption,executed_backedges,required_saved_values,private_saved_cells,record_bytes,raw
+serio_match_port.bb.10,serio_match_port.bb.1,first mismatching compared field,read type from advanced four-byte ID record,68720,advanced ID pointer; four precomputed port-field addresses; phase; generic source exit cells,14,160,results/proto-serio-match-20261013-03

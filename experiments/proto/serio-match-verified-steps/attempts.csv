@@ -1,0 +1,5 @@
+attempt,outcome,native_calls,compiled_comparisons,raw
+preflight,literal LLVM ID record name absent; layout report aborts before BPF,0,0,results/proto-serio-match-20261013-preflight
+01,copied runner requested unsupported separate traced mode before KVM,0,0,results/proto-serio-match-20261013-01
+02,unused copied C++ helper rejected under Werror before KVM,0,0,results/proto-serio-match-20261013-02
+03,both guests complete; two admissions; zero errors; extract label assertion repaired from retained output,2240,4480,results/proto-serio-match-20261013-03

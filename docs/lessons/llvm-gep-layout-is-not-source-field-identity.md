@@ -8,6 +8,16 @@ population are retained in the [producer analysis](../../experiments/proto/list-
 
 ## What happened
 
+The [October 13 ID lookup prototype](../../experiments/proto/serio-match-verified-steps/analysis.md)
+finds a preparation recurrence: canonical `serio_match_port` uses a four-byte
+`struct.anon.50` layout where source names `serio_device_id`. A literal LLVM
+name query aborts before BPF emission; following the original GEPs supplies
+private fixture offsets without asserting source/BTF identity. Completed
+separate-native KVM then matches 4,480 lookup comparisons. This is a coordinate
+repair, with no write authority, type permission or original WK admission
+inferred. The preflight failure and actual source layouts remain compressed
+with the prototype's attempt extract.
+
 On 2026-10-10,
 [407b44cd](https://github.com/eunomia-bpf/ebpfos/commit/407b44cd525d5910a39fe844f5041a4da6fc2b1d)
 published the census, both native guests, original candidate counts and the
