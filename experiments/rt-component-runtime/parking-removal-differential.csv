@@ -1,0 +1,109 @@
+run,stream,rows,comparison,verdict
+rt-parking-removal-20261013-03,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,cases.csv,178,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,runtime-parking.csv,105,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,runtime-parking-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,removal-race.csv,11,fresh complete native/eBPF stream,pass
+rt-parking-removal-20261013-03,removal-race-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,cases.csv,177,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,runtime-parking.csv,105,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,runtime-parking-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-parking-removal-regression-20261013-01,verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,cases.csv,177,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,policy.csv,73,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,inflight.csv,24,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,effects.csv,66,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,effect-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered.csv,103,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered-inputs.csv,127,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered-input-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,held-state.csv,32,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,ordinary-registered.csv,128,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,ordinary-registered-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,storage.csv,51,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,storage-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered-storage.csv,87,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,registered-storage-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,storage-rotation.csv,104,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,storage-rotation-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,runtime.csv,34,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,runtime-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,reference-handover.csv,32,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,reference-handover-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,runtime-parking.csv,105,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,runtime-parking-verdict.csv,1,unchanged preceding parking stream,pass
+rt-parking-removal-regression-20261013-01,manager1.o,2,unchanged executable ELF sections; test pause absent,pass
+rt-parking-removal-regression-20261013-01,manager2.o,2,unchanged executable ELF sections; test pause absent,pass
+rt-parking-removal-regression-20261013-01,parking.o,2,unchanged executable ELF sections; test pause absent,pass
+rt-parking-removal-20261013-02,verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,cases.csv,178,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,policy.csv,73,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,inflight.csv,24,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,effects.csv,66,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,effect-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered.csv,103,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered-inputs.csv,127,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered-input-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,held-state.csv,32,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,ordinary-registered.csv,128,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,ordinary-registered-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,storage.csv,51,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,storage-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered-storage.csv,87,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,registered-storage-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,storage-rotation.csv,104,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,storage-rotation-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,runtime.csv,34,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,runtime-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,reference-handover.csv,32,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,reference-handover-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,runtime-parking.csv,105,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,runtime-parking-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,removal-race.csv,11,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,removal-race-verdict.csv,1,unchanged completed native history after reader repair,pass
+rt-parking-removal-20261013-02,removal-race.csv,3,unchanged compiled prefix before closed-descriptor read,pass

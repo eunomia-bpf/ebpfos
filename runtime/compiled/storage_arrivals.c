@@ -2,12 +2,20 @@
 #include "storage_arrivals.h"
 #include "execution_writer.h"
 #include "arrival_writer.h"
+#ifdef EBPFOS_TEST_STORAGE_WRITER_HOLD
+/* Diagnostic pause only; absent from ordinary compiled runtime objects. */
+extern void ebpfos_test_storage_writer_hold(unsigned int operation);
+#define storage_writer_hold(operation) ebpfos_test_storage_writer_hold(operation)
+#else
+#define storage_writer_hold(operation) ((void)0)
+#endif
 long long ebpfos_storage_arrival_accept(struct ebpfos_execution_inventory *inventory,const struct ebpfos_storage_reference *storage,
  struct ebpfos_arrival_record *record,ebpfos_u64 operation,const struct ebpfos_arrival_arguments *arguments)
 {
  if(!inventory || !storage || !record || !operation || !arguments)return -EINVAL;
  ebpfos_u64 first=arguments->first,second=arguments->second,generation;
  int error=claim(inventory,&generation);if(error)return error;
+ storage_writer_hold(1);
  long long result=storage->handle?accept_record(record,operation,first,second,generation):-ENODEV;
  release(inventory,generation);return result;
 }
@@ -52,6 +60,7 @@ int ebpfos_storage_remove(struct ebpfos_execution_inventory *inventory,struct eb
 {
  if(!inventory || !binding || !scan || !storage)return -EINVAL;
  ebpfos_u64 generation;int error=claim(inventory,&generation);if(error)return error;
+ storage_writer_hold(2);
  if(!expected || storage->handle!=expected || scan->storage_handle!=expected)error=-ESTALE;
  else if(binding->code_version)error=-EBUSY;
  else if(scan->error)error=scan->error;

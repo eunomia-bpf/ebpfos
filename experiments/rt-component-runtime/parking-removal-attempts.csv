@@ -1,0 +1,4 @@
+run,stage,native_rc,compiled_rc,guest_execution,error
+rt-parking-removal-20261013-01,host controller build,,,none,C++ struct tag hidden by variable; use explicit struct tag
+rt-parking-removal-20261013-02,compiled test-reader snapshot,0,3,native complete; compiled three race states,Reader used closed source-map FD 29; use retained data-owner FD
+rt-parking-removal-20261013-03,report shared-type comparison,0,0,"both complete, no rerun",Private parking request is not manager storage; compare actual shared types

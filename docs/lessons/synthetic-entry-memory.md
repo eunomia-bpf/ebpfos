@@ -235,3 +235,25 @@ membership from real Linux producer discovery. The stable compiled entry shares
 a fixed typed state map; layout changes must also account for that entry. Raw:
 `results/rt-runtime-parking-20261013-01/` and the successful/regression roots named
 in the analysis. Live Linux entry/alias closure remains unestablished.
+
+## A reader needs the current data reference after code removal, October 13
+
+The [RT removal race/CSVs](../../experiments/rt-component-runtime/parking-removal-analysis.md)
+first completes both native orders, but the compiled controller stops with
+`map read fd 29 error -9 errno 9` after its first accepted input. Source programs
+and their bootstrap map descriptors have closed; the object remains valid
+through the runtime's independent data descriptor. The new test reader reused
+the closed source descriptor rather than that live reference. Reading through
+the retained data owner repairs the test without changing product lifetime
+policy. The repaired pair passes both orders; all 27 completed native streams
+and the three-state compiled prefix remain identical. Raw failed pair:
+`results/rt-parking-removal-20261013-02/`; repaired pair ends `-03/`.
+
+The report initially also compared the entry's private request type with the
+manager's different private context. Compare versions for the actual shared
+state and pause maps; separate invocation contexts need their own export
+contracts. The repaired report checks both shared types and preserves its
+original error in `report-private-request-error.log.gz`. Neither failure is a
+verifier rejection or evidence of lost product ownership. These tests still
+supply private object/producer membership and do not establish live Linux
+caller, alias or producer closure.

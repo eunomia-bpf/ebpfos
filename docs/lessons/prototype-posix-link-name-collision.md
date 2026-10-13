@@ -63,3 +63,14 @@ host build errors separate from actual stock load verdicts and KVM cases.
 [C++ libbpf initialization](libbpf-options-cxx-initialization.md),
 [tracepoint suffixes](bare-tracepoint-name-suffix.md),
 [actual interrupt copy semantics](interrupt-context-versus-disabled-irqs-user-copy.md).
+
+## A C declaration hid its C++ struct tag, October 13
+
+The [RT removal-race analysis/CSV](../../experiments/rt-component-runtime/parking-removal-analysis.md)
+records another same-scope C++ name failure. A C-compatible header declares
+both `struct rt_storage_hold` and a variable named `rt_storage_hold`. The
+controller's bare type name resolves to the variable and Clang demands an
+explicit `struct` tag. Correcting the two declarations lets the host controller
+build. Raw `results/rt-parking-removal-20261013-01/build-control.log.gz` retains
+both diagnostics; no guest ran in that attempt. The later pair's actual KVM
+results are separate from this declaration repair.

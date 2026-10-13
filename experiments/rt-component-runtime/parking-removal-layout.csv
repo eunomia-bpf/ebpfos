@@ -1,0 +1,5 @@
+field,offset,extent,bits
+total_vm,296,1216,64
+exec_vm,328,1216,64
+stack_vm,336,1216,64
+data_vm,320,1216,64

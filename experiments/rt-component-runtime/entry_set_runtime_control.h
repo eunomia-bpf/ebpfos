@@ -17,7 +17,11 @@ extern volatile struct rt_runtime_hold native_runtime_hold;
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
 #ifdef RT_VM_MANAGER_HANDOVER
+#ifdef RT_PARKING_REMOVAL
+ static constexpr unsigned map_count=3;
+#else
  static constexpr unsigned map_count=2;
+#endif
 #elif defined(RT_REFERENCE_RETENTION)
  static constexpr unsigned map_count=6;
 #elif defined(RT_REFERENCE_ABORT_COMMAND)
@@ -67,6 +71,9 @@ struct RuntimeOwner {
   const char *names[]={".bss",
 #ifdef RT_VM_MANAGER_HANDOVER
    ".data.runtime.hold"
+#ifdef RT_PARKING_REMOVAL
+   ,".data.storage.hold"
+#endif
 #else
 #ifdef RT_REFERENCE_PERCPU
    "rt_pcpu_old","rt_pcpu_new",

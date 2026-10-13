@@ -5,6 +5,9 @@ if(compiled){
  parking_object=bpf_object__open_file("/parking.o",nullptr);if(libbpf_get_error(parking_object))std::exit(29);
  auto *map=bpf_object__find_map_by_name(parking_object,".bss");auto *program=bpf_object__find_program_by_name(parking_object,"rt_reference_park");if(!map || !program)std::exit(29);
  if(bpf_map__reuse_fd(map,manager_memory.fd))std::exit(29);
+#ifdef RT_PARKING_REMOVAL
+ auto *hold_map=bpf_object__find_map_by_name(parking_object,".data.storage.hold");if(!hold_map || bpf_map__reuse_fd(hold_map,bpf_map__fd(runtime.maps[runtime.current][2])))std::exit(29);
+#endif
  std::vector<char> log(32<<20);bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());
  int error=bpf_object__load(parking_object);std::ofstream("/output/parking-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)std::exit(29);
  parking_fd=bpf_program__fd(program);parking_memory.locate(parking_object,map,".bss","rt_reference_data",sizeof(data));
@@ -24,12 +27,16 @@ auto parking_record=[&](unsigned trial,const char *event,long long result){
  bpf_prog_info info={};unsigned length=sizeof(info);if(compiled && bpf_prog_get_info_by_fd(parking_fd,&info,&length))std::exit(29);
  parking_meta<<trial<<','<<event<<','<<info.id<<','<<(compiled?map_id(parking_memory.fd):0)<<','<<(compiled?map_id(manager_memory.fd):0)<<','<<(data.storage.handle?map_id(data.storage.fd):0)<<'\n';parking_meta.flush();
 };
-auto park=[&](unsigned index,ebpfos_u64 operation,ebpfos_u64 first,ebpfos_u64 second){
+auto park_raw=[&](unsigned index,ebpfos_u64 operation,ebpfos_u64 first,ebpfos_u64 second){
  rt_parking_request request={};request.index=index;request.operation=operation;request.arguments={first,second};
  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(parking_fd,&run) || run.retval)std::exit(29);}
  else if(native_reference_park(&request))std::exit(29);
- read();return request.response;
+ return request.response;
 };
+auto park=[&](unsigned index,ebpfos_u64 operation,ebpfos_u64 first,ebpfos_u64 second){auto result=park_raw(index,operation,first,second);read();return result;};
+#ifdef RT_PARKING_REMOVAL
+#include "reference_removal_control.h"
+#endif
 auto accept_parked_input=[&](unsigned trial){
  auto input0=data.arrivals[0];auto slot0=data.slots[0];auto slot1=data.slots[1];auto storage_reference=data.storage;
  expect(runtime.invoke(RT_RUNTIME_ENTER,1),-11,"runtime admission is closed for incoming work");++parking_closed;

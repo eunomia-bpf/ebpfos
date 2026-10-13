@@ -1187,3 +1187,17 @@ one and all twenty-three preceding streams unchanged. There are 114 comparisons,
 including retained allocator layout/rollback evidence. Stable entry work is 113
 instructions, management remains 7,993, with unchanged limits. Acceptance medians
 are 1.070/3.260 us native/compiled. No live BusyBox entry binding is claimed.
+
+## Incoming work racing with object removal
+
+[Analysis and CSVs](parking-removal-analysis.md): separate native/eBPF KVM tests
+both actual writer orders on distinct CPUs. Acceptance first invalidates a zero
+scan and retains its object until original Linux code completes the operation
+once. Removal first closes the owned descriptor; retry refuses input without
+changing its record. All 154 inputs complete through 356 source calls, with zero
+failures and 108 comparisons. The new pause exists only in the diagnostic
+fixture; fresh regression retains identical executable sections for ordinary
+management and parking objects. Runtime publication medians are 1.490/7.170 us
+native/compiled, including transport. A closed-descriptor test-reader failure
+and a host C++ declaration failure are repaired and retained. Live BusyBox
+entry replacement remains open.

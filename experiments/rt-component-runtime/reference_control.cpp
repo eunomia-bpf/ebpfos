@@ -19,10 +19,16 @@
 #ifdef RT_RUNTIME_PARKING
 #include "reference_parking.h"
 #endif
+#ifdef RT_PARKING_REMOVAL
+#include "reference_storage_hold.h"
+#endif
 extern "C" {
 int native_reference_manager(rt_reference_request *);
 #ifdef RT_RUNTIME_PARKING
 int native_reference_park(rt_parking_request *);
+#endif
+#ifdef RT_PARKING_REMOVAL
+extern volatile struct rt_storage_hold native_storage_hold;
 #endif
 extern struct rt_reference_data native_reference_data;
 #if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)

@@ -73,5 +73,11 @@ auto complete_final_client=[&](){
  expect(invoke(RT_REF_DATA_SCAN),0,"fresh complete scan after all client inputs finish");registered_storage_record(8,"complete_zero_data_scan",0);
  expect(invoke(RT_REF_ARRIVAL_COMPLETE,0,retained_client_ticket),-114,"duplicate client finish cannot repeat source work");
  expect(invoke(RT_REF_DATA_REMOVE,0,reference.handle),-116,"delayed finish invalidates saved zero scan");++registered_storage_stale;registered_storage_record(8,"stale_zero_after_delayed_finish",-116);
- expect(invoke(RT_REF_DATA_SCAN),0,"refresh complete data scan");expect(invoke(RT_REF_DATA_REMOVE,0,reference.handle),0,"end object lifetime after complete input and frame drain");++storage_releases;registered_storage_record(8,"object_lifetime_ended_after_all_inputs",0);
+ expect(invoke(RT_REF_DATA_SCAN),0,"refresh complete data scan");
+#ifdef RT_PARKING_REMOVAL
+ removal_races();
+#else
+ expect(invoke(RT_REF_DATA_REMOVE,0,reference.handle),0,"end object lifetime after complete input and frame drain");++storage_releases;
+#endif
+ registered_storage_record(8,"object_lifetime_ended_after_all_inputs",0);
 };
