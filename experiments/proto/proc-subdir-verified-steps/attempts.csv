@@ -1,0 +1,5 @@
+raw,stage,native_rc,compiled_rc,native_cases,comparisons,errors,maximum_events,reason
+results/proto-proc-subdir-20261013-01,host setup,unrun,unrun,0,0,setup failure,0,controller snapshot absent
+results/proto-proc-subdir-20261013-02,native observation capacity,3,unrun,699,0,5,4923,five traces exceed 4096 events; all source results match
+results/proto-proc-subdir-20261013-03,host setup,unrun,unrun,0,0,setup failure,0,published WK archive retired
+results/proto-proc-subdir-20261013-04,separate native and compiled KVM,0,0,699,1398,0,4923,trace capacity 8192; source and cut unchanged

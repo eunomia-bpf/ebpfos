@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,3,3,0,413,1000000,21,21,0,0,0,0,0,0,0,infinite loop detected,results/proto-proc-subdir-20261013-04
+1,0,279,1586,331792,48,384,42,3,0,3,347,1000000,24,24,1,0,699,72384,26533,1821,0,,results/proto-proc-subdir-20261013-04
+16,0,342,1871,331792,48,384,42,3,0,3,410,1000000,32,32,1,1,699,72384,1505,113,0,,results/proto-proc-subdir-20261013-04

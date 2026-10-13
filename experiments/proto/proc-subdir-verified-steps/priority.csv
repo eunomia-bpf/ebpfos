@@ -1,0 +1,2 @@
+function,wk_run,cause,wk_state,overlapping_BusyBox_paths,trace_root,trace_root_events,path,direct_callee_events,previous_measured_readmes,raw
+pde_subdir_find,wk-20261012T212637Z,loop_bound: infinite loop detected at insn #,rejected,843,proc_root_lookup,6,proc_root_lookup -> proc_lookup_de -> pde_subdir_find,unmeasured,0,results/proto-proc-subdir-20261013-04

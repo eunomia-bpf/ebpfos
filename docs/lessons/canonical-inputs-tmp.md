@@ -14,6 +14,19 @@ are not compared numerically with the retired cohort. Raw
 
 ## What happened
 
+The October 13 [proc-directory prototype](../../experiments/proto/proc-subdir-verified-steps/analysis.md)
+loses access to WK's published `212637Z` archive between attempts. The third
+attempt stops in host selection before compilation or KVM. Its earlier
+attempt had already retained the selected function's flags/cause, the six-event
+BusyBox caller row and checked two-edge caller path in `selection.json.gz`.
+The final attempt reuses that small captured selection and the durable
+canonical leaf/image, without changing the measurement cohort or copying the
+whole module. Raw `results/proto-proc-subdir-20261013-03/` and `-04/` retain
+the setup failure and completed execution. Published-raw retirement can be
+compatible with scoped continuation when the exact derived inputs are retained;
+it must not silently substitute a new cohort for the missing selection.
+
+
 The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-closure-cut.md) says `677feac1` stopped after 800 compiler cases and before KVM when `/tmp` inputs vanished; two rebuilds differed from the manifest. [The 999-cohort archive](../history/m2-busybox-set-999-cohort.md) preserves the surviving exact image and missing original linked IR. [Two-pipeline recipes](../history/m2-busybox-two-pipeline-recipes.md) separately record an earlier raw trace lost on restart. Later pins live under `/workspaces/canonical/`.
 
 The October 4 e35a684a conditional fault-load report had completed all 999 compilation rows but only 200 of the 261 object loads: 68 admitted in those two four-vCPU KVM batches. Its exact matching image and linked IR were deleted from `/tmp/p-atomicxor8-20261003/` before the final 61 loads; available images had different hashes, so the full verifier total remained unknown. The later 0679b774 report records recovery of the exact image and completion of the remaining batch, leaving both sides at 261 compiled/94 admitted. One split console PASS was retried alone and admitted with `LOAD_RESULT 0`. Raw: `results/u-sections-20261003/canonical-conditional/`, including `guests/4/guest.log`. This review did not repeat those loads. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
