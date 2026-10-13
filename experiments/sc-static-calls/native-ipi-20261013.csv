@@ -1,0 +1,154 @@
+section,item,variant,value,unit,evidence,detail
+identity,image_sha256,measured,c29b05b108ae3fb1670a7cbf0ad46e2a872c90dcbec31c3fdd681f175eeeefa5,value,identity.json.gz,
+identity,vmlinux_sha256,measured,9a1ffd69c18683e630eee5d740dcb7679301a87f011c0ffe47a5a82f56abde83,value,identity.json.gz,
+identity,config_sha256,measured,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,value,identity.json.gz,
+identity,list_sha256,measured,2ce697a24d9b5e32c3618e6bebd3d797510192f30565bf9db44bb0abbdf8ed41,value,identity.json.gz,
+identity,native_entries,measured,29,value,identity.json.gz,
+identity,kernel_source_head,measured,0d1a9d8a0b09b5fd02c726825c4eb846d3849a4f,value,identity.json.gz,
+identity,base_bzImage_sha256,measured,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7,value,identity.json.gz,
+identity,LLVM,measured,18.1.3,value,identity.json.gz,
+identity,test_programs_executed,measured,False,value,identity.json.gz,
+identity,verifier_changed_by_this_step,measured,False,value,identity.json.gz,
+identity,new_KOperations,measured,0,value,identity.json.gz,
+identity,kernel_registration,published,36d932f3242481d60375dcdfbb8d1ffbe9fc2e42,git commit,kernel-publication.json.gz,
+scope,original_denominator,saved WK,20965,functions,rankings.json.gz,
+scope,core_denominator,saved WK,1924,functions,rankings.json.gz,
+scope,busybox_denominator,saved WK,1012,functions,rankings.json.gz,
+scope,compiled_denominator,saved WK,18314,functions,rankings.json.gz,
+rank,ktime_get_real_ts64,core,1586,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_real_ts64,original,14974,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_real_ts64,busybox,845,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_real_ts64,compiled,12867,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get,core,1586,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get,original,14972,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get,busybox,844,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get,compiled,12866,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_property_read_int_array,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_property_read_int_array,original,14978,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_property_read_int_array,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_property_read_int_array,compiled,12871,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_get_next_child_node,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_get_next_child_node,original,14974,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_get_next_child_node,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,fwnode_get_next_child_node,compiled,12866,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_ts64,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_ts64,original,14972,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_ts64,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,ktime_get_ts64,compiled,12866,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,core,1584,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,original,14967,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,busybox,843,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,compiled,12862,functions,rankings.json.gz,overlapping reverse reach; not admission gain
+compiler,arch_irq_work_raise,before,compiled,status,callers.json.gz,
+compiler,arch_irq_work_raise,after,compiled,status,callers.json.gz,
+compiler,apic_send_IPI_allbutself,before,compiled,status,callers.json.gz,
+compiler,apic_send_IPI_allbutself,after,compiled,status,callers.json.gz,
+compiler,native_send_call_func_ipi,before,compiled,status,callers.json.gz,
+compiler,native_send_call_func_ipi,after,compiled,status,callers.json.gz,
+compiler,default_send_IPI_allbutself,before,compiled,status,callers.json.gz,
+compiler,default_send_IPI_allbutself,after,compiled,status,callers.json.gz,
+compiler,default_send_IPI_all,before,compiled,status,callers.json.gz,
+compiler,default_send_IPI_all,after,compiled,status,callers.json.gz,
+compiler,default_send_IPI_self,before,compiled,status,callers.json.gz,
+compiler,default_send_IPI_self,after,compiled,status,callers.json.gz,
+prototype,__SCT__apic_call_send_IPI_self,actual BTF,void(int),prototype,prototypes.json.gz,FUNC=21904; FUNC_PROTO=821; arg:max:255; KF_DESTRUCTIVE
+prototype,__SCT__apic_call_send_IPI_all,actual BTF,void(int),prototype,prototypes.json.gz,FUNC=21902; FUNC_PROTO=821; arg:max:255; KF_DESTRUCTIVE
+prototype,__SCT__apic_call_send_IPI_allbutself,actual BTF,void(int),prototype,prototypes.json.gz,FUNC=21903; FUNC_PROTO=821; arg:max:255; KF_DESTRUCTIVE
+load,apic_ipi_all,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_all,contracts,4,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_all_no_boot,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_all_no_boot,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_all_ordinary_import_filtered,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_all_ordinary_import_filtered,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_all_outside_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_all_outside_vector,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_allbutself,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_allbutself,contracts,4,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_allbutself_no_boot,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_allbutself_no_boot,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_allbutself_ordinary_import_filtered,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_allbutself_ordinary_import_filtered,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_allbutself_outside_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_allbutself_outside_vector,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_self,contracts,4,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_bounded_vector,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_self_bounded_vector,contracts,10,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_negative_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_self_negative_vector,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_no_boot,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_self_no_boot,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_ordinary_import_filtered,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_self_ordinary_import_filtered,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_outside_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_self_outside_vector,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_self_unknown_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_self_unknown_vector,contracts,2,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_send_IPI_allbutself_after,originals-new,-2,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+verifier,apic_send_IPI_allbutself_after,originals-new,not reached,processed instructions,originals-new.verifiers.tar.gz,no verifier instruction count
+barrier,apic_send_IPI_allbutself_after,originals-new,missing __ebpfos_bound_apic_call_send_IPI_mask_allbutself,libbpf open failure,originals-new.serial.log.gz,
+load,arch_irq_work_raise_after,originals-new,0,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,arch_irq_work_raise_after,originals-new,12,processed instructions,originals-new.verifiers.tar.gz,limit=1000000
+load,default_send_IPI_all_after,originals-new,-2,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+verifier,default_send_IPI_all_after,originals-new,not reached,processed instructions,originals-new.verifiers.tar.gz,no verifier instruction count
+barrier,default_send_IPI_all_after,originals-new,missing __default_send_IPI_shortcut,libbpf open failure,originals-new.serial.log.gz,
+load,default_send_IPI_allbutself_after,originals-new,-2,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+verifier,default_send_IPI_allbutself_after,originals-new,not reached,processed instructions,originals-new.verifiers.tar.gz,no verifier instruction count
+barrier,default_send_IPI_allbutself_after,originals-new,missing __default_send_IPI_shortcut,libbpf open failure,originals-new.serial.log.gz,
+load,default_send_IPI_self_after,originals-new,-2,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+verifier,default_send_IPI_self_after,originals-new,not reached,processed instructions,originals-new.verifiers.tar.gz,no verifier instruction count
+barrier,default_send_IPI_self_after,originals-new,missing __default_send_IPI_shortcut,libbpf open failure,originals-new.serial.log.gz,
+load,native_send_call_func_ipi_after,originals-new,-2,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+verifier,native_send_call_func_ipi_after,originals-new,not reached,processed instructions,originals-new.verifiers.tar.gz,no verifier instruction count
+barrier,native_send_call_func_ipi_after,originals-new,missing __ebpfos_bound_apic_call_send_IPI_mask,libbpf open failure,originals-new.serial.log.gz,
+load,arch_irq_work_raise,matched-old,-22,return code,matched-old.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,arch_irq_work_raise,matched-old,not reached,processed instructions,matched-old.verifiers.tar.gz,no verifier instruction count
+differential,arch_irq_work_raise,identical old/new object,047fe9e0d431dcac1f1d0f8e08203560068c7469afcd11177fe23c59bad6d7e5,sha256,originals-new.identity.json.gz;matched-old.identity.json.gz,old missing self-IPI BTF; new rc=0; no execution

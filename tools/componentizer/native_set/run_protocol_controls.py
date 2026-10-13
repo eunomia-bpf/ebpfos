@@ -78,6 +78,21 @@ CASES = [
     (50, "apic_icr_write_ordinary_import_filtered", "reject", "calling kernel function"),
     (51, "apic_wait_icr_idle", "accept", ""),
     (51, "apic_wait_icr_idle_ordinary_import_filtered", "reject", "calling kernel function"),
+    (52, "apic_ipi_self", "accept", ""),
+    (52, "apic_ipi_self_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (52, "apic_ipi_self_ordinary_import_filtered", "reject", "calling kernel function"),
+    (53, "apic_ipi_self_outside_vector", "reject", "scalar exceeds declared maximum"),
+    (54, "apic_ipi_all", "accept", ""),
+    (54, "apic_ipi_all_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (54, "apic_ipi_all_ordinary_import_filtered", "reject", "calling kernel function"),
+    (55, "apic_ipi_all_outside_vector", "reject", "scalar exceeds declared maximum"),
+    (56, "apic_ipi_allbutself", "accept", ""),
+    (56, "apic_ipi_allbutself_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (56, "apic_ipi_allbutself_ordinary_import_filtered", "reject", "calling kernel function"),
+    (57, "apic_ipi_allbutself_outside_vector", "reject", "scalar exceeds declared maximum"),
+    (58, "apic_ipi_self_negative_vector", "reject", "scalar exceeds declared maximum"),
+    (59, "apic_ipi_self_unknown_vector", "reject", "scalar exceeds declared maximum"),
+    (60, "apic_ipi_self_bounded_vector", "accept", ""),
 ]
 
 def command(argv, **kwargs):

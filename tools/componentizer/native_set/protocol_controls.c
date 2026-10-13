@@ -32,6 +32,9 @@ extern void __ebpfos_bound_apic_call_native_eoi(void);
 extern u64 __ebpfos_bound_apic_call_icr_read(void);
 extern void __ebpfos_bound_apic_call_icr_write(u32, u32);
 extern void __ebpfos_bound_apic_call_wait_icr_idle(void);
+extern void __ebpfos_bound_apic_call_send_IPI_self(int);
+extern void __ebpfos_bound_apic_call_send_IPI_all(int);
+extern void __ebpfos_bound_apic_call_send_IPI_allbutself(int);
 extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
 extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
 
@@ -154,6 +157,27 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	__ebpfos_bound_apic_call_icr_write(0, 0);
 #elif CONTROL_CASE == 51
 	__ebpfos_bound_apic_call_wait_icr_idle();
+#elif CONTROL_CASE == 52
+	__ebpfos_bound_apic_call_send_IPI_self(246);
+#elif CONTROL_CASE == 53
+	__ebpfos_bound_apic_call_send_IPI_self(256);
+#elif CONTROL_CASE == 54
+	__ebpfos_bound_apic_call_send_IPI_all(246);
+#elif CONTROL_CASE == 55
+	__ebpfos_bound_apic_call_send_IPI_all(256);
+#elif CONTROL_CASE == 56
+	__ebpfos_bound_apic_call_send_IPI_allbutself(246);
+#elif CONTROL_CASE == 57
+	__ebpfos_bound_apic_call_send_IPI_allbutself(256);
+#elif CONTROL_CASE == 58
+	__ebpfos_bound_apic_call_send_IPI_self(-1);
+#elif CONTROL_CASE == 59
+	__ebpfos_bound_apic_call_send_IPI_self(*(int *)ctx);
+#elif CONTROL_CASE == 60
+	int vector = *(int *)ctx;
+	if (vector < 0 || vector > 255)
+		return 0;
+	__ebpfos_bound_apic_call_send_IPI_self(vector);
 #else
 #error unknown CONTROL_CASE
 #endif

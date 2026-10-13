@@ -4,6 +4,13 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+SC's [IPI binding check/CSV](../../experiments/sc-static-calls/NATIVE-IPI-20261013.md)
+finds thirteen synthetic APIC bindings in saved WK callee edges and none in
+its body rows. Selecting candidates from body names alone omitted every APIC
+barrier. `results/sc-native-ipi-20261013/graph-node-scope.json.gz` records both
+sets; the corrected ranking traverses callee nodes while retaining the
+20,965-original root denominator. This is a readback correction, not a full run.
+
 SC's [regular clock family check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
 initially used the prepared source inventory as its original denominator:
 21,598 rows include compiler auxiliaries. Rejoining the pre-preparation
