@@ -1035,3 +1035,23 @@ lifetime and locking, CPU contracts, typed field/result authority and compiled
 entry remain open; native-aware ranking is pending. Next allocator-path
 candidate: `bitmap_find_next_zero_area_off`, subject to re-ranking and existing
 measurements.
+
+The [aligned bitmap-area prototype/CSVs](../experiments/proto/bitmap-area-verified-steps/README.md)
+uses `bitmap_find_next_zero_area_off`, a jump-limit blocker on 843 paths in
+completed native-aware WK `212637Z`. Current selection comes from the retained
+compact archive after raw retirement. Actual zero/set helpers inline with
+existing assembly/integer lowering; all six arguments and native TZCNT remain.
+The unchanged three-edge cut admits at 676/739 processed instructions; uncut
+exceeds 8,193 jumps after 71,388 processed. All 2,304 separate-native/JIT
+comparisons preserve 114,054 ordered reads, zero errors; 1,152 original and
+observation calls match a bit-by-bit model. Native traces recover 25,914
+restarts, 2,853 zero-word and 11 set-word continuations, matching single-step
+phases. The README gives U exact cuts, the unchanged 352-byte record and
+resumption without replaying first-word masks or outer alignment. Finite wrap
+diagnostics preserve backwards aligned indices, high-bit results and proposed
+end wrap; no universal progress bound follows. No source cap, carried-state
+refinement, registration, product change or new KOperation. Live bitmap/caller
+range and alignment contracts, typed authority and compiled entry remain open;
+no full-run gain or BusyBox execution. Next current scheduler candidate:
+`__dequeue_entity`, a loop-bound blocker on 844 paths, subject to re-ranking
+and existing measurements.

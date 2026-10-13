@@ -1,0 +1,13 @@
+category,cases,attempts,alignment_moves,arithmetic_wraps,oversized_exits,zero_reads,set_reads,restart_backedges,zero_word_backedges,set_word_backedges,events,raw
+basic_grid,540,1758,0,0,240,1707,1344,1218,105,1,3051,results/proto-bitmap-area-20261013-01
+alignment_offsets,240,1394,880,437,100,1514,1296,1154,60,1,2810,results/proto-bitmap-area-20261013-01
+long_bitmaps,288,23830,1556,0,187,27082,23988,23542,2672,9,51070,results/proto-bitmap-area-20261013-01
+wide_u32_request,48,48,12,16,48,48,0,0,16,0,48,results/proto-bitmap-area-20261013-01
+alignment_wrap_diagnostic,36,36,30,25,14,36,12,0,0,0,48,results/proto-bitmap-area-20261013-01
+empty_extent,70,70,4,4,52,0,0,0,0,0,0,results/proto-bitmap-area-20261013-01
+zero_length,192,192,10,7,6,171,0,0,35,0,171,results/proto-bitmap-area-20261013-01
+all_ones,162,162,18,10,132,1563,0,0,1445,0,1563,results/proto-bitmap-area-20261013-01
+alternating_bits,198,19531,1383,381,126,19495,19375,19333,0,0,38870,results/proto-bitmap-area-20261013-01
+large_offset,132,572,338,465,66,620,503,440,32,0,1123,results/proto-bitmap-area-20261013-01
+high_bit_result,16,16,16,13,12,16,0,0,0,0,16,results/proto-bitmap-area-20261013-01
+at_or_beyond_extent,232,232,4,4,160,0,0,0,0,0,0,results/proto-bitmap-area-20261013-01

@@ -1,0 +1,3 @@
+attempt,scope,rc,native_cases,compiled_comparisons,diagnostic,raw
+1,WK raw lookup,1,0,0,FileNotFoundError after WK raw retired; no compiler or guest; retained compact archive subsequently supplies selection,results/proto-bitmap-area-20261013-preflight
+2,focused compiler and KVM,0,1152,2304,existing assembly and integer lowering; unchanged cut; both forms admit and match; uncut jump-limit refusal retained,results/proto-bitmap-area-20261013-01

@@ -27,3 +27,20 @@ The historical matcher emitted its bounded-loop record and the packer cut the ed
 ## Notice it early
 
 Inspect the actual operand recurrence rather than counting dependency edges. Compare the fixture's cleared-low-bit input with proposed stalling/resetting dependencies, zero input and the highest valid source index; inspect the final optimized CFG and retain every actual stock rejection. Check that normalization cannot invalidate the progress argument and that the admitted loop is the executed loop. These are proposed controls, not tests run by this audit. [Fixture and negative controls](https://github.com/eunomia-bpf/ebpfos/blob/95c13e854f1dfbc614403c3ddd7f4c7a75cb936b/tests/target-upstream-jit-request/test_pointer_provenance.py), [verified/executed divergence](verified-executed-program-divergence.md).
+
+## Finite alignment wraps measured, 2026-10-13
+
+The [aligned bitmap-area prototype/CSVs](../../experiments/proto/bitmap-area-verified-steps/analysis.md)
+executes the original `bitmap_find_next_zero_area_off` in a separate KVM guest
+and both returning forms against it. With 129 clear bits, start 64, request 1,
+all-one alignment mask and offset 0, case 1138 returns aligned index 0. Offset 1
+in case 1144 produces index UINT64_MAX and proposed end 0; the source returns
+UINT64_MAX. These finite diagnostics retain unsigned arithmetic and match in
+all forms. They are distinct from normal usable-alignment allocation requests.
+`results/proto-bitmap-area-20261013-01/` retains execution and ordered reads;
+1,152 original requests and 2,304 compiled comparisons pass at unchanged limits.
+Depending on the previous index through rounding does not itself prove that
+the aligned result advances. Caller contracts and non-wrapping relations need
+their own evidence; these finite cases establish neither termination of every
+unexecuted tuple nor a live allocation contract. The prototype retains each
+source backedge as verified returning work and adds no completion cap.

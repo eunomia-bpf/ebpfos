@@ -1,0 +1,4 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,raw
+1,restart_after_first_occupied_bit,bitmap_find_next_zero_area_off.bb.1,1,25914,185,results/proto-bitmap-area-20261013-01
+2,continue_zero_search_after_full_word,_find_next_zero_bit.bb.3.i,2,2853,212,results/proto-bitmap-area-20261013-01
+3,continue_set_search_after_empty_word,_find_next_bit.bb.3.i,2,11,11,results/proto-bitmap-area-20261013-01
