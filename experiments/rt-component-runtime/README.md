@@ -1019,3 +1019,26 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --baseline results/rt-copy-command-runtime-20261013-01 \
   --retention-counterexample results/rt-retention-unsafe-NEW --prefix retention
 ```
+
+## Single-program journal retention
+
+The remaining single-program wrapper now retains its registration journal and
+reference disposition before migration releases its command and writer. The
+same chosen allocator component is tested through the existing single-entry
+loader, with independently loaded old/new objects and generated 32-to-40-byte
+migration. Separate native/eBPF KVM reproduces the old wrapper marking a newer
+transaction prepared, then verifies held abort/publication exclusion and the
+layout-and-arrival regression. Live BusyBox binding remains zero.
+[Analysis and CSVs](program-retention-analysis.md) record all six raw roots.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --unsafe-retention --out results/RT-OLD-WRAPPER
+python3 experiments/rt-component-runtime/run_load.py --program-retention --out results/RT-FIXED
+python3 experiments/rt-component-runtime/run_load.py --layout --arrivals --out results/RT-REGRESSION
+python3 experiments/rt-component-runtime/extract_program_retention.py --run results/RT-FIXED --counterexample results/RT-OLD-WRAPPER --regression results/RT-REGRESSION
+```
+
+The default image is `.build/p-native-source-prototypes-20261013/image` and the
+existing libbpf is `.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a`;
+`--kernel-build` and `--libbpf` can select another existing build. Neither is
+copied. Diagnostic hooks and the historical wrapper are absent from production.

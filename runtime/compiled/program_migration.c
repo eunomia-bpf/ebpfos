@@ -21,11 +21,13 @@ static int candidate(struct ebpfos_program_migration *migration,struct ebpfos_pr
 }
 static void retain_result(struct ebpfos_program_migration *migration,struct ebpfos_program_registration *registration)
 {
- if(migration->transaction.cursor.phase==EBPFOS_MIGRATION_PUBLISHED){
-  registration->ledger=migration->transaction.journal;registration->reference.state=EBPFOS_PROGRAM_PUBLISHED;
- }else if(migration->transaction.cursor.phase==EBPFOS_MIGRATION_ABORTED){
-  registration->ledger=migration->transaction.journal;registration->reference.state=EBPFOS_PROGRAM_PREPARED;
- }
+ /* A successful prepare retains the command and writer through these stores. */
+ unsigned phase=__sync_val_compare_and_swap(&migration->transaction.cursor.phase,0,0);
+#ifdef EBPFOS_TEST_MIGRATION_RETENTION_HOLD
+ ebpfos_test_migration_retention_hold(migration->transaction.cursor.token);
+#endif
+ registration->ledger=migration->transaction.journal;
+ registration->reference.state=phase==EBPFOS_MIGRATION_PUBLISHING?EBPFOS_PROGRAM_PUBLISHED:EBPFOS_PROGRAM_PREPARED;
 }
 int ebpfos_program_migration_publish(struct ebpfos_program_effect_domain *execution,struct ebpfos_program_migration *migration,
  struct ebpfos_program_registration *registration,ebpfos_u64 token)
@@ -33,8 +35,10 @@ int ebpfos_program_migration_publish(struct ebpfos_program_effect_domain *execut
  if(!execution || !migration || !registration)return -EINVAL;
  int error=candidate(migration,registration,token);
  if(error)return error;
- error=ebpfos_migration_publish(&execution->inventory,&execution->binding,&migration->transaction,token);
- retain_result(migration,registration);return error;
+ long long ready=ebpfos_migration_publish_prepare(&execution->inventory,&execution->binding,&migration->transaction,token);
+ if(ready<0)return ready;
+ retain_result(migration,registration);
+ return ebpfos_migration_complete(&execution->inventory,&execution->binding,&migration->transaction,ready);
 }
 int ebpfos_program_migration_abort(struct ebpfos_program_effect_domain *execution,struct ebpfos_program_migration *migration,
  struct ebpfos_program_registration *registration,ebpfos_u64 token,int error)
@@ -42,6 +46,8 @@ int ebpfos_program_migration_abort(struct ebpfos_program_effect_domain *executio
  if(!execution || !migration || !registration)return -EINVAL;
  int status=candidate(migration,registration,token);
  if(status)return status;
- status=ebpfos_migration_abort(&execution->inventory,&execution->binding,&migration->transaction,token,error);
- retain_result(migration,registration);return status;
+ long long ready=ebpfos_migration_abort_prepare(&execution->inventory,&execution->binding,&migration->transaction,token,error);
+ if(ready<0)return ready;
+ retain_result(migration,registration);
+ return ebpfos_migration_complete(&execution->inventory,&execution->binding,&migration->transaction,ready);
 }

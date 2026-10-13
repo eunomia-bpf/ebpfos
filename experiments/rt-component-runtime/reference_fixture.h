@@ -58,9 +58,17 @@ enum rt_reference_operation { RT_REF_LOAD,RT_REF_SELECT,RT_REF_CLOSE,RT_REF_SCAN
  RT_REF_ARRIVAL_ACCEPT,RT_REF_ARRIVAL_BEGIN,RT_REF_ARRIVAL_COMPLETE,
  RT_REF_STORAGE_ACQUIRE,RT_REF_STORAGE_RELEASE,RT_REF_SCAN_ABSENT,RT_REF_ACTIVATE,
  RT_REF_DATA_SCAN,RT_REF_DATA_REMOVE };
-struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected; };
+struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected;
+#ifdef RT_PROGRAM_RETENTION
+ long long response;
+#endif
+};
+#ifdef RT_PROGRAM_RETENTION
+struct rt_program_hold { ebpfos_u64 armed,entered,stop,timed_out; };
+extern volatile struct rt_program_hold rt_program_hold;
+#endif
 extern struct rt_reference_data rt_reference_data;
-int rt_reference_manager(const struct rt_reference_request *);
+int rt_reference_manager(struct rt_reference_request *);
 static inline struct ebpfos_program_reference *rt_reference_program(struct rt_reference_data *data,unsigned int index)
 {
 #ifdef RT_REFERENCE_EFFECTS

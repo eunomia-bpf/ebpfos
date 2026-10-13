@@ -1,0 +1,4 @@
+run,stage,diagnostic
+rt-program-retention-unsafe-20261013-01,host build; no guest,RuntimeError: program_migration-source: /workspaces/repository/experiments/rt-component-runtime/program_migration_legacy.c:3:10: fatal error: 'program_migration.h' file not found
+rt-program-retention-unsafe-20261013-02,host build; no guest,RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:230:23: error: must use 'struct' tag to refer to type 'rt_program_hold' in this scope
+rt-program-retention-unsafe-20261013-03,host build; no guest,"RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:237:57: error: unused variable 'started' [-Werror,-Wunused-variable]"

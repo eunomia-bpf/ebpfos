@@ -9,7 +9,29 @@ struct rt_reference_data rt_reference_data;
 struct pcpu_block_md rt_reference_owned SEC(".data.layout.old")={0};
 struct pcpu_block_md_v2 rt_reference_owned_v2 SEC(".data.layout.new")={0};
 #endif
-SEC("syscall") int rt_reference_manager(const struct rt_reference_request *request)
+#ifdef RT_PROGRAM_RETENTION
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
+#define retention_loop rt_reference_native_loop
+#else
+static long (*retention_loop)(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long)=(void *)181;
+#endif
+volatile struct rt_program_hold rt_program_hold SEC(".data.mig.result")={0};
+static long retention_wait(unsigned int ordinal,void *unused)
+{
+ (void)ordinal;(void)unused;
+ for(unsigned int i=0;i<128;++i)if(__sync_val_compare_and_swap(&rt_program_hold.stop,0,0))return 1;
+ return 0;
+}
+void ebpfos_test_migration_retention_hold(ebpfos_u64 token)
+{
+ if(__sync_val_compare_and_swap(&rt_program_hold.armed,token,0)!=token)return;
+ __sync_val_compare_and_swap(&rt_program_hold.entered,0,1);
+ retention_loop(8388608,retention_wait,(void *)0,0);
+ if(!__sync_val_compare_and_swap(&rt_program_hold.stop,0,0))rt_program_hold.timed_out=1;
+}
+#endif
+SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 {
  if(request->index>=2)return -22;
  unsigned index=request->index;
@@ -81,10 +103,11 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
   data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
   result=ebpfos_program_migration_begin(&data->domain,&data->scan,&data->migration,&data->registrations[index]);break;
  case RT_REF_MIG_COPY:
-  if(data->migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING || data->migration.transaction.cursor.token!=request->expected)return -116;
-  if(data->migration.transaction.cursor.selected_version!=rt_reference_program(data,index)->handle || rt_reference_program(data,index)->state!=EBPFOS_PROGRAM_MIGRATING)return -116;
+  if(data->migration.transaction.cursor.selected_version!=rt_reference_program(data,index)->handle || rt_reference_program(data,index)->state!=EBPFOS_PROGRAM_MIGRATING){result=-116;break;}
+  result=ebpfos_migration_copy_claim(&data->domain.inventory,&data->domain.binding,&data->migration.transaction,request->expected,0);
+  if(result)break;
   result=index?rt_migrate_forward(&rt_reference_owned,&rt_reference_owned_v2):rt_migrate_reverse(&rt_reference_owned_v2,&rt_reference_owned);
-  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);break;
+  result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,0,result);break;
  case RT_REF_MIG_ABORT:result=ebpfos_program_migration_abort(&data->domain,&data->migration,&data->registrations[index],request->expected,-(int)(request->from?request->from:5));break;
  case RT_REF_MIG_PUBLISH:result=ebpfos_program_migration_publish(&data->domain,&data->migration,&data->registrations[index],request->expected);break;
  case RT_REF_MIG_PREFIX:rt_reference_owned_v2.reserved^=1;result=0;break;
@@ -130,6 +153,11 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
 #endif
  default:return -22;
  }
- data->result=result;return 0;
+#ifdef RT_PROGRAM_RETENTION
+ request->response=result;
+#else
+ data->result=result;
+#endif
+ return 0;
 }
 char rt_reference_license[] SEC("license")="GPL";

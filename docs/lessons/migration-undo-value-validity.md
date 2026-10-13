@@ -330,3 +330,15 @@ prepare carries no right to retain or complete another command. The winning
 invocation alone completes once; no domain/registration stores follow. This
 extends the cleanup boundary through metadata, while actual code lifetime still
 requires invocation return and owner-death recovery remains unresolved.
+
+The [single-program wrapper differential](../../experiments/rt-component-runtime/program-retention-analysis.md)
+then found the same late retention in the other product wrapper. Separate
+native/eBPF KVM reproduces token 15 marking token 17's active program reference
+prepared, leaving its writer odd and copying stale. Repairing one entry-set
+wrapper did not repair the single-program registration path. Both now retain
+actual ledger and disposition stores before complete releases the command;
+refused commands cannot retain terminal metadata. Eight held aborts and eight
+held publications per guest preserve complete transaction/registration/layout
+state across 64 peer refusals, and the hook-free arrival/layout regression
+passes. Read the remaining wrapper paths when a shared core's release boundary
+changes; a correct core alone does not protect stores made after it returns.

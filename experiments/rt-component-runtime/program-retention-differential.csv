@@ -1,0 +1,21 @@
+run,stream,native_rows,compiled_rows,comparison,verdict
+rt-program-retention-20261013-01,cases.csv,136,136,complete unprojected stream,pass
+rt-program-retention-20261013-01,policy.csv,57,57,complete unprojected stream,pass
+rt-program-retention-20261013-01,inflight.csv,24,24,complete unprojected stream,pass
+rt-program-retention-20261013-01,effects.csv,42,42,complete unprojected stream,pass
+rt-program-retention-20261013-01,effect-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-20261013-01,migrations.csv,36,36,complete unprojected stream,pass
+rt-program-retention-20261013-01,migration-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-20261013-01,retention.csv,96,96,complete unprojected stream,pass
+rt-program-retention-20261013-01,retention-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-unsafe-20261013-04,retention.csv,5,5,complete unprojected stream,pass
+rt-program-retention-unsafe-20261013-04,retention-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,cases.csv,152,152,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,policy.csv,57,57,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,inflight.csv,24,24,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,effects.csv,42,42,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,effect-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,migrations.csv,36,36,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,migration-verdict.csv,1,1,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,arrivals.csv,784,784,complete unprojected stream,pass
+rt-program-retention-regression-20261013-01,arrival-verdict.csv,1,1,complete unprojected stream,pass
