@@ -1,0 +1,5 @@
+stage,raw,outcome
+retained scoped source,results/proto-trace-format-20261013-preflight/extraction.log.gz,original two-name scoped extraction; t_next.7629 inspected but not measured then
+source reduction/layout,results/proto-tracer-next-20261013-preflight/,actual tracer body retained; second function removed; no guest
+native KVM,results/proto-tracer-next-20261013-01/native/,"8800 originals and observed clones agree on results, input bytes and read order"
+compiled KVM,results/proto-tracer-next-20261013-01/compiled/,17600 comparisons; step/group independently admit; unsplit infinite-loop rejection

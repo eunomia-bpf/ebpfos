@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,1,0,105,1000000,9,9,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 61,results/proto-tracer-next-20261013-01
+1,0,189,1004,23584,120,9,1,0,1,317,1000000,24,24,1,1,0,8800,161340,8800,56576,61,0,,results/proto-tracer-next-20261013-01
+16,0,252,1289,23584,120,9,1,0,1,384,1000000,33,33,1,1,1,8800,161340,8800,2496,3,0,,results/proto-tracer-next-20261013-01

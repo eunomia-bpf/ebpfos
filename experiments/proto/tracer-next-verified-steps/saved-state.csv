@@ -1,0 +1,16 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,seq_file argument,,results/proto-tracer-next-20261013-01
+1,8,previous tracer pointer or NULL argument,,results/proto-tracer-next-20261013-01
+2,16,position pointer argument,,results/proto-tracer-next-20261013-01
+3,24,unused,,results/proto-tracer-next-20261013-01
+4,32,phase 0 initial / 1 saved eligibility header / 2 complete,1; 2,results/proto-tracer-next-20261013-01
+5,40,returned tracer pointer or NULL,reload word 13,results/proto-tracer-next-20261013-01
+6,48,captured seq_file,%capture.v1,results/proto-tracer-next-20261013-01
+7,56,captured previous tracer pointer,%capture.v4,results/proto-tracer-next-20261013-01
+8,64,captured position pointer,%capture.v7,results/proto-tracer-next-20261013-01
+9,72,sampled trace-array pointer,%t_next.7629.bb.0.v2,results/proto-tracer-next-20261013-01
+10,80,initial selected next tracer,%t_next.7629.bb.1.v2,results/proto-tracer-next-20261013-01
+11,88,next tracer loaded at latch,%t_next.7629.bb.4.v2,results/proto-tracer-next-20261013-01
+12,96,current tracer PHI; selected next on resumption,reload word 10; reload word 11,results/proto-tracer-next-20261013-01
+13,104,source result PHI,0; reload word 10; reload word 14,results/proto-tracer-next-20261013-01
+14,112,cross-block reload of current tracer PHI,reload word 12,results/proto-tracer-next-20261013-01

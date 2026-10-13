@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,flags_reads,allow_reads,backedges,positive_results,errors,raw
+null_previous,480,960,0,0,0,0,0,results/proto-tracer-next-20261013-01
+null_successor,400,800,0,0,0,0,0,results/proto-tracer-next-20261013-01
+global_flag_fast_path,3960,7920,3960,0,0,3960,0,results/proto-tracer-next-20261013-01
+non_global_filter,3960,7920,3960,60536,56576,2372,0,results/proto-tracer-next-20261013-01
+all_ineligible,1760,3520,1584,19520,18728,792,0,results/proto-tracer-next-20261013-01
+all_eligible,1760,3520,1584,792,0,1584,0,results/proto-tracer-next-20261013-01
+only_last_eligible,1760,3520,1584,19520,18728,1188,0,results/proto-tracer-next-20261013-01
+only_first_eligible,1760,3520,1584,19520,18728,1188,0,results/proto-tracer-next-20261013-01
+alternating_eligibility,1760,3520,1584,1184,392,1580,0,results/proto-tracer-next-20261013-01
+unrelated_flag_bit,2200,4400,1980,30268,28288,1186,0,results/proto-tracer-next-20261013-01
+high_and_global_flag_bits,2200,4400,1980,0,0,1980,0,results/proto-tracer-next-20261013-01

@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved_next_word,saved_caller_choice,conservative_words,record_bytes,native_backedges,compiled_pending,resumption,raw
+1,t_next.7629.bb.4,t_next.7629.bb.3,rejected candidate next pointer is non-NULL,12,phase 1 identifies source global-bit-clear branch; flag value is not carried,15,120,56576,56576,"read allow_instances from saved next candidate; do not repeat caller prefix, previous next link or flag gate",results/proto-tracer-next-20261013-01
