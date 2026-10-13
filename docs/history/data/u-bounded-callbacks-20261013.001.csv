@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+u-bounded-callbacks-20261013/plugin-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-bounded-callbacks/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", "".build/u-bounded-callbacks/loop-counts.so""], ""rc"": 0}"
+u-bounded-callbacks-20261013/plugin-build.log.gz,1,json_log_field,rc,0
+u-bounded-callbacks-20261013/plugin-build.log.gz,1,field,std,"c++17"","
+u-bounded-callbacks-20261013/plugin-build.log.gz,1,field,std,"c++17"","
+u-bounded-callbacks-20261013:artifact-counts,0,json,regular_files,1
+u-bounded-callbacks-20261013:artifact-counts,0,json,member_bytes,275
+u-bounded-callbacks-20261013:artifact-counts,0,json,extensions..gz,1

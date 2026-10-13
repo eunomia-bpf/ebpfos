@@ -1,0 +1,100 @@
+member,line_in_preview,record,key,value
+proto-mprotect-pte-verified-steps-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mprotect-pte-verified-steps-20261013-02/work/retry.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mprotect-pte-verified-steps-20261013-02/work/retry""], ""rc"": 0}"
+proto-mprotect-pte-verified-steps-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-mprotect-pte-verified-steps-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-mprotect-pte-verified-steps-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mprotect-pte-verified-steps-20261013-02/work/compiled-guest/initramfs.gz
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-mprotect-pte-verified-steps-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],3972160
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mprotect-pte-verified-steps-20261013-02/work/compiled-guest/initramfs.gz
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mprotect-pte-verified-steps-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mprotect-pte-verified-steps-20261013-02/context.json.gz,0,json,original_run,results/proto-mprotect-pte-verified-steps-20261013-01
+proto-mprotect-pte-verified-steps-20261013-02/context.json.gz,0,json,scope,same exact object; compact negative loads only; no BPF execution
+proto-mprotect-pte-verified-steps-20261013-02/context.json.gz,0,json,log_level,4
+proto-mprotect-pte-verified-steps-20261013-02/context.json.gz,0,json,log_capacity,1048576
+proto-mprotect-pte-verified-steps-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mprotect-pte-verified-steps-20261013-02/compiled-serial.log.gz,190,observation,text,PROTO_RESULTS_END
+proto-mprotect-pte-verified-steps-20261013-02/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+40+0+0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/0-verifier.log.gz,4,observation,text,processed 351946 insns (limit 1000000) max_states_per_insn 4 total_states 9609 peak_states 1999 mark_read 0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-mprotect-pte-verified-steps-20261013-02/compiled/kernel.log.gz,337,observation,text,[    1.521377] kwatchdog (65) used greatest stack depth: 15568 bytes left
+proto-mprotect-pte-verified-steps-20261013-02/compiled/kernel.log.gz,350,observation,text,"[    1.841594] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-mprotect-pte-verified-steps-20261013-02/compiled/kernel.log.gz,357,observation,text,[    1.856036] busybox (69) used greatest stack depth: 13848 bytes left
+proto-mprotect-pte-verified-steps-20261013-02/compiled/kernel.log.gz,359,observation,text,[    2.781579] control (74) used greatest stack depth: 12904 bytes left
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,rows,2
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,2
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-mprotect-pte-verified-steps-20261013-02/compiled/control.log.gz,7,observation,text,libbpf: prog 'lookup_entry': BPF program load failed: -E2BIG
+proto-mprotect-pte-verified-steps-20261013-02/compiled/control.log.gz,8,observation,text,libbpf: prog 'lookup_entry': failed to load: -E2BIG
+proto-mprotect-pte-verified-steps-20261013-02/compiled/control.log.gz,9,observation,text,libbpf: failed to load object '/0.o'
+proto-mprotect-pte-verified-steps-20261013-02:artifact-counts,0,json,regular_files,19
+proto-mprotect-pte-verified-steps-20261013-02:artifact-counts,0,json,member_bytes,2514415
+proto-mprotect-pte-verified-steps-20261013-02:artifact-counts,0,json,extensions..gz,19
