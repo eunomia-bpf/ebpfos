@@ -4,6 +4,14 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [WK preparation checkpoint/CSV](../history/wk-runs/wk-load-preparation-20261013.md)
+retains a host-reader KeyError: its serialized counter map omits zero-valued
+`stock_load_reused`. The corrected reader checks the explicit zero-hit
+controller line and absence of cached verdict payloads alongside all 17,222
+scheduled object keys. Miss counters describe scheduled work before guests
+finish; they are not completed loads or named admissions. The failed readback
+does not stop or modify the production KVM wave.
+
 SC's [October 13 hub-writer readback/CSV](../../experiments/sc-static-calls/HUB-WRITER-AUTHORITY-20261013.md)
 again finds image-local IDs: the CPU image gives APIC 30797 and an empty
 join, while WK's selected ELF gives 30796 and `restore_override_callbacks`.

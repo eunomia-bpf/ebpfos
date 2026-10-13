@@ -4,6 +4,14 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [completed WK preparation/CSV](../history/wk-runs/wk-load-preparation-20261013.md)
+records the sole remaining linked preparation stop: the independently emitted
+`ebpfos_kprog_component_filter` reaches real six-argument KOperation emitter
+callees, and llc refuses their stack arguments. Its own unit's compilation
+does not establish a callable complete closure or named admission. Keep the
+real callee diagnostics and leave the root unchecked; no argument truncation,
+placeholder body or KOperation change follows from this host readback.
+
 The [five-register dispatch check/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
 finds a closed five-argument callback refused because its dispatcher adds a
 sixth identity formal. Inlining only that generated switch preserves every

@@ -1,0 +1,20 @@
+scope,metric,value,unit,evidence
+completed host phase,inventory,21602,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,compiled,18975,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,load_candidates,17222,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,missing_emitted_callee_refusals,1752,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,preparation_failures,1,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,stock_load_cache_hits,0,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+completed host phase,stock_load_cache_misses,17222,functions,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+host readback,failure_function,ebpfos_kprog_component_filter,identity,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+host readback,image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,identity,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+host readback,btf,10b403d5df0eeb499b47251a9bd78f69a1e5c8ee04dec5c5c86492cb8e03f177,identity,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+host readback,loader,e6eb3971d174f2658f7f3c47a6b90b17510dae72b79b70c10a960833cbb089be,identity,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+host readback,compiler_source,80d5401cc09fdc0ff907e2991f2efe2d4b1f62aac28fdb19098e584e8eec87a6,identity,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+actual preparation stop,stage,codegen,stage,results/wk-20261013T025513Z/link/10275/codegen.gz
+actual preparation stop,rc,1,status,results/wk-20261013T025513Z/link/10275/codegen.gz
+actual preparation stop,cause,stack arguments are not supported,diagnostic,results/wk-20261013T025513Z/link/10275/codegen.gz
+fixed guest,CPUs,4,CPUs,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+fixed guest,memory,4096,MiB,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+pending whole-run audit,completed_admission,False,boolean,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
+pending whole-run audit,completed_closure,False,boolean,results/wk-20261013T025513Z/load-preparation-checkpoint.json.gz
