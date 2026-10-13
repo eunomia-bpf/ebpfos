@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox scalar extern metadata/CSV](native-extern-members-20261013.md): **841 overlapping
+BusyBox closures**, P-owned losses 0. The existing scalar interface now retains
+VAR metadata with unread incomplete pointees; 21 new/33 existing host controls
+pass, source instructions and seven native imports unchanged. Paired actual
+xstate loads clear `__tracepoint_write_msr` VAR BTF, then retain the real
+`do_trace_write_msr` dependency (SC/V); **0 admissions**, no entry execution.
+Same 157-entry image and `.build/p-native-extern-members-20261013/source-unit/native.bc`
+are ready for WK source joining; no new native entry or KOperation.
+
 [BusyBox CR4 dependency bulk/CSV](native-cr4-update-20261013.md): **841 overlapping
 BusyBox closures**, P-owned losses 0 in WK `184705Z`. All **214 / 157 / 57**,
 image `4c2f896b38d4`; original `cr4_update_irqsoff` added through bulk BTF selection.

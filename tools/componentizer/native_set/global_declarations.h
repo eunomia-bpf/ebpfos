@@ -6,8 +6,9 @@
 
 namespace ebpfos::native_set {
 // Clang omits extern VAR debug records. Reuse a complete, retained source
-// record only when its name, full source graph and physical LLVM storage
-// match the unique persistent image VAR. This emits metadata, not an import,
+// record only when its name and physical LLVM storage match the unique
+// persistent image VAR, and either its full source graph matches or every
+// use is a fixed scalar read with its complete enclosing layout checked. This emits metadata, not an import,
 // allocation, constness, non-null promise, pointer trust or writer authority.
 // Run before source-unit extraction loses otherwise unreferenced DI types.
 template<class StorageMatches>
@@ -36,13 +37,17 @@ unsigned materializeGlobalDeclarations(llvm::Module &module,
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
         types.declarationTags.count(ids[0]) ||
         !storageMatches(storage,variable->type))continue;
+    SmallVector<GlobalScalarRead,8> reads;
+    bool scalarOnly=globalScalarReadUses(global,reads);
     DICompositeType *selected=nullptr;bool compatible=true;
     for(DIType *candidate:finder.types()) {
       auto *record=dyn_cast<DICompositeType>(candidate);
       if(!record || record->getTag()!=tag || record->getName()!=name || record->isForwardDecl())continue;
-      // Conflicting complete source declarations cannot be resolved by
-      // choosing whichever happens to match the image first.
-      if(!record->getAnnotations().empty() || !types.describes(variable->type,record)) {
+      // Every complete source declaration must describe the same checked
+      // interface; choosing the first matching spelling is insufficient.
+      if(!record->getAnnotations().empty() ||
+         (!types.describes(variable->type,record) &&
+          !(scalarOnly && scalarReadDescription(types,variable->type,record,reads)))) {
         compatible=false;break;
       }
       selected=record;

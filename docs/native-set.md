@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox scalar extern metadata/CSV](../experiments/p-asm-files/native-extern-members-20261013.md)
+repairs the caller VAR through the existing complete scalar-read interface.
+The same 157-entry image and seven native imports remain. Paired xstate loads
+clear the metadata stop and expose its real trace callee (SC/V), with zero new
+admissions. WK's bound source unit is
+`.build/p-native-extern-members-20261013/source-unit/native.bc`; no new native
+entry, hardware lifting or KOperation.
+
 [BusyBox CR4 dependency bulk/CSV](../experiments/p-asm-files/native-cr4-update-20261013.md):
 **214 declared / 157 registered / 57 unavailable**, image `4c2f896b38d4`.
 The original out-of-line CR4 update covers the 841-path xstate caller class in

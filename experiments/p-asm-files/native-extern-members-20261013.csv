@@ -1,0 +1,74 @@
+group,item,value,evidence
+priority,fpu__init_cpu_xstate BusyBox closures,841,results/wk-history/wk-20261013T184705Z.tar.gz: summary.json.gz
+regressions,P-owned admission losses,0,results/wk-history/wk-20261013T184705Z.tar.gz: admission_losses.functions
+identity,compiler_source_commit,563d8fe1f4adf590d06e10333342b23d8f1085c9,identity.json.gz
+identity,candidate_sha256,487bb881bd37c26cd9e04c543e4c0ed971dd830c0346be2154e9252ff74ac234,identity.json.gz
+identity,baseline_sha256,31dc68def6fe24a616ef79a44fdf9581dab868801a2feb11872f963a0196918f,identity.json.gz
+identity,source_input_sha256,1e7865d0a5767e50a32c7f575486a5fdf2af636fe3e3566e3d54ad9c71670d8a,identity.json.gz
+identity,source_unit,"{""original_native_source_equal"": true, ""roots"": [""fpu__init_cpu_xstate""], ""source"": ""arch/x86/kernel/fpu/xstate.c"", ""source_sha256"": ""5081ab260400654b574f4bf4da8629fbc2cb109f871da6fb9e1882268eb4f4fe"", ""unit"": ""xstate""}",identity.json.gz
+identity,image,/workspaces/repository/.build/p-native-cr4-update-20261013/image,identity.json.gz
+identity,image_sha256,4c2f896b38d48839456a7421b06ac340bcaac4110f0b44d186f7935b358495fb,identity.json.gz
+identity,native_set_sha256,98ece5eaa64f285106552d4a80bf8238f9ab05c2db7b0a6bed85ffaabe5cce09,identity.json.gz
+identity,native_registered,157,identity.json.gz
+identity,native_added,0,identity.json.gz
+identity,new_koperations,0,identity.json.gz
+identity,linux_caller_invoked,False,identity.json.gz
+identity,verifier_changed,False,identity.json.gz
+host diagnostic,new scalar-interface controls,21,fresh-controls.log.gz
+control,scalar,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,two_scalars,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,volatile_scalar,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,array,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,nested,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,unused_callback_graph,"{'baseline': False, 'candidate': True}",fresh-controls.log.gz
+control,pointer_load,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,mixed_pointer,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,pointer_writer,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,scalar_writer,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,escape,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,field_escape,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,dynamic,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,atomic,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,partial_width,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,crossing_fields,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,wrong_unread_name,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,wrong_nested_name,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,wrong_array,"{'baseline': False, 'candidate': False}",fresh-controls.log.gz
+control,complete_graph_pointer,"{'baseline': True, 'candidate': True}",fresh-controls.log.gz
+control,complete_graph_writer,"{'baseline': True, 'candidate': True}",fresh-controls.log.gz
+host diagnostic,existing declaration controls,13,declaration-controls.log.gz
+host diagnostic,existing scalar-read controls,20,read-controls.log.gz
+host diagnostic,standalone new-test invocation,21,standalone-controls.log.gz
+host diagnostic,actual source LLVM instruction diff rc,0,source-diff.json.gz
+compile,before fpu__init_cpu_xstate,compiled rc=0,compile-results.json.gz
+compile,after fpu__init_cpu_xstate,compiled rc=0,compile-results.json.gz
+native imports,before fpu__init_cpu_xstate,7,imports.json.gz
+native imports,after fpu__init_cpu_xstate,7,imports.json.gz
+VAR BTF,image __tracepoint_write_msr,30394,var-query.json.gz
+VAR BTF,after __tracepoint_write_msr,75,var-query.json.gz
+VAR BTF,before __tracepoint_write_msr,absent,var-query.json.gz
+actual caller,before fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,before fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,before fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,before fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,before fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,before fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,after fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,before stop,missing caller BTF for __tracepoint_write_msr,callers/source-before-xstate.libbpf.gz
+actual caller,after stop,ordinary do_trace_write_msr dependency,callers/source-after-xstate.libbpf.gz
+result,new admissions,0,load-results.json.gz
+result,Linux caller entries invoked,False,load.py.gz: admission only
+result,native-entry differential tests,0,docs/native-set.md: stage decision
+guest,complete,True,callers.guest.json.gz
+guest,returncode,0,callers.guest.json.gz
+guest,elapsed_seconds,8.53524759132415,callers.guest.json.gz
+guest,host_reclaimed,True,callers.guest.json.gz
+guest,source_admission_claim,False,callers.guest.json.gz
+guest,wall timeout seconds,240,callers.command.json.gz; tools/kvm_guest.py
+diagnostic,initial query compile namespace error corrected,1,query-initial-build.log.gz
+guest,power-off result,Power off not available: System halted instead; host group reclaimed,callers.serial.log.gz

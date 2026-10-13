@@ -90,3 +90,16 @@ after extraction restores the actual checked declaration. The failed setup
 and corrected same-source pair are retained in
 `results/p-native-stack-facts-20261013/compile-setup-first.json.gz` and
 `commands.json.gz`; declaration recovery supplies no stack identity by itself.
+
+The [scalar extern follow-up/CSV](../../experiments/p-asm-files/native-extern-members-20261013.md)
+finds that a retained complete outer record still contains unread pointer
+graphs with forward declarations and omitted nested pointer tags. Full graph
+matching declines the tracepoint despite matching physical storage and its
+only live scalar key read. Metadata retention now shares the existing complete
+constant-offset scalar interface proof with import; all observed reads and
+enclosing member names/offsets/extents must match. This supplies no pointee,
+write or lifetime contract. The 21 added controls retain pointer/escape/write
+refusals; 33 old controls stay valid. Same-image paired KVM restores object VAR
+75 and moves to the real `do_trace_write_msr` dependency, before any verifier
+checking. Actual inputs, graph diagnostics and both loads are compressed in
+`results/p-native-extern-members-20261013/`.

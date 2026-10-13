@@ -128,6 +128,44 @@ unsigned nativeGlobalDeclaration(llvm::GlobalVariable &global,
         !expression->getVariable()->getType())return 0;
   return ids[0];
 }
+// Collect a complete fixed-offset scalar read interface. This is shared by
+// source metadata retention and native read import; an address escape, write,
+// pointer load, atomic read or dynamic index supplies no such interface.
+struct GlobalScalarRead { uint64_t offset; unsigned bits; };
+inline bool globalScalarReadUses(llvm::GlobalVariable &global,
+    llvm::SmallVectorImpl<GlobalScalarRead> &reads) {
+  using namespace llvm;
+  auto &layout=global.getParent()->getDataLayout();
+  SmallVector<Value *,8> pending{&global};SmallPtrSet<Value *,16> seen;
+  while(!pending.empty()) {
+    Value *pointer=pending.pop_back_val();if(!seen.insert(pointer).second)continue;
+    for(User *user:pointer->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(auto *gep=dyn_cast<GEPOperator>(user)) {
+        APInt offset(64,0);
+        if(gep->getPointerOperand()!=pointer || gep->getPointerAddressSpace() ||
+           !gep->accumulateConstantOffset(layout,offset))return false;
+        pending.push_back(cast<Value>(user));continue;
+      }
+      auto *load=dyn_cast<LoadInst>(user);
+      auto *integer=load ? dyn_cast<IntegerType>(load->getType()) : nullptr;
+      if(!load || load->getPointerOperand()!=pointer || load->isAtomic() ||
+         !integer || (integer->getBitWidth()!=8 && integer->getBitWidth()!=16 &&
+                      integer->getBitWidth()!=32 && integer->getBitWidth()!=64))return false;
+      int64_t offset=0;
+      if(GetPointerBaseWithConstantOffset(pointer,offset,layout)!=&global || offset<0)return false;
+      reads.push_back({uint64_t(offset),integer->getBitWidth()});
+    }
+  }
+  return !reads.empty();
+}
+inline bool scalarReadDescription(ebpfos::ImageTypes &types,unsigned id,
+    llvm::DIType *source,llvm::ArrayRef<GlobalScalarRead> reads) {
+  if(reads.empty())return false;
+  for(auto read:reads)
+    if(!scalarReadRegion(types,id,source,read.offset,read.bits))return false;
+  return true;
+}
 // Bind an external source declaration to its actual allocated kernel VAR.
 // Only complete scalar reads are supported. A pointer escape, writer, dynamic
 // index or mismatching source layout leaves the original declaration intact.
@@ -141,40 +179,13 @@ unsigned importGlobalScalarReads(llvm::Module &module, ebpfos::ImageTypes &types
     unsigned id=nativeGlobalDeclaration(global,types,allocated,storageMatches,descriptions);
     if(!id)continue;
     auto *variable=types.image.type(id);
-    SmallVector<Value *,8> pending{&global};SmallPtrSet<Value *,16> seen;
-    unsigned reads=0;bool complete=true;
-    while(!pending.empty() && complete) {
-      Value *pointer=pending.pop_back_val();if(!seen.insert(pointer).second)continue;
-      for(User *user:pointer->users()) {
-        if(isa<DbgInfoIntrinsic>(user))continue;
-        if(auto *gep=dyn_cast<GEPOperator>(user)) {
-          APInt offset(64,0);
-          if(gep->getPointerOperand()!=pointer || gep->getPointerAddressSpace() ||
-             !gep->accumulateConstantOffset(module.getDataLayout(),offset)) {
-            complete=false;break;
-          }
-          pending.push_back(cast<Value>(user));continue;
-        }
-        auto *load=dyn_cast<LoadInst>(user);
-        auto *integer=load ? dyn_cast<IntegerType>(load->getType()) : nullptr;
-        if(!load || load->getPointerOperand()!=pointer || load->isAtomic() ||
-           !integer || (integer->getBitWidth()!=8 && integer->getBitWidth()!=16 &&
-                        integer->getBitWidth()!=32 && integer->getBitWidth()!=64)) {
-          complete=false;break;
-        }
-        int64_t offset=0;
-        if(GetPointerBaseWithConstantOffset(pointer,offset,module.getDataLayout())!=&global || offset<0) {
-          complete=false;break;
-        }
-        for(auto *expression:descriptions) {
-          complete &= scalarReadRegion(types,variable->type,
-              expression->getVariable()->getType(),offset,integer->getBitWidth());
-        }
-        if(!complete)break;
-        ++reads;
-      }
-    }
-    if(!complete || !reads)continue;
+    SmallVector<GlobalScalarRead,8> reads;
+    if(!globalScalarReadUses(global,reads))continue;
+    bool complete=true;
+    for(auto *expression:descriptions)
+      complete &= scalarReadDescription(types,variable->type,
+          expression->getVariable()->getType(),reads);
+    if(!complete)continue;
     // The stock loader resolves VAR/type and the verifier resolves the real
     // symbol/address space. Do not invent storage, constness or write rights.
     global.setSection(".ksyms");global.setDSOLocal(false);
