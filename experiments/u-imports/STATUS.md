@@ -8,13 +8,17 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current verified step: [relative cursors/CSV](relative-cursors-20261013.md).
-Four scoped Linux cursors save exact offsets; both string variants admit and
-4,096 before/after comparisons match separate native Linux. String records
-shrink16 bytes each, allocator child grows8/caller16; verifier work rises.
-Six priority implementations retain actual KVM verdicts with identical inputs.
-Manual annotations+0/total1, new contracts/KOperations0, original/BusyBox gains0.
-Typed records, context completion and next WK acceptance remain open.
+Current verified step: [source stack objects/CSV](prefix-locals-20261013.md).
+The cut preserves fixed original objects whose address effects end before all
+resumptions; ACPI's diagnostic step/group each match 7,960 separate-native KVM
+results. All six priority implementations retain named admission; bitmap caller
+state shrinks 8 bytes, allocator child 8/caller 24. Three host object variants
+complete 3,600 cases and six refusals pass. Annotations+0/total1, new contracts,
+KOperations and kernel changes0; original/BusyBox gains0. Original-entry
+completion, typed records and next WK acceptance remain open.
+
+[Relative cursors/CSV](relative-cursors-20261013.md) retain the prior 4,096
+before/after string comparisons and their measured record/work trade-off.
 
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original

@@ -7,6 +7,7 @@
 #include "llvm/Transforms/Utils/Local.h"
 #include "image_nonnull_arguments.h"
 #include "relative_pointer_cursors.h"
+#include "prefix_local_storage.h"
 #include <functional>
 
 namespace ebpfos::returning_steps {
@@ -16,6 +17,7 @@ struct Plan {
   unsigned loops = 0, cuts = 0, slots = 0;
   unsigned sourceChecks = 0;
   unsigned relativeCursors = 0;
+  unsigned prefixLocals = 0;
   llvm::SmallVector<llvm::Type *, 32> fields;
   llvm::DenseMap<llvm::BasicBlock *, unsigned> resumePhases;
   std::string error;
@@ -79,6 +81,16 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     return true;
   };
   if (!acyclic(&function.getEntryBlock())) return refuse("uncovered_cycle");
+  SmallPtrSet<BasicBlock *, 32> resumed;
+  SmallVector<BasicBlock *, 16> reachable(headers.begin(), headers.end());
+  for (unsigned i = 0; i < reachable.size(); ++i) {
+    BasicBlock *block = reachable[i];
+    if (!resumed.insert(block).second) continue;
+    for (BasicBlock *next : successors(block)) reachable.push_back(next);
+  }
+  SmallPtrSet<AllocaInst *, 8> prefixLocals;
+  SmallVector<AllocaInst *, 8> prefixOrder;
+  SmallPtrSet<IntrinsicInst *, 8> prefixLifetimes;
   auto carried = [](Type *type) {
     return type->isPointerTy() ||
            (type->isIntegerTy() && type->getIntegerBitWidth() <= 64);
@@ -98,6 +110,15 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
         auto *store = dyn_cast<StoreInst>(user);
         if ((load && load->getAlign().value() > 8) ||
             (store && store->getAlign().value() > 8)) return refuse("unsupported_local_alignment");
+      }
+      if (prefixLocal(*allocation, headers, resumed, dominance, prefixLifetimes)) {
+        prefixLocals.insert(allocation);
+        prefixOrder.push_back(allocation);
+        continue;
+      }
+      for (User *user : allocation->users()) {
+        auto *load = dyn_cast<LoadInst>(user);
+        auto *store = dyn_cast<StoreInst>(user);
         if (isa<DbgInfoIntrinsic>(user)) continue;
         if (auto *intrinsic = dyn_cast<IntrinsicInst>(user);
             intrinsic && (intrinsic->getIntrinsicID() == Intrinsic::lifetime_start ||
@@ -120,6 +141,7 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   }
   SmallPtrSet<Value *, 16> cursorIntegerOrigins;
   plan.relativeCursors = normalizeRelativeCursors(function, sourceLoops, cursorIntegerOrigins);
+  plan.prefixLocals = prefixLocals.size();
   // Nothing below can refuse. Keep edge stores before the pending return;
   // in particular, resuming a nested header must not replay outer effects.
   SmallVector<Instruction *, 32> debug;
@@ -127,7 +149,8 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     if (isa<DbgInfoIntrinsic>(inst)) debug.push_back(&inst);
     else if (auto *intrinsic = dyn_cast<IntrinsicInst>(&inst);
              intrinsic && (intrinsic->getIntrinsicID() == Intrinsic::lifetime_start ||
-                           intrinsic->getIntrinsicID() == Intrinsic::lifetime_end)) debug.push_back(&inst);
+                           intrinsic->getIntrinsicID() == Intrinsic::lifetime_end) &&
+             !prefixLifetimes.contains(intrinsic)) debug.push_back(&inst);
     else { inst.setDebugLoc({}); inst.setMetadata(LLVMContext::MD_loop, nullptr); }
   }
   for (Instruction *inst : debug) inst->eraseFromParent();
@@ -162,6 +185,15 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   SmallVector<Instruction *, 64> values;
   SmallVector<PHINode *, 16> phis;
   SmallPtrSet<PHINode *, 16> localPhis;
+  auto prefixOnly = [&](Instruction &inst) {
+    if (resumed.contains(inst.getParent())) return false;
+    for (User *user : inst.users()) {
+      if (isa<DbgInfoIntrinsic>(user)) continue;
+      auto *use = dyn_cast<Instruction>(user);
+      if (!use || resumed.contains(use->getParent())) return false;
+    }
+    return true;
+  };
   // An unresumed join with only ordinary same-block uses stays in registers.
   // Its incoming edges still supply the SSA values. Spilling such a pointer
   // would invent persistent storage even though it never crosses a cut.
@@ -171,13 +203,14 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       auto *use = dyn_cast<Instruction>(user);
       local &= use && use->getParent() == &block && !isa<PHINode>(use);
     }
-    if (local) localPhis.insert(&phi);
+    if (local || prefixOnly(phi)) localPhis.insert(&phi);
     else phis.push_back(&phi);
   }
   auto collect = [&](bool includePhiUses) {
     values.clear();
     for (BasicBlock &block : function) for (Instruction &inst : block) {
       if (isa<PHINode>(inst) || inst.getType()->isVoidTy() || isa<AllocaInst>(inst)) continue;
+      if (prefixOnly(inst)) continue;
       bool cross = false;
       for (Use &operand : inst.uses()) if (auto *use = dyn_cast<Instruction>(operand.getUser())) {
         auto *phi = dyn_cast<PHINode>(use);
@@ -205,7 +238,8 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   }
   SmallVector<AllocaInst *, 64> spills;
   for (BasicBlock &block : function) for (Instruction &inst : block)
-    if (auto *allocation = dyn_cast<AllocaInst>(&inst)) spills.push_back(allocation);
+    if (auto *allocation = dyn_cast<AllocaInst>(&inst);
+        allocation && !prefixLocals.contains(allocation)) spills.push_back(allocation);
   SmallVector<ReturnInst *, 8> sourceReturns;
   for (BasicBlock &block : function)
     if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator());
@@ -218,6 +252,11 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   IRBuilder<> guard(entry);
   guard.CreateCondBr(guard.CreateICmpEQ(&record,
       ConstantPointerNull::get(cast<PointerType>(record.getType()))), invalid, dispatchBlock);
+  // Keep source objects as fixed stack objects. Only their allocation moves
+  // to the physical entry; all lifetime, initialization and address effects
+  // remain on the original initial path and cannot replay on a pending call.
+  for (AllocaInst *allocation : prefixOrder)
+    allocation->moveBefore(entry->getTerminator());
   IRBuilder<> builder(dispatchBlock);
   plan.slots = reserved + spills.size();
   SmallVector<Value *, 64> fields;

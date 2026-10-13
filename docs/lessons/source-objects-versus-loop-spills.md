@@ -26,3 +26,20 @@ SSA spill users. Preserve original static allocation placement and address
 identity; see [fixed storage](static-helper-scratch-allocation.md). A structural
 construction repair would still need its own verifier and semantic evidence.
 [AGENTS.md](../../AGENTS.md) owns unchanged limits and honest execution scope.
+
+U's [construction repair/CSV](../../experiments/u-imports/prefix-locals-20261013.md)
+keeps a fixed source object separate from demoted values only after checking
+every address use against reachability from every resume header and a complete
+dominating lifetime end. Its allocation moves to the physical entry; lifetime
+and address effects stay on the initial path. Three host variants each complete
+1,200 cases, with six refusal cases. The actual ACPI body, using the prototype's
+diagnostic memory transport, emits a 64-byte record; step/group each match 7,960
+separate-native KVM results. Stored stack addresses remain opaque observations,
+without numerical cross-guest equality or a live-pointer proof. Six priority
+loop implementations also retain named KVM admission. Original-entry completion
+and WK acceptance are pending; original/BusyBox gains 0.
+
+The first reader attempt in that repair rejects an unbounded map offset at
+183/262 processed instructions. The fixture now uses an exact 32-bit offset
+with truncation rejection for its smaller-than 32-bit array, then passes; this
+is a diagnostic reader calculation, with no pointer or field permission.

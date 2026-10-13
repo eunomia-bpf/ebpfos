@@ -63,6 +63,12 @@ cursor state, reverse and paired scans, duplicate edges and a mutable field
 captured once. Unknown strides and genuinely loaded pointers retain typed
 storage; no integer offset gains pointer or bounds authority.
 
+`test_prefix_locals.py --tool PATH --out DIRECTORY` checks fixed source
+objects whose complete lifetime ends before every return boundary and whose
+addresses are never used on a resumed path. Their stack allocation and
+initial address effects stay separate from saved values; missing, partial,
+conditional, live or over-aligned cases refuse.
+
 `test-function-units.py --splitter PATH --linker PATH --out DIRECTORY`
 checks single-body units, alias resolution, complete direct closures,
 compiled linking, host differential execution and BPF codegen. The

@@ -90,11 +90,21 @@ values, into a private invocation record. PHI edge stores run before a cut;
 the compiler recomputes latch edges after demotion splits critical edges.
 Resumption dispatches to the original header, so initial reads and effects
 run once, nested-loop state survives, and source exits save the exact result.
-Scalar locals with no escaping address may use the same record. Escaping or
-variable-sized locals, unsupported carried types and cycles not covered by
+Scalar locals with no escaping address may use the same record. A fixed
+source stack object stays on the stack when its whole lifetime ends before
+every resume header and all its address uses are unreachable from those
+headers. Only its allocation moves to the physical entry; initialization,
+lifetime markers, calls, comparisons and source address stores stay on the
+original initial path. Values used only on that path stay in SSA instead of
+becoming persistent spills. An ended lifetime alone is insufficient: live
+or escaping objects outside this proved prefix, variable-sized locals,
+unsupported carried types and cycles not covered by
 natural-loop latches refuse. Removing all covered backedges leaves an acyclic
 step. A group calls that independently verified step and returns immediately
 on completion; its quantum limits one entry's work, not the source operation.
+The [source-object compiler control](../../experiments/u-imports/prefix-locals-20261013.md)
+retains ACPI stack bookkeeping and records the diagnostic memory transport,
+separate-native results and remaining original-entry obligations.
 
 Induction over completed source edges establishes correspondence: at each
 pending return the saved values equal those on the removed source edge;
