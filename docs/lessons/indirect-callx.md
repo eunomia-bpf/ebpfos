@@ -142,6 +142,14 @@ scalar footprint cannot turn them into ordinary data. Evidence and the first
 failed controls are in `results/sc-lowered-footprints-20261011.tar.gz`; the
 adjacent CSV records the paired summaries and final control verdicts.
 
+The [October 13 WK recurrence/CSV](../history/wk-runs/wk-bindings-recovery-20261013.md)
+reproduces the same missing optional MC summary during whole-image discovery.
+The restored prior lookup aborts; the guarded lookup passes two host cases
+while retaining the real callee's unknown pointer writer and leaving IR
+unchanged. Proven source effects can bypass the decoder; reporting must not
+assume they populate its cache. This adds no operation, authority or budget;
+the containing whole-image run's verdicts remain pending.
+
 The [read-only snapshot repair](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
 applies earlier in WK preparation: frame/return-address lowering runs before
 image call discovery. Saved WK reports contain 704 such false writer sites

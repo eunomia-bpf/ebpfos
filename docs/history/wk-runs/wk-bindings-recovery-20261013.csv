@@ -1,0 +1,10 @@
+metric,value,unit,raw_source
+prior_control_rc,-6,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+fixed_control_rc,0,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+fixed_cases_passed,2,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+callee_writer_preserved,True,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+IR_unchanged,True,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+guard_only_header_difference,True,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+new_KVM_loads,0,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+active_run,wk-20261013T084455Z,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
+bindings_completed,False,host control / active preparation,results/wk-20261013T081005Z/bindings-recovery/readback.json.gz
