@@ -167,8 +167,8 @@ No read promotion or annotation is added.
 
 [Source-call field effects/CSV](../../experiments/u-imports/source-field-effects-20261013.md)
 preserve an established sequential field value only when exact source writes,
-mapped to actual caller storage, exclude the slot. Loaded-child aliases and
-opaque allocations remain unknown. The allocator caller's helpers preserve
+mapped to actual caller storage, exclude the slot. Unresolved loaded-child
+aliases and opaque allocation validity remain unknown. The allocator caller's helpers preserve
 its metadata pointer slot, but its incoming nullability, metadata ranges,
 lifetime and publication are still unproved. Every effective field remains
 nullable; no concurrent read guarantee follows.
@@ -176,12 +176,23 @@ nullable; no concurrent read guarantee follows.
 The [actual-storage construction control/CSV](../../experiments/u-imports/mapped-construction-20261013.md)
 uses that same source-call analysis when instantiating a constructor at a
 direct call. Exact offsets map to the actual caller's stack or defined global
-objects; every excluded write stays within its known storage. Formal noalias
+objects; exclusions between those objects check the complete write bounds. Formal noalias
 does not separate aliased actual arguments. Loaded children, opaque producers,
 overlapping writes and the queried object's lifetime end remain unresolved.
 This supplies a sequential value only; it does not establish a linked phase
 or authorize a non-null field read. Both allocator constructors retain their
 unresolved metadata-array guarantees.
+
+[Initializer field effects/CSV](../../experiments/u-imports/initializer-field-effects-20261013.md)
+forward a source pointer cell only when MemorySSA finds its exact reaching
+pointer store and the complete helper preserves that cell. The preservation
+check is inductive and forwards only that one candidate cell. Actual caller
+return noalias plus an explicit source NULL check can separate an allocation's
+writes from another object's slot; this is a source address fact, not verified
+bounds, pointee type, non-null field or modeled lifetime. Re-evaluated loop
+allocation roots, partial/atomic/volatile writes and unknown intervening
+effects refuse. The actual metadata initializer now preserves `md_blocks`,
+but later constructor calls remain unresolved and effective reads stay nullable.
 
 [Callback buffer requirements/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 preserve the existing numeric writable-object ABI before stores are outlined.

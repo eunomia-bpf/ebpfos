@@ -3,6 +3,9 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/Analysis/AliasAnalysis.h"
+#include "llvm/Analysis/MemorySSA.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -15,6 +18,7 @@ struct SourceFieldAddress {
   llvm::Value *root=nullptr;
   int64_t offset=0;
   std::optional<uint64_t> privateBytes;
+  bool exact=true;
 };
 inline SourceFieldAddress sourceFieldAddress(llvm::Value *pointer,
                                             const llvm::DataLayout &layout) {
@@ -24,7 +28,13 @@ inline SourceFieldAddress sourceFieldAddress(llvm::Value *pointer,
       layout.getIndexTypeSizeInBits(pointer->getType())!=64)return {};
   APInt delta(64,0);
   Value *root=pointer->stripAndAccumulateConstantOffsets(layout,delta,true);
-  if (root!=getUnderlyingObject(pointer) || !delta.isSignedIntN(64))return {};
+  if (root!=getUnderlyingObject(pointer) || isa<PHINode>(root) || isa<SelectInst>(root)) {
+    llvm::SmallVector<const Value *,4> objects;
+    getUnderlyingObjects(pointer,objects);
+    if (objects.size()!=1)return {};
+    return {const_cast<Value *>(objects.front()),0,std::nullopt,false};
+  }
+  if (!delta.isSignedIntN(64))return {};
   return {root,delta.getSExtValue(),std::nullopt};
 }
 // Does a direct source call possibly write this exact caller field? This
@@ -36,31 +46,61 @@ inline SourceFieldAddress sourceFieldAddress(llvm::Value *pointer,
 inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
     SourceFieldAddress target,uint64_t fieldBytes,llvm::Function &owner,
     llvm::AAResults &aliases,const llvm::DataLayout &layout,
-    const std::function<SourceFieldAddress(llvm::Value *)> &actualAddress) {
+    const std::function<SourceFieldAddress(llvm::Value *)> &actualAddress,
+    const std::function<SourceFieldAddress(SourceFieldAddress)> &cellValue={}) {
   using namespace llvm;
   using Address=SourceFieldAddress;
   auto offset=[&](Value *pointer)->Address {
     return sourceFieldAddress(pointer,layout);
   };
   if (!target.root || !target.root->getType()->isPointerTy() ||
-      target.root->getType()->getPointerAddressSpace() || target.privateBytes ||
+      target.root->getType()->getPointerAddressSpace() || target.privateBytes || !target.exact ||
       layout.getPointerSize(0)!=8 || layout.getIndexSizeInBits(0)!=64 ||
       fieldBytes>uint64_t(std::numeric_limits<int64_t>::max()))return true;
   if (__int128(target.offset)+fieldBytes>
       std::numeric_limits<int64_t>::max())return true;
   using Arguments=SmallVector<Address,8>;
   SmallPtrSet<Function *,8> active;
-  auto translate=[&](Value *pointer,const Arguments &arguments)->Address {
+  std::unique_ptr<DominatorTree> sourceDominance;
+  auto sourceNonzero=[&](Value *value) {
+    if (site.getFunction()!=&owner)return false;
+    if (!sourceDominance)sourceDominance=std::make_unique<DominatorTree>(owner);
+    for (BasicBlock &block:owner) {
+      auto *branch=dyn_cast<BranchInst>(block.getTerminator());
+      auto *test=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+      if (!test || !test->isEquality())continue;
+      Value *other=test->getOperand(0)==value ? test->getOperand(1) :
+          test->getOperand(1)==value ? test->getOperand(0) : nullptr;
+      if (!isa_and_nonnull<ConstantPointerNull>(other))continue;
+      unsigned edge=test->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
+      BasicBlockEdge selected(&block,branch->getSuccessor(edge));
+      if (selected.isSingleEdge() && sourceDominance->dominates(selected,site.getParent()))return true;
+    }
+    return false;
+  };
+  std::function<Address(Value *,const Arguments &)> translate;
+  llvm::SmallPtrSet<Value *,8> resolving;
+  translate=[&](Value *pointer,const Arguments &arguments)->Address {
     Address address=offset(pointer);
     if (!address.root)return {};
-    if (auto *argument=dyn_cast<Argument>(address.root)) {
-      if (argument->getArgNo()>=arguments.size())return {};
-      Address actual=arguments[argument->getArgNo()];
+    auto add=[&](Address actual)->Address {
       if (!actual.root)return {};
+      if (!address.exact || !actual.exact) {actual.exact=false;actual.offset=0;return actual;}
       __int128 combined=__int128(actual.offset)+address.offset;
       if (combined<std::numeric_limits<int64_t>::min() ||
           combined>std::numeric_limits<int64_t>::max())return {};
       actual.offset=int64_t(combined);return actual;
+    };
+    if (auto *argument=dyn_cast<Argument>(address.root)) {
+      if (argument->getArgNo()>=arguments.size())return {};
+      return add(arguments[argument->getArgNo()]);
+    }
+    if (auto *load=dyn_cast<LoadInst>(address.root)) {
+      if (!cellValue || !load->getType()->isPointerTy() || load->isVolatile() ||
+          load->isAtomic() || !resolving.insert(load).second)return {};
+      auto finish=make_scope_exit([&]{resolving.erase(load);});
+      Address slot=translate(load->getPointerOperand(),arguments);
+      return slot.root && slot.exact ? add(cellValue(slot)) : Address{};
     }
     if (auto *allocation=dyn_cast<AllocaInst>(address.root)) {
       auto bytes=allocation->isStaticAlloca() ? allocation->getAllocationSize(layout) : std::nullopt;
@@ -78,7 +118,7 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
       // Every accepted local write stays inside the current call's static
       // stack object. Loaded, escaped or dynamically indexed addresses do
       // not obtain this proof merely from an underlying alloca.
-      return write.offset<0 || uint64_t(write.offset)>*write.privateBytes ||
+      return !write.exact || write.offset<0 || uint64_t(write.offset)>*write.privateBytes ||
           bytes>*write.privateBytes-uint64_t(write.offset);
     }
     // Exclude only bounded actual stack or defined global storage. Comparing
@@ -95,14 +135,24 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
       auto size=layout.getTypeAllocSize(global->getValueType());
       if (!size.isScalable())extent=size.getFixedValue();
     }
-    if (extent && (write.offset<0 || uint64_t(write.offset)>*extent ||
+    if (extent && (!write.exact || write.offset<0 || uint64_t(write.offset)>*extent ||
         bytes>*extent-uint64_t(write.offset)))return true;
     if (write.root==target.root) {
+      if (!write.exact)return true;
       __int128 targetEnd=__int128(target.offset)+fieldBytes;
       return __int128(write.offset)<targetEnd && __int128(target.offset)<end;
     }
-    if (!extent)return true;
-    if (isa<CallBase>(target.root))return true; // No allocation assumptions.
+    // Source return noalias is an ordinary address-separation contract.
+    // It grants neither pointee type, non-nullness nor modeled lifetime.
+    // Query only actual owner values, never a callee's formal noalias.
+    auto returnedObject=[&](Value *root) {
+      auto *call=dyn_cast<CallBase>(root);
+      return call && call->getFunction()==&owner &&
+          call->hasRetAttr(Attribute::NoAlias) && sourceNonzero(call);
+    };
+    if (!extent && !returnedObject(write.root))return true;
+    if (auto *call=dyn_cast<CallBase>(target.root);
+        call && !returnedObject(call))return true;
     return !aliases.isNoAlias(MemoryLocation(write.root,LocationSize::beforeOrAfterPointer()),
         MemoryLocation(target.root,LocationSize::beforeOrAfterPointer()));
   };
@@ -152,9 +202,65 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
     const llvm::MemoryLocation &field,llvm::AAResults &aliases,
     const llvm::DataLayout &layout) {
   if (!field.Size.hasValue() || !field.Size.isPrecise())return true;
+  using namespace llvm;
+  Function &owner=*site.getFunction();
+  std::unique_ptr<DominatorTree> dominance;
+  std::unique_ptr<MemorySSA> memory;
+  std::unique_ptr<LoopInfo> loops;
+  auto actual=[&](Value *pointer) {return sourceFieldAddress(pointer,layout);};
+  struct Cell {SourceFieldAddress slot,value;};
+  SmallVector<Cell,4> cells;
+  auto resolve=[&](SourceFieldAddress slot)->SourceFieldAddress {
+    if (!slot.root || !slot.exact || slot.privateBytes)return {};
+    for (const Cell &cell:cells)
+      if (cell.slot.root==slot.root && cell.slot.offset==slot.offset)return cell.value;
+    SourceFieldAddress value;
+    // Find an existing exact source slot; this inserts no pointer arithmetic.
+    for (Instruction &instruction:instructions(owner)) {
+      auto *store=dyn_cast<StoreInst>(&instruction);
+      if (!store || !store->getValueOperand()->getType()->isPointerTy() ||
+          store->isAtomic() || store->isVolatile())continue;
+      auto address=actual(store->getPointerOperand());
+      if (!address.exact || address.root!=slot.root || address.offset!=slot.offset)continue;
+      if (!memory) {
+        dominance=std::make_unique<DominatorTree>(owner);
+        loops=std::make_unique<LoopInfo>(*dominance);
+        memory=std::make_unique<MemorySSA>(owner,&aliases,dominance.get());
+      }
+      auto *access=memory->getMemoryAccess(&site);
+      if (!access)break;
+      auto location=MemoryLocation::get(store);
+      auto *clobber=memory->getWalker()->getClobberingMemoryAccess(
+          access->getDefiningAccess(),location);
+      auto *definition=dyn_cast<MemoryDef>(clobber);
+      auto *writer=definition ? dyn_cast_or_null<StoreInst>(definition->getMemoryInst()) : nullptr;
+      if (!writer || writer->isAtomic() || writer->isVolatile() ||
+          !writer->getValueOperand()->getType()->isPointerTy() ||
+          !aliases.isMustAlias(MemoryLocation::get(writer),location))break;
+      value=actual(writer->getValueOperand());
+      if (!value.root || isa<ConstantPointerNull>(value.root) ||
+          isa<UndefValue>(value.root) || isa<PoisonValue>(value.root)) {value={};break;}
+      // A saved pointer from an earlier traversal is not a re-evaluated
+      // instruction bearing the same SSA name. Keep loop-produced roots
+      // unknown until their dynamic allocation epoch is modeled.
+      if (auto *instruction=dyn_cast<Instruction>(value.root);
+          instruction && (instruction->getFunction()!=&owner ||
+                          loops->getLoopFor(instruction->getParent()))) {value={};break;}
+      // Validate this candidate by induction: every source write in the
+      // complete call must exclude its slot, with only this entry cell
+      // forwarded. A direct overwrite or any unknown alias rejects it.
+      bool modifies=sourceCallMayWriteFieldMapped(site,slot,layout.getPointerSize(0),
+          owner,aliases,layout,actual,[&](SourceFieldAddress other)->SourceFieldAddress {
+            return other.exact && other.root==slot.root && other.offset==slot.offset ? value : SourceFieldAddress{};
+          });
+      if (modifies)value={};
+      break;
+    }
+    cells.push_back({slot,value});return value;
+  };
   return sourceCallMayWriteFieldMapped(site,
       sourceFieldAddress(const_cast<llvm::Value *>(field.Ptr),layout),
       field.Size.getValue(),*site.getFunction(),aliases,layout,
-      [&](llvm::Value *pointer) {return sourceFieldAddress(pointer,layout);});
+      actual,resolve);
 }
 } // namespace ebpfos

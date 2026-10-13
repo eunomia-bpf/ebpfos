@@ -1,5 +1,14 @@
 # U — generic effect compiler rules
 
+[Initializer field effects/CSV](initializer-field-effects-20261013.md): source
+cell forwarding and guarded caller return-noalias prove the actual metadata
+initializer preserves md_blocks through its array cursor. Later VM-area/trace
+calls retain unresolved constructor guarantees; all effective tables stay
+exact.176 host controls pass;2048 private heap records match separate Linux.
+Scoped allocator still rejects nullable arithmetic63/60 processed and caller
+restart40/53. Gains0; production annotations+0/total1, test malloc attribute1.
+Only the allocator pair remains U priority; registration parked, WK pending.
+
 [Constructor call effects/CSV](mapped-construction-20261013.md): exact helper
 writes now retain sequential field values at actual-storage constructor calls.
 67 call controls plus36 effects/26 returned/25 existing controls pass;2048

@@ -2,6 +2,15 @@
 
 Numeric BTF function IDs are local to an image. Reusing a frozen object against a rebuilt image can resolve an old KOperation ID to a different function.
 
+The [October13 initializer control/CSV](../../experiments/u-imports/initializer-field-effects-20261013.md)
+hits the same ID-domain distinction without an image rebuild. Its first
+`bpf_obj_new_impl` request uses target-type relocation for a program-local
+child and resolves to0; KVM rejects because the allocator requires a struct.
+Using the local type-ID relocation (`__builtin_btf_type_id(...,0)`) passes,
+and2048 complete records match separate native Linux. Kfunc function IDs and
+local allocation type IDs belong to different BTF objects. Retain the failed
+object and diagnostic; no admission or execution belongs to that first load.
+
 ## What happened
 
 P's [clean typed-store image recheck](../../experiments/p-asm-files/BATCH.md)
