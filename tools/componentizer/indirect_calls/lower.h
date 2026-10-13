@@ -506,7 +506,6 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     auto &c=m.getContext();auto *metadata=m.getOrInsertNamedMetadata("ebpfos.field.bindings");
     Type *ptr=PointerType::getUnqual(c),*i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
     auto integer=[&](unsigned n){return ConstantInt::get(i32,n);};
-    auto *targetType=StructType::get(c,{i64,ptr});
     auto *sourceType=StructType::get(c,{i32,i32});
     auto *referenceType=StructType::get(c,{i64,i32});
     std::set<Function *> referencedFunctions;
@@ -514,7 +513,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       referencedFunctions.insert(owner);
       return ConstantStruct::get(referenceType,{ConstantInt::get(i64,identity(owner)),integer(a.prototype(owner))});
     };
-    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry.v2");
+    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry.v3");
     SmallVector<Constant *> rows;
     json::Array publication;
     auto array=[&](ArrayRef<Constant *> values,Type *type,StringRef name)->GlobalVariable * {
@@ -527,7 +526,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       json::Array sourceFields;
       std::set<std::string> targetNames,writerNames,ownerNames,readerNames,dispatcherNames;
       std::set<GlobalVariable *> globals;
-      for(auto *f:r.targets){targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));targetNames.insert(f->getName().str());}
+      // Publication resolves a target descriptor to its verified export.
+      // The descriptor is not a source stored callable value. Actual calls
+      // and target metadata retain their Function operands and ABI checks.
+      for(auto *f:r.targets){targets.push_back(reference(f));targetNames.insert(f->getName().str());}
       for(auto *f:r.writers){writers.push_back(reference(f));writerMetadata.push_back(ValueAsMetadata::get(f));writerNames.insert(f->getName().str());}
       for(auto &source:r.sources)if(source.global)globals.insert(source.global);
       for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));ownerNames.insert(g->getName().str());}
@@ -546,7 +548,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       metadata->addOperand(MDNode::get(c,{md,MDNode::get(c,writerMetadata),MDNode::get(c,ownerMetadata),
         MDNode::get(c,readerMetadata),MDNode::get(c,dispatcherMetadata),MDNode::get(c,sourceMetadata)}));
       rows.push_back(ConstantStruct::get(rowType,{integer(field.first),integer(field.second),integer(r.prototype),
-        integer((r.unknown.empty()?1:0)|(selected.count(field)?2:0)),array(targets,targetType,"__ebpfos_field_targets"),integer(targets.size()),
+        integer((r.unknown.empty()?1:0)|(selected.count(field)?2:0)),array(targets,referenceType,"__ebpfos_field_targets"),integer(targets.size()),
         array(writers,referenceType,"__ebpfos_field_writers"),integer(writers.size()),array(owners,ptr,"__ebpfos_field_owners"),integer(owners.size()),
         array(readerValues,referenceType,"__ebpfos_field_readers"),integer(readerValues.size()),
         array(dispatcherValues,referenceType,"__ebpfos_field_dispatchers"),integer(dispatcherValues.size()),
@@ -563,7 +565,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     json::Array parameters;auto *parameterMetadata=m.getOrInsertNamedMetadata("ebpfos.parameter.bindings");
     json::Array globalPublication;SmallVector<Constant *> globalRows;
     auto *globalMetadata=m.getOrInsertNamedMetadata("ebpfos.global.bindings");
-    auto *globalRowType=StructType::create(c,{ptr,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.global.binding.entry.v2");
+    auto *globalRowType=StructType::create(c,{ptr,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.global.binding.entry.v3");
     for(auto &[g,source]:a.callbackTables) {
       std::set<Function *> readerFunctions;
       for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
@@ -572,7 +574,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       SmallVector<Constant *> targets,readerValues,writerValues;SmallVector<Metadata *> readerMetadata,writerMetadata;
       std::set<std::string> targetNames,readerNames,writerNames;std::set<Function *> writerFunctions;
       for(auto *f:source.values.targets) {
-        targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));
+        targets.push_back(reference(f));
         targetNames.insert(f->getName().str());
       }
       for(auto *f:readerFunctions) {
@@ -586,7 +588,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       auto *md=description(a,source.prototype,g->getName(),source.values.targets,closed);
       globalMetadata->addOperand(MDNode::get(c,{md,ValueAsMetadata::get(g),MDNode::get(c,readerMetadata),MDNode::get(c,writerMetadata)}));
       globalRows.push_back(ConstantStruct::get(globalRowType,{g,integer(source.variable),integer(source.prototype),
-        integer((closed?1:0)|(encodedTables.count(g)?2:0)),array(targets,targetType,"__ebpfos_global_targets"),integer(targets.size()),
+        integer((closed?1:0)|(encodedTables.count(g)?2:0)),array(targets,referenceType,"__ebpfos_global_targets"),integer(targets.size()),
         array(readerValues,referenceType,"__ebpfos_global_readers"),integer(readerValues.size()),
         array(writerValues,referenceType,"__ebpfos_global_writers"),integer(writerValues.size())}));
       globalPublication.push_back(json::Object{{"object",g->getName()},{"btf_variable",source.variable},
@@ -598,12 +600,12 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     auto *globalTable=new GlobalVariable(m,globalTableType,true,GlobalValue::InternalLinkage,
       ConstantArray::get(globalTableType,globalRows),"__ebpfos_global_binding_table");
     globalTable->setSection(".ebpfos.bindings.globals");appendToCompilerUsed(m,{globalTable});
-    auto *parameterType=StructType::create(c,{referenceType,i32,i32,ptr,i32,ptr,i32},"ebpfos.parameter.binding.entry.v2");
+    auto *parameterType=StructType::create(c,{referenceType,i32,i32,ptr,i32,ptr,i32},"ebpfos.parameter.binding.entry.v3");
     SmallVector<Constant *> parameterRows;
     for(auto *arg:encodedArguments) {
       SmallVector<Constant *> targets,producers;SmallVector<Metadata *> producerMetadata;
       std::set<std::string> targetNames,producerNames;std::set<Function *> producerFunctions;
-      for(auto *f:a.flow(arg).targets){targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));targetNames.insert(f->getName().str());}
+      for(auto *f:a.flow(arg).targets){targets.push_back(reference(f));targetNames.insert(f->getName().str());}
       for(auto *call:a.callers[arg->getParent()])producerFunctions.insert(call->getFunction());
       for(auto *f:producerFunctions){producers.push_back(reference(f));producerMetadata.push_back(ValueAsMetadata::get(f));producerNames.insert(f->getName().str());}
       auto name=arg->getParent()->getName().str()+":argument:"+std::to_string(arg->getArgNo());
@@ -611,7 +613,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       parameterMetadata->addOperand(MDNode::get(c,{md,ValueAsMetadata::get(arg->getParent()),
         ConstantAsMetadata::get(integer(arg->getArgNo())),MDNode::get(c,producerMetadata)}));
       parameterRows.push_back(ConstantStruct::get(parameterType,{reference(arg->getParent()),integer(arg->getArgNo()),integer(argumentPrototypes[arg]),
-        array(targets,targetType,"__ebpfos_parameter_targets"),integer(targets.size()),
+        array(targets,referenceType,"__ebpfos_parameter_targets"),integer(targets.size()),
         array(producers,referenceType,"__ebpfos_parameter_producers"),integer(producers.size())}));
       parameters.push_back(json::Object{{"function",arg->getParent()->getName()},{"argument",arg->getArgNo()},
         {"prototype",argumentPrototypes[arg]},{"targets",strings(targetNames)},{"producers",strings(producerNames)}});
@@ -721,7 +723,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"unattributed_write_sites",std::move(analysis.unattributedWrites)}};
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write field publication report");
-      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"dependency_schema",2},{"source_function_references",std::move(referenceReport)},{"specializations",std::move(specialization.records)},
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"dependency_schema",2},{"target_schema",2},{"source_function_references",std::move(referenceReport)},{"specializations",std::move(specialization.records)},
         {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
         {"constant_record_calls",specialization.recordRewritten},{"constant_record_specializations",specialization.recordClones},
         {"local_record_helpers_inlined",specialization.localRecordInlined},

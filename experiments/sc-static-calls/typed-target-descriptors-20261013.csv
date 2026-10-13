@@ -1,0 +1,15 @@
+kind,name,before,after,scope
+source,__const_udelay,1,1,initializer globals; instructions/operands/call attributes unchanged
+source,ktime_get_with_offset,1,1,initializer globals; instructions/operands/call attributes unchanged
+source,ktime_get,1,1,initializer globals; instructions/operands/call attributes unchanged
+source,ktime_get_ts64,1,1,initializer globals; instructions/operands/call attributes unchanged
+source,ktime_get_real_ts64,3,1,initializer globals; instructions/operands/call attributes unchanged
+source,alarmtimer_init,0,0,initializer globals; instructions/operands/call attributes unchanged
+control,new descriptor representation,1,0,baseline/candidate test exit
+control,typed field target descriptors,17,17,all source IDs/prototypes resolve; metadata dependencies equal
+control,source reference dictionary,29,34,target owners added; no callable value or permission
+control,real source callback,retained,retained,raw source initializer preserved
+control,indirect suite,,0,completed optimized-plugin host suite; no KVM
+wk,own-body admitted,,3231,last completed WK 140427; no per-rule attribution
+wk,closure-complete,,2987,last completed WK 140427; newer run incomplete
+host,WK command log parse,1,0,JSON header followed by text; corrected header reader

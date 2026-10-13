@@ -8,6 +8,9 @@ int main(int argc,char **argv) {
  if(argc!=3)return 2;
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);if(!module)return 2;
+ auto *sourceTarget=module->getFunction("target_add");if(!sourceTarget)return 2;
+ auto *rawSource=new GlobalVariable(*module,sourceTarget->getType(),false,
+   GlobalValue::InternalLinkage,sourceTarget,"raw_source_callback");
  setenv("EBPFOS_STATIC_CALL_BTF",argv[2],1);
  ModuleAnalysisManager manager;IndirectLower lower;lower.run(*module,manager);
  auto *references=module->getNamedMetadata("ebpfos.source.function.references");
@@ -45,7 +48,11 @@ int main(int argc,char **argv) {
   auto *array=cast<ArrayType>(code->getValueType());
   for(unsigned n=0;n<array->getNumElements();++n) {
    auto *target=cast<ConstantStruct>(code->getInitializer()->getAggregateElement(n));
-   auto *owner=function(target->getOperand(1));if(!owner)return 1;
+   auto *id=dyn_cast<ConstantInt>(target->getOperand(0));
+   auto *proto=dyn_cast<ConstantInt>(target->getOperand(1));
+   if(!id || !proto || !ids.count(id->getZExtValue()) ||
+      ids.at(id->getZExtValue()).first!=proto->getZExtValue())return 1;
+   auto *owner=ids.at(id->getZExtValue()).second;
    callable.insert(owner);++targets;
   }
   for(unsigned role:{6U,10U,12U}) {
@@ -63,8 +70,42 @@ int main(int argc,char **argv) {
   }
  }
  for(auto [id,entry]:ids)if(!callable.count(entry.second) && !ebpfos::native_set::nativeDataInitializer(*entry.second))++readerOnly;
- for(auto *owner:callable)if(!ebpfos::native_set::nativeDataInitializer(*owner))return 1;
+ // No target descriptor, or its containing registry, is a stored source
+ // function address. Real source callback initializers remain obligations.
+ for(auto *owner:callable)if(auto *initial=ebpfos::native_set::nativeDataInitializer(*owner))
+   if(initial->getSection().starts_with(".ebpfos."))return 1;
+ if(rawSource->getInitializer()!=sourceTarget ||
+    !ebpfos::native_set::nativeDataInitializer(*sourceTarget))return 1;
  if(!entries || !targets || !readerOnly || verifyModule(*module,&errs()))return 1;
+ auto sameTargets=[&](StringRef tableName,StringRef metadataName,unsigned role) {
+   auto *table=module->getNamedGlobal(tableName);
+   auto *metadata=module->getNamedMetadata(metadataName);
+   if(!table || !metadata || !table->hasInitializer())return false;
+   auto *rows=cast<ArrayType>(table->getValueType());
+   if(rows->getNumElements()!=metadata->getNumOperands())return false;
+   for(unsigned n=0;n<rows->getNumElements();++n) {
+     auto *row=cast<ConstantStruct>(table->getInitializer()->getAggregateElement(n));
+     auto *list=cast<GlobalVariable>(row->getOperand(role));
+     auto *array=cast<ArrayType>(list->getValueType());std::set<Function *> described,required;
+     for(unsigned t=0;t<array->getNumElements();++t) {
+       auto *entry=cast<ConstantStruct>(list->getInitializer()->getAggregateElement(t));
+       auto *id=dyn_cast<ConstantInt>(entry->getOperand(0));
+       auto *prototype=dyn_cast<ConstantInt>(entry->getOperand(1));
+       if(!id || !prototype || !ids.count(id->getZExtValue()) ||
+          ids.at(id->getZExtValue()).first!=prototype->getZExtValue())return false;
+       described.insert(ids.at(id->getZExtValue()).second);
+     }
+     auto *description=cast<MDNode>(metadata->getOperand(n)->getOperand(0));
+     auto *dependencies=cast<MDNode>(description->getOperand(3));
+     for(auto &target:dependencies->operands())
+       required.insert(cast<Function>(cast<ValueAsMetadata>(target)->getValue()));
+     if(described!=required)return false;
+   }
+   return true;
+ };
+ if(!sameTargets("__ebpfos_field_binding_table","ebpfos.field.bindings",4) ||
+    !sameTargets("__ebpfos_global_binding_table","ebpfos.global.bindings",4) ||
+    !sameTargets("__ebpfos_parameter_binding_table","ebpfos.parameter.bindings",3))return 1;
  outs()<<"typed_source_references="<<ids.size()<<" dependency_entries="<<entries
-       <<" reader_only_functions="<<readerOnly<<" callable_targets_retained="<<targets<<"\n";
+       <<" reader_only_functions="<<readerOnly<<" typed_target_descriptors="<<targets<<"\n";
 }

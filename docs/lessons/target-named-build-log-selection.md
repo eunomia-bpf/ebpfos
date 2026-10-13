@@ -20,3 +20,10 @@ decoded logs and corrected invocation. This preparation failure precedes
 source lowering; no BPF load or KVM execution ran.
 
 The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication and honest scope; no new gate or rule is added.
+
+The [typed-target readback/CSV](../../experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
+initially applies `json.load` to WK's `native-set.gz`, raising `Extra data`:
+the JSON command/return-code header is followed by text diagnostics. Reading
+that first line and preserving the remaining text recovers the actual importer
+counts. The failed host read and corrected record are retained compressed;
+neither launches a compiler or guest or changes a verdict.

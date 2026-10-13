@@ -108,3 +108,13 @@ positive objects retain actual native FUNC BTF and direct call relocations.
 The canonical query reads five bodies only and removes nothing from its lazy
 module. Full-run admission remains WK's measurement. Raw:
 `results/sc-discard-addressability-20261013/` (compressed).
+
+SC's [typed target descriptors/CSV](../../experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
+finds the same false initializer in the registry's target descriptions. The
+realtime clock is a known `alarm_base.get_timespec` target; its target array
+and containing registry add two data-address obligations. Symbolic typed
+descriptors remove both, preserving the actual source callback store and
+every target dependency. Publication must still resolve a verified compatible
+export. The six-body source comparison changes no instruction, operand or
+call attribute; no target set or admission is declared complete. Raw:
+`results/sc-typed-target-descriptors-20261013/` (compressed).

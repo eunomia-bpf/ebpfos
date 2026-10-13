@@ -430,6 +430,9 @@ reader, writer, producer, parameter-owner and dispatcher references.
 `__ebpfos_source_function_references` supplies their identity, source prototype
 and symbol name; `ebpfos.source.function.references` retains the IR association.
 These are source dependencies, with zero prototype explicitly unresolved.
-They supply no callable value or memory permission. Callable target arrays
-still retain their identity/code pairs. The versioned registry entry types
-end in `.v2`; publication dependencies and source instructions are preserved.
+They supply no callable value or memory permission. Target schema 2 uses the
+same symbolic identity/prototype representation in target descriptions;
+publication resolves these references to checked exports. Actual source
+callable values, target metadata and direct call operands remain unchanged.
+The versioned registry entry types end in `.v3`; the target descriptors alone
+establish neither a closed set nor an admitted or loaded function.

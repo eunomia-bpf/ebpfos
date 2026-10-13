@@ -181,3 +181,9 @@ body is available, and the local pointer marker has no runtime uses. The
 compiler removes the marker and its retention-list entries rather than emitting
 an unrelocatable code value. Actual callback initializers still defer imports;
 missing images, unread bodies and surviving sections preserve the obligation.
+
+Registry target descriptions also carry source identity/prototype references.
+Publication resolves each symbolic target to a verified compatible export;
+the descriptor itself is not a stored callable address. Source callback values,
+direct call operands and the metadata's complete target dependencies retain
+their existing checks. Open sets and unresolved prototypes remain open.
