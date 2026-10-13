@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-wheel-component-20261013-04,native,calc_wheel_index,521,native kernel BusyBox activity; component entries remain private
+rt-wheel-component-20261013-04,compiled,calc_wheel_index,535,native kernel BusyBox activity; component entries remain private
+rt-wheel-time-regression-20261013-01,native,set_normalized_timespec64,4225,native kernel BusyBox activity; component entries remain private
+rt-wheel-time-regression-20261013-01,compiled,set_normalized_timespec64,4529,native kernel BusyBox activity; component entries remain private

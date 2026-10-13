@@ -1,0 +1,5 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,failures,inverse_refusals
+rt-wheel-component-20261013-04,native,9,9,9,144,8,49,8,0,
+rt-wheel-component-20261013-04,compiled,9,9,9,144,8,49,8,0,
+rt-wheel-time-regression-20261013-01,native,17,17,9,160,8,333,8,0,9
+rt-wheel-time-regression-20261013-01,compiled,17,17,9,160,8,333,8,0,9

@@ -422,3 +422,20 @@ within the existing stack limit. The pointer-only attempt and old diagnostic
 expectation remain in `results/p-native-pointer-frames-20261013/`. Its 110
 imports are caller transformations, with original admission still for WK.
 Native entries themselves need no further per-entry study or differential.
+
+## Exporting a private timer helper, 2026-10-13
+
+The [runtime timer-wheel check/CSVs](../../experiments/rt-component-runtime/wheel-component-analysis.md)
+then supplies matching targets but the original private `calc_wheel_index`
+retains LLVM `fastcc`, while the C entry declares the source C interface.
+Host import refuses `incompatible logical source prototype` before KVM in
+`results/rt-wheel-component-20261013-02/`. The existing C++ `export_abi.cpp`
+creates a C entry calling the unchanged internal implementation with its actual
+convention; both eBPF preparation and the separate native oracle use that pass.
+No check or original operation is removed. The next host attempt needs explicit
+C++ `struct` tags where extern objects hide the type names; all five emitted
+eBPF executables stay byte-identical after that controller-only correction.
+`results/rt-wheel-component-20261013-03/` retains this failure, and `-04/`
+retains 144 matching original calls per guest across eight quiescent switches.
+Compiler-generated ABI entries preserve original bodies; source-call prototypes,
+calling conventions and attributes still require checks at the actual stage.

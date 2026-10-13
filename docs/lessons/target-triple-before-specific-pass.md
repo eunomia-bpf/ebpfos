@@ -40,3 +40,15 @@ fourteen readers then contain 44 checked reads. The failed retarget attempt's
 x86 `ret` assembler diagnostic and both source-check stages are retained in
 `results/v-container-readers-20261013/raw.tar.gz`. Only the shared generic family
 ran in KVM; source checks are not admission claims.
+
+## Timer-wheel provider stage, 2026-10-13
+
+The [runtime timer-wheel check/CSVs](../../experiments/rt-component-runtime/wheel-component-analysis.md)
+first supplies a newly extracted native-target source module where the compiled
+import checker expects a BPF provider. Host linking refuses `incompatible
+compiled target` before KVM in `results/rt-wheel-component-20261013-01/`.
+The wheel recipe now supplies the provider after the actual project lowering;
+it keeps the importer's target/prototype checks. Earlier time inputs were
+already lowered before storage and retain their existing recipe. The corrected
+wheel guests and unchanged time regression pass; source/destination contexts
+stay separate. This is an artifact-stage repair, not a verifier change.

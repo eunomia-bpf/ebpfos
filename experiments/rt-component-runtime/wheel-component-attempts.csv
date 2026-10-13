@@ -1,0 +1,4 @@
+run,scope,diagnostic
+rt-wheel-component-20261013-01,host preparation; no KVM,RuntimeError: entry1-imports: incompatible compiled target
+rt-wheel-component-20261013-02,host preparation; no KVM,RuntimeError: entry1-imports: incompatible logical source prototype: v1_calc_wheel_index
+rt-wheel-component-20261013-03,host preparation; no KVM,RuntimeError: build-control: _owner;

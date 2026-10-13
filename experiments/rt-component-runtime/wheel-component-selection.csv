@@ -1,0 +1,2 @@
+run,function,compiled,admitted,closure_complete,own_body_verdict,id,callees,indirect,assembly,native_callees,native_entry,events,source,subsystem,first_failure,join
+wk-20261013T184705Z,calc_wheel_index,True,True,True,admitted,6291,,0,0,,,5,kernel-src/kernel/time/timer.c,sched/time,,exact

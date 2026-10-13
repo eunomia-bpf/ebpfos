@@ -1517,3 +1517,33 @@ python3 experiments/rt-component-runtime/run_time.py --prepared-abort --out resu
 python3 experiments/rt-component-runtime/run_time.py --load-failure --out results/rt-time-prepared-abort-regression-new
 python3 experiments/rt-component-runtime/extract_time_prepared_abort.py --run results/rt-time-prepared-abort-new --regression results/rt-time-prepared-abort-regression-new
 ```
+
+## Timer-wheel bucket calculation under BusyBox work
+
+`run_time.py --wheel` applies the compiled loader and registered-entry switch
+to the admitted Linux `calc_wheel_index` body. The original function writes
+the owned bucket-expiry field; the component entry retains its returned index
+beside it. One object per version contains the original implementation and
+the existing compiler's C-ABI export, plus the entry and diagnostic hold.
+Eight active old entries block publication and retirement; both entry routes
+roll back together after a partial publication failure, then publish a fresh
+version using the same owned map. All nine wheel levels, overdue timers, distant
+expiry limits and unsigned clock wrap are exercised.
+
+[Analysis and fifteen CSVs](wheel-component-analysis.md) retain four passing
+KVM guests, 30 comparisons and three host-only setup failures. The privately
+exercised BusyBox-path original count grows from three to four. Kernel BusyBox
+paths still execute natively; live routing and wheel-layout migration remain
+open. No new kernel primitive is built.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --wheel --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-component-new
+python3 experiments/rt-component-runtime/run_time.py --prepared-abort --out results/rt-wheel-time-regression-new
+python3 experiments/rt-component-runtime/extract_wheel.py --run results/rt-wheel-component-new --regression results/rt-wheel-time-regression-new --attempts results/rt-wheel-component-20261013-01 results/rt-wheel-component-20261013-02 results/rt-wheel-component-20261013-03
+```
+
+The first selected unit comes from WK's already-prepared image in place, using
+its existing extractor with one selected function. `--wheel-unit` then reuses
+that compressed selection; `--unit-tool` selects the existing project extractor
+used for the separate native source. No whole-image preparation/batch or
+canonical copy occurs.
