@@ -1,0 +1,144 @@
+kind,function,argument,metric,value,evidence
+scoped,_aggregate_choices,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_aggregate_choices,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_aggregate_choices,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_aggregate_choices,0,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_remove_hidden_choices,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_remove_hidden_choices,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_remove_hidden_choices,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,_remove_hidden_choices,0,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,acpi_parse_sbf,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,acpi_parse_sbf,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,acpi_parse_sbf,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,acpi_parse_sbf,0,checked_read_calls,1,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_gen_lookup,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_gen_lookup,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_gen_lookup,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_gen_lookup,0,checked_read_calls,5,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_lookup_elem,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_lookup_elem,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_lookup_elem,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_map_lookup_elem,0,checked_read_calls,1,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_of_map_gen_lookup,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_of_map_gen_lookup,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_of_map_gen_lookup,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,array_of_map_gen_lookup,0,checked_read_calls,4,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,auxiliary_match,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,auxiliary_match,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,auxiliary_match,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,auxiliary_match,0,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,bpf_map_struct_ops_info_fill,1,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,bpf_map_struct_ops_info_fill,1,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,bpf_map_struct_ops_info_fill,1,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,bpf_map_struct_ops_info_fill,1,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_is_busy,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_is_busy,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_is_busy,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_is_busy,0,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_match,2,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_match,2,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_match,2,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,eprobe_dyn_event_match,2,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,events_ht_sysfs_show,1,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,events_ht_sysfs_show,1,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,events_ht_sysfs_show,1,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,events_ht_sysfs_show,1,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,hybrid_format_is_visible,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,hybrid_format_is_visible,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,hybrid_format_is_visible,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,hybrid_format_is_visible,0,checked_read_calls,5,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,insn_array_lookup_elem,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,insn_array_lookup_elem,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,insn_array_lookup_elem,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,insn_array_lookup_elem,0,checked_read_calls,1,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,internal_container_klist_get,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,internal_container_klist_get,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,internal_container_klist_get,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,internal_container_klist_get,0,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,map_lsapic_id,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,map_lsapic_id,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,map_lsapic_id,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,map_lsapic_id,0,checked_read_calls,6,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_gen_lookup,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_gen_lookup,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_gen_lookup,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_gen_lookup,0,checked_read_calls,4,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_elem,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_elem,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_elem,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_elem,0,checked_read_calls,1,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_percpu_elem,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_percpu_elem,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_percpu_elem,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,percpu_array_map_lookup_percpu_elem,0,checked_read_calls,4,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,perf_reg_value,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,perf_reg_value,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,perf_reg_value,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,perf_reg_value,0,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,pnp_bus_match,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,pnp_bus_match,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,pnp_bus_match,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,pnp_bus_match,0,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,power_supply_match_device_by_name,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,power_supply_match_device_by_name,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,power_supply_match_device_by_name,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,power_supply_match_device_by_name,0,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,serio_bus_match,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,serio_bus_match,0,candidate_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,serio_bus_match,0,reader_proved,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,serio_bus_match,0,checked_read_calls,0,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,trace_uprobe_is_busy,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,trace_uprobe_is_busy,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,trace_uprobe_is_busy,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,trace_uprobe_is_busy,0,checked_read_calls,2,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,uprobe_multi_link_filter,0,baseline_container,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,uprobe_multi_link_filter,0,candidate_container,False,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,uprobe_multi_link_filter,0,reader_proved,True,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+scoped,uprobe_multi_link_filter,0,checked_read_calls,3,scoped.json; saved WK receipt in results/v-user-address-callers-20261013/raw.tar.gz
+source,events_ht_sysfs_show,1,closed_read,0,read-graph.csv
+source,hybrid_format_is_visible,0,closed_read,1,read-graph.csv
+source,hybrid_format_is_visible,1,closed_read,1,read-graph.csv
+source,acpi_parse_sbf,0,closed_read,1,read-graph.csv
+source,perf_reg_value,0,closed_read,1,read-graph.csv
+source,eprobe_dyn_event_is_busy,0,closed_read,1,read-graph.csv
+source,eprobe_dyn_event_match,4,closed_read,0,read-graph.csv
+source,uprobe_multi_link_filter,0,closed_read,1,read-graph.csv
+source,trace_uprobe_is_busy,0,closed_read,1,read-graph.csv
+source,array_map_lookup_elem,0,closed_read,0,read-graph.csv
+source,array_map_gen_lookup,0,closed_read,1,read-graph.csv
+source,percpu_array_map_lookup_elem,0,closed_read,0,read-graph.csv
+source,percpu_array_map_lookup_percpu_elem,0,closed_read,1,read-graph.csv
+source,percpu_array_map_gen_lookup,0,closed_read,1,read-graph.csv
+source,array_of_map_gen_lookup,0,closed_read,1,read-graph.csv
+source,insn_array_lookup_elem,0,closed_read,0,read-graph.csv
+source,bpf_map_struct_ops_info_fill,1,closed_read,1,read-graph.csv
+source,map_lsapic_id,0,closed_read,1,read-graph.csv
+source,_aggregate_choices,0,closed_read,1,read-graph.csv
+source,_remove_hidden_choices,0,closed_read,1,read-graph.csv
+source,pnp_bus_match,0,closed_read,0,read-graph.csv
+source,internal_container_klist_get,0,closed_read,0,read-graph.csv
+source,auxiliary_match,0,closed_read,0,read-graph.csv
+source,serio_bus_match,0,closed_read,0,read-graph.csv
+source,power_supply_match_device_by_name,0,closed_read,0,read-graph.csv
+summary,,,scoped_roots,24,summary.json
+summary,,,reader_roots,14,summary.json
+summary,,,reader_arguments,15,summary.json
+summary,,,retained_roots,10,summary.json
+summary,,,checked_read_calls,44,summary.json
+summary,,,paired_cases,2048,summary.json
+summary,,,differences,0,summary.json
+summary,,,distinct_results,1240,summary.json
+summary,,,processed,574,summary.json
+summary,,,globals,8,summary.json
+summary,,,baseline_processed,67,summary.json
+summary,,,baseline_failure,arg#0 requires BTF object offset 0,summary.json
+summary,,,original_admissions,pending WK,summary.json
+summary,,,full_image_run,False,summary.json
+host_control,matching,,retained_contracts,escape_parent;mixed;read_unknown;rotate;zero,controls-final/summary.json
+host_control,older,,retained_contracts,,controls-final/summary.json
+host_control,wrong-layout,,retained_contracts,mixed;read_unknown;zero,controls-final/summary.json
+source_control,native,,final_instructions_equal_executed,True,control-final-native.log
+source_control,source,,final_instructions_equal_executed,True,control-final-source.log
+source_control,default,,instructions_unchanged,True,default-control-final.log
+identity,L1,,sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,image read in place
+identity,native,,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image read in place

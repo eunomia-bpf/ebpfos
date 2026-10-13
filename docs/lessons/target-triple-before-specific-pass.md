@@ -31,3 +31,12 @@ Record module triple, data layout and pass order at each stage. Confirm the expe
 The October 12 [copy-count differential/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) repeats the opposite-ordering failure: selecting BPF before the x86 source instruction pass leaves REP unbound, and codegen rejects the original `{di}` output constraint. Keep the x86 source triple through instruction lowering, then select BPF for the type/backend stages. Both failed logs and corrected pass results remain compressed; the failed attempt executes no eBPF cases.
 
 The October 13 [buffer-forwarding check/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) prematurely retargeted its original REP control to BPF before the existing instruction pass's x86 direction-flag analysis. That host preparation reported one unmapped instruction; retaining the x86 source triple until lowering gives one lowered instruction and none unmapped. Compressed preparation notes and final lowering logs remain under `results/v-buffer-forward-20261013/`; no new operation or source instruction was introduced.
+
+The October 13 [container-reader repair/CSV](../../experiments/v-verifier/CONTAINER-READERS-20261013.md)
+repeats the native-triple trap in a host source diagnostic: contract descriptions
+changed but BPF-only read lowering reported zero loads. The corrected scoped
+24-root check selects BPF and drops unrelated image-level assembler labels;
+fourteen readers then contain 44 checked reads. The failed retarget attempt's
+x86 `ret` assembler diagnostic and both source-check stages are retained in
+`results/v-container-readers-20261013/raw.tar.gz`. Only the shared generic family
+ran in KVM; source checks are not admission claims.

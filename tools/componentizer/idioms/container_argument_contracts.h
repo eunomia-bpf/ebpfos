@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_source_record_arguments.h"
+#include "checked_pointer_reads.h"
 #include "../btf_object_layout.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
@@ -30,6 +31,13 @@ inline unsigned markContainerArguments(llvm::Module &module) {
       auto *source=scalarArgumentSource(argument);
       auto view=sourceEnclosingWriterView(argument,source);
       if(!view || view->memberOffset>INT32_MAX || view->record->getSizeInBits()/8>INT32_MAX)continue;
+      // A closed ordinary reader checks each load without claiming the
+      // enclosing allocation's native identity. Keep that existing ABI;
+      // writes, escaping addresses and unresolved calls still need the
+      // enclosing-object contract. Decide independently for each argument.
+      SmallVector<LoadInst *,8> reads;
+      if(readGraphSourceArgument(argument) &&
+          chainReads(argument,function,reads,true,true))continue;
       auto *pointer=debug.createPointerType(view->record,module.getDataLayout().getPointerSizeInBits(0));
       auto number=[&](uint64_t n) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(module.getContext()),n));};
       entries.push_back(MDNode::get(module.getContext(),{number(argument.getArgNo()),pointer,number(view->memberOffset)}));

@@ -20,6 +20,17 @@ void bad_offset(struct node *a) {struct owner *x=(void *)((char *)a-7);x->aggreg
 void dynamic_offset(struct node *a,word n) {struct owner *x=(void *)((char *)a-n);x->aggregate=1;}
 void standalone(struct node *a) {a->key=1;}
 void forward(struct owner *a,struct owner *b) {rotate(&a->member,&b->member);}
+__attribute__((noinline)) word read_parent(struct node *a,word *output) {
+ struct owner *x=(void *)((char *)a-8);word value=x->prefix+x->aggregate;
+ *output=value;return value+x->member.key;
+}
+word read_through_call(struct node *a,word *output) {return read_parent(a,output);}
+word forward_read(struct owner *a,word *output) {return read_parent(&a->member,output);}
+void mixed(struct node *a,struct node *b) {
+ struct zero_owner *x=(void *)a,*y=(void *)b;y->aggregate=x->aggregate;consume(y);
+}
+word read_unknown(struct node *a) {struct zero_owner *x=(void *)a;consume(x);return x->aggregate;}
+struct owner *escape_parent(struct node *a) {struct owner *x=(void *)((char *)a-8);return x;}
 '''
 IMAGE=r'''
 typedef unsigned long word;
@@ -44,17 +55,22 @@ def main():
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(obj.resolve()))
   bc=a.out/(name+'.bc');run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'source.bc','-o',bc],env)
   text=run(name+'-ir',['llvm-dis-18',bc,'-o','-'])
-  headers={n:next(l for l in text.splitlines() if l.startswith('define ') and '@'+n+'(' in l) for n in ('rotate','zero','bad_offset','dynamic_offset','standalone','covered')}
-  wanted={'matching':{'rotate','zero'},'older':set(),'wrong-layout':{'zero'}}[name]
+  original=('rotate','zero','bad_offset','dynamic_offset','standalone','covered')
+  readers=('read_parent','read_through_call','mixed','read_unknown','escape_parent')
+  headers={n:next(l for l in text.splitlines() if l.startswith('define ') and '@'+n+'(' in l) for n in original+readers}
+  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent'},'older':set(),'wrong-layout':{'zero','mixed','read_unknown'}}[name]
   for n,h in headers.items():assert ('"ebpfos.container.contract"' in h)==(n in wanted),(name,n,h)
+  if name!='older':
+   parameters=headers['mixed'].split('@mixed(',1)[1].split(')',1)[0].split(',')
+   assert 'ebpfos.container.contract' not in parameters[0] and 'ebpfos.container.contract' in parameters[1]
   assert ('!"arg:offset:8"' in text)==(name=='matching')
   assert ('!"arg:offset:0"' in text)==(name!='older')
   # This rule changes descriptions and call obligations, never source addresses.
-  run(name+'-instructions',['llvm-diff-18',a.out/'source.bc',bc])
+  run(name+'-instructions',['llvm-diff-18',a.out/'source.bc',bc,*original])
   if name=='matching':
    again=a.out/'twice.bc';run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',bc,'-o',again],env)
    run('repeat-instructions',['llvm-diff-18',bc,again])
-  states[name]=dict(contracts=sorted(wanted),source_instructions_preserved=True)
+  states[name]=dict(contracts=sorted(wanted),original_source_instructions_preserved=True)
  run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
  run('extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--out',a.out/'units'])
  import csv
@@ -65,6 +81,11 @@ def main():
  run('declaration',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/'declaration.bc'],env)
  declaration=run('declaration-ir',['llvm-dis-18',a.out/'declaration.bc','-o','-'])
  assert '!"arg:offset:8"' in declaration and '!ebpfos.container.arguments' in declaration
- summary=dict(extracted_declaration_contract=True,images=states,negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
+ reader=next(r for r in rows if r['function']=='forward_read')
+ run('reader-declaration',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'units'/(reader['id']+'.bc'),'-o',a.out/'reader-declaration.bc'],env)
+ declaration=run('reader-declaration-ir',['llvm-dis-18',a.out/'reader-declaration.bc','-o','-'])
+ header=next(l for l in declaration.splitlines() if l.startswith('declare ') and '@read_parent(' in l)
+ assert 'ebpfos.read.graph' in header and 'ebpfos.container.contract' not in header,header
+ summary=dict(extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0'],retained_obligations=['mixed:arg1','read_unknown','escape_parent'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

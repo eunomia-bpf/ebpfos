@@ -4,7 +4,8 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `0
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| [Source user-address callers](USER-ADDRESS-CALLERS-20261013.md) | Pending WK; 40 regression entry callers repaired, original bodies unchanged; 48 other losses remain | 2,048 separate-native pairs, zero differences; five capability controls pass |
+| [Checked container readers](CONTAINER-READERS-20261013.md) | Pending WK; 14 of 24 enclosing-object regression roots keep their reader ABI; ten retain obligations | 2,048 separate-native pairs, zero differences; baseline caller rejects |
+| [Source user-address callers](USER-ADDRESS-CALLERS-20261013.md) | Pending WK; 40 regression entry callers repaired, original bodies unchanged; 48 further losses classified | 2,048 separate-native pairs, zero differences; five capability controls pass |
 | [Selected record arguments](INDEXED-RECORD-ARGUMENTS-20261013.md) | Pending WK; allocator helper and caller change in the nine-function BusyBox group | 2,048 separate-native pairs, zero differences; baseline and short caller reject |
 | [Read-only object arguments](READ-ONLY-OBJECT-ARGUMENTS-20261013.md) | Pending WK; eight checked argument views change in the 141 scalar-failure cluster | 2,048 separate-native pairs, zero differences; twenty contract controls pass |
 | [Required output memory](REQUIRED-MEMORY-STORES-20261013.md) | Pending WK; 33 additional contracts across 31 failures, including 20 beyond the read rule | 2,048 separate-native pairs, zero differences; nullable/short callers reject |

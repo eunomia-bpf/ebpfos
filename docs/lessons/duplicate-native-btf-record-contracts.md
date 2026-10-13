@@ -25,3 +25,12 @@ Five host controls, forty unchanged-body caller checks and 2,048 separate-native
 pairs pass; whole-image recovery remains for WK. A reused REP control's frozen
 literal BTF ID rejected before execution; rebuilding the address-only family
 avoids relying on that other image's instruction binding.
+
+The [container-reader repair/CSV](../../experiments/v-verifier/CONTAINER-READERS-20261013.md)
+finds a second contract-selection trap in the same saved regression cohort:
+source container views selected nominal enclosing objects even when the complete
+argument graph already had the checked reader ABI. Fifteen views across fourteen
+of twenty-four roots now keep that sufficient ABI; ten roots retain their
+obligations. Reuse the existing complete read proof independently per argument;
+a mixed writer must not strengthen a reader's precondition. Eight globals verify
+and 2,048 separate-native pairs match; original recovery still needs WK.

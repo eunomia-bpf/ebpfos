@@ -1,6 +1,17 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_CONTAINER_READ
+struct rb_node;
+struct rb_root { struct rb_node *rb_node; };
+struct rb_root_cached { struct rb_root rb_root; struct rb_node *rb_leftmost; };
+__attribute__((noinline)) word read_cached_root(struct rb_root *root,word *output) {
+ struct rb_root_cached *cached=(void *)root;
+ word first=(word)cached->rb_root.rb_node,second=(word)cached->rb_leftmost;
+ *output=first+second;
+ return first^(second*257);
+}
+#endif
 __attribute__((noinline)) word read_link_with_output(struct list_head *head,word *output) {
  if(!head || !head->next) { *output=7; return 3; }
  *output=(head->next->prev==head) ^ (head->next->next==head);
@@ -31,7 +42,17 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
+#ifdef RECORD_CONTAINER_READ
+ word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
+ struct rb_root_cached cached;
+ cached.rb_root.rb_node=(struct rb_node *)((a&255)+1);
+ cached.rb_leftmost=(struct rb_node *)((b&255)+1);
+ word parent_output;
+ result^=read_cached_root(&cached.rb_root,&parent_output)^(parent_output*65537);
+ return result;
+#else
  return fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
+#endif
 }
 char control_license[] __attribute__((section("license")))="GPL";
 struct request { word argument[5], result; };
