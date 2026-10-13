@@ -174,3 +174,10 @@ code references and actual source callback values retain their separate
 materialization and closure obligations. This prevents a registry reader from
 creating a false native function-pointer initializer while retaining every
 publication dependency.
+
+For already-declared native entries, Linux addressability retention is removed
+only when the linked ELF has discarded `.discard.addressable`, every source
+body is available, and the local pointer marker has no runtime uses. The
+compiler removes the marker and its retention-list entries rather than emitting
+an unrelocatable code value. Actual callback initializers still defer imports;
+missing images, unread bodies and surviving sections preserve the obligation.

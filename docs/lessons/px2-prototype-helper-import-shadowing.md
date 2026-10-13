@@ -120,3 +120,10 @@ bytes and repairs lookup. The raw directory retains
 already passed, and no guest or git mutation began in the failed import.
 
 The October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats `PyInit_types` before its scoped controller imports: `types.so` shares the script directory. Renaming it to `native-types.so` fixes lookup. The compressed failure is retained in `results/p-native-scalar-effects-20261013/import-failure.log.gz`; no guest starts.
+
+The [discarded-addressability check/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+repeats this collision when its publication script shares the plugin directory.
+The import fails before staging; isolated Python imports succeed. Run this
+standard-library-only publication script with `python3 -I`. The compressed
+raw retains the failure and isolated-import control; compiler results are
+unchanged and no guest starts.

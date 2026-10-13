@@ -787,6 +787,12 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    std::set<std::string> nativeSources;
+    for(auto &mapping:list.sources)nativeSources.insert(mapping.first);
+    unsigned discardedAddressability=ebpfos::native_set::discardNativeAddressability(
+        module,std::getenv("EBPFOS_SOURCE_ELF"),nativeSources);
+    if(discardedAddressability)
+      outs()<<"{\"native_discarded_addressability\":"<<discardedAddressability<<"}\n";
     unsigned registerResults=ebpfos::native_set::bindUserReadResults(module,list);
     unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
@@ -939,7 +945,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         return PreservedAnalyses::none();
       }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
-      return PreservedAnalyses::all();
+      return discardedAddressability ? PreservedAnalyses::none() : PreservedAnalyses::all();
     }
     ebpfos::native_set::NativeMemoryEffects nativeEffects(imagePath);
     if(!module.getNamedMetadata("llvm.dbg.cu"))

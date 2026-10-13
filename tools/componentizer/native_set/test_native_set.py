@@ -719,6 +719,8 @@ def main():
         run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'native.o'),
                'EBPFOS_NATIVE_SET': str(work / 'set.def')}
+        from test_discarded_addressability import controls as addressability_controls
+        addressability_controls(work, plugin, env)
         result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
                      '-o', work / 'imported.bc', env=env)
         assert '"native_bodies":4' in result.stdout, result.stdout

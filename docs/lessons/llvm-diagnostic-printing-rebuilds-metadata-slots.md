@@ -79,3 +79,10 @@ sources and partial/full outputs remain in `results/u-cpu-producer-writers-20261
 
 
 The [registry reference check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) initially compares whole-function printouts around registry generation and both arms return 1: the pass adds unresolved-call diagnostics and named metadata changes printed slot numbers. The completed query instead checks the same instruction objects, operand values, function/call attributes and LLVM verification on five bodies. Native initializer counts change, while those executable properties remain identical. The failed printout check is not an instruction regression; raw attempts remain under `results/sc-registry-references-20261013/`.
+
+The [addressability controls/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+initially expect a printed call with no metadata, but the existing native-set
+pass attaches its checked entry description. The corrected diagnostic ignores
+only that metadata attachment; the separate C++ cleanup control checks actual
+instruction and operand identities. The initial failure is retained in
+`results/sc-discard-addressability-20261013/`.

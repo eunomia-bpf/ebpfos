@@ -1,0 +1,18 @@
+kind,name,before,after,scope
+control,baseline positive,1,0,"host test exit; old importer defers, new imports"
+control,native-set suite,,98,passing optimized host groups including 3 static-call integration groups; no admission or execution
+control,new import/refusal controls,,15,passing host groups; 2 positive object emissions
+control,lazy then complete source,0,1,marker removals; instruction/operand identities unchanged
+source,__const_udelay,1,0,candidate markers; cleanup refuses lazy canonical module
+source,ktime_get_with_offset,1,0,candidate markers; cleanup refuses lazy canonical module
+source,ktime_get,1,0,candidate markers; cleanup refuses lazy canonical module
+source,ktime_get_ts64,1,0,candidate markers; cleanup refuses lazy canonical module
+source,ktime_get_real_ts64,1,0,candidate markers; cleanup refuses lazy canonical module
+wk,compiled,18430,18435,completed WK 084455 versus 140427; mixed compiler changes
+wk,own-body admitted,3185,3231,"completed WK; mixed changes, no per-rule attribution"
+wk,closure-complete,2924,2987,"completed WK; mixed changes, no per-rule attribution"
+wk feedback,__irq_msi_compose_msg,not_checked,not_checked,libbpf: failed to find BTF for extern 'native_apic_mem_eoi': -2
+wk feedback,irq_affinity_setup,not_checked,admitted,body admitted; closure still incomplete
+wk feedback,x86_vector_select,not_checked,not_checked,libbpf: failed to find BTF for extern 'x86_fwspec_is_ioapic' [19] section: -2
+wk feedback,i8042_wait_write,closure-complete,dependency not compiled,loss names __const_udelay; independent callee compilation stops at SC unresolved indirect targets
+host import,publication stdlib lookup,1,0,types.so shadows standard module; isolated import succeeds; failing import makes no git mutation

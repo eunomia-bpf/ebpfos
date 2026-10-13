@@ -152,3 +152,9 @@ passes. `results/sc-callback-results-20261013/csv-newline-publication-refusal.lo
 retains the refusal. This changes publication formatting, not compiler results.
 
 P's October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats the default CSV terminator: all 74 CRLF records fail the private-index whitespace check. Explicit LF endings preserve every parsed record. `results/p-native-scalar-effects-20261013/csv-initial.gz` and `csv-whitespace-failure.log.gz` retain the original extract and reproduced diagnostic; no measurement changes.
+
+The [discarded-addressability extract/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+again uses default CRLF. The private commit index rejects all 18 lines before
+commit or shared-index installation. LF normalization preserves every parsed
+field; the compressed raw retains the original CSV, diagnostic and equality
+check. Compiler controls and saved WK counts remain unchanged.

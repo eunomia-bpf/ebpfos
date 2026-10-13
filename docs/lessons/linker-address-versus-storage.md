@@ -94,3 +94,17 @@ address. Raw: `results/sc-native-delay-identities-20261012/` (compressed).
 ## Registry dependency references, 2026-10-13
 
 SC's [registry check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) finds source-function pointers used solely as reader references in compiler binding tables. These references falsely postpone five already-declared delay/clock boundaries. Identity/prototype dependencies remove ten such initializer globals without changing instructions, operands or call attributes; all callable target code references remain. The surviving Linux addressability markers still postpone the imports. Source dependency identity is not a runtime code address, and this repair claims no closed target set or admission. Raw: `results/sc-registry-references-20261013/`.
+
+## Discarded addressability recurrence, 2026-10-13
+
+The [addressability check/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+finds one Linux `.discard.addressable` marker in each of the five leading
+delay/clock bodies. Such retention has no storage in the linked executable.
+The native-set pass checks executable ELF sections and complete source uses
+before deleting local retention-only markers; missing symbols alone are not
+evidence of discarded storage. Fifteen import/refusal controls and a lazy-body
+control preserve real loads, stores, escapes and callback initializers. Two
+positive objects retain actual native FUNC BTF and direct call relocations.
+The canonical query reads five bodies only and removes nothing from its lazy
+module. Full-run admission remains WK's measurement. Raw:
+`results/sc-discard-addressability-20261013/` (compressed).
