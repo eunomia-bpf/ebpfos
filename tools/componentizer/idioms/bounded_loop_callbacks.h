@@ -114,6 +114,15 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
             variable->getArg() <= source.arg_size())
           sourceVariables[variable->getArg() - 1] = variable;
       }
+    // Physical ABI formals can be retained without a debug intrinsic. Reuse
+    // those descriptions before synthesizing a second variable for the same
+    // argument; both would otherwise remain attached to the source scope.
+    if (old) for (DINode *node : old->getRetainedNodes())
+      if (auto *variable = dyn_cast<DILocalVariable>(node))
+        if (variable->getScope() == old && variable->getArg() &&
+            variable->getArg() <= source.arg_size() &&
+            !sourceVariables[variable->getArg() - 1])
+          sourceVariables[variable->getArg() - 1] = variable;
     SmallVector<Type *, 8> parameters;
     for (Argument &argument : source.args()) parameters.push_back(argument.getType());
     parameters.push_back(PointerType::getUnqual(context));

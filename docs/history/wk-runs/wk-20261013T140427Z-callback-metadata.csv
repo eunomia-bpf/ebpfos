@@ -1,0 +1,8 @@
+after_formals,after_rc,before_formals,before_rc,btf_sections_present,executable_ir_equal,function,scope
+3,0,5,-11,True,True,bpf_mprog_pos_after,host compiler only; no KVM
+3,0,5,-11,True,True,bpf_mprog_pos_before,host compiler only; no KVM
+4,0,6,-11,True,True,copy_map_value,host compiler only; no KVM
+4,0,5,-11,True,True,swiotlb_init_io_tlb_pool,host compiler only; no KVM
+4,0,8,-11,True,True,tnum_sbin,host compiler only; no KVM
+2,0,3,-11,True,True,vgacon_adjust_height,host compiler only; no KVM
+3,0,4,-11,True,True,vgacon_do_font_op,host compiler only; no KVM

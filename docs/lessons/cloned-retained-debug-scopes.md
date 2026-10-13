@@ -45,6 +45,21 @@ admission. The producer and causal commit remain unisolated. Preserve the full
 failed diagnostics and route emitter triage to WK; no debug stripping or retry
 counts as compilation, and the active batch stays fixed.
 
+The [seven-body callback repair/CSV](../history/wk-runs/wk-20261013T140427Z-callback-metadata.md)
+locates this recurrence in callback-wrapper parameter selection. Saved stage
+outputs already retain physical ABI formals without debug intrinsics; the
+callback pass ignores those and synthesizes duplicate descriptions in the same
+source scope. Reuse the retained formal when the intrinsic lookup is empty,
+keeping its type and annotations. Seven paired host controls change codegen
+from −11 to zero, retain BTF/BTF.ext and preserve executable IR. Their frozen
+19-file project include graphs differ only in the parameter-selection patch.
+This identifies the U callback producer, not the first causal regression commit
+or recovered admission. The active batch remains fixed; KVM is pending.
+The failed control setup also shows that pass JSON reports on stdout cannot
+share the bitcode stream: keep stage output files separate. Follow the actual
+function's `!dbg` scope rather than assume its BTF debug name is unencoded.
+Both failed readbacks remain beside the successful controls, with no guest.
+
 ## What happened
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
