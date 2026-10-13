@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+proto-xas-conflict-20261013-preflight/extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=xas_find_conflict"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/tmp/xas-conflict-heugx5an/source.bc""], ""rc"": 0}"
+proto-xas-conflict-20261013-preflight/extraction.log.gz,1,json_log_field,rc,0
+proto-xas-conflict-20261013-preflight/extraction.log.gz,1,field,func,"xas_find_conflict"","
+proto-xas-conflict-20261013-preflight:artifact-counts,0,json,regular_files,3
+proto-xas-conflict-20261013-preflight:artifact-counts,0,json,member_bytes,10932557
+proto-xas-conflict-20261013-preflight:artifact-counts,0,json,extensions..gz,3
