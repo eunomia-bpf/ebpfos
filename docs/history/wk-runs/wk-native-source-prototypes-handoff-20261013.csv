@@ -1,0 +1,104 @@
+scope,metric,value,unit,evidence
+next image,image sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,sha256,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+next image,ELF sha256,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95,sha256,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+next image,native set sha256,639e602d1dcd27b2ec80e863797ef6838232b79b44c888faa8cf4f94861dc44c,sha256,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+next image,libbpf sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,sha256,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,registered,120,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,ELF_set_bytes,968,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,declared,183,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,preparation_failures,63,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,active_imports,32,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,old_queued_imports,117,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,new_versus_active,88,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,new_WK_KVM_loads,0,observations,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+host handoff,configuration changes,0,settings,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+P saved KVM boot,wall time,7.53597900737077,seconds,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+P saved KVM boot,initcall result,0,rc,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__SCT__apic_call_send_IPI,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__arch_hweight32,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__arch_hweight64,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__d_lookup_rcu_op_compare,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__fls,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__inb,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__inl,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__inw,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__irq_disable,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__irq_domain_activate_irq,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__loadsegment_fs,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__mwait,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__mwaitx,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__native_read_cr3,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__ns_ref_active_get,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__ns_ref_active_put,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__outb,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__outl,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__outw,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__rdgsbase_inactive,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__sti_mwait,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__wrgsbase_inactive,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,__wrmsrq,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,_prb_commit,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_add,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_cmpxchg,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_dec,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_fetch_add,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_inc,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_sub,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,arch_atomic_xchg,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,clear_bhb_loop,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,clockevents_exchange_device,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,clockevents_shutdown,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,cpuidle_play_dead,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,csum_fold,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,current_save_fsgs,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,event_sched_out,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,fls,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,fls64,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,folio_mark_dirty,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,fwnode_get_next_child_node,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,hlt_play_dead,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,irq_chip_compose_msi_msg,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,kernel_fpu_begin_mask,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,kernel_fpu_end,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,ktime_get_real_ts64_mg,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,mwait_idle,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_cpuid,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_halt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_io_delay,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_load_gdt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_load_gs_index,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_load_idt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_load_tr_desc,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_local_irq_restore,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_local_irq_save,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_read_cr0,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_read_cr2,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_read_pmc,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_safe_halt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_store_gdt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_write_cr0,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_write_cr2,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_write_cr3,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,native_write_msr_safe,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,nop_func,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,play_dead_common,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,rdpkru,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,rdtsc,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,rdtsc_ordered,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,serialize,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,special_mapping_close,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,special_mapping_fault,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,special_mapping_mremap,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,store_idt,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,trace_init_iter,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,variable__ffs,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,variable_ffs,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,wbinvd,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,wbnoinvd,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,write_ibpb,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,wrpkru,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,x86_fsbase_read_cpu,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,x86_fsbase_write_cpu,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,x86_gsbase_read_cpu_inactive,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,x86_gsbase_write_cpu_inactive,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
+new imports versus active,x86_idle_clear_cpu_buffers,1,function,results/wk-20261013T025513Z/native-source-prototypes-handoff-readback.json.gz
