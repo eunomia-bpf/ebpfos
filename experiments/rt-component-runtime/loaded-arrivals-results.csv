@@ -1,0 +1,5 @@
+run,mode,arrivals,control_rc,workload_rc,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,effect_partial_rollbacks,effect_removed_ledgers,effect_inverse_refusals,effect_failures,migration_cancelled_copies,migration_reverse_refusals,migration_stale_commands,migration_publications,migration_failures,arrival_accepted,arrival_completed,arrival_occupied_refusals,arrival_stale_entries,arrival_stale_completions,arrival_deferred,arrival_closed_entry_refusals,arrival_parked,arrival_failures,rows_cases,rows_policy,rows_inflight,rows_effects,rows_migrations,rows_arrivals
+rt-loaded-arrivals-20261013-01,native,1,0,0,9,8,304,9,7,7,16,9,0,8,9,1,0,8,4,32,8,0,144,144,432,142,284,8,8,16,0,152,57,24,42,36,784
+rt-loaded-arrivals-20261013-01,compiled,1,0,0,9,8,304,9,7,7,16,9,0,8,9,1,0,8,4,32,8,0,144,144,432,142,284,8,8,16,0,152,57,24,42,36,784
+rt-loaded-arrival-regression-20261013-01,native,0,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0,8,4,32,8,0,,,,,,,,,,136,57,24,42,36,
+rt-loaded-arrival-regression-20261013-01,compiled,0,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0,8,4,32,8,0,,,,,,,,,,136,57,24,42,36,

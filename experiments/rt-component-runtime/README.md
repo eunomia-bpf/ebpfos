@@ -542,3 +542,18 @@ and the measured replaceable share remain unchanged.
 python3 experiments/rt-component-runtime/run_load.py --vm --out results/rt-vm-loaded-NEW
 python3 experiments/rt-component-runtime/extract_vm_loaded.py
 ```
+
+[Accepted inputs across independent loading](loaded-arrivals-analysis.md) joins
+the existing compiled arrival protocol to independently loaded allocator
+layouts. Complete scalar inputs survive loading, old-call drain, cancelled
+copying and partial publication rollback. Separate native/eBPF KVM matches
+144 accepted/completed operations and 304 source calls; stale dispatch and
+completion commands preserve reused records. The old descriptor retires with
+a new accepted segment pending. The preceding layout mode passes again.
+Live BusyBox entry binding and the replaceable share remain unchanged.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --layout --arrivals --out results/rt-loaded-arrivals-NEW
+python3 experiments/rt-component-runtime/run_load.py --layout --out results/rt-loaded-arrival-regression-NEW
+python3 experiments/rt-component-runtime/extract_loaded_arrivals.py --run results/rt-loaded-arrivals-NEW --regression results/rt-loaded-arrival-regression-NEW
+```

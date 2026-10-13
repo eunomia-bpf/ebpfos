@@ -277,3 +277,14 @@ all 1,216 owned bytes intact. The next compatible graph shares the same typed
 map; source calls access it directly and old-reference retirement preserves the
 new exports. This remains one private object under BusyBox workload, with live
 kernel entries and complete caller/context closure still open.
+
+[Accepted inputs across independently loaded layouts/CSVs](../experiments/rt-component-runtime/loaded-arrivals-analysis.md)
+now exercise `compiled/arrival.c` with the actual load/reference/migration
+manager. Stable scalar operation records survive loading, closed entry,
+cancelled copying and publication rollback. Saved acceptance claims the exact
+input and its bound execution segment under one writer; saved claimant permits
+completion once. Separate native/eBPF KVM matches 144 accepted operations and
+304 original allocator calls, including deferred acceptance during copying,
+stale-command refusal after record reuse and retirement with a new accepted
+entry pending. The preceding layout mode passes. This extends private component
+execution; source continuations and live caller/context integration remain open.

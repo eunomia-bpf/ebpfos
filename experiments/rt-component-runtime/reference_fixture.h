@@ -4,6 +4,9 @@
 #include "load_fixture.h"
 #include "../../runtime/compiled/program.h"
 #include "reference_call.h"
+#ifdef RT_REFERENCE_ARRIVALS
+#include "../../runtime/compiled/arrival.h"
+#endif
 #ifdef RT_REFERENCE_EFFECTS
 #include "../../runtime/compiled/program_effects.h"
 #endif
@@ -27,6 +30,9 @@ struct rt_reference_data {
  struct ebpfos_entry_binding binding;
 #endif
  struct ebpfos_execution_slot slots[2];
+#ifdef RT_REFERENCE_ARRIVALS
+ struct ebpfos_arrival_record arrivals[2];
+#endif
  struct ebpfos_drain_scan scan;
  struct ebpfos_link_scan selection;
  struct ebpfos_link_contract contract;
@@ -35,7 +41,8 @@ struct rt_reference_data {
 enum rt_reference_operation { RT_REF_LOAD,RT_REF_SELECT,RT_REF_CLOSE,RT_REF_SCAN,RT_REF_PUBLISH,
  RT_REF_RELEASE,RT_REF_BEGIN,RT_REF_CHANGE,RT_REF_REOPEN,RT_REF_INITIALIZE,RT_REF_REMOVE,
  RT_REF_LEDGER_PREPARE,RT_REF_LEDGER_DAMAGE,RT_REF_LEDGER_REPAIR,RT_REF_LEDGER_REMOVE,
- RT_REF_REGISTRY_DAMAGE,RT_REF_MIG_COPY,RT_REF_MIG_ABORT,RT_REF_MIG_PUBLISH,RT_REF_MIG_PREFIX };
+ RT_REF_REGISTRY_DAMAGE,RT_REF_MIG_COPY,RT_REF_MIG_ABORT,RT_REF_MIG_PUBLISH,RT_REF_MIG_PREFIX,
+ RT_REF_ARRIVAL_ACCEPT,RT_REF_ARRIVAL_BEGIN,RT_REF_ARRIVAL_COMPLETE };
 struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected; };
 extern struct rt_reference_data rt_reference_data;
 int rt_reference_manager(const struct rt_reference_request *);

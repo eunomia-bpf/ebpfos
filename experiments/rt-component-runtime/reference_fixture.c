@@ -90,6 +90,17 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
 #endif
  case RT_REF_BEGIN:result=ebpfos_execution_begin_bound(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_REF_CHANGE:result=ebpfos_execution_change(rt_reference_inventory(data),&data->slots[index],request->expected,request->from,request->to);break;
+#ifdef RT_REFERENCE_ARRIVALS
+ case RT_REF_ARRIVAL_ACCEPT:{
+  struct ebpfos_arrival_arguments arguments={request->from,request->to};
+  result=ebpfos_arrival_accept(rt_reference_inventory(data),&data->arrivals[index],request->expected,&arguments);break;
+ }
+ case RT_REF_ARRIVAL_BEGIN:{
+  struct ebpfos_arrival_entry entry={request->expected,EBPFOS_TASK_SEGMENT};
+  result=ebpfos_arrival_begin_bound(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),&data->arrivals[index],&entry);break;
+ }
+ case RT_REF_ARRIVAL_COMPLETE:result=ebpfos_arrival_complete(rt_reference_inventory(data),&data->arrivals[index],request->expected);break;
+#endif
  default:return -22;
  }
  data->result=result;return 0;
