@@ -16,6 +16,10 @@ struct OwnerOwner {
 #ifdef RT_OWNER_EFFECTS
  unsigned effect_rollbacks=0;std::ofstream effects{"/output/owner-effects.csv"};
 #endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+ unsigned inverse_refusals=0,inverse_reentries=0,inverse_reopens=0;long long inverse_refuse_ns=0;
+ std::ofstream inverses{"/output/owner-effect-removal.csv"},inverse_times{"/output/owner-effect-removal-timings.csv"};
+#endif
  OwnerOwner(bool mode,std::atomic<unsigned> *errors):compiled(mode),failures(errors){
   states<<"trial,event,current,generation,binding,closed,handle0,state0,handle1,state1,holder0,holder1,complete_control_state\n";programs<<"trial,variant,handle,fd,program_id,slots,jit_bytes,functions,state_map_id\n";timings<<"trial,prepare_ns,publish_ns,retire_ns\n";markers<<"event,variant,before,after,operation,index,result\n";children<<"trial,event,owner_version,child_version,holder,ticket,complete_control_state\n";
 #ifdef RT_OWNER_ABORT
@@ -26,6 +30,10 @@ struct OwnerOwner {
 #endif
 #ifdef RT_OWNER_EFFECTS
   effects<<"trial,event,result,binding,closed,handle0,reference_state0,ledger_owner0,ledger_state0,applied0,handle1,reference_state1,ledger_owner1,ledger_state1,applied1,cell0_owner,cell0_target,cell0_inc,cell1_owner,cell1_target,cell1_inc,complete_effect_storage\n";
+#endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+  inverses<<"trial,event,result,current,binding,closed,generation,handle0,state0,ledger_state0,applied0,handle1,state1,ledger_state1,applied1,holder0,holder1,complete_control_state\n";
+  inverse_times<<"trial,refused_inverse_ns,reopen_ns\n";
 #endif
   for(unsigned v=1;v<=2;++v){std::ifstream f("/owner-contract"+std::to_string(v)+".bin",std::ios::binary);f.read((char *)&contracts[v-1],sizeof(contracts[0]));if(!f)std::exit(33);}
   if(compiled){outer=bpf_object__open_file("/runtime-owner.o",nullptr);if(libbpf_get_error(outer))std::exit(33);auto *program=bpf_object__find_program_by_name(outer,"rt_runtime_manager");if(!program)std::exit(33);
@@ -109,6 +117,37 @@ struct OwnerOwner {
   expect(invoke(RT_RUNTIME_SCAN,0,binding.code_version),0,"fresh drain after registration rollback");
  }
 #endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+ void inverse_record(unsigned trial,const char *event,long long result){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;
+  inverses<<trial<<','<<event<<','<<result<<','<<current+1<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.inventory.generation;
+  for(auto &ref:data.references)inverses<<','<<ref.handle<<','<<ref.state<<','<<ref.ledger.state<<','<<ref.ledger.applied;
+  inverses<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";
+  for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)inverses<<digits[bytes[i]>>4]<<digits[bytes[i]&15];inverses<<'\n';inverses.flush();
+ }
+ void refuse_inverse(unsigned trial,const std::function<void(const char *,long long)> &observation={}){
+  read();auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh drain before owner inverse refusal");
+  auto saved=data.references[current].ledger.records[1].after.target;
+  // Invalid cold journal input: executable routes themselves are unchanged.
+  data.references[current].ledger.records[1].after.target^=1;write();auto before=data;
+  inverse_record(trial,"before_inverse_refusal",0);if(observation)observation("before_inverse_refusal",0);
+  auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_REMOVE,current,old),-ESTALE,"second invalid inverse refuses before clearing either owner route");
+  inverse_refuse_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++inverse_refusals;++refusals;
+  before.inventory.generation+=2;*failures+=memcmp(&before,&data,offsetof(struct rt_runtime_owner,description))!=0;
+  bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[current].fd,&info,&size))std::exit(33);
+  inverse_record(trial,"inverse_refused_routes_and_descriptor_retained",-ESTALE);if(observation)observation("inverse_refused_routes_and_descriptor_retained",-ESTALE);
+  data.references[current].ledger.records[1].after.target=saved;write();inverse_record(trial,"inverse_repaired_closed",0);if(observation)observation("inverse_repaired_closed",0);
+ }
+ void recover_inverse(unsigned trial,const std::function<long long(unsigned)> &reentry,const std::function<void(const char *,long long)> &observation){
+  refuse_inverse(trial,observation);auto old=data.references[current].handle;auto started=std::chrono::steady_clock::now();
+  expect(invoke(RT_RUNTIME_REOPEN,0,old),0,"resume unchanged old owner after repairing refused inverse");++inverse_reopens;
+  auto reopened_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();inverse_record(trial,"old_owner_reopened",0);observation("old_owner_reopened",0);
+  expect(invoke(RT_RUNTIME_REOPEN,0,old),-EALREADY,"duplicate inverse recovery cannot reopen twice");++refusals;inverse_record(trial,"duplicate_reopen_refused",-EALREADY);observation("duplicate_reopen_refused",-EALREADY);
+  for(unsigned route=0;route<2;++route){auto execution=enter(route);expect(reentry(route),-EBUSY,"actual resumed owner refuses overwriting its retained child program");leave(route,execution);++inverse_reentries;++refusals;
+   auto event=route?"old_route_1_executed":"old_route_0_executed";inverse_record(trial,event,-EBUSY);observation(event,-EBUSY);}
+  expect(invoke(RT_RUNTIME_GATE),0,"close resumed owner before normal replacement");inverse_record(trial,"old_owner_reclosed",0);observation("old_owner_reclosed",0);
+  inverse_times<<trial<<','<<inverse_refuse_ns<<','<<reopened_ns<<'\n';inverse_times.flush();
+ }
+#endif
  void close_held(unsigned trial,unsigned next){auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_GATE),0,"close owner-code admission");expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"active owner code blocks drain");expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"active owner code blocks publication");expect(invoke(RT_RUNTIME_RELEASE,current,old),-EBUSY,"active owner code blocks retirement");expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"closed owner code refuses new entry");refusals+=4;++held;observe(trial,"held_owner_code_refuses");}
  void publish(unsigned trial,unsigned next,long long prepared_ns){auto old=data.references[current].handle;unsigned retiring=current;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"returned owner code drains");expect(invoke(RT_RUNTIME_CHANGE,1,~0ULL,EBPFOS_SAVED_RETURN,EBPFOS_EXECUTING),-ESTALE,"stale owner-code completion refuses");expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"expired owner-code zero scan refuses");refusals+=2;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"refresh owner-code drain");
 #ifdef RT_OWNER_EFFECTS
@@ -122,7 +161,11 @@ struct OwnerOwner {
 #endif
   observe(trial,"old_owner_code_closed");timings<<trial<<','<<prepared_ns<<','<<publish_ns<<','<<retire_ns<<'\n';timings.flush();
  }
- void finish(){expect(invoke(RT_RUNTIME_GATE),0,"close final owner code");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final owner-code drain");expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"remove final owner-code reference");++closes;observe(8,"all_owner_code_closed");std::ofstream("/output/owner-handover-verdict.csv")<<"loads,closes,publications,held_calls,refusals,frames,failures\n"<<loads<<','<<closes<<','<<publications<<','<<held<<','<<refusals<<','<<frames<<','<<*failures<<'\n';
+ void finish(){expect(invoke(RT_RUNTIME_GATE),0,"close final owner code");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final owner-code drain");
+#ifdef RT_OWNER_EFFECT_REMOVAL
+  refuse_inverse(8);expect(invoke(RT_RUNTIME_SCAN,0,last),0,"fresh drain for final current inverse retry");inverse_times<<8<<','<<inverse_refuse_ns<<",0\n";inverse_times.flush();
+#endif
+  expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"remove final owner-code reference");++closes;observe(8,"all_owner_code_closed");std::ofstream("/output/owner-handover-verdict.csv")<<"loads,closes,publications,held_calls,refusals,frames,failures\n"<<loads<<','<<closes<<','<<publications<<','<<held<<','<<refusals<<','<<frames<<','<<*failures<<'\n';
 #ifdef RT_OWNER_ABORT
   std::ofstream("/output/owner-abort-verdict.csv")<<"aborted_candidates,old_owner_reentries,failures\n"<<aborted<<','<<reentries<<','<<*failures<<'\n';
 #endif
@@ -132,6 +175,10 @@ struct OwnerOwner {
 #ifdef RT_OWNER_EFFECTS
   struct ebpfos_effect_registry empty={};*failures+=memcmp(&empty,&data.registry,sizeof(empty))!=0;
   std::ofstream("/output/owner-effect-verdict.csv")<<"partial_rollbacks,publications,closes,failures\n"<<effect_rollbacks<<','<<publications<<','<<closes<<','<<*failures<<'\n';
+#endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+  inverse_record(8,"repaired_current_removal_completed",0);
+  std::ofstream("/output/owner-effect-removal-verdict.csv")<<"inverse_refusals,reopened_versions,reentries,closes,publications,failures\n"<<inverse_refusals<<','<<inverse_reopens<<','<<inverse_reentries<<','<<closes<<','<<publications<<','<<*failures<<'\n';
 #endif
   bpf_object__close(objects[current]);objects[current]=nullptr;if(outer)bpf_object__close(outer);}
 };

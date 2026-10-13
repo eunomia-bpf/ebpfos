@@ -1,0 +1,13 @@
+run,mode,function,task,calls
+rt-owner-effect-removal-20261013-01,native,vm_stat_account,busybox,27958
+rt-owner-effect-removal-20261013-01,native,vm_stat_account,control,172
+rt-owner-effect-removal-20261013-01,native,vm_stat_account,workload,10
+rt-owner-effect-removal-20261013-01,compiled,vm_stat_account,busybox,31318
+rt-owner-effect-removal-20261013-01,compiled,vm_stat_account,control,181
+rt-owner-effect-removal-20261013-01,compiled,vm_stat_account,workload,10
+rt-owner-effect-removal-regression-20261013-01,native,vm_stat_account,busybox,31278
+rt-owner-effect-removal-regression-20261013-01,native,vm_stat_account,control,171
+rt-owner-effect-removal-regression-20261013-01,native,vm_stat_account,workload,10
+rt-owner-effect-removal-regression-20261013-01,compiled,vm_stat_account,busybox,29078
+rt-owner-effect-removal-regression-20261013-01,compiled,vm_stat_account,control,179
+rt-owner-effect-removal-regression-20261013-01,compiled,vm_stat_account,workload,10

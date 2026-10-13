@@ -1319,3 +1319,43 @@ Both raw roots retain compressed output and work archives. The component still
 uses private state under a BusyBox workload; live BusyBox replacement remains
 unverified. This step changes no owned layout during execution, discovers no
 additional Linux callers or producers, and adds no original function admission.
+
+## Refused owner inverses and old-version re-entry, 2026-10-13
+
+[Analysis and 22 CSVs](owner-effect-removal-analysis.md) exercise the existing
+compiled owner removal policy with an invalid second inverse record. All nine
+refusals preserve both routes, the published reference and its live descriptor.
+The first eight restore the exact journal word changed by the test, reopen the
+unchanged old implementation, and execute it through both entry routes while
+the child's pending ticket and complete source state remain intact. The final
+refusal is followed by a successful current-version removal retry. This is
+fault-input restoration, not a general journal reconstruction mechanism.
+
+Both builds and all four KVM guests pass. All 156 comparisons pass, including
+31 complete unchanged source/child histories, a fresh preceding-ledger
+regression and fourteen unchanged executable-section comparisons. The source
+still completes 153 inputs through 354 original Linux calls. The owner records
+266 whole-call markers, with nine loads/closes/publications, eight held calls,
+nine inverse refusals and sixteen successful route resumptions; the child load
+attempts return the expected occupied error without modifying its reference.
+The C runtime and all emitted programs remain unchanged. Refusal, reopen and
+publication medians in the compiled guest are 9.680, 10.210 and 7.570 us,
+including transport and state observation. No isolated instruction-cost claim
+follows. Live BusyBox-path replacement remains unverified.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py \
+  --out results/rt-owner-effect-removal-20261013-01 --owner-effect-removal \
+  --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+python3 experiments/rt-component-runtime/run_load.py \
+  --out results/rt-owner-effect-removal-regression-20261013-01 --owner-effects \
+  --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+python3 experiments/rt-component-runtime/extract_owner_effect_removal.py \
+  --run results/rt-owner-effect-removal-20261013-01 \
+  --regression results/rt-owner-effect-removal-regression-20261013-01
+```
+
+Both new raw roots retain compressed output and work archives. The invalid
+inverse is a diagnostic cold journal input; no executable binding or source
+object is corrupted. This step adds no product algorithm, gate, KOperation,
+kernel change, original admission or live BusyBox replacement.

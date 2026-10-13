@@ -9,6 +9,9 @@ std::ofstream owner_abort_children("/output/owner-abort-child.csv");owner_abort_
 #ifdef RT_OWNER_LOAD_FAILURE
 std::ofstream owner_load_failure_children("/output/owner-load-failure-child.csv");owner_load_failure_children<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";
 #endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+std::ofstream owner_inverse_children("/output/owner-effect-removal-child.csv");owner_inverse_children<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";
+#endif
 auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,int fd,Blob memory,struct rt_runtime_owner *oracle,int (*native)(rt_runtime_request *),volatile struct rt_owner_reply_hold *native_hold
 #ifdef RT_OWNER_HANDOVER
  ,long long owner_prepared_ns=0
@@ -91,6 +94,11 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
   auto before=snapshot();parking_owner.code_owner->child(trial,"old_owner_returned",before);
 #if defined(RT_OWNER_ABORT) && !defined(RT_OWNER_LOAD_FAILURE)
   auto retry_start=std::chrono::steady_clock::now();parking_owner.code_owner->prepare(trial,parking_owner.code_owner->current^1);owner_prepared_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retry_start).count();
+#endif
+#ifdef RT_OWNER_EFFECT_REMOVAL
+  parking_owner.code_owner->recover_inverse(trial,[&](unsigned route){rt_runtime_request query={};query.operation=RT_RUNTIME_LOAD;query.index=parking_owner.current;
+   auto result=command(query,false);parking_owner.code_owner->marker(route?"inverse_reentry_1":"inverse_reentry_0",query,outer_version);return result;
+  },[&](const char *event,long long result){auto after=snapshot();failures+=memcmp(&before,&after,offsetof(struct rt_runtime_owner,description))!=0;record(event,result,&owner_inverse_children);});
 #endif
   parking_owner.code_owner->publish(trial,parking_owner.code_owner->current^1,owner_prepared_ns);
   parking_owner.rebind_owner();auto after=snapshot();failures+=after.slots[1].incarnation!=ticket || after.slots[1].record.holders!=EBPFOS_PENDING_ENTRY;
