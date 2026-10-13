@@ -1,0 +1,16 @@
+scope,metric,value,unit,raw_source
+host controls,first suite tests,28,tests,results/wk-20261013T081005Z/hub-scope-refresh/controls.first.log.gz
+host controls,first suite failures,1,tests,results/wk-20261013T081005Z/hub-scope-refresh/controls.first.log.gz
+host controls,final suite tests passed,28,tests,results/wk-20261013T081005Z/hub-scope-refresh/controls.log.gz
+board scope,measurement rows preserved,6,rows,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+board scope,page outside board unchanged,True,boolean,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,compiled,18438,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,own_body_admitted,3202,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,closure_complete,2876,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,busybox_closure_complete,53,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,busybox_denominator,1012,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,status_lines,39,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+unchanged page,status_words,607,count,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+active run,run,wk-20261013T081005Z,name,results/wk-20261013T081005Z/hub-scope-refresh/readback.json.gz
+publication repair,initial staged check returncode,2,exit code,results/wk-20261013T081005Z/hub-scope-refresh/publication-first-check.log.gz
+publication repair,parsed CSV cells preserved,True,boolean,results/wk-20261013T081005Z/hub-scope-refresh/key-data.before-LF.csv.gz

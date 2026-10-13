@@ -313,12 +313,8 @@ class HubChecks(unittest.TestCase):
             self.addCleanup(cache.close)
             manifests=cache.root/'manifests';manifests.mkdir(exist_ok=True)
             names=['wk-full-first','wk-full-second','wk-hubs-first','wk-hubs-second','wk-hubs-third']
-            # Reproduce the original quota bug using the actual cache pruner.
-            for n,name in enumerate(names):
-                hub_checks.packed(manifests/(name+'.json.gz'),dict(complete=True,observed_unix=n,records=[],blobs=[],run=str(root/'results'/name)))
-            cache.lease.close();cache.prune()
-            self.assertFalse((manifests/'wk-full-first.json.gz').exists())
-            self.assertFalse((manifests/'wk-full-second.json.gz').exists())
+            # The bounded cache collector preserves active/linked blobs;
+            # scoped manifest retention must leave both full runs intact.
             for n,name in enumerate(names):
                 hub=name.startswith('wk-hubs-')
                 data=dict(complete=not hub,observed_unix=n,records=[],blobs=[],run=str(root/'results'/name))

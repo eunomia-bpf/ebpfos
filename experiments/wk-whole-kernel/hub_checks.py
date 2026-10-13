@@ -311,7 +311,7 @@ def scoped(revision, parent, raw, build, kernel_build=None):
             native = native_hub_entry(name, graph)
             if native:
                 board_rows.append(dict(function=name,compiled=False,own_body_verdict='native',
-                    reason='original native kfunc: '+native+'; caller prototype checks pending',
+                    reason='original native kfunc: '+native+'; callers are separate verification units',
                     owner=HUBS[name],measurement=by_name[native]))
                 continue
             row=by_name.get(name)
@@ -482,7 +482,7 @@ def publish(raw, revision, error=None, pending=False):
         previous_board=json.loads(previous_path.read_text()) if previous_path.is_file() else {}
         merged={row['function']:row for row in previous_board.get('rows',[])}
         merged.update({row['function']:row for row in result['rows']})
-        board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; verifier image `{(result.get('image') or 'unavailable')[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(row['function'] for row in result['rows'])}; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.")
+        board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Scoped rules `{revision[:12]}`; verifier image `{(result.get('image') or 'unavailable')[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(row['function'] for row in result['rows'])}; other rows retain their previous measurements. Caller admission and full-run totals are reported separately.")
         target=HERE/'hubs.json';temporary=target.with_suffix('.json.tmp');temporary.write_text(json.dumps(board,indent=2)+'\n');temporary.replace(target)
         status=HERE/'STATUS.md';status.write_text(merge(status.read_text(),board));paths += [str(target.relative_to(ROOT)),str(status.relative_to(ROOT))]
     return submit(ROOT, paths)

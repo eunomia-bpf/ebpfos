@@ -1,0 +1,4 @@
+scope,metric,value,unit,raw_source
+pending verification context,kernel_build,/workspaces/repository/.build/p-native-source-prototypes-20261013/image,path,identity.json.gz
+pending verification context,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,image,identity.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz

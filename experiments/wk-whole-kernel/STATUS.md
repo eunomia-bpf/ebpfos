@@ -3,13 +3,13 @@
 <!-- WK HUB BOARD -->
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
-| `_copy_from_user` | no | native | original native kfunc: _copy_from_user; caller prototype checks pending | P |
-| `copy_from_kernel_nofault` | no | native | original native kfunc: copy_from_kernel_nofault; caller prototype checks pending | V (U storage) |
-| `__ebpfos_bound_apic_call_read` | no | native | original native kfunc: __SCT__apic_call_read; caller prototype checks pending | SC |
-| `__ebpfos_bound_apic_call_write` | no | native | original native kfunc: __SCT__apic_call_write; caller prototype checks pending | SC |
-| `__mod_zone_page_state` | no | native | original native kfunc: __mod_zone_page_state; caller prototype checks pending | U |
-| `_prb_read_valid` | no | native | original native kfunc: _prb_read_valid; caller prototype checks pending | U |
-Pushed rules `b6e3c547e321`; verifier image `fb4facfe88af`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
+| `_copy_from_user` | no | native | original native kfunc: _copy_from_user; callers are separate verification units | P |
+| `copy_from_kernel_nofault` | no | native | original native kfunc: copy_from_kernel_nofault; callers are separate verification units | V (U storage) |
+| `__ebpfos_bound_apic_call_read` | no | native | original native kfunc: __SCT__apic_call_read; callers are separate verification units | SC |
+| `__ebpfos_bound_apic_call_write` | no | native | original native kfunc: __SCT__apic_call_write; callers are separate verification units | SC |
+| `__mod_zone_page_state` | no | native | original native kfunc: __mod_zone_page_state; callers are separate verification units | U |
+| `_prb_read_valid` | no | native | original native kfunc: _prb_read_valid; callers are separate verification units | U |
+Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own-body/closure delta +0/+0/+0. [Scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md). Caller admission and full-run totals are reported separately below.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **18438/20,965**; own-body admitted **3202/20,965**; closure-complete **2876/20,965**. All-eBPF boot/BusyBox untested. Compiler-marked native kfunc calls satisfy dependencies; native bodies receive no eBPF admission credit. BusyBox paths: **53/1,012 (5.24%) admitted with closure**; 80% target 810, gap 757. Largest path blockers (overlapping): `vma_interval_tree_augment_rotate` 849; `_find_next_bit` 848; `pcpu_next_md_free_region` 848. Recorded native imports satisfy dependencies; replacement/boot execution remains untested. Native-set callers without own-body admission (675): `dependency not compiled` 431 (P/U/V/SC (callees)); `types: LLVM ERROR: unresolved indirect call target set before BPF code generation` 99 (SC); `btf_prototype: Caller passes invalid args into func## ('<symbol>')` 28 (V); `codegen: only small returns supported` 9 (V); other causes 108. Compiler/image-context delta versus `wk-20261012T212637Z`: compiled +124 (125 gained/1 lost); own-body admitted -41 (47 gained/88 lost); closure-complete -29 (34 gained/63 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.

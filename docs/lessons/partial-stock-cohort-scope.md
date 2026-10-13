@@ -2,6 +2,14 @@
 
 A selected subset can provide useful stock-verifier feedback while the complete batch is still running. Its admitted fraction and gained/lost functions cannot replace the whole-image result or isolate the effect of one compiler rule.
 
+The [October 13 scoped-board refresh/CSV](../history/wk-runs/wk-hub-scope-refresh-20261013.md)
+records a completed full publication restoring an older board's pending
+caller wording. Correct the saved board and scoped publisher, not only the
+displayed page. Six measurements and all prose outside the board remain
+unchanged; 28 host controls pass after removing an obsolete expectation
+that the retired unbounded cache pruner reproduce its old quota bug.
+This reporting repair invokes no compiler or guest.
+
 The [completed U readback/CSV](../../experiments/u-imports/wk-175901-readback-20261011.md)
 checks 27 named bodies in completed WK `145603Z` and `175901Z`: four halving
 searches newly admit and close, but their preceding own bodies were **not
