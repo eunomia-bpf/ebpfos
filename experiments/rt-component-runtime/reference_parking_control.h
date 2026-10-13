@@ -18,6 +18,9 @@ if(compiled){
  failures+=map_id(parking_memory.fd)!=map_id(manager_memory.fd);
 }
 #endif
+#ifdef RT_OWNER_REPLY_TEST
+#include "owner_reply_control.h"
+#endif
 unsigned parked_accepted=0,parked_completed=0,parking_busy=0,parking_closed=0,parking_data_blocks=0,parking_ended=0;
 ebpfos_u64 parked_acceptance=0;struct ebpfos_arrival_record parked_input={};
 std::ofstream parking_states("/output/runtime-parking.csv"),parking_meta("/output/runtime-parking-meta.csv"),parking_times("/output/runtime-parking-timings.csv");
@@ -52,6 +55,9 @@ auto accept_parked_input=[&](unsigned trial){
  parking_record(trial,"incoming_operation_cannot_enter_closed_runtime",-11);
  auto started=std::chrono::steady_clock::now();
 #ifdef RT_PARKING_HANDOVER
+ #ifdef RT_OWNER_REPLY_TEST
+ test_parking_owner_reply(trial);
+ #endif
  unsigned parking_next=parking_owner.current^1;parking_owner.prepare(trial,parking_next);
  auto parking_prepared_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();
  // A layout mismatch refuses selection while the old parking graph stays live.
@@ -96,6 +102,9 @@ auto parking_finish=[&](){
  failures+=memcmp(&completed,&data.arrivals[1],sizeof(completed));parking_record(8,"ended_object_refuses_stable_entry_input",-19);
  std::ofstream("/output/runtime-parking-verdict.csv")<<"accepted,completed,closed_runtime_refusals,occupied_record_refusals,data_destruction_refusals,ended_object_refusals,source_calls,failures\n"<<parked_accepted<<','<<parked_completed<<','<<parking_closed<<','<<parking_busy<<','<<parking_data_blocks<<','<<parking_ended<<','<<calls<<','<<failures<<'\n';
 #ifdef RT_PARKING_HANDOVER
+ #ifdef RT_OWNER_REPLY_TEST
+ owner_reply_finish();
+ #endif
  parking_owner.finish();
 #else
  if(parking_object)bpf_object__close(parking_object);

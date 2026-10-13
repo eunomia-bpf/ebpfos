@@ -3,7 +3,28 @@
  * program being replaced. Stable metadata and descriptor ownership live here. */
 #include "entry_set_runtime.h"
 struct rt_runtime_owner rt_runtime_owner;
-__attribute__((section("syscall"),used)) int rt_runtime_manager(const struct rt_runtime_request *request)
+#ifdef RT_OWNER_REPLY_TEST
+volatile struct rt_owner_reply_hold rt_owner_reply_hold __attribute__((section(".data.reply.hold")))={0};
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
+#define reply_loop rt_reference_native_loop
+#else
+static long (*reply_loop)(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long)=(void *)181;
+#endif
+static long reply_wait(unsigned int ordinal,void *unused)
+{
+ (void)ordinal;(void)unused;
+ for(unsigned i=0;i<128;++i)if(__sync_val_compare_and_swap(&rt_owner_reply_hold.stop,0,0))return 1;
+ return 0;
+}
+static void reply_hold(const struct rt_runtime_request *request)
+{
+ if(request->operation!=RT_RUNTIME_ENTER || request->index!=1 || __sync_val_compare_and_swap(&rt_owner_reply_hold.armed,1,0)!=1)return;
+ __sync_val_compare_and_swap(&rt_owner_reply_hold.entered,0,1);reply_loop(8388608,reply_wait,(void *)0,0);
+ if(!__sync_val_compare_and_swap(&rt_owner_reply_hold.stop,0,0))rt_owner_reply_hold.timed_out=1;
+}
+#endif
+__attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtime_request *request)
 {
  if(!request || request->index>1)return -22;
  struct rt_runtime_owner *data=&rt_runtime_owner;
@@ -28,6 +49,15 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(const struct rt_
  case RT_RUNTIME_RELEASE:result=ebpfos_program_reference_release(&data->inventory,&data->binding,&data->scan,reference,request->expected);break;
  case RT_RUNTIME_REMOVE:result=ebpfos_program_reference_remove(&data->inventory,&data->binding,&data->scan,reference,request->expected);break;
  }
- data->result=result;return 0;
+#ifdef RT_LEGACY_OWNER_REPLY
+ /* Diagnostic copy of the previous shared-reply transport. */
+ data->result=result;
+#else
+ request->response=result;
+#endif
+#ifdef RT_OWNER_REPLY_TEST
+ reply_hold(request);
+#endif
+ return 0;
 }
 char rt_runtime_license[] __attribute__((section("license"),used))="GPL";

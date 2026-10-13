@@ -1217,3 +1217,17 @@ its executable bytecode stay unchanged. Parking publication medians are
 the diagnostic hold are included in this mode's old `accept_ns` field; it is
 not a plain acceptance latency. The owner implementations themselves and live
 BusyBox entry bindings remain outside this tested replacement set.
+
+## Private replies from the independent owners
+
+[Analysis and 18 CSVs](owner-replies-analysis.md): the compiled owner entry now
+returns each result through its caller's request context. A KVM counterexample
+restores the former shared word and loses sixteen reservation tickets when a
+second caller overwrites it after writer release. The repaired native/eBPF pair
+retains all sixteen tickets and releases each prelude using its own reply. Both
+owners continue eight held replacements; 153 inputs complete through 354 Linux
+calls. All 148 comparisons pass, including the preceding parking protocol and
+four unchanged executable-section controls. Legacy cleanup uses observed test
+records and is confined to that diagnostic. Ordinary owner verifier work is
+1,391 with unchanged limits; publication medians include transport and do not
+isolate ordinary source-call cost. Live BusyBox entry replacement remains open.

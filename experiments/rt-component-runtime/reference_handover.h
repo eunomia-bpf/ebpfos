@@ -19,6 +19,9 @@ auto handover_absent_runtime=[&](unsigned trial){
  record("waiting_input_before_runtime_preparation");unsigned next=runtime.current^1;
  auto start=std::chrono::steady_clock::now();runtime.prepare(trial,next);
  auto prepared_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();record("new_runtime_prepared_over_same_state");
+ #ifdef RT_OWNER_REPLY_TEST
+ test_runtime_owner_reply(trial);
+ #endif
  #ifdef RT_RUNTIME_PARKING
  runtime.held(trial,next,[&](){accept_parked_input(trial);});
 #else

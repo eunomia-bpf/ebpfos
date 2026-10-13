@@ -1,0 +1,4 @@
+run,outcome
+rt-owner-replies-legacy-20261013-01,16 overwritten caller tickets; expected diagnostic; observed-ticket cleanup only
+rt-owner-replies-20261013-01,16 private caller tickets; cleanup uses returned tickets
+rt-owner-replies-regression-20261013-01,reply pause absent; preceding parking protocol unchanged

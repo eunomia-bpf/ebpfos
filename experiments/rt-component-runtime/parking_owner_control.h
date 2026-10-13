@@ -2,9 +2,12 @@
 // Test preparation/transport for a second instance of the compiled C owner.
 // The owner never calls the parking program or either management version.
 extern "C" {
-int native_parking_manager(const rt_runtime_request *);
+int native_parking_manager(rt_runtime_request *);
 extern struct rt_runtime_owner native_parking_owner;
 int native_reference_park_2(rt_parking_request *);
+#ifdef RT_OWNER_REPLY_TEST
+extern volatile struct rt_owner_reply_hold native_parking_reply_hold;
+#endif
 }
 struct ParkingOwner {
  bool compiled;unsigned current=0,loads=0,closes=0,publications=0,held_calls=0,refusals=0,frames=0;
@@ -26,8 +29,13 @@ struct ParkingOwner {
  void expect(long long result,long long wanted,const char *event){if(result!=wanted){fprintf(stderr,"parking %s: %lld expected %lld\n",event,result,wanted);++*failures;}}
  void read(){if(compiled)memory.read(&data,sizeof(data));else data=native_parking_owner;}
  void write(){if(compiled)memory.write(&data,sizeof(data));else native_parking_owner=data;}
- long long invoke(unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={operation,index,from,to,expected};
-  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(owner_fd,&run)||run.retval)std::exit(31);}else if(native_parking_manager(&request))std::exit(31);read();return data.result;
+ long long invoke(unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={};request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;
+  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(owner_fd,&run)||run.retval)std::exit(31);}else if(native_parking_manager(&request))std::exit(31);read();
+#ifdef RT_LEGACY_OWNER_REPLY
+  return data.result;
+#else
+  return request.response;
+#endif
  }
  void observe(unsigned trial,const char *event,long long result=0){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;
   states<<trial<<','<<event<<','<<current+1<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed;

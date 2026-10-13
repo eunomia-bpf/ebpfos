@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <functional>
 extern "C" {
-int native_runtime_manager(const rt_runtime_request *);
+int native_runtime_manager(rt_runtime_request *);
 extern struct rt_runtime_owner native_runtime_owner;
 #ifdef RT_VM_MANAGER_HANDOVER
 int native_reference_manager_2(rt_reference_request *);
@@ -13,6 +13,9 @@ int native_reference_manager_2(rt_reference_request *);
 int native_set_manager_2(const rt_entry_set_request *);
 #endif
 extern volatile struct rt_runtime_hold native_runtime_hold;
+#ifdef RT_OWNER_REPLY_TEST
+extern volatile struct rt_owner_reply_hold native_runtime_reply_hold;
+#endif
 }
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
@@ -53,9 +56,14 @@ struct RuntimeOwner {
  void read(){if(compiled)memory.read(&data,sizeof(data));else data=native_runtime_owner;}
  void write(){if(compiled)memory.write(&data,sizeof(data));else native_runtime_owner=data;}
  long long invoke(unsigned op,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){
-  rt_runtime_request request={op,index,from,to,expected};
+  rt_runtime_request request={};request.operation=op;request.index=index;request.from=from;request.to=to;request.expected=expected;
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(handover_fd,&run)||run.retval)std::exit(20);}
-  else if(native_runtime_manager(&request))std::exit(20);read();return data.result;
+  else if(native_runtime_manager(&request))std::exit(20);read();
+#ifdef RT_LEGACY_OWNER_REPLY
+  return data.result;
+#else
+  return request.response;
+#endif
  }
  void observe(unsigned trial,const char *event){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;
   states<<trial<<','<<event<<','<<current+1<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.owner.next_handle;

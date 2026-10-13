@@ -70,3 +70,26 @@ above remains scoped to its single-caller prototype.
 
 [Defined return register](probe-defined-return-register.md),
 [Void subprogram return](void-subprogram-return-register.md).
+
+## The independent owners repeated the shared-reply bug, October 13
+
+The [RT owner-reply analysis/18 CSVs](../../experiments/rt-component-runtime/owner-replies-analysis.md)
+finds the same return-channel problem in both independent owners. A reservation
+releases its writer and publishes a positive ticket, then pauses. A second
+caller receives an occupied-entry error and overwrites the shared reply. In
+separate native/eBPF KVM, the first caller then receives that error in all
+sixteen interleavings even though its pending frame remains owned and blocks
+drain. Writer exclusion protects the record; it does not identify a reply
+read after release. Raw: `results/rt-owner-replies-legacy-20261013-01/`.
+
+The C entry now writes its caller's private request context; both adapters
+consume that reply. The fixed pair retains all sixteen tickets and completes
+the unexecuted preludes using them. The legacy diagnostic explicitly observes
+the test record to clean up; that cleanup is not a repair or a normal recovery
+path. Source input and full object state stay unchanged, and each workflow
+finishes 153 inputs/354 original calls. The fixed pair and fresh regression are
+`results/rt-owner-replies-20261013-01/` and
+`results/rt-owner-replies-regression-20261013-01/`; 148 comparisons pass. The
+request interface grows to 32 bytes, while owned-state layout is retained.
+This repeats the existing private-context decision and adds no verifier rule,
+native dispatch mechanism or live Linux caller-closure claim.

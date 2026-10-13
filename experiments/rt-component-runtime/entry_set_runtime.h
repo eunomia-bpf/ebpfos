@@ -17,11 +17,16 @@ struct rt_runtime_owner {
  struct bpf_func_info functions[64];
  long long result;
 };
-struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;};
+/* Each invocation owns its reply; a concurrent command cannot overwrite it. */
+struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;long long response;};
 enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH,
  RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE };
 extern struct rt_runtime_owner rt_runtime_owner;
-int rt_runtime_manager(const struct rt_runtime_request *);
+int rt_runtime_manager(struct rt_runtime_request *);
+#ifdef RT_OWNER_REPLY_TEST
+struct rt_owner_reply_hold {unsigned long long armed,entered,stop,timed_out;};
+extern volatile struct rt_owner_reply_hold rt_owner_reply_hold;
+#endif
 struct rt_runtime_hold {unsigned long long entered,stop,turns,timed_out;};
 extern volatile struct rt_runtime_hold rt_runtime_hold;
 #endif
