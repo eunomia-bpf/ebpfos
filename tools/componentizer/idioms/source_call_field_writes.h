@@ -11,30 +11,42 @@
 #include <optional>
 
 namespace ebpfos {
+struct SourceFieldAddress {
+  llvm::Value *root=nullptr;
+  int64_t offset=0;
+  std::optional<uint64_t> privateBytes;
+};
+inline SourceFieldAddress sourceFieldAddress(llvm::Value *pointer,
+                                            const llvm::DataLayout &layout) {
+  using namespace llvm;
+  if (!pointer || !pointer->getType()->isPointerTy() ||
+      pointer->getType()->getPointerAddressSpace() ||
+      layout.getIndexTypeSizeInBits(pointer->getType())!=64)return {};
+  APInt delta(64,0);
+  Value *root=pointer->stripAndAccumulateConstantOffsets(layout,delta,true);
+  if (root!=getUnderlyingObject(pointer) || !delta.isSignedIntN(64))return {};
+  return {root,delta.getSExtValue(),std::nullopt};
+}
 // Does a direct source call possibly write this exact caller field? This
 // supplies only a sequential effect, never allocation, lifetime, publication,
 // concurrent stability or a permission to reload a stored pointer.
-inline bool sourceCallMayWriteField(llvm::CallBase &site,
-    const llvm::MemoryLocation &field,llvm::AAResults &aliases,
-    const llvm::DataLayout &layout) {
+// The mapped form also serves a constructor instantiated at another call:
+// its consumer supplies exact source-to-actual addresses and the AA owner.
+// Unknown mappings must return an empty address, not an assumed allocation.
+inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
+    SourceFieldAddress target,uint64_t fieldBytes,llvm::Function &owner,
+    llvm::AAResults &aliases,const llvm::DataLayout &layout,
+    const std::function<SourceFieldAddress(llvm::Value *)> &actualAddress) {
   using namespace llvm;
-  struct Address {
-    Value *root=nullptr;int64_t offset=0;
-    std::optional<uint64_t> privateBytes;
-  };
+  using Address=SourceFieldAddress;
   auto offset=[&](Value *pointer)->Address {
-    if (!pointer || !pointer->getType()->isPointerTy() ||
-        pointer->getType()->getPointerAddressSpace() ||
-        layout.getIndexTypeSizeInBits(pointer->getType())!=64)return {};
-    APInt delta(layout.getIndexTypeSizeInBits(pointer->getType()),0);
-    Value *root=pointer->stripAndAccumulateConstantOffsets(layout,delta,true);
-    if (root!=getUnderlyingObject(pointer) || !delta.isSignedIntN(64))return {};
-    return {root,delta.getSExtValue(),std::nullopt};
+    return sourceFieldAddress(pointer,layout);
   };
-  Address target=offset(const_cast<Value *>(field.Ptr));
-  if (!target.root || !field.Size.hasValue() || !field.Size.isPrecise() ||
-      layout.getPointerSize(0)!=8)return true;
-  if (__int128(target.offset)+field.Size.getValue()>
+  if (!target.root || !target.root->getType()->isPointerTy() ||
+      target.root->getType()->getPointerAddressSpace() || target.privateBytes ||
+      layout.getPointerSize(0)!=8 || layout.getIndexSizeInBits(0)!=64 ||
+      fieldBytes>uint64_t(std::numeric_limits<int64_t>::max()))return true;
+  if (__int128(target.offset)+fieldBytes>
       std::numeric_limits<int64_t>::max())return true;
   using Arguments=SmallVector<Address,8>;
   SmallPtrSet<Function *,8> active;
@@ -69,21 +81,27 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
       return write.offset<0 || uint64_t(write.offset)>*write.privateBytes ||
           bytes>*write.privateBytes-uint64_t(write.offset);
     }
-    if (write.root==target.root) {
-      __int128 targetEnd=__int128(target.offset)+field.Size.getValue();
-      return __int128(write.offset)<targetEnd && __int128(target.offset)<end;
-    }
-    // Exclude only bounded current-caller stack storage. Comparing
+    // Exclude only bounded actual stack or defined global storage. Comparing
     // two arbitrary bases would silently assume that an out-of-bounds write
     // stays in its base object, or import opaque allocation/noalias facts.
     std::optional<uint64_t> extent;
     if (auto *allocation=dyn_cast<AllocaInst>(write.root)) {
-      if (allocation->getFunction()!=site.getFunction() || !allocation->isStaticAlloca())return true;
+      if (allocation->getFunction()!=&owner || !allocation->isStaticAlloca())return true;
       auto size=allocation->getAllocationSize(layout);
       if (size && !size->isScalable())extent=size->getFixedValue();
+    } else if (auto *global=dyn_cast<GlobalVariable>(write.root)) {
+      if (!global->hasInitializer() || global->isInterposable() ||
+          (!global->hasLocalLinkage() && !global->isDSOLocal()))return true;
+      auto size=layout.getTypeAllocSize(global->getValueType());
+      if (!size.isScalable())extent=size.getFixedValue();
     }
-    if (!extent || write.offset<0 || uint64_t(write.offset)>*extent ||
-        bytes>*extent-uint64_t(write.offset))return true;
+    if (extent && (write.offset<0 || uint64_t(write.offset)>*extent ||
+        bytes>*extent-uint64_t(write.offset)))return true;
+    if (write.root==target.root) {
+      __int128 targetEnd=__int128(target.offset)+fieldBytes;
+      return __int128(write.offset)<targetEnd && __int128(target.offset)<end;
+    }
+    if (!extent)return true;
     if (isa<CallBase>(target.root))return true; // No allocation assumptions.
     return !aliases.isNoAlias(MemoryLocation(write.root,LocationSize::beforeOrAfterPointer()),
         MemoryLocation(target.root,LocationSize::beforeOrAfterPointer()));
@@ -98,7 +116,7 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
     if (callee->getIntrinsicID()==Intrinsic::lifetime_start ||
         callee->getIntrinsicID()==Intrinsic::lifetime_end) {
       auto *length=dyn_cast<ConstantInt>(call.getArgOperand(0));
-      Address object=outer ? offset(call.getArgOperand(1)) : translate(call.getArgOperand(1),parent);
+      Address object=outer ? actualAddress(call.getArgOperand(1)) : translate(call.getArgOperand(1),parent);
       // Starting/ending the queried storage's lifetime invalidates its
       // field value. A disjoint, fully bounded source local supplies no
       // such effect on the caller field.
@@ -109,7 +127,7 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
     if (!active.insert(callee).second)return true; // No recursive effect assumption.
     auto finish=make_scope_exit([&]{active.erase(callee);});
     Arguments arguments;
-    for (Value *actual:call.args())arguments.push_back(outer ? offset(actual) : translate(actual,parent));
+    for (Value *actual:call.args())arguments.push_back(outer ? actualAddress(actual) : translate(actual,parent));
     for (Instruction &instruction:instructions(*callee)) {
       if (isa<DbgInfoIntrinsic>(instruction))continue;
       if (auto *nested=dyn_cast<CallBase>(&instruction)) {
@@ -129,5 +147,14 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
     return false;
   };
   return inspect(site,{},true);
+}
+inline bool sourceCallMayWriteField(llvm::CallBase &site,
+    const llvm::MemoryLocation &field,llvm::AAResults &aliases,
+    const llvm::DataLayout &layout) {
+  if (!field.Size.hasValue() || !field.Size.isPrecise())return true;
+  return sourceCallMayWriteFieldMapped(site,
+      sourceFieldAddress(const_cast<llvm::Value *>(field.Ptr),layout),
+      field.Size.getValue(),*site.getFunction(),aliases,layout,
+      [&](llvm::Value *pointer) {return sourceFieldAddress(pointer,layout);});
 }
 } // namespace ebpfos

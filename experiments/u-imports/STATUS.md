@@ -1,5 +1,14 @@
 # U — generic effect compiler rules
 
+[Constructor call effects/CSV](mapped-construction-20261013.md): exact helper
+writes now retain sequential field values at actual-storage constructor calls.
+67 call controls plus36 effects/26 returned/25 existing controls pass;2048
+complete fixture records match separate native Linux. One scoped allocator
+pair retains nullable md_blocks arithmetic63/60 processed and outer restart
+40/53 processed. Both original constructor guarantees remain unresolved;
+writer/nullability tables stay exact. Gains0, annotations+0/total1. Registration
+is parked; allocator846/845 BusyBox blockers remain the only U priority.
+
 [Buffer registration/CSV](buffer-registration-20261013.md): kernel f99b9b3df
 moves the existing family to the common hook with the same syscall-only
 filter. Paired KVM init changes -E2BIG to0;12 syscall services execute and12

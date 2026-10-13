@@ -136,7 +136,12 @@ inline ImageFieldConstruction imageFieldConstructionAtCall(
           auto size=layout.getTypeStoreSize(operation->getNewValOperand()->getType());
           if (size.isScalable() || overlaps(operation->getPointerOperand(),size.getFixedValue()))state.value=nullptr;
         } else if (auto *site=dyn_cast<CallBase>(&instruction)) {
-          if (site->isInlineAsm() || !site->onlyReadsMemory())state.value=nullptr;
+          if (sourceCallMayWriteFieldMapped(*site,{field.root,*field.offset,std::nullopt},
+              8,*caller,aliases,layout,[&](Value *pointer)->SourceFieldAddress {
+                Address actual=address(pointer);
+                return actual.root && actual.offset ?
+                    SourceFieldAddress{actual.root,*actual.offset,std::nullopt} : SourceFieldAddress{};
+              }))state.value=nullptr;
         } else if (instruction.mayWriteToMemory())state.value=nullptr;
       }
       if (!(outputs.lookup(&block)==state)) {outputs[&block]=state;changed=true;}

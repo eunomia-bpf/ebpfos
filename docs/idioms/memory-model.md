@@ -173,6 +173,16 @@ its metadata pointer slot, but its incoming nullability, metadata ranges,
 lifetime and publication are still unproved. Every effective field remains
 nullable; no concurrent read guarantee follows.
 
+The [actual-storage construction control/CSV](../../experiments/u-imports/mapped-construction-20261013.md)
+uses that same source-call analysis when instantiating a constructor at a
+direct call. Exact offsets map to the actual caller's stack or defined global
+objects; every excluded write stays within its known storage. Formal noalias
+does not separate aliased actual arguments. Loaded children, opaque producers,
+overlapping writes and the queried object's lifetime end remain unresolved.
+This supplies a sequential value only; it does not establish a linked phase
+or authorize a non-null field read. Both allocator constructors retain their
+unresolved metadata-array guarantees.
+
 [Callback buffer requirements/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 preserve the existing numeric writable-object ABI before stores are outlined.
 Every call still checks non-NULLness and the complete incoming extent; NULL

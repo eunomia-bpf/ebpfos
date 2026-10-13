@@ -66,6 +66,18 @@ int main() {
     {"crossing_bulk","store ptr %v,ptr %s\ncall void @llvm.memset.p0.i64(ptr %other,i8 0,i64 16,i1 false)\nret void","ptr %a,ptr %v,ptr %b8",0},
     {"overflow_bulk","store ptr %v,ptr %s\ncall void @llvm.memset.p0.i64(ptr %other,i8 0,i64 18446744073709551615,i1 false)\nret void","ptr %a,ptr %v,ptr %b8",0},
     {"wrong_calling_convention","store ptr %v,ptr %s\nret void","ptr %a,ptr %v,ptr %b",0,0,false,true},
+    {"helper_same_object_disjoint","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr %a,ptr %v,ptr %a8",1},
+    {"helper_same_object_overlap","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr %a,ptr %v,ptr %a",0},
+    {"helper_other_stack","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr %a,ptr %v,ptr %b8",1},
+    {"helper_other_stack_oob","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr %a,ptr %v,ptr %b12",0},
+    {"helper_same_stack_oob","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr %a,ptr %v,ptr %a12",0},
+    {"helper_other_global","store ptr %v,ptr %s\ncall void @leaf(ptr %other)\nret void","ptr @a,ptr %v,ptr @b",1},
+    {"helper_global_overlap","store ptr %v,ptr %s\ncall void @leaf(ptr @a)\nret void","ptr @a,ptr %v,ptr @b",0},
+    {"helper_loaded_child","store ptr %v,ptr %s\ncall void @loaded_child(ptr %s)\nret void","ptr %a,ptr %v,ptr %b",0},
+    {"helper_nested_private","store ptr %v,ptr %s\ncall void @private_child()\nret void","ptr %a,ptr %v,ptr %b",1},
+    {"helper_noalias_actual_alias","store ptr %v,ptr %s\ncall void @alias_pair(ptr %s,ptr %other)\nret void","ptr %a,ptr %v,ptr %a",0},
+    {"helper_lifetime_same","store ptr %v,ptr %s\ncall void @llvm.lifetime.end.p0(i64 8,ptr %s)\nret void","ptr %a,ptr %v,ptr %b",0},
+    {"helper_lifetime_other","store ptr %v,ptr %s\ncall void @llvm.lifetime.end.p0(i64 8,ptr %other)\nret void","ptr %a,ptr %v,ptr %b",1},
   };
   unsigned failures=0;
   for (const auto &test:cases) {
@@ -75,6 +87,11 @@ int main() {
       "@escaped=internal global ptr null\n"
       "declare ptr @allocate()\ndeclare void @mutate(ptr)\ndeclare void @observe(ptr) memory(read)\n"
       "declare void @llvm.memset.p0.i64(ptr,i8,i64,i1)\n"
+      "declare void @llvm.lifetime.end.p0(i64,ptr)\n"
+      "define internal void @leaf(ptr %p) {store i64 7,ptr %p\nret void}\n"
+      "define internal void @loaded_child(ptr %p) {%v=load ptr,ptr %p\nstore i64 7,ptr %v\nret void}\n"
+      "define internal void @private_child() {%local=alloca i64\ncall void @leaf(ptr %local)\nret void}\n"
+      "define internal void @alias_pair(ptr noalias %p,ptr noalias %q) {%a=getelementptr i8,ptr %p,i64 8\nstore i64 7,ptr %a\nstore i64 9,ptr %q\nret void}\n"
       "define internal void @ctor(ptr %s,ptr %v,ptr %other,i1 %c,i64 %n){\nentry:\n";
     source+=test.body;
     source+="\n}\ndefine void @caller(ptr %input,ptr %v,i1 %c,i64 %n){\n"
