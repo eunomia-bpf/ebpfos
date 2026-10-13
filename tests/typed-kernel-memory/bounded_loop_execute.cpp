@@ -12,8 +12,13 @@
 #include <fstream>
 #else
 struct State;
+#ifdef NESTED
+extern "C" uint64_t nested_wide(volatile State *, uint64_t);
+extern "C" uint64_t nested_large(volatile State *);
+#else
 extern "C" uint64_t bounded_poll(volatile State *);
 extern "C" uint64_t bounded_chunks(volatile State *, unsigned);
+#endif
 #endif
 struct State { uint64_t stop, reads, delays, prefix, sum, left, right; };
 struct Input { State s; uint64_t n, mode, result; };
@@ -51,15 +56,36 @@ int main(int argc, char **argv) {
 #else
     (void)argv;
 #endif
+#ifdef NESTED
+    const uint64_t stops[]={0,1,63,8193};
+    const uint64_t counts[]={0,1,8191,8192,8193,8388607,8388608,8388609,
+                             8388610,1ULL<<46,(1ULL<<58)-1,~0ULL};
+    constexpr unsigned cases=148;
+#else
+    constexpr unsigned cases=560;
     const uint64_t stops[]={0,1,2,63,64,8191,8192,8193,9998,9999,10000,10001,65536,~0ULL};
     const unsigned counts[]={0,1,999,1000,1001,8192,8193000,9999999,17000000,32000000};
-    for (unsigned i=0; i<560; ++i) {
+#endif
+    for (unsigned i=0; i<cases; ++i) {
+#ifdef NESTED
+        Input input={}; input.s.stop=stops[(i/4)%4]; input.n=counts[i/12%12]; input.mode=i%4;
+        if (i>=144) { input.s.stop=8388609; input.n=i<146 ? 8388608 : ~0ULL; input.mode=i%2; }
+#else
         Input input={}; input.s.stop=stops[(i/4)%14]; input.n=counts[i/56]; input.mode=i%4;
+#endif
         input.s.sum=i*0x9e3779b97f4a7c15ULL; input.s.prefix=i*17;
         input.s.left=0x123456789abcdef0ULL; input.s.right=0xfedcba9876543210ULL;
         Input expected=input;
         if (input.mode&2) expected.result=7;
-        else if (input.mode&1) {
+        else {
+#ifdef NESTED
+            uint64_t limit=input.mode&1 ? 8388610 : input.n;
+            uint64_t visits=input.s.stop<limit ? input.s.stop : limit;
+            ++expected.s.prefix; expected.s.reads+=visits+1; expected.s.delays+=visits;
+            for (uint64_t j=1; j<=visits; ++j) expected.s.sum+=(j*37)^input.s.stop;
+            expected.result=visits;
+#else
+        if (input.mode&1) {
             uint64_t visits=(input.n+999)/1000;
             ++expected.s.prefix; expected.s.reads+=visits; expected.s.delays+=visits;
             expected.s.sum+=input.n; expected.result=expected.s.sum;
@@ -69,9 +95,15 @@ int main(int argc, char **argv) {
             for (uint64_t j=1; j<=visits; ++j) expected.s.sum+=(j*37)^input.s.stop;
             expected.result=visits==10000 ? ~0ULL : visits;
         }
+#endif
+        }
 #ifdef NATIVE
         auto *s=input.mode&2 ? nullptr : &input.s;
+#ifdef NESTED
+        input.result=input.mode&1 ? nested_large(s) : nested_wide(s, input.n);
+#else
         input.result=input.mode&1 ? bounded_chunks(s, input.n) : bounded_poll(s);
+#endif
 #else
         memcpy(image.data()+offset, &input, sizeof(input));
         if (bpf_map_update_elem(mapfd, &key, image.data(), BPF_ANY)) return 5;
@@ -87,7 +119,7 @@ int main(int argc, char **argv) {
             (unsigned long long)input.s.reads, (unsigned long long)input.s.delays,
             (unsigned long long)input.s.prefix, (unsigned long long)input.s.sum);
     }
-    printf("COMPLETED,560,errors,0\n");
+    printf("COMPLETED,%u,errors,0\n", cases);
 #ifndef NATIVE
     bpf_object__close(object);
 #endif

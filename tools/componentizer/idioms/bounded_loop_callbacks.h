@@ -39,11 +39,11 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     if (chunk->getArgOperand(0) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(1));
     else if (chunk->getArgOperand(1) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(0));
     unsigned bits = remaining->getType()->getIntegerBitWidth();
-    if (!size || size->isZero() || bits > 63) return 0;
+    if (!size || size->isZero() || bits > 64) return 0;
     // x - min(x,C) never underflows. Every continuing traversal subtracts C;
     // the final traversal subtracts the remaining x. This also terminates an
     // entered zero in one traversal. ceil((2^w-1)/C) traversals suffice.
-    uint64_t largest = (uint64_t(1) << bits) - 1;
+    uint64_t largest = llvm::APInt::getMaxValue(bits).getZExtValue();
     uint64_t divisor = size->getZExtValue();
     return largest / divisor + (largest % divisor != 0) - 1;
   }
@@ -119,29 +119,60 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     step->eraseFromParent();
     // A static helper callback has its own BTF prototype and is checked in
     // the caller's context. No new global argument or field contract is added.
-    std::string debugName = wk::btfFunctionName(callback->getName());
-    if (debugName.size() >= 128) { callback->eraseFromParent(); return false; }
+    // A source bound can exceed one helper invocation's 2^23 limit. Each
+    // additional synchronous callback level groups that many inner calls.
+    // Ceiling division covers the complete bound; the saved source return
+    // stops every containing level before any extra source traversal.
+    constexpr uint64_t helperLimit = uint64_t(1) << 23;
+    auto *helperType = FunctionType::get(body.getInt64Ty(),
+        {body.getInt32Ty(), body.getPtrTy(), body.getPtrTy(), body.getInt64Ty()}, false);
+    Value *helper = ConstantExpr::getIntToPtr(body.getInt64(181), body.getPtrTy());
+    SmallVector<Function *, 3> callbacks{callback};
+    uint64_t count = backedges + 1;
+    while (count > helperLimit) {
+      auto *outer = Function::Create(callback->getFunctionType(),
+          GlobalValue::InternalLinkage, source.getName() + ".bounded.group" +
+          Twine(callbacks.size()), module);
+      IRBuilder<> group(BasicBlock::Create(context, "entry", outer));
+      group.CreateCall(helperType, helper,
+          {group.getInt32(helperLimit), callbacks.back(), outer->getArg(1), group.getInt64(0)});
+      auto *phase = group.CreateLoad(group.getInt64Ty(), outer->getArg(1));
+      group.CreateRet(group.CreateZExt(group.CreateICmpEQ(phase,
+          group.getInt64(plan.loops + 1)), group.getInt64Ty()));
+      callbacks.push_back(outer);
+      count = count / helperLimit + (count % helperLimit != 0);
+    }
+    for (Function *fn : callbacks) if (wk::btfFunctionName(fn->getName()).size() >= 128) {
+      for (Function *generated : callbacks) generated->dropAllReferences();
+      for (Function *generated : callbacks) generated->eraseFromParent();
+      return false;
+    }
     DIBuilder debug(module, true);
     auto *file = old ? old->getFile() : debug.createFile("bounded_loop_callbacks", ".");
     auto *unit = old ? old->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,
         file, "LLVM bounded loop callbacks", false, "", 0);
     auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
     auto *index = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-    auto *scope = debug.createFunction(file, debugName, debugName, file, 1,
-        debug.createSubroutineType(debug.getOrCreateTypeArray({word, index,
-            debug.createPointerType(nullptr, 64)})), 1, DINode::FlagPrototyped,
-        DISubprogram::SPFlagDefinition | DISubprogram::SPFlagLocalToUnit);
-    scope->replaceUnit(unit); callback->setSubprogram(scope);
-    auto *location = DILocation::get(context, 1, 0, scope);
-    SmallVector<Metadata *, 2> callbackVariables;
-    for (unsigned i = 0; i < 2; ++i) {
-      auto *variable = debug.createParameterVariable(scope, i ? "context" : "index",
-          i + 1, file, 1, i ? static_cast<DIType *>(debug.createPointerType(nullptr, 64)) : index);
-      callbackVariables.push_back(variable);
-      debug.insertDbgValueIntrinsic(callback->getArg(i), variable, debug.createExpression(),
-          location, &*callback->getEntryBlock().getFirstInsertionPt());
+    SmallVector<std::pair<DISubprogram *, MDTuple *>, 3> callbackParameters;
+    for (Function *fn : callbacks) {
+      std::string debugName = wk::btfFunctionName(fn->getName());
+      auto *scope = debug.createFunction(file, debugName, debugName, file, 1,
+          debug.createSubroutineType(debug.getOrCreateTypeArray({word, index,
+              debug.createPointerType(nullptr, 64)})), 1, DINode::FlagPrototyped,
+          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagLocalToUnit);
+      scope->replaceUnit(unit); fn->setSubprogram(scope);
+      auto *location = DILocation::get(context, 1, 0, scope);
+      SmallVector<Metadata *, 2> callbackVariables;
+      for (unsigned i = 0; i < 2; ++i) {
+        auto *variable = debug.createParameterVariable(scope, i ? "context" : "index",
+            i + 1, file, 1, i ? static_cast<DIType *>(debug.createPointerType(nullptr, 64)) : index);
+        callbackVariables.push_back(variable);
+        debug.insertDbgValueIntrinsic(fn->getArg(i), variable, debug.createExpression(),
+            location, &*fn->getEntryBlock().getFirstInsertionPt());
+      }
+      callbackParameters.emplace_back(scope, MDNode::get(context, callbackVariables));
+      fn->addFnAttr(Attribute::NoInline);
     }
-    callback->addFnAttr(Attribute::NoInline);
     // deleteBody() clears source linkage/debug information; remove blocks
     // directly so existing callers, source BTF and the original ABI survive.
     for (BasicBlock &block : source) block.dropAllReferences();
@@ -156,12 +187,9 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       entry.CreateStore(entry.getInt64(0), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, i));
     for (unsigned i = 0; i < source.arg_size(); ++i)
       entry.CreateStore(source.getArg(i), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, plan.slots + i));
-    auto *helperType = FunctionType::get(entry.getInt64Ty(),
-        {entry.getInt32Ty(), entry.getPtrTy(), entry.getPtrTy(), entry.getInt64Ty()}, false);
-    Value *helper = ConstantExpr::getIntToPtr(entry.getInt64(181), entry.getPtrTy());
     // One callback per cut, plus one to reach the original return. There is
     // exactly one natural loop, whose maximum backedge count was proved.
-    entry.CreateCall(helperType, helper, {entry.getInt32(backedges + 1), callback, storage, entry.getInt64(0)});
+    entry.CreateCall(helperType, helper, {entry.getInt32(count), callbacks.back(), storage, entry.getInt64(0)});
     if (source.getReturnType()->isVoidTy()) entry.CreateRetVoid();
     else entry.CreateRet(entry.CreateTruncOrBitCast(entry.CreateLoad(entry.getInt64Ty(),
         entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, 1)), source.getReturnType()));
@@ -184,10 +212,11 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // callback parameters. BTF needs retained parameter names, including an
     // otherwise unused index. Install them after finalization, preserving the
     // original source annotations independently of the generated callback.
-    scope->replaceRetainedNodes(MDNode::get(context, callbackVariables));
+    for (auto [scope, variables] : callbackParameters) scope->replaceRetainedNodes(variables);
     if (old) old->replaceRetainedNodes(MDNode::get(context, retained));
     errs() << "bounded_loop_callback " << source.getName() << " backedges=" << backedges
-           << " callbacks=" << backedges + 1 << " stack_bytes=" << slots * 8 << '\n';
+           << " callbacks=" << backedges + 1 << " stack_bytes=" << slots * 8
+           << " levels=" << callbacks.size() << '\n';
     return true;
   }
 
@@ -202,11 +231,11 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       if (all.size() != 1) continue;
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
       auto *count = dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
-      // The stock helper rejects counts above 2^23. Refuse those bounds;
-      // never split off or silently discard the unfinished source operation.
-      uint64_t maximum = count && count->getAPInt().getActiveBits() <= 23 ?
+      uint64_t maximum = count && count->getAPInt().getActiveBits() <= 64 ?
           count->getAPInt().getZExtValue() : chunkedCountdown(*all.front());
-      if (maximum < 8192 || maximum >= (1u << 23)) continue;
+      // B+1 must be representable. Unknown bounds, including an unproved
+      // wrapping source index, never acquire a compiler work cap.
+      if (maximum < 8192 || maximum == UINT64_MAX) continue;
       plans.emplace_back(&function, maximum);
     }
     bool changed = false;

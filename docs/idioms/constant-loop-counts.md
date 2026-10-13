@@ -49,8 +49,15 @@ or asynchronous callback boundary, so the caller stack and execution context
 remain live for the complete operation. Stock context, reference, lock, stack
 and memory checks still apply.
 
-Selection currently requires at least 8,192 maximum backedges, at most
-8,388,608 callbacks, no source stack allocation, void or integer returns,
+Counts above one helper's 8,388,608-callback limit use up to three nested
+synchronous callback levels. Each outer callback invokes at most 8,388,608
+inner callbacks, then stops when the saved source phase is complete. Ceiling
+division chooses enough groups to cover B+1; a source return stops all levels
+before rounding adds any traversal. This covers representable 64-bit visit
+counts without increasing a helper limit or truncating an operation.
+
+Selection currently requires at least 8,192 maximum backedges, a representable
+64-bit B+1, no source stack allocation, void or integer returns,
 integer or pointer arguments, and a record of at most 256 bytes. These are compiler selection
 limits: unsupported functions retain their original bodies. The helper count
 must cover the proved source maximum; it never supplies an early source exit.
@@ -61,8 +68,11 @@ The callback is internal, has a static BTF description and retains both named
 parameters after debug-builder finalization. The wrapper keeps existing source
 parameter annotations; the rule grants no argument, field, lifetime or writer
 permission. [Scoped native-caller pairs and separate-native differential/CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
-original admissions and 560 representative matches. Whole-image WK acceptance
-and ordinary returning calls for the bitmap and allocator remain open.
+original admissions and 560 representative matches. [Long source bounds/CSV](../../experiments/u-imports/nested-loop-callbacks-20261013.md)
+extend the helper composition with 148 separate-native matches, including
+group boundaries. The allocator now reaches its nullable field rejection;
+the last-bit scan's load has no completed verdict. Whole-image WK acceptance
+and the remaining bitmap/allocator obligations stay open.
 
 This is a scalar induction-variable transformation keyed by IR and an existing
 compiler analysis. It has no function-name cases or assembly-text matching.

@@ -8,7 +8,15 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [source-bounded callbacks/CSV](bounded-loop-callbacks-20261013.md).
+Current compiler step: [long source bounds/CSV](nested-loop-callbacks-20261013.md).
+Nested synchronous stock callbacks cover proved64-bit counts, with148
+separate-native matches including8,388,608-step group boundaries. Allocator
+jump rejection becomes a nullable md_blocks access; last-bit transformed load
+has no completed verdict. Original gains0, annotations+0/total1, containing
+WK acceptance pending. Next-layer group measurement and publication facts
+remain open; wrapping bitmap/retry loops acquire no inferred cap.
+
+Previous compiler step: [source-bounded callbacks/CSV](bounded-loop-callbacks-20261013.md).
 Generic source maximum counts use synchronous stock `bpf_loop`, completing the
 ordinary call with live caller storage. Matched KVM pairs newly admit original
 `i8042_wait_write` and `acpi_os_stall`, retaining actual native delay calls;

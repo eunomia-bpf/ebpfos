@@ -43,11 +43,11 @@ REFUSALS = r'''
 typedef unsigned long long word;
 extern void observe(void *);
 extern volatile unsigned innerbound;
-__attribute__((noinline)) word unknown(volatile word *p,word n) {
- word i=0;while(i<n){*p+=i;++i;}return i;
+__attribute__((noinline)) word wrapping(volatile word *p,word n) {
+ word i=0;while((i<<6)<n){if(*p)return i;++i;}return i;
 }
-__attribute__((noinline)) word oversized(volatile word *p) {
- word i=0;while(i<8388609){*p+=i;++i;}return i;
+__attribute__((noinline)) word retry(volatile word *p) {
+ while(*p){observe((void*)p);}return *p;
 }
 __attribute__((noinline)) word small(volatile word *p) {
  word i=0;while(i<32){*p+=i;++i;}return i;
@@ -116,6 +116,19 @@ def main():
     bodies=lambda t:re.findall(r'^define .*?^}',t,re.M|re.S)
     assert bodies(before)==bodies(after)
     print('refusals=7 unchanged_source_bodies=7 errors=0')
+    result=run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
+        root/'tests/typed-kernel-memory/nested_loop_source.c','-o',args.out/'nested.bc'])
+    result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'nested.bc',
+        '-o',args.out/'nested-after.ll'])
+    assert 'backedges=8388609 callbacks=8388610 stack_bytes=32 levels=2' in result.stderr
+    assert 'backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=40 levels=3' in result.stderr
+    text=(args.out/'nested-after.ll').read_text()
+    assert text.count('call i64 inttoptr (i64 181 to ptr)')==5
+    callbacks=[line for line in text.splitlines() if 'DISubprogram(' in line and '__wk_btf_' in line]
+    assert len(callbacks)==5
+    assert all('DISPFlagLocalToUnit' in line and 'retainedNodes:' in line for line in callbacks)
+    print('large_source_bounds=2 static_named_callbacks=5 errors=0')
 
 
 if __name__=='__main__':main()
