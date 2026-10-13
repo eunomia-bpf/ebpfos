@@ -12,6 +12,18 @@ The [wide-multiply round](../history/toolchain-before-end-state/m3-busybox-set/w
 
 ## Root cause
 
+The [October 13 nominal-input control/CSV](../../experiments/v-verifier/TYPE-REGRESSION-CAUSES-20261013.md)
+guards a `bpf_obj_new_impl` allocation and writes its scalar field, but the
+compiled global call still rejects: the program-local `rb_node` is not the
+kernel-BTF `rb_node` required by `arg:untrusted` plus `arg:nonnull`. The strict
+matcher in `kernel/kernel/bpf/verifier.c` and `btf_struct_ids_match(..., true)`
+requires nominal BTF identity, not equal spelling/layout. Separate native Linux
+completes 256 cases; BPF executes zero, so there are zero differential pairs.
+WK's saved `context_equiv` and `shmem_match` failures likewise occur at their
+byte-map caller, before body validation. Replacing the map with a local typed
+allocation cannot repair that real-object obligation. Compressed raw:
+`results/v-type-regression-causes-20261013/`; no production or verifier change.
+
 The source body and its input authority are separate parts of the checked program. A fake entry can hide source-valid memory facts or supply private storage that the real caller does not use. An outer allocation also cannot establish the authority of a loaded nested pointer.
 
 ## Options and trade-offs

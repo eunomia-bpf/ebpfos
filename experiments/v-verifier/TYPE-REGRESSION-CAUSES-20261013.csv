@@ -1,0 +1,28 @@
+scope,function,metric,value,evidence
+WK saved verdict,BIT_initDStream,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,BIT_initDStream.verifier.gz
+WK saved verdict,__bpf_lru_list_rotate,failure,R9 invalid mem access 'untrusted_ptr_or_null_',__bpf_lru_list_rotate.verifier.gz
+WK saved verdict,__device_links_queue_sync_state,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,__device_links_queue_sync_state.verifier.gz
+WK saved verdict,__mnt_is_readonly,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,__mnt_is_readonly.verifier.gz
+WK saved verdict,__raw_xsave_addr,failure,see saved verifier,__raw_xsave_addr.verifier.gz
+WK saved verdict,__x64_sys_sysinfo,failure,R2 type=scalar expected=fp,__x64_sys_sysinfo.verifier.gz
+WK saved verdict,address_val,failure,R1 type=scalar expected=fp,address_val.verifier.gz
+WK saved verdict,context_equiv,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,context_equiv.verifier.gz
+WK saved verdict,decode_branch_type,failure,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero,decode_branch_type.verifier.gz
+WK saved verdict,find_mergeable_anon_vma,failure,arg#0 untrusted nonnull requires a non-NULL pointer,find_mergeable_anon_vma.verifier.gz
+WK saved verdict,get_xsave_addr,failure,see saved verifier,get_xsave_addr.verifier.gz
+WK saved verdict,shmem_match,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,shmem_match.verifier.gz
+WK saved compiler,__x64_sys_capset,unbound assembly interface,"declare { ptr, i32 } @__get_user_4(ptr) local_unnamed_addr #5",__x64_sys_capset.codegen-input.bc.gz
+WK saved compiler,__x64_sys_mount,unbound assembly interface,"declare { ptr, i8 } @__ebpfos_asm_role___get_user_1_u_(ptr) local_unnamed_addr #4",__x64_sys_mount.codegen-input.bc.gz
+WK saved compiler,__x64_sys_sched_setattr,unbound assembly interface,"declare { ptr, i32 } @__ebpfos_asm_role___get_user_4_u_(ptr) local_unnamed_addr #4",__x64_sys_sched_setattr.codegen-input.bc.gz
+WK saved compiler,__x64_sys_settimeofday,unbound assembly interface,"declare { ptr, i64 } @__ebpfos_asm_role___get_user_8_u_(ptr) local_unnamed_addr #4",__x64_sys_settimeofday.codegen-input.bc.gz
+WK saved compiler,copy_mnt_id_req,unbound assembly interface,"declare { ptr, i32 } @__ebpfos_asm_role___get_user_4_u_(ptr) local_unnamed_addr #2",copy_mnt_id_req.codegen-input.bc.gz
+WK saved compiler,copy_strings,unbound assembly interface,"declare { ptr, i64 } @__get_user_8(ptr) local_unnamed_addr #2",copy_strings.codegen-input.bc.gz
+WK saved compiler,is_prefetch,unbound assembly interface,"declare { ptr, i8 } @__get_user_1(ptr) local_unnamed_addr #3",is_prefetch.codegen-input.bc.gz
+WK saved compiler,perf_copy_attr,unbound assembly interface,"declare { ptr, i32 } @__ebpfos_asm_role___get_user_4_u_(ptr) local_unnamed_addr #2",perf_copy_attr.codegen-input.bc.gz
+WK saved compiler,vt_ioctl,unbound assembly interface,"declare { ptr, i16 } @__ebpfos_asm_role___get_user_2_u_(ptr) local_unnamed_addr #11",vt_ioctl.codegen-input.bc.gz
+KVM nominal allocation control,read_node,native completed cases,256,typed-native-kvm.log.gz
+KVM nominal allocation control,read_node,BPF executed cases,0,typed-bpf-kvm.log.gz
+KVM nominal allocation control,read_node,paired differential cases,0,typed-bpf-kvm.log.gz
+KVM nominal allocation control,read_node,BPF load verdict,reject: arg#0 untrusted nonnull requires the matching BTF pointee at offset zero,typed-stock-verifier.log.gz
+KVM nominal allocation control,read_node,processed instructions,12,typed-stock-verifier.log.gz
+KVM nominal allocation control,read_node,program ELF SHA256,4060a3724bb17174f740a67a083971a6e8369fbe672545df82771d04046aabe5,typed-program.o.gz
