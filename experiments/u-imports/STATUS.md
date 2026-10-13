@@ -27,40 +27,6 @@ has no completed verdict. Original gains0, annotations+0/total1, containing
 WK acceptance pending. Next-layer group measurement and publication facts
 remain open; wrapping bitmap/retry loops acquire no inferred cap.
 
-Previous compiler step: [source-bounded callbacks/CSV](bounded-loop-callbacks-20261013.md).
-Generic source maximum counts use synchronous stock `bpf_loop`, completing the
-ordinary call with live caller storage. Matched KVM pairs newly admit original
-`i8042_wait_write` and `acpi_os_stall`, retaining actual native delay calls;
-8193-jump failures become191/163 processed instructions. All560 representative
-records match separate native Linux, with108 host comparisons and seven
-unchanged refusal bodies. Callback BTF counterexamples are repaired and retained.
-Annotations+0/total1; containing WK acceptance pending. Bitmap and allocator
-source bodies remain unchanged; their returning-call integration stays open.
-
-Previous compiler step: [values surviving a cut/CSV](live-loop-values-20261013.md).
-Bitmap child/caller records56/96 to24/48 bytes; allocator child/caller176/424
-to64/168. All six finite implementations retain paired named KVM admission.
-The actual bitmap scan and original string controls give5120 separate-native
-before/after matches;12500 host comparisons pass. Bitmap verifier work rises
-and allocator work falls. Annotations+0/total1; original admission/BusyBox
-gains0. Returning-call integration, typed captured values and containing WK
-acceptance remain open.
-
-Previous source-nullability step: [cyclic source pointers/CSV](cyclic-pointer-20261013.md).
-Calls and stores share grounded source-origin analysis; exact source checks
-still prove non-null, and proof cycles, integer addresses, poison and undefined
-values refuse. Canonical argument facts1213 to1223;119 argument/55 field
-controls pass. All33 KVM contracts pass;2048 source results match separate
-native Linux. Both primitive fixture versions already admit at210 processed;
-no original/BusyBox gain or field read promotion is claimed. Annotations+0,
-total1; next containing WK run remains pending. The active WK run has frozen
-its earlier compiler and continues independently.
-
-[Regression and loop screen/CSV](regression-and-loop-screen-20261013.md)
-distinguishes eight cached loss receipts and a scoped CPU bit-clear admission
-from same-context WK recovery. Six source loop queries establish no additional
-original admission; bitmap and allocator completion remain the BusyBox priority.
-
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Original template addresses](cpu-template-addresses-20261011.md) | **0 gains**: `_cea_offset` now uses native section storage; both remote regressions still reject unbounded scalar CPU deltas. | **1,024/1,024** separate-native records on the unchanged valid GS path; 17 host binding controls pass. Rejected remote consumers never executed. Annotations +0. |
