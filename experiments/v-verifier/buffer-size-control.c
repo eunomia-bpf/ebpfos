@@ -11,6 +11,18 @@ __attribute__((noinline)) word copy_bytes(void *destination, const void *source,
    : "+D"(destination), "+S"(source), "+c"(size) : : "memory");
  return size;
 }
+// An address value has a checked scalar consumer and no dereference.
+#define USER __attribute__((btf_type_tag("user")))
+__attribute__((noinline)) word consume_address(const void USER *address
+    __attribute__((btf_decl_tag("arg:address"))))
+{
+ return ((word)address * 17) ^ 0x71;
+}
+// This wrapper's prototype is recovered from the real unchanged calls.
+__attribute__((noinline)) word forward_copy(void *destination, const void *source, word size, const void USER *address)
+{
+ return copy_bytes(destination, source, size) ^ consume_address(address);
+}
 struct request { word argument[5], result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
 {
@@ -24,9 +36,9 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  word result;
  if (r->argument[2] & 1) {
   size %= 64;
-  result = copy_bytes(destination + 1, destination, size);
- } else result = copy_bytes(destination, source, size);
- word empty = copy_bytes((void *)0, (const void *)0, 0);
+  result = forward_copy(destination + 1, destination, size, (const void *)r->argument[3]);
+ } else result = forward_copy(destination, source, size, (const void *)r->argument[3]);
+ word empty = forward_copy((void *)0, (const void *)0, 0, (const void *)r->argument[3]);
  word complete = 0;
 #pragma clang loop unroll(disable)
  for (unsigned i = 0; i < 64; ++i) complete = (complete * 131) ^ destination[i];

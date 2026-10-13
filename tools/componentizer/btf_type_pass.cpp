@@ -20,6 +20,7 @@
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
 #include "idioms/buffer_size_arguments.h"
+#include "idioms/forwarded_buffer_arguments.h"
 #include "idioms/image_nonnull_contracts.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
@@ -1891,7 +1892,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     // Older verifier images reject these new preconditions. Probe the actual
     // image's argument representation before emitting the candidate ABI.
     auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
-        ebpfos::describeBufferSizeArguments(module) : 0;
+        ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=byteWriterParameters(function);
     // Analyze the original source descriptions before annotating any callee.

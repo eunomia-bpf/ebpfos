@@ -56,3 +56,7 @@ Report per-axis values, table rows and observed branch outputs alongside count. 
 ## Related lessons
 
 [workload oracle boundaries](workload-oracle-boundaries.md), [source less admissions](source-less-admissions.md), [target triple before specific pass](target-triple-before-specific-pass.md).
+
+## Stride shares the range modulus, 2026-10-13
+
+[Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) retains 2,048 matching pairs with stride 65 and a 65-value first-input range: every first input was zero, so that corpus exercised only empty copies and had one result. Stride 67 covers all 65 lengths. The final address-plus-buffer corpus has 2,039 results with zero differences; the earlier empty and buffer-only streams remain in `results/v-buffer-forward-20261013/`. Case count alone did not establish copy coverage.

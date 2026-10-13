@@ -44,3 +44,7 @@ signed counts still reject at eight. No initialization, bounds, provenance
 or budget check is removed. Both KVM attempts remain compressed under
 `results/sc-native-user-window-20261012/`; this diagnostic is not a source
 caller or whole-image admission gain.
+
+## Unchanged forwarding recurrence, 2026-10-13
+
+[Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) finds that `copy_from_bpfptr` forwards its destination and count exactly to both declared native copies, but its logical count ordinal differs from the physical ordinal after source-structure splitting. The generic rule reads whole-value debug bindings and retains `arg:sz:3`; each real caller must prove the extent. Address-only consumers receive scalar values, preserving the logical prototype separately. The non-null address variant refuses projection rather than dropping its precondition. Four positive/twelve refusal host controls, unchanged scoped instructions and 2,048 separate-native pairs pass; containing WK admissions remain pending. Raw: `results/v-buffer-forward-20261013/`.

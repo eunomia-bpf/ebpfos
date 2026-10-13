@@ -104,3 +104,5 @@ the static archive relocation error and missing `-lbpf` development alias.
 Linking the existing `/lib/x86_64-linux-gnu/libbpf.so.1` repairs the live binding
 plugin; `results/p-idtr-20261012/bindings-live-build.log` retains the failures
 separately from KVM. No canonical library is copied.
+
+The October 13 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) repeats the executable-archive relocation failure and missing `-lbpf` alias. `-l:libbpf.so.1` repairs host plugin linking. Compressed preparation notes distinguish the terminal-only first diagnostics from the later KVM results; no guest starts in those failed builds.
