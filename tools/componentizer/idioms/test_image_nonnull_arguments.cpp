@@ -55,7 +55,20 @@ int main() {
     ++cases;
   };
   required("mandatory read","%v=load i64,ptr %p\nret i64 %v",8,true);
-  required("writer proof stays separate","store i64 7,ptr %p\nret i64 7",8,false);
+  required("mandatory store","store i64 7,ptr %p\nret i64 7",8,true);
+  required("pointer store grants no stored-value capability","store ptr null,ptr %p\nret i64 7",8,true);
+  required("short store object","store i64 7,ptr %p\nret i64 7",4,false);
+  required("optional store",R"(
+    br i1 %c,label %write,label %done
+  write: store i64 7,ptr %p
+    ret i64 7
+  done: ret i64 0)",8,false);
+  required("NULL-sensitive store",R"(
+    %null=icmp eq ptr %p,null
+    br i1 %null,label %done,label %write
+  write: store i64 7,ptr %p
+    ret i64 7
+  done: ret i64 0)",8,false);
   required("mandatory atomic","%v=atomicrmw add ptr %p,i64 1 seq_cst\nret i64 %v",8,true);
   required("within object","%q=getelementptr i8,ptr %p,i64 8\n%v=load i64,ptr %q\nret i64 %v",16,true);
   required("outside object","%q=getelementptr i8,ptr %p,i64 8\n%v=load i64,ptr %q\nret i64 %v",8,false);

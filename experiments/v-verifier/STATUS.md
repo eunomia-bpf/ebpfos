@@ -4,6 +4,7 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Required output memory](REQUIRED-MEMORY-STORES-20261013.md) | Pending WK; 33 additional contracts across 31 failures, including 20 beyond the read rule | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Required memory objects](REQUIRED-MEMORY-20261013.md) | Pending WK; 280 checked arguments change in 268 of the 359 `mem_or_null` failures | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Checked buffer forwarding](FORWARDED-BUFFERS-20261013.md) | Pending WK; split copy-helper prototype repaired, instructions unchanged | 2,048 separate-native pairs, zero differences |
 | [Identity-only table ABI](IDENTITY-TABLE-ABI-20261013.md) | Pending WK; xattr linked codegen clears | 2,048 separate-native pairs, zero differences |

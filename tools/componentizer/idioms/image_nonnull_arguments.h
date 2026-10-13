@@ -73,11 +73,13 @@ inline bool checkedNonnullArgument(const llvm::Argument &argument) {
   return false;
 }
 
-// A mandatory bounded read can require an incoming memory object without
+// A mandatory bounded access can require an incoming memory object without
 // asserting a source non-null fact. The global call contract checks the actual
 // pointer and its existing extent; do not seed all-caller inference or LLVM's
 // null-undefined optimizations with this requirement. NULL-sensitive interfaces
-// retain their source branches and their nullable ABI.
+// retain their source branches and their nullable ABI. A store establishes only
+// this entry requirement; its permissions, value type and lifetime remain
+// independent verifier obligations under the existing memory contract.
 inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
   using namespace llvm;
   if(!bytes || !argument.getType()->isPointerTy() ||
@@ -109,6 +111,8 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
     Value *pointer=nullptr;Type *access=nullptr;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {
       pointer=load->getPointerOperand();access=load->getType();
+    } else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      pointer=store->getPointerOperand();access=store->getValueOperand()->getType();
     } else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction)) {
       pointer=atomic->getPointerOperand();access=atomic->getValOperand()->getType();
     } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {

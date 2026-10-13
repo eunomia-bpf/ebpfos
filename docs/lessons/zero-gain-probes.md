@@ -12,6 +12,14 @@ fails on the baseline; paired declaration tags and executable sections match,
 so that assertion is not a candidate regression. Raw is retained compressed in
 `results/v-required-memory-20261013/raw.tar.gz`.
 
+The [required-output follow-up/CSV](../../experiments/v-verifier/REQUIRED-MEMORY-STORES-20261013.md)
+adds a pure writer to that same generic control. Existing byte writers already
+had non-null contracts, so they could not exercise the store extension. The
+new writer's baseline rejects `mem_or_null`; the candidate verifies and matches
+2,048 native cases, while nullable and short callers reject before execution.
+Thirty-three additional contracts affect 31 WK failures, including 20 beyond
+the read rule; these are scoped typing deltas, awaiting WK admission.
+
 U's [source upper-bound check/CSV](../../experiments/u-imports/source-loop-bounds-20261011.md)
 exposes LLVM-proved maxima in two core originals while retaining their source
 conditions. Four paired KVM loads gain zero admissions: bounding the BTF
