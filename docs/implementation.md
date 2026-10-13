@@ -1147,3 +1147,18 @@ same raw without guest repetition. No state refinement, source cap, new
 KOperation, product edit, full run or admission gain; live memory authority,
 lifetime and compiled re-entry remain open. Next distinct candidates are
 `property_entry_get` and `xas_find`, subject to WK re-ranking and prior READMEs.
+
+PX2's [property-array lookup prototype](../experiments/proto/property-entry-verified-steps/README.md)
+uses canonical `property_entry_get`, an unmeasured 838-path loop blocker in
+completed WK `084455Z`. Real `strcmp` inlines; the unchanged two-edge split
+admits at 314/377 processed instructions with a 200-byte record. Uncut rejects
+at instruction 18. All 276 separate-native/JIT comparisons preserve 218,978
+ordered reads, input bytes and the first matching property pointer, zero
+errors; 138 original calls match the model. Native-derived array/string
+counts 1,500/52,319 match single-step phases. The README gives U exact edges,
+saved state and resumption, including the next name read before the array
+backedge and NULL-name termination. First builds/guests pass. No state
+refinement, cap, new KOperation, product edit, full run or admission gain;
+live authority/lifetime and compiled re-entry remain open. The mutable
+`xas_find` prototype is in progress; its first native fixture reused a range
+shift and is retained while the normal point-lookup initialization is repaired.
