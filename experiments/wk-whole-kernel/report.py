@@ -613,6 +613,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         row.setdefault('own_body_verdict', 'not_compiled' if not row['compiled'] else 'not_checked')
         row['own_body_admitted'] = row['admitted']
     clusters = failure_clusters(rows, auxiliary)
+    for row in rows:
+        if not row['admitted']:
+            row['failure_cause'] = cause(row)
+            row['failure_owner'] = owner(row['failure_cause'], [])
     summary = dict(denominator=20965, measured=len(rows), compiled=sum(r['compiled'] for r in rows),
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
@@ -633,6 +637,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         caller_edges=sum(len(set(filter(None, r.get('native_callees', '').split(','))))
                          for r in inventory),
         accounting='compiler-marked kfunc calls satisfy dependencies; native bodies are not eBPF admissions')
+    from native_callers import failures as native_failures, line as native_failure_line
+    summary['native_dependencies'].update(native_failures(rows, graph, auxiliary))
     cache_identity={}
     if (run/'identity.json.gz').exists():
         with gzip.open(run/'identity.json.gz','rt') as stream: cache_identity=json.load(stream)
@@ -701,6 +707,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                    'native bodies receive no eBPF admission credit.\n\n')
     if 'busybox' in summary:
         header += busybox_line(summary['busybox'])+'\n\n'
+    native_line = native_failure_line(summary['native_dependencies'])
+    if native_line:
+        header += native_line+'\n\n'
     if 'delta' in summary:
         labels = dict(compiled='compiled', admitted='own-body admitted', closure_complete='closure-complete')
         header += 'Delta from previous full run on the same IR/BTF/guest image: '+ '; '.join(

@@ -372,3 +372,7 @@ mapping for equal configurations, so comparing it with an empty list falsely
 rejects the handoff. Use the actual empty delta, and keep that failed diagnostic
 before updating the queued image. Artifact identities, companion inputs and
 configuration stay distinct from the incremental image's inherited uname.
+
+## Object verdict context, 2026-10-13
+
+The [WK verdict-cache controls/CSV](../history/wk-runs/wk-verdict-cache-20261013.md) distinguish a valid image-wide miss from unrelated-table over-invalidation. Completed native `212637Z` changed verifier image, so its 18,845 misses cannot justify cross-image reuse. An actual Clang BTF object control keeps the loaded function's authority unchanged while another function's row changes: the old full-table protocol changes its key unnecessarily. Scope the offline key to BTF-named rows, retaining every real callee and conservative full-table fallback for malformed inputs. The unchanged-ELF control also changes compiler recipe and inventory ID without scheduling a guest. All 145 host controls pass; no KVM load or speedup follows. Raw: `results/wk-20261012T212637Z/native-caller-failures/final-host-controls.log.gz`.

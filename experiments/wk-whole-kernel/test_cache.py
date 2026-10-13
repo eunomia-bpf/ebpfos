@@ -306,6 +306,14 @@ class Caching(unittest.TestCase):
         with tarfile.open(result/'kvm/cached.tar.gz') as archive:
             self.assertEqual({member.name:archive.extractfile(member).read() for member in archive},
                              {f'7.{kind}':data for kind,data in payload.items()})
+        # A new compiler recipe and inventory ID do not change this ELF's load.
+        self.cache.context['compiler_revision'] = 'changed compiler recipe'
+        (result/'load-objects/701.o.gz').write_bytes(gzip.compress(obj))
+        next_rows = {701:dict(id=701,function='root',compiled=True,verification='ready',admitted=False)}
+        with patch.object(run,'CACHE',self.cache),patch.object(run,'guest',side_effect=AssertionError('unchanged object must reuse')):
+            run.verify_all(build,result,[701],next_rows,1,128)
+        self.assertTrue(next_rows[701]['admitted'])
+        self.assertEqual(next_rows[701]['verdict_cache_origin']['load_id'],7)
 
     def test_packed_verdict_archive_preserves_empty_binary_and_saturated_logs(self):
         from zipfile import ZipFile, ZIP_STORED

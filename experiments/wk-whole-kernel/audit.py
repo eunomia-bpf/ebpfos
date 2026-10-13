@@ -60,7 +60,8 @@ def audit(run):
             obj = run/'load-objects'/f'{row["id"]}.o.gz'
             if obj.exists(): assert content(gzip.decompress(obj.read_bytes())) == object_hash
             assert row['verdict_cache_key'] == key(dict(object=object_hash,image=cache_inputs['image'],
-                btf=cache_inputs['btf'],loader=cache_inputs['loader'],protocol=cache_inputs['protocol']))
+                btf=cache_inputs['btf'],loader=cache_inputs['loader'],protocol=
+                    cache_inputs.get('object_protocols', {}).get(str(row['id']),cache_inputs['protocol'])))
     byname = {row['function']: row for row in allrows}
     byid = {row['id']: row for row in allrows}
     assert len(original) == 20965 == summary['denominator']

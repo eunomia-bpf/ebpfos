@@ -1,0 +1,13 @@
+# Reuse load verdicts by actual load inputs
+
+Raw host controls and historical receipts: `results/wk-20261012T212637Z/native-caller-failures/`. [CSV extract](wk-verdict-cache-20261013.csv).
+
+WK already keys verdicts by the complete emitted load ELF, image, BTF, loader and load protocol, independently of compiler recipe and inventory ID. The ELF includes real callee bodies, prototypes and initializers. Kernel verifier limits are fixed by the image; guest CPUs/memory and diagnostic settings remain part of the protocol. A changed image invalidates every old verdict. Completed `212637Z` and its predecessor used different images, so its 0 hits / 18,845 misses do not establish a faulty content key or justify reusing verdicts across images. The active thirty-two-entry image remains fixed. P's all-entry image is for a later boundary and will need fresh verification.
+
+One over-invalidation is repaired: the old protocol hashes the whole image's field-authority table, including functions absent from this ELF. The new key includes authority rows named by its BTF, preserving the loader's exact source-name/encoded-name matching and row order. All BTF names are a conservative superset of loaded function names. Unrecognized objects or malformed tables retain the full-table key. Changed callee authority, object bytes, image/BTF, loader or limits/protocol still miss. This changes only offline experiment cache keys; the full original authority table and actual objects passed to the loader are unchanged.
+
+An old receipt migrates only when its original full-table key matches all current inputs. Its raw JSON, verifier and libbpf outputs are retained and reparsed for named-subprogram attribution, including successes in rejected whole loads. The saved cache-input table now records each object's protocol for independent audit.
+
+`final-host-controls.log.gz` records 145 passing host controls, including real Clang BPF/BTF objects, encoded function names, callee authority, invalid unrelated rows, authority-key migration, changed image/limits misses, and unchanged-object reuse after a compiler recipe and inventory-ID change. The unchanged-object control schedules no guest and preserves a named caller success from a failed load. These controls include mocks and add no KVM admission or measured speedup. `object_lookup` in the historical readback also recovers 115 actual receipts by prepared-object content and the original verifier context.
+
+The running process retains its frozen loading implementation; this cache optimization is adopted at its next run boundary. The stateless completed reporter adopts the caller ranking when the active wave finishes.

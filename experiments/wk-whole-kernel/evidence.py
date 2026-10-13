@@ -137,6 +137,10 @@ def render(name, data):
         if value is not None: row('original functions',metric,value)
     for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
     for metric,value in summary.get('native_dependencies',{}).items():
+        if metric == 'failure_clusters':
+            for cluster in value:
+                row('native caller normalized cause', cluster['cause'], cluster['functions'])
+            continue
         if metric == 'entries': row('recorded native kfunc boundaries','registered_entries',len(value))
         elif isinstance(value,int): row('recorded native kfunc boundaries',metric,value)
     for metric,value in summary.get('idiom_annotation_coverage',{}).items():

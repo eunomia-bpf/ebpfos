@@ -221,12 +221,20 @@ def verdict_key(obj, image, btf, loader, protocol):
                     protocol=protocol))
 
 
-def read_verdict(cache, obj, image, btf, loader, protocol):
+def read_verdict(cache, obj, image, btf, loader, protocol, previous_protocol=None):
     """Migrate an old receipt only after reading its actual guest settings."""
     identity = verdict_key(obj, image, btf, loader, protocol)
     saved = cache.read_packed_record(identity)
     if saved is not None:
         return identity, saved
+    if previous_protocol is not None and previous_protocol != protocol:
+        # The old full-table key proves every authority row was identical.
+        _, old = read_verdict(cache, obj, image, btf, loader, previous_protocol)
+        if old is not None:
+            record, payload, _ = old
+            cache.put(identity, record, payload)
+            cache.count('verdict_authority_scope_migration', True)
+            return identity, cache.read_packed_record(identity)
     if not {'guest_cpus', 'guest_memory_mb'} <= protocol.keys():
         return identity, None
     legacy = {name:value for name, value in protocol.items()

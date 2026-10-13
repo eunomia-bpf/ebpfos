@@ -1,0 +1,328 @@
+scope,function_or_cause,count_or_compiled,own_body_verdict,normalized_cause,owner,raw_source
+normalized cause,dependency not compiled,179,,,P/U/V/SC (callees),native-caller-failures/ranking.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,44,,,SC,native-caller-failures/ranking.json.gz
+normalized cause,codegen: only small returns supported,9,,,V,native-caller-failures/ranking.json.gz
+normalized cause,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,7,,,V,native-caller-failures/ranking.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,6,,,V,native-caller-failures/ranking.json.gz
+normalized cause,codegen: BPF stack limit exceeded,6,,,U,native-caller-failures/ranking.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',6,,,V,native-caller-failures/ranking.json.gz
+normalized cause,ownership: # must be referenced or trusted,5,,,U,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,3,,,V,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,3,,,P,native-caller-failures/ranking.json.gz
+normalized cause,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",2,,,P,native-caller-failures/ranking.json.gz
+normalized cause,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,no_diagnostic,2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",2,,,V,native-caller-failures/ranking.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,2,,,U,native-caller-failures/ranking.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,2,,,U,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1,,,P,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,,,P,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,1,,,P,native-caller-failures/ranking.json.gz
+normalized cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,1,,,U,native-caller-failures/ranking.json.gz
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,other: # type=scalar expected=fp,1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,other: pointer store: destination is not writable,1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,pointer_provenance: # invalid mem access '<symbol>',1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,,,V,native-caller-failures/ranking.json.gz
+normalized cause,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,1,,,U,native-caller-failures/ranking.json.gz
+original native caller,___bpf_copy_key,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__console_rewind_all,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__copy_siginfo_from_user,1,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,native-caller-failures/ranking.json.gz
+original native caller,__folio_mark_dirty,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__free_one_page,1,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,native-caller-failures/ranking.json.gz
+original native caller,__hrtimer_cb_get_time,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__htab_map_lookup_and_delete_batch,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,__i8042_command,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__isolate_free_page,1,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,native-caller-failures/ranking.json.gz
+original native caller,__move_freepages_block,1,rejected,pointer_provenance: # invalid mem access 'scalar',V,native-caller-failures/ranking.json.gz
+original native caller,__nbcon_atomic_flush_pending,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__page_cache_release,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__rmqueue_pcplist,0,not_compiled,assembly: opcode=CLI; effect instruction requires its lowering: CLI,P,native-caller-failures/ranking.json.gz
+original native caller,__sys_bpf,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__sysvec_error_interrupt,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__vector_cleanup,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_adjtimex,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_capset,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_clock_gettime,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_clock_nanosleep,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_clock_settime,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_copy_file_range,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_fcntl,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_file_setattr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_futex,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_getxattrat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_ioctl,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_listns,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_memfd_create,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_mount,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_nanosleep,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_openat2,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_ppoll,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_prctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_prlimit64,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_pselect6,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_reboot,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_rt_sigaction,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_rt_sigprocmask,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_rt_sigreturn,0,not_compiled,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_rt_sigsuspend,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_rt_sigtimedwait,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sched_setaffinity,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sched_setattr,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_select,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sendfile64,0,not_compiled,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_setdomainname,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sethostname,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_setrlimit,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_settimeofday,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_setxattrat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sigaltstack,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sigprocmask,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_splice,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_sysinfo,1,rejected,other: # type=scalar expected=fp,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_uprobe,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_uretprobe,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,__x64_sys_utimensat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,acpi_enable,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,acpi_enter_sleep_state_s4bios,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,acpi_ex_system_do_stall,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,acpi_hw_legacy_sleep,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,acpi_mp_cpu_die,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,acpi_os_stall,1,rejected,verifier_limit: The sequence of # jumps is too complex.,U,native-caller-failures/ranking.json.gz
+original native caller,acpi_reboot,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,amd_pmu_wait_on_overflow,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,apic_read_boot_cpu_id,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,arch_ftrace_trampoline_func,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,arch_ftrace_update_trampoline,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,arch_uretprobe_hijack_return_addr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_bprintf_prepare,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_check,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_check_btf_info,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_check_btf_info_early,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_check_btf_line,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_check_uarg_tail_zero,1,not_checked,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user,1,rejected,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user_dynptr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user_str,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user_str_dynptr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user_task_dynptr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_copy_from_user_task_str_dynptr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_d_path,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_ebpfos_effect_copy_from_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_iter_bits_new,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_obj_get_info_by_fd,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,bpf_probe_read_compat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_probe_read_kernel,1,rejected,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",V,native-caller-failures/ranking.json.gz
+original native caller,bpf_probe_read_kernel_dynptr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_prog_load,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_raw_tp_link_attach,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,bpf_vlog_reverse_ubuf,1,not_checked,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,native-caller-failures/ranking.json.gz
+original native caller,btf_get_info_by_fd,0,not_compiled,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",P,native-caller-failures/ranking.json.gz
+original native caller,btf_new_fd,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,btf_show_start_type,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,check_and_resolve_insns,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,check_move_unevictable_folios,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,check_timer,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,clear_refs_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,comm_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,completion_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,con_font_op,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,con_set_cmap,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,con_set_trans_new,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,console_unlock,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,control_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,copy_clone_args_from_user,1,rejected,other: pointer store: destination is not writable,V,native-caller-failures/ranking.json.gz
+original native caller,copy_from_bpfptr,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,copy_from_bpfptr.9709,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,copy_mnt_id_req,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,copy_process,0,not_compiled,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,native-caller-failures/ranking.json.gz
+original native caller,copy_siginfo_from_user,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,copy_strings,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,copy_uabi_to_xstate,1,rejected,pointer_provenance: # invalid mem access 'scalar',V,native-caller-failures/ranking.json.gz
+original native caller,core_sys_select,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,cpu_latency_qos_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,create_elf_tables,0,not_compiled,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,native-caller-failures/ranking.json.gz
+original native caller,desc_update_last_finalized,1,rejected,ownership: # must be referenced or trusted,U,native-caller-failures/ranking.json.gz
+original native caller,devkmsg_llseek,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,devkmsg_open,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,devkmsg_poll,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,do_futimesat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,do_getname,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,do_oops_enter_exit,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,do_pagemap_cmd,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,do_sched_setscheduler,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,do_sys_poll,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,do_syslog,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,dump_mapping,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,dump_pagetable,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ebpfos_admission_info_ioctl,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,ebpfos_admission_runtime_info_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ebpfos_admission_seal_ioctl,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,ebpfos_fops_route_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ebpfos_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ec_guard,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,end_local_APIC_setup,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,fetch_store_strlen.8814,1,not_checked,verifier_limit: BPF program is too large. Processed # insn,U,native-caller-failures/ranking.json.gz
+original native caller,fetch_store_strlen_user,1,not_checked,verifier_limit: BPF program is too large. Processed # insn,U,native-caller-failures/ranking.json.gz
+original native caller,find_first_fitting_seq,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,find_kfunc_desc_btf,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,find_oprom,1,rejected,loop_bound: infinite loop detected at insn #,U,native-caller-failures/ranking.json.gz
+original native caller,fixup_irqs,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,folio_isolate_lru,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ftrace_verify_code,1,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,native-caller-failures/ranking.json.gz
+original native caller,futex2_setup_timeout,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,futex_parse_waitv,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,generic_map_delete_batch,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,generic_map_lookup_batch,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,generic_map_update_batch,0,not_compiled,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",P,native-caller-failures/ranking.json.gz
+original native caller,get_kernel_gp_address,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,get_page_from_freelist,0,not_compiled,assembly: opcode=CLI; effect instruction requires its lowering: CLI,P,native-caller-failures/ranking.json.gz
+original native caller,getname_long,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,handle_spurious_interrupt,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,hpet_clkevt_set_state_periodic,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_flush,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_panic_blink,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_port_close,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_probe,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_toggle_aux,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,i8042_wait_write,1,rejected,verifier_limit: The sequence of # jumps is too complex.,U,native-caller-failures/ranking.json.gz
+original native caller,import_xattr_name,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,init_8259A,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,init_acpi_pm_clocksource,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,init_hw_perf_events,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,input_event_from_user,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,input_ff_effect_from_user,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,insn_fetch_from_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,intel_init_thermal,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,intel_pmu_handle_irq,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,io_check_error,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ioapic_ack_level,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ioctl_fssetxattr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,ioctl_preallocate,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,is_prefetch,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,isolate_lru_folios,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,kfifo_copy_from_user,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,kmsg_dump_get_buffer,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,kmsg_dump_get_line,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,kthread_probe_data,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,kvmemdup_bpfptr_noprof,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,lru_activate,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,lru_add,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,lru_deactivate,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,lru_deactivate_file,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,lru_lazyfree,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,lru_move_tail,1,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,native-caller-failures/ranking.json.gz
+original native caller,map_lookup_elem,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,mc146818_avoid_UIP,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,mem_rw,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,memdup_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,memdup_user_nul,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,mlock_folio_batch,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,move_folios_to_lru,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,native_io_delay,0,not_compiled,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,native-caller-failures/ranking.json.gz
+original native caller,native_kick_ap,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,native_machine_emergency_restart,0,not_compiled,assembly: opcode=INT3; memory instruction requires its lowering: INT3,P,native-caller-failures/ranking.json.gz
+original native caller,native_restore_boot_irq_mode,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,native_stop_other_cpus,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,nbcon_context_try_acquire,1,rejected,pointer_provenance: # invalid mem access '<symbol>',V,native-caller-failures/ranking.json.gz
+original native caller,nbcon_device_release,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,nbcon_kthread_func,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,nbcon_seq_force,1,rejected,no_diagnostic,V,native-caller-failures/ranking.json.gz
+original native caller,nmi_shootdown_cpus,0,not_compiled,assembly: opcode=CLI; effect instruction requires its lowering: CLI,P,native-caller-failures/ranking.json.gz
+original native caller,nmi_trigger_cpumask_backtrace,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,oom_adj_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,oom_score_adj_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,p4_pmu_handle_irq,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,parse_topology,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,path_getxattrat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,path_removexattrat,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,perf_copy_attr,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,perf_event_query_prog_array,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,perf_ioctl,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,pidfd_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,pit_hpet_ptimer_calibrate_cpu,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,prb_first_valid_seq,1,rejected,ownership: # must be referenced or trusted,U,native-caller-failures/ranking.json.gz
+original native caller,prb_next_seq,1,rejected,ownership: # must be referenced or trusted,U,native-caller-failures/ranking.json.gz
+original native caller,prb_read_valid,1,rejected,ownership: # must be referenced or trusted,U,native-caller-failures/ranking.json.gz
+original native caller,prb_read_valid_info,1,rejected,ownership: # must be referenced or trusted,U,native-caller-failures/ranking.json.gz
+original native caller,prctl_set_mm,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,prepend,1,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,native-caller-failures/ranking.json.gz
+original native caller,print_APIC_field,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,print_ip_ins,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,print_local_APIC,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,print_worker_info,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,printk_get_next_message,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,probe_roms,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,process_fetch_insn,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,process_fetch_insn_bottom,0,not_compiled,codegen: BPF stack limit exceeded,U,native-caller-failures/ranking.json.gz
+original native caller,procfs_procmap_ioctl,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,ptrace_request,0,not_compiled,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,native-caller-failures/ranking.json.gz
+original native caller,ptrace_writedata,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,random_init,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,rb_get_reader_page,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,rcu_read_unlock_strict,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,restore_altstack,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,romchecksum,1,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,native-caller-failures/ranking.json.gz
+original native caller,sel_loadlut,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,send_pcc_cmd,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,serial8250_config_port,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,serial8250_console_write,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,serial8250_do_startup,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,set_selection_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,set_user_sigmask,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,setup_APIC_eilvt,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,setup_local_APIC,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,setup_log_buf,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,setxattr_copy,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,show_ldttss,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,show_opcodes,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,simple_attr_write_xsigned,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,simple_transaction_get,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,simple_write_to_buffer,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,size_fifo,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,smp_kick_mwait_play_dead,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,store_trace_entry_data,1,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,native-caller-failures/ranking.json.gz
+original native caller,strncpy_from_bpfptr,1,not_checked,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,native-caller-failures/ranking.json.gz
+original native caller,strncpy_from_user_nofault,1,rejected,no_diagnostic,V,native-caller-failures/ranking.json.gz
+original native caller,strndup_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,sync_Arb_IDs,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,syslog_print,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,syslog_print_all,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,thermal_throttle_offline,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,thermal_throttle_online,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,trace_parse_run_command,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,tracing_clock_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,tracing_set_trace_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,tracing_trace_options_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,try_check_zero,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,try_to_claim_block,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,tty_ioctl,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,uart_set_iso7816_config,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,uart_set_rs485_config,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,unlock_ExtINT_logic,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,unreserve_highatomic_pageblock,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,uptime_proc_show,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,user_termios_to_kernel_termios,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,user_termios_to_kernel_termios_1,1,rejected,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,native-caller-failures/ranking.json.gz
+original native caller,vcs_write,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vmemdup_user,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vpanic,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,vprintk_emit,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vt_do_kbkeycode_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vt_do_kdsk_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vt_event_wait_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vt_ioctl,0,not_compiled,codegen: only small returns supported,V,native-caller-failures/ranking.json.gz
+original native caller,vt_resizex,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,vt_setactivate,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,wait_for_lsr,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,wait_for_xmitr,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,wants_mount_setattr,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,work_ioctl,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,x86_pmu_enable,0,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,native-caller-failures/ranking.json.gz
+original native caller,x86_pmu_handle_irq,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,xstateregs_set,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz
+original native caller,zhaoxin_pmu_handle_irq,1,not_checked,dependency not compiled,V,native-caller-failures/ranking.json.gz

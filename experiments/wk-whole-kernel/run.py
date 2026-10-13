@@ -885,11 +885,14 @@ echo WK_COMPLETE
         results = completed_load_records(contents, indices)
         if CACHE is not None:
             from cache import verdict_key
+            from verdict_protocol import VerdictProtocols
             context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
                        load_protocol(run, cpus=cpus, memory_mb=GUEST_MEMORY_MB))
+            protocols = VerdictProtocols(run, context[3])
+            context = (*context[:3], protocols.full)
             for index in results:
                 obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-                identity = verdict_key(obj,*context)
+                identity = verdict_key(obj,*context[:3],protocols.for_object(obj))
                 CACHE.save_verdict(identity,{kind:contents[f'{index}.{kind}'] for kind in ('json','verifier','libbpf')},
                                    dict(run=str(run),archive=f'{number}.tar.gz',load_id=index))
     missing = sorted(set(indices)-results.keys())
@@ -963,11 +966,17 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
     keys = {}; reused = {}; objects = {}
     if CACHE is not None:
         from cache import read_verdict, write_packed_records
+        from verdict_protocol import VerdictProtocols
         context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
                    load_protocol(run, memory_mb=GUEST_MEMORY_MB))
+        protocols = VerdictProtocols(run, context[3])
+        context = (*context[:3], protocols.full)
+        object_protocols = {}
         for index in pending:
             obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-            identity, saved = read_verdict(CACHE,obj,*context); keys[index] = identity
+            protocol = protocols.for_object(obj)
+            object_protocols[str(index)] = protocol
+            identity, saved = read_verdict(CACHE,obj,*context[:3],protocol,context[3]); keys[index] = identity
             from cache import content
             objects[str(index)] = content(obj)
             if saved:
@@ -984,7 +993,8 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
             CACHE.count('stock_load',saved is not None)
         if reused: write_packed_records(run/'kvm/cached.tar.gz',reused)
         packed(run/'verdict-cache-inputs.json.gz',json.dumps(dict(objects=objects,
-            image=context[0],btf=context[1],loader=context[2],protocol=context[3])).encode())
+            image=context[0],btf=context[1],loader=context[2],protocol=context[3],
+            object_protocols=object_protocols)).encode())
         pending = [index for index in pending if index not in reused]
         print(f'stock verdict cache: {len(reused)} reused; {len(pending)} need KVM',flush=True)
         CACHE.snapshot()

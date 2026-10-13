@@ -1,0 +1,14 @@
+scope,metric,value,unit,raw_source
+cache readback and controls,host_tests_passed,145,observations,native-caller-failures/final-host-controls.log.gz
+cache readback and controls,historical_receipts_recovered_by_object_key,115,observations,native-caller-failures/readback.json.gz
+cache readback and controls,new_KVM_loads,0,observations,native-caller-failures/readback.json.gz
+cache readback and controls,completed_run_load_hits,0,observations,native-caller-failures/cache-context.json.gz
+cache readback and controls,completed_run_load_misses,18845,observations,native-caller-failures/cache-context.json.gz
+host cache control,unrelated_authority_rows,same key,outcome,native-caller-failures/final-host-controls.log.gz
+host cache control,bound_root_or_callee_authority,different key,outcome,native-caller-failures/final-host-controls.log.gz
+host cache control,changed_image_or_limits,different key,outcome,native-caller-failures/final-host-controls.log.gz
+host cache control,compiler_recipe_and_inventory_ID_change,reuse raw receipt; no guest,outcome,native-caller-failures/final-host-controls.log.gz
+host cache control,invalid_table_or_unknown_ELF,full protocol fallback,outcome,native-caller-failures/final-host-controls.log.gz
+actual verifier image,previous_image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,SHA256,native-caller-failures/cache-context.json.gz
+actual verifier image,completed_image,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e,SHA256,native-caller-failures/cache-context.json.gz
+actual verifier image,active_image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,SHA256,native-caller-failures/cache-context.json.gz

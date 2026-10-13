@@ -24,7 +24,8 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 
-def comparison_table(data, fields=('function', 'compiled', 'admitted', 'closure_complete')):
+def comparison_table(data, fields=('function', 'compiled', 'admitted', 'closure_complete',
+                                   'failure_cause', 'failure_owner', 'own_body_verdict')):
     """Historical delta readers consume names and three verdict flags only."""
     output = io.BytesIO()
     with gzip.GzipFile(fileobj=output, mode='wb', mtime=0) as packed:
