@@ -9,6 +9,9 @@
 #include "pcpu_types.h"
 #endif
 #endif
+#ifdef RT_REFERENCE_ARRIVALS
+#include "../../runtime/compiled/arrival.h"
+#endif
 #define RT_SET_INSTRUCTIONS 4096
 /* Transport capacity only; preparation refuses larger roots. */
 struct rt_entry_set_data {
@@ -28,6 +31,9 @@ struct rt_entry_set_data {
 #endif
  struct ebpfos_entry_set_member members[2],active_members[2];
  struct ebpfos_execution_slot slots[2];
+#ifdef RT_REFERENCE_ARRIVALS
+ struct ebpfos_arrival_record arrivals[2];
+#endif
  struct ebpfos_drain_scan scan;
  struct ebpfos_link_contract contract;
  struct ebpfos_link_scan selection;
@@ -40,7 +46,8 @@ enum rt_entry_set_operation { RT_SET_BEGIN,RT_SET_LOAD,RT_SET_FINISH,RT_SET_SELE
  RT_SET_PUBLISH,RT_SET_SAVE,RT_SET_CLOSE,RT_SET_CLEAR,RT_SET_GATE,RT_SET_REOPEN,
  RT_SET_SCAN,RT_SET_RETIRE,RT_SET_ENTER,RT_SET_CHANGE,
  RT_SET_LEDGER_PREPARE,RT_SET_LEDGER_DAMAGE,RT_SET_REGISTRY_DAMAGE,RT_SET_LEDGER_REPEAT,RT_SET_RETIRE_RAW,
- RT_SET_MIG_BEGIN,RT_SET_MIG_COPY,RT_SET_MIG_PUBLISH,RT_SET_MIG_ABORT,RT_SET_MIG_PREFIX };
+ RT_SET_MIG_BEGIN,RT_SET_MIG_COPY,RT_SET_MIG_PUBLISH,RT_SET_MIG_ABORT,RT_SET_MIG_PREFIX,
+ RT_SET_ARRIVAL_ACCEPT,RT_SET_ARRIVAL_BEGIN,RT_SET_ARRIVAL_COMPLETE };
 struct rt_entry_set_request { unsigned int operation,index,active,from,to;ebpfos_u64 expected; };
 extern struct rt_entry_set_data rt_entry_set_data;
 int rt_entry_set_manager(const struct rt_entry_set_request *);

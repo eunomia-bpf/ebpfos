@@ -357,3 +357,16 @@ native/eBPF KVM. Eight cancellations, eight partial-publication reversals and
 four checked inverse refusals preserve post-drain state across 288 Linux calls.
 The prior accounting mode passes. Discovery, alias rebasing, source registration
 idioms and live BusyBox binding remain open; ordinary Linux calls are unchanged.
+
+[Complete-entry input conservation/CSVs](../experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
+now combines unchanged `compiled/arrival.c` with actual complete-entry loading,
+registration journals and generated 32/40-byte migration. Bound claims reserve
+the exact accepted scalar input and its execution segment under the same writer
+as publication. Separate native/eBPF KVM matches 152 accepted/completed inputs,
+304 original allocator calls and 696 full arrival records. Waiting input survives
+loading, cancelled copying and partial publication; a claimed replacement entry
+and another waiting operation remain intact through every old descriptor close.
+Both new roots execute their queued work once, and saved tokens protect record
+reuse. The prior layout mode passes. Complete context/user/producer and alias
+discovery, source continuations and live BusyBox binding stay open; ordinary
+Linux calls and both compiled source objects remain unchanged.

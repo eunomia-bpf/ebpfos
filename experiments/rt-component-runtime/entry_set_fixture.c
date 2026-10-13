@@ -99,6 +99,17 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
 #else
   result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
 #endif
+#ifdef RT_REFERENCE_ARRIVALS
+ case RT_SET_ARRIVAL_ACCEPT:{
+  struct ebpfos_arrival_arguments arguments={request->from,request->to};
+  result=ebpfos_arrival_accept(rt_set_inventory(data),&data->arrivals[request->index],request->expected,&arguments);break;
+ }
+ case RT_SET_ARRIVAL_BEGIN:{
+  struct ebpfos_arrival_entry entry={request->expected,EBPFOS_TASK_SEGMENT};
+  result=ebpfos_arrival_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),&data->arrivals[request->index],&entry);break;
+ }
+ case RT_SET_ARRIVAL_COMPLETE:result=ebpfos_arrival_complete(rt_set_inventory(data),&data->arrivals[request->index],request->expected);break;
+#endif
  case RT_SET_ENTER:result=ebpfos_execution_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_SET_CHANGE:result=ebpfos_execution_change(rt_set_inventory(data),&data->slots[request->index],request->expected,request->from,request->to);break;
  }

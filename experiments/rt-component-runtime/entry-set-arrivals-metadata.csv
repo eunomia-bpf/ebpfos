@@ -1,0 +1,8 @@
+object,run,source_run,byte_identical,scope,code_sections_identical,different_sections
+v1.o,rt-entry-set-arrivals-20261013-02,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider,,
+v2.o,rt-entry-set-arrivals-20261013-02,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider,,
+component1.o,rt-entry-set-arrivals-20261013-02,rt-entry-set-layout-20261013-01,True,complete two-entry source object unchanged,,
+component2.o,rt-entry-set-arrivals-20261013-02,rt-entry-set-layout-20261013-01,True,complete two-entry source object unchanged,,
+manager.o,rt-entry-set-arrivals-20261013-02,rt-entry-set-arrivals-20261013-01,False,diagnostic repair changes no instruction bytes; manager debug strings name the per-run generated C path,True,.debug_str;.BTF;.debug_line_str
+component1.o,rt-entry-set-arrivals-20261013-02,rt-entry-set-arrivals-20261013-01,True,diagnostic repair changes no instruction bytes; manager debug strings name the per-run generated C path,True,
+component2.o,rt-entry-set-arrivals-20261013-02,rt-entry-set-arrivals-20261013-01,True,diagnostic repair changes no instruction bytes; manager debug strings name the per-run generated C path,True,

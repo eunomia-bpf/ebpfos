@@ -1,0 +1,9 @@
+run,stream,rows,native_compiled_equal,previous_run,complete_stream_equal
+rt-entry-set-arrivals-regression-20261013-01,cases.csv,128,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,sets.csv,34,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,state.csv,58,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,verdict.csv,1,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,effects.csv,36,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,effect-verdict.csv,1,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,migrations.csv,44,True,rt-entry-set-layout-20261013-01,True
+rt-entry-set-arrivals-regression-20261013-01,migration-verdict.csv,1,True,rt-entry-set-layout-20261013-01,True

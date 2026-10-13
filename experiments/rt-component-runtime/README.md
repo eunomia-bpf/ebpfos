@@ -653,3 +653,26 @@ python3 experiments/rt-component-runtime/run_entry_set.py --layout --out results
 the generated BTF plan, program admissions, costs and preceding regression. The
 source provider objects match the previously admitted allocator pair. One private
 object without aliases is covered; real per-CPU/user/producer discovery stays open.
+
+[Accepted inputs across complete-entry layouts/CSVs](entry-set-arrivals-analysis.md)
+applies the existing compiled arrival protocol to the complete two-entry
+allocator component, its actual registration journal and generated 32/40-byte
+migration. Separate native/eBPF KVM matches 152 accepted/completed inputs,
+304 original Linux calls, 696 complete arrival states and all object/journal
+states. Waiting inputs survive loading, cancellation and partial publication;
+a claimed new entry and another waiting input survive closing both old
+program descriptors. Both new roots execute queued work once. Saved acceptance
+and claimant tokens reject reused-record commands. The source objects are
+byte-identical to the previous layout run. The preceding layout differential
+passes and complete streams match its pushed evidence. A retained native-only
+failure expected EALREADY before the closed admission gate's actual EAGAIN;
+repair changes only diagnostic expectations. Source continuations, complete
+user/producer/alias discovery and live BusyBox binding remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --arrivals --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --layout --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_arrivals.py \
+  --run results/NEW-RUN --failed results/rt-entry-set-arrivals-20261013-01 \
+  --regression results/NEW-REGRESSION
+```

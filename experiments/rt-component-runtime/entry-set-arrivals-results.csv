@@ -1,0 +1,5 @@
+run,mode,control_rc,workload_rc,loaded_entries,closed_entries,rejected_second_entries,publications,source_calls,outer_calls,refusals,reused_failed_entry_fds,failures,partial_rollbacks,inverse_refusals,removed_journals,repeated_removals,target_checks,residual_targets,cancelled_copies,reverse_refusals,stale_commands,accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,parked
+rt-entry-set-arrivals-20261013-02,native,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16
+rt-entry-set-arrivals-20261013-02,compiled,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16
+rt-entry-set-arrivals-regression-20261013-01,native,0,0,26,26,8,9,288,144,88,8,0,8,1,9,9,137,0,8,4,32,,,,,,,
+rt-entry-set-arrivals-regression-20261013-01,compiled,0,0,26,26,8,9,288,144,88,8,0,8,1,9,9,137,0,8,4,32,,,,,,,

@@ -27,3 +27,24 @@ Document which fields change, persist or are staged at the tested phase. Include
 ## Related lessons
 
 [Pending robust operations](px1-robust-futex-pending-state.md), [effect registrations](effect-ledger-retirement.md), [test-run scope](test-run-not-execution.md).
+
+## Closed admission precedes the completed-input check, 2026-10-13
+
+The [complete-entry input test](../../experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
+first ran 152 accepted/completed operations and 304 original allocator calls in
+native KVM, then reported eight errors because duplicate entry of each completed
+held operation expected `EALREADY` while admission was closed. The existing
+bound-entry protocol returns `EAGAIN` at the closed gate before inspecting the
+operation record. Native controller exit 12 triggered producer cleanup (143);
+no compiled guest ran. Raw: `results/rt-entry-set-arrivals-20261013-01/`.
+
+The repaired diagnostic checks the actual admission phase and compares the
+whole completed record and execution segment across refusal. The separate
+native/eBPF pair then matches all 152 operations, 304 calls and 696 complete
+arrival states; both source BPF objects and the manager instruction sections match the failed
+attempt; the manager BTF/debug strings name its per-run generated C path. The preceding layout differential also passes. This repairs an
+error-precedence expectation, not a runtime/verifier rule; checking refusal and
+unchanged ownership retains the safety property instead of requiring a later
+record-specific errno before an earlier gate. Raw repaired/regression runs are
+`results/rt-entry-set-arrivals-20261013-02/` and
+`results/rt-entry-set-arrivals-regression-20261013-01/`.

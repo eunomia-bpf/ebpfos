@@ -162,7 +162,49 @@ int main(int argc,char **argv)
   else error=variant==1?(entry?native_entry_b_1(&request):native_entry_a_1(&request)):(entry?native_entry_b_2(&request):native_entry_a_2(&request));
   if(error){fprintf(stderr,"source error %d\n",error);++failures;}failures+=request.before!=variant || request.after!=variant;++outer_calls;
  };
+#ifdef RT_REFERENCE_ARRIVALS
+ unsigned accepted=0,completed_operations=0,occupied_refusals=0,stale_entries=0,stale_completions=0,deferred=0,parked=0;
+ ebpfos_u64 acceptance[2]={},claimant[2]={},previous_acceptance[2]={},previous_claimant[2]={},operation[2]={};
+ unsigned first[2]={},second[2]={};
+ std::ofstream arrivals("/output/arrivals.csv"),operations("/output/operations.csv");
+ arrivals<<"trial,event,index,expected_operation,expected_first,expected_second,operation,first,second,acceptance,claimant,state,binding,closed,slot_version,holders,slot_incarnation,source_calls,complete_record\n";
+ operations<<"trial,operation,index,entry,variant,first,second,acceptance,claimant,source_calls,complete_returned_value\n";
+ auto observe_arrival=[&](unsigned trial,const char *event,unsigned index){read();auto &record=data.arrivals[index];auto &slot=data.slots[index];
+  arrivals<<trial<<','<<event<<','<<index<<','<<operation[index]<<','<<first[index]<<','<<second[index]<<','<<record.operation<<','<<record.arguments.first<<','<<record.arguments.second<<','<<record.acceptance<<','<<record.claimant<<','<<record.state<<','<<rt_set_binding(&data)->code_version<<','<<rt_set_binding(&data)->closed<<','<<slot.record.code_version<<','<<slot.record.holders<<','<<slot.incarnation<<','<<outer_calls*2<<',';
+  auto *bytes=(const unsigned char *)&record;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<sizeof(record);++i)arrivals<<digits[bytes[i]>>4]<<digits[bytes[i]&15];arrivals<<'\n';arrivals.flush();
+  failures+=record.operation!=operation[index] || record.arguments.first!=first[index] || record.arguments.second!=second[index];};
+ auto accept_operation=[&](unsigned trial,unsigned index,ebpfos_u64 number,unsigned begin,unsigned end){
+  previous_acceptance[index]=acceptance[index];previous_claimant[index]=claimant[index];operation[index]=number;first[index]=begin;second[index]=end;
+  auto result=invoke(RT_SET_ARRIVAL_ACCEPT,index,0,number,begin,end);if(result<=0)std::exit(15);acceptance[index]=result;++accepted;
+  failures+=data.arrivals[index].acceptance!=acceptance[index] || data.arrivals[index].state!=EBPFOS_ARRIVAL_WAITING;
+  auto conserved=data.arrivals[index];expect(invoke(RT_SET_ARRIVAL_ACCEPT,index,0,number+10000,begin+1,end+1),-EBUSY,"occupied input refuses");++occupied_refusals;
+  failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;observe_arrival(trial,"accepted",index);};
+ auto stale_operation=[&](unsigned trial,unsigned index){auto conserved=data.arrivals[index];auto slot=data.slots[index];unsigned source_count=outer_calls;
+  if(previous_acceptance[index]){expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,previous_acceptance[index]),-ESTALE,"delayed old acceptance refuses");++stale_entries;}
+  if(previous_claimant[index]){expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,previous_claimant[index]),-ESTALE,"delayed old completion refuses");++stale_completions;}
+  failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0 || source_count!=outer_calls;
+  observe_arrival(trial,"stale_commands_preserved_input",index);};
+ auto begin_operation=[&](unsigned trial,unsigned index){stale_operation(trial,index);auto result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;
+  failures+=data.arrivals[index].state!=EBPFOS_ARRIVAL_CLAIMED || data.arrivals[index].claimant!=claimant[index] || data.slots[index].record.code_version!=rt_set_binding(&data)->code_version;
+  auto conserved=data.arrivals[index];auto slot=data.slots[index];expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),-EBUSY,"claimed operation refuses duplicate entry");++occupied_refusals;
+  failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
+  observe_arrival(trial,"claimed_in_published_set",index);return data.slots[index].incarnation;};
+ auto complete_operation=[&](unsigned trial,unsigned index,unsigned entry,unsigned variant,const rt_reference_call &call){
+  auto conserved=data.arrivals[index];auto slot=data.slots[index];
+  if(previous_claimant[index]){expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,previous_claimant[index]),-ESTALE,"old completion cannot finish successor");++stale_completions;}
+  failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
+  expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),0,"complete accepted operation");++completed_operations;
+  auto completed_record=data.arrivals[index];auto completed_slot=data.slots[index];
+  long long replay_error=rt_set_binding(&data)->closed?-EAGAIN:-EALREADY;
+  expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),-EALREADY,"duplicate completion refuses");++occupied_refusals;
+  expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),replay_error,"completed operation refuses duplicate execution");++occupied_refusals;
+  failures+=memcmp(&completed_record,&data.arrivals[index],sizeof(completed_record))!=0 || memcmp(&completed_slot,&data.slots[index],sizeof(completed_slot))!=0;
+  operations<<trial<<','<<operation[index]<<','<<index<<','<<entry<<','<<variant<<','<<first[index]<<','<<second[index]<<','<<acceptance[index]<<','<<claimant[index]<<','<<outer_calls*2<<',';
+  auto *bytes=(const unsigned char *)&call.block;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<sizeof(call.block);++i)operations<<digits[bytes[i]>>4]<<digits[bytes[i]&15];operations<<'\n';operations.flush();observe_arrival(trial,"completed_once",index);};
+#endif
+#ifndef RT_REFERENCE_ARRIVALS
  auto activate_slot=[&](unsigned index){auto token=invoke(RT_SET_ENTER,index);if(token<=0)std::exit(9);expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"enter executable segment");return token;};
+#endif
  auto leave_slot=[&](unsigned index,ebpfos_u64 token){expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_EXECUTING,0),0,"complete executable segment");};
  auto saved=[&](unsigned variant){expect(invoke(RT_SET_SAVE),0,"retain complete published set");active_object=candidate;candidate=nullptr;active_owned=candidate_owned;active_hold=candidate_hold;active_variant=variant;for(unsigned i=0;i<2;++i)active_fds[i]=data.active_members[i].program.fd;};
  prepare(1);load(99,0,1,false);load(99,1,1,false);auto initial=(*rt_set_candidate(&data)).handle;
@@ -182,9 +224,19 @@ int main(int argc,char **argv)
  for(unsigned trial=0;trial<8;++trial){
   unsigned next=active_variant^3,held_entry=trial%2;ebpfos_u64 old=rt_set_active(&data)->handle;
   struct rt_reference_hold hold={};if(compiled)active_hold.write(&hold,sizeof(hold));else memset((void *)&native_reference_hold,0,sizeof(native_reference_hold));
-  auto segment=activate_slot(0);rt_reference_call held={};held.hold=1;
+#ifdef RT_REFERENCE_ARRIVALS
+  accept_operation(trial,1,1000+trial*3,(trial%8)*16,(trial%8)*16+8+trial%8);
+  auto segment=begin_operation(trial,1);expect(invoke(RT_SET_CHANGE,1,0,segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute held accepted operation");
+#else
+  auto segment=activate_slot(0);
+#endif
+  rt_reference_call held={};held.hold=1;
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_ARRIVALS
+  held.start=data.arrivals[1].arguments.first;held.end=data.arrivals[1].arguments.second;observe_arrival(trial,"held_source_executing",1);
+#else
   held.start=(trial%8)*16;held.end=held.start+8+trial%8;
+#endif
 #else
   held.flags=2;held.pages=trial+1;held.retain=1;
 #endif
@@ -192,6 +244,9 @@ int main(int argc,char **argv)
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
   do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
   if(!hold.entered || returned)std::exit(10);auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
+#ifdef RT_REFERENCE_ARRIVALS
+  accept_operation(trial,0,1001+trial*3,(trial%8)*16,(trial%8)*16+8);auto conserved_input=data.arrivals[0];
+#endif
   auto bad_start=std::chrono::steady_clock::now();prepare(next);load(trial,0,next,false);discarded_handle=(*rt_set_candidate(&data)).handle;discarded_fd=data.members[0].program.fd;
   expect(invoke(RT_SET_FINISH,0,0,discarded_handle),-EAGAIN,"missing entry refuses readiness");++refusals;
   expect(invoke(RT_SET_SELECT),0,"selected incomplete candidate");expect(invoke(RT_SET_PUBLISH),-EAGAIN,"missing entry refuses publication");++refusals;
@@ -209,13 +264,25 @@ int main(int argc,char **argv)
 #ifdef RT_SET_EFFECTS
   prepare_ledger();observe_effects(trial,"prepared_targets");
 #endif
+#ifdef RT_REFERENCE_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"preserved_across_complete_loading",0);
+#endif
   auto prep_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-prep_start).count();
   auto closed_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_GATE),0,"close complete old set");expect(invoke(RT_SET_SCAN,0,0,old),-EBUSY,"actual held old entry");
   expect(invoke(RT_SET_PUBLISH),-EBUSY,"held entry refuses all-entry publication");++refusals;
   expect(invoke(RT_SET_CLOSE,1,1,old),-EBUSY,"published entry refuses raw close");++refusals;
   expect(invoke(RT_SET_RETIRE,0,1,old),-EBUSY,"held set refuses retirement");++refusals;observe(trial,"held_refusals");failures+=returned.load();
+#ifdef RT_REFERENCE_ARRIVALS
+  expect(invoke(RT_SET_ARRIVAL_BEGIN,0,0,acceptance[0]),-EAGAIN,"accepted input parks behind held old entry");++parked;
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"parked_with_old_call",0);
+#endif
   hold.stop=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.stop,1);
-  worker.join();failures+=held.after!=active_variant;leave_slot(0,segment);
+  worker.join();failures+=held.after!=active_variant;
+#ifdef RT_REFERENCE_ARRIVALS
+  complete_operation(trial,1,held_entry,active_variant,held);leave_slot(1,segment);
+#else
+  leave_slot(0,segment);
+#endif
   auto drained_bytes=snapshot(trial,"drained_state",active_owned);
 #ifndef RT_REFERENCE_LAYOUT
   failures+=drained_bytes!=held_bytes;
@@ -228,10 +295,19 @@ int main(int argc,char **argv)
   for(unsigned i=0;i<2;++i)expect(invoke(RT_SET_CLOSE,i,0,selected),-EBUSY,"migration retains every candidate entry");
   expect(invoke(RT_SET_ENTER,1),-EAGAIN,"migration retains admission writer");
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,cancelled_token),-EAGAIN,"incomplete copying cannot publish any entry");
+#ifdef RT_REFERENCE_ARRIVALS
+  auto unaccepted=data.arrivals[1];expect(invoke(RT_SET_ARRIVAL_ACCEPT,1,0,1002+trial*3,64+trial*4,72+trial*4),-EAGAIN,"acceptance defers while copier owns writer");++deferred;
+  failures+=memcmp(&unaccepted,&data.arrivals[1],sizeof(unaccepted))!=0;observe_arrival(trial,"preserved_during_reserved_copy",0);
+#endif
   expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next),0,"copy actual object before cancellation");observe_migration(trial,"copied_before_cancel");
   expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");++cancelled;
   failures+=snapshot(trial,"cancel_preserves_post_drain_state",active_owned)!=drained_bytes || data.candidate_registration.set.state!=EBPFOS_SET_READY || data.migration.transaction.cursor.error!=-EIO;
-  observe_migration(trial,"cancelled_complete_set");prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after cancellation");
+  observe_migration(trial,"cancelled_complete_set");
+#ifdef RT_REFERENCE_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"preserved_after_copy_cancel",0);
+  accept_operation(trial,1,1002+trial*3,64+trial*4,72+trial*4);auto second_input=data.arrivals[1];
+#endif
+  prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after cancellation");
   if(next==1){
    expect(invoke(RT_SET_MIG_PREFIX),0,"set unsupported prefix value");auto unsupported=storage(2),unchanged_target=storage(1);
    auto inverse_token=invoke(RT_SET_MIG_BEGIN);if(inverse_token<=0)return 14;
@@ -256,6 +332,10 @@ int main(int argc,char **argv)
   expect(invoke(RT_SET_PUBLISH),-ESTALE,"partial two-entry publication rolls back");++partial_rollbacks;
 #endif
   failures+=memcmp(&conserved_registry,&(*rt_set_registry(&data)),sizeof(conserved_registry))!=0 || data.domain.binding.code_version!=old || !data.domain.binding.closed || data.candidate_registration.ledger.applied!=0;
+#ifdef RT_REFERENCE_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
+  observe_arrival(trial,"preserved_after_publication_rollback",0);observe_arrival(trial,"preserved_after_publication_rollback",1);
+#endif
   observe_effects(trial,"partial_publication_reversed");
   failures+=snapshot(trial,"partial_publication_preserves_state",active_owned)!=drained_bytes;
   prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after rollback");
@@ -279,7 +359,14 @@ int main(int argc,char **argv)
   observe_migration(trial,"published_complete_layout_set");
 #endif
   auto closed_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-closed_start).count();
-  auto pending=invoke(RT_SET_ENTER,1);if(pending<=0)std::exit(9);observe(trial,"new_entry_pending");
+#ifdef RT_REFERENCE_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
+  observe_arrival(trial,"waiting_in_published_layout",0);observe_arrival(trial,"waiting_in_published_layout",1);
+  auto pending=begin_operation(trial,0);unsigned pending_index=0;unsigned warm_entry=0;++parked;
+#else
+  auto pending=invoke(RT_SET_ENTER,1);if(pending<=0)std::exit(9);unsigned pending_index=1;unsigned warm_entry=1;
+#endif
+  observe(trial,"new_entry_pending");
   expect(invoke(RT_SET_RETIRE,0,1,old),-ESTALE,"stale old zero after new entry");++refusals;
   expect(invoke(RT_SET_SCAN,0,0,old),0,"new pending entry does not pin old set");auto retire_start=std::chrono::steady_clock::now();
 #ifdef RT_SET_EFFECTS
@@ -294,28 +381,59 @@ int main(int argc,char **argv)
   close_member(1,1,old);close_member(0,1,old);expect(invoke(RT_SET_CLEAR,0,1,old),0,"clear completely retired set");bpf_object__close(active_object);active_object=nullptr;
   auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retire_start).count();saved(next);
   expect(invoke(RT_SET_CLOSE,1,1,old),-ESTALE,"delayed retired-set close refuses replacement");++refusals;
-  expect(invoke(RT_SET_CHANGE,1,0,pending,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"new entry executes after old retirement");
+#ifdef RT_REFERENCE_ARRIVALS
+  failures+=memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;observe_arrival(trial,"new_pending_survives_all_old_closes",0);observe_arrival(trial,"waiting_survives_all_old_closes",1);
+#endif
+  expect(invoke(RT_SET_CHANGE,pending_index,0,pending,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"new entry executes after old retirement");
   rt_reference_call warm={};
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_ARRIVALS
+  warm.start=data.arrivals[0].arguments.first;warm.end=data.arrivals[0].arguments.second;
+#else
   warm.start=(trial%8)*16;warm.end=warm.start+8;
+#endif
 #else
   warm.flags=2;warm.pages=1;warm.retain=1;
 #endif
 #ifdef RT_SET_EFFECTS
   check_targets();observe_effects(trial,"replacement_retained");
 #endif
-  source(next,1,active_fds[1],warm);leave_slot(1,pending);observe(trial,"retired_and_reentered");snapshot(trial,"new_set_state",active_owned);
+  source(next,warm_entry,active_fds[warm_entry],warm);
+#ifdef RT_REFERENCE_ARRIVALS
+  complete_operation(trial,0,warm_entry,next,warm);
+#endif
+  leave_slot(pending_index,pending);
+#ifdef RT_REFERENCE_ARRIVALS
+  auto second_segment=begin_operation(trial,1);expect(invoke(RT_SET_CHANGE,1,0,second_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute second parked input");
+  rt_reference_call second_call={};second_call.start=data.arrivals[1].arguments.first;second_call.end=data.arrivals[1].arguments.second;
+  source(next,1,active_fds[1],second_call);complete_operation(trial,1,1,next,second_call);leave_slot(1,second_segment);
+#endif
+  observe(trial,"retired_and_reentered");snapshot(trial,"new_set_state",active_owned);
   for(unsigned request=0;request<16;++request){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 11;
-   auto start=std::chrono::steady_clock::now();auto token=activate_slot(0);rt_reference_call call={};unsigned entry=request%2;
+   auto start=std::chrono::steady_clock::now();rt_reference_call call={};unsigned entry=request%2;
+#ifdef RT_REFERENCE_ARRIVALS
+   accept_operation(trial,0,2000+iteration,(seed%8)*16,(seed%8)*16+8+seed%8);auto token=begin_operation(trial,0);
+   expect(invoke(RT_SET_CHANGE,0,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute BusyBox scalar input");
+#else
+   auto token=activate_slot(0);
+#endif
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_ARRIVALS
+   call.start=data.arrivals[0].arguments.first;call.end=data.arrivals[0].arguments.second;
+#else
    call.start=(seed%8)*16;call.end=call.start+8+seed%8;
+#endif
 #else
    call.flags=request%2?4:2;call.pages=seed;call.retain=1;
 #endif
 #ifdef RT_SET_EFFECTS
    check_targets();
 #endif
-   source(next,entry,active_fds[entry],call);leave_slot(0,token);auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+   source(next,entry,active_fds[entry],call);
+#ifdef RT_REFERENCE_ARRIVALS
+   complete_operation(trial,0,entry,next,call);
+#endif
+   leave_slot(0,token);auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
 #ifdef RT_REFERENCE_LAYOUT
    printf("%u,%u,%u,%u,%d,%d,%d,%d,%d,%d,%d,%d\n",iteration,trial,entry,next,call.block.scan_hint,call.block.scan_hint_start,call.block.contig_hint,call.block.contig_hint_start,call.block.left_free,call.block.right_free,call.block.first_free,call.block.nr_bits);
 #else
@@ -356,6 +474,9 @@ int main(int argc,char **argv)
  std::ofstream("/output/verdict.csv")<<"loaded_entries,closed_entries,rejected_second_entries,publications,source_calls,outer_calls,refusals,reused_failed_entry_fds,failures\n"<<loads<<','<<closes<<','<<rejections<<','<<publications<<','<<outer_calls*2<<','<<outer_calls<<','<<refusals<<','<<reused<<','<<failures<<'\n';
 #ifdef RT_REFERENCE_LAYOUT
  std::ofstream("/output/migration-verdict.csv")<<"cancelled_copies,reverse_refusals,stale_commands,publications,failures\n"<<cancelled<<','<<reverse_refusals<<','<<stale_migrations<<','<<publications<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_ARRIVALS
+ std::ofstream("/output/arrival-verdict.csv")<<"accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,parked,failures\n"<<accepted<<','<<completed_operations<<','<<occupied_refusals<<','<<stale_entries<<','<<stale_completions<<','<<deferred<<','<<parked<<','<<failures<<'\n';
 #endif
  return failures?12:0;
 }

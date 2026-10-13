@@ -376,3 +376,18 @@ configuration stay distinct from the incremental image's inherited uname.
 ## Object verdict context, 2026-10-13
 
 The [WK verdict-cache controls/CSV](../history/wk-runs/wk-verdict-cache-20261013.md) distinguish a valid image-wide miss from unrelated-table over-invalidation. Completed native `212637Z` changed verifier image, so its 18,845 misses cannot justify cross-image reuse. An actual Clang BTF object control keeps the loaded function's authority unchanged while another function's row changes: the old full-table protocol changes its key unnecessarily. Scope the offline key to BTF-named rows, retaining every real callee and conservative full-table fallback for malformed inputs. The unchanged-ELF control also changes compiler recipe and inventory ID without scheduling a guest. All 145 host controls pass; no KVM load or speedup follows. Raw: `results/wk-20261012T212637Z/native-caller-failures/final-host-controls.log.gz`.
+
+## Per-run generated C paths in otherwise unchanged code, 2026-10-13
+
+The [complete-entry input report](../../experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
+first requires whole manager ELF equality between its failed/native-only and
+successful KVM attempts after a C++ diagnostic-only correction. The generated
+migration C lives under each run's work directory. The manager's instruction
+and relocation sections match exactly, while `.debug_str`, `.BTF` and
+`.debug_line_str` differ only by that run-directory path; both source component
+ELFs match byte for byte. Whole-object equality was a false diagnostic demand,
+not evidence of changed runtime behavior. The corrected extractor reports both
+whole-object inequality and exact instruction equality without rewriting any
+admission input. A compressed report diagnostic and the differing-section CSV
+remain with `results/rt-entry-set-arrivals-20261013-02/`; no guest rerun or
+performance attribution follows from this reporting correction.
