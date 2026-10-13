@@ -1,0 +1,4 @@
+attempt,stage,outcome,kvm_executed,detail,raw
+preflight,source extraction,complete,0,One canonical function; policy pointer offset472; table stride12/frequency offset8,results/proto-cpufreq-unsorted-20261013-preflight
+01,native host link,failed,0,Unused hidden kernel declarations; __tracepoint_amd_pstate_cppc_req2 undefined,results/proto-cpufreq-unsorted-20261013-01
+02,separate native and eBPF KVM,complete,1,2268 original calls;4536 compiled comparisons;234670 ordered reads;zero errors,results/proto-cpufreq-unsorted-20261013-02

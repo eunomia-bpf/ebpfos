@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,1,1,0,32790,1000000,775,775,4,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-cpufreq-unsorted-20261013-02
+1,0,443,2365,107552,360,39,1,0,1,642,1000000,31,31,1,1,0,2268,117335,106587,257,0,,results/proto-cpufreq-unsorted-20261013-02
+16,0,506,2650,107552,360,39,1,0,1,822,1000000,41,41,2,1,1,2268,117335,6120,16,0,,results/proto-cpufreq-unsorted-20261013-02

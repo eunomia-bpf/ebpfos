@@ -1,0 +1,2 @@
+source_latch,source_header,condition,resumption,executed_backedges,required_saved_values,private_saved_cells,record_bytes,raw
+cpufreq_table_index_unsorted.bb.18,cpufreq_table_index_unsorted.bb.4,all nonterminal records including invalid and out-of-range rows,read frequency from advanced 12-byte table record,106587,table base; target/min/max/relation; next pointer/index; best and fallback indices/scores; phase,39,360,results/proto-cpufreq-unsorted-20261013-02

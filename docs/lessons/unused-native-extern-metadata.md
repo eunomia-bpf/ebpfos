@@ -15,6 +15,18 @@ remain in `results/v-constant-index-arguments-20261011/raw.tar.gz`.
 
 On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 784-object original cut. The symbols lacked executable relocations; DCE and the C++ unused-extern pass removed 21. Three retained IR uses until instcombine removed a tautological-assumption load and unreachable/dead constant users were pruned. All 24 reported relocations then disappeared, but two four-vCPU KVM rounds each admitted zero of 24 and exposed later faults/variables/container access. The full cohort was not rerun. Raw: results/u-unused-extern-20261005/ and results/u-unused-extern-2-20261005/. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
+The October 13 [unsorted frequency-table prototype](../../experiments/proto/cpufreq-unsorted-verified-steps/analysis.md)
+hit the same declaration-retention problem during the native host link:
+its selected leaf still carried unused hidden kernel externs, and LLD refused
+`__tracepoint_amd_pstate_cppc_req2`. Ordinary LLVM `globaldce` removes the
+unreferenced declarations before native/BPF code generation. Both original
+and observed native LLVM bodies are byte-identical before and after cleanup;
+the retained comparison records that directly. Failed setup
+`results/proto-cpufreq-unsorted-20261013-01/` never runs KVM. The corrected
+`-02/` pair completes 4,536 separate-native comparisons; the loop-cut result
+is separate from this pre-guest dependency cleanup. Do not satisfy unused
+hidden symbols with substitute definitions or change the selected source.
+
 ## Root cause
 
 The October 11 [pointer-loop JIT prototype](../../experiments/proto/pointer-loop-jit/README.md)
