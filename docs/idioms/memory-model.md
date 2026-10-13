@@ -1,5 +1,15 @@
 # Memory model: checked typed pointer stores
 
+The [private construction source check/CSV](../../experiments/u-imports/private-construction-20261013.md)
+distinguishes self-links from publication using an existing guarded source
+return-noalias object. Earlier helper reads and writes must exclude the
+self-link cells; formal nocapture cannot excuse a reload that exports the
+address. This recovers seven source values on the normal allocator
+constructor's successful returns, six with source NULL checks. It grants no
+allocation extent, lifetime, linked phase or effective non-null read.
+The first-chunk constructor, every-writer phases and allocator restart proof
+remain open; both scoped originals still reject.
+
 Option **(b)** is approved (operator, 2026-10-10). Work continues without an
 operator wait: counterexamples correct the end-state rule, and the operator may
 redirect it. Linux addresses/layouts stay unchanged; the generic upstreamable

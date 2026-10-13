@@ -5,6 +5,7 @@
 #include "llvm/Analysis/AliasAnalysis.h"
 #include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/CFG.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
@@ -37,6 +38,115 @@ inline SourceFieldAddress sourceFieldAddress(llvm::Value *pointer,
   if (!delta.isSignedIntN(64))return {};
   return {root,delta.getSExtValue(),std::nullopt};
 }
+inline bool sourceNonzeroBeforeCall(llvm::Value *value,llvm::CallBase &site,
+                                   llvm::DominatorTree &dominance) {
+  using namespace llvm;
+  for (BasicBlock &block:*site.getFunction()) {
+    auto *branch=dyn_cast<BranchInst>(block.getTerminator());
+    auto *test=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+    if (!test || !test->isEquality())continue;
+    Value *other=test->getOperand(0)==value ? test->getOperand(1) :
+        test->getOperand(1)==value ? test->getOperand(0) : nullptr;
+    if (!isa_and_nonnull<ConstantPointerNull>(other))continue;
+    unsigned edge=test->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
+    BasicBlockEdge selected(&block,branch->getSuccessor(edge));
+    if (selected.isSingleEdge() && dominance.dominates(selected,site.getParent()))return true;
+  }
+  return false;
+}
+// Ordinary LLVM source confinement, not a verifier allocation or lifetime
+// contract. Self-links in an unpublished returned object need not expose it
+// to a later call. Reads of their bytes, address conversion, aliases passed
+// to opaque helpers and publication into any other object remain unknown.
+inline bool sourcePrivateObjectBeforeCall(llvm::CallBase &object,
+    llvm::CallBase &site,const llvm::DataLayout &layout,
+    const std::function<bool(llvm::CallBase &,llvm::MemoryLocation)> &accesses) {
+  using namespace llvm;
+  Function &owner=*site.getFunction();DominatorTree dominance(owner);LoopInfo loops(dominance);
+  Function *destination=site.getCalledFunction();
+  if (!destination || site.isInlineAsm() || site.hasOperandBundles() ||
+      destination->isInterposable() || destination->isVarArg() ||
+      site.getFunctionType()!=destination->getFunctionType() ||
+      site.getCallingConv()!=destination->getCallingConv())return false;
+  if (object.getFunction()!=&owner || !object.hasRetAttr(Attribute::NoAlias) ||
+      !object.getType()->isPointerTy() || object.getType()->getPointerAddressSpace() ||
+      loops.getLoopFor(object.getParent()) || loops.getLoopFor(site.getParent()) ||
+      !dominance.dominates(&object,&site) || !sourceNonzeroBeforeCall(&object,site,dominance))return false;
+  SmallVector<Value *,16> values{&object};SmallPtrSet<Value *,16> visited;
+  SmallVector<StoreInst *,4> selfLinks;SmallVector<LoadInst *,4> reads;
+  SmallPtrSet<CallBase *,4> helpers;
+  auto before=[&](Instruction *instruction) {
+    return instruction==&site || isPotentiallyReachable(instruction,&site,nullptr,&dominance,&loops);
+  };
+  for (unsigned i=0;i<values.size();++i) {
+    Value *value=values[i];if (!visited.insert(value).second)continue;
+    for (User *user:value->users()) {
+      auto *instruction=dyn_cast<Instruction>(user);
+      if (!instruction || instruction->getFunction()!=&owner)return false;
+      if (!before(instruction) || isa<DbgInfoIntrinsic>(instruction))continue;
+      if (auto *gep=dyn_cast<GetElementPtrInst>(instruction)) {
+        if (!gep->isInBounds() || gep->getPointerOperand()!=value)return false;
+        values.push_back(gep);continue;
+      }
+      if (auto *store=dyn_cast<StoreInst>(instruction)) {
+        if (store->getValueOperand()==value) {
+          auto address=sourceFieldAddress(store->getPointerOperand(),layout);
+          if (store->isAtomic() || !address.exact || address.root!=&object ||
+              address.offset<0 || !store->getValueOperand()->getType()->isPointerTy())return false;
+          selfLinks.push_back(store);
+        } else if (store->getPointerOperand()!=value)return false;
+        continue;
+      }
+      if (auto *load=dyn_cast<LoadInst>(instruction)) {
+        if (load->getPointerOperand()!=value || load->isAtomic() || load->isVolatile())return false;
+        reads.push_back(load);continue;
+      }
+      if (auto *test=dyn_cast<ICmpInst>(instruction)) {
+        if (!test->isEquality() || (!isa<ConstantPointerNull>(test->getOperand(0)) &&
+                                  !isa<ConstantPointerNull>(test->getOperand(1))))return false;
+        continue;
+      }
+      if (auto *call=dyn_cast<CallBase>(instruction)) {
+        if (call==&site || call->isInlineAsm() || call->hasOperandBundles())return false;
+        helpers.insert(call);continue;
+      }
+      // Includes pointer PHIs, integer/byte views, returns on a path that
+      // can re-enter this call, and all other address-observing operations.
+      return false;
+    }
+  }
+  for (LoadInst *load:reads) {
+    auto address=sourceFieldAddress(load->getPointerOperand(),layout);
+    auto size=layout.getTypeStoreSize(load->getType());
+    if (!address.exact || size.isScalable())return false;
+    for (StoreInst *link:selfLinks) {
+      auto cell=sourceFieldAddress(link->getPointerOperand(),layout);
+      if (__int128(address.offset)<__int128(cell.offset)+layout.getPointerSize(0) &&
+          __int128(cell.offset)<__int128(address.offset)+size.getFixedValue())return false;
+    }
+  }
+  for (CallBase *call:helpers) {
+    Function *callee=call->getCalledFunction();
+    if (!callee || callee->isDeclaration() || callee->isInterposable() || callee->isVarArg() ||
+        call->getFunctionType()!=callee->getFunctionType() ||
+        call->getCallingConv()!=callee->getCallingConv() || !callee->getReturnType()->isVoidTy())return false;
+    // Inspect source bodies rather than trusting formal nocapture: reloading
+    // a self-link can export the same address through a different SSA value.
+    for (Instruction &instruction:instructions(*callee)) {
+      if (isa<DbgInfoIntrinsic>(instruction))continue;
+      if (isa<CallBase>(instruction) || isa<PtrToIntInst>(instruction) ||
+          isa<IntToPtrInst>(instruction) || isa<AddrSpaceCastInst>(instruction))return false;
+      if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+        if (!store->getValueOperand()->getType()->isIntegerTy() || store->isAtomic() || store->isVolatile())return false;
+      } else if (auto *load=dyn_cast<LoadInst>(&instruction)) {
+        if ((!load->getType()->isPointerTy() && !load->getType()->isIntegerTy()) ||
+            load->isAtomic() || load->isVolatile())return false;
+      } else if (instruction.mayWriteToMemory())return false;
+    }
+    for (StoreInst *link:selfLinks)if (accesses(*call,MemoryLocation::get(link)))return false;
+  }
+  return true;
+}
 // Does a direct source call possibly write this exact caller field? This
 // supplies only a sequential effect, never allocation, lifetime, publication,
 // concurrent stability or a permission to reload a stored pointer.
@@ -47,7 +157,8 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
     SourceFieldAddress target,uint64_t fieldBytes,llvm::Function &owner,
     llvm::AAResults &aliases,const llvm::DataLayout &layout,
     const std::function<SourceFieldAddress(llvm::Value *)> &actualAddress,
-    const std::function<SourceFieldAddress(SourceFieldAddress)> &cellValue={}) {
+    const std::function<SourceFieldAddress(SourceFieldAddress)> &cellValue={},
+    bool includeReads=false) {
   using namespace llvm;
   using Address=SourceFieldAddress;
   auto offset=[&](Value *pointer)->Address {
@@ -65,18 +176,7 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
   auto sourceNonzero=[&](Value *value) {
     if (site.getFunction()!=&owner)return false;
     if (!sourceDominance)sourceDominance=std::make_unique<DominatorTree>(owner);
-    for (BasicBlock &block:owner) {
-      auto *branch=dyn_cast<BranchInst>(block.getTerminator());
-      auto *test=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
-      if (!test || !test->isEquality())continue;
-      Value *other=test->getOperand(0)==value ? test->getOperand(1) :
-          test->getOperand(1)==value ? test->getOperand(0) : nullptr;
-      if (!isa_and_nonnull<ConstantPointerNull>(other))continue;
-      unsigned edge=test->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
-      BasicBlockEdge selected(&block,branch->getSuccessor(edge));
-      if (selected.isSingleEdge() && sourceDominance->dominates(selected,site.getParent()))return true;
-    }
-    return false;
+    return sourceNonzeroBeforeCall(value,site,*sourceDominance);
   };
   std::function<Address(Value *,const Arguments &)> translate;
   llvm::SmallPtrSet<Value *,8> resolving;
@@ -173,7 +273,7 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
       return !length || !length->getValue().isIntN(64) ||
           overlaps(object,length->getZExtValue());
     }
-    if (callee->isDeclaration())return !call.onlyReadsMemory();
+    if (callee->isDeclaration())return includeReads ? !call.doesNotAccessMemory() : !call.onlyReadsMemory();
     if (!active.insert(callee).second)return true; // No recursive effect assumption.
     auto finish=make_scope_exit([&]{active.erase(callee);});
     Arguments arguments;
@@ -185,6 +285,8 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
           auto *length=dyn_cast<ConstantInt>(memory->getLength());
           if (!length || !length->getValue().isIntN(64) || memory->isVolatile() ||
               overlaps(translate(memory->getRawDest(),arguments),length->getZExtValue()))return true;
+          if (includeReads)if (auto *transfer=dyn_cast<MemTransferInst>(memory);
+              transfer && overlaps(translate(transfer->getRawSource(),arguments),length->getZExtValue()))return true;
         } else if (inspect(*nested,arguments,false))return true;
       } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         auto size=layout.getTypeStoreSize(store->getValueOperand()->getType());
@@ -192,6 +294,9 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
             overlaps(translate(store->getPointerOperand(),arguments),size.getFixedValue()))return true;
       } else if (auto *load=dyn_cast<LoadInst>(&instruction)) {
         if (load->isVolatile() || load->isAtomic())return true;
+        auto size=layout.getTypeStoreSize(load->getType());
+        if (includeReads && (size.isScalable() ||
+            overlaps(translate(load->getPointerOperand(),arguments),size.getFixedValue())))return true;
       } else if (instruction.mayWriteToMemory())return true;
     }
     return false;
@@ -200,10 +305,16 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
 }
 inline bool sourceCallMayWriteField(llvm::CallBase &site,
     const llvm::MemoryLocation &field,llvm::AAResults &aliases,
-    const llvm::DataLayout &layout) {
+    const llvm::DataLayout &layout,bool includeReads=false) {
   if (!field.Size.hasValue() || !field.Size.isPrecise())return true;
   using namespace llvm;
   Function &owner=*site.getFunction();
+  auto target=sourceFieldAddress(const_cast<Value *>(field.Ptr),layout);
+  if (auto *object=dyn_cast_or_null<CallBase>(target.root);
+      target.exact && object && sourcePrivateObjectBeforeCall(*object,site,layout,
+          [&](CallBase &helper,MemoryLocation cell) {
+            return sourceCallMayWriteField(helper,cell,aliases,layout,true);
+          }))return false;
   std::unique_ptr<DominatorTree> dominance;
   std::unique_ptr<MemorySSA> memory;
   std::unique_ptr<LoopInfo> loops;
@@ -261,6 +372,6 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
   return sourceCallMayWriteFieldMapped(site,
       sourceFieldAddress(const_cast<llvm::Value *>(field.Ptr),layout),
       field.Size.getValue(),*site.getFunction(),aliases,layout,
-      actual,resolve);
+      actual,resolve,includeReads);
 }
 } // namespace ebpfos

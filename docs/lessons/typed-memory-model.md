@@ -1,5 +1,14 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [private construction follow-up/CSV](../../experiments/u-imports/private-construction-20261013.md)
+recovers seven normal-return allocator pointer values, six source-checked
+non-null, by separating self-links from publication. A nocapture formal alone
+does not establish confinement when the callee can reload the same address
+from a self-link; complete source reads/writes must exclude those cells.
+Both real allocator bodies still reject, and every effective nullability
+table remains exact. Preserve this distinction before converting a sequential
+constructor result into a published reader contract.
+
 If each new source record needs another narrow write or pointer contract, the compiler may be adapting to a model that cannot express the intended in-place typed kernel memory.
 
 The [allocator constructor check/CSV](../../experiments/u-imports/allocator-writer-layout-20261013.md)
