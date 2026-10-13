@@ -681,8 +681,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if summary['native_dependencies']['caller_edges']:
-        header += ('Declared native kfunc calls satisfy dependencies in these totals. '
-                   'Native bodies retain `native_entry` status and contribute no eBPF own-body admissions.\n\n')
+        header += ('Compiler-marked native kfunc calls satisfy dependencies; '
+                   'native bodies receive no eBPF admission credit.\n\n')
     if 'busybox' in summary:
         header += busybox_line(summary['busybox'])+'\n\n'
     if 'delta' in summary:
@@ -710,19 +710,20 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     elif previous and not previous[-1].get('shared_state_external',False) and not limit:
         header += 'The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.\n\n'
     header += (verifier_image_label(run) +
-        'Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. '
-        'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
-        'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
-        'Test entries are never executed.\n\n')
+        'Own-body admission is named global-function success, including failed loads. '
+        'Callees use real global bodies; compiler-kept static helpers are checked in caller context. '
+        'Missing dependencies or checks stopped before a body remain unmeasured; no placeholders or entry execution. ')
+    if identity.get('source_key'):
+        header += f'Compiler recipe `{identity["source_key"][:12]}`. '
+    header = header.rstrip()+'\n\n'
     if 'incremental' in summary:
         metrics=summary['incremental']; operations=metrics['operations']
         phase='Content-addressed rerun' if any(value and name.startswith('lower/') and name.endswith('_reused')
             for name,value in operations.items()) else 'Initial compile-cache population'
         header += (f'{phase}: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
-            f'cache load lookups: {operations.get("stock_load_reused",0)} hits / '
+            f'load cache lookups (including recovery): {operations.get("stock_load_reused",0)} hits / '
             f'{operations.get("stock_load_executed",0)} misses. '
-            'Recovery can repeat lookups; guest retries reuse their selected inputs. '
-            'Cached raw logs undergo the same named-body/closure audit.')
+            'Cached logs receive the same named-body/closure audit.')
         timing=ROOT/'results/wk-cache/single-pass-timing.json.gz'
         if timing.exists():
             with gzip.open(timing,'rt') as stream: measured=json.load(stream)
@@ -741,17 +742,16 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         elif label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'
         elif label == 'no_diagnostic': label = 'verifier stopped without diagnostic'
         header += f'| {label} | {c["functions"]} | {c["owner"]} |\n'
-    header += '\nBlocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
+    header += '\nCallees/bindings ranked by compiled functions blocked (overlapping): '+ '; '.join(
         '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.'
     if compiled_bindings:
         header += ' Unresolved extern bindings to compiled functions (SC): '+ '; '.join(
             '`'+d['callee']+'` '+str(d['functions']) for d in compiled_bindings[:3])+'.'
     header += '\n\n'
-    header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
-        f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
-        f'Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/{run.name}.tar.gz`; '
-        'actual compiler/KVM payloads remain in compressed P9 records. '
-        'After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.\n\n'
+    header += (f'Closure requires every recorded eBPF dependency, including auxiliaries, to admit; open edges block it. '
+        f'[Analysis/CSV](../../docs/history/wk-runs/{run.name}.md); '
+        f'full cause/idiom/callee breakdown and named flags: `results/wk-history/{run.name}.tar.gz`. '
+        'Compressed P9 inputs remain; unused raw retires after the analysis/CSV push.\n\n'
         f'Rerun: `{rerun_command(identity)}`.')
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'

@@ -288,3 +288,20 @@ graph traversal. The regression fails on the old reporter; 91 host controls
 pass after repair. Baseline 18,309 / 3,184 / 2,872 flags remain unchanged; no
 compiler or KVM run is added. Compact history omits auxiliary compile flags
 and load diagnostics, so this readback does not reconstruct their verdicts.
+
+## Native registration kinds in handoff counts, 2026-10-13
+
+WK's source-only handoff preflight first counted only `NATIVE_FUNCTION`,
+reporting 14 declarations for the queued 26-import list and SC's 31-import
+list, and 18 for P's 30-import list. Registration declarations also include
+`NATIVE_INLINE_FUNCTION` and `NATIVE_STATIC_CALL`; count each registered
+target once. `NATIVE_ALIAS`, argument tags and enum bounds add contracts,
+not registrations. The corrected counts agree with P's [GS family/CSVs](../../experiments/p-asm-files/native-gsbase-20261013.md)
+and SC's [mask family/CSV](../../experiments/sc-static-calls/NATIVE-MASK-20261013.md).
+Their registration declarations share the queued 26 entries; P adds four and
+SC adds five, giving 35 distinct declarations present at kernel `bc6c3a057`.
+This comparison creates no merged-image verdict: the separate KVM cohorts
+remain separate, and WK's active eleven-import wave and checked queued
+26-import image stay unchanged. Use the registration set's actual ELF extent
+for image counts, as P's [idle readback/CSVs](../../experiments/p-asm-files/native-idle-20261013.md)
+already does when correcting its earlier IRQ image count.
