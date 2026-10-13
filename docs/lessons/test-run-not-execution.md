@@ -112,3 +112,14 @@ The initial transport's completion text did not check the helper rc;
 publication now requires the actual helper success. A guest's final marker
 proves transport completion, not source entry execution. Raw
 `results/proto-atomic-or-retry-collapse-20261011/` retains every attempt.
+
+## Held runtime abort used the wrong output attribute, 2026-10-13
+
+The first corrected [abort-command run](../../experiments/rt-component-runtime/abort-command-analysis.md)
+finishes natively, but its compiled guest exits 21 after four original calls.
+The held-call transport supplied `ctx_out`, which the actual syscall test
+implementation in `kernel/kernel/bpf/syscall.c` rejects before entering BPF.
+This recurrence removes that attribute and reads the private reply copied back
+through `ctx_in`. The manager had admitted at 10,654 processed instructions;
+admission did not establish that the rejected held call ran. Raw and CSV keep
+that partial guest separate from the successful rerun.

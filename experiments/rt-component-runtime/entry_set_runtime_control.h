@@ -11,7 +11,12 @@ extern volatile struct rt_runtime_hold native_runtime_hold;
 }
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
- bpf_map *maps[2][4]={};
+#ifdef RT_REFERENCE_ABORT_COMMAND
+ static constexpr unsigned map_count=5;
+#else
+ static constexpr unsigned map_count=4;
+#endif
+ bpf_map *maps[2][map_count]={};
  bpf_object *handover=nullptr,*objects[2]={};int handover_fd=-1;Blob memory,hold;
  struct rt_runtime_owner data={};ebpfos_link_contract contracts[2]={};
  ebpfos_u64 segment=0;unsigned holder=0;std::vector<char> log=std::vector<char>(32<<20);
@@ -56,8 +61,12 @@ struct RuntimeOwner {
 #else
    ".data.layout.old",".data.layout.new",
 #endif
-   ".data.runtime.hold"};
-  for(unsigned i=0;i<4;++i){
+   ".data.runtime.hold"
+#ifdef RT_REFERENCE_ABORT_COMMAND
+   ,".data.mig.hold"
+#endif
+  };
+  for(unsigned i=0;i<map_count;++i){
    // libbpf can rename a reused map. Retain its actual object before reuse.
    maps[index][i]=bpf_object__find_map_by_name(objects[index],names[i]);
    if(!maps[index][i]){fprintf(stderr,"runtime preparation missing map %s\n",names[i]);std::exit(20);}

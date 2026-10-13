@@ -1,0 +1,4 @@
+run,guest_executed,source_executed,reason,native_completed,compiled_original_calls,held_abort_executed
+rt-abort-command-unsafe-20261013-01,False,False,host held-call lambda lacked its result type and the struct keyword; no guest,,,
+rt-abort-command-unsafe-20261013-02,False,False,host hold storage definition was in the excluded variant branch; no guest,,,
+rt-abort-command-20261013-01,,,syscall test interface rejects ctx_out; context is copied back through ctx_in,True,4,False

@@ -275,3 +275,22 @@ guests match 288 original Linux calls and all 58 object/44 transaction states.
 The unchanged accounting regression passes. This covers one explicitly owned
 pointer-free object, not general alias discovery, owner-death recovery or source
 registration producers; Design Safety remains the rule location.
+
+## A held compiled abort terminated a newer transaction, 2026-10-13
+
+The [allocator command differential](../../experiments/rt-component-runtime/abort-command-analysis.md)
+reproduces the ownership gap in product runtime C. An abort validates its old
+token and holds. Another abort finishes and a new begin reuses the domain. The
+held old abort then rolls back that newer journal, marks its cursor aborted and
+releases its writer. Both separate native/eBPF KVM guests reproduce old token
+51 terminating new token 53; no replacement is published in the diagnostic.
+
+The compiled runtime now atomically claims aborting/publishing from copying,
+then validates its retained token and inventory/binding. Another command cannot
+reuse or release the domain while this command changes the journal. A rejected
+inverse releases only command ownership, retaining the transaction writer for
+repair. Publication failure reverses the journal within the publisher's owned
+command. The existing phase field suffices; record layouts remain unchanged.
+Copy/advance still require the serialized owner, and old-protocol calls must
+finish before adoption. The bounded test hold adds scheduling evidence, not
+owner-death recovery or all-context discovery.

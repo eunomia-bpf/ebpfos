@@ -475,3 +475,14 @@ migration. It remains accepted through aborts and publication, then a new claim
 runs it in the new graph after old entries close. Complete input/slot records
 and separate-native KVM output check this combined protocol, including actual
 manager replacement. General entry ownership and live BusyBox binding remain open.
+
+Migration abort and publication now claim the cursor's command phase before
+validating the retained token and changing the journal. A transaction writer
+alone did not exclude two calls already inside recovery: an old held abort
+could terminate a newer transaction. Abort/publish command ownership prevents
+that reuse until the owning command finishes. Failed inverses return the
+command phase to copying while retaining the inventory writer for repair.
+Actual generated copies and cursor advance remain serialized by their owner.
+[Separate-KVM counterexample, repair and manager replacement](../experiments/rt-component-runtime/abort-command-analysis.md)
+retain the measured scope. Existing old-protocol calls must finish before
+adopting the command protocol.

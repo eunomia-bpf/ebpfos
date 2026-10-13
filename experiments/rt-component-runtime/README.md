@@ -924,3 +924,34 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --state-baseline results/rt-pending-defer-20261013-01 \
   --baseline results/rt-pending-defer-runtime-20261013-01 --prefix pending-handoff
 ```
+
+The [migration command ownership measurement](abort-command-analysis.md)
+reproduces a held old abort terminating a newer transaction in both KVM guests.
+Compiled product C now claims abort/publish command phases and validates the
+retained token after that claim. Competing abort/publication refuses while an
+abort owns the journal; retry and inverse failure preserve exclusion. A bounded
+diagnostic hold interrupts the actual API after command ownership, and is
+compiled only in these tests. Native Linux runs separately. The historical
+algorithm lives only in `migration_abort_legacy.c`; it is never a fallback.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-abort \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-abort-command-unsafe-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-deferrals \
+  --pending-handoff --abort-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-abort-command-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover \
+  --completion-checks --defer-closed --pending-handoff --abort-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-abort-command-runtime-NEW
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/rt-abort-command-NEW --regression results/rt-abort-command-runtime-NEW \
+  --state-baseline results/rt-pending-handoff-20261013-01 \
+  --baseline results/rt-pending-handoff-runtime-20261013-02 \
+  --abort-counterexample results/rt-abort-command-unsafe-NEW --prefix abort-command
+```

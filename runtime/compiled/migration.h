@@ -3,7 +3,8 @@
 #define EBPFOS_COMPILED_MIGRATION_H
 #include "effects.h"
 enum ebpfos_migration_phase { EBPFOS_MIGRATION_IDLE, EBPFOS_MIGRATION_COPYING,
- EBPFOS_MIGRATION_ABORTED, EBPFOS_MIGRATION_PUBLISHED };
+ EBPFOS_MIGRATION_ABORTED, EBPFOS_MIGRATION_PUBLISHED,
+ EBPFOS_MIGRATION_ABORTING, EBPFOS_MIGRATION_PUBLISHING };
 struct ebpfos_migration_cursor {
  ebpfos_u64 token, retiring_version, selected_version, expected, completed;
  unsigned int phase;
@@ -37,9 +38,17 @@ int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token,
  * admission still closed. Neither abort nor publication accepts another journal
  * or selection. Both require the token returned by begin, retained by the
  * command/continuation, so delayed commands cannot act on a reused domain.
- * An unavailable inverse retains ownership for repair and retry. */
+ * Abort/publish claim the command phase, then recheck the retained token;
+ * another command cannot release/reuse the domain while either is in flight.
+ * A refused inverse releases the command phase while retaining the inventory
+ * writer for repair/retry. The owner still serializes actual copy/advance;
+ * this command exclusion does not make generated stores concurrent-safe. */
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *, ebpfos_u64 token, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *, ebpfos_u64 token);
+#ifdef EBPFOS_TEST_MIGRATION_ABORT_HOLD
+/* Diagnostic scheduling only; absent from production builds. */
+void ebpfos_test_migration_abort_hold(ebpfos_u64 token);
+#endif
 #endif

@@ -67,6 +67,10 @@ struct rt_entry_set_request { unsigned int operation,index,active,from,to;ebpfos
  long long response;
 #endif
 };
+#if defined(EBPFOS_TEST_MIGRATION_ABORT_HOLD) || defined(RT_REFERENCE_ABORT_COMMAND)
+struct rt_abort_hold {ebpfos_u64 armed,entered,stop,timed_out;};
+extern volatile struct rt_abort_hold rt_abort_hold;
+#endif
 extern struct rt_entry_set_data rt_entry_set_data;
 int rt_entry_set_manager(RT_SET_REQUEST_QUALIFIER struct rt_entry_set_request *);
 static inline struct ebpfos_entry_set *rt_set_candidate(struct rt_entry_set_data *data)

@@ -55,6 +55,7 @@ def main():
     parser.add_argument('--slot-counterexample', type=Path)
     parser.add_argument('--completion-counterexample', type=Path)
     parser.add_argument('--defer-counterexample', type=Path)
+    parser.add_argument('--abort-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -90,6 +91,8 @@ def main():
             streams += ('defer-closed.csv',)
         if configuration.get('pending_handoff'):
             streams += ('pending-handoff.csv', 'pending-handoff-verdict.csv')
+        if configuration.get('abort_ownership'):
+            streams += ('abort-commands.csv','abort-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -336,11 +339,11 @@ def main():
         current = gzip.decompress((args.run / name).read_bytes())
         previous = gzip.decompress((args.state_baseline / name).read_bytes())
         same_code = executable_sections(current) == executable_sections(previous)
-        if not json.loads(raw(args.run, 'context.json')).get('slot_tokens') or json.loads(raw(args.run, 'context.json')).get('pending_handoff'):
+        if not json.loads(raw(args.run, 'context.json')).get('slot_tokens') or (json.loads(raw(args.run, 'context.json')).get('pending_handoff') and not json.loads(raw(args.run, 'context.json')).get('abort_ownership')):
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference=('return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference=('migration command phase ownership' if json.loads(raw(args.run, 'context.json')).get('abort_ownership') else 'return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -349,7 +352,7 @@ def main():
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((previous / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=previous.name))
-    if regression_configuration.get('pending_handoff'):
+    if regression_configuration.get('pending_handoff') and not regression_configuration.get('abort_ownership'):
         for name in ('manager1.o.gz','manager2.o.gz','runtime-owner.o.gz'):
             current=gzip.decompress((args.regression/name).read_bytes())
             previous=gzip.decompress((args.baseline/name).read_bytes())
@@ -557,6 +560,50 @@ def main():
                 assert int(group['completed_new_entry']['source_calls'])==int(group['old_set_closed']['source_calls'])+2
             handoff_rows.extend(dict(run=run.name,mode=mode,**r) for r in states_handoff)
     if handoff_rows:write('pending-handoff',handoff_rows)
+    abort_rows = []
+    for run in (args.run,args.regression):
+        configuration=json.loads(raw(run,'context.json'))
+        if not configuration.get('abort_ownership'):continue
+        abort_count=168 if configuration.get('racing_arrivals') else 160
+        for mode in ('native','compiled'):
+            directory=run/mode;verdict=rows(directory,'abort-verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('trials','abort_refusals','publish_refusals','restart_refusals','source_calls','failures')]==[8,8,8,8,abort_count*2,0]
+            results.append(dict(run=run.name,mode=mode,stream='abort-verdict.csv',**verdict))
+            commands=rows(directory,'abort-commands.csv');assert len(commands)==40
+            for trial in range(8):
+                group={r['event']:r for r in commands if int(r['trial'])==trial}
+                assert set(group)=={'first_held','second_refused','publish_refused','restart_refused','first_finished'}
+                held=group['first_held'];token=int(held['old_token'])
+                assert int(held['generation'])==token and token&1 and held['phase']=='4' and held['closed']=='1' and held['completed']=='1' and held['candidate_state']=='5'
+                for event,result in (('second_refused',-16),('publish_refused',-16),('restart_refused',-11)):
+                    record=group[event];assert int(record['result'])==result and record['generation']==held['generation'] and record['phase']=='4'
+                    assert all(record[field]==held[field] for field in ('binding','closed','candidate_state','complete_transaction','complete_arrivals','old_storage','new_storage'))
+                finished=group['first_finished'];assert finished['result']=='-5' and finished['phase']=='2' and finished['error']=='-5' and int(finished['generation'])==token+1 and finished['candidate_state']=='2'
+                assert all(finished[field]==held[field] for field in ('binding','closed','completed','complete_arrivals','old_storage','new_storage'))
+                before=struct.unpack('<QQQQQIi',bytes.fromhex(held['complete_transaction'])[:48])
+                after=struct.unpack('<QQQQQIi',bytes.fromhex(finished['complete_transaction'])[:48])
+                assert before[0]==token and after==before[:5]+(2,-5)
+            abort_rows.extend(dict(run=run.name,mode=mode,**r) for r in commands)
+    if abort_rows:write('abort-commands',abort_rows)
+    if args.abort_counterexample:
+        diagnostic=[]
+        for mode in ('native','compiled'):
+            directory=args.abort_counterexample/mode
+            assert raw(directory,'control.rc').strip()=='12' and raw(directory,'workload.rc').strip()=='143'
+            verdict=rows(directory,'abort-counterexample.csv')[0]
+            old_token,new_token=int(verdict['old_token']),int(verdict['new_token'])
+            assert new_token>old_token and old_token&1 and new_token&1
+            assert [int(verdict[k]) for k in ('second_abort','old_return','new_phase','new_generation_odd','failures')]==[-5,-5,2,0,0]
+            commands=rows(directory,'abort-commands.csv');assert len(commands)==4
+            group={r['event']:r for r in commands}
+            held=group['first_held'];started=group['new_transaction_started'];finished=group['old_call_aborted_successor']
+            assert held['phase']=='1' and int(held['generation'])==old_token
+            assert started['phase']=='1' and int(started['generation'])==new_token and int(started['new_token'])==new_token
+            assert finished['phase']=='2' and int(finished['generation'])==new_token+1 and finished['result']=='-5'
+            assert all(started[field]==finished[field] for field in ('binding','closed','complete_arrivals','old_storage','new_storage'))
+            assert struct.unpack('<Q',bytes.fromhex(finished['complete_transaction'])[:8])[0]==new_token
+            diagnostic.extend(dict(run=args.abort_counterexample.name,mode=mode,**r) for r in commands)
+        write('abort-counterexample',diagnostic)
     if args.defer_counterexample:
         diagnostic=[]
         for mode in ('native','compiled'):
@@ -745,6 +792,12 @@ def main():
     for run in args.attempts:
         guest = (run / 'native').exists()
         if guest:
+            if run.name=='rt-abort-command-20261013-01':
+                assert raw(run/'native','control.rc').strip()==raw(run/'native','workload.rc').strip()=='0'
+                assert raw(run/'compiled','control.rc').strip()=='21' and raw(run/'compiled','workload.rc').strip()=='143'
+                assert len(rows(run/'compiled','cpu-calls.csv'))==2
+                attempts.append(dict(run=run.name,native_completed=True,compiled_original_calls=4,held_abort_executed=False,reason='syscall test interface rejects ctx_out; context is copied back through ctx_in'))
+                continue
             if run.name.startswith('rt-completion-pair-unsafe-'):
                 assert raw(run/'native','control.rc').strip()=='12' and raw(run/'compiled','control.rc').strip()=='4'
                 assert raw(run/'native','workload.rc').strip()==raw(run/'compiled','workload.rc').strip()=='143'
@@ -777,6 +830,10 @@ def main():
             log = raw(run, 'failure.log')
             if 'libbpf.a' in log and 'no such file or directory' in log:
                 reason = 'retired RT build tree removed the libbpf archive; no guest'
+            elif 'incomplete type' in log or "hidden by a non-type declaration" in log:
+                reason='host held-call lambda lacked its result type and the struct keyword; no guest'
+            elif 'undefined reference to `native_abort_hold' in log:
+                reason='host hold storage definition was in the excluded variant branch; no guest'
             elif 'unused-but-set-variable' in log:
                 reason = 'host serial configuration had an unused claim-race flag; guard it with the claim mode; no guest'
             else:

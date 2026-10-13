@@ -27,6 +27,9 @@
 extern "C" {
 int native_set_manager(RT_SET_REQUEST_QUALIFIER rt_entry_set_request *);
 extern struct rt_entry_set_data native_set_data;
+#ifdef RT_REFERENCE_ABORT_COMMAND
+extern volatile struct rt_abort_hold native_abort_hold;
+#endif
 volatile struct rt_reference_hold native_reference_hold;
 int native_entry_a_1(rt_reference_call *);int native_entry_b_1(rt_reference_call *);
 int native_entry_a_2(rt_reference_call *);int native_entry_b_2(rt_reference_call *);
@@ -363,6 +366,96 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   auto hex=[&](const void *pointer,unsigned size){claim_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)claim_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   hex(&before,sizeof(before));hex(&data.arrivals[index],sizeof(before));hex(&slot,sizeof(slot));hex(&data.slots[index],sizeof(slot));claim_states<<'\n';claim_states.flush();
   return result;
+ };
+#endif
+#ifdef RT_REFERENCE_ABORT_COMMAND
+ unsigned abort_trials=0,abort_refusals=0,abort_publish_refusals=0,abort_restart_refusals=0;
+ std::ofstream abort_commands("/output/abort-commands.csv");
+ abort_commands<<"trial,event,old_token,new_token,result,generation,binding,closed,phase,error,completed,journal_state,journal_applied,candidate_state,complete_transaction,complete_arrivals,old_storage,new_storage\n";
+ auto observe_abort=[&](unsigned trial,const char *event,ebpfos_u64 old_token,ebpfos_u64 new_token,long long result){read();
+  auto &transaction=data.migration.transaction;
+  abort_commands<<trial<<','<<event<<','<<old_token<<','<<new_token<<','<<result<<','<<rt_set_inventory(&data)->generation<<','<<rt_set_binding(&data)->code_version<<','<<rt_set_binding(&data)->closed<<','<<transaction.cursor.phase<<','<<transaction.cursor.error<<','<<transaction.cursor.completed<<','<<transaction.journal.state<<','<<transaction.journal.applied<<','<<rt_set_candidate(&data)->state;
+  auto hex=[&](const void *pointer,unsigned size){abort_commands<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)abort_commands<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&transaction,sizeof(transaction));hex(data.arrivals,sizeof(data.arrivals));
+  for(unsigned v=1;v<=2;++v){auto bytes=storage(v);hex(bytes.data(),bytes.size());}
+  abort_commands<<'\n';abort_commands.flush();
+ };
+ auto abort_owned=[&](unsigned trial,ebpfos_u64 token)->long long{
+  Blob memory;struct rt_abort_hold control={};control.armed=token;
+  if(compiled){
+   bpf_map *map=
+#ifdef RT_REFERENCE_HANDOVER
+    runtime.map(4);
+#else
+    bpf_object__find_map_by_name(manager,".data.mig.hold");
+#endif
+   memory.locate(manager,map,".data.mig.hold","rt_abort_hold",sizeof(control));memory.write(&control,sizeof(control));
+  }else{native_abort_hold.armed=token;native_abort_hold.entered=0;native_abort_hold.stop=0;native_abort_hold.timed_out=0;}
+#ifdef RT_REFERENCE_HANDOVER
+  auto runtime_segment=runtime.invoke(RT_RUNTIME_ENTER,1);if(runtime_segment<=0)std::exit(21);
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"abort call retains actual runtime");
+#endif
+  int held_fd=manager_fd;std::atomic<bool> returned{false};std::atomic<long long> held_result{0};
+  rt_entry_set_request request={};request.operation=RT_SET_MIG_ABORT;request.expected=token;
+#ifdef RT_REFERENCE_HANDOVER
+  unsigned held_variant=runtime.current;
+#endif
+  std::thread worker([&](){
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   int error=0;
+   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);
+    error=bpf_prog_test_run_opts(held_fd,&run);if(!error)error=run.retval;
+   }else{
+#ifdef RT_REFERENCE_HANDOVER
+    error=held_variant?native_set_manager_2(&request):native_set_manager(&request);
+#else
+    error=native_set_manager(&request);
+#endif
+   }
+   if(error){fprintf(stderr,"held abort entry error %d\n",error);++failures;}
+#ifdef RT_REFERENCE_RACING
+   held_result=request.response;
+#else
+   // The contender has returned before this held call is released.
+   if(compiled){struct rt_entry_set_data final={};manager_memory.read(&final,sizeof(final));held_result=final.result;}
+   else held_result=native_set_data.result;
+#endif
+   returned=true;
+  });
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  do{if(compiled)memory.read(&control,sizeof(control));else control.entered=__sync_val_compare_and_swap(&native_abort_hold.entered,0,0);
+   if(control.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
+  if(!control.entered || returned)std::exit(21);
+  observe_abort(trial,"first_held",token,0,0);auto before=data.migration.transaction;
+  auto second=invoke(RT_SET_MIG_ABORT,0,0,token);
+#ifdef RT_UNSAFE_ABORT_COMMAND
+  expect(second,-EIO,"old second abort releases the transaction");failures+=data.migration.transaction.cursor.token!=before.cursor.token;observe_abort(trial,"second_completed",token,0,second);
+  prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,rt_set_binding(&data)->code_version),0,"new zero after second abort");
+  auto successor=invoke(RT_SET_MIG_BEGIN);if(successor<=0)std::exit(21);observe_abort(trial,"new_transaction_started",token,successor,successor);
+#else
+  expect(second,-EBUSY,"another abort cannot steal command ownership");++abort_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_abort(trial,"second_refused",token,0,second);
+  auto publishing=invoke(RT_SET_MIG_PUBLISH,0,0,token);expect(publishing,-EBUSY,"publish refuses an owned abort command");++abort_publish_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_abort(trial,"publish_refused",token,0,publishing);
+  auto restart=invoke(RT_SET_MIG_BEGIN);expect(restart,-EAGAIN,"an in-flight abort cannot reuse the candidate");++abort_restart_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_abort(trial,"restart_refused",token,0,restart);
+#endif
+  if(compiled){memory.read(&control,sizeof(control));control.stop=1;memory.write(&control,sizeof(control));}
+  else __sync_lock_test_and_set(&native_abort_hold.stop,1);
+  worker.join();read();if(compiled)memory.read(&control,sizeof(control));else control.timed_out=__sync_val_compare_and_swap(&native_abort_hold.timed_out,0,0);
+  expect(held_result,-EIO,"held abort completes its own request");failures+=control.timed_out;
+#ifdef RT_REFERENCE_HANDOVER
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_EXECUTING,0),0,"completed abort releases actual runtime call");
+#endif
+#ifdef RT_UNSAFE_ABORT_COMMAND
+  observe_abort(trial,"old_call_aborted_successor",token,successor,held_result);
+  failures+=data.migration.transaction.cursor.token!=(ebpfos_u64)successor || successor<=(long long)token || data.migration.transaction.cursor.phase!=EBPFOS_MIGRATION_ABORTED || (rt_set_inventory(&data)->generation&1);
+  std::ofstream("/output/abort-counterexample.csv")<<"old_token,new_token,second_abort,old_return,new_phase,new_generation_odd,failures\n"<<token<<','<<successor<<','<<second<<','<<held_result<<','<<data.migration.transaction.cursor.phase<<','<<(rt_set_inventory(&data)->generation&1)<<','<<failures<<'\n';
+  std::exit(failures?22:12);
+#else
+  failures+=data.migration.transaction.cursor.token!=token || data.migration.transaction.cursor.phase!=EBPFOS_MIGRATION_ABORTED || rt_set_inventory(&data)->generation!=token+1;
+  observe_abort(trial,"first_finished",token,0,held_result);++abort_trials;return held_result.load();
+#endif
  };
 #endif
  unsigned pending_completion_refusals=0,completion_pair_checks=0;
@@ -862,9 +955,19 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
   observe_migration(trial,"copied_before_cancel");
 #ifdef RT_REFERENCE_RACING
+#ifdef RT_REFERENCE_ABORT_COMMAND
+  expect(abort_owned(trial,cancelled_token),-EIO,"exclusive abort before racing producers");
+  prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh zero after owned abort");
+  cancelled_token=invoke(RT_SET_MIG_BEGIN);if(cancelled_token<=0)std::exit(21);
+  expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next),0,"new partial copy before producer race");
+#endif
   race_offers(trial,cancelled_token);
 #else
+#ifdef RT_REFERENCE_ABORT_COMMAND
+  expect(abort_owned(trial,cancelled_token),-EIO,"cancel copied candidate with command ownership");
+#else
   expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");
+#endif
 #endif
   ++cancelled;
 #ifdef RT_REFERENCE_HANDOVER
@@ -1164,6 +1267,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_PENDING_HANDOFF
  std::ofstream("/output/pending-handoff-verdict.csv")<<"handoffs,pending_only_refusals,stale_refusals,accepted,completed,source_calls,failures\n"<<pending_handoffs<<','<<pending_only_refusals<<','<<handoff_stale_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_ABORT_COMMAND
+ std::ofstream("/output/abort-verdict.csv")<<"trials,abort_refusals,publish_refusals,restart_refusals,source_calls,failures\n"<<abort_trials<<','<<abort_refusals<<','<<abort_publish_refusals<<','<<abort_restart_refusals<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
