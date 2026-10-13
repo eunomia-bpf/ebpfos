@@ -12,6 +12,53 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_declared_native_entries_keep_their_declaration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                HERE/'fixtures/asm_files.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(
+                function='sum_loop',size=1,source_candidates=[dict(
+                object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])])))
+            for mode in ('imported','unmarked','wrong-name','wrong-section','malformed','defined'):
+                marked=mode!='unmarked'
+                section='.text' if mode=='wrong-section' else '.ksyms'
+                entry='!{!"sum_loop", !"other", i32 7, i32 8}' if mode=='wrong-name' else \
+                    '!{!"sum_loop"}' if mode=='malformed' else \
+                    '!{!"sum_loop", !"sum_loop", i32 7, i32 8}'
+                metadata=' !ebpfos.native.entry !0' if marked else ''
+                declaration=f'declare{metadata} i64 @sum_loop(i64) section "{section}"\n'
+                if mode=='defined':
+                    declaration=f'define i64 @sum_loop(i64 %n) section "{section}"{metadata} {{ ret i64 %n }}\n'
+                source='target triple = "x86_64-pc-linux-gnu"\n'+declaration+'''
+@callbacks=global ptr @sum_loop
+define i64 @caller(i64 %n) {
+ %r=call i64 @sum_loop(i64 %n)
+ ret i64 %r
+}
+'''+('!0='+entry+'\n' if marked else '')
+                (work/'input.ll').write_text(source)
+                subprocess.run(['opt-18','-load-pass-plugin',BUILD/'batch.so',
+                    '-passes=ebpfos-asm-file-batch,verify',work/'input.ll','-S','-o',work/'output.ll'],
+                    check=True,capture_output=True,env=dict(os.environ,
+                    EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
+                    EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),EBPFOS_ASM_FILES_IMAGE='none',
+                    EBPFOS_ASM_FILES_REPORT=str(work/'report.json')))
+                report=json.loads((work/'report.json').read_text());row=report['functions'][0]
+                self.assertEqual(row['lifted'],mode not in ('imported','defined'),(mode,row))
+                ir=(work/'output.ll').read_text()
+                self.assertIn('@callbacks = global ptr @sum_loop',ir)
+                self.assertIn('call i64 @sum_loop(i64 %n)',ir)
+                if mode=='imported':
+                    self.assertIn('declare !ebpfos.native.entry !0 i64 @sum_loop(i64) section ".ksyms"',ir)
+                    self.assertEqual(row['status'],'declared native entry')
+                    before=subprocess.check_output(['opt-18',work/'input.ll','-S','-o','-'],text=True)
+                    self.assertEqual(ir,before)
+                if mode=='defined':
+                    self.assertEqual(row['status'],'existing IR body')
+                    self.assertIn('ret i64 %n',ir)
+
     def test_source_call_ranges_qualify_phase_frame_variants_only(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

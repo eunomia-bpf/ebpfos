@@ -4,6 +4,17 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+SC's [assembly import preservation/CSV](../../experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md)
+reproduces the inventory conflict from WK's actual imported `nop_func`
+declaration and original ELF bytes. The assembly lifter recreated a body in
+`.ksyms`; subsequent initializer deferral retained that body despite the native
+inventory. Preserving already checked native declarations in the lifter clears
+the unchanged inventory refusal on this one-symbol input. The declaration is
+byte-identical, six generic cases and all 18 assembly-batch tests pass. Other
+declarations and real definitions retain their existing behavior. No native
+entry, function-value representation, KVM verdict or original admission is
+added; the containing WK rerun remains pending.
+
 The [October 13 callback import repair/CSV](../../experiments/sc-static-calls/NATIVE-INITIALIZER-REGRESSIONS-20261013.md)
 reproduces five new SC compilation losses after import deleted callbacks still
 referenced by `special_mapping_vmops`. A kfunc call declaration cannot

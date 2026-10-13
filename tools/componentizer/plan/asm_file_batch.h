@@ -333,9 +333,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     std::set<CallInst *> clearCallers;
     std::map<CallInst *,std::set<unsigned>> cZeroHigh;
     std::map<std::string,std::pair<FunctionRegisterABI,std::vector<CallInst *>>> cContexts;
-    unsigned unresolved=0;bool created=false;
+    unsigned unresolved=0;bool created=false,nativeEntry=false;
   };
   std::map<std::string,Binding> bindings;
+  SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
+  unsigned nativeEntryKind=~0U;
+  for (unsigned kind=0;kind<metadataKinds.size();++kind)
+    if (metadataKinds[kind]=="ebpfos.native.entry") nativeEntryKind=kind;
   // Establish all prototypes before emitting anything, including callees
   // referenced by another assembly function. Never guess a missing ABI.
   for (auto *row:rows) {
@@ -344,6 +348,18 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     if (binding.function && binding.function->getSubprogram())
       binding.prototype=binding.function->getSubprogram()->getType();
     if (binding.function && !binding.function->isDeclaration()) continue;
+    // NativeSet has already checked this declaration against the selected
+    // image. Lifting its machine body would recreate a definition in .ksyms
+    // and invalidate the declaration-only native inventory.
+    if (binding.function && binding.function->getSection()==".ksyms" &&
+        nativeEntryKind!=~0U) {
+      auto *entry=binding.function->getMetadata(nativeEntryKind);
+      auto *symbol=entry && entry->getNumOperands()==4 ?
+          dyn_cast<MDString>(entry->getOperand(1)) : nullptr;
+      if (symbol && symbol->getString()==binding.function->getName()) {
+        binding.nativeEntry=true;continue;
+      }
+    }
     if (binding.function && !cABI(*binding.function,binding.abi)) binding.failure="unsupported declared ABI";
     for (auto *call:index.calls[name]) {
       FunctionRegisterABI observed;
@@ -381,7 +397,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     facts.incomingFacts([&](StringRef name) {return incoming.incoming(name);});
     nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,*nativeSymbols,nativeInlineRegisterOwners);
     for (auto &[name,binding]:bindings) {
-      if (!binding.function || !binding.function->isDeclaration() || !binding.failure.empty()) continue;
+      if (!binding.function || !binding.function->isDeclaration() || binding.nativeEntry || !binding.failure.empty()) continue;
       auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;
       std::map<std::string,unsigned> owners;
       bool compatible=true;
@@ -440,7 +456,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   callerPasses.registerFunctionAnalyses(callerAnalyses);
   for (auto &[name,binding]:bindings) {
     if (!binding.function || !binding.function->isDeclaration() ||
-        binding.created || !binding.failure.empty()) continue;
+        binding.created || binding.nativeEntry || !binding.failure.empty()) continue;
     for (auto *user:binding.function->users()) {
       auto *call=dyn_cast<CallInst>(user);
       if (!call || call->getCalledOperand()!=binding.function ||
@@ -526,6 +542,9 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     }
     if (binding.function && !binding.function->isDeclaration()) {
       outcome["status"]="existing IR body";record(name,std::move(outcome));continue;
+    }
+    if (binding.nativeEntry) {
+      outcome["status"]="declared native entry";record(name,std::move(outcome));continue;
     }
     // Weak .set aliases are C definitions, not independent machine bodies.
     // Preserve their target and prototype obligation for the normal linker.
