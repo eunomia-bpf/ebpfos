@@ -6,12 +6,18 @@
 extern "C" {
 int native_runtime_manager(const rt_runtime_request *);
 extern struct rt_runtime_owner native_runtime_owner;
+#ifdef RT_VM_MANAGER_HANDOVER
+int native_reference_manager_2(rt_reference_request *);
+#else
 int native_set_manager_2(const rt_entry_set_request *);
+#endif
 extern volatile struct rt_runtime_hold native_runtime_hold;
 }
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
-#ifdef RT_REFERENCE_RETENTION
+#ifdef RT_VM_MANAGER_HANDOVER
+ static constexpr unsigned map_count=2;
+#elif defined(RT_REFERENCE_RETENTION)
  static constexpr unsigned map_count=6;
 #elif defined(RT_REFERENCE_ABORT_COMMAND)
  static constexpr unsigned map_count=5;
@@ -58,6 +64,9 @@ struct RuntimeOwner {
  void prepare(unsigned trial,unsigned index){
   objects[index]=bpf_object__open_file(index?"/manager2.o":"/manager1.o",nullptr);if(libbpf_get_error(objects[index]))std::exit(20);
   const char *names[]={".bss",
+#ifdef RT_VM_MANAGER_HANDOVER
+   ".data.runtime.hold"
+#else
 #ifdef RT_REFERENCE_PERCPU
    "rt_pcpu_old","rt_pcpu_new",
 #else
@@ -70,6 +79,7 @@ struct RuntimeOwner {
 #ifdef RT_REFERENCE_RETENTION
    ,".data.mig.result"
 #endif
+#endif
   };
   for(unsigned i=0;i<map_count;++i){
    // libbpf can rename a reused map. Retain its actual object before reuse.
@@ -81,7 +91,13 @@ struct RuntimeOwner {
    }
   }
   int preparation=bpf_object__prepare(objects[index]);if(preparation){fprintf(stderr,"runtime object preparation: %d\n",preparation);std::exit(20);}
-  auto *program=bpf_object__find_program_by_name(objects[index],"rt_entry_set_manager");if(!program)std::exit(20);read();
+  auto *program=bpf_object__find_program_by_name(objects[index],
+#ifdef RT_VM_MANAGER_HANDOVER
+   "rt_reference_manager"
+#else
+   "rt_entry_set_manager"
+#endif
+  );if(!program)std::exit(20);read();
   data.description={(unsigned)bpf_program__type(program),bpf_program__flags(program)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(objects[index])),bpf_program__func_info_cnt(program),(unsigned)log.size(),2,(unsigned long long)log.data()};
   if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS||data.description.functions>64)std::exit(20);
   memcpy(data.instructions,bpf_program__insns(program),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(program),data.description.functions*sizeof(bpf_func_info));
@@ -93,7 +109,13 @@ struct RuntimeOwner {
  }
  void bootstrap(){prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"absent runtime drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial runtime publication");++publications;bind_hold();observe(99,"initial_runtime");}
  bpf_map *map(unsigned index)const{return maps[current][index];}
- void bind_hold(){hold.locate(object(),map(3),".data.runtime.hold","rt_runtime_hold",sizeof(struct rt_runtime_hold));}
+ void bind_hold(){hold.locate(object(),map(
+#ifdef RT_VM_MANAGER_HANDOVER
+ 1
+#else
+ 3
+#endif
+ ),".data.runtime.hold","rt_runtime_hold",sizeof(struct rt_runtime_hold));}
  void enter(){
   if(segment){expect(invoke(RT_RUNTIME_CHANGE,0,segment,EBPFOS_SAVED_RETURN,EBPFOS_EXECUTING),0,"resume exact saved runtime");holder=EBPFOS_EXECUTING;return;}
   auto result=invoke(RT_RUNTIME_ENTER);if(result<=0)std::exit(20);segment=result;
@@ -113,13 +135,24 @@ struct RuntimeOwner {
  }
  void held(unsigned trial,unsigned next){
   struct rt_runtime_hold control={};if(compiled)hold.write(&control,sizeof(control));else memset((void *)&native_runtime_hold,0,sizeof(control));
-  enter();unsigned version=current+1;int source_fd=fd();rt_entry_set_request request={RT_SET_RUNTIME_HOLD,0,0,0,0,0};std::atomic<bool> returned{false};
+  enter();unsigned version=current+1;int source_fd=fd();
+#ifdef RT_VM_MANAGER_HANDOVER
+  rt_reference_request request={};request.operation=RT_REF_RUNTIME_HOLD;
+#else
+  rt_entry_set_request request={RT_SET_RUNTIME_HOLD,0,0,0,0,0};
+#endif
+  std::atomic<bool> returned{false};
   std::thread worker([&](){
-#ifdef RT_REFERENCE_CONCURRENT
-   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+#if defined(RT_REFERENCE_CONCURRENT) || defined(RT_VM_MANAGER_HANDOVER)
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%4,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
 #endif
    int error;if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);error=bpf_prog_test_run_opts(source_fd,&run);if(!error)error=run.retval;}
+#ifdef RT_VM_MANAGER_HANDOVER
+   else error=version==1?native_reference_manager(&request):native_reference_manager_2(&request);
+   *failures+=request.runtime_before!=version || request.runtime_after!=version || request.response!=0;
+#else
    else error=version==1?native_set_manager(&request):native_set_manager_2(&request);
+#endif
    if(error)++*failures;returned=true;
   });
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);

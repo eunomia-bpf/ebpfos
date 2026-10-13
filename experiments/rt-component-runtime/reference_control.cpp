@@ -55,11 +55,20 @@ struct Blob {
  void read(void *target,unsigned extent){unsigned key=0;int error=bpf_map_lookup_elem(fd,&key,bytes.data());if(error){fprintf(stderr,"map read fd %d error %d errno %d\n",fd,error,errno);std::exit(3);}memcpy(target,bytes.data()+offset,extent);}
  void write(const void *source,unsigned extent){unsigned key=0;int error=bpf_map_lookup_elem(fd,&key,bytes.data());if(error){fprintf(stderr,"map write lookup fd %d error %d errno %d\n",fd,error,errno);std::exit(3);}memcpy(bytes.data()+offset,source,extent);error=bpf_map_update_elem(fd,&key,bytes.data(),BPF_ANY);if(error){fprintf(stderr,"map write fd %d error %d errno %d\n",fd,error,errno);std::exit(3);}}
 };
+#ifndef RT_VM_MANAGER_HANDOVER
 static bpf_map *source_bss(bpf_object *object)
 {bpf_map *map;bpf_object__for_each_map(map,object)if(strstr(bpf_map__name(map),".bss"))return map;return nullptr;}
+#endif
+#ifdef RT_VM_MANAGER_HANDOVER
+#include "entry_set_runtime_control.h"
+#endif
 int main(int argc,char **argv)
 {
  if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
+ std::atomic<unsigned> failures{0};
+#ifdef RT_VM_MANAGER_HANDOVER
+ RuntimeOwner runtime(compiled,&failures);runtime.bootstrap();
+#endif
  bpf_object *manager_object=nullptr;int manager_fd=-1;Blob manager_memory;struct rt_reference_data data={};
 #if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
  Blob registered_memory;
@@ -70,12 +79,18 @@ int main(int argc,char **argv)
  Blob retention_memory;
 #endif
 #endif
- if(compiled){manager_object=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager_object))return 3;
+ if(compiled){
+#ifdef RT_VM_MANAGER_HANDOVER
+  manager_object=runtime.object();manager_fd=runtime.fd();
+  manager_memory.locate(manager_object,runtime.map(0),".bss","rt_reference_data",sizeof(data));
+#else
+  manager_object=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager_object))return 3;
   auto *program=bpf_object__find_program_by_name(manager_object,"rt_reference_manager");if(!program)return 3;
   std::vector<char> log(32<<20);bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());
   auto *map=source_bss(manager_object);
   int error=bpf_object__load(manager_object);std::ofstream("/output/manager-admission.csv")<<"error\n"<<error<<'\n';std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)return 4;
   manager_fd=bpf_program__fd(program);manager_memory.locate(manager_object,map,".bss","rt_reference_data",sizeof(data));
+#endif
 #if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
   registered_memory.locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.registered.hold"),".data.registered.hold","rt_registered_hold",sizeof(struct rt_program_hold));
 #endif
@@ -99,8 +114,17 @@ int main(int argc,char **argv)
   if(selection)request.dispatch=*selection;
 #endif
   request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;
+ #ifdef RT_VM_MANAGER_HANDOVER
+  runtime.enter();manager_fd=runtime.fd();
+ #endif
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&run) || run.retval)std::exit(5);}
+#ifdef RT_VM_MANAGER_HANDOVER
+  else if(runtime.current?native_reference_manager_2(&request):native_reference_manager(&request))std::exit(5);
+  failures+=request.runtime_before!=runtime.current+1 || request.runtime_after!=runtime.current+1;
+  runtime.leave(0);
+#else
   else if(native_reference_manager(&request))std::exit(5);
+#endif
 #ifdef RT_REGISTERED_ARRIVALS
   if(selection)*selection=request.dispatch;
 #endif
@@ -121,7 +145,7 @@ int main(int argc,char **argv)
 #endif
    );read();return result;
  };
- unsigned failures=0,calls=0,publications=0,closed=0,stale=0,reused=0,blocked=0,failed_loads=0,loads=0;
+ unsigned calls=0,publications=0,closed=0,stale=0,reused=0,blocked=0,failed_loads=0,loads=0;
 #ifdef RT_REFERENCE_STORAGE
  rt_vm_reference_state expected_accounting={101,13,17,19};
  unsigned reactivations=0,storage_acquisitions=0,storage_releases=0,stale_storage=0,storage_fd_reuse=0,unowned_losses=0;
@@ -434,6 +458,9 @@ int main(int argc,char **argv)
 #ifdef RT_REGISTERED_STORAGE
 #ifdef RT_STORAGE_ROTATION
 #include "storage_rotation.h"
+#endif
+#ifdef RT_VM_MANAGER_HANDOVER
+#include "reference_handover.h"
 #endif
 #include "registered_storage.h"
 #endif
@@ -1046,7 +1073,12 @@ int main(int argc,char **argv)
 #endif
  std::ofstream("/output/registered-input-verdict.csv")<<"accepted,completed,deferred,input_refusals,registered_calls,source_calls,failures\n"<<registered_accepted<<','<<registered_completed<<','<<registered_deferred<<','<<registered_input_refusals<<','<<registered_calls<<','<<calls<<','<<failures<<'\n';
 #endif
+#ifdef RT_VM_MANAGER_HANDOVER
+ std::ofstream("/output/reference-handover-verdict.csv")<<"runtime_switches,source_calls,failures\n"<<reference_runtime_switches<<','<<calls<<','<<failures<<'\n';
+ runtime.finish();
+#else
  if(manager_object)bpf_object__close(manager_object);
+#endif
  std::ofstream("/output/verdict.csv")<<"loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures\n"<<loads<<','<<publications<<','<<calls<<','<<closed<<','<<stale<<','<<reused<<','<<blocked<<','<<failed_loads<<','<<failures<<'\n';
  return failures?13:0;
 }

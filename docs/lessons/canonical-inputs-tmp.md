@@ -176,3 +176,11 @@ Retained selected artifacts can recover a scoped experiment after its original
 pilot root is deleted; they do not replace the durable canonical image inputs
 needed by WK. Record the actual archive used and preserve the unexecuted attempt
 as preparation failure rather than verifier rejection.
+
+The [accounting-runtime replacement regression](../../experiments/rt-component-runtime/reference-handover-analysis.md)
+finds the entry-set runner still naming that deleted compiler/source pilot. It
+now uses the same selected recent work members, with compiler/component run
+options and the runner's original 128-request workload contract. Both separate
+KVM modes pass; all twenty-nine preceding allocator/runtime lifecycle streams
+remain byte-identical. Selected contracts and original providers recover this
+scoped regression without rebuilding or copying the canonical image.

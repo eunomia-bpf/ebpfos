@@ -4,7 +4,34 @@
 #include "../../runtime/compiled/execution_writer.h"
 #endif
 #define SEC(s) __attribute__((section(s),used))
+#ifdef RT_VM_MANAGER_HANDOVER
+#include "entry_set_runtime.h"
+#ifndef RT_RUNTIME_VARIANT
+#define RT_RUNTIME_VARIANT 1
+#endif
+#if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_RUNTIME_VARIANT==2
+extern struct rt_reference_data rt_reference_data;
+extern volatile struct rt_runtime_hold rt_runtime_hold;
+#else
 struct rt_reference_data rt_reference_data;
+volatile struct rt_runtime_hold rt_runtime_hold SEC(".data.runtime.hold")={0};
+#endif
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
+#define runtime_loop rt_reference_native_loop
+#else
+static long (*runtime_loop)(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long)=(void *)181;
+#endif
+static long runtime_wait(unsigned int ordinal,void *unused)
+{
+ (void)unused;__sync_val_compare_and_swap(&rt_runtime_hold.entered,0,1);
+ if(__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0))return 1;
+ for(unsigned i=0;i<128;++i)__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0);
+ rt_runtime_hold.turns=ordinal+1;return 0;
+}
+#else
+struct rt_reference_data rt_reference_data;
+#endif
 #if defined(RT_REFERENCE_LAYOUT) && !defined(EBPFOS_LOAD_NATIVE_ORACLE)
 struct pcpu_block_md rt_reference_owned SEC(".data.layout.old")={0};
 struct pcpu_block_md_v2 rt_reference_owned_v2 SEC(".data.layout.new")={0};
@@ -59,6 +86,9 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
  unsigned index=request->index;
  struct rt_reference_data *data=&rt_reference_data;
  long long result;
+#ifdef RT_VM_MANAGER_HANDOVER
+ request->runtime_before=RT_RUNTIME_VARIANT;
+#endif
  switch(request->operation){
  case RT_REF_LOAD:
   if(data->load.description.instructions>1024 || data->load.description.functions>32)return -22;
@@ -202,8 +232,16 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
  case RT_REF_REGISTERED_COMPLETE:result=ebpfos_arrival_complete_bound(rt_reference_inventory(data),&data->slots[index],&data->arrivals[index],request->expected);break;
  case RT_REF_REGISTERED_DEFER:result=ebpfos_arrival_defer_bound(rt_reference_inventory(data),&data->slots[index],&data->arrivals[index],request->expected);break;
 #endif
+#ifdef RT_VM_MANAGER_HANDOVER
+ case RT_REF_RUNTIME_HOLD:
+  runtime_loop(8388608,runtime_wait,(void *)0,0);
+  if(!__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0)){rt_runtime_hold.timed_out=1;result=-110;}else result=0;break;
+#endif
  default:return -22;
  }
+#ifdef RT_VM_MANAGER_HANDOVER
+ request->runtime_after=RT_RUNTIME_VARIANT;
+#endif
 #if defined(RT_PROGRAM_RETENTION) || defined(RT_REGISTERED_ENTRY)
  request->response=result;
 #else

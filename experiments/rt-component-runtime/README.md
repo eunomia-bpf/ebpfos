@@ -1154,3 +1154,20 @@ passes both generated layout directions and rollback, with sixteen unchanged
 lifecycle streams. Fifty-one full-stream comparisons pass. Actual manager work
 is 7,710, regression 11,668, with unchanged limits. Rotation medians are
 1.455/2.865 us native/compiled; no live BusyBox replacement is claimed.
+
+## Replace the accounting runtime over retained input and data
+
+[Analysis and CSVs](reference-handover-analysis.md): the independent compiled C
+owner now replaces the actual reference-management program while the accounting
+component has no code, one input waits and its object has one owned descriptor.
+Both KVM guests pass eight held runtime calls/replacements, nine actual runtime
+loads/closes and 64 refusals. The replacement preserves all input, execution
+and full accounting bytes, then rotates the descriptor, loads fresh source code
+and handles partial registration rollback. All 145 inputs complete once through
+338 original Linux calls, including 128 BusyBox requests. Allocator regression
+passes both layout directions, held/saved runtime calls and rollback; twenty-nine
+preceding streams stay unchanged. Eighty-one comparisons pass. A host controller
+initialization error stops before KVM; its repaired pair passes. Actual manager
+work is 7,993, independent owner 1,404, with unchanged limits. Runtime publication
+medians are 24.720/6.581 us native/compiled, including boundary/transport work.
+No live BusyBox entry replacement is claimed.

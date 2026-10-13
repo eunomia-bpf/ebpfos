@@ -29,6 +29,9 @@ auto accept_without_code=[&](unsigned trial){
  failures+=data.data_scan.executions.blockers || data.data_scan.pending!=1 || !data.data_scan.finished;
  expect(invoke(RT_REF_DATA_REMOVE,0,reference.handle),-16,"waiting input keeps object alive after all code closes");++registered_storage_pending;
  failures+=memcmp(&waiting,&data.arrivals[0],sizeof(waiting)) || memcmp(&reference,&data.storage,sizeof(reference));registered_storage_record(trial,"waiting_input_blocks_data_destruction",-16);
+#ifdef RT_VM_MANAGER_HANDOVER
+ handover_absent_runtime(trial);
+#endif
 #ifdef RT_STORAGE_ROTATION
  rotate_absent_storage(trial);
 #endif

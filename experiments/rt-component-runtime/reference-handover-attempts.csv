@@ -1,0 +1,2 @@
+run,scope,diagnostic
+rt-reference-handover-20261013-01,host controller compilation; no guest,missing initialization: undeclared runtime/failure counter
