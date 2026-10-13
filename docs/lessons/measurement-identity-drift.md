@@ -453,3 +453,16 @@ LSTAR's common upper word and fault zero in the final shared family. Its 4,096
 observations match without changing either guest's MSR state. This is no
 full-address comparison or proof across arbitrary CPU/boot configurations.
 Raw: `results/p-native-scalar-frames-20261013/context-attempt/` and final guests.
+
+## Recorded path counts versus direct trace membership, 2026-10-13
+
+The [BusyBox GS boundary/CSV](../../experiments/p-asm-files/native-gs-boundary-20261013.md)
+selects the class from WK's completed `busybox.blocking_callees` and
+`native_dependencies.dependency_blockers`: 839 overlapping closures, 614 waiting
+native callers. These are dependency-closure counts, not proof of executing
+that callee on every path. The same completed table lists the earlier PMU
+update at 838; early text-patching and stack-switch callers are not listed.
+Keep those distinct populations explicit instead of treating reverse source
+reach or an absent summary row as a measured runtime/zero-path result.
+One original GS wrapper admits in scoped KVM; no new BusyBox closure or native
+execution is inferred. Raw: `results/p-native-gs-boundary-20261013/`.

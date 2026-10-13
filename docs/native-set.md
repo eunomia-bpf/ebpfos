@@ -68,6 +68,12 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox selector boundary/CSV](../experiments/p-asm-files/native-gs-boundary-20261013.md):
+201 declared / 144 registered / 57 unavailable, image `9cd3b57d8af9`;
+original selector entry blocks 839 BusyBox closures / 614 native-set callers
+in WK `084455Z`. Five scoped callers gain nine checked imports;
+`load_gs_index` admits in KVM, full-run effect pending. V caller contracts remain.
+
 [Scalar extern binding readback/CSV](../experiments/p-asm-files/native-global-reads-20261013.md):
 image `f8f116a8505e` retains the same 200 declarations / 143 registered /
 57 unavailable; ordinary allocated VAR metadata is restored with real ELF
@@ -215,6 +221,7 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `__rmb` | Hardware memory fences: original barrier macro; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__wmb` | Hardware memory fences: original barrier macro; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__loadsegment_fs` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `asm_load_gs_index` | Original out-of-line selector load/recovery; WK 084455Z: 839 BusyBox closures, 614 native-set callers; supplied with its original C prototype | P / V / SC |
 | `native_load_gs_index` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_read_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_write_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |

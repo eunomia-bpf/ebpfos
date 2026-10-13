@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox GS boundary/CSV](native-gs-boundary-20261013.md): WK `084455Z` ranks the native
+selector boundary at **839 BusyBox closures / 614 waiting native-set callers**.
+Bulk 201 declared / 144 registered / 57 unavailable; five real callers gain
+nine checked imports. `load_gs_index` admits in scoped KVM; other three assembly
+stops remain. Image `9cd3b57d8af9` is ready for WK's next boundary.
+V: original scalar ABI and caller CPU/IRQ/pointer obligations remain checked;
+no native-entry differential or new KOperation.
+
 [Scalar extern binding/CSV](native-global-reads-20261013.md): three original callers clear extern
 opening; **0 newly admitted**. Repaired image `f8f116a8505e` retains
 143 native registrations and all 234 previous VAR names. Twenty compiler

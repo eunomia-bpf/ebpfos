@@ -1,0 +1,81 @@
+kind,name,before,after,detail
+priority,asm_load_gs_index,,839,"WK 084455Z BusyBox blocking_callees; overlapping closure paths, not runtime execution"
+priority,native-set callers waiting,,614,WK native_dependencies.dependency_blockers
+bulk,declared,200,201,
+bulk,registered,143,144,
+bulk,unavailable,57,57,all declarations selected in one generic step
+imports,five caller native sites,39,48,nine additional checked asm_load_gs_index calls
+scoped compilation,start_thread before,,assembly-requirements,"rc=1; owered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in start_thread unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in start_thread at line 2148048675"
+scoped compilation,__switch_to before,,assembly-requirements,"rc=1; ring: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+scoped compilation,load_gs_index before,,compiled,rc=0;
+scoped compilation,do_arch_prctl_64 before,,assembly-requirements,rc=1; ects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2148048675
+scoped compilation,mm_release before,,compiled,rc=0;
+scoped compilation,start_thread after,,assembly-requirements,"rc=1; owered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in start_thread unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in start_thread at line 2148048675"
+scoped compilation,__switch_to after,,assembly-requirements,"rc=1; ring: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+scoped compilation,load_gs_index after,,compiled,rc=0;
+scoped compilation,do_arch_prctl_64 after,,assembly-requirements,rc=1; ects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2148048675
+scoped compilation,mm_release after,,compiled,rc=0;
+KVM own-body,load_gs_index,unavailable ordinary callee,admitted,18 load instructions; 2 globals; 3734 log bytes; no execution
+prototype,asm_load_gs_index,absent FUNC,void(u16),original asm/gsseg.h typeof capture; FUNC=34267; proto=10505; argument bytes=2
+image,next WK boundary,,9cd3b57d8af9df17d58614d1737056b5fe44396ae60952ae56a953063f124448,.build/p-native-gs-boundary-20261013/image
+kernel,pushed commit,,134d989fef429f763d4a683dbc5ddd1b5f1ae5e1,same original assembly object; native registry/prototype metadata only
+KVM guest,registration,,True,seconds=10.037870408967137; reclaimed=True; timeout=240; poweroff/controller-owned
+KVM guest,callers,,True,seconds=7.567182647995651; reclaimed=True; timeout=240; poweroff/controller-owned
+control,canonical inputs,read in place,read in place,only five affected source bodies; no full image batch or native-entry differential
+unavailable entry,__clear_user,,failed,void-pointer extent has no BTF contract
+unavailable entry,__mb,,failed,missing unique original FUNC prototype
+unavailable entry,__monitor,,failed,void-pointer extent has no BTF contract
+unavailable entry,__monitorx,,failed,void-pointer extent has no BTF contract
+unavailable entry,__next_mem_range,,failed,more than five physical BPF arguments
+unavailable entry,__next_mem_range_rev,,failed,more than five physical BPF arguments
+unavailable entry,__perf_event_stop,,failed,void-pointer extent has no BTF contract
+unavailable entry,__rmb,,failed,missing unique original FUNC prototype
+unavailable entry,__vfs_getxattr,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,__vfs_removexattr,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,__wake_up_common,,failed,void-pointer extent has no BTF contract
+unavailable entry,__wmb,,failed,missing unique original FUNC prototype
+unavailable entry,arch___change_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch___clear_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch___set_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_clear_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_get_random_longs,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_get_random_seed_longs,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_set_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_test_and_clear_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,arch_test_and_set_bit,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,blake2s_compress,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,clflush,,failed,void-pointer extent has no BTF contract
+unavailable entry,clflushopt,,failed,void-pointer extent has no BTF contract
+unavailable entry,clwb,,failed,void-pointer extent has no BTF contract
+unavailable entry,copy_mc_enhanced_fast_string,,failed,missing unique original FUNC prototype
+unavailable entry,copy_page,,failed,void-pointer extent has no BTF contract
+unavailable entry,copy_to_nontemporal,,failed,void-pointer extent has no BTF contract
+unavailable entry,csum_partial_copy_generic,,failed,void-pointer extent has no BTF contract
+unavailable entry,event_triggers_call,,failed,void-pointer extent has no BTF contract
+unavailable entry,filter_match_preds,,failed,void-pointer extent has no BTF contract
+unavailable entry,fwnode_property_present,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,fwnode_property_read_int_array,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,insb,,failed,void-pointer extent has no BTF contract
+unavailable entry,insl,,failed,void-pointer extent has no BTF contract
+unavailable entry,insw,,failed,void-pointer extent has no BTF contract
+unavailable entry,kallsyms_lookup_names,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,memcpy,,failed,void-pointer extent has no BTF contract
+unavailable entry,memmove,,failed,void-pointer extent has no BTF contract
+unavailable entry,memset,,failed,void-pointer extent has no BTF contract
+unavailable entry,memset16,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,memset32,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,memset64,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,native_flush_tlb_global,,failed,missing unique original FUNC prototype
+unavailable entry,native_set_ldt,,failed,void-pointer extent has no BTF contract
+unavailable entry,outsb,,failed,void-pointer extent has no BTF contract
+unavailable entry,outsl,,failed,void-pointer extent has no BTF contract
+unavailable entry,outsw,,failed,void-pointer extent has no BTF contract
+unavailable entry,raw_copy_from_user,,failed,void-pointer extent has no BTF contract
+unavailable entry,rdmsr_safe_regs,,failed,assembly pointer extent has no source contract
+unavailable entry,sha256_blocks_avx,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,sha256_blocks_avx2,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,sha256_blocks_ni,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,sha256_blocks_ssse3,,failed,variable buffer/string extent has no BTF contract
+unavailable entry,sha256_finup_2x_arch,,failed,missing unique original FUNC prototype
+unavailable entry,text_poke,,failed,void-pointer extent has no BTF contract
+unavailable entry,wrmsr_safe_regs,,failed,assembly pointer extent has no source contract
