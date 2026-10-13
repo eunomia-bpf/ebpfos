@@ -165,3 +165,12 @@ stay unchanged. Every applicable source view must match that entire record,
 and every projected byte remains within it. Unknown callback writes retain
 their field obligations, including code transported in scalar fields. This
 proves neither allocation capacity nor a call target.
+
+
+Compiler registry dependencies use source identity/prototype references,
+resolved through their source-function dictionary. Readers, writers and
+parameter owners are dependencies rather than stored callable code. Target
+code references and actual source callback values retain their separate
+materialization and closure obligations. This prevents a registry reader from
+creating a false native function-pointer initializer while retaining every
+publication dependency.

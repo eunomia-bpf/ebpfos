@@ -423,3 +423,13 @@ freezing a possibly poison selection can produce an arbitrary integer instead
 of one of its arms. This supports seeded tree backedges without selecting one source
 field or its callback producers; call target sets still follow all stores
 and registrations, and erased code and containing overlays remain checked.
+
+
+Binding registry dependency schema 2 uses identity/source-prototype pairs for
+reader, writer, producer, parameter-owner and dispatcher references.
+`__ebpfos_source_function_references` supplies their identity, source prototype
+and symbol name; `ebpfos.source.function.references` retains the IR association.
+These are source dependencies, with zero prototype explicitly unresolved.
+They supply no callable value or memory permission. Callable target arrays
+still retain their identity/code pairs. The versioned registry entry types
+end in `.v2`; publication dependencies and source instructions are preserved.

@@ -176,6 +176,10 @@ def main():
          '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'object-types', *flags,
          '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'object-types', out/'fixture.bc', out/'fixture.o'])
+    run(['clang++', '-O1', here/'test_registry_references.cpp',
+         '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'registry-references', *flags,
+         '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'registry-references', out/'fixture.bc', out/'fixture.o'])
     calls = {c['function']: c for c in data['calls']}
     field = calls['ops_caller']
     assert field['closed'] and field['fields'][0]['name'] == 'struct operations.run'

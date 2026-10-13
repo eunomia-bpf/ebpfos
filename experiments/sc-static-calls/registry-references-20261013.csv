@@ -1,0 +1,11 @@
+kind,function,initializer_globals_before,initializer_globals_after,instructions_operands_attributes_unchanged,verdict
+source,__const_udelay,3,1,True,addressability marker remains; native import pending
+source,ktime_get_with_offset,3,1,True,addressability marker remains; native import pending
+source,ktime_get,3,1,True,addressability marker remains; native import pending
+source,ktime_get_ts64,3,1,True,addressability marker remains; native import pending
+source,ktime_get_real_ts64,3,1,True,addressability marker remains; native import pending
+control,old_registry_control,,,,reject
+control,typed_registry_control,,,,pass: 29 references; 20 field dependencies; 17 target references
+control,existing_indirect_suite,,,,pass
+control,KVM,,,,not run
+control,WK_admission,,,,pending

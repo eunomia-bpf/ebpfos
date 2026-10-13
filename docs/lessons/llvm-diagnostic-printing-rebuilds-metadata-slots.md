@@ -76,3 +76,6 @@ printed instruction/argument's function in an unchanged module, complete
 1,753 storage records in 43.499 seconds. The interrupted attempt remains
 exit -15, not a completed census or controlled timing baseline. Commands,
 sources and partial/full outputs remain in `results/u-cpu-producer-writers-20261011/`.
+
+
+The [registry reference check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) initially compares whole-function printouts around registry generation and both arms return 1: the pass adds unresolved-call diagnostics and named metadata changes printed slot numbers. The completed query instead checks the same instruction objects, operand values, function/call attributes and LLVM verification on five bodies. Native initializer counts change, while those executable properties remain identical. The failed printout check is not an instruction regression; raw attempts remain under `results/sc-registry-references-20261013/`.

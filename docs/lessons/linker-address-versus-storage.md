@@ -89,3 +89,8 @@ address. Raw: `results/sc-native-delay-identities-20261012/` (compressed).
 ## Related lessons
 
 [Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](frozen-compiler-header-layout.md).
+
+
+## Registry dependency references, 2026-10-13
+
+SC's [registry check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) finds source-function pointers used solely as reader references in compiler binding tables. These references falsely postpone five already-declared delay/clock boundaries. Identity/prototype dependencies remove ten such initializer globals without changing instructions, operands or call attributes; all callable target code references remain. The surviving Linux addressability markers still postpone the imports. Source dependency identity is not a runtime code address, and this repair claims no closed target set or admission. Raw: `results/sc-registry-references-20261013/`.
