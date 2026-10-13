@@ -1,0 +1,16 @@
+category,cases,reads,backedges,installable,raw
+nonexclusive,483,966,0,483,results/proto-perf-exclusive-20261013-01
+null_context,21,42,0,21,results/proto-perf-exclusive-20261013-01
+exclusive_empty,28,84,0,28,results/proto-perf-exclusive-20261013-01
+different_units,824,67960,26649,530,results/proto-perf-exclusive-20261013-01
+null_unit,391,32927,10296,259,results/proto-perf-exclusive-20261013-01
+same_cpu,739,69960,23535,0,results/proto-perf-exclusive-20261013-01
+candidate_wildcard,24,144,0,0,results/proto-perf-exclusive-20261013-01
+query_wildcard,99,666,36,0,results/proto-perf-exclusive-20261013-01
+other_negative_cpu,404,46546,14346,94,results/proto-perf-exclusive-20261013-01
+witness_first,472,2832,0,0,results/proto-perf-exclusive-20261013-01
+witness_middle,213,23184,7881,0,results/proto-perf-exclusive-20261013-01
+witness_last,177,44754,15690,0,results/proto-perf-exclusive-20261013-01
+self_candidate,84,7560,3528,0,results/proto-perf-exclusive-20261013-01
+257_events,201,79545,27657,39,results/proto-perf-exclusive-20261013-01
+repeat_query_cpu,288,73536,20520,96,results/proto-perf-exclusive-20261013-01

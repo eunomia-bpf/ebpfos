@@ -1,0 +1,4 @@
+attempt,stage,result,raw
+inspection1,scoped extraction,missing separate exclusive_event_match definition; already inlined; no KVM,results/proto-perf-exclusive-inspect-20261013
+inspection2,one-member scope and layout inspection,complete original body and fields; no KVM,results/proto-perf-exclusive-inspect-20261013
+01,build and separate native/eBPF KVM,unsplit rejection; both finite forms admit and all comparisons match,results/proto-perf-exclusive-20261013-01

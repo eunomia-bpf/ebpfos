@@ -1,0 +1,2 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,exclusive_event_installable.bb.5 -> exclusive_event_installable.bb.3,exclusive_event_installable.bb.3,36909,546,already loaded next event %43 assigned to PHI %23; sampled query unit %10 list head %17 and query CPU address %22,read saved next event unit; matching unit reads candidate CPU then query CPU again; do not reread prior link or unit capabilities,0,results/proto-perf-exclusive-20261013-01
