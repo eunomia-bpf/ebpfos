@@ -1,0 +1,248 @@
+section,item,variant,value,unit,evidence,detail
+identity,image_sha256,measured,9699fa694871690f86a515b8acd1a58e958ca46445b5cfb65a783430f43bf50f,value,identity.json.gz,
+identity,vmlinux_sha256,measured,1a697b1ca06569960dc1e0decb61c413216d51b946d4aded125c95b685352438,value,identity.json.gz,
+identity,config_sha256,measured,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,value,identity.json.gz,
+identity,list_sha256,measured,7241b1532deae5a111267aa15634bd0e29547bc3f0a791cee74540838f51b663,value,identity.json.gz,
+identity,native_entries,measured,31,value,identity.json.gz,
+identity,kernel_source_head,measured,36d932f3242481d60375dcdfbb8d1ffbe9fc2e42,value,identity.json.gz,
+identity,base_bzImage_sha256,measured,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7,value,identity.json.gz,
+identity,LLVM,measured,18.1.3,value,identity.json.gz,
+identity,test_programs_executed,measured,False,value,identity.json.gz,
+identity,verifier_changed_by_this_step,measured,False,value,identity.json.gz,
+identity,new_KOperations,measured,0,value,identity.json.gz,
+identity,kernel_registration,published,e4367336e35fb557a16606bcf9a9cfcf1cdf2328,git commit,kernel-publication.json.gz,
+scope,original_denominator,saved WK,20965,functions,rankings.json.gz,
+scope,core_denominator,saved WK,1924,functions,rankings.json.gz,
+scope,busybox_denominator,saved WK,1012,functions,rankings.json.gz,
+scope,compiled_denominator,saved WK,18314,functions,rankings.json.gz,
+rank,ktime_get_real_ts64,core,1586,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_real_ts64,original,14974,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_real_ts64,busybox,845,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_real_ts64,compiled,12867,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get,core,1586,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get,original,14972,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get,busybox,844,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get,compiled,12866,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_property_read_int_array,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_property_read_int_array,original,14978,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_property_read_int_array,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_property_read_int_array,compiled,12871,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_get_next_child_node,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_get_next_child_node,original,14974,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_get_next_child_node,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,fwnode_get_next_child_node,compiled,12866,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_ts64,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_ts64,original,14972,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_ts64,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,ktime_get_ts64,compiled,12866,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_eoi,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_read,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_icr_write,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_native_eoi,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_all,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_allbutself,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_send_IPI_self,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wait_icr_idle,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,core,1584,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,original,14967,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,busybox,843,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+rank,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,compiled,12862,functions,rankings.json.gz,overlapping reverse reach from published IPI readback; not admission gain
+compiler,apic_send_IPI_allbutself,before,compiled,status,callers.json.gz,
+compiler,apic_send_IPI_allbutself,after,compiled,status,callers.json.gz,
+compiler,native_send_call_func_ipi,before,compiled,status,callers.json.gz,
+compiler,native_send_call_func_ipi,after,compiled,status,callers.json.gz,
+prototype,__SCT__apic_call_send_IPI_mask,actual BTF,"void(const struct cpumask *, int)",prototype,prototypes.json.gz,mask=8 bytes; FUNC=21904; FUNC_PROTO=4176; arg:max:255 on argument 1; KF_DESTRUCTIVE
+prototype,__SCT__apic_call_send_IPI_mask_allbutself,actual BTF,"void(const struct cpumask *, int)",prototype,prototypes.json.gz,mask=8 bytes; FUNC=21905; FUNC_PROTO=4176; arg:max:255 on argument 1; KF_DESTRUCTIVE
+type-header,apic_ipi_mask_allbutself_outside_vector.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_no_boot.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_null.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_buffer.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_scalar.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_scalar.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_acquired.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_outside_vector.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_null.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_expired.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_short.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_short.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_unreleased.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_no_boot.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_buffer.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_expired.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_ordinary_import_filtered.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_acquired.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_unreleased.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+type-header,apic_ipi_mask_allbutself_ordinary_import_filtered.o,incomplete/configured,True,executable sections identical,type-header-executable-comparison.json.gz,
+load,apic_ipi_mask_acquired,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_acquired,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_allbutself_acquired,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_acquired,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_allbutself_buffer,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_buffer,contracts,9,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_expired,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_expired,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_allbutself_no_boot,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_no_boot,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_null,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_null,contracts,3,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_outside_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_outside_vector,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_scalar,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_scalar,contracts,3,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_short,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_short,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_unreleased,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_unreleased,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_buffer,contracts,0,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_buffer,contracts,9,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_expired,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_expired,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_no_boot,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_no_boot,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_null,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_null,contracts,3,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_ordinary_import_filtered,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_ordinary_import_filtered,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_outside_vector,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_outside_vector,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_scalar,contracts,-13,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_scalar,contracts,3,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_short,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_short,contracts,7,processed instructions,contracts.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_unreleased,contracts,-22,return code,contracts.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_unreleased,contracts,not reached,processed instructions,contracts.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_acquired,contracts-configured,0,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_acquired,contracts-configured,11,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_acquired,contracts-configured,0,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_acquired,contracts-configured,11,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_buffer,contracts-configured,0,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_buffer,contracts-configured,9,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_expired,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_expired,contracts-configured,8,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_no_boot,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_no_boot,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_null,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_null,contracts-configured,3,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_outside_vector,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_outside_vector,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_scalar,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_scalar,contracts-configured,3,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_short,contracts-configured,-22,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_short,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_unreleased,contracts-configured,-22,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_unreleased,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_buffer,contracts-configured,0,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_buffer,contracts-configured,9,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_expired,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": false, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": false, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_expired,contracts-configured,8,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_no_boot,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_no_boot,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_null,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_null,contracts-configured,3,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_ordinary_import_filtered,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_ordinary_import_filtered,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_outside_vector,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_outside_vector,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_scalar,contracts-configured,-13,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_scalar,contracts-configured,3,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_short,contracts-configured,-22,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_short,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_unreleased,contracts-configured,-22,return code,contracts-configured.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_unreleased,contracts-configured,7,processed instructions,contracts-configured.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_acquired,contracts-final,0,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_acquired,contracts-final,11,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_acquired,contracts-final,0,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_acquired,contracts-final,11,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_buffer,contracts-final,0,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_buffer,contracts-final,9,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_expired,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_expired,contracts-final,8,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_no_boot,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_no_boot,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_null,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_null,contracts-final,3,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_ordinary_import_filtered,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_outside_vector,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_outside_vector,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_scalar,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_scalar,contracts-final,3,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_short,contracts-final,-22,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_short,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_allbutself_unreleased,contracts-final,-22,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_unreleased,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_buffer,contracts-final,0,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier,apic_ipi_mask_buffer,contracts-final,9,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_expired,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_expired,contracts-final,8,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_no_boot,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_no_boot,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_null,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_null,contracts-final,3,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_ordinary_import_filtered,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_ordinary_import_filtered,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_outside_vector,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_outside_vector,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_scalar,contracts-final,-13,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_ipi_mask_scalar,contracts-final,3,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_short,contracts-final,-22,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_short,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_ipi_mask_unreleased,contracts-final,-22,return code,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_unreleased,contracts-final,7,processed instructions,contracts-final.verifiers.tar.gz,limit=1000000
+load,apic_send_IPI_allbutself_after,originals-new,-13,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -13, ""stage"": ""load""}"
+verifier,apic_send_IPI_allbutself_after,originals-new,14,processed instructions,originals-new.verifiers.tar.gz,limit=1000000
+barrier,apic_send_IPI_allbutself_after,originals-new,unbounded vector,verifier refusal,originals-new.verifiers.tar.gz,
+load,native_send_call_func_ipi_after,originals-new,-13,return code,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -13, ""stage"": ""load""}"
+verifier,native_send_call_func_ipi_after,originals-new,23,processed instructions,originals-new.verifiers.tar.gz,limit=1000000
+barrier,native_send_call_func_ipi_after,originals-new,CPU-derived negative bitmap offset,verifier refusal,originals-new.verifiers.tar.gz,
+load,apic_ipi_mask_allbutself_buffer,matched-old,-22,return code,matched-old.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_allbutself_buffer,matched-old,not reached,processed instructions,matched-old.verifiers.tar.gz,no verifier instruction count
+load,apic_ipi_mask_buffer,matched-old,-22,return code,matched-old.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier,apic_ipi_mask_buffer,matched-old,not reached,processed instructions,matched-old.verifiers.tar.gz,no verifier instruction count
+differential,apic_ipi_mask_buffer,identical old/new object,49b51f64d5d0a0d71f3e73cb8a59622b7e45731835c9e3d50356de31539c1c18,sha256,contracts-final.identity.json.gz;matched-old.identity.json.gz,old missing BTF before verification; new rc=0; same loader; no execution
+differential,apic_ipi_mask_allbutself_buffer,identical old/new object,ca51c2eaae011a25157c1c4326c079d9f6b06bafa7a887649ce32aeec84cf814,sha256,contracts-final.identity.json.gz;matched-old.identity.json.gz,old missing BTF before verification; new rc=0; same loader; no execution
+result,original_functions_newly_admitted,scoped,0,functions,originals-new.verifiers.tar.gz,

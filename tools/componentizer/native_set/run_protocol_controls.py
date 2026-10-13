@@ -93,6 +93,26 @@ CASES = [
     (58, "apic_ipi_self_negative_vector", "reject", "scalar exceeds declared maximum"),
     (59, "apic_ipi_self_unknown_vector", "reject", "scalar exceeds declared maximum"),
     (60, "apic_ipi_self_bounded_vector", "accept", ""),
+    (61, "apic_ipi_mask_buffer", "accept", ""),
+    (61, "apic_ipi_mask_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (61, "apic_ipi_mask_ordinary_import_filtered", "reject", "calling kernel function"),
+    (62, "apic_ipi_mask_short", "reject", "invalid"),
+    (63, "apic_ipi_mask_null", "reject", "Possibly NULL pointer passed"),
+    (64, "apic_ipi_mask_scalar", "reject", "type=scalar"),
+    (65, "apic_ipi_mask_acquired", "accept", ""),
+    (66, "apic_ipi_mask_expired", "reject", "type=scalar"),
+    (67, "apic_ipi_mask_allbutself_buffer", "accept", ""),
+    (67, "apic_ipi_mask_allbutself_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (67, "apic_ipi_mask_allbutself_ordinary_import_filtered", "reject", "calling kernel function"),
+    (68, "apic_ipi_mask_allbutself_short", "reject", "invalid"),
+    (69, "apic_ipi_mask_allbutself_null", "reject", "Possibly NULL pointer passed"),
+    (70, "apic_ipi_mask_allbutself_scalar", "reject", "type=scalar"),
+    (71, "apic_ipi_mask_allbutself_acquired", "accept", ""),
+    (72, "apic_ipi_mask_allbutself_expired", "reject", "type=scalar"),
+    (73, "apic_ipi_mask_outside_vector", "reject", "scalar exceeds declared maximum"),
+    (74, "apic_ipi_mask_allbutself_outside_vector", "reject", "scalar exceeds declared maximum"),
+    (75, "apic_ipi_mask_unreleased", "reject", "Unreleased reference"),
+    (76, "apic_ipi_mask_allbutself_unreleased", "reject", "Unreleased reference"),
 ]
 
 def command(argv, **kwargs):
@@ -105,6 +125,7 @@ def main():
     parser.add_argument("--vmlinux", type=Path, default=ROOT / ".build/sc-native-set/image/vmlinux")
     parser.add_argument("--plugin", type=Path, default=Path("/tmp/native-set-compiler/btf-types.so"))
     parser.add_argument("--native-list", type=Path, default=ROOT / "kernel/include/linux/ebpfos_native_set.def")
+    parser.add_argument("--kernel-types", type=Path, help="Configured C types from this descriptor; otherwise dump them with the kernel's bpftool")
     parser.add_argument("--case", action="append", help="Build only this named scoped control; repeat to select several")
     parser.add_argument("--libbpf-build", type=Path, default=ROOT / ".build/sc-fixed-memory/image/tools/bpf/resolve_btfids/libbpf")
     parser.add_argument("--run", action="store_true", help="Load all objects here; only use inside the coordinated KVM guest")
@@ -116,6 +137,14 @@ def main():
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
     if not args.run:
+        kernel_types = args.kernel_types.resolve() if args.kernel_types else work / "vmlinux.h"
+        if not args.kernel_types:
+            # Stock kfunc return types need complete matching declarations too.
+            # NativeSet supplies declared imports; bpftool supplies these stock
+            # control types without inventing a fixture record layout.
+            with kernel_types.open("w") as header:
+                command([ROOT / "kernel/tools/bpf/bpftool/bpftool", "btf", "dump",
+                         "file", args.vmlinux.resolve(), "format", "c"], stdout=header)
         env = {**os.environ, "EBPFOS_NATIVE_SET": str(args.native_list.resolve()),
                "EBPFOS_TYPE_BTF": str(args.vmlinux.resolve())}
         command(["gcc", "-O2", "-Wall", "-Wextra", "-static",
@@ -130,8 +159,11 @@ def main():
                 continue
             raw = work / (name + ".raw.bc")
             imported = work / (name + ".bc")
-            command(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c", "-DCONTROL_CASE=" + str(ident),
-                     HERE / "protocol_controls.c", "-o", raw])
+            with (work / (name + ".frontend.log")).open("w") as log:
+                command(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c", "-DCONTROL_CASE=" + str(ident),
+                         '-DNATIVE_KERNEL_TYPES="' + str(kernel_types) + '"',
+                         HERE / "protocol_controls.c", "-o", raw],
+                        stdout=log, stderr=subprocess.STDOUT)
             with (work / (name + ".compiler.log")).open("w") as log:
                 command(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                          "-passes=ebpfos-native-set,verify", raw, "-o", imported],

@@ -1,15 +1,24 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Load-only callers of the declared original native bodies. Never execute.
+#ifdef NATIVE_KERNEL_TYPES
+#include NATIVE_KERNEL_TYPES
+#define CONTROL_FREE_PAGES 0
+#else
 typedef unsigned long u64;
 typedef unsigned int u32;
+enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
+enum tk_offsets { TK_OFFS_REAL, TK_OFFS_BOOT, TK_OFFS_TAI, TK_OFFS_MAX };
+struct timespec64 { long long tv_sec; long tv_nsec; };
+#endif
 struct zone;
 struct pglist_data;
 struct printk_ringbuffer;
 struct printk_record;
-enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
-enum tk_offsets { TK_OFFS_REAL, TK_OFFS_BOOT, TK_OFFS_TAI, TK_OFFS_MAX };
+struct cpumask;
+struct bpf_cpumask;
+extern struct bpf_cpumask *bpf_cpumask_create(void) __attribute__((section(".ksyms")));
+extern void bpf_cpumask_release(struct bpf_cpumask *) __attribute__((section(".ksyms")));
 extern long long ktime_get_with_offset(enum tk_offsets);
-struct timespec64 { long long tv_sec; long tv_nsec; };
 extern long long ktime_get(void);
 extern void ktime_get_ts64(struct timespec64 *);
 extern void ktime_get_real_ts64(struct timespec64 *);
@@ -35,6 +44,8 @@ extern void __ebpfos_bound_apic_call_wait_icr_idle(void);
 extern void __ebpfos_bound_apic_call_send_IPI_self(int);
 extern void __ebpfos_bound_apic_call_send_IPI_all(int);
 extern void __ebpfos_bound_apic_call_send_IPI_allbutself(int);
+extern void __ebpfos_bound_apic_call_send_IPI_mask(const struct cpumask *, int);
+extern void __ebpfos_bound_apic_call_send_IPI_mask_allbutself(const struct cpumask *, int);
 extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
 extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
 
@@ -178,6 +189,48 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	if (vector < 0 || vector > 255)
 		return 0;
 	__ebpfos_bound_apic_call_send_IPI_self(vector);
+#elif CONTROL_CASE == 61
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)destination, 252);
+#elif CONTROL_CASE == 62
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)(destination + 12), 252);
+#elif CONTROL_CASE == 63
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)0, 252);
+#elif CONTROL_CASE == 64
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)7UL, 252);
+#elif CONTROL_CASE == 65 || CONTROL_CASE == 66 || CONTROL_CASE == 75
+	struct bpf_cpumask *mask = bpf_cpumask_create();
+	if (!mask)
+		return 0;
+#if CONTROL_CASE == 66
+	bpf_cpumask_release(mask);
+#endif
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)mask, 252);
+#if CONTROL_CASE == 65
+	bpf_cpumask_release(mask);
+#endif
+#elif CONTROL_CASE == 67
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)destination, 252);
+#elif CONTROL_CASE == 68
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)(destination + 12), 252);
+#elif CONTROL_CASE == 69
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)0, 252);
+#elif CONTROL_CASE == 70
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)7UL, 252);
+#elif CONTROL_CASE == 71 || CONTROL_CASE == 72 || CONTROL_CASE == 76
+	struct bpf_cpumask *mask = bpf_cpumask_create();
+	if (!mask)
+		return 0;
+#if CONTROL_CASE == 72
+	bpf_cpumask_release(mask);
+#endif
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)mask, 252);
+#if CONTROL_CASE == 71
+	bpf_cpumask_release(mask);
+#endif
+#elif CONTROL_CASE == 73
+	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)destination, 256);
+#elif CONTROL_CASE == 74
+	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)destination, 256);
 #else
 #error unknown CONTROL_CASE
 #endif

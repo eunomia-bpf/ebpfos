@@ -70,6 +70,8 @@ as a satisfied dependency.
 | APIC self-IPI binding (`__SCT__apic_call_send_IPI_self`) | Missing selected-driver IPI dispatch on CORE and BusyBox paths, including `arch_irq_work_raise` | SC |
 | APIC all-CPU IPI binding (`__SCT__apic_call_send_IPI_all`) | Missing selected-driver hardware broadcast in the common core | SC |
 | APIC all-but-self IPI binding (`__SCT__apic_call_send_IPI_allbutself`) | Missing selected-driver hardware broadcast in the common core | SC |
+| APIC mask IPI binding (`__SCT__apic_call_send_IPI_mask`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch | SC |
+| APIC mask-all-but-self binding (`__SCT__apic_call_send_IPI_mask_allbutself`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch excluding this CPU | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
@@ -270,6 +272,13 @@ permission checks. The twenty-nine-entry scoped image loads
 `arch_irq_work_raise`; fifteen contract controls pass. Hardware execution and
 WK whole-image admission remain pending.
 
+The [mask dispatch check/CSV](../experiments/sc-static-calls/NATIVE-MASK-20261013.md)
+adds the original mask and mask-all-but-self trampolines, preserving their
+`void(const struct cpumask *, int)` prototypes. Twenty span/reference/vector/
+permission controls pass on the thirty-one-entry image. Two original callers
+reach verification but retain unbounded vector/CPU-derived offset refusals;
+this step gains no original admission. WK whole-image closure remains pending.
+
 The [first-six implementation and key data](../experiments/sc-static-calls/NATIVE-SET-20261012.md)
 register the executable list in `kernel/include/linux/ebpfos_native_set.def`.
 Four original callers load in scoped KVM checks; the zone and ringbuffer
@@ -299,6 +308,8 @@ boundaries await their own interface and context selection.
 | APIC self-IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: no identical hardware self-interrupt interface. Preserve `void(int)`, bound the vector to eight bits and keep `KF_DESTRUCTIVE`; original interrupt/context obligations remain. |
 | APIC all-CPU IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: BPF program fan-out does not send a hardware IPI to all CPUs. Preserve `void(int)`, the eight-bit vector and destructive-call permission. |
 | APIC all-but-self IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: no identical hardware broadcast excluding the current CPU. Preserve `void(int)`, the eight-bit vector and destructive-call permission. |
+| APIC mask IPI binding | `bpf_cpumask_*` kfuncs | Reuse stock mask allocation/release for control inputs; these APIs manipulate CPU sets and do not send hardware interrupts. Register the original trampoline with its `const struct cpumask *` and `int` prototype, full mask span, nonnull input, vector 0–255 and destructive-call permission. |
+| APIC mask-all-but-self IPI binding | `bpf_cpumask_*` kfuncs | Register the original selected-driver trampoline: no identical mask hardware dispatch excluding this CPU. Retain the same mask/vector contracts; acquired control masks remain borrowed and must be released by their caller. |
 | `__const_udelay` | Stock helper/kfunc registry | Register original: no calibrated CPU-delay interface with this loop-count scaling and selected delay implementation. |
 | `ktime_get_with_offset` | `bpf_ktime_get_ns`, `bpf_ktime_get_boot_ns`, `bpf_ktime_get_tai_ns`, coarse clock helper | Register original: normal seqcount-consistent REAL/BOOT/TAI snapshot differs from fast/coarse reads. Actual enum bounds restrict the offset to 0–2. |
 | `ktime_get` | `bpf_ktime_get_ns` | Register original: regular seqcount-consistent monotonic read and suspended-clock warning differ from the helper's NMI-safe fast reader. |

@@ -4,6 +4,16 @@ A compiler control can produce the same packed machine arguments for two functio
 
 ## What happened
 
+SC's [mask-dispatch check/CSV](../../experiments/sc-static-calls/NATIVE-MASK-20261013.md)
+recurs on a stock kfunc return: forward-declaring `bpf_cpumask` makes libbpf
+reject `bpf_cpumask_create` as `func_proto incompatible`, before verification.
+Using bpftool's C types from the actual descriptor repairs all six affected
+controls without changing their executable bytes. The initial failures and
+`type-header-executable-comparison.json.gz` remain under
+`results/sc-native-mask-20261013/`; final span, reference and permission
+controls pass. The shared runner now consumes configured types and retains
+frontend diagnostics; it does not invent a record layout or relax matching.
+
 On 2026-10-10 [6cd1e811](https://github.com/eunomia-bpf/ebpfos/commit/6cd1e8114bf1445984f7ce5587becfd514930ed4) repaired variadic register pressure. Its first host import used a C extern without a declaration DISubprogram, while the definition retained its logical source prototype. Both lowered to five pointer arguments, but linking failed with `component unit source type mismatch: shared`. The corrected control supplies the declaration's actual debug prototype; matching units link, while a different fixed scalar width still rejects. [Analysis and CSV](../../experiments/v-verifier/VARARGS-FIXED-SCALARS-20261010.md), raw `results/v-varargs-fixed-20261010.tar.gz: host-untyped-import-attempt/` and `host-fixed/`, [authored control](../../tools/componentizer/idioms/test_varargs_fixed_scalars.py). This failure and repair are host diagnostics, distinct from the separately executed 4,096-pair KVM fixture.
 
 ## Root cause
