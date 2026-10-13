@@ -1,0 +1,17 @@
+function,scope,load_rc,named_body,processed,observation
+context_equiv,cached WK 212637,-22,absent,3,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+shmem_match,cached WK 212637,-22,absent,3,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+super_s_dev_test,cached WK 212637,-22,absent,3,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+get_xsave_addr,cached WK 212637,0,absent,848732,load succeeded; root named-body verdict absent
+__raw_xsave_addr,cached WK 212637,0,absent,848690,load succeeded; root named-body verdict absent
+load_ucode_intel_ap,cached WK 212637,-22,absent,11,arg#1 untrusted nonnull requires a non-NULL pointer
+get_eff_addr_reg,cached WK 212637,-22,absent,5,arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+prb_read_valid_info,cached WK 212637,-22,absent,26,R1 must be referenced or trusted
+bpf_cpumask_clear_cpu,scoped KVM 1024 MiB,unmeasured,unmeasured,,load process printed Killed; no verifier verdict
+bpf_cpumask_clear_cpu,scoped KVM 4096 MiB,0,safe,37,original named body safe; changed compiler and kernel context
+groups_search,source SCEV only,not run,not measured,,none; wrapping binary-search indices
+dec_vli,source SCEV only,not run,not measured,,none; persistent field counter and possible alias
+perf_event_validate_size,source SCEV only,not run,not measured,,none; outer list walk
+hid_check_keys_pressed,source SCEV only,not run,not measured,,11 inner backedges; outer list walk remains unbounded
+crc32_validate,source SCEV only,not run,not measured,,none; persistent field counter and possible alias
+compare_pnp_id,source SCEV only,not run,not measured,,3 inner backedges; outer list walk and callee closure remain open
