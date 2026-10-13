@@ -40,6 +40,29 @@ image named in `run.py`. It extracts only this function and copies no canonical
 IR, BTF or image. C++ transforms LLVM and controls libbpf; Python orchestrates
 the guests and extracts reports. No whole-image batch or product edit runs.
 
-## Compiler shape for U
+## Exact compiler shape for U
 
-The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.
+The sole cut is the taken edge from source block `20` to `.preheader` in
+`_find_next_zero_bit`: a later bitmap word has already been read and found
+all ones. Save the incremented word index before returning; resumption at
+`.preheader` increments it again and checks the source extent before reading
+the next word. Do not reread the word just tested. The initial masked word
+is read before this loop, and its start-bit mask is not reapplied on resumption.
+The bit scan and final minimum with `nbits` stay on the normal success path.
+The source exit returning `nbits` is not cut.
+
+The unchanged 23-cell/184-byte record has bitmap address in cell 0, count in
+2, start in 3, phase in 4 and result in 5 (cell 1 unused). Cells 6–22 hold
+seventeen demoted cross-block values, including the bitmap base, source
+extent, current/next word index, masked first-word value, selected word and exit/join
+values. They are full-width redundant SSA cells, not a compact hand-written
+state. Phase 0 captures arguments, 1 resumes `.preheader`, and 2 is complete.
+A taken edge stores the header's incoming values and phase 1, then returns 0;
+completion stores the source result and phase 2, then returns 1. Pending does
+not publish a result. NULL/invalid phase returns 2. Sixteen ordinary finite
+calls group steps without bounding the number of source words.
+
+The [shared demotion and edge-store rule](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
+applies unchanged. The named blocks describe the canonical source before
+wrapping; clone labels can differ in the earlier prepared module. Private
+read adapters leave live bitmap type and lifetime obligations open.

@@ -32,3 +32,26 @@ compressed; canonical IR and images are read in place.
 python3 experiments/proto/strcmp-verified-steps/run.py --out results/<fresh-run>
 python3 experiments/proto/strcmp-verified-steps/extract.py --raw results/<fresh-run>
 ```
+
+## Exact compiler shape for U
+
+Cut the taken source edge `12` → `3` after the two equal, nonzero bytes have
+been read and both pointers advanced. Save the incremented pointers as the
+incoming PHI values for block `3`; re-entry reads the next pair, rather than
+restarting the equal prefix. A mismatch returns the source unsigned-byte
+ordering result (-1 or 1); equal zero bytes return 0. Neither exit is cut.
+The earlier byte reads are not replayed and no string-length cap is added.
+
+The unchanged 20-cell/160-byte record has the initial pointers in 1/2, phase
+in 4, result in 5 (0/3 unused), and fourteen full-width demoted cells in 6–19.
+These hold current/incoming pointers, byte and exit/join values, including
+redundant copies introduced by SSA demotion. Phase 0 captures, 1 resumes the
+comparison header and 2 is complete. Incoming stores precede phase 1 and
+pending return 0; completion stores the original 32-bit result's bit pattern
+in the full-width result cell and phase 2, then returns 1. Consumers interpret
+those low 32 bits as signed, as in the measured controller. Invalid/NULL
+returns 2. The [shared cut](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
+and sixteen finite ordinary calls are unchanged. Block labels describe the
+canonical source before wrapping; the earlier prepared module may rename
+them. This experiment checks results/input bytes, not a complete ordered
+source-read trace, and leaves live string pointer lifetime open.

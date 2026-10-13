@@ -48,6 +48,25 @@ python3 experiments/proto/mount-lookup-verified-steps/extract.py \
   --failed-build results/proto-mount-lookup-verified-steps-20261012-01
 ```
 
-## Compiler shape for U
+## Exact compiler shape for U
 
-The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.
+The sole cut is source block `28` → `.preheader` in `__lookup_mnt`. The current
+node failed its parent comparison or its conditional mountpoint comparison;
+the source has already read `mnt_hash.next` and established that it is
+non-NULL. Save that **next** node as the header's incoming cursor, then return.
+Resumption performs the next node's parent comparison. It neither repeats
+the previous node's comparisons nor rereads its next link. A NULL next link
+and the first matching mount remain normal completion exits.
+
+The address-derived bucket computation and initial bucket-head load precede
+the loop and are performed once. The 13-cell/104-byte unchanged record has
+fixture-global base in 0, the two search pointer identities in 1/2, phase in
+4 and result in 5 (3 unused). Seven demoted cells retain the two search keys,
+current/incoming node and exit/join values. Phase 0 captures and selects the
+bucket, 1 resumes `.preheader`, and 2 is complete. The edge stores precede
+phase 1 and pending return 0; completion stores the pointer result and phase 2
+and returns 1. NULL/invalid phase returns 2. Sixteen ordinary finite calls
+group steps without a chain cap. The
+[shared demotion rule](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
+applies unchanged. Source labels here precede wrapping, which can rename
+blocks. Typed pointer identity, RCU ordering and lifetime remain open.

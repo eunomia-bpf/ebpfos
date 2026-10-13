@@ -50,6 +50,39 @@ C++ transforms LLVM and controls libbpf; Python orchestrates guests and
 extracts reports. No product code or whole-image batch changes. The runner
 reads the canonical prepared module, libbpf archive and KVM image in place.
 
-## Compiler shape for U
+## Exact compiler shape for U
 
-The [exact shared cut, state and resumption description](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u) applies to this prototype's returning forms. Each taken source backedge stores its own header phase after predecessor values and source effects have been saved, then returns pending. Re-entry dispatches to that header; it does not restart the function or replay earlier source writes. The record size, source loops and measured effects above belong to this experiment; its private memory adapters do not establish live pointer or writer authority.
+Inline the two actual `pcpu_next_md_free_region` calls and the actual
+`pcpu_block_update`, then promote the helper output locals. The latter helper
+has no loop. Three loops remain: the initial metadata scan, the enclosing
+free-region loop, and the metadata scan in that loop's next-region call.
+Cut only each taken natural-loop backedge, with a separate resume destination
+for each helper invocation.
+
+In either metadata scan, the source edge is `pcpu_next_md_free_region` block
+`47` → `15`: aggregation or right-free selection has already updated `bits`
+and possibly `bit_off`; the metadata pointer/index has advanced, and the
+source has checked the new index against `nr_pages`. Save the new block
+pointer, index, block offset and accumulated free-region length before
+returning. Resume that scan's header, retaining its caller's continuation.
+Do not rerun the helper's initialization that clears `bits`.
+
+The enclosing cut follows `pcpu_block_update`'s metadata writes, advancement
+of `bit_off` by `bits + 1`, and completion of the next-region helper. It
+redirects the taken edge to the original outer `.preheader`, whose next body
+updates the newly selected free region. Do not rerun hint promotion or clear
+`contig_hint`/`scan_hint` on resumption. Both inlined helper exits and the
+exhausted-chunk exit keep their normal source behavior.
+
+The unchanged record has 90 full-width cells/720 bytes: six reserved cells
+(full-scan argument in 2, phase in 4, result in 5) and 84 demoted cross-block
+integers/pointers. These retain each scan's block cursor, offsets, accumulated
+length, chunk/metadata field addresses and branch/join values. Actual chunk
+metadata remains in the private input object; its stores occur before the
+pending return rather than being deferred into the record. Phase 0 captures,
+three distinct phases resume their own headers, and phase 4 is complete.
+Taken edges return 0 after incoming PHI stores and phase selection; completion
+returns 1; invalid/NULL returns 2. The
+[shared demotion rule](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
+and sixteen-call grouping are unchanged, with no source scan cap. Source
+labels here describe unwrapped canonical bodies; inlining renames copies.

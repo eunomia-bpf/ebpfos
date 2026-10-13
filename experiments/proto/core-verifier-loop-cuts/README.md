@@ -73,3 +73,9 @@ The [core and RT handoff](handoff.md) checks sixteen separate-guest core
 forms against retained extracts and reproduces the completed 8/32/128-entry
 runtime timings from compressed KVM output. It distinguishes historical
 caller ranks, later WK blockers and unavailable original raw paths.
+
+The [next BusyBox closure-layer handoff](busybox-next-layer.md) joins all six
+selected loop-bound/limit entries to twelve accepted forms and 6,904
+separate-native comparisons. Their READMEs give the exact cut, saved state
+and resumption shape for U; existing questions are not rerun. It retains
+`strcmp`'s entry-context primitive limitation and WK's hypothetical ranks.
