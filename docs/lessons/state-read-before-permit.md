@@ -76,3 +76,25 @@ general snapshot protocol. The observed relation failure is source behavior,
 not a compiler error. No field-width tearing, migration, physical reclamation
 or arbitrary concurrency is measured. The two scalar read orders share one
 admitted body, without repairing the previous owning-pointer join rejection.
+
+## Registered code target sampled before reservation, October 13
+
+The [compiled allocator entry differential](../../experiments/rt-component-runtime/registered-entry-analysis.md)
+extends the early-read trap to an actual runtime export and changed layout.
+Separate native/eBPF KVM samples target 1 before a hold, migrates the owned
+allocator object from 32 to 40 bytes, publishes version 2 and then reserves
+version 2 while retaining target 1. The still-loaded old program actually
+executes two original Linux calls, changing inactive old state while the
+published new object stays unchanged. Keeping the descriptor alive prevents
+reclamation but does not make that target/state choice consistent.
+
+Product C now selects the registered cell and reserves pending execution under
+one existing inventory writer. Its owner/incarnation must match the current
+binding, and selected metadata is stored before release. Actual source return
+still precedes slot completion. Eight held entries per guest select the current
+version; their pending holders refuse actual current registration removal and
+descriptor close. Combined journal retention also passes. Ordinary source calls
+remain direct and inspect neither registry nor reservation metadata. This
+covers layout-independent parked inputs at known exported entries; an already
+captured old-layout object remains a holder to drain, and unknown Linux queues,
+rearm producers, deadlines and physical reclamation are unresolved.

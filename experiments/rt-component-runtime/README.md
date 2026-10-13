@@ -1042,3 +1042,22 @@ The default image is `.build/p-native-source-prototypes-20261013/image` and the
 existing libbpf is `.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a`;
 `--kernel-build` and `--libbpf` can select another existing build. Neither is
 copied. Diagnostic hooks and the historical wrapper are absent from production.
+
+## Registered export selection at entry admission
+
+`ebpfos_execution_begin_registered` selects the current export and reserves its
+pending execution under the same inventory writer. A delayed sampled-target
+control executes old allocator code under a new-version reservation and changes
+inactive old-layout state. The repaired path selects the published version;
+its unexecuted reservation blocks current registration removal and descriptor
+close until actual source return. Separate native/eBPF KVM and combined journal
+retention pass. [Analysis and 18 CSVs](registered-entry-analysis.md) retain the
+seven raw roots, including the failed host/native attempts. Live BusyBox binding
+remains zero; Linux callback/timer producers are not covered by this export test.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --unsafe-registered-entry --out results/RT-SAMPLED-TARGET
+python3 experiments/rt-component-runtime/run_load.py --registered-entry --out results/RT-REGISTERED
+python3 experiments/rt-component-runtime/run_load.py --registered-entry --program-retention --out results/RT-REGISTERED-JOURNAL
+python3 experiments/rt-component-runtime/extract_registered_entry.py --run results/RT-REGISTERED --counterexample results/RT-SAMPLED-TARGET --regression results/RT-REGISTERED-JOURNAL
+```

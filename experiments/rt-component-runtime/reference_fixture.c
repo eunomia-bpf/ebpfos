@@ -31,6 +31,28 @@ void ebpfos_test_migration_retention_hold(ebpfos_u64 token)
  if(!__sync_val_compare_and_swap(&rt_program_hold.stop,0,0))rt_program_hold.timed_out=1;
 }
 #endif
+#ifdef RT_REGISTERED_ENTRY
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
+#define registered_loop rt_reference_native_loop
+#else
+static long (*registered_loop)(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long)=(void *)181;
+#endif
+volatile struct rt_program_hold rt_registered_hold SEC(".data.registered.hold")={0};
+static long registered_wait(unsigned int ordinal,void *unused)
+{
+ (void)ordinal;(void)unused;
+ for(unsigned int i=0;i<128;++i)if(__sync_val_compare_and_swap(&rt_registered_hold.stop,0,0))return 1;
+ return 0;
+}
+void ebpfos_test_registered_entry_hold(void)
+{
+ if(__sync_val_compare_and_swap(&rt_registered_hold.armed,1,0)!=1)return;
+ __sync_val_compare_and_swap(&rt_registered_hold.entered,0,1);
+ registered_loop(8388608,registered_wait,(void *)0,0);
+ if(!__sync_val_compare_and_swap(&rt_registered_hold.stop,0,0))rt_registered_hold.timed_out=1;
+}
+#endif
 SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 {
  if(request->index>=2)return -22;
@@ -134,6 +156,11 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
  case RT_REF_RELEASE:result=ebpfos_program_reference_release(rt_reference_inventory(data),rt_reference_binding(data),&data->scan,rt_reference_program(data,index),request->expected);break;
  case RT_REF_REMOVE:result=ebpfos_program_reference_remove(rt_reference_inventory(data),rt_reference_binding(data),&data->scan,rt_reference_program(data,index),request->expected);break;
 #endif
+#ifdef RT_REGISTERED_ENTRY
+ case RT_REF_REGISTERED_BEGIN:
+  data->registered_entries[index].slot=request->from;data->registered_entries[index].kind=request->to;
+  result=ebpfos_execution_begin_registered(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),rt_reference_registry(data),&data->registered_entries[index]);break;
+#endif
  case RT_REF_BEGIN:result=ebpfos_execution_begin_bound(rt_reference_inventory(data),&data->slots[index],rt_reference_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_REF_CHANGE:result=ebpfos_execution_change(rt_reference_inventory(data),&data->slots[index],request->expected,request->from,request->to);break;
 #ifdef RT_REFERENCE_ARRIVALS
@@ -153,7 +180,7 @@ SEC("syscall") int rt_reference_manager(struct rt_reference_request *request)
 #endif
  default:return -22;
  }
-#ifdef RT_PROGRAM_RETENTION
+#if defined(RT_PROGRAM_RETENTION) || defined(RT_REGISTERED_ENTRY)
  request->response=result;
 #else
  data->result=result;

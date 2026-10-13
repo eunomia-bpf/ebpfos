@@ -1,0 +1,11 @@
+run,mode,diagnostic,execution,control_rc,workload_rc,nominal_driver_source_calls,actual_source_phases,failures
+rt-registered-entry-unsafe-20261013-01,host,"RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:561:8: error: unused variable 'admitted_ns' [-Werror,-Wunused-variable]",no guest,,,,,
+rt-registered-entry-20261013-01,native,"stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116
+old source return: -110 expected 0
+stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116
+stale drain retirement: -16 expected -116",completed failed native guest; compiled not launched,13,143,288,287,12

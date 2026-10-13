@@ -1,0 +1,43 @@
+run,stream,native_rows,compiled_rows,comparison,verdict
+rt-registered-entry-20261013-03,cases.csv,144,144,complete unprojected stream,pass
+rt-registered-entry-20261013-03,policy.csv,57,57,complete unprojected stream,pass
+rt-registered-entry-20261013-03,inflight.csv,24,24,complete unprojected stream,pass
+rt-registered-entry-20261013-03,effects.csv,42,42,complete unprojected stream,pass
+rt-registered-entry-20261013-03,effect-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-20261013-03,migrations.csv,36,36,complete unprojected stream,pass
+rt-registered-entry-20261013-03,migration-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-20261013-03,registered.csv,103,103,complete unprojected stream,pass
+rt-registered-entry-20261013-03,registered-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-unsafe-20261013-02,registered.csv,5,5,complete unprojected stream,pass
+rt-registered-entry-unsafe-20261013-02,registered-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,cases.csv,144,144,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,policy.csv,57,57,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,inflight.csv,24,24,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,effects.csv,42,42,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,effect-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,migrations.csv,36,36,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,migration-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,registered.csv,103,103,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,registered-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,retention.csv,96,96,complete unprojected stream,pass
+rt-registered-entry-retention-20261013-02,retention-verdict.csv,1,1,complete unprojected stream,pass
+rt-registered-entry-20261013-02,cases.csv,144,144,complete retained prior stream,pass
+rt-registered-entry-20261013-02,policy.csv,57,57,complete retained prior stream,pass
+rt-registered-entry-20261013-02,inflight.csv,24,24,complete retained prior stream,pass
+rt-registered-entry-20261013-02,effects.csv,42,42,complete retained prior stream,pass
+rt-registered-entry-20261013-02,effect-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-20261013-02,migrations.csv,36,36,complete retained prior stream,pass
+rt-registered-entry-20261013-02,migration-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-20261013-02,registered.csv,79,79,complete retained prior stream,pass
+rt-registered-entry-20261013-02,registered-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,cases.csv,144,144,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,policy.csv,57,57,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,inflight.csv,24,24,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,effects.csv,42,42,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,effect-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,migrations.csv,36,36,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,migration-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,registered.csv,79,79,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,registered-verdict.csv,1,1,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,retention.csv,96,96,complete retained prior stream,pass
+rt-registered-entry-retention-20261013-01,retention-verdict.csv,1,1,complete retained prior stream,pass
