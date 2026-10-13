@@ -1,0 +1,726 @@
+member,line_in_preview,record,key,value
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,run,results/wk-20261013T084455Z
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,headline.denominator,20965
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,headline.compiled,18430
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,headline.own_body_admitted,3185
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,headline.closure_complete,2924
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,candidates,2301
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,core_members,1928
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,busybox_roots,1012
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,kinds.indirect,1951
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,kinds.native function value,22
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,kinds.static,328
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,reverse_checks,10
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,csv_bytes,583265
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,scope,saved WK records; overlapping reach counts; no compiler or KVM invocation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top.length,10
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].function,__vfs_getxattr
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].busybox,840
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].image,14938
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].compiled_original,12946
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].wk_compiled_blockers,13361
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].fields,struct xattr_handler.get
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].known_targets,2
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[0].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].function,__wake_up_common
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].core,1580
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].image,14939
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].compiled_original,12947
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].wk_compiled_blockers,13362
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].fields,struct wait_queue_entry.func
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].known_targets,11
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[1].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].function,special_mapping_close
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].kind,native function value
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].image,14937
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].fields,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].unknown,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[2].cause,native_entry: original native body; kfunc call boundary
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].function,special_mapping_fault
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].kind,native function value
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].image,14937
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].fields,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].unknown,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[3].cause,native_entry: original native body; kfunc call boundary
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].function,__follow_mount_rcu
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].image,14936
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].fields,struct dentry_operations.d_manage
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].unknown,missing_btf_prototype;no_function_targets;unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[4].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].function,d_same_name
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].image,14936
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].fields,struct dentry_operations.d_compare
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].known_targets,1
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[5].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].function,irq_chip_ack_parent
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].image,14936
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].fields,struct irq_chip.irq_ack
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[6].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].function,ktime_get_update_offsets_now
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].core,1579
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].image,14936
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].fields,struct clocksource.read
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[7].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].function,fwnode_get_next_parent
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].busybox,838
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].core,1584
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].image,14944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].fields,struct fwnode_operations.get_parent;struct fwnode_operations.put
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].known_targets,4
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[8].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].function,filter_match_preds
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].busybox,838
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].core,1583
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].image,14939
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].compiled_original,12946
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].wk_compiled_blockers,13361
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].fields,struct regex.match
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers-corrected.json.gz,0,json,top[9].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,tools/componentizer/indirect_calls/barrier_report.py,b0e512930f98d7a68aca786c21c8ed4fc72ca2be7aa4e486db1b46bf669b6422
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,docs/implementation.md,c37217869623f8b7a61c826a7fcea45360a4665495f20d7fc8d55639922c75be
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,docs/lessons/indirect-callx.md,d4eca030faf6ea875384e092c6b792c026e52ba388c375ddde147d48e7fe3b52
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,docs/lessons/native-imports.md,ba8e3f9d09df95ef0b58a37a2bc63f58529d13b2879194ee43e002e652e0d824
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md,a602c28c6aaaa906a5b282bad965dbb0d200bf8f365c72ec31697910d5e9970b
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,experiments/sc-static-calls/helper-graph-regressions-20261013.csv,f4c767357195fdeadcdecb410f9ff0c1937381651d4955a1c70adadc5a11e06f
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,experiments/sc-static-calls/TARGET-BARRIERS-20261013.md,aaa17bccb532c366706a7da36de204f6bb6ab973b9bad2a60aac06728d46fe98
+sc-helper-graph-regressions-20261013/publication-live.json.gz,0,json,experiments/sc-static-calls/target-barriers-20261013.csv,bc7591bea3da5201e73f2c0c5054e99dcd10064b24140f02355ec226f32d8e59
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,rows,2301
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns.length,13
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[0],function
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[1],kind
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[2],binding_key
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[3],busybox
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[4],core
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[5],image
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[6],compiled_original
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[7],wk_compiled_blockers
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[8],state
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[9],fields
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[10],known_targets
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[11],unknown
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,columns[12],cause
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,malformed_rows,0
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,header_recognized,true
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,preface.length,0
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,schema_known,true
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,schema_source,named header
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.kind.indirect,1951
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.kind.native function value,22
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.kind.static,328
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.cause.types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1815
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.cause.native_entry: original native body; kfunc call boundary,22
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.cause.unavailable body or binding,461
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,counts.cause.types: unmaterialized native function address,3
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,outcomes.length,2301
+sc-helper-graph-regressions-20261013/target-barriers-corrected.csv.gz,0,json,small_rows.length,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,.length,4
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].arm,before
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].source_sha256,90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].reader_sha256,64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command.length,6
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[0],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before-reader
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[1],--input
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/2083.bc
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[3],--out
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before/2083
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].command[5],--inventory
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].id,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].function,default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].callees,"__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].indirect,1
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].assembly,2
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].native_callees,"native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[0].native_entry,
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].arm,after
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].source_sha256,90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].reader_sha256,71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command.length,6
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[0],/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/units
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[1],--input
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/2083.bc
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[3],--out
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/after/2083
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].command[5],--inventory
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].id,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].function,default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].callees,"__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].indirect,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].assembly,2
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].native_callees,"native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[1].native_entry,
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].arm,before
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].source_sha256,f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].reader_sha256,64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command.length,6
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[0],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before-reader
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[1],--input
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/5299.bc
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[3],--out
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before/5299
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].command[5],--inventory
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].id,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].callees,bitmap_parselist
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].indirect,1
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].assembly,1
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].native_callees,
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[2].native_entry,
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].arm,after
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].source_sha256,f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].reader_sha256,71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command.length,6
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[0],/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/units
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[1],--input
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/5299.bc
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[3],--out
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/after/5299
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].command[5],--inventory
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].id,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].callees,bitmap_parselist
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].indirect,0
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].assembly,1
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].native_callees,
+sc-helper-graph-regressions-20261013/reader-checks.json.gz,0,json,[3].native_entry,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,run,results/wk-20261013T084455Z
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,headline.denominator,20965
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,headline.compiled,18430
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,headline.own_body_admitted,3185
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,headline.closure_complete,2924
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,candidates,2301
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,core_members,1928
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,busybox_roots,1012
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,kinds.indirect,1973
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,kinds.static,328
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,reverse_checks,10
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,csv_bytes,582979
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,scope,saved WK records; overlapping reach counts; no compiler or KVM invocation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top.length,10
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].function,__vfs_getxattr
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].busybox,840
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].image,14938
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].compiled_original,12946
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].wk_compiled_blockers,13361
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].fields,struct xattr_handler.get
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].known_targets,2
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[0].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].function,__wake_up_common
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].core,1580
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].image,14939
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].compiled_original,12947
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].wk_compiled_blockers,13362
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].fields,struct wait_queue_entry.func
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].known_targets,11
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[1].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].function,special_mapping_close
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].image,14937
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].fields,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].unknown,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[2].cause,native_entry: original native body; kfunc call boundary
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].function,special_mapping_fault
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].image,14937
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].fields,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].unknown,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[3].cause,native_entry: original native body; kfunc call boundary
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].function,__follow_mount_rcu
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].image,14936
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].fields,struct dentry_operations.d_manage
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].known_targets,0
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].unknown,missing_btf_prototype;no_function_targets;unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[4].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].function,d_same_name
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].image,14936
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].fields,struct dentry_operations.d_compare
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].known_targets,1
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[5].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].function,irq_chip_ack_parent
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].image,14936
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].fields,struct irq_chip.irq_ack
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[6].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].function,ktime_get_update_offsets_now
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].busybox,839
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].core,1579
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].image,14936
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].fields,struct clocksource.read
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[7].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].function,fwnode_get_next_parent
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].busybox,838
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].core,1584
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].image,14944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].compiled_original,12944
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].wk_compiled_blockers,13359
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].fields,struct fwnode_operations.get_parent;struct fwnode_operations.put
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].known_targets,4
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[8].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].function,filter_match_preds
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].kind,indirect
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].binding_key,
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].busybox,838
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].core,1583
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].image,14939
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].compiled_original,12946
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].wk_compiled_blockers,13361
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].state,not compiled
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].fields,struct regex.match
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].known_targets,5
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].unknown,unattributed_memory_writes
+sc-helper-graph-regressions-20261013/target-barriers.json.gz,0,json,top[9].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,tools/componentizer/indirect_calls/barrier_report.py,b0e512930f98d7a68aca786c21c8ed4fc72ca2be7aa4e486db1b46bf669b6422
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,docs/implementation.md,39c7ac1d512cda63f01eed65bd13d9ea8a0e645ea7f34033a40fcdbf928a4752
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,docs/lessons/indirect-callx.md,d4eca030faf6ea875384e092c6b792c026e52ba388c375ddde147d48e7fe3b52
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,docs/lessons/native-imports.md,ba8e3f9d09df95ef0b58a37a2bc63f58529d13b2879194ee43e002e652e0d824
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md,a602c28c6aaaa906a5b282bad965dbb0d200bf8f365c72ec31697910d5e9970b
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,experiments/sc-static-calls/helper-graph-regressions-20261013.csv,f4c767357195fdeadcdecb410f9ff0c1937381651d4955a1c70adadc5a11e06f
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,experiments/sc-static-calls/TARGET-BARRIERS-20261013.md,aaa17bccb532c366706a7da36de204f6bb6ab973b9bad2a60aac06728d46fe98
+sc-helper-graph-regressions-20261013/staging-manifest.json.gz,0,json,experiments/sc-static-calls/target-barriers-20261013.csv,bc7591bea3da5201e73f2c0c5054e99dcd10064b24140f02355ec226f32d8e59
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,commit,5f37f032358de1c729f8e35909aeb1c61428ce89
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,prior_head,077e04a18e7993b4d1e748885b3c301f13f6e618
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths.length,8
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/indirect-callx.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[2],docs/lessons/native-imports.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/TARGET-BARRIERS-20261013.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[5],experiments/sc-static-calls/helper-graph-regressions-20261013.csv
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[6],experiments/sc-static-calls/target-barriers-20261013.csv
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,paths[7],tools/componentizer/indirect_calls/barrier_report.py
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/indirect_calls/barrier_report.py,b0e512930f98d7a68aca786c21c8ed4fc72ca2be7aa4e486db1b46bf669b6422
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,39c7ac1d512cda63f01eed65bd13d9ea8a0e645ea7f34033a40fcdbf928a4752
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/indirect-callx.md,d4eca030faf6ea875384e092c6b792c026e52ba388c375ddde147d48e7fe3b52
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/native-imports.md,ba8e3f9d09df95ef0b58a37a2bc63f58529d13b2879194ee43e002e652e0d824
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md,a602c28c6aaaa906a5b282bad965dbb0d200bf8f365c72ec31697910d5e9970b
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/helper-graph-regressions-20261013.csv,f4c767357195fdeadcdecb410f9ff0c1937381651d4955a1c70adadc5a11e06f
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/TARGET-BARRIERS-20261013.md,aaa17bccb532c366706a7da36de204f6bb6ab973b9bad2a60aac06728d46fe98
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/target-barriers-20261013.csv,bc7591bea3da5201e73f2c0c5054e99dcd10064b24140f02355ec226f32d8e59
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,11
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[0],docs/idioms/constant-loop-counts.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[1],docs/lessons/loop-caps-short-io.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[2],experiments/u-imports/STATUS.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[3],experiments/u-imports/core-loop-progress-20261013.csv
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[4],experiments/u-imports/core-loop-progress-20261013.md
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[5],experiments/u-imports/core-loop-progress-20261013.py
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[6],tests/typed-kernel-memory/periodic_bitmap_entry.c
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[7],tests/typed-kernel-memory/periodic_bitmap_execute.cpp
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[8],tools/componentizer/idioms/bounded_loop_callbacks.h
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[9],tools/componentizer/idioms/periodic_read_loops.h
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved[10],tools/componentizer/idioms/test_periodic_read_loops.py
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-helper-graph-regressions-20261013/parent-publication.json.gz,0,json,kernel_gitlink,412d5c22e643f1705cdd08466dbcefd3d3cb49f8
+sc-helper-graph-regressions-20261013/readback-final.log.gz,13,repeated_observation,occurrences,3
+sc-helper-graph-regressions-20261013/readback-final.log.gz,13,repeated_observation,last_source_line,43
+sc-helper-graph-regressions-20261013/readback-final.log.gz,15,repeated_observation,occurrences,3
+sc-helper-graph-regressions-20261013/readback-final.log.gz,15,repeated_observation,last_source_line,45
+sc-helper-graph-regressions-20261013/readback-final.log.gz,60,repeated_observation,occurrences,6
+sc-helper-graph-regressions-20261013/readback-final.log.gz,60,repeated_observation,last_source_line,184
+sc-helper-graph-regressions-20261013/readback-final.log.gz,13,observation,text,"""admitted"": true,"
+sc-helper-graph-regressions-20261013/readback-final.log.gz,15,observation,text,"""own_body_verdict"": ""admitted"""
+sc-helper-graph-regressions-20261013/readback-final.log.gz,60,observation,text,"""admitted"": false,"
+sc-helper-graph-regressions-20261013/readback.log.gz,13,repeated_observation,occurrences,3
+sc-helper-graph-regressions-20261013/readback.log.gz,13,repeated_observation,last_source_line,43
+sc-helper-graph-regressions-20261013/readback.log.gz,15,repeated_observation,occurrences,3
+sc-helper-graph-regressions-20261013/readback.log.gz,15,repeated_observation,last_source_line,45
+sc-helper-graph-regressions-20261013/readback.log.gz,60,repeated_observation,occurrences,6
+sc-helper-graph-regressions-20261013/readback.log.gz,60,repeated_observation,last_source_line,180
+sc-helper-graph-regressions-20261013/readback.log.gz,13,observation,text,"""admitted"": true,"
+sc-helper-graph-regressions-20261013/readback.log.gz,15,observation,text,"""own_body_verdict"": ""admitted"""
+sc-helper-graph-regressions-20261013/readback.log.gz,60,observation,text,"""admitted"": false,"
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions.length,12
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].cohort,025513
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].members,21
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].indirect_functions.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].state.function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].state.admitted,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[0].state.own_body_verdict,admitted
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].cohort,025513
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].members,7
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].indirect_functions.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].state.function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].state.admitted,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[1].state.own_body_verdict,admitted
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].cohort,025513
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].members,31
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].indirect_functions.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].state.function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].state.admitted,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[2].state.own_body_verdict,admitted
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].cohort,084455
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].members,21
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].indirect,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].indirect_functions.length,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].indirect_functions[0],default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.failure_cause,dependency binding unresolved
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.failure_owner,SC
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[3].state.own_body_verdict,not_checked
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].cohort,084455
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].members,7
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].indirect,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].indirect_functions.length,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].indirect_functions[0],irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.failure_cause,dependency binding unresolved
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.failure_owner,SC
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[4].state.own_body_verdict,not_checked
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].cohort,084455
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].members,31
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].indirect,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].indirect_functions.length,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].indirect_functions[0],default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.closure_complete,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.failure_cause,dependency binding unresolved
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.failure_owner,SC
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[5].state.own_body_verdict,not_checked
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].cohort,084455 with only matched helper counts repaired
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].members,21
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[6].scope,saved graph counterfactual; no admission claim
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].cohort,084455 with only matched helper counts repaired
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].members,7
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[7].scope,saved graph counterfactual; no admission claim
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].cohort,084455 with only matched helper counts repaired
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].members,31
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[8].scope,saved graph counterfactual; no admission claim
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].cohort,140427 preparation checkpoint
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].members,23
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].indirect,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.id,2050
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.function,__irq_msi_compose_msg
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.compiler_stage,compiled
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.compiler_message,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.instructions,38
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.verification,pending
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.shared_state_external,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].state.input_ir_hash,795be75ba7c1fbfb1e2c34319b1641dc5af7ec95a43bc43029c9ba777eff4e2d
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].indirect_functions.length,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[9].indirect_functions[0],__const_udelay
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].cohort,140427 preparation checkpoint
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].members,6
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].indirect,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.id,5299
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.compiler_stage,compiled
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.compiler_message,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.instructions,22
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.verification,pending
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.shared_state_external,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].state.input_ir_hash,f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[10].indirect_functions.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].cohort,140427 preparation checkpoint
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].members,32
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].indirect,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].external.length,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.id,2109
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.function,x86_vector_select
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.compiled,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.compiler_stage,compiled
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.compiler_message,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.instructions,25
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.admitted,false
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.verification,pending
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.shared_state_external,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].state.input_ir_hash,84c6aac364e44715c38acf3b95795a92fc52714206cf3f8598e8ef9e08891f5b
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].indirect_functions.length,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,regressions[11].indirect_functions[0],__const_udelay
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified.length,22
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[0],special_mapping_close
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[1],special_mapping_fault
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[2],special_mapping_mremap
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[3],default_idle
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[4],mwait_idle
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[5],__SCT__apic_call_eoi
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[6],__SCT__apic_call_icr_read
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[7],__SCT__apic_call_icr_write
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[8],__SCT__apic_call_native_eoi
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[9],__SCT__apic_call_read
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[10],__SCT__apic_call_send_IPI
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[11],__SCT__apic_call_send_IPI_all
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[12],__SCT__apic_call_send_IPI_allbutself
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[13],__SCT__apic_call_send_IPI_mask
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[14],__SCT__apic_call_send_IPI_mask_allbutself
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[15],__SCT__apic_call_send_IPI_self
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[16],__SCT__apic_call_wait_icr_idle
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[17],__SCT__apic_call_write
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[18],write_ibpb
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[19],ktime_get_real_ts64
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[20],clear_bhb_loop
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,reclassified[21],nop_func
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,rank_counts_equal,true
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks.length,4
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].arm,before
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].source_sha256,90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].reader_sha256,64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command.length,6
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[0],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before-reader
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[1],--input
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/2083.bc
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[3],--out
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before/2083
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].command[5],--inventory
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].id,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].function,default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].callees,"__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].indirect,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].assembly,2
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].native_callees,"native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[0].native_entry,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].arm,after
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].source_sha256,90b67c46eae73d009a92842136543986b1252b8a4c616667cbd731adae4fabe5
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].reader_sha256,71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command.length,6
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[0],/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/units
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[1],--input
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/2083.bc
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[3],--out
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/after/2083
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].command[5],--inventory
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].id,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].function,default_send_IPI_mask_allbutself_phys
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].callees,"__default_send_IPI_dest_field,native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].indirect,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].assembly,2
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].native_callees,"native_irq_disable,native_irq_enable"
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[1].native_entry,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].arm,before
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].source_sha256,f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].reader_sha256,64a9aac0b3f57c548f5dbe4aa97b193738146baa90a2f56acffc7efe0489bd0b
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command.length,6
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[0],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before-reader
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[1],--input
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/5299.bc
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[3],--out
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/before/5299
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].command[5],--inventory
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].id,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].callees,bitmap_parselist
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].indirect,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].assembly,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].native_callees,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[2].native_entry,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].arm,after
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].source_sha256,f55725d3cd0ced8b938ca5f17b46cf84f9c0a8abb596836805b36e5a4dad479a
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].reader_sha256,71462be970fb30798a0dfe1c008b2f68d7ca3e69f58f2e623fc1a2ee08fc0866
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command.length,6
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[0],/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/units
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[1],--input
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[2],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/actual-units/5299.bc
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[3],--out
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[4],/workspaces/repository/.build/sc-helper-graph-regressions-20261013/after/5299
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].command[5],--inventory
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].id,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].function,irq_affinity_setup
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].callees,bitmap_parselist
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].indirect,0
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].assembly,1
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].native_callees,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,source_checks[3].native_entry,
+sc-helper-graph-regressions-20261013/regression-readback.json.gz,0,json,scope,saved reports and two actual prepared source functions; no compiler lowering or KVM invocation
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,rows,2301
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns.length,13
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[0],function
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[1],kind
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[2],binding_key
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[3],busybox
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[4],core
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[5],image
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[6],compiled_original
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[7],wk_compiled_blockers
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[8],state
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[9],fields
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[10],known_targets
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[11],unknown
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,columns[12],cause
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,malformed_rows,0
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,header_recognized,true
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,preface.length,0
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,schema_known,true
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,schema_source,named header
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.kind.indirect,1973
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.kind.static,328
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.cause.types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1815
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.cause.native_entry: original native body; kfunc call boundary,22
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.cause.unavailable body or binding,461
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,counts.cause.types: unmaterialized native function address,3
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,outcomes.length,2301
+sc-helper-graph-regressions-20261013/target-barriers.csv.gz,0,json,small_rows.length,0
+sc-helper-graph-regressions-20261013:artifact-counts,0,json,regular_files,23
+sc-helper-graph-regressions-20261013:artifact-counts,0,json,member_bytes,559347
+sc-helper-graph-regressions-20261013:artifact-counts,0,json,extensions..gz,23
