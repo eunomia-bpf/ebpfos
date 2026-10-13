@@ -1,0 +1,11 @@
+category,cases,reads,backedges,raw
+match,667,34173,33506,results/proto-strnchr-20261013-01
+matching_nul,22,342,320,results/proto-strnchr-20261013-01
+nul_miss,179,27535,27356,results/proto-strnchr-20261013-01
+count_exit,136,34170,34170,results/proto-strnchr-20261013-01
+zero_count,16,0,0,results/proto-strnchr-20261013-01
+wide_count,80,10608,10528,results/proto-strnchr-20261013-01
+negative_target,32,672,651,results/proto-strnchr-20261013-01
+target_above_byte,24,496,480,results/proto-strnchr-20261013-01
+count_exit_after_read,120,34170,34170,results/proto-strnchr-20261013-01
+2049_reads,8,16392,16388,results/proto-strnchr-20261013-01

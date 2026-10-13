@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved,resume,executed_backedges,raw
+1,strnchr.bb.3,strnchr.bb.1,byte differs from target and is not NUL; remaining count may now be zero,pointer plus one; full 64-bit count minus one; truncated target byte; conservative cross-block/PHI values,decrement/check saved count first; read next byte only if the pre-decrement count is nonzero,95352,results/proto-strnchr-20261013-01

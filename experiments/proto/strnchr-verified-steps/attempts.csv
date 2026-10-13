@@ -1,0 +1,2 @@
+attempt,stage,native,compiled,raw
+01,fresh scoped extraction and separate native/eBPF KVM complete,0,0,results/proto-strnchr-20261013-01
