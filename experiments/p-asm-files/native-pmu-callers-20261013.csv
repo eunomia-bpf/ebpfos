@@ -1,0 +1,96 @@
+kind,name,before,after,detail
+scope,affected_original_callers,26,26,
+compilation,compiled_bodies,12,13,
+compilation,new_original_bodies,0,1,x86_perf_event_update: RDPMC stop to compiled
+compilation,lost_original_bodies,0,0,
+native,scoped_call_sites,20,65,45 additional checked imports; native image/list unchanged
+controls,host_source_retention,,16,"O2/Os, LTO, absent selection, unchanged unrelated body, idempotence"
+controls,absent_selection_byte_identical,,True,
+controls,source_handoff_body_graph_identical,,True,actual reusable preparation tool compared with scoped diagnostic
+KVM,caller_load_attempts,,1,
+KVM,new_admissions_measured,,0,
+KVM,load_rc,,-95,"libbpf open stage, EOPNOTSUPP"
+KVM,verifier_instructions,,0,
+KVM,verifier_log_bytes,,0,
+binding,remaining_global,,x86_pmu,.data..read_mostly; no verifier rejection or entry execution
+handoff,registered_image,,75764d09c4ff,same 143 registered / 200 declared; no native entry change
+handoff,module,,.build/p-native-pmu-callers-20261013/native.bc,preserve/import original source module before merging; never splice into the canonical image without WK preparation
+caller-boundaries,x86_perf_event_update,0,2,native_read_pmc;native_read_pmc
+caller-compiler,x86_perf_event_update,assembly-requirements,compiled,
+BusyBox-source-reach,x86_perf_event_update,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,check_hw_exists,0,7,variable__ffs;native_read_msr_safe;native_read_msr_safe;variable__ffs;native_read_msr_safe;native_write_msr_safe;native_read_msr_safe
+caller-compiler,check_hw_exists,types,types,
+BusyBox-source-reach,check_hw_exists,,0,6 overlapping source roots; not projected admissions
+caller-boundaries,hw_perf_lbr_event_destroy,0,3,arch_atomic_dec;arch_atomic_dec;arch_atomic_dec
+caller-compiler,hw_perf_lbr_event_destroy,compiled,compiled,
+BusyBox-source-reach,hw_perf_lbr_event_destroy,,0,10 overlapping source roots; not projected admissions
+caller-boundaries,hw_perf_event_destroy,0,1,arch_atomic_dec
+caller-compiler,hw_perf_event_destroy,compiled,compiled,
+BusyBox-source-reach,hw_perf_event_destroy,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,x86_del_exclusive,0,2,arch_atomic_dec;arch_atomic_dec
+caller-compiler,x86_del_exclusive,compiled,compiled,
+BusyBox-source-reach,x86_del_exclusive,,0,1 overlapping source roots; not projected admissions
+caller-boundaries,x86_reserve_hardware,0,3,variable__ffs;variable__ffs;arch_atomic_inc
+caller-compiler,x86_reserve_hardware,types,types,
+BusyBox-source-reach,x86_reserve_hardware,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,x86_release_hardware,0,1,variable__ffs
+caller-compiler,x86_release_hardware,types,types,
+BusyBox-source-reach,x86_release_hardware,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,x86_add_exclusive,0,2,arch_atomic_inc;arch_atomic_inc
+caller-compiler,x86_add_exclusive,compiled,compiled,
+BusyBox-source-reach,x86_add_exclusive,,0,16 overlapping source roots; not projected admissions
+caller-boundaries,x86_pmu_disable_all,0,4,variable__ffs;__rdmsr;__wrmsrq;__wrmsrq
+caller-compiler,x86_pmu_disable_all,types,types,
+BusyBox-source-reach,x86_pmu_disable_all,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,native_read_msr,0,1,__rdmsr
+caller-compiler,native_read_msr,compiled,compiled,
+BusyBox-source-reach,native_read_msr,,0,9 overlapping source roots; not projected admissions
+caller-boundaries,x86_pmu_enable_all,0,1,variable__ffs
+caller-compiler,x86_pmu_enable_all,assembly-requirements,assembly-requirements,
+BusyBox-source-reach,x86_pmu_enable_all,,0,1 overlapping source roots; not projected admissions
+caller-boundaries,__x86_pmu_enable_event,0,3,__wrmsrq;__wrmsrq;__wrmsrq
+caller-compiler,__x86_pmu_enable_event,types,types,
+BusyBox-source-reach,__x86_pmu_enable_event,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,perf_assign_events,0,2,variable__ffs;variable__ffs
+caller-compiler,perf_assign_events,compiled,compiled,
+BusyBox-source-reach,perf_assign_events,,838,15417 overlapping source roots; not projected admissions
+caller-boundaries,x86_schedule_events,0,1,fls64
+caller-compiler,x86_schedule_events,compiled,compiled,
+BusyBox-source-reach,x86_schedule_events,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,x86_perf_event_set_period,0,2,__wrmsrq;__wrmsrq
+caller-compiler,x86_perf_event_set_period,types,types,
+BusyBox-source-reach,x86_perf_event_set_period,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,perf_event_print_debug,0,12,native_save_fl;native_irq_disable;__rdmsr;__rdmsr;__rdmsr;__rdmsr;variable__ffs;__rdmsr;__rdmsr;variable__ffs;__rdmsr;native_irq_enable
+caller-compiler,perf_event_print_debug,types,types,
+BusyBox-source-reach,perf_event_print_debug,,0,8 overlapping source roots; not projected admissions
+caller-boundaries,x86_pmu_handle_irq,0,1,variable__ffs
+caller-compiler,x86_pmu_handle_irq,assembly-requirements,assembly-requirements,
+BusyBox-source-reach,x86_pmu_handle_irq,,0,8 overlapping source roots; not projected admissions
+caller-boundaries,events_hybrid_sysfs_show,0,1,__arch_hweight64
+caller-compiler,events_hybrid_sysfs_show,compiled,compiled,
+BusyBox-source-reach,events_hybrid_sysfs_show,,0,4 overlapping source roots; not projected admissions
+caller-boundaries,x86_pmu_show_pmu_cap,0,2,__arch_hweight64;__arch_hweight64
+caller-compiler,x86_pmu_show_pmu_cap,compiled,compiled,
+BusyBox-source-reach,x86_pmu_show_pmu_cap,,0,6 overlapping source roots; not projected admissions
+caller-boundaries,init_hw_perf_events,0,1,__arch_hweight64
+caller-compiler,init_hw_perf_events,types,types,
+BusyBox-source-reach,init_hw_perf_events,,0,2 overlapping source roots; not projected admissions
+caller-boundaries,perf_clear_dirty_counters,0,3,variable__ffs;__wrmsrq;__wrmsrq
+caller-compiler,perf_clear_dirty_counters,types,types,
+BusyBox-source-reach,perf_clear_dirty_counters,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,perf_get_x86_pmu_capability,0,2,__arch_hweight64;__arch_hweight64
+caller-compiler,perf_get_x86_pmu_capability,compiled,compiled,
+BusyBox-source-reach,perf_get_x86_pmu_capability,,0,1 overlapping source roots; not projected admissions
+caller-boundaries,x86_pmu_event_init,0,1,arch_atomic_inc
+caller-compiler,x86_pmu_event_init,types,types,
+BusyBox-source-reach,x86_pmu_event_init,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,set_attr_rdpmc,0,2,arch_atomic_dec;arch_atomic_dec
+caller-compiler,set_attr_rdpmc,compiled,compiled,
+BusyBox-source-reach,set_attr_rdpmc,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,allocate_fake_cpuc,0,1,variable__ffs
+caller-compiler,allocate_fake_cpuc,assembly-requirements,assembly-requirements,
+BusyBox-source-reach,allocate_fake_cpuc,,838,15416 overlapping source roots; not projected admissions
+caller-boundaries,collect_events,0,2,__arch_hweight64;__arch_hweight64
+caller-compiler,collect_events,compiled,compiled,
+BusyBox-source-reach,collect_events,,838,15417 overlapping source roots; not projected admissions
+host-failure,inventory-layout,WK-style functions-0.tsv,canonical functions.tsv,"initial FileNotFoundError; recover from already emitted IR, no repeated source compile or guest"

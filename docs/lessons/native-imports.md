@@ -239,3 +239,13 @@ route remain SC obligations. A broader inline-frame candidate also changes
 zero sites and is withdrawn; its source, logs and outputs remain compressed.
 Count actual emitted calls separately from address references before
 crediting a native registration with caller or closure gains.
+
+The [PMU source-caller check/CSV](../../experiments/p-asm-files/native-pmu-callers-20261013.md)
+confirms that already-inlined hardware calls require the early source boundary:
+26 originals gain 45 checked native sites, and `x86_perf_event_update` newly
+compiles through its registered `native_read_pmc`. Its actual KVM load then
+stops at libbpf open on the live `x86_pmu` `.data..read_mostly` extern, with no
+verifier instructions or log bytes. The reusable original-unit preparation
+imports before modules merge; it generates no prototype or native body.
+Keep that source-stage compilation gain separate from admission, and bind the
+real data owner before treating a native-only call graph as loadable.

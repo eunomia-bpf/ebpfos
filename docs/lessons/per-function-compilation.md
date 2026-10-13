@@ -364,3 +364,10 @@ the queued change adds 84 versus WK's active 32-entry image. Keep the comparison
 population explicit. The other 66 declared entries failed preparation and
 receive no native dependency credit; registration success establishes neither
 caller admission nor BusyBox replacement. The active batch remains fixed.
+
+The [PMU caller controller/CSV](../../experiments/p-asm-files/native-pmu-callers-20261013.md)
+initially assumes WK's partitioned `functions-0.tsv` path for the canonical
+inventory. The published canonical table is `inventory/functions.tsv`.
+Its FileNotFoundError occurs after source emission; reading that retained
+flat table recovers the 26 original names without repeating Clang or KVM.
+Inventory file layout belongs to the producer, not to the function identity.

@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[PMU source callers/CSV](native-pmu-callers-20261013.md): existing early boundary
+preservation/import adds 45 native sites in 26 originals; `x86_perf_event_update`
+newly compiles, no scoped compilation loss. Sixteen controls pass. Its real
+KVM load stops before verification at the live `x86_pmu` data extern; admissions
+0 measured. Source module `.build/p-native-pmu-callers-20261013/native.bc` uses
+image `75764d09c4ff`; 838 saved BusyBox paths, containing WK acceptance pending.
+
 [APIC register bulk/CSVs](native-apic-registers-20261013.md): all 200 declarations /
 143 registered / 57 failures, image `75764d09c4ff`; original EOI/MMIO/I/O-APIC
 reads carry the existing checked scalar bounds. Registration boot passes;
