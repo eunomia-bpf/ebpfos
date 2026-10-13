@@ -1,0 +1,14 @@
+category,cases,reads,backedges,positive,raw
+fast_hint,84,336,0,84,results/proto-ring-buffer-desc-20261013-02
+fallback_found,132,10527,4954,132,results/proto-ring-buffer-desc-20261013-02
+missing,165,15569,7423,0,results/proto-ring-buffer-desc-20261013-02
+variable_sizes,244,18082,8500,138,results/proto-ring-buffer-desc-20261013-02
+sparse_cpu_ids,132,10462,4938,63,results/proto-ring-buffer-desc-20261013-02
+reversed_cpu_ids,117,9455,4461,72,results/proto-ring-buffer-desc-20261013-02
+duplicate_cpu_ids,15,413,172,9,results/proto-ring-buffer-desc-20261013-02
+hint_beats_first_linear_match,3,12,0,3,results/proto-ring-buffer-desc-20261013-02
+short_end_diagnostic,9,552,258,9,results/proto-ring-buffer-desc-20261013-02
+null_packet,3,0,0,0,results/proto-ring-buffer-desc-20261013-02
+empty_packet,27,27,0,0,results/proto-ring-buffer-desc-20261013-02
+257_records,54,17922,8832,33,results/proto-ring-buffer-desc-20261013-02
+large_query,3,111,48,0,results/proto-ring-buffer-desc-20261013-02

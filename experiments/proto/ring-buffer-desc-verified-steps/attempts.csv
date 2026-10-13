@@ -1,0 +1,5 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,WK selection input,old 084455Z report directory retired; no compilation or guest,0,0,results/proto-ring-buffer-desc-20261013-01
+2,current WK selection and scoped build,140427Z report and 184705Z scoped linker; original layouts validated,0,0,results/proto-ring-buffer-desc-20261013-02
+2,separate guests,381 native calls and 762 compiled comparisons; zero errors,1,1,results/proto-ring-buffer-desc-20261013-02
+2,report extraction,hint and variable strides and pending counts match; zero errors,1,1,results/proto-ring-buffer-desc-20261013-02

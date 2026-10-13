@@ -1,0 +1,2 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,ring_buffer_desc.bb.6 -> ring_buffer_desc.bb.5,ring_buffer_desc.bb.5,12377,207,next record %47 after current nr_page_va read and 16+8*n advance; next index %39; cached count %10 and query %6,PHIs %33/%34 take saved index/record; read next CPU; do not repeat initial indexed hint or reuse first record stride,0,results/proto-ring-buffer-desc-20261013-02

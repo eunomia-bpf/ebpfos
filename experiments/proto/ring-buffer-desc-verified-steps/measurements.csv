@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,1,0,163784,1000000,1648,1648,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-ring-buffer-desc-20261013-02
+1,0,206,1058,70832,144,12,1,1,271,1000000,20,20,1,0,381,26432,0,12377,256,0,,results/proto-ring-buffer-desc-20261013-02
+16,0,269,1343,70832,144,12,1,1,326,1000000,28,28,1,1,381,26432,0,753,16,0,,results/proto-ring-buffer-desc-20261013-02
