@@ -302,6 +302,7 @@ int main(int argc, char **argv) {
       // optional/unknown views retain their ordinary stock diagnostics.
       auto *source=ebpfos::scalarArgumentSource(arg);
       size=std::max(size,int64_t(ebpfos::writableByteExtent(arg,source)));
+      size=std::max(size,int64_t(ebpfos::instructionReaderByteExtent(arg,source)));
       size=std::max(size,int64_t(ebpfos::writableEnclosingRecordExtent(arg,source)));
       // A void/incomplete pointee still reaches the stock prototype diagnostic.
       if (size <= 0) size = 1;

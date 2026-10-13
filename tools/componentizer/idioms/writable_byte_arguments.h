@@ -79,8 +79,11 @@ inline bool numericByteAddressDifference(llvm::BinaryOperator &difference) {
 // they do not establish an LLVM nonnull fact or extend an incoming object.
 // completeView also checks already-sized byte arrays during caller forwarding;
 // the default only selects interfaces that need a larger physical byte extent.
-inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source,
-                                   bool completeView=false) {
+// Instruction readers reuse the same closed offsets and scalar access spans.
+// Only an existing decoded footprint selects that mode; it grants no loaded
+// pointer authority and leaves qualified or otherwise observed addresses alone.
+inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
+                                bool completeView=false,bool instructionReader=false) {
   using namespace llvm;
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -99,6 +102,20 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
       pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
   uint64_t element=writableScalarExtent(argument,source);
+  if(instructionReader) {
+    // This reader contract covers scalar bytes, never pointer slots or a
+    // nominal record. Qualified source storage keeps its existing contract;
+    // a decoded read does not override a proof call's writable-buffer ABI.
+    if(pointer->getDWARFAddressSpace())return 0;
+    auto *basic=dyn_cast_or_null<DIBasicType>(strip(pointer->getBaseType()));
+    if(pointer->getBaseType() && (!basic || !basic->getSizeInBits() ||
+        basic->getSizeInBits()%8 || basic->getSizeInBits()>64 ||
+        (basic->getEncoding()!=dwarf::DW_ATE_signed &&
+         basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
+         basic->getEncoding()!=dwarf::DW_ATE_signed_char &&
+         basic->getEncoding()!=dwarf::DW_ATE_unsigned_char)))return 0;
+    element=basic ? basic->getSizeInBits()/8 : 0;
+  }
   if(pointer->getBaseType() && !element) {
     SmallPtrSet<DIType *,16> active;
     auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
@@ -109,7 +126,7 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
     element=record->getSizeInBits()/8;
   }
   if(element>UINT32_MAX)return 0;
-  uint64_t extent=element;bool written=false;
+  uint64_t extent=element;bool written=false,instructionRead=false;
   SmallVector<std::pair<Value *,WriterOffsets>,16> pending{{&argument,{}}};
   DenseMap<Value *,WriterOffsets> seen;
   while(!pending.empty()) {
@@ -137,11 +154,13 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
       // and existing result ABI; require its offset within the complete input
       // range (including one-past). The stock verifier still checks the result.
       if(auto *ret=dyn_cast<ReturnInst>(user)) {
+        if(instructionReader)return 0;
         if(ret->getReturnValue()!=value || !ret->getFunction()->getReturnType()->isPointerTy() ||
             offset.low<0 || uint64_t(offset.high)>UINT32_MAX)return 0;
         extent=std::max(extent,uint64_t(offset.high));continue;
       }
       if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
+        if(instructionReader)return 0;
         for(User *observer:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observer))continue;
           auto *difference=dyn_cast<BinaryOperator>(observer);
@@ -154,7 +173,7 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
         if(auto memory=koperationMemoryAccess(*call,use)) {
           if(offset.low<0 || uint64_t(offset.high)>UINT32_MAX-memory->bytes)return 0;
           extent=std::max(extent,uint64_t(offset.high)+memory->bytes);
-          written|=memory->writes;continue;
+          written|=memory->writes;instructionRead|=!memory->writes;continue;
         }
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
@@ -185,6 +204,14 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
       extent=std::max(extent,uint64_t(offset.high)+width);written|=write;
     }
   }
-  return written && extent && (completeView || !element || extent>element) ? extent : 0;
+  bool selected=instructionReader ? instructionRead && !written : written;
+  return selected && extent && (completeView || !element || extent>element) ? extent : 0;
+}
+inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source,
+                                   bool completeView=false) {
+  return byteMemoryExtent(argument,source,completeView);
+}
+inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DIType *source) {
+  return byteMemoryExtent(argument,source,false,true);
 }
 } // namespace ebpfos

@@ -16,6 +16,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
+#include "../plan/koperation_result.h"
 #include <functional>
 #include <memory>
 #include <string>
@@ -136,6 +137,7 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
   SmallPtrSet<BasicBlock *,32> accessBlocks;
   for(Instruction &instruction:instructions(function)) {
     Value *pointer=nullptr;Type *access=nullptr;
+    uint64_t operationBytes=0;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {
       pointer=load->getPointerOperand();access=load->getType();
     } else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -144,11 +146,16 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
       pointer=atomic->getPointerOperand();access=atomic->getValOperand()->getType();
     } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
       pointer=atomic->getPointerOperand();access=atomic->getCompareOperand()->getType();
+    } else if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use)) {
+        pointer=use.get();operationBytes=memory->bytes;break;
+      }
     }
-    if(!pointer || pointer->getType()->getPointerAddressSpace() || !access->isSized())continue;
+    if(!pointer || pointer->getType()->getPointerAddressSpace() ||
+        (!operationBytes && (!access || !access->isSized())))continue;
     int64_t offset=0;
     if(GetPointerBaseWithConstantOffset(pointer,offset,layout)!=&argument || offset<0)continue;
-    auto width=layout.getTypeStoreSize(access);
+    auto width=operationBytes ? TypeSize::getFixed(operationBytes) : layout.getTypeStoreSize(access);
     if(width.isScalable() || !width.getFixedValue() || uint64_t(offset)>=bytes ||
         width.getFixedValue()>bytes-uint64_t(offset))continue;
     if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;

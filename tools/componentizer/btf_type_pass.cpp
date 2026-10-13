@@ -30,6 +30,7 @@
 #include "idioms/user_address_values.h"
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
+#include "native_set/call_declarations.h"
 #include "native_set/register_results.h"
 #include "native_set/user_write_results.h"
 #include "native_set/forwarded_addresses.h"
@@ -787,6 +788,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);
     std::set<std::string> nativeSources;
     for(auto &mapping:list.sources)nativeSources.insert(mapping.first);
     unsigned discardedAddressability=ebpfos::native_set::discardNativeAddressability(
@@ -956,6 +958,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto *inventory=module.getOrInsertNamedMetadata("ebpfos.native.entries");
     auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
     unsigned bodies=0,calls=0,nativeMemoryFree=0;
+    if(assemblyDeclarations) outs()<<"{\"native_assembly_declarations\":"<<assemblyDeclarations<<"}\n";
     if(userWrites) outs()<<"{\"native_user_write_calls\":"<<userWrites<<"}\n";
     if(registerResults) outs()<<"{\"native_register_result_calls\":"<<registerResults<<"}\n";
     ebpfos::native_set::NativeAddressParameters addressParameters;
@@ -1870,9 +1873,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // still describe representation copies. Keep those ABI requirements
     // across ordinary scalar-returning read lowering, without LLVM nonnull.
     ebpfos::markRecordWriterContracts(module);
+    unsigned instructionReaders=0;
+    for(Function &function:module)
+      instructionReaders+=ebpfos::describeInstructionReaderParameters(function);
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
-    changed |= chainLoads!=0 || callTypes!=0 || unused!=0;
+    changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0;
     unsigned globalReads=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
@@ -1884,6 +1890,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
+        {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
         {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
@@ -2192,6 +2199,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
+    for(Function &function:module)tagged+=ebpfos::describeInstructionReaderParameters(function);
     for(Function &function:module)tagged+=ebpfos::describeByteWriterParameters(function);
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into

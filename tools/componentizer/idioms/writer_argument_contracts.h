@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_source_record_arguments.h"
+#include "image_nonnull_arguments.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
 
 namespace ebpfos {
-// Describe the existing numeric writer ABI before a transformation hides its
-// source stores. This adds a checked incoming object requirement, not an LLVM
+// Describe the numeric memory ABI before a transformation hides its source
+// stores or decoded instruction footprint. This adds a checked requirement, not an LLVM
 // pointer fact, allocation proof or permission to write a pointer field.
-inline unsigned describeByteWriterParameters(llvm::Function &function,
-                                            bool includeLocal=false) {
+inline unsigned describeByteMemoryParameters(llvm::Function &function,
+                                            bool includeLocal=false,bool instructionReaders=false) {
   using namespace llvm;
   auto *scope=function.getSubprogram();
   if(function.isDeclaration() || (!includeLocal && function.hasLocalLinkage()) ||
@@ -22,8 +23,27 @@ inline unsigned describeByteWriterParameters(llvm::Function &function,
     auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
     if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace())continue;
-    uint64_t extent=writableEnclosingRecordExtent(argument,source);
-    if(!extent)extent=writableByteExtent(argument,source,includeLocal);
+    uint64_t extent=instructionReaders ? instructionReaderByteExtent(argument,source) :
+        writableEnclosingRecordExtent(argument,source);
+    if(!extent && !instructionReaders)extent=writableByteExtent(argument,source,includeLocal);
+    if(instructionReaders) {
+      if(!requiresIncomingMemoryObject(argument,extent))continue;
+      auto existing=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.instruction.reader.extent");
+      if(existing.isStringAttribute() && existing.getValueAsString()==std::to_string(extent))continue;
+      // Original declaration roles/qualifiers are independent obligations.
+      bool annotated=false;
+      auto inspect=[&](DILocalVariable *variable) {
+        if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1 &&
+            !variable->getAnnotations().empty())annotated=true;
+      };
+      for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+        inspect(variable);
+      for(Instruction &instruction:instructions(function)) {
+        if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(value->getVariable());
+        for(DPValue &value:instruction.getDbgValueRange())inspect(value.getVariable());
+      }
+      if(annotated)continue;
+    }
     if(extent)writers.push_back({argument.getArgNo()+1,extent});
   }
   if(writers.empty())return 0;
@@ -48,10 +68,16 @@ inline unsigned describeByteWriterParameters(llvm::Function &function,
     auto type=replacements.find(variable->getArg());
     if(variable->getScope()!=scope || type==replacements.end())return variable;
     auto [found,inserted]=variables.try_emplace(variable,nullptr);
-    if(inserted)found->second=DILocalVariable::get(context,scope,variable->getName(),
+    if(inserted) {
+      SmallVector<Metadata *,2> tags{MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")})};
+      // Existing scalar KOperation proof prototypes check both read and
+      // write access. Keep that complete memory requirement at callers even
+      // when the decoded source instruction itself only reads these bytes.
+      found->second=DILocalVariable::get(context,scope,variable->getName(),
         variable->getFile(),variable->getLine(),type->second,variable->getArg(),
-        variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,{
-            MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")})}));
+        variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,tags));
+    }
     return found->second;
   };
   SmallVector<Metadata *,8> retained;
@@ -64,6 +90,14 @@ inline unsigned describeByteWriterParameters(llvm::Function &function,
   scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
       scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
   scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
+  if(instructionReaders)for(auto [index,extent]:writers)
+    function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
   return writers.size();
+}
+inline unsigned describeByteWriterParameters(llvm::Function &function,bool includeLocal=false) {
+  return describeByteMemoryParameters(function,includeLocal);
+}
+inline unsigned describeInstructionReaderParameters(llvm::Function &function) {
+  return describeByteMemoryParameters(function,false,true);
 }
 } // namespace ebpfos

@@ -1,0 +1,53 @@
+kind,function,metric,value,raw_member
+baseline,root_dev_setup,rc,-13,records.json.gz;objects.json.gz
+baseline,root_dev_setup,processed,14,records.json.gz;objects.json.gz
+baseline,root_dev_setup,object_sha256,b971d41d5785cc3e98e3e639db368f83216a75a90da5242e589dbd4a2226ad41,records.json.gz;objects.json.gz
+candidate,root_dev_setup,rc,0,records.json.gz;objects.json.gz
+candidate,root_dev_setup,processed,248,records.json.gz;objects.json.gz
+candidate,root_dev_setup,object_sha256,24a88401ecb4005a43cc89db3a6c6798968357ccbbe2db2fc0dded10bcf4ed99,records.json.gz;objects.json.gz
+baseline,set_trace_boot_clock,rc,-13,records.json.gz;objects.json.gz
+baseline,set_trace_boot_clock,processed,14,records.json.gz;objects.json.gz
+baseline,set_trace_boot_clock,object_sha256,8d90d177fd1a90dbd1c7f520308f8def9400675f8babbdae7f1c67d138d34e49,records.json.gz;objects.json.gz
+candidate,set_trace_boot_clock,rc,0,records.json.gz;objects.json.gz
+candidate,set_trace_boot_clock,processed,386,records.json.gz;objects.json.gz
+candidate,set_trace_boot_clock,object_sha256,77eee1e2193aeb21a874c46bd02b702a18dca1612d02b2ec7e13a7feff4063dc,records.json.gz;objects.json.gz
+baseline,set_cmdline_ftrace,rc,-13,records.json.gz;objects.json.gz
+baseline,set_cmdline_ftrace,processed,14,records.json.gz;objects.json.gz
+baseline,set_cmdline_ftrace,object_sha256,629e7b3d8a1eb033ed49e377c656a79ad1100abd81c0a920f3cf2456d5131af7,records.json.gz;objects.json.gz
+candidate,set_cmdline_ftrace,rc,0,records.json.gz;objects.json.gz
+candidate,set_cmdline_ftrace,processed,392,records.json.gz;objects.json.gz
+candidate,set_cmdline_ftrace,object_sha256,8d7bd8985df56ef68cde957aa397526d2590f7848e22d51b8dcd8f1e8c0568a0,records.json.gz;objects.json.gz
+baseline,acpi_backlight,rc,-13,records.json.gz;objects.json.gz
+baseline,acpi_backlight,processed,14,records.json.gz;objects.json.gz
+baseline,acpi_backlight,object_sha256,83a0590167c3454129a69625ba78066931dad81226335577c8ffa4232b782a49,records.json.gz;objects.json.gz
+candidate,acpi_backlight,rc,0,records.json.gz;objects.json.gz
+candidate,acpi_backlight,processed,72,records.json.gz;objects.json.gz
+candidate,acpi_backlight,object_sha256,84584658c6da9cda4e3f55b5fe528ee8c08141a05eb716b007c3614a2d2c57b9,records.json.gz;objects.json.gz
+contract,root_dev_setup,checked_input_bytes,72,diagnostics.tar.gz/four-contracts.json
+contract,set_trace_boot_clock,checked_input_bytes,100,diagnostics.tar.gz/four-contracts.json
+contract,set_cmdline_ftrace,checked_input_bytes,100,diagnostics.tar.gz/four-contracts.json
+contract,acpi_backlight,checked_input_bytes,24,diagnostics.tar.gz/four-contracts.json
+invalid caller,NULL,stop,arg#0 is expected to be non-NULL,negative-loads/records.json.gz
+invalid caller,1,processed,11,negative-loads/records.json.gz
+invalid caller,seven-byte map,stop,value_size=7 off=0 size=8,negative-loads/records.json.gz
+invalid caller,2,processed,12,negative-loads/records.json.gz
+differential,existing scalar-instruction family,pairs,2048,differential/comparison.json.gz
+differential,existing scalar-instruction family,differences,0,differential/comparison.json.gz
+differential,existing scalar-instruction family,distinct results,144,differential/comparison.json.gz
+differential,existing scalar-instruction family,processed,31,differential/stock-verifier.log.gz
+host,instruction reader safety controls,passed,24,diagnostics.tar.gz/test-instruction-reader.log
+host,shared U required-memory controls,passed,144,diagnostics.tar.gz/nonnull-controls.log
+host,existing byte writer controls,extents/exclusions,15/29,diagnostics.tar.gz/writer-controls.log
+host,four original bodies,instructions_unchanged,True,diagnostics.tar.gz/four-contracts.json
+host,final candidate ELFs,equal scoped KVM objects,4,diagnostics.tar.gz/final-object-match.json
+diagnostic,first differential launch,BPF cases,0,differential-image-diagnostic/bpf-kvm.log.gz
+diagnostic,wrong verifier root name,BPF cases,0,differential-name-diagnostic/bpf-kvm.log.gz
+diagnostic,first invalid callers,earlier stop,R2 is not a scalar; no bound verdict,negative-unused-scalar-diagnostic/raw.tar.gz
+scope,original Linux functions,executed,0,kvm/0.tar.gz
+scope,WK full-run gain,status,pending containing run,experiments/wk-whole-kernel/STATUS.md
+identity,llvm,value,18.1.3,identities.json.gz
+identity,image_sha256,value,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,identities.json.gz
+identity,native_image_sha256,value,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,identities.json.gz
+identity,type_plugin_sha256,value,754bcb0fe3c4331a67cc137884f742340c138401c097e859f9b9cc2b7da325e5,identities.json.gz
+identity,driver_sha256,value,442fcbae077c32494c7b41fd4321b904bd81ece2ef8abfc823b4959e8c1460c3,identities.json.gz
+diagnostic,scoped receipt display,post-KVM reader error,live integer keys; JSON keys are strings; all eight receipts retained,diagnostics.tar.gz/scoped-kvm-before-key-fix.py.gz;records.json.gz

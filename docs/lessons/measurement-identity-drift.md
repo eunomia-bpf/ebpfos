@@ -475,3 +475,15 @@ come from the containing inventory. The frozen full-run VMA failure stays
 separate from the later coherent-image scoped leaf admission and its two failed
 real callers. Raw: `results/v-container-boundary-readback-20261013/wk-140427/`;
 this readback invokes no compiler or KVM guest.
+
+V's [instruction-reader repair/CSV](../../experiments/v-verifier/INSTRUCTION-READER-REGRESSIONS-20261013.md)
+retains three scope errors: a guessed top-level `bzImage` prevents BPF boot;
+using the source name after BTF renaming admits the globals but executes no BPF
+cases; unused scalar arguments stop invalid callers before their buffer check.
+WK's image-path helper, the emitted BTF root name, and observable scalar inputs
+give the intended checks: 2,048 native matches, NULL/short-map refusals. The
+earlier observations remain diagnostics under
+`results/v-instruction-reader-regressions-20261013/`; they are not matching pairs
+or evidence of the buffer precondition. The first receipt display also indexes
+live integer keys as JSON string keys after the guest completes; correcting
+the reader preserves all eight measured records without repeating the guest.

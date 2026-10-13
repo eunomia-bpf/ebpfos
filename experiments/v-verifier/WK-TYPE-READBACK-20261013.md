@@ -15,6 +15,8 @@ The three read-cohort losses are `extract_package`, `kthread_probe_data`, and
 `timer_list_next`. The four new NULL-to-trusted regressions (`root_dev_setup`,
 `set_trace_boot_clock`, `set_cmdline_ftrace`, `acpi_backlight`) all stop at the
 first zero-padding load KOperation in `strscpy`; none is on the VMA caller path.
+[The generic footprint repair](INSTRUCTION-READER-REGRESSIONS-20261013.md)
+subsequently recovers all four in scoped KVM; containing WK remains pending.
 
 **VMA still stops:** completed WK rejects rotate beyond `rb_node` at +24;
 callback 151 rejects nullable input at instruction 9; callback 152 rejects its
