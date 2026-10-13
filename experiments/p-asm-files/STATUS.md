@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[GS register envelopes/CSVs](native-gsbase-20261013.md): three original IRQ/CPU
+feature envelopes registered. One family matches 4,096 compiled/1,024 native
+cases; eight contract controls pass and both guests are reclaimed. Writer
+bounds reject noncanonical/unbounded scalars. WK gain pending; the private
+`__switch_to` calls retain their source-context obligation for SC.
+
 [Idle hardware boundary/CSVs](native-idle-20261013.md): original `default_idle`
 is registered, retaining buffer clearing and STI/HLT adjacency. One IRQ/idle
 family matches 4,096 compiled/1,024 native cases; three direct contract controls

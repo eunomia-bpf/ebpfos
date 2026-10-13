@@ -1,0 +1,33 @@
+kind,check,key_data,verdict
+family,native local/nested cases,1024,pass
+family,candidate cases across four CPUs,4096,pass
+family,GS value/restore and IF guard differences,0,pass
+family,high bit tested,46,64-bit values retained
+scope,native envelopes imported,3,host; original bodies become declarations
+scope,original eBPF admission gains,0,not claimed; WK pending
+contract,read,0,accept
+contract,write_max,0,accept
+contract,write_noncanonical,-13,reject
+contract,write_noncanonical:diagnostic,arg#0 scalar exceeds declared maximum 140737488355327,observed
+contract,save,0,accept
+contract,write_unknown,-13,reject
+contract,write_unknown:diagnostic,arg#0 scalar exceeds declared maximum 140737488355327,observed
+contract,write_no_boot,-13,reject
+contract,write_no_boot:diagnostic,destructive kfunc calls require CAP_SYS_BOOT capability,observed
+contract,save_no_boot,-13,reject
+contract,save_no_boot:diagnostic,destructive kfunc calls require CAP_SYS_BOOT capability,observed
+contract,ordinary,-13,reject
+contract,ordinary:diagnostic,calling kernel function x86_gsbase_read_cpu_inactive is not allowed,observed
+guest,oracle:elapsed_seconds,7.535384021699429,completed
+guest,oracle:host_reclaimed,True,pass
+cpu,oracle:selected_context,GSBASE_CONTEXT fsgsbase=1 fred=0 xenpv=0,observed
+guest,candidate:elapsed_seconds,9.036623062565923,completed
+guest,candidate:host_reclaimed,True,pass
+cpu,candidate:selected_context,GSBASE_CONTEXT fsgsbase=1 fred=0 xenpv=0,observed
+image,registered imports,30,ELF header/extent agree
+source,two SWAPGS operations in each private helper,4,readback; not separate registrations
+source reach,__rdgsbase_inactive,13166,overlapping compiled ancestors; not admission projection
+source reach,__wrgsbase_inactive,13165,overlapping compiled ancestors; not admission projection
+source reach,current_save_fsgs,13165,overlapping compiled ancestors; not admission projection
+source reach,x86_gsbase_read_cpu_inactive,13164,overlapping compiled ancestors; not admission projection
+source reach,x86_gsbase_write_cpu_inactive,13164,overlapping compiled ancestors; not admission projection

@@ -130,8 +130,9 @@ as a satisfied dependency.
 | `native_load_gs_index` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_read_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_write_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `x86_gsbase_read_cpu_inactive` | FS/GS bases: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `x86_gsbase_write_cpu_inactive` | FS/GS bases: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_gsbase_read_cpu_inactive` | Original IRQ/CPU-feature envelope registered; GS family matches; WK admission pending | P (SC prototype/dispatch) |
+| `x86_gsbase_write_cpu_inactive` | Original IRQ/CPU-feature envelope registered with low-canonical scalar bound; GS family matches; WK admission pending | P (SC prototype/dispatch) |
+| `current_save_fsgs` | Original IRQ-guarded FS/GS snapshot envelope registered; `copy_thread` dependency, WK admission pending | P (SC prototype/dispatch) |
 | `native_cpuid` | CPU queries: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `rdtsc` | CPU timestamps: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `rdtsc_ordered` | CPU timestamps: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
