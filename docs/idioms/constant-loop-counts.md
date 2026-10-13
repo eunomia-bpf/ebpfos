@@ -257,3 +257,21 @@ L1 at every actual call, and are withdrawn if another emitted caller lacks
 proof. Original Linux interfaces and all-writer field tables gain no fact from
 this private graph. [Caller steps and separate-native control](../../experiments/u-imports/returning-calls-20261012.md)
 retain the source completion and context obligations above.
+
+## Bounds supplied by actual constant callers
+
+`finite_loop_calls.h` selects ordinary direct calls whose actual integer
+literals make every natural callee loop's unpredicated LLVM maximum small.
+It inlines those calls while retaining the general callee unchanged. After
+optimization it recomputes source bounds in changed callers, exposes a
+redundant header-visit predicate and uses LLVM's unroller for small innermost
+loops. Unknown bounds retain their original source flow; selection/code-size
+limits are not operation limits. All early exits, memory effects, objects and
+execution context remain governed by the source and ordinary verifier checks.
+
+A shifted unsigned comparison uses the exact masked quotient identity,
+including wrapping inputs; the mask disappears only with a proved source
+range or known high zero bits. It supplies no pointer or field permission.
+[Proof, failures, grouped check and separate-native differential](../../experiments/u-imports/finite-loop-calls-20261013.md)
+record the final rule. The unchanged general bitmap interface acquires no
+inferred maximum from a subset of callers.

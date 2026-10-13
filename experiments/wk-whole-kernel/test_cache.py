@@ -261,6 +261,7 @@ class Caching(unittest.TestCase):
                 build = self.root/f'build-{number}'; build.mkdir()
                 (build/'assembly.bc').write_bytes(b'source IR')
                 (build/'bindings.so').write_bytes(b'same compiler')
+                (build/'loop-counts.so').write_bytes(b'finite loop compiler')
                 result = self.root/f'result-{number}'
                 prepared = run.prepare_call_bindings(build, result)
                 self.assertEqual(prepared.read_bytes(), b'unchanged prepared IR')
@@ -269,8 +270,10 @@ class Caching(unittest.TestCase):
                     self.assertFalse((build/(name+'.json')).exists())
             source_elf.write_bytes(b'changed source linker registrations')
             run.prepare_call_bindings(build, self.root/'result-changed-registration')
-        self.assertEqual(len(calls), 3)
-        self.assertEqual(self.cache.counts['image/bindings_executed'], 3)
+            (build/'loop-counts.so').write_bytes(b'changed finite loop compiler')
+            run.prepare_call_bindings(build, self.root/'result-changed-loop-compiler')
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(self.cache.counts['image/bindings_executed'], 4)
         self.assertEqual(self.cache.counts['image/bindings_reused'], 1)
 
     def test_loaded_callee_body_prototype_storage_and_kernel_invalidate(self):

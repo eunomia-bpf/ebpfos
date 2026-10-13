@@ -22,6 +22,7 @@
 #include "scalar_shift_counts.h"
 #include "scalar_pair_progress.h"
 #include "bounded_loop_callbacks.h"
+#include "finite_loop_calls.h"
 using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
@@ -137,6 +138,12 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-finite-loop-calls") {
+        passes.addPass(ebpfos::FiniteLoopCalls()); return true;
+      }
+      if (name=="ebpfos-finite-loop-call-bounds") {
+        passes.addPass(ebpfos::FiniteLoopCallBounds()); return true;
+      }
       if (name=="ebpfos-bounded-loop-callbacks") {
         passes.addPass(ebpfos::BoundedLoopCallbacks()); return true;
       }

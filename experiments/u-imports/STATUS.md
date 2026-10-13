@@ -8,7 +8,16 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [independent scalar steps/CSV](scalar-loop-steps-20261013.md).
+Current compiler step: [constant-bound callers/CSV](finite-loop-calls-20261013.md).
+Actual integer constants expose finite source loops through ordinary inlining;
+small proved loops unroll, with wrapping shift guards preserved exactly.
+Twenty canonical call sites are source opportunities, not measured gains.
+2048 complete entries /12288 bitmap results match separate native Linux;
+4096 host call/effect and7086 wrap comparisons pass. One grouped six-function
+check retains _find_last_bit at505 and five rejections, all artifacts unchanged.
+Original gains0, annotations+0/total1; containing WK/BusyBox results pending.
+
+Previous compiler step: [independent scalar steps/CSV](scalar-loop-steps-20261013.md).
 The six-function group newly admits original _find_last_bit at505 processed
 with its real globals; five other loops remain rejected. Scalar-only saved
 state checks independently with original arguments kept separate; pointer

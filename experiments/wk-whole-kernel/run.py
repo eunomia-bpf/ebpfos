@@ -445,8 +445,8 @@ def prepare_call_bindings(build, run):
                EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
                EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']))
     inputs = {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}
-    plugins = ['-load-pass-plugin='+str(build/'bindings.so')]
-    passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,verify'
+    plugins = ['-load-pass-plugin='+str(build/'bindings.so'), '-load-pass-plugin='+str(build/'loop-counts.so')]
+    passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify'
     if NATIVE_SET:
         # Lifting can expose another source alias. Retain the same checked
         # native boundary before the static pass considers its trampoline.

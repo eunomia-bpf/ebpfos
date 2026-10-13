@@ -397,3 +397,16 @@ trapping suffixes and escaped values refuse in host controls. The initial
 shared-family discarded-read refusal and old unused-result expectation remain
 under `results/p-native-constant-frames-20261013/`. The 94 additional imports
 are not new original admissions; WK measures those separately.
+
+The [constant-caller measurement/CSV](../../experiments/u-imports/finite-loop-calls-20261013.md)
+shows the same boundary in a partial diagnostic recipe. Ordinary optimization
+eliminates the internal fixture helper's pointer argument, while its retained
+source scope still describes a global function. The verbose load reports the
+named body safe but runs out of log space; the identical quiet object loads,
+then test-run returns EINVAL before the first case. Restoring the product's
+existing `ebpfos-abi-debug` stage reports the helper's static linkage and makes
+all 2,048 entries execute. Both executable sections are byte-identical across
+that debug repair. The kernel's precise EINVAL branch was not instrumented;
+no larger context, new verifier contract or admission claim follows from it.
+Raw keeps every failure and the final separate-native comparisons. The fixture
+now includes that actual ABI stage rather than testing only the loop pass.
