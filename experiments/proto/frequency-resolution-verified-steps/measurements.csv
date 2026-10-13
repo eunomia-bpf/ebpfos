@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,8,8,0,90110,1000000,3081,434,5,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-frequency-resolution-20261013-01
+1,0,1177,6266,208928,1120,134,8,0,8,1906,1000000,99,99,2,1,0,3270,180917,115436,515,0,,results/proto-frequency-resolution-20261013-01
+16,0,1240,6551,208928,1120,134,8,0,8,1969,1000000,107,107,2,1,1,3270,180917,6243,32,0,,results/proto-frequency-resolution-20261013-01

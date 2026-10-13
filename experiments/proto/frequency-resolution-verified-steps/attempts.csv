@@ -1,0 +1,4 @@
+attempt,stage,outcome,kvm_executed,detail,raw
+preflight,scoped source extraction,complete,0,Original caller and real unsorted callee;policy768 bytes;five source field offsets recorded,results/proto-frequency-resolution-20261013-preflight
+01,separate native and eBPF KVM,complete,1,3270 original calls;6540 compiled comparisons;361834 ordered accesses;zero errors,results/proto-frequency-resolution-20261013-01
+01,host extraction,complete,0,All eight native edge counts and ordered cache stores checked;no guest retry,results/proto-frequency-resolution-20261013-01
