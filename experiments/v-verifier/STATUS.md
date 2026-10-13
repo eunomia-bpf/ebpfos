@@ -4,6 +4,7 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `0
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Memory required across branches](PATH-REQUIRED-MEMORY-20261013.md) | Pending WK; four further core/source contracts in the nullable-memory cluster | 2,048 separate-native pairs, zero differences; baseline/nullable/short-map callers reject |
 | [Late enclosing writers](LATE-ENCLOSING-WRITERS-20261013.md) | Pending WK; last V enclosing-object regression selects checked 504-byte memory after atomic binding | 2,048 separate-native pairs, zero differences; baseline and short-map callers reject |
 | [Returned container readers](CONTAINER-RETURNED-READERS-20261013.md) | Pending WK; four more regression interfaces choose checked address words; scoped real-callee group leaves one writer obligation | Corrected typed-slot control: 2,048 separate-native pairs, zero differences; baseline caller rejects |
 | [Checked container readers](CONTAINER-READERS-20261013.md) | Pending WK; 14 of 24 enclosing-object regression roots keep their reader ABI; ten retain obligations | 2,048 separate-native pairs, zero differences; baseline caller rejects |

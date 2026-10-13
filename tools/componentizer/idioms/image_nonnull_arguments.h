@@ -107,6 +107,7 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
       if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
   if(returns.empty())return false;
   const DataLayout &layout=function.getParent()->getDataLayout();
+  SmallPtrSet<BasicBlock *,32> accessBlocks;
   for(Instruction &instruction:instructions(function)) {
     Value *pointer=nullptr;Type *access=nullptr;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {
@@ -125,8 +126,20 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
     if(width.isScalable() || !width.getFixedValue() || uint64_t(offset)>=bytes ||
         width.getFixedValue()>bytes-uint64_t(offset))continue;
     if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;
+    accessBlocks.insert(instruction.getParent());
   }
-  return false;
+  // Alternative source branches can each require this same incoming object
+  // without one access dominating every return. Look for a returning path
+  // that avoids all proved bounded accesses; cycles supply no new fact.
+  SmallVector<BasicBlock *,16> blocks{&function.getEntryBlock()};
+  SmallPtrSet<BasicBlock *,32> visited;
+  while(!blocks.empty()) {
+    BasicBlock *block=blocks.pop_back_val();
+    if(!visited.insert(block).second || accessBlocks.contains(block))continue;
+    if(isa<ReturnInst>(block->getTerminator()))return false;
+    for(BasicBlock *next:successors(block))blocks.push_back(next);
+  }
+  return !accessBlocks.empty();
 }
 
 namespace image_nonnull_detail {

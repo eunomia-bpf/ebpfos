@@ -1,6 +1,14 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_PATH_ACCESS
+__attribute__((noinline)) word read_selected_bytes(const struct bytes *bytes,word choice) {
+ /* Preserve the source compiler escape barrier; it has no machine instruction. */
+ asm volatile("" : : "r"(bytes) : "memory");
+ if(choice&1)return *(const volatile unsigned char *)&bytes->data[0];
+ return (word)*(const void *const volatile *)&bytes->marker;
+}
+#endif
 #ifdef RECORD_LATE_ATOMIC
 struct rb_node { unsigned long __rb_parent_color;struct rb_node *rb_right,*rb_left; };
 struct interval_tree_node { struct rb_node rb;unsigned long start,last,__subtree_last; };
@@ -57,7 +65,7 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
-#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC)
+#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS)
  word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
 #ifdef RECORD_CONTAINER_READ
  struct rb_root_cached cached;
@@ -74,6 +82,9 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  struct interval_tree_node tree={0};tree.__subtree_last=a;
  word old=update_tree_counter(&tree.rb,b);
  result^=old^(tree.__subtree_last*65537);
+#endif
+#ifdef RECORD_PATH_ACCESS
+ result^=read_selected_bytes(&bytes[0],a)^(read_selected_bytes(&bytes[1],b)*8191);
 #endif
  return result;
 #else

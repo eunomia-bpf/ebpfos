@@ -1,0 +1,39 @@
+kind,item,value,raw_member
+scope,saved nullable-memory cluster,359,experiments/v-verifier/REQUIRED-MEMORY-20261013.csv
+scope,uncovered source interfaces checked,71,remaining.txt
+host,source contracts changed,4,contract-deltas.json
+host,original instructions unchanged,true,affected-instructions.log
+host,idempotent,true,repeat-instructions.log
+host,shared controls,141,nonnull-test.log
+host,older family modes unchanged,default; reader; returned; atomic,older-modes.json
+differential,paired cases,2048,differential-logs/comparison.json
+differential,differences,0,differential-logs/comparison.json
+differential,distinct results,1240,differential-logs/comparison.json
+verifier,safe globals,8,differential-logs/stock-verifier.log
+verifier,processed instructions,575,differential-logs/stock-verifier.log
+verifier,unchanged limit,1000000,differential-logs/stock-verifier.log
+source delta,collect_event:0,arg:nonnull 0 to 1,affected-candidate-arguments.csv
+WK baseline,collect_event,mem_or_null rejection,saved/collect_event.verifier.gz
+source delta,__mutex_remove_waiter:0,arg:nonnull 0 to 1,affected-candidate-arguments.csv
+WK baseline,__mutex_remove_waiter,mem_or_null rejection,saved/__mutex_remove_waiter.verifier.gz
+source delta,insert_vmap_area:0,arg:nonnull 0 to 1,affected-candidate-arguments.csv
+WK baseline,insert_vmap_area,mem_or_null rejection,saved/insert_vmap_area.verifier.gz
+source delta,post_alloc_hook:0,arg:nonnull 0 to 1,affected-candidate-arguments.csv
+WK baseline,post_alloc_hook,mem_or_null rejection,saved/post_alloc_hook.verifier.gz
+negative,baseline,invalid mem access 'mem_or_null',negative-baseline-logs/stock-verifier.log
+negative,baseline processed,571,negative-baseline-logs/stock-verifier.log
+negative,baseline BPF executions,0,negative-baseline-logs/bpf-kvm.log
+negative,short,value_size=16 off=0 size=24,negative-short-logs/stock-verifier.log
+negative,short processed,61,negative-short-logs/stock-verifier.log
+negative,short BPF executions,0,negative-short-logs/bpf-kvm.log
+negative,nullable,expected to be non-NULL,negative-nullable-logs/stock-verifier.log
+negative,nullable processed,65,negative-nullable-logs/stock-verifier.log
+negative,nullable BPF executions,0,negative-nullable-logs/bpf-kvm.log
+diagnostic,first reader control,both arms use older read ABI; no differential credit,control-candidate-arguments.csv
+diagnostic,mixed writer control,both arms already non-null; no differential credit,mixed-baseline-arguments.csv
+control,ordinary memory interface,empty compiler escape barrier has zero machine instructions; candidate alone adds nonnull,barrier-candidate-arguments.csv
+identity,baseline commit,5513b67027a475401583481ecf07b41224714a41,baseline.sha
+identity,L1 image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,differential-logs/comparison.json
+identity,native image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-logs/comparison.json
+identity,types.so,5a9da39dd2b8a839012218c9d5d300db1c08d912f03f2d640841130293fb5fd5,types.so
+identity,types-baseline.so,e0166c9262e11de5dd398de72c17a7818ac7aac8cc7188e387f3a8ce0286f432,types-baseline.so

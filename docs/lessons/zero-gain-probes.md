@@ -425,3 +425,12 @@ or a compatible method prototype. None closes the leading xattr/wait source
 interfaces, so the immutable-alternative rule is withheld. Eight selected
 original bodies and the read-only census remain compressed in
 `results/sc-core-targets-20261013/`; no new admission or KVM result.
+
+The [branch-coverage memory rule/CSV](../../experiments/v-verifier/PATH-REQUIRED-MEMORY-20261013.md)
+first used a reader that both arms lowered through the older read ABI, then a
+mixed writer that already had a non-null contract in both arms. Neither tested
+the new requirement, and neither receives differential credit. The shared
+record control now retains its ordinary memory interface through an empty
+compiler escape barrier; only the candidate adds the checked non-null tag.
+Baseline and nullable/short callers reject; 2,048 separate-native pairs match.
+Four actual source contracts change with identical instructions, pending WK.

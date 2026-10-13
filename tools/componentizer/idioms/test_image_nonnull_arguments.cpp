@@ -88,6 +88,40 @@ int main() {
   required("late NULL observation","%v=load i64,ptr %p\n%n=icmp eq ptr %p,null\n%x=zext i1 %n to i64\nret i64 %x",8,false);
   required("numeric address observation","%v=load i64,ptr %p\n%x=ptrtoint ptr %p to i64\nret i64 %x",8,false);
   required("unbounded index","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,false);
+  required("both returning branches access",R"(
+    br i1 %c,label %left,label %right
+  left: %a=load i64,ptr %p
+    ret i64 %a
+  right: %q=getelementptr i8,ptr %p,i64 8
+    store i64 7,ptr %q
+    ret i64 7)",16,true);
+  required("one branch outside object",R"(
+    br i1 %c,label %left,label %right
+  left: %a=load i64,ptr %p
+    ret i64 %a
+  right: %q=getelementptr i8,ptr %p,i64 8
+    store i64 7,ptr %q
+    ret i64 7)",8,false);
+  required("branch bypasses accesses",R"(
+    br i1 %c,label %left,label %right
+  left: %a=load i64,ptr %p
+    ret i64 %a
+  right: ret i64 7)",16,false);
+  required("loop can return without access",R"(
+    br label %loop
+  loop: br i1 %c,label %read,label %done
+  read: %a=load i64,ptr %p
+    br label %loop
+  done: ret i64 7)",8,false);
+  required("loop follows mandatory access",R"(
+    %a=load i64,ptr %p
+    br label %loop
+  loop: br i1 %c,label %loop,label %done
+  done: ret i64 %a)",8,true);
+  required("no returning path",R"(
+    br label %loop
+  loop: %a=load i64,ptr %p
+    br label %loop)",8,false);
   auto cyclic = [&](StringRef name, StringRef seed, StringRef alternative,
                     bool checked, bool accepted) {
     std::string text = R"(
