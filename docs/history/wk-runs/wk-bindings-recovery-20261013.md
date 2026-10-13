@@ -4,8 +4,9 @@ Whole-image `081005Z` stopped before per-function compilation in indirect
 discovery with `std::out_of_range`. SC's guarded lookup is now being consumed
 by run `084455Z`, with image `533673dfcfd0` and limits unchanged. Its full
 bindings command now completes with return code 0 and LLVM verification;
-per-function extraction has completed and compilation is running. Final
-compilation and admission/closure counts remain pending. The actual command/output and small checkpoint are
+prepared inventory is complete; streamed per-function extraction and
+compilation are running together. Final compilation and admission/closure
+counts remain pending. The actual command/output and small checkpoint are
 `results/wk-20261013T084455Z/bindings.gz` and
 `bindings-complete-readback.json.gz`; no canonical input is copied.
 
@@ -32,3 +33,11 @@ At 2026-10-13T09:09:25Z, compilation had processed 3,500 of
 This is progress, not an original-function admission count; no new KVM load
 has started. `results/wk-20261013T084455Z/compile-progress-readback.json.gz`
 retains the observation.
+
+Phase wording corrected: inventory completion did not establish completion
+of streamed function-unit extraction. The active sharded extractors and
+runner enqueue each unit into lowering as it arrives. The original early
+readback remains unchanged; `phase-scope-readback.json.gz` and the compressed
+runner source under `results/wk-20261013T084455Z/` retain the correction.
+The preparation and inventory commands both returned 0; this host readback
+issues no new compiler or KVM call and changes no admission count.

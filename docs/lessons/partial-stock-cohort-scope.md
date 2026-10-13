@@ -61,6 +61,14 @@ setup/compile clock excludes load preparation, KVM and final publication;
 whole-image own-body admission and closure remain pending. Raw:
 `results/wk-20261011T052645Z/compiler-checkpoint/`.
 
+The [bindings recovery/CSV](../history/wk-runs/wk-bindings-recovery-20261013.md)
+corrects a related phase claim: a successful prepared inventory did not mean
+all function units had been extracted. The active runner streams sharded
+extraction into lowering; both phases overlap. Saved command return codes,
+active extractor arguments and the runner source retain the correction;
+the original mislabeled readback remains. Inventory, joined compilation,
+named-body checks and closure completion are separate observations.
+
 ## What happened
 
 V's [completed WK `081925Z` readback/CSV](../../experiments/v-verifier/WK-READBACK-081925-20261011.md)
