@@ -107,6 +107,17 @@ parameter types, names and checked BTF contracts at the same argument indices.
 The physical step/group cannot retain the source's `nocapture` promise:
 an argument may now live in the private record after a pending return.
 
+Entering a header directly can bypass an existing dominating argument NULL
+check. Before mutation the compiler captures those exact branch facts; only
+active resumption repeats the checks on the original immutable arguments.
+Initial entry keeps the existing NULL exit and effects, and completed entry
+keeps idempotence. An invalid active NULL argument returns private failure
+without changing source state or progress. No unchecked argument, mutable
+field or saved pointer gains a fact. Child polling uses the recorded header
+phase even when dispatch passes through this check. The
+[source-check repair and separate-native control](../../experiments/u-imports/resume-null-checks-20261013.md)
+record both successful guarded execution and remaining typed-record failures.
+
 The eight-byte-aligned record must belong exclusively to this invocation and remain disjoint
 from source storage. The completion dispatcher must retain the original
 arguments, CPU, interrupt/preemption state, locks, references, RCU scopes and

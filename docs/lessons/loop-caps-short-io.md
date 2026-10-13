@@ -249,3 +249,13 @@ record was an overstrong host assertion. Later failed resumes preserve the
 whole record. Source effects and child storage remain unchanged throughout.
 Raw `results/u-returning-calls-20261012/` also retains the missing real-callee
 open failures and the later actual pointer-store rejection before repair.
+
+The [source NULL-check repair/CSV](../../experiments/u-imports/resume-null-checks-20261013.md)
+records another resumption trap: direct header dispatch bypasses a dominating
+preheader check. Restore only the input body's exact immutable-argument fact
+on active phases; preserve original NULL exits and completed idempotence.
+All 2,049 separate-native results match and 128 invalid active NULL resumes
+preserve the private image. An unchecked loop remains byte-identical and
+rejected. Real `count_strings_kernel` still rejects when a saved task pointer
+reloads as scalar; `bpf_prog_array_length` cannot open without its referenced
+data binding. Source nullability is not typed-record storage or closure.

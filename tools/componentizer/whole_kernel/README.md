@@ -53,6 +53,11 @@ completion with the original context and arguments. Admission of these
 implementations alone gives no original caller closure credit. The rule and
 memory obligations live in [constant loop counts](../../../docs/idioms/constant-loop-counts.md).
 
+`test_resume_null_checks.py --tool PATH --out DIRECTORY` checks source NULL
+exits, restored header facts, aliased arguments, completed idempotence and
+invalid active NULL resumption. Host checks are diagnostics; the linked rule
+records the separate-native KVM evidence and remaining original-entry work.
+
 `test-function-units.py --splitter PATH --linker PATH --out DIRECTORY`
 checks single-body units, alias resolution, complete direct closures,
 compiled linking, host differential execution and BPF codegen. The

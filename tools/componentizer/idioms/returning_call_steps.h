@@ -157,18 +157,14 @@ inline void finishCalls(llvm::Function &parent, llvm::Argument &record,
     offsets.push_back(plan.slots);
     plan.slots += frame.child.plan.slots;
     plan.fields.append(frame.child.plan.fields.begin(), frame.child.plan.fields.end());
-    ConstantInt *phase = nullptr;
-    for (BasicBlock &block : parent)
-      if (auto *dispatch = dyn_cast<SwitchInst>(block.getTerminator()))
-        for (auto item : dispatch->cases())
-          if (item.getCaseSuccessor() == frame.poll) phase = item.getCaseValue();
-    if (!phase) report_fatal_error("missing suspended call phase");
-    frame.resumePhase = phase->getZExtValue();
+    frame.resumePhase = plan.resumePhases.lookup(frame.poll);
+    if (!frame.resumePhase) report_fatal_error("missing suspended call phase");
     // Save the suspended-call phase before invoking the child, also on its
     // first entry. A failed child must not replay argument evaluation or
     // caller effects when the saved call is resumed.
     IRBuilder<> before(frame.invoke);
-    before.CreateStore(phase, before.CreateConstGEP1_64(before.getInt64Ty(), &record, 0));
+    before.CreateStore(before.getInt64(frame.resumePhase),
+        before.CreateConstGEP1_64(before.getInt64Ty(), &record, 0));
   }
   for (Instruction &inst : instructions(parent))
     if (auto *tag = inst.getMetadata("ebpfos.returning.child")) {

@@ -174,6 +174,7 @@ static ebpfos::returning_steps::Child emit(Function *source,
   selected->setMetadata("ebpfos.returning-steps", description);
   outs() << "source,step,record_bytes,source_loops,cuts,quantum\n" << source->getName() << ','
          << selected->getName() << ',' << plan.slots * 8 << ',' << plan.loops << ',' << plan.cuts << ',' << (groupRoot ? Quantum : 1) << '\n';
+  outs() << "source_null_checks," << source->getName() << ',' << plan.sourceChecks << '\n';
   return {step, plan};
 }
 

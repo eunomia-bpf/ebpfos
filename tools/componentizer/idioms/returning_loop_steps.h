@@ -5,6 +5,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include "image_nonnull_arguments.h"
 #include <functional>
 
 namespace ebpfos::returning_steps {
@@ -12,7 +13,9 @@ namespace ebpfos::returning_steps {
 // record, the original arguments, their lifetimes and the execution context.
 struct Plan {
   unsigned loops = 0, cuts = 0, slots = 0;
+  unsigned sourceChecks = 0;
   llvm::SmallVector<llvm::Type *, 32> fields;
+  llvm::DenseMap<llvm::BasicBlock *, unsigned> resumePhases;
   std::string error;
   explicit operator bool() const { return error.empty() && cuts; }
 };
@@ -48,8 +51,14 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   if (sourceLoops.empty()) return refuse("no_loop");
   SmallVector<std::pair<BasicBlock *, BasicBlock *>, 8> edges;
   SmallVector<BasicBlock *, 8> headers;
+  DenseMap<BasicBlock *, SmallVector<Argument *, 4>> sourceChecks;
   for (Loop *loop : sourceLoops) {
     headers.push_back(loop->getHeader());
+    for (Argument &argument : function.args())
+      if (argument.getType()->isPointerTy() && &argument != &record &&
+          ebpfos::image_nonnull_detail::sourceNonnullByBranch(
+              &argument, *loop->getHeader()->getTerminator(), dominance))
+        sourceChecks[loop->getHeader()].push_back(&argument);
     SmallVector<BasicBlock *, 4> latches;
     loop->getLoopLatches(latches);
     for (BasicBlock *latch : latches) edges.emplace_back(latch, loop->getHeader());
@@ -245,8 +254,26 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   auto *dispatch = builder.CreateSwitch(phase, invalid, headers.size() + 2);
   dispatch->addCase(builder.getInt64(0), originalEntry);
   dispatch->addCase(builder.getInt64(headers.size() + 1), complete);
-  for (unsigned i = 0; i < headers.size(); ++i)
-    dispatch->addCase(builder.getInt64(i + 1), headers[i]);
+  for (unsigned i = 0; i < headers.size(); ++i) {
+    plan.resumePhases[headers[i]] = i + 1;
+    BasicBlock *resume = headers[i];
+    auto found = sourceChecks.find(headers[i]);
+    if (found != sourceChecks.end()) {
+      // Only re-entry bypasses the original dominating NULL check. Frozen
+      // arguments of a valid saved call still satisfy it. Keep phase zero's
+      // original effects and NULL exit, and completed-call idempotence.
+      resume = BasicBlock::Create(context, "step.source.check", &function);
+      IRBuilder<> check(resume);
+      Value *null = check.getFalse();
+      for (Argument *argument : found->second) {
+        null = check.CreateOr(null, check.CreateICmpEQ(argument,
+            ConstantPointerNull::get(cast<PointerType>(argument->getType()))));
+        ++plan.sourceChecks;
+      }
+      check.CreateCondBr(null, invalid, headers[i]);
+    }
+    dispatch->addCase(builder.getInt64(i + 1), resume);
+  }
   for (auto [latch, header] : edges) {
     auto *pending = BasicBlock::Create(context, "step.pending", &function);
     IRBuilder<> at(pending);
