@@ -112,6 +112,11 @@ matching objects and stores. Mutable storage remains unresolved: these are
 dependencies to retain, not permission to select a target. Optimized helper
 arguments with reduced arity use debug value mappings to source parameters.
 Duplicate BTF FUNC records are usable only if their source prototypes agree.
+An imported native declaration without a canonical FUNC can recover its
+prototype from the registered interface's retained debug signature. Every
+logical type must resolve in the source BTF graph and match the physical ABI;
+native-image type numbers are not source-image type numbers. Ordinary missing
+declarations and abbreviated record graphs remain unresolved.
 
 Callable pointers and integer-encoded callable values retain their known
 function producers through SSA selections. A freeze whose operand is not

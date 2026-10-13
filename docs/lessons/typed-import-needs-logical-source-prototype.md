@@ -1,5 +1,16 @@
 # Equal physical arguments did not supply a typed source import
 
+The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
+finds that source discovery refused declarations lacking a canonical FUNC,
+including native imports retaining a registered logical debug signature.
+Recover that signature in the source BTF graph with the existing complete type
+and physical ABI checks; native-image BTF numbers cannot be reused there.
+Seven scalar calls recover prototypes in a paired two-body source check, while
+three `get_current` calls with abbreviated record graphs remain unresolved.
+The imported immutable ops-slot control and the old compiler comparison are
+retained in `results/sc-native-prototype-20261013/`. A type establishes no body,
+lifetime or admission.
+
 A compiler control can produce the same packed machine arguments for two functions while retaining a source prototype for only one. That is insufficient to establish that separately compiled units implement the same Linux call contract.
 
 ## What happened

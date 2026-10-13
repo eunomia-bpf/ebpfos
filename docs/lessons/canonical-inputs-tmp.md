@@ -1,5 +1,14 @@
 # Canonical inputs disappeared from /tmp
 
+The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
+reads nineteen APIC calls successfully before WK retires its prepared module.
+The later baseline reader returns 2 because that path is gone; the candidate
+result is retained as unpaired evidence. The two-body comparison instead holds
+P's separate retained source unit open through both readers, with the same
+input hash before and after, without copying IR. Raw:
+`results/sc-native-prototype-20261013/`. No APIC before/after or KVM gain is
+inferred from the missing baseline.
+
 Canonical compiler and execution inputs cannot depend on temporary storage that disappears during a Workspace restart or cleanup.
 
 The [P SGDT check/CSV](../../experiments/p-asm-files/sgdt-20261012.md) encountered

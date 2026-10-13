@@ -1316,6 +1316,69 @@ int main(int argc,char **argv) {
   variant->addFnAttr("ebpfos.specialization.source",defined->getName());
   component_link::normalizePrivateParameters(*variant);
   if(variant->arg_size() || recovered.prototype(variant)!=recovered.prototype(defined))return 1;
+  // Native imports retain a checked interface after their source body is
+  // removed. Recover its complete contract in the source BTF ID space.
+  {
+    DIBuilder debug(*module);
+    auto imported=[&](StringRef name,FunctionType *type) {
+      auto *declaration=Function::Create(type,GlobalValue::ExternalLinkage,name,*module);
+      declaration->setSection(".ksyms");
+      auto *old=target->getSubprogram();
+      declaration->setSubprogram(debug.createFunction(old->getFile(),name,name,old->getFile(),0,
+        old->getType(),0,DINode::FlagPrototyped,DISubprogram::SPFlagOptimized));
+      auto number=[&](unsigned n){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),n));};
+      declaration->setMetadata("ebpfos.native.entry",MDTuple::get(context,{
+        MDString::get(context,name),MDString::get(context,name),number(1),number(1)}));
+      return declaration;
+    };
+    auto *native=imported("native_without_source_func",target->getFunctionType());
+    auto *plain=imported("ordinary_without_source_func",target->getFunctionType());
+    plain->setMetadata("ebpfos.native.entry",nullptr);
+    auto *wrongABI=imported("native_with_changed_abi",drift->getFunctionType());
+    auto *wrongName=imported("native_with_changed_name",target->getFunctionType());
+    auto *entry=wrongName->getMetadata("ebpfos.native.entry");
+    wrongName->setMetadata("ebpfos.native.entry",MDTuple::get(context,{
+      entry->getOperand(0),MDString::get(context,"another_native"),entry->getOperand(2),entry->getOperand(3)}));
+    auto *wrongSection=imported("native_with_changed_section",target->getFunctionType());
+    wrongSection->setSection(".text");
+    auto *wrongCC=imported("native_with_changed_convention",target->getFunctionType());
+    wrongCC->setCallingConv(CallingConv::Fast);
+    debug.finalize();
+    Analysis importedSource(*module,argv[2],false);
+    std::set<std::pair<unsigned,unsigned>> same;
+    if(!importedSource.prototype(native) || !sameType(importedSource.btf,importedSource.prototype(native),
+         importedSource.prototype(target),same) || importedSource.prototype(plain) ||
+       importedSource.prototype(wrongABI) || importedSource.prototype(wrongName) ||
+       importedSource.prototype(wrongSection) || importedSource.prototype(wrongCC))return 1;
+    outs()<<"Native declaration source prototypes: exact contract and five interface refusals: pass\n";
+    // An immutable ops slot containing that import has a closed, typed
+    // target set. The declaration's opaque effects remain ordinary effects;
+    // recovering its prototype supplies neither a body nor admission.
+    auto *original=add->getInitializer();
+    SmallVector<Constant *,4> values;
+    for(auto &operand:original->operands())values.push_back(cast<Constant>(operand.get()));
+    if(values.empty() || values[0]!=target)return 2;
+    values[0]=native;
+    add->setInitializer(ConstantStruct::get(cast<StructType>(add->getValueType()),values));
+    auto *caller=Function::Create(target->getFunctionType(),GlobalValue::InternalLinkage,
+      "native_slot_caller",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",caller));
+    auto *slot=builder.CreateStructGEP(add->getValueType(),add,0);
+    auto *method=builder.CreateLoad(builder.getPtrTy(),slot);
+    auto *call=builder.CreateCall(native->getFunctionType(),method,{caller->getArg(0)});
+    builder.CreateRet(call);
+    {
+      Analysis slots(*module,argv[2],false);IndirectAnalysis effects(slots);
+      effects.discover();bool found=false;
+      for(auto &site:effects.sites)if(site.call==call) {
+        if(!site.closed || site.values.targets!=std::set<Function *>{native})return 1;
+        found=true;
+      }
+      if(!found)return 1;
+    }
+    caller->eraseFromParent();add->setInitializer(original);
+    outs()<<"Immutable native ops slot: complete target set; opaque effects and declaration retained: pass\n";
+  }
   // Complete source spans distinguish data arrays and nested records from
   // overlapping callback storage, regardless of the first field touched.
   auto &types=recovered.btf;

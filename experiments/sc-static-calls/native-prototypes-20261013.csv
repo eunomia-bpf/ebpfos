@@ -1,0 +1,41 @@
+scope,function,instruction,callee_or_control,before_source_prototype,after_source_prototype_or_verdict,paired,evidence
+paired-source-unit,x86_fsbase_read_task,3,get_current,0,0,True,instructions/operands/attributes unchanged
+paired-source-unit,x86_fsbase_read_task,6,x86_fsbase_read_cpu,0,3492,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,11,__preempt_count_add,0,22798,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,13,get_current,0,0,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,19,native_load_gs_index,0,23155,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,20,x86_gsbase_write_cpu_inactive,14717,14717,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,28,__preempt_count_dec_and_test,0,998,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,38,__preempt_count_add,0,22798,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,40,get_current,0,0,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,45,__loadsegment_fs,0,0,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,46,x86_fsbase_write_cpu,0,23137,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,54,__preempt_count_dec_and_test,0,998,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,72,ebpfos_native_put_user_8,0,0,True,instructions/operands/attributes unchanged
+paired-source-unit,do_arch_prctl_64,89,ebpfos_native_put_user_8,0,0,True,instructions/operands/attributes unchanged
+WK184705-candidate-only,clear_local_APIC,7,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,16,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,19,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,24,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,26,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,31,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,33,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,38,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,42,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,47,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,51,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,56,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,60,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,63,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,66,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,70,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,74,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,77,__SCT__apic_call_write,,20348,False,baseline input retired; candidate function verified
+WK184705-candidate-only,clear_local_APIC,80,__SCT__apic_call_read,,22717,False,baseline input retired; candidate function verified
+generic-control,,,exact-native-interface,,recovered,True,host source-type control
+generic-control,,,ordinary-declaration,,refused,True,host source-type control
+generic-control,,,changed-ABI,,refused,True,host source-type control
+generic-control,,,changed-native-name,,refused,True,host source-type control
+generic-control,,,changed-section,,refused,True,host source-type control
+generic-control,,,changed-convention,,refused,True,host source-type control
+generic-control,,,immutable-native-ops-slot,,target set closed,True,host source-type control

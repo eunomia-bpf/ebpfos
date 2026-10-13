@@ -381,7 +381,20 @@ struct Analysis {
       // definition. Recover that definition's complete source contract from
       // an existing BTF type graph; this never supplies additional callees.
       auto *scope=f->getSubprogram();auto *signature=scope ? scope->getType() : nullptr;
-      if(f->isDeclaration() || f->isVarArg() || !signature)return prototypes[f]=0;
+      // NativeSet declarations carry the registered interface's complete
+      // debug signature. Its BTF IDs belong to the native image: reconstruct
+      // the equivalent prototype in this source graph rather than using those
+      // numbers here. An ordinary unavailable declaration has no such fact.
+      bool nativeDeclaration=false;
+      if(f->isDeclaration() && f->getSection()==".ksyms" &&
+         f->getCallingConv()==CallingConv::C) {
+        auto *entry=f->getMetadata("ebpfos.native.entry");
+        auto *name=entry && entry->getNumOperands()==4 ?
+          dyn_cast<MDString>(entry->getOperand(1)) : nullptr;
+        nativeDeclaration=name && name->getString()==f->getName();
+      }
+      if((f->isDeclaration() && !nativeDeclaration) || f->isVarArg() || !signature)
+        return prototypes[f]=0;
       if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
       unsigned id=sourceTypes->fromDebug(signature);auto *proto=btf.type(id);
       if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=f->arg_size() ||
