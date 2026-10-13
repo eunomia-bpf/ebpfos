@@ -98,3 +98,11 @@ newly compile. All original names remain, and the net compilation change is
 than reporting compiler regressions or crediting native bodies as eBPF
 admissions. Calls satisfy dependencies only when the compiler records an
 actual registered import; a new clock declaration alone changes no verdict.
+
+The [bulk native registration/CSVs](../../experiments/p-asm-files/native-bulk-20261013.md)
+process all 182 declarations against actual BTF in one step. A FUNC prototype
+can still lack void, variable-buffer, string or flexible-tail extent contracts;
+47 entries retain those obligations rather than inheriting a static byte size
+from the type. Seventeen lack a unique original FUNC and two exceed the physical
+argument ABI. These are preparation failures; the other 116 entries register
+successfully in one KVM image. Registration and caller admission remain separate.

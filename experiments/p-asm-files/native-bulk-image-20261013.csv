@@ -1,0 +1,14 @@
+metric,value
+declared,182
+registered,116
+new,79
+preparation failures,66
+image SHA256,55dc6d5a6721d8d5348c1f48086385741a231f455aaf7fa9a56d048ac80b987b
+ELF SHA256,57006261961d8d6326d7037109ca7cecca55145d7f4807aa5e16511859bc08c2
+native set SHA256,e0e4613c7e80687ee747c4147d6699be1753a91e0a8a3df863912a69d8b42a93
+kernel base,b98a4f01b04bd2c6bd7af51538c9a9c177bd431e
+full run,WK pending
+KVM registration,initcall returned 0
+guest wall seconds,8.035121297463775
+host reclaimed,True
+source own-body gain claimed,0

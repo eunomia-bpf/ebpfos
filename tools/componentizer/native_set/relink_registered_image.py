@@ -19,6 +19,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "source", "native-set", "output", "raw", "pahole"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--archive", type=Path,
+                        help="Retained image archive; otherwise use the base archive")
     parser.add_argument("--replacement", action="append", default=[],
                         help="Retained-archive member suffix=rebuilt object; repeat for generic kernel changes")
     parser.add_argument("--extra-object", type=Path, action="append", default=[],
@@ -102,7 +104,8 @@ def main():
         command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
         run(name + "-object", command)
 
-    members = subprocess.check_output(["llvm-ar-18", "t", base / "vmlinux.a"], text=True).splitlines()
+    archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
+    members = subprocess.check_output(["llvm-ar-18", "t", archive], text=True).splitlines()
     for name in ("native_set", "native_inline"):
         suffix = "/kernel/ebpfos/" + name + ".o"
         members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]

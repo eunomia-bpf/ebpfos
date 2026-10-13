@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Assemble the declared set from existing original BTF and retained headers.
+// This emits registration metadata, never function bodies or prototypes.
+#include "../btf_image.h"
+#include "llvm/Object/ObjectFile.h"
+#include "llvm/Object/ELFObjectFile.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/raw_ostream.h"
+#include <fstream>
+#include <regex>
+#include <sstream>
+using namespace llvm;
+static std::string read(const char *p) { std::ifstream f(p); if (!f) report_fatal_error("missing input"); return {std::istreambuf_iterator<char>(f), {}}; }
+static bool flexible(const ebpfos::BTF &b, unsigned id, std::set<unsigned> &seen) {
+ id=b.strip(id); if (!id || !seen.insert(id).second) return false;
+ auto *t=b.type(id); if (!t) return true;
+ if (btf_is_array(t)) return !btf_array(t)->nelems || flexible(b,btf_array(t)->type,seen);
+ if (btf_is_struct(t) || btf_is_union(t)) for (unsigned i=0;i<btf_vlen(t);++i) if (flexible(b,btf_members(t)[i].type,seen)) return true;
+ return false;
+}
+static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
+ auto *p=b.type(id); if (!p || !btf_is_func_proto(p)) return "missing FUNC_PROTO";
+ if (btf_vlen(p)>5) return "more than five physical BPF arguments";
+ auto *ret=b.type(b.strip(p->type));
+ if (p->type && (!ret || (!btf_is_int(ret) && !btf_is_enum(ret) && !btf_is_enum64(ret) && !btf_is_ptr(ret)))) return "non-scalar return ABI";
+ if (ret && btf_is_int(ret) && ret->size>8) return "return wider than 64 bits";
+ bool scalar=false;
+ for (unsigned i=0;i<btf_vlen(p);++i) { auto *t=b.type(b.strip(btf_params(p)[i].type)); if (t && (btf_is_int(t)||btf_is_enum(t)||btf_is_enum64(t))) scalar=true; }
+ for (unsigned i=0;i<btf_vlen(p);++i) {
+  unsigned id=b.strip(btf_params(p)[i].type); auto *t=b.type(id);
+  if (!id) return "variadic prototype";
+  if (!t) return "missing argument type";
+  if (btf_is_int(t)||btf_is_enum(t)||btf_is_enum64(t)) { if (t->size>8) return "argument wider than 64 bits"; continue; }
+  if (!btf_is_ptr(t)) return "non-scalar argument ABI";
+  unsigned leaf=b.strip(t->type); auto *target=b.type(leaf);
+  if (!leaf || !target) return "void-pointer extent has no BTF contract";
+  if (btf_is_int(target) && (target->size==1 || scalar)) return "variable buffer/string extent has no BTF contract";
+  if (!btf_is_int(target) && !btf_is_enum(target) && !btf_is_enum64(target) && !btf_is_struct(target)) return "unsupported pointee contract";
+  std::set<unsigned> seen; if (flexible(b,leaf,seen)) return "flexible extent has no BTF contract";
+ }
+ return {};
+}
+int main(int argc,char **argv) {
+ if (argc!=8) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF\n";return 2; }
+ ebpfos::BTF image(argv[4]),inlined(argv[6]); if (!image.data||!inlined.data) { errs()<<image.error<<inlined.error;return 1; }
+ auto object=object::ObjectFile::createObjectFile(argv[5]); if (!object) { errs()<<toString(object.takeError());return 1; }
+ std::set<std::string> code;
+ for (auto symbol:object->getBinary()->symbols()) { auto name=symbol.getName();auto section=symbol.getSection(); if (!name||!section) { if(!name)consumeError(name.takeError());if(!section)consumeError(section.takeError());continue; } if (*section!=object->getBinary()->section_end() && (*section)->isText() && object::ELFSymbolRef(symbol).getSize()) code.insert(name->str()); }
+ std::string base=read(argv[2]),plan=read(argv[1]);std::set<std::string> existing,headers,names;
+ std::regex entry("NATIVE_(?:FUNCTION|INLINE_FUNCTION|STATIC_CALL)\\(([A-Za-z_0-9]+),\\s*([A-Za-z_0-9]+),");
+ for (auto it=std::sregex_iterator(base.begin(),base.end(),entry);it!=std::sregex_iterator();++it) { existing.insert((*it)[1]);existing.insert((*it)[2]); }
+ std::string capture=read(argv[3]);std::regex retained("RETAIN\\(([A-Za-z_0-9]+)\\);");
+ for (auto it=std::sregex_iterator(capture.begin(),capture.end(),retained);it!=std::sregex_iterator();++it) headers.insert((*it)[1]);
+ std::istringstream lines(plan);std::string line;bool entries=false;
+ while (std::getline(lines,line)) {
+  if (line=="## Entries") { entries=true;continue; } if (entries && line.rfind("WK extends",0)==0) break;
+  if (!entries || line.rfind("| ",0)!=0) continue;
+  auto end=line.find('|',1);auto cell=line.substr(1,end-1);std::regex tick("`([A-Za-z_0-9]+)`");bool found=false;
+  for (auto it=std::sregex_iterator(cell.begin(),cell.end(),tick);it!=std::sregex_iterator();++it) { names.insert((*it)[1]);found=true; }
+  if (!found && cell.find("APIC read/write")!=std::string::npos) { names.insert("__SCT__apic_call_read");names.insert("__SCT__apic_call_write"); }
+ }
+ json::Array rows;std::ofstream out(argv[7]);out<<base<<"\n/* Remaining declared entries, selected from actual original BTF. */\n";
+ unsigned admitted=0,failed=0;
+ for (const auto &name:names) {
+  json::Object row{{"function",name}};if (existing.count(name)) { row["status"]="existing";rows.push_back(std::move(row));continue; }
+  const auto &b=headers.count(name)?inlined:image;auto ids=b.find(BTF_KIND_FUNC,name);std::string why;
+  if (ids.size()!=1) why="missing unique original FUNC prototype";
+  else if (!headers.count(name) && !code.count(name)) why="missing original executable symbol";
+  else why=unsupported(b,b.type(ids.front())->type);
+  if (!why.empty()) { row["status"]="failed";row["reason"]=why;++failed; }
+  else {
+   auto *p=b.type(b.type(ids.front())->type);auto *ret=b.type(b.strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
+   out<<(headers.count(name)?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
+   row["status"]="selected";row["prototype_id"]=b.type(ids.front())->type;row["inline"]=bool(headers.count(name));++admitted;
+  }
+  rows.push_back(std::move(row));
+ }
+ outs()<<formatv("{0:2}\n",json::Value(json::Object{{"declared",names.size()},{"additional",admitted},{"failed",failed},{"entries",std::move(rows)}}));
+}

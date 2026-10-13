@@ -1,0 +1,183 @@
+function,status,reason,prototype_id,inline
+__SCT__apic_call_eoi,existing,,,
+__SCT__apic_call_icr_read,existing,,,
+__SCT__apic_call_icr_write,existing,,,
+__SCT__apic_call_native_eoi,existing,,,
+__SCT__apic_call_read,existing,,,
+__SCT__apic_call_send_IPI,existing,,,
+__SCT__apic_call_send_IPI_all,existing,,,
+__SCT__apic_call_send_IPI_allbutself,existing,,,
+__SCT__apic_call_send_IPI_mask,existing,,,
+__SCT__apic_call_send_IPI_mask_allbutself,existing,,,
+__SCT__apic_call_send_IPI_self,existing,,,
+__SCT__apic_call_wait_icr_idle,existing,,,
+__SCT__apic_call_write,existing,,,
+__arch_hweight32,selected,,266,True
+__arch_hweight64,selected,,268,True
+__clear_user,failed,void-pointer extent has no BTF contract,,
+__const_udelay,existing,,,
+__d_lookup_rcu_op_compare,selected,,15474,False
+__fls,selected,,272,True
+__inb,selected,,274,True
+__inl,selected,,276,True
+__inw,selected,,278,True
+__irq_disable,selected,,15859,False
+__irq_domain_activate_irq,selected,,15861,False
+__loadsegment_fs,selected,,280,True
+__mb,failed,missing unique original FUNC prototype,,
+__mod_zone_page_state,existing,,,
+__monitor,failed,void-pointer extent has no BTF contract,,
+__monitorx,failed,void-pointer extent has no BTF contract,,
+__mwait,selected,,285,True
+__mwaitx,selected,,287,True
+__native_read_cr3,selected,,6,True
+__next_mem_range,failed,more than five physical BPF arguments,,
+__next_mem_range_rev,failed,more than five physical BPF arguments,,
+__ns_ref_active_get,selected,,15979,False
+__ns_ref_active_put,selected,,15979,False
+__outb,selected,,290,True
+__outl,selected,,292,True
+__outw,selected,,294,True
+__perf_event_stop,failed,void-pointer extent has no BTF contract,,
+__rdgsbase_inactive,selected,,3480,False
+__rdmsr,existing,,,
+__rmb,failed,missing unique original FUNC prototype,,
+__sti_mwait,selected,,285,True
+__vfs_getxattr,failed,variable buffer/string extent has no BTF contract,,
+__vfs_removexattr,failed,variable buffer/string extent has no BTF contract,,
+__wake_up_common,failed,void-pointer extent has no BTF contract,,
+__wmb,failed,missing unique original FUNC prototype,,
+__wrmsrq,selected,,299,True
+_copy_from_user,existing,,,
+_prb_commit,selected,,16584,False
+_prb_read_valid,existing,,,
+arch___change_bit,failed,variable buffer/string extent has no BTF contract,,
+arch___clear_bit,failed,variable buffer/string extent has no BTF contract,,
+arch___set_bit,failed,variable buffer/string extent has no BTF contract,,
+arch_atomic_add,selected,,305,True
+arch_atomic_cmpxchg,selected,,307,True
+arch_atomic_dec,selected,,309,True
+arch_atomic_fetch_add,selected,,311,True
+arch_atomic_inc,selected,,309,True
+arch_atomic_sub,selected,,305,True
+arch_atomic_xchg,selected,,315,True
+arch_clear_bit,failed,variable buffer/string extent has no BTF contract,,
+arch_get_random_longs,failed,variable buffer/string extent has no BTF contract,,
+arch_get_random_seed_longs,failed,variable buffer/string extent has no BTF contract,,
+arch_set_bit,failed,variable buffer/string extent has no BTF contract,,
+arch_test_and_clear_bit,failed,variable buffer/string extent has no BTF contract,,
+arch_test_and_set_bit,failed,variable buffer/string extent has no BTF contract,,
+blake2s_compress,failed,variable buffer/string extent has no BTF contract,,
+bpf_selem_unlink_storage_nolock_misc,failed,flexible extent has no BTF contract,,
+check_zeroed_user,existing,,,
+clear_bhb_loop,failed,missing unique original FUNC prototype,,
+clflush,failed,void-pointer extent has no BTF contract,,
+clflushopt,failed,void-pointer extent has no BTF contract,,
+clockevents_exchange_device,selected,,19039,False
+clockevents_shutdown,selected,,19040,False
+clwb,failed,void-pointer extent has no BTF contract,,
+copy_from_kernel_nofault,existing,,,
+copy_mc_enhanced_fast_string,failed,missing unique original FUNC prototype,,
+copy_page,failed,missing unique original FUNC prototype,,
+copy_to_nontemporal,failed,missing unique original FUNC prototype,,
+cpuidle_play_dead,selected,,1659,False
+csum_fold,selected,,330,True
+csum_partial_copy_generic,failed,missing unique original FUNC prototype,,
+current_save_fsgs,existing,,,
+default_idle,existing,,,
+event_sched_out,selected,,17498,False
+event_triggers_call,failed,void-pointer extent has no BTF contract,,
+filter_match_preds,failed,void-pointer extent has no BTF contract,,
+fls,selected,,332,True
+fls64,selected,,334,True
+folio_mark_dirty,selected,,15738,False
+fwnode_get_next_child_node,selected,,16984,False
+fwnode_property_present,failed,variable buffer/string extent has no BTF contract,,
+fwnode_property_read_int_array,failed,variable buffer/string extent has no BTF contract,,
+hlt_play_dead,selected,,823,False
+insb,failed,void-pointer extent has no BTF contract,,
+insl,failed,void-pointer extent has no BTF contract,,
+insw,failed,void-pointer extent has no BTF contract,,
+irq_chip_compose_msi_msg,selected,,21292,False
+kallsyms_lookup_names,failed,variable buffer/string extent has no BTF contract,,
+kernel_fpu_begin_mask,selected,,21461,False
+kernel_fpu_end,selected,,823,False
+ktime_get,existing,,,
+ktime_get_real_ts64,existing,,,
+ktime_get_real_ts64_mg,selected,,20774,False
+ktime_get_ts64,existing,,,
+ktime_get_with_offset,existing,,,
+memcpy,failed,missing unique original FUNC prototype,,
+memmove,failed,missing unique original FUNC prototype,,
+memset,failed,missing unique original FUNC prototype,,
+memset16,failed,variable buffer/string extent has no BTF contract,,
+memset32,failed,variable buffer/string extent has no BTF contract,,
+memset64,failed,variable buffer/string extent has no BTF contract,,
+mwait_idle,selected,,823,False
+native_cpuid,selected,,346,True
+native_flush_tlb_global,failed,missing unique original FUNC prototype,,
+native_halt,selected,,3,True
+native_io_delay,existing,,,
+native_irq_disable,existing,,,
+native_irq_enable,existing,,,
+native_load_gdt,selected,,351,True
+native_load_gs_index,selected,,353,True
+native_load_idt,selected,,351,True
+native_load_tr_desc,selected,,3,True
+native_local_irq_restore,selected,,357,True
+native_local_irq_save,selected,,6,True
+native_read_cr0,selected,,6,True
+native_read_cr2,selected,,6,True
+native_read_cr4,existing,,,
+native_read_msr_safe,existing,,,
+native_read_pmc,selected,,365,True
+native_safe_halt,selected,,3,True
+native_save_fl,existing,,,
+native_set_ldt,failed,void-pointer extent has no BTF contract,,
+native_store_gdt,selected,,370,True
+native_write_cr0,selected,,22141,False
+native_write_cr2,selected,,372,True
+native_write_cr3,selected,,372,True
+native_write_cr4,existing,,,
+native_write_msr_safe,selected,,375,True
+nop_func,failed,missing unique original FUNC prototype,,
+outsb,failed,void-pointer extent has no BTF contract,,
+outsl,failed,void-pointer extent has no BTF contract,,
+outsw,failed,void-pointer extent has no BTF contract,,
+play_dead_common,selected,,823,False
+raw_copy_from_user,failed,void-pointer extent has no BTF contract,,
+raw_copy_to_user,failed,void-pointer extent has no BTF contract,,
+rdmsr_safe_regs,failed,missing unique original FUNC prototype,,
+rdpkru,selected,,13,True
+rdtsc,selected,,116,True
+rdtsc_ordered,selected,,116,True
+restore_fpregs_from_fpstate,failed,flexible extent has no BTF contract,,
+save_fpregs_to_fpstate,failed,flexible extent has no BTF contract,,
+serialize,selected,,3,True
+sha256_blocks_avx,failed,variable buffer/string extent has no BTF contract,,
+sha256_blocks_avx2,failed,variable buffer/string extent has no BTF contract,,
+sha256_blocks_ni,failed,variable buffer/string extent has no BTF contract,,
+sha256_blocks_ssse3,failed,variable buffer/string extent has no BTF contract,,
+sha256_finup_2x_arch,failed,missing unique original FUNC prototype,,
+special_mapping_close,selected,,18389,False
+special_mapping_fault,selected,,15527,False
+special_mapping_mremap,selected,,23849,False
+store_idt,selected,,370,True
+strncpy_from_user,existing,,,
+strnlen_user,existing,,,
+text_poke,failed,void-pointer extent has no BTF contract,,
+trace_init_iter,selected,,24280,False
+variable__ffs,selected,,272,True
+variable_ffs,selected,,391,True
+wbinvd,selected,,3,True
+wbnoinvd,selected,,3,True
+write_ibpb,failed,missing unique original FUNC prototype,,
+wrmsr_safe_regs,failed,missing unique original FUNC prototype,,
+wrpkru,selected,,395,True
+x86_fsbase_read_cpu,selected,,6,True
+x86_fsbase_write_cpu,selected,,398,True
+x86_gsbase_read_cpu_inactive,existing,,,
+x86_gsbase_write_cpu_inactive,existing,,,
+x86_idle_clear_cpu_buffers,selected,,3,True
+xrstors,failed,flexible extent has no BTF contract,,
+xsaves,failed,flexible extent has no BTF contract,,

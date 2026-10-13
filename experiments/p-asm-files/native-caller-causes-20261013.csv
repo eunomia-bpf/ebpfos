@@ -1,0 +1,45 @@
+cause,functions,owner,examples
+unresolved_symbol: unresolved extern or call binding,179,SC,___bpf_copy_key;__console_rewind_all;__folio_mark_dirty;__hrtimer_cb_get_time
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,43,SC,__htab_map_lookup_and_delete_batch;__x64_sys_fcntl;__x64_sys_ioctl;__x64_sys_listns
+btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,7,V,copy_siginfo_from_user;import_xattr_name;input_event_from_user;input_ff_effect_from_user
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,6,V,bpf_copy_from_user_str;btf_show_start_type;copy_from_bpfptr;copy_from_bpfptr.9709
+pointer_provenance: # invalid mem access 'mem_or_null',6,V,devkmsg_llseek;kthread_probe_data;lru_deactivate;lru_deactivate_file
+ownership: # must be referenced or trusted,5,U,desc_update_last_finalized;prb_first_valid_seq;prb_next_seq;prb_read_valid
+assembly-requirements: error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C regis,3,P,__x64_sys_sendfile64;create_elf_tables;ptrace_request
+assembly-requirements: error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI i,3,P,__rmqueue_pcplist;get_page_from_freelist;nmi_shootdown_cpus
+assembly-requirements: error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset,2,P,btf_get_info_by_fd;generic_map_update_batch
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,2,V,bpf_check_uarg_tail_zero;strncpy_from_bpfptr
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,V,__copy_siginfo_from_user;prepend
+no_diagnostic,2,V,nbcon_seq_force;strncpy_from_user_nofault
+"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V,bpf_copy_from_user;bpf_probe_read_kernel
+pointer_provenance: # invalid mem access 'scalar',2,V,__move_freepages_block;copy_uabi_to_xstate
+"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",2,V,__isolate_free_page;romchecksum
+verifier_limit: BPF program is too large. Processed # insn,2,U,fetch_store_strlen.8814;fetch_store_strlen_user
+verifier_limit: The sequence of # jumps is too complex.,2,U,acpi_os_stall;i8042_wait_write
+assembly-requirements: error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a pr,1,P,copy_process
+assembly-requirements: error: unlowered x86 assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,native_machine_emergency_restart
+assembly-requirements: error: unlowered x86 assembly: opcode=LA#rr; effect instruction requires its lowering: LA#,1,P,__x64_sys_rt_sigreturn
+assembly-requirements: error: unlowered x86 assembly: opcode=OUT8ir; function reads incoming state not bound by i,1,P,native_io_delay
+codegen: error: <unknown>:#:#: in function ebpfos_admission_info_ioctl i64 (ptr): Looks like the BP,1,V,ebpfos_admission_info_ioctl
+codegen: error: <unknown>:#:#: in function ebpfos_admission_seal_ioctl i64 (ptr): Looks like the BP,1,V,ebpfos_admission_seal_ioctl
+"codegen: error: <unknown>:#:#: in function process_fetch_insn_bottom i32 (i64, ptr, ptr, ptr): Look",1,V,process_fetch_insn_bottom
+"codegen: error: kernel-src/arch/x86/mm/fault.c:#:#: in function is_prefetch i32 (ptr, i64): only sm",1,V,is_prefetch
+codegen: error: kernel-src/drivers/tty/vt/consolemap.c:#:#: in function con_set_trans_new i32 (ptr),1,V,con_set_trans_new
+"codegen: error: kernel-src/drivers/tty/vt/vt_ioctl.c:#:#: in function vt_ioctl i32 (ptr, i32, i64):",1,V,vt_ioctl
+"codegen: error: kernel-src/fs/exec.c:#:#: in function copy_strings i32 (i32, ptr, ptr): only small ",1,V,copy_strings
+codegen: error: kernel-src/fs/namespace.c:#:#: in function __x64_sys_mount i64 (ptr): only small re,1,V,__x64_sys_mount
+"codegen: error: kernel-src/fs/namespace.c:#:#: in function copy_mnt_id_req i32 (ptr, ptr, i32): onl",1,V,copy_mnt_id_req
+codegen: error: kernel-src/kernel/capability.c:#:#: in function __x64_sys_capset i64 (ptr): only sm,1,V,__x64_sys_capset
+"codegen: error: kernel-src/kernel/events/core.c:#:#: in function perf_copy_attr i32 (ptr, ptr): onl",1,V,perf_copy_attr
+codegen: error: kernel-src/kernel/sched/syscalls.c:#:#: in function __x64_sys_sched_setattr i64 (pt,1,V,__x64_sys_sched_setattr
+"codegen: error: kernel-src/kernel/sys.c:#:#: in function prctl_set_mm i32 (i32, i64, i64, i64): Loo",1,V,prctl_set_mm
+codegen: error: kernel-src/kernel/time/time.c:#:#: in function __x64_sys_settimeofday i64 (ptr): on,1,V,__x64_sys_settimeofday
+codegen: error: kernel-src/kernel/trace/trace_uprobe.c:#:#: in function process_fetch_insn i32 (ptr,1,V,process_fetch_insn
+loop_bound: infinite loop detected at insn #,1,U,find_oprom
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V,ftrace_verify_code
+other: # type=scalar expected=fp,1,V,__x64_sys_sysinfo
+other: pointer store: destination is not writable,1,V,copy_clone_args_from_user
+pointer_provenance: # invalid mem access '<symbol>',1,V,nbcon_context_try_acquire
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V,__free_one_page
+types: unresolved indirect call in vpanic: i64 (i32) unclosed_callback_storage unsupported_callba,1,SC,vpanic
+verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,1,U,bpf_vlog_reverse_ubuf

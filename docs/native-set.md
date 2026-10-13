@@ -11,6 +11,10 @@ This page records the decision on its own; the existing documents keep their
 wording. Where they say that native code and eBPF do not coexist, this page
 is the operator's later decision for the functions listed below.
 
+Operator, 2026-10-13: register the remaining declarations in one generic
+BTF-driven step and one image, list failed entries, then repair the largest
+caller failure class. Entries need no separate study or family differential.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
@@ -63,6 +67,11 @@ boundaries remain the candidates for registration; no new KOperation is added.
 [Completed analysis and CSV](history/wk-runs/wk-20261012T212637Z.md).
 
 ## Entries
+
+Next-boundary [bulk handoff and failed-entry CSV](../experiments/p-asm-files/native-bulk-20261013.md):
+all 182 declarations processed; 116 registered in image `55dc6d5a6721`,
+including 79 additional entries; 66 preparation failures listed. Its registration
+returns zero in KVM. WK's active 32-import run remains unchanged.
 
 | Function | Blocking cause when added | Owner of the eBPF form |
 |---|---|---|

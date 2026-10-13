@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Bulk native handoff/CSVs](native-bulk-20261013.md): all 182 declarations
+processed in one step; 116 register (79 additional), 66 preparation failures
+listed. One image boots and registration returns zero; guest reclaimed. WK
+next-boundary image is `55dc6d5a6721`. Existing caller failures rank unresolved
+extern metadata first (179/297); declaration extraction repair follows.
+
 [Original I/O delay/CSVs](native-io-delay-20261013.md): declared `native_io_delay`
 registered with its original zero-argument interface and boot-selected strategy.
 All 14 callers import; twelve compile and two retain indirect-call stops. Four
