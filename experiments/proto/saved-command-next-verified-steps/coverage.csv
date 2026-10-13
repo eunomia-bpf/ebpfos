@@ -1,0 +1,16 @@
+category,cases,reads,writes,backedges,found,raw
+empty_table,96,400,96,0,0,results/proto-saved-command-next-20261013-01
+no_initial_skip,116,6108,116,5464,47,results/proto-saved-command-next-20261013-01
+count_causes_skip,316,29559,316,27843,61,results/proto-saved-command-next-20261013-01
+position_causes_skip,2015,163520,2015,154650,310,results/proto-saved-command-next-20261013-01
+position_wrap,403,32704,403,30930,62,results/proto-saved-command-next-20261013-01
+signed_max_crossing,403,32704,403,30930,62,results/proto-saved-command-next-20261013-01
+null_seq,15,5260,15,5190,10,results/proto-saved-command-next-20261013-01
+past_end,1437,5980,1437,0,0,results/proto-saved-command-next-20261013-01
+missing,592,115172,592,112120,0,results/proto-saved-command-next-20261013-01
+found,418,78035,418,75837,418,results/proto-saved-command-next-20261013-01
+zero_pid,8,1404,8,1356,8,results/proto-saved-command-next-20261013-01
+high_bit_pid,8,1404,8,1356,8,results/proto-saved-command-next-20261013-01
+duplicate_first,16,96,16,0,16,results/proto-saved-command-next-20261013-01
+duplicate_after_skip,16,5520,16,5424,16,results/proto-saved-command-next-20261013-01
+1025_slots,397,144520,397,142655,87,results/proto-saved-command-next-20261013-01

@@ -1,0 +1,3 @@
+attempt,stage,result,raw
+inspection,scoped source and layout inspection,success; original global and single source write retained; no KVM,results/proto-saved-command-next-inspect-20261013
+01,build and separate native/eBPF KVM,unsplit rejection; both finite forms admit and all comparisons match,results/proto-saved-command-next-20261013-01

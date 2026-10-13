@@ -1,0 +1,2 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes_before_cut,source_writes_on_resume,raw
+1,saved_cmdlines_next.bb.5 -> saved_cmdlines_next.bb.4,saved_cmdlines_next.bb.4,187957,976,already incremented slot pointer %39 assigned to PHI %34; sampled end %32; original entry arguments and exit PHIs,read next saved slot; never repeat position increment initial skip global/table/count reads,1,0,results/proto-saved-command-next-20261013-01

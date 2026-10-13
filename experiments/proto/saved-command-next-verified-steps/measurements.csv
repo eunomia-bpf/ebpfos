@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,0,358,1000000,14,14,0,0,0,0,0,0,0,0,infinite loop detected at insn 59,results/proto-saved-command-next-20261013-01
+1,0,209,1104,185656,136,11,1,1,367,1000000,25,25,1,0,2447,199187,2447,187957,1024,0,,results/proto-saved-command-next-20261013-01
+16,0,272,1389,185656,136,11,1,1,430,1000000,33,33,1,1,2447,199187,2447,11051,64,0,,results/proto-saved-command-next-20261013-01
