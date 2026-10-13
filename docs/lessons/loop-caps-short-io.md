@@ -321,3 +321,29 @@ code; the final rule restricts it to accepted cursor bases. A mutable-field
 control preserves its single capture, and duplicated switch edges keep equal
 PHI incoming values. Offset storage supplies no bounds, lifetime or field
 nullability permission; private layouts and call epochs remain obligations.
+
+The [private integer-state repair/CSV](../../experiments/v-verifier/PRIVATE-INTEGER-STATE-20261013.md)
+finds that an exact-power-of-two selection loses a bitmap index one value short
+of that interval, and a saved tail offset loses its range independently. Encode
+source-proved numeric values in a containing bit interval and preserve the
+codec across both ordinary spills and nested-header copies. Legal values
+reconstruct exactly; unused codes gain no source or allocation fact, and the
+verifier checks their complete interval. Typed pointer origins and external memory
+remain unchanged. Numeric encoding alone still reaches the unchanged instruction
+limit. Close loaded read-address origins and uses before storing their full-width
+bits, preserving the existing checked readers; four complete scoped loads then
+admit. The existing reader family matches2,048 separate-native results and the
+bounded-loop family matches560 complete records, including NULL exits, timeout
+boundaries and chunk remainders. Inspect actual saved field types before another
+guest: a closed read graph alone still leaves pointer spills contextual. Raw
+`results/v-private-integer-state-20261013/` retains every earlier failure.
+## Allocator ordinary effects, 2026-10-13
+
+The [numeric-iterator source rule/CSV](../../experiments/u-imports/numeric-effect-loops-20261013.md)
+uses the original progress contract and complete fixed-cell state, rather than
+a guessed short search range. The allocator caller's independent global check
+passes with its real helpers retained; the full load then reaches the real
+scan's nullable-pointer refusal. Its877,432 processed instructions remain near
+the unchanged limit. Two iterator variants match4,096 separate-native records;
+the smaller test radix exercises carries without changing the production bound.
+This loop result grants no metadata validity or non-null field-read contract.

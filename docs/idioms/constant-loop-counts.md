@@ -30,6 +30,19 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Finite ordinary effects/CSV](../../experiments/u-imports/numeric-effect-loops-20261013.md)
+extend source bounds to a nonsynchronizing progress loop whose real helper
+graph has only deterministic operations and fixed integer write cells.
+`finite_memory_loop_iterators.h` counts the header's carried bits and every
+mapped writable cell; repeating their state with unchanged ordinary initialized
+memory would violate the source progress contract. The complete2^w-1 bound
+uses existing stock numeric iterators rather than a source work cap. Unknown
+or variable effects refuse. Source instructions/calls and outside cleanup
+remain in place; context, stack, field nullability and lifetime checks stay
+independent. The allocator caller's320-bit bound passes its named global check;
+the real metadata scan still rejects nullable arithmetic. No field read or
+annotation is promoted, and containing WK acceptance remains pending.
+
 [Saved-value and writer contracts](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 are retained before outlining hides source accesses. The existing bounded
 writer ABI supplies checked writable extent/non-NULL requirements to wrapper

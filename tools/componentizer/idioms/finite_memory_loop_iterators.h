@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "source_call_field_writes.h"
+#include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/PassManager.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "llvm/Transforms/Utils/LoopUtils.h"
+#include <set>
+
+namespace ebpfos {
+// Finite ordinary source effects with a mustprogress loop. This is not a
+// pointee, initialization, lifetime or concurrency contract. All externally
+// changing/opaque effects and non-fixed write addresses refuse.
+inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
+  using namespace llvm;
+  Function &owner=*loop.getHeader()->getParent();
+  const auto &layout=owner.getParent()->getDataLayout();
+  if (!hasMustProgress(&loop) || !owner.hasFnAttribute(Attribute::NoSync) ||
+      !loop.getSubLoops().empty() || layout.getPointerSize(0)!=8 ||
+      layout.getIndexSizeInBits(0)!=64 || !loop.getLoopPredecessor() ||
+      !loop.getLoopLatch())return std::nullopt;
+  unsigned bits=0;
+  for (PHINode &phi:loop.getHeader()->phis()) {
+    unsigned width=phi.getType()->isPointerTy() && !phi.getType()->getPointerAddressSpace() ? 64 :
+        phi.getType()->isIntegerTy() ? phi.getType()->getIntegerBitWidth() : 0;
+    if (!width || width>64)return std::nullopt;
+    if (bits>std::numeric_limits<unsigned>::max()-width)return std::nullopt;
+    bits+=width;
+  }
+  using Address=SourceFieldAddress;
+  using Arguments=SmallVector<Address,8>;
+  std::set<std::tuple<Value *,int64_t,uint64_t>> cells;
+  SmallPtrSet<Function *,8> active;
+  auto integerIntrinsic=[](Intrinsic::ID id) {
+    switch (id) {
+    case Intrinsic::smin:case Intrinsic::smax:case Intrinsic::umin:case Intrinsic::umax:
+    case Intrinsic::cttz:case Intrinsic::ctlz:case Intrinsic::ctpop:case Intrinsic::bswap:
+    case Intrinsic::fshl:case Intrinsic::fshr:return true;
+    default:return false;
+    }
+  };
+  auto address=[&](Value *pointer,const Arguments &arguments)->Address {
+    auto result=sourceFieldAddress(pointer,layout);
+    if (!result.root || !result.exact)return {};
+    if (auto *formal=dyn_cast<Argument>(result.root)) {
+      if (formal->getArgNo()>=arguments.size())return {};
+      auto actual=arguments[formal->getArgNo()];
+      if (!actual.root || !actual.exact)return {};
+      __int128 sum=__int128(actual.offset)+result.offset;
+      if (sum<std::numeric_limits<int64_t>::min() || sum>std::numeric_limits<int64_t>::max())return {};
+      actual.offset=int64_t(sum);return actual;
+    }
+    if (auto *local=dyn_cast<AllocaInst>(result.root)) {
+      if (local->getFunction()!=&owner || !local->isStaticAlloca())return {};
+    } else if (!isa<GlobalVariable>(result.root))return {};
+    return result;
+  };
+  std::function<bool(Instruction &,const Arguments &)> inspect;
+  inspect=[&](Instruction &instruction,const Arguments &arguments)->bool {
+    if (isa<DbgInfoIntrinsic>(instruction))return true;
+    for (Value *operand:instruction.operands())
+      if (isa<UndefValue>(operand) || isa<PoisonValue>(operand))return false;
+    if (auto *load=dyn_cast<LoadInst>(&instruction)) {
+      return !load->isAtomic() && !load->isVolatile() &&
+          !load->getPointerAddressSpace() &&
+          (load->getType()->isIntegerTy() && load->getType()->getIntegerBitWidth()<=64 ||
+           load->getType()->isPointerTy() && !load->getType()->getPointerAddressSpace());
+    }
+    if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+      auto *type=store->getValueOperand()->getType();
+      if (store->isAtomic() || store->isVolatile() || !type->isIntegerTy() ||
+          type->getIntegerBitWidth()>64)return false;
+      auto mapped=address(store->getPointerOperand(),arguments);
+      auto size=layout.getTypeStoreSize(type);
+      if (!mapped.root || !mapped.exact || size.isScalable() ||
+          __int128(mapped.offset)+size.getFixedValue()>std::numeric_limits<int64_t>::max())return false;
+      if (cells.emplace(mapped.root,mapped.offset,size.getFixedValue()).second) {
+        unsigned width=8*size.getFixedValue();
+        if (bits>std::numeric_limits<unsigned>::max()-width)return false;
+        bits+=width; // Overlapping cells deliberately overcount.
+      }
+      return true;
+    }
+    if (auto *call=dyn_cast<CallBase>(&instruction)) {
+      if (auto *intrinsic=dyn_cast<IntrinsicInst>(call)) {
+        if (!integerIntrinsic(intrinsic->getIntrinsicID()))return false;
+        for (Value *operand:call->args())
+          if (!operand->getType()->isIntegerTy() || operand->getType()->getIntegerBitWidth()>64)return false;
+        return true;
+      }
+      Function *callee=call->getCalledFunction();
+      if (!callee || call->isInlineAsm() || call->hasOperandBundles() || call->isConvergent() ||
+          callee->isDeclaration() || callee->isInterposable() || callee->isVarArg() ||
+          !callee->hasFnAttribute(Attribute::NoSync) || !callee->hasFnAttribute(Attribute::NoUnwind) ||
+          call->getFunctionType()!=callee->getFunctionType() ||
+          call->getCallingConv()!=callee->getCallingConv() || !active.insert(callee).second)return false;
+      auto finish=make_scope_exit([&]{active.erase(callee);});
+      Arguments actual;
+      for (Value *value:call->args())actual.push_back(value->getType()->isPointerTy() ? address(value,arguments) : Address{});
+      for (Instruction &body:instructions(*callee))if (!inspect(body,actual))return false;
+      return true;
+    }
+    // No address conversion, allocation, freeze/nondeterministic value,
+    // synchronization, exception edges or otherwise opaque instructions.
+    return isa<PHINode>(instruction) || isa<BinaryOperator>(instruction) ||
+        isa<TruncInst>(instruction) || isa<ZExtInst>(instruction) || isa<SExtInst>(instruction) ||
+        isa<GetElementPtrInst>(instruction) || isa<ICmpInst>(instruction) ||
+        isa<SelectInst>(instruction) || isa<BranchInst>(instruction) ||
+        isa<SwitchInst>(instruction) || isa<ReturnInst>(instruction);
+  };
+  Arguments arguments;
+  for (Argument &argument:owner.args())arguments.push_back(argument.getType()->isPointerTy() ?
+      Address{&argument,0,std::nullopt,true} : Address{});
+  active.insert(&owner);
+  for (BasicBlock *block:loop.blocks())for (Instruction &instruction:*block)
+    if (!inspect(instruction,arguments))return std::nullopt;
+  // Existing read-only loop rules retain their representation and contracts.
+  return bits && !cells.empty() ? std::optional<unsigned>(bits) : std::nullopt;
+}
+
+struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators> {
+  static bool lower(llvm::Function &source,llvm::Loop &loop,unsigned bits,
+                    llvm::DominatorTree &dominance,llvm::LoopInfo &loops,
+                    unsigned digitBits=23) {
+    using namespace llvm;
+    // An implementation/stack selection limit, never a source work limit.
+    if (!digitBits || digitBits>23 || bits>24*digitBits)return false;
+    unsigned digits=(bits+digitBits-1)/digitBits;
+    if (!digits || digits>24 || source.isVarArg() ||
+        (!source.getReturnType()->isVoidTy() && !source.getReturnType()->isIntegerTy()))return false;
+    BasicBlock *preheader=loop.getLoopPreheader(),*latch=loop.getLoopLatch(),*header=loop.getHeader();
+    auto *edge=dyn_cast<BranchInst>(latch->getTerminator());
+    if (!edge || !edge->isConditional() ||
+        edge->getSuccessor(0)!=header && edge->getSuccessor(1)!=header)return false;
+    BasicBlock *sourceExit=edge->getSuccessor(edge->getSuccessor(0)==header ? 1 : 0);
+    if (loop.contains(sourceExit))return false;
+    SmallVector<std::pair<PHINode *,Value *>,4> exhaustedValues;
+    for (PHINode &phi:sourceExit->phis())
+      exhaustedValues.emplace_back(&phi,phi.getIncomingValueForBlock(latch));
+    for (BasicBlock *block:loop.blocks())if (block->isEHPad() ||
+        isa<InvokeInst>(block->getTerminator()) || isa<CallBrInst>(block->getTerminator()) ||
+        isa<IndirectBrInst>(block->getTerminator()) || isa<UnreachableInst>(block->getTerminator()))return false;
+    Module &module=*source.getParent();LLVMContext &context=module.getContext();
+    auto *ptr=PointerType::getUnqual(context);auto *i32=Type::getInt32Ty(context);
+    auto *newType=FunctionType::get(i32,{ptr,i32,i32},false);
+    auto *nextType=FunctionType::get(ptr,{ptr},false);
+    auto *destroyType=FunctionType::get(Type::getVoidTy(context),{ptr},false);
+    for (auto [name,type]:{std::pair{"bpf_iter_num_new",newType},std::pair{"bpf_iter_num_next",nextType},
+                          std::pair{"bpf_iter_num_destroy",destroyType}})
+      if (auto *existing=module.getFunction(name);existing &&
+          (!existing->isDeclaration() || existing->getFunctionType()!=type || existing->getSection()!=".ksyms"))return false;
+    if (!preheader)preheader=SplitEdge(loop.getLoopPredecessor(),header,&dominance,&loops);
+    auto *original=source.getSubprogram();DIBuilder debug(module,true);
+    auto *file=original ? original->getFile() : debug.createFile("finite_memory_loop_iterators", ".");
+    auto *unit=original ? original->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,file,"LLVM source loop bounds",false,"",0);
+    auto *word=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+    auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
+    auto *member=debug.createMemberType(unit,"data",file,1,64,64,0,DINode::FlagZero,word);
+    auto *iterator=debug.createStructType(unit,"bpf_iter_num",file,1,64,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({member}));
+    auto *iteratorPointer=debug.createPointerType(iterator,64);
+    auto declaration=[&](StringRef name,FunctionType *type,ArrayRef<Metadata *> types) {
+      auto *function=cast<Function>(module.getOrInsertFunction(name,type).getCallee());
+      function->setSection(".ksyms");function->setDSOLocal(true);
+      if (!function->getSubprogram())function->setSubprogram(debug.createFunction(unit,name,name,file,1,
+          debug.createSubroutineType(debug.getOrCreateTypeArray(types)),1,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
+      return function;
+    };
+    auto *initialize=declaration("bpf_iter_num_new",newType,{integer,iteratorPointer,integer,integer});
+    auto *next=declaration("bpf_iter_num_next",nextType,{debug.createPointerType(integer,64),iteratorPointer});
+    auto *destroy=declaration("bpf_iter_num_destroy",destroyType,{nullptr,iteratorPointer});
+    IRBuilder<> allocation(&*source.getEntryBlock().getFirstInsertionPt());
+    auto *storage=allocation.CreateAlloca(ArrayType::get(allocation.getInt64Ty(),digits),nullptr,"loop.iterators");
+    storage->setAlignment(Align(8));
+    auto location=original ? DILocation::get(context,original->getLine(),0,original) : nullptr;
+    auto object=[&](IRBuilder<> &builder,unsigned digit) {
+      return builder.CreateConstGEP1_64(builder.getInt64Ty(),storage,digit);
+    };
+    auto initializeDigit=[&](IRBuilder<> &builder,unsigned digit) {
+      unsigned width=std::min(digitBits,bits-digitBits*digit);
+      builder.CreateCall(initialize,{object(builder,digit),builder.getInt32(0),builder.getInt32(1u<<width)});
+    };
+    IRBuilder<> entry(preheader->getTerminator());entry.SetCurrentDebugLocation(location);
+    for(unsigned digit=0;digit<digits;++digit)initializeDigit(entry,digit);
+    SmallVector<std::pair<BasicBlock *,BasicBlock *>,4> exits;loop.getExitEdges(exits);
+    for(auto [from,to]:exits) {
+      auto *cleanup=SplitEdge(from,to,&dominance,&loops);IRBuilder<> builder(cleanup->getTerminator());
+      builder.SetCurrentDebugLocation(location);
+      for(unsigned digit=digits;digit-->0;)builder.CreateCall(destroy,{object(builder,digit)});
+    }
+    for(BasicBlock *block:loop.blocks())if(auto *ret=dyn_cast<ReturnInst>(block->getTerminator())) {
+      IRBuilder<> builder(ret);builder.SetCurrentDebugLocation(location);
+      for(unsigned digit=digits;digit-->0;)builder.CreateCall(destroy,{object(builder,digit)});
+    }
+    auto *resume=BasicBlock::Create(context,"loop.resume",&source,header);
+    IRBuilder<> resumeBuilder(resume);resumeBuilder.CreateBr(header);
+    for(PHINode &phi:header->phis())phi.setIncomingBlock(phi.getBasicBlockIndex(latch),resume);
+    SmallVector<BasicBlock *,24> advance;
+    for(unsigned digit=0;digit<digits;++digit)advance.push_back(BasicBlock::Create(context,"loop.advance",&source,resume));
+    for(unsigned digit=0;digit<digits;++digit) {
+      auto *accepted=digit ? BasicBlock::Create(context,"loop.carry",&source,resume) : resume;
+      auto *exhausted=BasicBlock::Create(context,"loop.exhausted",&source,resume);
+      IRBuilder<> builder(advance[digit]);builder.SetCurrentDebugLocation(location);
+      auto *value=builder.CreateCall(next,{object(builder,digit)});
+      builder.CreateCondBr(builder.CreateICmpNE(value,ConstantPointerNull::get(ptr)),accepted,exhausted);
+      if(digit) {
+        IRBuilder<> carry(accepted);carry.SetCurrentDebugLocation(location);
+        for(unsigned lower=0;lower<digit;++lower)initializeDigit(carry,lower);
+        carry.CreateBr(resume);
+      }
+      IRBuilder<> empty(exhausted);empty.SetCurrentDebugLocation(location);
+      empty.CreateCall(destroy,{object(empty,digit)});
+      if(digit+1<digits)empty.CreateBr(advance[digit+1]);
+      else {
+        // There are at least 2^bits successful advances. A defined source
+        // execution leaves before its finite header state can repeat.
+        // Keep the source's outside cleanup on the statically impossible
+        // exhaustion edge too; do not introduce an early function return
+        // that could erase an outstanding verifier resource obligation.
+        empty.CreateBr(sourceExit);
+        for(auto [phi,value]:exhaustedValues)phi->addIncoming(value,exhausted);
+      }
+    }
+    for(unsigned successor=0;successor<2;++successor)
+      if(edge->getSuccessor(successor)==header)edge->setSuccessor(successor,advance.front());
+    for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,Attribute::WillReturn,Attribute::MustProgress})
+      source.removeFnAttr(attribute);
+    debug.finalize();
+    errs()<<"finite_memory_loop_iterator "<<source.getName()<<" state_bits="<<bits<<" digits="<<digits<<'\n';
+    return true;
+  }
+  llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
+    using namespace llvm;
+    auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    SmallVector<std::pair<Function *,unsigned>,8> plans;
+    for(Function &function:module) {
+      if(function.isDeclaration())continue;
+      auto &loops=functions.getResult<LoopAnalysis>(function);
+      // Keep overlapping iterator lifetimes and enclosing-loop re-entry out
+      // of this first generic shape. Unselected functions stay unchanged.
+      if(loops.getLoopsInPreorder().size()!=1)continue;
+      Loop *loop=loops.getLoopsInPreorder().front();
+      auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
+      if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
+      if(auto bits=finiteMemoryLoopStateBits(*loop))plans.emplace_back(&function,*bits);
+    }
+    bool changed=false;
+    for(auto [function,bits]:plans) {
+      auto &loops=functions.getResult<LoopAnalysis>(*function);
+      changed|=lower(*function,*loops.getLoopsInPreorder().front(),bits,
+          functions.getResult<DominatorTreeAnalysis>(*function),loops);
+      functions.invalidate(*function,PreservedAnalyses::none());
+    }
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+} // namespace ebpfos

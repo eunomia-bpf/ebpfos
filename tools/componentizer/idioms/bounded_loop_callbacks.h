@@ -6,6 +6,7 @@
 #include "scalar_packet_layout.h"
 #include "periodic_read_loops.h"
 #include "writer_argument_contracts.h"
+#include "finite_memory_loop_iterators.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -337,6 +338,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
 
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
+    auto iterators=FiniteMemoryLoopIterators().run(module,analyses);
     auto &functions = analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     SmallVector<std::pair<Function *, APInt>, 16> plans;
     for (Function &function : module) {
@@ -383,7 +385,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
           maximum.uge(helperCapacity)) continue;
       plans.emplace_back(&function, maximum);
     }
-    bool changed = false;
+    bool changed = !iterators.areAllPreserved();
     for (auto [function, maximum] : plans) {
       changed |= lower(*function, maximum, functions.getResult<ScalarEvolutionAnalysis>(*function));
       functions.invalidate(*function, PreservedAnalyses::none());

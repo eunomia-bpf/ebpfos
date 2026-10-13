@@ -1,5 +1,15 @@
 # U — generic effect compiler rules
 
+[Numeric effect loops/CSV](numeric-effect-loops-20261013.md): generic fixed-cell
+source-state bounds use stock numeric iterators. Real pcpu_chunk_refresh_hint
+passes its named global check; full load now reaches its real scan
+nullable md_blocks arithmetic682/877432 processed. Standalone scan remains
+nullable arithmetic63/60. Bitmap430/433 admissions and all authority tables
+are unchanged.28 controls and existing callback suite pass;4096 complete
+comparisons match separate native Linux, including carry/reset controls.
+Scoped own-body gain1, complete-load/closure gains0; annotations+0/total1.
+Both allocator closures remain blocked by metadata pointer contracts; WK pending.
+
 [Private construction/CSV](private-construction-20261013.md): generic source
 confinement distinguishes self-links from publication. With the real initializer,
 all7 normal constructor fields retain source values;6 have source NULL checks.

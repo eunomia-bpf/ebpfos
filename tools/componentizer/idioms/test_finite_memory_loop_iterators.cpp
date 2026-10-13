@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "finite_memory_loop_iterators.h"
+#include "llvm/AsmParser/Parser.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace llvm;
+int main(int argc,char **argv) {
+  if(argc==5) {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
+    if(!module){error.print(argv[1],errs());return 2;}
+    auto *function=module->getFunction(argv[3]);unsigned width=0;
+    if(!function || function->isDeclaration() || StringRef(argv[4]).getAsInteger(10,width))return 2;
+    DominatorTree dominance(*function);LoopInfo loops(dominance);
+    if(loops.getLoopsInPreorder().size()!=1)return 3;
+    Loop *loop=loops.getLoopsInPreorder().front();auto bits=ebpfos::finiteMemoryLoopStateBits(*loop);
+    if(!bits || !ebpfos::FiniteMemoryLoopIterators::lower(*function,*loop,*bits,dominance,loops,width) ||
+        verifyModule(*module,&errs()))return 4;
+    std::error_code failure;raw_fd_ostream output(argv[2],failure,sys::fs::OF_None);
+    if(failure)return 5;WriteBitcodeToFile(*module,output);return 0;
+  }
+  if(argc==3) {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
+    if(!module){error.print(argv[1],errs());return 2;}
+    auto *function=module->getFunction(argv[2]);if(!function || function->isDeclaration())return 2;
+    DominatorTree dominance(*function);LoopInfo loops(dominance);
+    for(Loop *loop:loops.getLoopsInPreorder()) {
+      auto bits=ebpfos::finiteMemoryLoopStateBits(*loop);
+      std::cout<<function->getName().str()<<','<<(bits ? std::to_string(*bits) : "unproved")<<'\n';
+    }
+    return 0;
+  }
+  struct Case {const char *name,*body;int bits;const char *helper="";bool progress=true,sync=true;};
+  std::vector<Case> cases={
+    {"fixed_effect","%v=load i32,ptr %p\nstore i32 %v,ptr %p\n",40},
+    {"overlapping_cells","store i32 7,ptr %p\n%q=getelementptr i8,ptr %p,i64 2\nstore i16 9,ptr %q\n",56},
+    {"duplicate_cell","store i32 7,ptr %p\nstore i32 9,ptr %p\n",40},
+    {"no_writes","%v=load i32,ptr %p\n",-1},
+    {"helper","call void @effect(ptr %p)\n",40,"define internal void @effect(ptr %p) nosync nounwind {\n%q=getelementptr i8,ptr %p,i64 4\nstore i32 9,ptr %q\nret void\n}\n"},
+    {"aliased_actuals","call void @effect(ptr %p,ptr %p)\n",40,"define internal void @effect(ptr noalias %p,ptr noalias %q) nosync nounwind {\nstore i32 9,ptr %p\nstore i32 11,ptr %q\nret void\n}\n"},
+    {"integer_intrinsic","%v=call i32 @llvm.smin.i32(i32 7,i32 9)\nstore i32 %v,ptr %p\n",40,"declare i32 @llvm.smin.i32(i32,i32)\n"},
+    {"volatile_load","%v=load volatile i32,ptr %p\n",-1},
+    {"volatile_store","store volatile i32 7,ptr %p\n",-1},
+    {"atomic_load","%v=load atomic i32,ptr %p seq_cst,align 4\n",-1},
+    {"atomic_store","store atomic i32 7,ptr %p seq_cst,align 4\n",-1},
+    {"fence","fence seq_cst\n",-1},
+    {"unknown_call","call void @effect(ptr %p)\n",-1,"declare void @effect(ptr) nosync nounwind\n"},
+    {"readnone_call","%v=call i32 @effect()\n",-1,"declare i32 @effect() nosync nounwind memory(none)\n"},
+    {"assembly","call void asm sideeffect \"\",\"~{memory}\"()\n",-1},
+    {"variable_write","%q=getelementptr i8,ptr %p,i8 %i\nstore i32 7,ptr %q\n",-1},
+    {"loaded_write","%q=load ptr,ptr %p\nstore i32 7,ptr %q\n",-1},
+    {"pointer_store","store ptr %p,ptr %p\n",-1},
+    {"address_conversion","%v=ptrtoint ptr %p to i64\n",-1},
+    {"integer_pointer","%q=inttoptr i8 %i to ptr\n",-1},
+    {"freeze","%v=freeze i32 7\n",-1},
+    {"poison","store i32 poison,ptr %p\n",-1},
+    {"undefined","store i32 undef,ptr %p\n",-1},
+    {"missing_progress","store i32 7,ptr %p\n",-1,"",false},
+    {"missing_nosync","store i32 7,ptr %p\n",-1,"",true,false},
+    {"recursive_helper","call void @effect(ptr %p)\n",-1,"define internal void @effect(ptr %p) nosync nounwind {\ncall void @effect(ptr %p)\nret void\n}\n"},
+    {"helper_stack","call void @effect(ptr %p)\n",-1,"define internal void @effect(ptr %p) nosync nounwind {\n%a=alloca i32\nstore i32 7,ptr %a\nret void\n}\n"},
+    {"helper_bundles","call void @effect(ptr %p) [\"deopt\"(i32 7)]\n",-1,"define internal void @effect(ptr %p) nosync nounwind {ret void}\n"},
+  };
+  unsigned errors=0;
+  for(const Case &test:cases) {
+    std::string ir="target datalayout=\"e-m:e-p:64:64-i64:64-n8:16:32:64-S128\"\n";
+    ir+=test.helper;ir+="define void @owner(ptr %p,i8 %stop) null_pointer_is_valid ";if(test.sync)ir+="nosync ";
+    ir+="{\nentry:\nbr label %head\nhead:\n%i=phi i8 [0,%entry],[%next,%head]\n";ir+=test.body;
+    ir+="%next=add i8 %i,1\n%more=icmp ne i8 %next,%stop\nbr i1 %more,label %head,label %exit";
+    if(test.progress)ir+=",!llvm.loop !0";
+    ir+="\nexit:\nret void\n}\n";if(test.progress)ir+="!0=distinct !{!0,!1}\n!1=!{!\"llvm.loop.mustprogress\"}\n";
+    LLVMContext context;SMDiagnostic error;auto module=parseAssemblyString(ir,error,context);
+    if(!module || verifyModule(*module,&errs())) {if(!module)error.print(test.name,errs());return 2;}
+    auto *function=module->getFunction("owner");DominatorTree dominance(*function);LoopInfo loops(dominance);
+    std::string before,after;raw_string_ostream a(before),b(after);module->print(a,nullptr);a.flush();
+    auto result=ebpfos::finiteMemoryLoopStateBits(*loops.getLoopsInPreorder().front());
+    module->print(b,nullptr);b.flush();int bits=result ? *result : -1;
+    bool passed=bits==test.bits && before==after;errors+=!passed;
+    std::cout<<test.name<<','<<bits<<','<<passed<<'\n';
+  }
+  std::cout<<"COMPLETED,"<<cases.size()<<",errors,"<<errors<<'\n';return errors ? 1 : 0;
+}
