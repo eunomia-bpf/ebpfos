@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,events,writes,pending,errors,raw
+complete_all_black,696,1392,38717,6091,3292,0,results/proto-rb-erase-cached-20261013-02
+ascending_insertions,327,654,12692,3779,662,0,results/proto-rb-erase-cached-20261013-02
+descending_insertions,327,654,13163,3830,653,0,results/proto-rb-erase-cached-20261013-02
+alternating_insertions,327,654,14504,4916,671,0,results/proto-rb-erase-cached-20261013-02
+balanced_insertions,327,654,7852,2381,313,0,results/proto-rb-erase-cached-20261013-02
+consistent_minimum_cache,668,1336,27751,6791,1672,0,results/proto-rb-erase-cached-20261013-02
+diagnostic_cache_at_victim,668,1336,31535,7437,2247,0,results/proto-rb-erase-cached-20261013-02
+diagnostic_null_cache,668,1336,27642,6769,1672,0,results/proto-rb-erase-cached-20261013-02
+single_node,3,6,23,5,0,0,results/proto-rb-erase-cached-20261013-02
+63_nodes,945,1890,41667,11027,2536,0,results/proto-rb-erase-cached-20261013-02
+cached_first,66,132,1880,494,84,0,results/proto-rb-erase-cached-20261013-02

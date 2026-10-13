@@ -1,0 +1,7 @@
+stage,raw,outcome,execution
+old WK extraction tool,results/proto-rb-erase-cached-20261013-preflight/extraction.log.gz,old linker absent; no source extracted,unrun
+source signature,results/proto-rb-erase-cached-20261013-preflight/original-root.ll.gz,canonical physical function returns void; initial pointer-result expectation refuses,unrun
+first runner,results/proto-rb-erase-cached-20261013-01/failure.log.gz,missing leaf after the preflight signature refusal,unrun
+corrected source preparation,results/proto-rb-erase-cached-20261013-preflight/shape-retry.log.gz,current linker; actual void ABI; unchanged generic cut,unrun
+native KVM,results/proto-rb-erase-cached-20261013-02/native/control.rc.gz,rc 0;2004 originals and2004 observations,completed
+compiled KVM,results/proto-rb-erase-cached-20261013-02/compiled/control.rc.gz,rc 0;4008 admitted-form comparisons,completed

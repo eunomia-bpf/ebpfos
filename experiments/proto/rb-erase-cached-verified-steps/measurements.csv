@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,4,4,0,58,1000000,5,5,1,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 34,70167,results/proto-rb-erase-cached-20261013-02,unrun
+1,0,983,5225,119840,792,93,4,0,4,1388,1000000,108,108,0,1,0,2004,86928,20997,11603,5591,14,0,,210399,results/proto-rb-erase-cached-20261013-02,results/proto-rb-erase-cached-20261013-02
+16,0,1046,5510,119840,792,93,4,0,4,1451,1000000,116,116,0,1,1,2004,86928,20997,6012,0,0,0,,221564,results/proto-rb-erase-cached-20261013-02,results/proto-rb-erase-cached-20261013-02

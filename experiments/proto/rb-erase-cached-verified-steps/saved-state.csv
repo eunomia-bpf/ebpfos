@@ -1,0 +1,100 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,victim node argument,,results/proto-rb-erase-cached-20261013-02
+1,8,cached root argument,,results/proto-rb-erase-cached-20261013-02
+2,16,unused,,results/proto-rb-erase-cached-20261013-02
+3,24,unused,,results/proto-rb-erase-cached-20261013-02
+4,32,phase 0 initial / 1-4 saved header / 5 complete,1; 2; 3; 4; 5,results/proto-rb-erase-cached-20261013-02
+5,40,diagnostic completion word for void source,0,results/proto-rb-erase-cached-20261013-02
+6,48,captured victim node,%capture.v1,results/proto-rb-erase-cached-20261013-02
+7,56,captured cached root,%capture.v4,results/proto-rb-erase-cached-20261013-02
+8,64,cached-leftmost field address,%rb_erase_cached.bb.0.v0,results/proto-rb-erase-cached-20261013-02
+9,72,conservative SSA or PHI temporary,%rb_erase_cached.bb.2.v2,results/proto-rb-erase-cached-20261013-02
+10,80,conservative SSA or PHI temporary,%rb_erase_cached.bb.3.v3,results/proto-rb-erase-cached-20261013-02
+11,88,conservative SSA or PHI temporary,%rb_erase_cached.bb.4.v3,results/proto-rb-erase-cached-20261013-02
+12,96,conservative SSA or PHI temporary,%rb_erase_cached.bb.7.v2,results/proto-rb-erase-cached-20261013-02
+13,104,conservative SSA or PHI temporary,%rb_erase_cached.bb.7.v4,results/proto-rb-erase-cached-20261013-02
+14,112,conservative SSA or PHI temporary,%rb_erase_cached.bb.7.v6,results/proto-rb-erase-cached-20261013-02
+15,120,conservative SSA or PHI temporary,%rb_erase.bb.1.i.v1,results/proto-rb-erase-cached-20261013-02
+16,128,conservative SSA or PHI temporary,%rb_erase.bb.1.i.v2,results/proto-rb-erase-cached-20261013-02
+17,136,conservative SSA or PHI temporary,%rb_erase.bb.2.i.v6,results/proto-rb-erase-cached-20261013-02
+18,144,conservative SSA or PHI temporary,%rb_erase.bb.7.i.v4,results/proto-rb-erase-cached-20261013-02
+19,152,conservative SSA or PHI temporary,%rb_erase.bb.8.i.v7,results/proto-rb-erase-cached-20261013-02
+20,160,conservative SSA or PHI temporary,%rb_erase.bb.10.i.v2,results/proto-rb-erase-cached-20261013-02
+21,168,conservative SSA or PHI temporary,%rb_erase.bb.11.i.v2,results/proto-rb-erase-cached-20261013-02
+22,176,conservative SSA or PHI temporary,reload word 12,results/proto-rb-erase-cached-20261013-02
+23,184,conservative SSA or PHI temporary,%rb_erase.bb.12.i.v4,results/proto-rb-erase-cached-20261013-02
+24,192,conservative SSA or PHI temporary,%rb_erase.bb.13.i.v2,results/proto-rb-erase-cached-20261013-02
+25,200,conservative SSA or PHI temporary,reload word 90,results/proto-rb-erase-cached-20261013-02
+26,208,conservative SSA or PHI temporary,%rb_erase.bb.13.i.v19,results/proto-rb-erase-cached-20261013-02
+27,216,conservative SSA or PHI temporary,%rb_erase.bb.14.i.v16,results/proto-rb-erase-cached-20261013-02
+28,224,conservative SSA or PHI temporary,%rb_erase.bb.14.i.v17,results/proto-rb-erase-cached-20261013-02
+29,232,conservative SSA or PHI temporary,%rb_erase.bb.15.i.v7,results/proto-rb-erase-cached-20261013-02
+30,240,conservative SSA or PHI temporary,%rb_erase.bb.18.i.v4,results/proto-rb-erase-cached-20261013-02
+31,248,conservative SSA or PHI temporary,%rb_erase.bb.21.i.v2,results/proto-rb-erase-cached-20261013-02
+32,256,conservative SSA or PHI temporary,%rb_erase.bb.21.i.v4,results/proto-rb-erase-cached-20261013-02
+33,264,conservative SSA or PHI temporary,%rb_erase.bb.23.i.v2,results/proto-rb-erase-cached-20261013-02
+34,272,conservative SSA or PHI temporary,%rb_erase.bb.23.i.v16,results/proto-rb-erase-cached-20261013-02
+35,280,conservative SSA or PHI temporary,%rb_erase.bb.24.i.v7,results/proto-rb-erase-cached-20261013-02
+36,288,conservative SSA or PHI temporary,%rb_erase.bb.26.i.v3,results/proto-rb-erase-cached-20261013-02
+37,296,conservative SSA or PHI temporary,%rb_erase.bb.28.i.v2,results/proto-rb-erase-cached-20261013-02
+38,304,conservative SSA or PHI temporary,%rb_erase.bb.30.i.v4,results/proto-rb-erase-cached-20261013-02
+39,312,conservative SSA or PHI temporary,%rb_erase.bb.32.i.v0,results/proto-rb-erase-cached-20261013-02
+40,320,conservative SSA or PHI temporary,reload word 79,results/proto-rb-erase-cached-20261013-02
+41,328,conservative SSA or PHI temporary,%rb_erase.bb.34.i.v3,results/proto-rb-erase-cached-20261013-02
+42,336,conservative SSA or PHI temporary,%rb_erase.bb.36.i.v4,results/proto-rb-erase-cached-20261013-02
+43,344,conservative SSA or PHI temporary,%rb_erase.bb.36.i.v13,results/proto-rb-erase-cached-20261013-02
+44,352,conservative SSA or PHI temporary,%rb_erase.bb.38.i.v2,results/proto-rb-erase-cached-20261013-02
+45,360,conservative SSA or PHI temporary,%rb_erase.bb.39.i.v7,results/proto-rb-erase-cached-20261013-02
+46,368,conservative SSA or PHI temporary,%rb_erase.bb.41.i.v0,results/proto-rb-erase-cached-20261013-02
+47,376,conservative SSA or PHI temporary,%rb_erase.bb.41.i.v2,results/proto-rb-erase-cached-20261013-02
+48,384,conservative SSA or PHI temporary,%rb_erase.bb.42.i.v2,results/proto-rb-erase-cached-20261013-02
+49,392,conservative SSA or PHI temporary,%rb_erase.bb.42.i.v16,results/proto-rb-erase-cached-20261013-02
+50,400,conservative SSA or PHI temporary,%rb_erase.bb.43.i.v7,results/proto-rb-erase-cached-20261013-02
+51,408,conservative SSA or PHI temporary,%rb_erase.bb.45.i.v3,results/proto-rb-erase-cached-20261013-02
+52,416,conservative SSA or PHI temporary,%rb_erase.bb.47.i.v2,results/proto-rb-erase-cached-20261013-02
+53,424,conservative SSA or PHI temporary,%rb_erase.bb.49.i.v4,results/proto-rb-erase-cached-20261013-02
+54,432,conservative SSA or PHI temporary,%rb_erase.bb.51.i.v0,results/proto-rb-erase-cached-20261013-02
+55,440,conservative SSA or PHI temporary,%rb_erase.bb.52.i.v3,results/proto-rb-erase-cached-20261013-02
+56,448,conservative SSA or PHI temporary,%rb_erase.bb.54.i.v4,results/proto-rb-erase-cached-20261013-02
+57,456,conservative SSA or PHI temporary,%rb_erase.bb.54.i.v13,results/proto-rb-erase-cached-20261013-02
+58,464,conservative SSA or PHI temporary,%rb_erase.bb.56.i.v2,results/proto-rb-erase-cached-20261013-02
+59,472,conservative SSA or PHI temporary,%rb_erase.bb.57.i.v7,results/proto-rb-erase-cached-20261013-02
+60,480,cached successor left-descent current pointer PHI,reload word 10; reload word 9,results/proto-rb-erase-cached-20261013-02
+61,488,cached successor parent-climb current pointer PHI,reload word 11; reload word 6,results/proto-rb-erase-cached-20261013-02
+62,496,conservative SSA or PHI temporary,0; reload word 11; reload word 60,results/proto-rb-erase-cached-20261013-02
+63,504,conservative SSA or PHI temporary,reload word 17; reload word 7,results/proto-rb-erase-cached-20261013-02
+64,512,conservative SSA or PHI temporary,reload word 19; reload word 7,results/proto-rb-erase-cached-20261013-02
+65,520,erasure successor current pointer PHI,reload word 20; reload word 23,results/proto-rb-erase-cached-20261013-02
+66,528,erasure successor parent PHI,reload word 12; reload word 90,results/proto-rb-erase-cached-20261013-02
+67,536,conservative SSA or PHI temporary,reload word 22; reload word 25,results/proto-rb-erase-cached-20261013-02
+68,544,conservative SSA or PHI temporary,reload word 14; reload word 26,results/proto-rb-erase-cached-20261013-02
+69,552,conservative SSA or PHI temporary,reload word 12; reload word 89,results/proto-rb-erase-cached-20261013-02
+70,560,conservative SSA or PHI temporary,reload word 12; reload word 90,results/proto-rb-erase-cached-20261013-02
+71,568,conservative SSA or PHI temporary,reload word 21; reload word 24,results/proto-rb-erase-cached-20261013-02
+72,576,conservative SSA or PHI temporary,reload word 29; reload word 7,results/proto-rb-erase-cached-20261013-02
+73,584,conservative SSA or PHI temporary,0; reload word 30,results/proto-rb-erase-cached-20261013-02
+74,592,conservative SSA or PHI temporary,reload word 16; reload word 73,results/proto-rb-erase-cached-20261013-02
+75,600,repair parent PHI,reload word 40; reload word 74,results/proto-rb-erase-cached-20261013-02
+76,608,repair deficient-child PHI,0; reload word 94,results/proto-rb-erase-cached-20261013-02
+77,616,conservative SSA or PHI temporary,reload word 35; reload word 7,results/proto-rb-erase-cached-20261013-02
+78,624,conservative SSA or PHI temporary,reload word 32; reload word 33,results/proto-rb-erase-cached-20261013-02
+79,632,conservative SSA or PHI temporary,reload word 39; reload word 54,results/proto-rb-erase-cached-20261013-02
+80,640,conservative SSA or PHI temporary,reload word 37; reload word 95,results/proto-rb-erase-cached-20261013-02
+81,648,conservative SSA or PHI temporary,reload word 36; reload word 95,results/proto-rb-erase-cached-20261013-02
+82,656,conservative SSA or PHI temporary,reload word 45; reload word 7,results/proto-rb-erase-cached-20261013-02
+83,664,conservative SSA or PHI temporary,reload word 50; reload word 7,results/proto-rb-erase-cached-20261013-02
+84,672,conservative SSA or PHI temporary,reload word 47; reload word 48,results/proto-rb-erase-cached-20261013-02
+85,680,conservative SSA or PHI temporary,reload word 52; reload word 97,results/proto-rb-erase-cached-20261013-02
+86,688,conservative SSA or PHI temporary,reload word 51; reload word 97,results/proto-rb-erase-cached-20261013-02
+87,696,conservative SSA or PHI temporary,reload word 59; reload word 7,results/proto-rb-erase-cached-20261013-02
+88,704,conservative SSA or PHI temporary,reload word 61,results/proto-rb-erase-cached-20261013-02
+89,712,conservative SSA or PHI temporary,reload word 66,results/proto-rb-erase-cached-20261013-02
+90,720,conservative SSA or PHI temporary,reload word 65,results/proto-rb-erase-cached-20261013-02
+91,728,conservative SSA or PHI temporary,reload word 71,results/proto-rb-erase-cached-20261013-02
+92,736,conservative SSA or PHI temporary,reload word 70,results/proto-rb-erase-cached-20261013-02
+93,744,conservative SSA or PHI temporary,reload word 69,results/proto-rb-erase-cached-20261013-02
+94,752,conservative SSA or PHI temporary,reload word 75,results/proto-rb-erase-cached-20261013-02
+95,760,conservative SSA or PHI temporary,reload word 78,results/proto-rb-erase-cached-20261013-02
+96,768,conservative SSA or PHI temporary,reload word 80,results/proto-rb-erase-cached-20261013-02
+97,776,conservative SSA or PHI temporary,reload word 84,results/proto-rb-erase-cached-20261013-02
+98,784,conservative SSA or PHI temporary,reload word 85,results/proto-rb-erase-cached-20261013-02

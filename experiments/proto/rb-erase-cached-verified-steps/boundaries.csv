@@ -1,0 +1,5 @@
+phase,source_loop,header,latch,executed_pending_returns,cases,native_edge_recovery,raw
+1,cached_successor_left,rb_erase_cached.bb.3,rb_erase_cached.bb.3,251,151,not separately instrumented,results/proto-rb-erase-cached-20261013-02
+2,cached_successor_parent,rb_erase_cached.bb.4,rb_erase_cached.bb.5,324,171,not separately instrumented,results/proto-rb-erase-cached-20261013-02
+3,erasure_successor_left,rb_erase.bb.12.i,rb_erase.bb.12.i,300,201,not separately instrumented,results/proto-rb-erase-cached-20261013-02
+4,repair_black_height,rb_erase.bb.21.i,rb_erase.bb.33.i,4716,1512,not separately instrumented,results/proto-rb-erase-cached-20261013-02
