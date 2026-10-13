@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+proto-orphaned-group-inspect-20261013/controller-edit-failure.log.gz,1,observation,text,Host edit script SyntaxError: unterminated string literal prevented adaptation of control.cpp; attempt01 froze the old controller and failed its build before any KVM guest. Corrected before attempt02.
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/orphaned-group-verified-steps/shape.cpp"", ""-o"", "".build/proto-orphaned-group/shape""], ""rc"": 0}"
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,1,field,std,"c++17"","
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,1,field,std,"c++17"","
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,2,observation,text,In file included from experiments/proto/orphaned-group-verified-steps/shape.cpp:3:
+proto-orphaned-group-inspect-20261013/shape-build.log.gz,3,observation,text,experiments/proto/orphaned-group-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-orphaned-group-inspect-20261013/inspection-format-failure.log.gz,1,observation,text,Extraction rc0; host diagnostic search expected literal define fastcc i32 and raised ValueError: subsection not found. No KVM run.
+proto-orphaned-group-inspect-20261013/extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", "".build/proto-orphaned-group/members"", ""--entry"", ""will_become_orphaned_pgrp"", ""--out"", "".build/proto-orphaned-group/original.bc"", ""--graph"", "".build/proto-orphaned-group/source-graph.tsv""], ""rc"": 0}"
+proto-orphaned-group-inspect-20261013/extraction.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-inspect-20261013:artifact-counts,0,json,regular_files,7
+proto-orphaned-group-inspect-20261013:artifact-counts,0,json,member_bytes,42235
+proto-orphaned-group-inspect-20261013:artifact-counts,0,json,extensions..gz,7

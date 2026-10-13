@@ -1,0 +1,881 @@
+member,line_in_preview,record,key,value
+proto-orphaned-group-20261013-02/status-addition.txt.gz,1,observation,text,"[Process-group walk/CSV](../experiments/proto/orphaned-group-verified-steps/README.md): will_become_orphaned_pgrp cuts after loading the next PID link and recovering its containing task; ignored-task, signed leader, empty-thread-group and parent group/session short circuits stay ordered. Step/group admit at 307/361; 4,614 separate-native KVM comparisons preserve 242,502 ordered reads, zero errors. Exact edge and nine saved cells recorded for U; 841 overlapping BusyBox paths in WK 140427Z, original gain zero. Limits/encoding unchanged, no new KOperation."
+proto-orphaned-group-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/1.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-orphaned-group-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-orphaned-group-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-orphaned-group-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/reduced.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/0.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,rows,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,columns.length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows.length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[0].length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][2],result
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][3],raw
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[1].length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][0],inspection
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][1],scoped source/layout inspection
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][2],extraction succeeded; printed-signature lookup corrected; no KVM
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][3],results/proto-orphaned-group-inspect-20261013
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[2].length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][1],host controller build
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][2],inherited fixture fields after failed host edit; no KVM
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][3],results/proto-orphaned-group-20261013-01
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[3].length,4
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][0],02
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][1],build and separate native/eBPF KVM
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][2],unsplit rejection; both finite forms admit and all comparisons match
+proto-orphaned-group-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][3],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-README.md.gz,11,observation,text,Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
+proto-orphaned-group-20261013-02/published-README.md.gz,21,observation,text,**Result.** Unsplit rejects its loop at instruction 28 after 200 processed
+proto-orphaned-group-20261013-02/published-README.md.gz,25,observation,text,prefix matches native with the result sentinel unpublished. Done and invalid
+proto-orphaned-group-20261013-02/published-README.md.gz,28,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-orphaned-group-20261013-02/published-README.md.gz,51,observation,text,"| 1 | `will_become_orphaned_pgrp.bb.9` → `will_become_orphaned_pgrp.bb.2` | `%72` is the already loaded next PID link; `%74` is its containing task after subtracting 1,240 bytes. Both original NULL checks passed. Assign `%74` to task PHI `%16`; preserve original process group `%3` and ignored task `%6`. | Compare that saved next task with the ignored task, then follow the original exit-state, signed exit-signal, thread-group, init-parent, group and session gates. Do not re-read the preceding task's next link. |"
+proto-orphaned-group-20261013-02/published-README.md.gz,76,observation,text,| 12 / 13 | Current-task PHI `%16`; final integer-result PHI `%77`. |
+proto-orphaned-group-20261013-02/published-README.md.gz,83,observation,text,"integer result only at `will_become_orphaned_pgrp.bb.10`. Status is pending 0,"
+proto-orphaned-group-20261013-02/published-README.md.gz,84,observation,text,"complete 1, invalid phase/null record 2. The wrapper calls at most sixteen"
+proto-orphaned-group-20261013-02/published-README.md.gz,113,observation,text,python3 experiments/proto/orphaned-group-verified-steps/run.py --out results/<fresh-run>
+proto-orphaned-group-20261013-02/published-README.md.gz,114,observation,text,python3 experiments/proto/orphaned-group-verified-steps/extract.py --raw results/<fresh-run>
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,rows,1
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns.length,7
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[0],function
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[3],cause
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,outcomes.length,1
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,outcomes[0].function,will_become_orphaned_pgrp
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows.length,1
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][0],will_become_orphaned_pgrp
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][2],841
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-orphaned-group-20261013-02/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-orphaned-group-20261013-02/published-confirmation.json.gz,0,json,commit,d70a20b657d7d80a37afcb1840e237b220a3ee11
+proto-orphaned-group-20261013-02/published-confirmation.json.gz,0,json,origin_main_contains_commit,true
+proto-orphaned-group-20261013-02/published-confirmation.json.gz,0,json,prototype_clean,true
+proto-orphaned-group-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-orphaned-group-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/native-ir.log.gz,143,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,rows,2307
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns.length,18
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[0],id
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[2],tasks
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[3],ignored_task
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[4],null_group
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[5],result
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[6],reads
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[7],visited
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[8],backedges
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[9],ignored
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[10],exited_empty
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[11],parent_init
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[12],parent_same_group
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[13],parent_other_session
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[14],nonleader
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[15],leader_nonempty
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[16],witness
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,columns[17],raw
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.0,2000
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.1,42
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.2,42
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.3,105
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.4,105
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.5,1
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.6,12
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.result.1,2050
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,counts.result.0,257
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,outcomes.length,2307
+proto-orphaned-group-20261013-02/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-orphaned-group-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-orphaned-group-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-orphaned-group-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/control""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-orphaned-group-20261013-02/published-analysis.md.gz,9,observation,text,prefix matches native; done and invalid phases leave storage unchanged.
+proto-orphaned-group-20261013-02/published-analysis.md.gz,13,observation,text,rejected at instruction 104 in its context. The private unsplit form rejects
+proto-orphaned-group-20261013-02/published-analysis.md.gz,14,observation,text,at instruction 28 after 200 processed instructions and eighteen states.
+proto-orphaned-group-20261013-02/published-analysis.md.gz,45,observation,text,a corrected lookup read the body. A later host edit script's quoting error
+proto-orphaned-group-20261013-02/published-analysis.md.gz,47,observation,text,compiled the actual source and finite forms but failed the controller build on
+proto-orphaned-group-20261013-02/published-analysis.md.gz,49,observation,text,and succeeds with the adapted C++ controller. No failed attempt receives an
+proto-orphaned-group-20261013-02/published-analysis.md.gz,50,observation,text,execution verdict. Inspection temporaries were removed after compression;
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,rows,4615
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns.length,16
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[3],column_4
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[4],column_5
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[5],column_6
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[6],column_7
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[7],column_8
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[8],column_9
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[9],column_10
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[10],column_11
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[11],column_12
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[12],column_13
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[13],column_14
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[14],column_15
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,columns[15],column_16
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/published-cases.csv.gz,0,json,small_rows.length,0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,rows,4
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns.length,23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][9],200
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][11],18
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][12],18
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 28
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][2],219
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][3],1153
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][4],1690672
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][5],120
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][6],9
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][8],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][9],307
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][11],22
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][12],22
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][15],2307
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][16],121251
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][17],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][18],16649
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][19],256
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][2],282
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][3],1438
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][4],1690672
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][5],120
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][6],9
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][8],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][9],361
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][11],30
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][12],30
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][15],2307
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][16],121251
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][17],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][18],1020
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][19],16
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-orphaned-group-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/ir-16.log.gz,168,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-orphaned-group-20261013-02/ir-16.log.gz,360,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-orphaned-group-20261013-02/ir-16.log.gz,514,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-orphaned-group-20261013-02/ir-16.log.gz,515,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-16.log.gz,519,observation,text,"!7 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-16.log.gz,525,observation,text,"!13 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c43dfe35a8a62a3b7ed45086318f38cc"")"
+proto-orphaned-group-20261013-02/ir-16.log.gz,548,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-orphaned-group-20261013-02/ir-16.log.gz,561,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-orphaned-group-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-orphaned-group-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-orphaned-group-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/ir-1.log.gz,168,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-orphaned-group-20261013-02/ir-1.log.gz,360,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-orphaned-group-20261013-02/ir-1.log.gz,387,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-orphaned-group-20261013-02/ir-1.log.gz,388,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-1.log.gz,392,observation,text,"!7 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-1.log.gz,398,observation,text,"!13 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c43dfe35a8a62a3b7ed45086318f38cc"")"
+proto-orphaned-group-20261013-02/ir-1.log.gz,421,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-orphaned-group-20261013-02/ir-1.log.gz,434,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-orphaned-group-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/16.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-orphaned-group-20261013-02/work/compiled-guest/initramfs.gz
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-orphaned-group-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-orphaned-group-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/ir-0.log.gz,148,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !116"
+proto-orphaned-group-20261013-02/ir-0.log.gz,268,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-orphaned-group-20261013-02/ir-0.log.gz,274,observation,text,"switch i64 %82, label %invalid ["
+proto-orphaned-group-20261013-02/ir-0.log.gz,301,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-orphaned-group-20261013-02/ir-0.log.gz,302,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-0.log.gz,306,observation,text,"!7 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-orphaned-group-20261013-02/ir-0.log.gz,312,observation,text,"!13 = !DIFile(filename: ""results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c43dfe35a8a62a3b7ed45086318f38cc"")"
+proto-orphaned-group-20261013-02/ir-0.log.gz,335,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-orphaned-group-20261013-02/ir-0.log.gz,348,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-orphaned-group-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/0.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-orphaned-group-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-orphaned-group-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[3],752179
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native-guest/initramfs.gz
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-orphaned-group-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],752179
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-orphaned-group-20261013-02/work/compiled-guest/initramfs.gz
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-orphaned-group-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-orphaned-group-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-orphaned-group-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-orphaned-group-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-orphaned-group-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-orphaned-group-20261013-02/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-orphaned-group-20261013-02/context.json.gz,0,json,function,will_become_orphaned_pgrp
+proto-orphaned-group-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-orphaned-group-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-orphaned-group-20261013-02/context.json.gz,0,json,scope,Process-group orphan test retains task skip hierarchy and parent group/session predicates; private source objects; no new operation or full batch
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,.length,1
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].commit,d70a20b657d7d80a37afcb1840e237b220a3ee11
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].previous,23d82e9598286294344bef06dd01c63f9a2f1d72
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths.length,18
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[0],experiments/proto/orphaned-group-verified-steps/README.md
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[1],experiments/proto/orphaned-group-verified-steps/analysis.md
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[2],experiments/proto/orphaned-group-verified-steps/attempts.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[3],experiments/proto/orphaned-group-verified-steps/boundaries.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[4],experiments/proto/orphaned-group-verified-steps/cases.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[5],experiments/proto/orphaned-group-verified-steps/cases.h
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[6],experiments/proto/orphaned-group-verified-steps/control.cpp
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[7],experiments/proto/orphaned-group-verified-steps/coverage.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[8],experiments/proto/orphaned-group-verified-steps/extract.py
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[9],experiments/proto/orphaned-group-verified-steps/fixture.h
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[10],experiments/proto/orphaned-group-verified-steps/measurements.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[11],experiments/proto/orphaned-group-verified-steps/native-edges.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[12],experiments/proto/orphaned-group-verified-steps/native.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[13],experiments/proto/orphaned-group-verified-steps/priority.csv
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[14],experiments/proto/orphaned-group-verified-steps/reader.bpf.c
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[15],experiments/proto/orphaned-group-verified-steps/run.py
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[16],experiments/proto/orphaned-group-verified-steps/shape.cpp
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].paths[17],docs/implementation.md
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].foreign_staged_preserved.length,0
+proto-orphaned-group-20261013-02/publication.json.gz,0,json,[0].output,"[main d70a20b65] proto: preserve process-group predicates across returning loop steps
+ 18 files changed, 9896 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/README.md
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/analysis.md
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/attempts.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/boundaries.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/cases.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/cases.h
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/control.cpp
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/coverage.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/extract.py
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/fixture.h
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/measurements.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/native-edges.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/native.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/priority.csv
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/reader.bpf.c
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/run.py
+ create mode 100644 experiments/proto/orphaned-group-verified-steps/shape.cpp
+"
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native-guest/initramfs.gz
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-orphaned-group-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-orphaned-group-20261013-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/members"", ""--entry"", ""will_become_orphaned_pgrp"", ""--out"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source-graph.tsv""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/source-ir.log.gz,143,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-orphaned-group-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-orphaned-group-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-orphaned-group-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/shape.cpp:3:
+proto-orphaned-group-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-orphaned-group-20261013-02/work/sources/orphaned-group-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-orphaned-group-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/16.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-orphaned-group-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-orphaned-group-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-orphaned-group-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-orphaned-group-20261013-02/native-serial.log.gz,5984,observation,text,PROTO_RESULTS_END
+proto-orphaned-group-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-orphaned-group-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-orphaned-group-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-orphaned-group-20261013-02/compiled-serial.log.gz,813,observation,text,PROTO_RESULTS_END
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,rows,15
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns.length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[0],category
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[1],cases
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[2],reads
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[3],backedges
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[4],orphaned
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,columns[5],raw
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.null_group,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.empty_group,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.ignored,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.exited_empty,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.parent_init,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.same_group,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.other_session,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.negative_exit_signal,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.leader_nonempty,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.witness_first,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.witness_middle,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.witness_last,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.ignored_witness,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.257_tasks,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,counts.category.gated_null_fields,1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows.length,15
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][0],null_group
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][1],1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][2],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][3],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][4],1
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][0],empty_group
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][1],14
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][2],14
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][4],14
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][0],ignored
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][1],1143
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][2],67745
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][3],9848
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][4],1143
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][0],exited_empty
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][1],300
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][2],28998
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][3],4718
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][4],284
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][0],parent_init
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][1],209
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][2],25906
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][3],4703
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][4],194
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][0],same_group
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][1],425
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][2],70114
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][3],9436
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][4],393
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][0],other_session
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][1],209
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][2],36820
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][3],4446
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][4],193
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][0],negative_exit_signal
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][1],376
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][2],33359
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][3],4443
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][4],297
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][0],leader_nonempty
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][1],296
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][2],37607
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][3],4443
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][4],233
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][0],witness_first
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][1],201
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][2],2017
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][3],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][4],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][0],witness_middle
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][1],28
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][2],8237
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][3],1197
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][4],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][0],witness_last
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][1],28
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][2],16204
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][3],2394
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][4],0
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][0],ignored_witness
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][1],105
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][2],48077
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][3],7182
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][4],105
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][0],257_tasks
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][1],60
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][2],83339
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][3],12672
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][4],39
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14].length,6
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][0],gated_null_fields
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][1],12
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][2],5772
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][3],1088
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][4],12
+proto-orphaned-group-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][5],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.function,will_become_orphaned_pgrp
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 104
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,blocker.callee,will_become_orphaned_pgrp
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-orphaned-group-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-orphaned-group-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/shape"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,rows,1
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns.length,9
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[2],header
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[7],source_writes
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows.length,1
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][1],will_become_orphaned_pgrp.bb.9 -> will_become_orphaned_pgrp.bb.2
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][2],will_become_orphaned_pgrp.bb.2
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][3],16649
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][4],204
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][5],already loaded next link %72 and containing task %74 assigned to PHI %16; original group %3 and ignored task %6
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][6],compare saved next task with ignored task then follow original exit/parent/group/session gates; never reread prior link
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-orphaned-group-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-orphaned-group-20261013-02
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,rows,2307
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns.length,11
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[0],id
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[1],kind
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[2],tasks
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[3],ignored
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[4],null_group
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[5],result
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[6],traced_result
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[7],expected
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[8],events
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[9],input_errors
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,columns[10],errors
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.0,2000
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.1,42
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.2,42
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.3,105
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.4,105
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.5,1
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.kind.6,12
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.result.1,2050
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.result.0,257
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.traced_result.1,2050
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,counts.traced_result.0,257
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,outcomes.length,2307
+proto-orphaned-group-20261013-02/published-native.csv.gz,0,json,small_rows.length,0
+proto-orphaned-group-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-orphaned-group-20261013-02/work/1.o""], ""rc"": 0}"
+proto-orphaned-group-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-orphaned-group-20261013-02/compiled/1-verifier.log.gz,1131,observation,text,stack depth 0+0+0
+proto-orphaned-group-20261013-02/compiled/1-verifier.log.gz,1132,observation,text,processed 307 insns (limit 1000000) max_states_per_insn 1 total_states 22 peak_states 22 mark_read 0
+proto-orphaned-group-20261013-02/compiled/0-verifier.log.gz,873,observation,text,infinite loop detected at insn 28
+proto-orphaned-group-20261013-02/compiled/0-verifier.log.gz,877,observation,text,stack depth 0+16+0
+proto-orphaned-group-20261013-02/compiled/0-verifier.log.gz,878,observation,text,processed 200 insns (limit 1000000) max_states_per_insn 1 total_states 18 peak_states 18 mark_read 0
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,rows,4615
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns.length,16
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-orphaned-group-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-orphaned-group-20261013-02/compiled/kernel.log.gz,349,observation,text,"[    1.693457] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-orphaned-group-20261013-02/compiled/kernel.log.gz,356,observation,text,[    1.709460] busybox (68) used greatest stack depth: 13848 bytes left
+proto-orphaned-group-20261013-02/compiled/kernel.log.gz,357,observation,text,[    1.722463] busybox (71) used greatest stack depth: 13352 bytes left
+proto-orphaned-group-20261013-02/compiled/kernel.log.gz,362,observation,text,[   28.515977] control (73) used greatest stack depth: 13032 bytes left
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],219
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1153
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],1690672
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],282
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1438
+proto-orphaned-group-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],1690672
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],4614
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-orphaned-group-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-orphaned-group-20261013-02/compiled/control.log.gz,59,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-orphaned-group-20261013-02/compiled/control.log.gz,77,observation,text,libbpf: prog 'reference_entry': BPF program load failed: -EINVAL
+proto-orphaned-group-20261013-02/compiled/control.log.gz,78,observation,text,libbpf: prog 'reference_entry': failed to load: -EINVAL
+proto-orphaned-group-20261013-02/compiled/control.log.gz,79,observation,text,libbpf: failed to load object '/0.o'
+proto-orphaned-group-20261013-02/compiled/control.log.gz,138,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-orphaned-group-20261013-02/compiled/control.log.gz,231,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-orphaned-group-20261013-02/compiled/16-verifier.log.gz,1448,observation,text,stack depth 0+0+0+0
+proto-orphaned-group-20261013-02/compiled/16-verifier.log.gz,1449,observation,text,processed 361 insns (limit 1000000) max_states_per_insn 1 total_states 30 peak_states 30 mark_read 0
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,rows,2307
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns.length,11
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[1],kind
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[2],tasks
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[3],ignored
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[4],null_group
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[5],result
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[6],traced_result
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[7],expected
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[8],events
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[9],input_errors
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,columns[10],errors
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,2000
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,42
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,42
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,105
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.4,105
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.5,1
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.kind.6,12
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.result.1,2050
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.result.0,257
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.1,2050
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.0,257
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,outcomes.length,2307
+proto-orphaned-group-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-orphaned-group-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-orphaned-group-20261013-02/native/kernel.log.gz,349,observation,text,[    1.495943] kwatchdog (69) used greatest stack depth: 15568 bytes left
+proto-orphaned-group-20261013-02/native/kernel.log.gz,350,observation,text,"[    1.528323] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-orphaned-group-20261013-02/native/kernel.log.gz,357,observation,text,[    1.539583] busybox (70) used greatest stack depth: 13848 bytes left
+proto-orphaned-group-20261013-02/native/kernel.log.gz,358,observation,text,[    1.556241] busybox (73) used greatest stack depth: 13352 bytes left
+proto-orphaned-group-20261013-02:artifact-counts,0,json,regular_files,104
+proto-orphaned-group-20261013-02:artifact-counts,0,json,member_bytes,3480288
+proto-orphaned-group-20261013-02:artifact-counts,0,json,extensions..gz,104

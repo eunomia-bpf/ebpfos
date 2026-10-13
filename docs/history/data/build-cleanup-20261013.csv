@@ -163,3 +163,14 @@ v-copy-nonnull-order-20261012,2026-10-13T17:57Z
 p-lgdt-20261012,2026-10-13T18:03Z
 u-system-index-regression,2026-10-13T18:03Z
 v-buffer-reader-20261012,2026-10-13T18:03Z
+p-native-fpu-20261012,2026-10-13T19:06Z
+p-rdpmc-20261012,2026-10-13T19:06Z
+u-busybox-loop-source,2026-10-13T19:06Z
+u-loop-next,2026-10-13T19:06Z
+u-null-select,2026-10-13T19:06Z
+v-buffer-pairing-20261012,2026-10-13T19:06Z
+v-byte-count-loop-20261012,2026-10-13T19:06Z
+v-packed-buffer-contract-20261012,2026-10-13T19:06Z
+wk-busybox-readback,2026-10-13T19:06Z
+wk-native-accounting,2026-10-13T19:06Z
+wk-native-boundaries,2026-10-13T19:06Z
