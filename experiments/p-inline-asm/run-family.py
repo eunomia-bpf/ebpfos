@@ -26,6 +26,7 @@ parser.add_argument('--gdtr-load',action='store_true',help='idtr family: read an
 parser.add_argument('--gdtr-read',action='store_true',help='idtr family: read GDTR with SGDT instead of IDTR transfers')
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--load-only',action='store_true',help='load the family on its declared image without executing cases')
+parser.add_argument('--prepare-only',action='store_true',help='compile the family control for a shared load batch; start no guest')
 parser.add_argument('--admission-define',action='append',default=[],help='compile a declared source control for a load-only check')
 parser.add_argument('--rejection-fragment',help='expected verifier diagnostic in a load-only rejection check')
 parser.add_argument('--build',type=Path,required=True)
@@ -398,6 +399,12 @@ try:
             env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
                 EBPFOS_TYPE_BTF=str(args.test_btf.resolve()),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
         command('codegen-execution',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'execution.bc','-o',build/'execution.o'])
+    if args.prepare_only:
+        (out/'report.json').write_text(json.dumps(dict(family=args.family,
+            prepared_only=True, admission_measured=False, executed_cases=0,
+            object=str(out/'closure.o')),indent=2)+'\n')
+        print('Prepared family control; no guest, admission or execution.')
+        raise SystemExit(0)
     if not native_built:
         if args.family=='combined-cr3':
             command('native-kernel-transport',['clang-18','-target','bpf','-O2','-g','-DNATIVE_KERNEL_ORACLE',source,'-o',build/'native.o','-c'])

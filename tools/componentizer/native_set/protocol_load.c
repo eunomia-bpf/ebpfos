@@ -74,9 +74,10 @@ int main(int argc, char **argv)
 		object = bpf_object__open_file(argv[1], &opts);
 		rc = libbpf_get_error(object);
 	}
-	if (!rc && argc == 7) {
+	if (!rc && strcmp(argv[5], "ordinary")) {
 		struct bpf_map *map;
-		fields.types = bpf_object__btf(object);
+		if (argc == 7)
+			fields.types = bpf_object__btf(object);
 		/* Preserve initialization and rodata freeze without an optional
 		 * userspace alias that violates component-map ownership at load. */
 		bpf_object__for_each_map(map, object) {

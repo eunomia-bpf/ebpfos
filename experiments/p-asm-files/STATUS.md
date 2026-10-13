@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Queued-image copy contracts/CSV](copy-contracts-20261013.md): 11 existing
+copy/REP controls pass. Nonzero NULL and wrong-space inputs reject; empty
+copies admit. Shared family preparation and internal-map loader setup avoid
+per-control guests/ownership stops. No new KOperation or original gain.
+
 [IRQ-enable boundary/CSVs](native-irq-enable-20261013.md): original primitive
 registered; three originals (two BusyBox paths) move from STI refusal to
 compilation. Balanced regions match 4,096 candidate/1,024 native cases; both

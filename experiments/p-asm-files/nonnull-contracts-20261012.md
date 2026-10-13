@@ -1,5 +1,8 @@
 # Access-window and REP contracts, 2026-10-12
 
+[October 13 queued-image follow-up/CSV](copy-contracts-20261013.md) confirms
+the retained contracts and records the shared loader ownership repair.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | STAC returns a non-null opaque reference; CLAC consumes it without granting memory authority | 0; U/V own hub argument contracts, WK measures originals | Existing [window family](file-user-windows-20261012.md): 1,024 separate-native/L1 pairs, zero differences. Ten fresh load controls pass, zero executions. |

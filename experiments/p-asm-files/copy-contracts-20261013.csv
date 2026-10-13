@@ -1,0 +1,30 @@
+kind,check,rc_or_count,processed_or_seconds,pass,key_data
+load,copy-contracts:user_empty_null,0,6,True,
+load,copy-contracts:user_exact,0,10,True,
+load,copy-contracts:user_kernel_address,-13,11,True,arg#1 address has incompatible address space
+load,copy-contracts:user_nonempty_null,-13,4,True,arg#0 nonzero byte count requires a non-NULL buffer
+load,copy-contracts:user_short_destination,-22,8,True,
+guest,copy-contracts,0,7.572922975756228,True,owned 180s; completion and halt/host-termination recorded
+load,rep-contracts:destination-empty,-16,0,False,map is exclusively owned by another BPF program
+load,rep-contracts:destination-nonempty,-16,0,False,map is exclusively owned by another BPF program
+load,rep-contracts:hash-source-empty,-16,0,False,map is exclusively owned by another BPF program
+load,rep-contracts:hash-source-nonempty,-16,0,False,map is exclusively owned by another BPF program
+load,rep-contracts:source-empty,-16,0,False,map is exclusively owned by another BPF program
+load,rep-contracts:source-nonempty,-16,0,False,map is exclusively owned by another BPF program
+guest,rep-contracts,0,8.573398581705987,True,owned 180s; completion and halt/host-termination recorded
+load,rep-contracts-owned:destination-empty,0,7,True,
+load,rep-contracts-owned:destination-nonempty,-13,5,True,arg#0 nonzero byte count requires a non-NULL buffer
+load,rep-contracts-owned:hash-source-empty,0,13,True,
+load,rep-contracts-owned:hash-source-nonempty,-13,11,True,arg#2 nonzero byte count requires a non-NULL buffer
+load,rep-contracts-owned:source-empty,0,7,True,
+load,rep-contracts-owned:source-nonempty,-13,5,True,arg#2 nonzero byte count requires a non-NULL buffer
+guest,rep-contracts-owned,0,7.040970201604068,True,owned 180s; completion and halt/host-termination recorded
+image-btf,_copy_from_user,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nullable"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:sz:2"",""target"":""function""},{""component"":1,""kflag"":false,""name"":""arg:address"",""target"":""function""}]"
+image-btf,bpf_ebpfos_x86_user_access_open,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""}]"
+image-btf,bpf_ebpfos_x86_user_access_close,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""}]"
+image-btf,bpf_ebpfos_user_access_window,1,,True,empty token: static size 0
+image-btf,bpf_ebpfos_x86_fault_rep_movsb,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:readonly"",""target"":""function""}]"
+image-btf,bpf_ebpfos_x86_fault_rep_movsq,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:readonly"",""target"":""function""}]"
+image-btf,bpf_ebpfos_x86_fault_rep_movsb_mc,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:readonly"",""target"":""function""}]"
+image-btf,bpf_ebpfos_x86_fault_rep_movsq_mc,1,,True,"[{""component"":-1,""kflag"":false,""name"":""bpf_kfunc"",""target"":""function""},{""component"":0,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:nonnull-size"",""target"":""function""},{""component"":2,""kflag"":false,""name"":""arg:readonly"",""target"":""function""}]"
+host,prepare-only artifact,byte-identical,,True,driver/lift/codegen only; durable output exists after temporary cleanup; zero guest starts

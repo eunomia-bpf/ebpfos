@@ -23,6 +23,14 @@ WK's recovery cohort, not measured recoveries. The initial replay mistook a
 compressed build log for an executable; corrected content-addressed bytes and
 both attempts remain in `results/u-map-ownership-20261011/`.
 
+The [October 13 queued-image copy check/CSV](../../experiments/p-asm-files/copy-contracts-20261013.md)
+repeats this setup failure: six existing REP objects stop with `EBUSY` before
+instruction checking. The shared loader cleared internal-map mappings only
+when a field table was supplied. Applying that existing setup to every
+component control preserves initialization/freeze and ownership checks;
+the identical objects then pass three admissions and three expected NULL
+rejections. Ordinary loads stay unchanged; zero test cases execute.
+
 The [two remaining U regression replays](../../experiments/u-imports/map-ownership-20261011-regressions.csv)
 expose a second layer: removing the mapping lets `init_cea_offsets` reach an
 unbounded-offset body rejection (98 instructions); `nr_processes` retains the

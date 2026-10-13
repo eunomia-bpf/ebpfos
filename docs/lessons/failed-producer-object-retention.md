@@ -4,6 +4,13 @@ Failure logs can describe a rejected load without retaining the exact IR and obj
 
 ## What happened
 
+The [October 13 shared family preparation check/CSV](../../experiments/p-asm-files/copy-contracts-20261013.md)
+finds the temporary build gone after preparation: the runner's `finally`
+retains producers in the output directory and then removes the build.
+The new preparation report therefore names that retained object. The
+initial missing-file diagnostic stays in raw; the corrected preparation
+retains an identical object without compiling an unused oracle or runner.
+
 On 2026-10-10 [23a0c901](https://github.com/eunomia-bpf/ebpfos/commit/23a0c901) records the first port-I/O KVM load rejecting before body processing because its KOperation descriptor was not registered. The [registration lesson](bootstrap-btf-call-registration.md) explicitly states that the first rejected producer object was not retained. Its logs remain diagnostic evidence. The family runner now preserves actual producer IR/objects for failures as well as successful runs.
 
 The [assembly analysis](../../experiments/p-asm-files/BATCH.md) and [CSV](../../experiments/p-asm-files/port-io-20261010.csv) cite `results/p-port-io-20261010.tar.gz`, with failed and repaired attempts, final objects and 1,024 matching separate native/BPF cases. The matching L1 image `286c34d8b` has 68 bindings; the canonical image lacks the six new descriptors. The corrected stock family load processes 560 instructions. These later retained objects support the corrected attempt, not an exact-object audit of the first failure or a canonical whole-image gain.
