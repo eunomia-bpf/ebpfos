@@ -223,7 +223,7 @@ as a satisfied dependency.
 | `bpf_selem_unlink_storage_nolock_misc` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `clockevents_exchange_device` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `cpuidle_play_dead` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
-| `default_idle` | 13,197 compiled roots blocked: assembly: opcode=VERWm; memory instruction requires its lowering: VERWm | P |
+| `default_idle` | 13,197 compiled roots blocked at VERW when added; original idle envelope registered, balanced IRQ/idle family matches; WK admission pending | P (SC smaller inline boundary) |
 | `event_sched_out` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `event_triggers_call` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `fwnode_property_present` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
