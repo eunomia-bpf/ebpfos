@@ -1,0 +1,2 @@
+latch,header,phase,after,raw
+_find_first_and_bit.bb.3,_find_first_and_bit.bb.2,1,both reads and zero intersection; save tested index; resume increment/extent check,results/proto-bitmap-and-20261013-01

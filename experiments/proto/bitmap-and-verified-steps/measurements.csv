@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,6,48,0,1,1,0,147711,1000000,1672,1672,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-bitmap-and-20261013-01
+1,0,188,905,50192,18,144,12,1,0,1,334,1000000,25,25,1,0,786,65540,31734,1023,0,,results/proto-bitmap-and-20261013-01
+16,0,251,1190,50192,18,144,12,1,0,1,313,1000000,28,28,1,1,786,65540,1881,63,0,,results/proto-bitmap-and-20261013-01

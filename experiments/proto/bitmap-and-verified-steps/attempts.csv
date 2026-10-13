@@ -1,0 +1,2 @@
+raw,stage,host_rc,guests,compiled_comparisons,errors,quantum,load_rc,processed,limit,reason
+results/proto-bitmap-and-20261013-01,separate native and compiled KVM,0,2,1572,0,0;1;16,-7;0;0,147711;334;313,1000000,uncut rejection; returning forms admit and execute

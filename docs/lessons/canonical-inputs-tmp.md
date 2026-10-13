@@ -25,6 +25,11 @@ whole module. Raw `results/proto-proc-subdir-20261013-03/` and `-04/` retain
 the setup failure and completed execution. Published-raw retirement can be
 compatible with scoped continuation when the exact derived inputs are retained;
 it must not silently substitute a new cohort for the missing selection.
+The subsequent [paired-bitmap prototype](../../experiments/proto/bitmap-and-verified-steps/analysis.md)
+locates that same completed table inside `results/wk-history.tar.gz`, member
+`wk-history/wk-20261012T212637Z.tar.gz`, and reads it without unpacking.
+The previous path was retired; the numeric records were compacted rather
+than lost. Both guests pass with the same selected cohort and durable pins.
 
 
 The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-closure-cut.md) says `677feac1` stopped after 800 compiler cases and before KVM when `/tmp` inputs vanished; two rebuilds differed from the manifest. [The 999-cohort archive](../history/m2-busybox-set-999-cohort.md) preserves the surviving exact image and missing original linked IR. [Two-pipeline recipes](../history/m2-busybox-two-pipeline-recipes.md) separately record an earlier raw trace lost on restart. Later pins live under `/workspaces/canonical/`.
