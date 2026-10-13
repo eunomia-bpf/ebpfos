@@ -1,0 +1,4 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,scoped extraction and first build,original supply layout and real strcmp retained,0,0,results/proto-power-supply-name-20261013-01
+1,separate guests,650 native calls and 1300 compiled comparisons; zero errors,1,1,results/proto-power-supply-name-20261013-01
+1,report extraction,selected mode and ordered reads and all four phase counts match; zero errors,1,1,results/proto-power-supply-name-20261013-01

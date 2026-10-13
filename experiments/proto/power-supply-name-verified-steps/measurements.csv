@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,4,0,98314,1000000,1506,1506,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-power-supply-name-20261013-01
+1,0,353,1932,243296,392,43,4,4,468,1000000,34,34,1,0,650,90790,0,40680,2015,0,,results/proto-power-supply-name-20261013-01
+16,0,416,2217,243296,392,43,4,4,531,1000000,42,42,1,1,650,90790,0,2403,125,0,,results/proto-power-supply-name-20261013-01

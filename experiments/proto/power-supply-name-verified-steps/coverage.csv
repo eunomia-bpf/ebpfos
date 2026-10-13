@@ -1,0 +1,13 @@
+category,cases,reads,from_array_backedges,from_string_backedges,to_array_backedges,to_string_backedges,positive,raw
+from_only,216,30190,1984,11576,0,0,82,results/proto-power-supply-name-20261013-01
+to_only,216,30406,0,0,1984,11576,82,results/proto-power-supply-name-20261013-01
+both_lists,216,30190,1984,11576,0,0,82,results/proto-power-supply-name-20261013-01
+from_miss_ignored_to_match,32,11158,788,4294,0,0,0,results/proto-power-supply-name-20261013-01
+from_match_ignored_to_miss,78,18600,1182,7254,0,0,78,results/proto-power-supply-name-20261013-01
+no_lists,2,4,0,0,0,0,0,results/proto-power-supply-name-20261013-01
+null_selected_name,306,1020,0,0,0,0,0,results/proto-power-supply-name-20261013-01
+long_common_prefix,318,74284,1370,22142,685,11071,117,results/proto-power-supply-name-20261013-01
+duplicate_names,6,200,16,28,8,14,6,results/proto-power-supply-name-20261013-01
+aliased_name,3,91,6,14,3,7,3,results/proto-power-supply-name-20261013-01
+null_unused_descriptor,3,91,6,14,3,7,3,results/proto-power-supply-name-20261013-01
+257_names,12,5974,1280,42,640,21,9,results/proto-power-supply-name-20261013-01

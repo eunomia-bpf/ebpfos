@@ -1,0 +1,5 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,__power_supply_is_supplied_by.bb.4 -> __power_supply_is_supplied_by.bb.5,__power_supply_is_supplied_by.bb.5,3968,126,next signed index %28 and sign-extended %29; from array %10/query %22/count %26,PHIs %31/%32 take next index; load next from candidate,0,results/proto-power-supply-name-20261013-01
+2,strcmp.bb.3.i3 -> strcmp.bb.1.i1,strcmp.bb.1.i1,23152,134,advanced query/candidate %49/%48; original query %22; from index and bound,PHIs %37/%38 take advanced cursors; read query then candidate,0,results/proto-power-supply-name-20261013-01
+3,__power_supply_is_supplied_by.bb.8 -> __power_supply_is_supplied_by.bb.9,__power_supply_is_supplied_by.bb.9,1984,63,next signed index %64 and sign-extended %65; to array %15/query %58/count %62,PHIs %67/%68 take next index; load next to candidate,0,results/proto-power-supply-name-20261013-01
+4,strcmp.bb.3.i -> strcmp.bb.1.i,strcmp.bb.1.i,11576,67,advanced candidate/query %85/%84; original query %58; to index and bound,PHIs %73/%74 take advanced cursors; read candidate then query,0,results/proto-power-supply-name-20261013-01
