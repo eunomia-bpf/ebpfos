@@ -1,0 +1,34 @@
+scope,function,argument,metric,value,evidence
+WK saved BusyBox blocker,__anon_vma_interval_tree_augment_rotate,,memory_bounds: access beyond BTF type bounds,846,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,__ebpfos_callback_151,,pointer_provenance: # invalid mem access 'mem_or_null',846,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,__ebpfos_callback_152,,pointer_provenance: # invalid mem access 'scalar',845,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,pcpu_block_refresh_hint,,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",846,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,pcpu_chunk_relocate,,pointer_provenance: # invalid mem access '<symbol>',846,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,xattr_resolve_name,,codegen: unsupported argument ABI,846,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,__bitmap_clear,,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",845,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,__default_send_IPI_dest_field,,pointer_provenance: # invalid mem access 'scalar',845,input/wk-busybox-next-layer-20261013.csv
+WK saved BusyBox blocker,__put_unused_fd,,pointer_provenance: # invalid mem access 'mem_or_null',845,input/wk-busybox-next-layer-20261013.csv
+scoped delta,pcpu_block_refresh_hint,1,arg:nonnull added,1,group-candidate-arguments.csv
+scoped delta,pcpu_block_update_hint_alloc,,instructions changed,1,group-instructions.log
+scoped delta,pcpu_block_refresh_hint,,instructions changed,1,group-instructions.log
+check,,,assigned_blockers,9,summary.json
+check,,,supporting_bodies,5,summary.json
+check,,,normalized_arguments,1,summary.json
+check,,,allocator_calls_changed,2,summary.json
+check,,,functions_changed,2,summary.json
+check,,,new_nonnull_arguments,1,summary.json
+check,,,rule_controls,13,summary.json
+check,,,object_controls,20,summary.json
+check,,,candidate_pairs,2048,summary.json
+check,,,candidate_differences,0,summary.json
+check,,,candidate_distinct_results,1240,summary.json
+check,,,candidate_safe_globals,8,summary.json
+check,,,candidate_processed,531,summary.json
+check,,,baseline_reject_processed,56,summary.json
+check,,,short_reject_processed,10,summary.json
+baseline KVM,,,rejection,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",baseline-control-logs/stock-verifier.log
+negative KVM,,,rejection,invalid read from stack R1 off=0 size=24,short-logs/stock-verifier.log
+repeated typing,,,index transformations,0,group-repeat.log
+identity,,,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,differential-logs/comparison.json
+identity,,,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-logs/comparison.json
+identity,,,plugin_sha256,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b,differential-logs/comparison.json

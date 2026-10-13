@@ -4,6 +4,17 @@ An array view, LLVM’s inbounds flag, or a masked index does not establish the 
 
 ## What happened
 
+The [October 13 selected-record ABI/CSV](../../experiments/v-verifier/INDEXED-RECORD-ARGUMENTS-20261013.md)
+keeps the original index calculation at each closed private call, rather than
+assuming the record's size bounds an array index. The callee receives one
+source-sized record; the actual caller still proves that selected extent.
+A one-past 24-byte stack object rejects at ten instructions with
+`invalid read from stack R1 off=0 size=24`; the 2,048 valid native pairs match.
+Conditional accesses and earlier effects refuse to preserve entry/fault order.
+Prepared allocator IR uses `%struct.real_mode_header` for this 32-byte layout,
+while the source argument describes the allocator record. LLVM type spelling
+is not object identity; preserve the actual GEP layout and source descriptor.
+
 An earlier instance appears on 2026-09-03 in [149b0cfd](https://github.com/eunomia-bpf/ebpfos/commit/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90). C++ recognized a struct-element GEP indexed by an i64 AND with the inverted all-ones shift mask; the shift count came from a 32-bit load and the base from a pointer load. Both field addresses had to derive from the same parameter through constant GEPs, at distinct offsets. The element size came from LLVM's GEP source type. The record was named `same-object-power-of-two-masked-pointer-index`, but the recognizer recorded neither a valid shift-count range nor a relation between the count and the pointed-to allocation's capacity/lifetime. This is inspection of the complete matcher, not a new failing execution. [Whole C++ matcher](https://github.com/eunomia-bpf/ebpfos/blob/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90/tools/component-gen/ebpfos_pointer_provenance_pass.cpp).
 
 The Python consumer recovered the root-parameter and loaded-pointer lineage, matched a dominating surviving multiply by the recorded element size before pointer addition, then replaced that multiplication with an immediate zero. It required future native pointer-load and exact index restoration in metadata. Its authored fixture uses 24-byte elements and checks the zero substitution, wrong count width and an unmatched base-field offset; the constructed seven-instruction body contains no count load or source mask calculation. Thus those checks establish the chosen encoding and field match, not the real count-to-capacity relation. The inspected four-file patch names no dedicated KVM run or Linux completion comparison. [Whole consumer](https://github.com/eunomia-bpf/ebpfos/blob/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90/tools/component-gen/target_upstream_jit_request.py), [whole controls](https://github.com/eunomia-bpf/ebpfos/blob/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90/tests/target-upstream-jit-request/test_pointer_provenance.py).

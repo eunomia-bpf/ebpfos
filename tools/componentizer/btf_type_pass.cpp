@@ -14,6 +14,7 @@
 #include "idioms/indexed_global_scalar_reads.h"
 #include "idioms/loaded_word_reads.h"
 #include "idioms/writable_record_arguments.h"
+#include "idioms/indexed_object_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/container_argument_contracts.h"
 #include "idioms/optional_record_writers.h"
@@ -1256,6 +1257,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   bool objectModel=false;
   explicit TypeRecovery(bool objects=false) : objectModel(objects) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned indexedObjects=ebpfos::selectIndexedObjectArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
     // Callback encoding and source lowering may materialize an initializer.
@@ -1274,7 +1276,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=enums!=0 || containerArguments!=0;unsigned loopPointers=0;
+    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1552,6 +1554,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"container_argument_contracts",containerArguments},
+        {"indexed_object_arguments",indexedObjects},
         {"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
@@ -2149,6 +2152,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
 }
 struct CallTypes : PassInfoMixin<CallTypes> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    unsigned indexedObjects=ebpfos::selectIndexedObjectArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-call-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
@@ -2158,10 +2162,10 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     unsigned userAddresses=ebpfos::lowerUserAddressValues(module);
     unsigned unused=0,tagged=callParameters(module,types,unused);
     if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
-    outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused},
+    outs()<<json::Value(json::Object{{"call_parameters",tagged},{"indexed_object_arguments",indexedObjects},{"unused_pointer_operands",unused},
         {"same_object_pointer_differences",differences},{"fixed_memory_equalities",equalities},
         {"pointer_exchanges",exchanges},{"user_address_copies",userAddresses}})<<'\n';
-    return tagged || unused || differences || equalities || exchanges || userAddresses ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return indexedObjects || tagged || unused || differences || equalities || exchanges || userAddresses ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 

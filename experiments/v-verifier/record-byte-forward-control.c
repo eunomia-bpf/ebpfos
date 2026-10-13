@@ -13,7 +13,8 @@ __attribute__((noinline)) void store_bytes(void *destination,word a,word b) {
 __attribute__((noinline)) void forward_bytes(struct bytes *p,word a,word b) {
  store_bytes(p,a,b);
 }
-__attribute__((noinline)) void store_marker(struct bytes *bytes,word value) {
+static __attribute__((noinline)) void store_marker(struct bytes *array,word index,word value) {
+ struct bytes *bytes=&array[index];
  bytes->marker=(const void *)((value&255)+1);
 }
 __attribute__((noinline)) word fold_bytes(const struct bytes *bytes) {
@@ -22,15 +23,15 @@ __attribute__((noinline)) word fold_bytes(const struct bytes *bytes) {
  return result ^ (word)bytes->marker;
 }
 __attribute__((noinline)) word observe_bytes(word a,word b) {
- struct bytes bytes;
- store_marker(&bytes,a);
- forward_bytes(&bytes,a,b);
+ struct bytes bytes[2];
+ store_marker(bytes,0,a); store_marker(bytes,1,b);
+ forward_bytes(&bytes[0],a,b); forward_bytes(&bytes[1],b,a);
  struct list_head first,second;
  first.next=&second; first.prev=&second;
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
- return fold_bytes(&bytes)^links^(output*129);
+ return fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
 }
 char control_license[] __attribute__((section("license")))="GPL";
 struct request { word argument[5], result; };

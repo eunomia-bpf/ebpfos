@@ -4,6 +4,7 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Selected record arguments](INDEXED-RECORD-ARGUMENTS-20261013.md) | Pending WK; allocator helper and caller change in the nine-function BusyBox group | 2,048 separate-native pairs, zero differences; baseline and short caller reject |
 | [Read-only object arguments](READ-ONLY-OBJECT-ARGUMENTS-20261013.md) | Pending WK; eight checked argument views change in the 141 scalar-failure cluster | 2,048 separate-native pairs, zero differences; twenty contract controls pass |
 | [Required output memory](REQUIRED-MEMORY-STORES-20261013.md) | Pending WK; 33 additional contracts across 31 failures, including 20 beyond the read rule | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Required memory objects](REQUIRED-MEMORY-20261013.md) | Pending WK; 280 checked arguments change in 268 of the 359 `mem_or_null` failures | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
