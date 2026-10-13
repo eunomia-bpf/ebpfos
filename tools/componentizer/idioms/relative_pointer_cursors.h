@@ -3,10 +3,83 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/Utils/Local.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos::returning_steps {
+// A join between source loops may choose different offsets from the same
+// original pointer. Preserve that choice with an integer PHI. Loads, calls,
+// different roots, address-space changes and cyclic pointer joins are refused;
+// in particular this never reloads a captured source field on re-entry.
+inline llvm::Value *normalizeRelativeJoin(llvm::Value *value,
+    const llvm::DataLayout &layout) {
+  using namespace llvm;
+  struct Join {
+    const DataLayout &layout;
+    DenseMap<Value *, Value *> roots, offsets;
+    SmallPtrSet<Value *, 16> active;
+    SmallVector<PHINode *, 8> joins;
+    explicit Join(const DataLayout &data) : layout(data) {}
+    Value *root(Value *v) {
+      if (roots.count(v)) return roots.lookup(v);
+      if (!active.insert(v).second) return nullptr;
+      Value *result = nullptr;
+      if (isa<Argument>(v) || isa<Constant>(v) || isa<IntToPtrInst>(v)) result = v;
+      else if (auto *gep = dyn_cast<GetElementPtrInst>(v))
+        result = root(gep->getPointerOperand());
+      else if (auto *cast = dyn_cast<BitCastInst>(v))
+        result = root(cast->getOperand(0));
+      else if (auto *phi = dyn_cast<PHINode>(v)) {
+        for (Value *incoming : phi->incoming_values()) {
+          Value *candidate = root(incoming);
+          if (!candidate || (result && candidate != result)) { result = nullptr; break; }
+          result = candidate;
+        }
+      }
+      active.erase(v);
+      if (result && result->getType() != v->getType()) result = nullptr;
+      roots[v] = result;
+      return result;
+    }
+    Value *offset(Value *v, IntegerType *word) {
+      if (offsets.count(v)) return offsets.lookup(v);
+      Value *result = nullptr;
+      if (roots.lookup(v) == v) result = ConstantInt::get(word, 0);
+      else if (auto *gep = dyn_cast<GetElementPtrInst>(v)) {
+        Value *base = offset(gep->getPointerOperand(), word);
+        IRBuilder<> builder(gep);
+        result = builder.CreateAdd(base, emitGEPOffset(&builder, layout, gep, true), "join.offset");
+      } else if (auto *cast = dyn_cast<BitCastInst>(v))
+        result = offset(cast->getOperand(0), word);
+      else {
+        auto *phi = llvm::cast<PHINode>(v);
+        auto *joined = PHINode::Create(word, phi->getNumIncomingValues(), "join.offset", phi);
+        for (unsigned i = 0; i < phi->getNumIncomingValues(); ++i)
+          joined->addIncoming(offset(phi->getIncomingValue(i), word), phi->getIncomingBlock(i));
+        result = joined;
+        joins.push_back(phi);
+      }
+      offsets[v] = result;
+      return result;
+    }
+  } proof(layout);
+  Value *base = proof.root(value);
+  unsigned bits = layout.getIndexTypeSizeInBits(value->getType());
+  if (!base || !bits || bits > 64) return nullptr;
+  auto *word = IntegerType::get(value->getContext(), bits);
+  proof.offset(value, word);
+  Value *replacement = value;
+  for (PHINode *phi : proof.joins) {
+    IRBuilder<> builder(&*phi->getParent()->getFirstInsertionPt());
+    Value *address = builder.CreateGEP(builder.getInt8Ty(), base,
+        proof.offsets.lookup(phi), "join.address");
+    phi->replaceAllUsesWith(address);
+    if (phi == value) replacement = address;
+  }
+  for (PHINode *phi : proof.joins) phi->eraseFromParent();
+  return replacement;
+}
 // Rebuilding these operations adds no read, call or other source effect.
 // An existing inttoptr remains an existing cast; it grants no BPF pointer
 // authority to the integer value consumed by it.
@@ -53,7 +126,7 @@ inline unsigned normalizeRelativeCursors(llvm::Function &function,
         BasicBlock *block = phi->getIncomingBlock(i);
         Value *incoming = phi->getIncomingValue(i);
         if (!loop->contains(block)) {
-          if (base || !relativeAddress(incoming, nullptr, true)) { valid = false; break; }
+          if (base) { valid = false; break; }
           base = incoming; outside = block; continue;
         }
         if (incoming == phi) {
@@ -68,6 +141,10 @@ inline unsigned normalizeRelativeCursors(llvm::Function &function,
         edges.push_back({block, gep, stride});
       }
       if (!valid || !base || edges.empty()) continue;
+      if (!relativeAddress(base, nullptr, true)) {
+        base = normalizeRelativeJoin(base, layout);
+        if (!base || !relativeAddress(base, nullptr, true)) continue;
+      }
       // Permit rematerializing existing integer casts only where this proved
       // cursor needs them. Unrelated loops retain their previous lowering.
       SmallVector<Value *, 8> bases{base};

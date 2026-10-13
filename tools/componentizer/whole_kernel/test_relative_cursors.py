@@ -27,6 +27,12 @@ __attribute__((noinline)) uint64_t variable(const uint64_t *p,uint64_t n) {
  ++effects;if(!p)return 25;uint64_t sum=++capture;
  while(n--){sum=sum*33+*p;p+=n%3;++effects;}return sum;
 }
+__attribute__((noinline)) uint64_t joined(const uint64_t *p,uint64_t n,uint64_t m) {
+ uint64_t sum=++capture;const uint64_t *cursor=p;
+ while(n--){sum=sum*33+*cursor++;++effects;}
+ sum+=7;++effects;
+ while(m--){sum=sum*33+*cursor++;++effects;}return sum;
+}
 '''
 DUPLICATE=r'''
 define i64 @duplicate_edges(ptr %p,i64 %n) {
@@ -50,6 +56,33 @@ exit:
  %result=phi i64 [ %sum,%loop ],[ %updated,%latch ]
  ret i64 %result
 }
+define i64 @different_roots(ptr %p,ptr %q,i64 %n) {
+entry:
+ %bit=and i64 %n,1
+ %choose=icmp eq i64 %bit,0
+ br i1 %choose,label %a,label %b
+a:
+ br label %start
+b:
+ br label %start
+start:
+ %base=phi ptr [ %p,%a ],[ %q,%b ]
+ br label %loop
+loop:
+ %cursor=phi ptr [ %base,%start ],[ %next,%latch ]
+ %i=phi i64 [ 0,%start ],[ %inc,%latch ]
+ %sum=phi i64 [ 0,%start ],[ %updated,%latch ]
+ %done=icmp uge i64 %i,%n
+ br i1 %done,label %exit,label %latch
+latch:
+ %value=load i64,ptr %cursor,align 8
+ %updated=add i64 %sum,%value
+ %next=getelementptr i64,ptr %cursor,i64 1
+ %inc=add i64 %i,1
+ br label %loop
+exit:
+ ret i64 %sum
+}
 '''
 CONTROL=r'''
 #include <stdint.h>
@@ -64,6 +97,10 @@ extern uint64_t j(const uint64_t*,const uint64_t*,uint64_t,void*) __asm__("paire
 extern uint64_t c(const uint64_t**,uint64_t,void*) __asm__("captured.step");
 extern uint64_t v(const uint64_t*,uint64_t,void*) __asm__("variable.group");
 extern uint64_t duplicate_edges(const uint64_t*,uint64_t);
+extern uint64_t joined(const uint64_t*,uint64_t,uint64_t);
+extern uint64_t jn(const uint64_t*,uint64_t,uint64_t,void*) __asm__("joined.group");
+extern uint64_t different_roots(const uint64_t*,const uint64_t*,uint64_t);
+extern uint64_t dr(const uint64_t*,const uint64_t*,uint64_t,void*) __asm__("different_roots.group");
 extern uint64_t d(const uint64_t*,uint64_t,void*) __asm__("duplicate_edges.group");
 int main(void){
  uint64_t data[512],other[512],record[256];unsigned completed=0,pending=0;
@@ -86,8 +123,17 @@ int main(void){
   uint64_t expected=duplicate_edges(data,n);memset(record,0,sizeof(record));unsigned status=0,calls=0;
   while(!status && ++calls<1000)status=d(data,n,record);
   if(status!=1 || record[1]!=expected)return 7;
+  expected=different_roots(data,other,n);memset(record,0,sizeof(record));status=0;calls=0;
+  while(!status && ++calls<1000)status=dr(data,other,n,record);
+  if(status!=1 || record[1]!=expected)return 9;
  }
- printf("completed=%u pending=%u captured_field_reads=1 duplicate_edge_cases=200 errors=0\n",completed,pending);return 0;
+ for(unsigned n=0;n<100;++n)for(unsigned m=0;m<8;++m){
+  effects=7;capture=11;uint64_t expected=joined(data,n,m),ee=effects,ec=capture;
+  effects=7;capture=11;memset(record,0,sizeof(record));unsigned status=0,calls=0;
+  while(!status && ++calls<1000)status=jn(data,n,m,record);
+  if(status!=1 || record[1]!=expected || effects!=ee || capture!=ec)return 8;
+ }
+ printf("completed=%u pending=%u captured_field_reads=1 duplicate_edge_cases=200 joined_cases=800 distinct_root_cases=200 errors=0\n",completed,pending);return 0;
 }
 '''
 def main():
@@ -97,12 +143,12 @@ def main():
     run(['clang-18','-O1','-g','-emit-llvm','-c',out/'source.c','-o',out/'source.bc'])
     (out/'duplicate.ll').write_text(DUPLICATE);run(['llvm-as-18',out/'duplicate.ll','-o',out/'duplicate.bc'])
     run(['llvm-link-18',out/'source.bc',out/'duplicate.bc','-o',out/'joined.bc']);current=out/'joined.bc'
-    for name,count in [('forward',1),('reverse',1),('paired',2),('captured',0),('variable',0),('duplicate_edges',1)]:
+    for name,count in [('forward',1),('reverse',1),('paired',2),('captured',0),('variable',0),('duplicate_edges',1),('joined',2),('different_roots',0)]:
         following=out/(name+'.bc');text=run([args.tool,'--input',current,'--function',name,'--quantum',16,'--out',following]).stdout
         assert 'relative_cursors,'+name+','+str(count) in text,text;print(text.strip());current=following
     ir=run(['llvm-dis-18',current,'-o','-']).stdout
     assert 'ptrtoint' not in ir
-    for name in ['captured','variable']:
+    for name in ['captured','variable','different_roots']:
         body=ir.split('@'+name+'.step(',1)[1].split('\n}',1)[0];assert 'store ptr' in body,name
     run(['llc-18','-filetype=obj',current,'-o',out/'source.o']);run(['clang-18','-O2','-no-pie',out/'control.c',out/'source.o','-o',out/'control'])
     print(run([out/'control']).stdout.strip())

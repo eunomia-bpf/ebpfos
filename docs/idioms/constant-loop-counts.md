@@ -30,8 +30,8 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
-`bounded_loop_callbacks.h` handles one natural loop when the compiler proves
-a maximum backedge count. It uses the unpredicated ScalarEvolution maximum,
+`bounded_loop_callbacks.h` handles a function's natural loops when the compiler proves
+a maximum backedge count for every loop. It uses the unpredicated ScalarEvolution maximum,
 or the unsigned recurrence `x -= min(x, C)` with constant positive C and a
 latch that continues exactly when the new x is nonzero. The latter never
 underflows: each continuing traversal subtracts C, and the last subtracts
@@ -39,7 +39,12 @@ the remaining x. For a w-bit x, at most `ceil((2^w-1)/C)` traversals suffice.
 An entered zero terminates in its first traversal too.
 
 The rule reuses the returning-step cut and runs it through synchronous stock
-`bpf_loop` callbacks. With maximum B backedges, B+1 callbacks suffice to reach
+`bpf_loop` callbacks. For a loop with maximum B backedges per entry, its
+containing loop permits at most B+1 entries of each child. In preorder, multiply
+each B by its containing entry counts and sum the products. Top-level loops
+have one entry; a path through the acyclic graph left after cutting the
+backedges cannot revisit their headers. With this aggregate maximum B,
+B+1 callbacks suffice to reach
 the original return. Each cut saves the original progress; early source exits
 stop the helper. The wrapper retains the ordinary function signature and
 returns the saved source result. Source arguments are evaluated once and
@@ -53,15 +58,19 @@ Counts above one helper's 8,388,608-callback limit use up to three nested
 synchronous callback levels. Each outer callback invokes at most 8,388,608
 inner callbacks, then stops when the saved source phase is complete. Ceiling
 division chooses enough groups to cover B+1; a source return stops all levels
-before rounding adds any traversal. This covers representable 64-bit visit
-counts without increasing a helper limit or truncating an operation.
+before rounding adds any traversal. The compiler uses checked 128-bit
+arithmetic for products, sums and ceiling division; the generated counters
+remain ordinary helper counts. Three levels cover at most 2^69 visits,
+including aggregates larger than 64 bits, without increasing a helper limit
+or truncating an operation.
 
 Selection currently requires at least 8,192 maximum backedges, a representable
-64-bit B+1, no source stack allocation, void or integer returns,
+three-level B+1, no source stack allocation, void or integer returns,
 integer or pointer arguments, and a record of at most 256 bytes. These are compiler selection
 limits: unsupported functions retain their original bodies. The helper count
 must cover the proved source maximum; it never supplies an early source exit.
-Nested or unproved loops cannot inherit this count. The refinement pipeline
+Every nested loop needs its own proof. Overflow or any unproved loop refuses
+the entire function. The refinement pipeline
 invokes `ebpfos-bounded-loop-callbacks` before type preparation.
 
 The callback is internal, has a static BTF description and retains both named
@@ -207,6 +216,17 @@ argument qualifiers and context must still be checked. Private layout
 changes require fresh invocation records and the existing whole-call epoch
 rules. The [relative cursor compiler and separate-native control](../../experiments/u-imports/relative-cursors-20261013.md)
 record both reduced and increased storage costs; original entries stay intact.
+
+Between source loops, an acyclic pointer PHI whose incoming addresses all
+share the exact same original root may retain its choice as an integer offset
+PHI. GEP offsets follow the source data layout and incoming edges; rebuilding
+the address adds no memory read or source effect. Cyclic joins, different
+roots (including a NULL alternative), address-space changes, loads and calls
+refuse this normalization. A captured field is never reread. No pointer is
+cast to an integer and no scalar receives pointer authority.
+[Multiple-loop counts, the pointer-join counterexample and separate-native
+execution](../../experiments/u-imports/multiple-loop-callbacks-20261013.md)
+record the generic extension and its remaining original-function limits.
 
 Entering a header directly can bypass an existing dominating argument NULL
 check. Before mutation the compiler captures those exact branch facts; only

@@ -9,38 +9,39 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include <optional>
 
 namespace ebpfos {
 // A synchronous helper invocation completes the ordinary source call. The
 // count is a proved source bound, never a compiler allowance for partial work.
 struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
-  static uint64_t chunkedCountdown(llvm::Loop &loop) {
+  static std::optional<uint64_t> chunkedCountdown(llvm::Loop &loop) {
     using namespace llvm;
     auto *latch = loop.getLoopLatch();
-    if (!latch) return 0;
+    if (!latch) return std::nullopt;
     auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
-    if (!branch || !branch->isConditional()) return 0;
+    if (!branch || !branch->isConditional()) return std::nullopt;
     unsigned continuing = branch->getSuccessor(0) == loop.getHeader() ? 0 : 1;
     if (branch->getSuccessor(continuing) != loop.getHeader() ||
-        loop.contains(branch->getSuccessor(1 - continuing))) return 0;
+        loop.contains(branch->getSuccessor(1 - continuing))) return std::nullopt;
     auto *test = dyn_cast<ICmpInst>(branch->getCondition());
     if (!test || (continuing == 0 ? test->getPredicate() != ICmpInst::ICMP_NE :
-                                  test->getPredicate() != ICmpInst::ICMP_EQ)) return 0;
+                                  test->getPredicate() != ICmpInst::ICMP_EQ)) return std::nullopt;
     auto *zero = dyn_cast<ConstantInt>(test->getOperand(1));
     auto *subtract = dyn_cast<BinaryOperator>(test->getOperand(0));
     if (!zero || !zero->isZero() || !subtract || subtract->getOpcode() != Instruction::Sub)
-      return 0;
+      return std::nullopt;
     auto *remaining = dyn_cast<PHINode>(subtract->getOperand(0));
     auto *chunk = dyn_cast<IntrinsicInst>(subtract->getOperand(1));
     if (!remaining || remaining->getParent() != loop.getHeader() ||
         remaining->getNumIncomingValues() != 2 ||
         remaining->getIncomingValueForBlock(latch) != subtract ||
-        !chunk || chunk->getIntrinsicID() != Intrinsic::umin) return 0;
+        !chunk || chunk->getIntrinsicID() != Intrinsic::umin) return std::nullopt;
     ConstantInt *size = nullptr;
     if (chunk->getArgOperand(0) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(1));
     else if (chunk->getArgOperand(1) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(0));
     unsigned bits = remaining->getType()->getIntegerBitWidth();
-    if (!size || size->isZero() || bits > 64) return 0;
+    if (!size || size->isZero() || bits > 64) return std::nullopt;
     // x - min(x,C) never underflows. Every continuing traversal subtracts C;
     // the final traversal subtracts the remaining x. This also terminates an
     // entered zero in one traversal. ceil((2^w-1)/C) traversals suffice.
@@ -49,7 +50,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     return largest / divisor + (largest % divisor != 0) - 1;
   }
 
-  static bool lower(llvm::Function &source, uint64_t backedges) {
+  static bool lower(llvm::Function &source, const llvm::APInt &backedges) {
     using namespace llvm;
     auto &context = source.getContext();
     Module &module = *source.getParent();
@@ -99,7 +100,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // Leave room for the wrapper and caller's stack. This is a selection
     // heuristic; the stock verifier still checks the actual combined stack.
     unsigned slots = plan.slots + source.arg_size();
-    if (!plan || plan.loops != 1 || slots > 32) { step->eraseFromParent(); return false; }
+    if (!plan || slots > 32) { step->eraseFromParent(); return false; }
     auto *callback = Function::Create(FunctionType::get(Type::getInt64Ty(context),
         {Type::getInt32Ty(context), PointerType::getUnqual(context)}, false),
         GlobalValue::InternalLinkage, source.getName() + ".bounded.callback", module);
@@ -155,8 +156,8 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
         {body.getInt32Ty(), body.getPtrTy(), body.getPtrTy(), body.getInt64Ty()}, false);
     Value *helper = ConstantExpr::getIntToPtr(body.getInt64(181), body.getPtrTy());
     SmallVector<Function *, 3> callbacks{callback};
-    uint64_t count = backedges + 1;
-    while (count > helperLimit) {
+    APInt count = backedges + 1;
+    while (count.ugt(helperLimit)) {
       auto *outer = Function::Create(callback->getFunctionType(),
           GlobalValue::InternalLinkage, source.getName() + ".bounded.group" +
           Twine(callbacks.size()), module);
@@ -167,7 +168,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       group.CreateRet(group.CreateZExt(group.CreateICmpEQ(phase,
           group.getInt64(plan.loops + 1)), group.getInt64Ty()));
       callbacks.push_back(outer);
-      count = count / helperLimit + (count % helperLimit != 0);
+      count = count.udiv(helperLimit) + (count.urem(helperLimit) != 0);
     }
     for (Function *fn : callbacks) if (wk::btfFunctionName(fn->getName()).size() >= 128) {
       for (Function *generated : callbacks) generated->dropAllReferences();
@@ -215,9 +216,9 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       entry.CreateStore(entry.getInt64(0), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, i));
     for (unsigned i = 0; i < source.arg_size(); ++i)
       entry.CreateStore(source.getArg(i), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, plan.slots + i));
-    // One callback per cut, plus one to reach the original return. There is
-    // exactly one natural loop, whose maximum backedge count was proved.
-    entry.CreateCall(helperType, helper, {entry.getInt32(count), callbacks.back(), storage, entry.getInt64(0)});
+    // One callback per traversed cut, plus one for the original return. Wide
+    // compiler arithmetic retains full-width and aggregate source counts.
+    entry.CreateCall(helperType, helper, {entry.getInt32(count.getZExtValue()), callbacks.back(), storage, entry.getInt64(0)});
     if (source.getReturnType()->isVoidTy()) entry.CreateRetVoid();
     else entry.CreateRet(entry.CreateTruncOrBitCast(entry.CreateLoad(entry.getInt64Ty(),
         entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, 1)), source.getReturnType()));
@@ -253,19 +254,40 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto &functions = analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
-    SmallVector<std::pair<Function *, uint64_t>, 16> plans;
+    SmallVector<std::pair<Function *, APInt>, 16> plans;
     for (Function &function : module) {
       if (function.isDeclaration()) continue;
       auto &loops = functions.getResult<LoopAnalysis>(function);
       auto all = loops.getLoopsInPreorder();
-      if (all.size() != 1) continue;
+      if (all.empty()) continue;
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
-      auto *count = dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
-      uint64_t maximum = count && count->getAPInt().getActiveBits() <= 64 ?
-          count->getAPInt().getZExtValue() : chunkedCountdown(*all.front());
-      // B+1 must be representable. Unknown bounds, including an unproved
-      // wrapping source index, never acquire a compiler work cap.
-      if (maximum < 8192 || maximum == UINT64_MAX) continue;
+      DenseMap<Loop *, APInt> entries;
+      APInt maximum(128, 0);
+      bool proved = true;
+      // Preorder visits containing loops first. Each loop enters at most once
+      // per containing traversal. Its own maximum B is per entry. Sum each
+      // B times the containing entry counts: every cut consumes one callback.
+      for (Loop *loop : all) {
+        auto *count = dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
+        std::optional<uint64_t> bound;
+        if (count && count->getAPInt().getActiveBits() <= 64)
+          bound = count->getAPInt().getZExtValue();
+        else bound = chunkedCountdown(*loop);
+        if (!bound) { proved = false; break; }
+        APInt activations(128, 1);
+        if (Loop *parent = loop->getParentLoop()) activations = entries.lookup(parent);
+        bool overflow = false;
+        APInt cuts = activations.umul_ov(APInt(128, *bound), overflow);
+        if (overflow) { proved = false; break; }
+        maximum = maximum.uadd_ov(cuts, overflow);
+        if (overflow) { proved = false; break; }
+        entries[loop] = activations.umul_ov(APInt(128, *bound) + 1, overflow);
+        if (overflow) { proved = false; break; }
+      }
+      // Retain three helper levels and the existing call-depth policy. This
+      // selects functions; it never caps an operation's source work.
+      APInt helperCapacity = APInt(128, 1).shl(69);
+      if (!proved || maximum.ult(8192) || maximum.uge(helperCapacity)) continue;
       plans.emplace_back(&function, maximum);
     }
     bool changed = false;

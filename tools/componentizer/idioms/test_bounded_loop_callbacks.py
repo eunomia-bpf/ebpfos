@@ -66,6 +66,15 @@ __attribute__((noinline)) word subtraction(volatile word *p,unsigned n,unsigned 
 __attribute__((noinline)) word signed_min(volatile word *p,int n) {
  while(n){int d=n<1000?n:1000;*p+=d;n-=d;}return *p;
 }
+__attribute__((noinline)) word oversized(volatile word *p) {
+ for(unsigned i=0;i<10000;++i)for(unsigned j=0;j<innerbound;++j)
+  for(unsigned k=0;k<innerbound;++k)*p+=i+j+k;
+ return *p;
+}
+__attribute__((noinline)) word unknown_nested(volatile word *p) {
+ for(unsigned i=0;i<10000;++i)while(*p)observe((void*)p);
+ return *p;
+}
 '''
 
 
@@ -111,11 +120,43 @@ def main():
     run(['llvm-dis-18',args.out/'refusals.bc','-o',args.out/'refusals-before.ll'])
     result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
         '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'refusals.bc','-o',args.out/'refusals-after.ll'])
-    assert 'bounded_loop_callback' not in result.stderr
+    assert 'bounded_loop_callback nested backedges=42949672949999 callbacks=42949672950000' in result.stderr
     before=(args.out/'refusals-before.ll').read_text();after=(args.out/'refusals-after.ll').read_text()
-    bodies=lambda t:re.findall(r'^define .*?^}',t,re.M|re.S)
+    bodies=lambda t:[re.sub(r'[!#]\d+', 'ID', b) for b in re.findall(r'^define .*?^}',t,re.M|re.S)
+                     if '@nested(' not in b and 'bounded.' not in b]
     assert bodies(before)==bodies(after)
-    print('refusals=7 unchanged_source_bodies=7 errors=0')
+    assert len(bodies(before))==8
+    print('refusals=8 unchanged_source_bodies=8 proved_nested_loop=1 errors=0')
+    run(['llvm-extract-18','--func=nested',args.out/'refusals.bc','-o',args.out/'nested-before.bc'])
+    run(['clang-18','-O2','-c',args.out/'nested-before.bc','-o',args.out/'nested-before.o'])
+    run(['llvm-objcopy-18','--redefine-sym','nested=nested_before',args.out/'nested-before.o'])
+    text=after.replace('inttoptr (i64 181 to ptr)','@host_bpf_loop')
+    text+='\ndeclare i64 @host_bpf_loop(i32,ptr,ptr,i64)\n'
+    (args.out/'nested-host.ll').write_text(text)
+    run(['clang-18','-O2','-c',args.out/'nested-host.ll','-o',args.out/'nested-host.o'])
+    (args.out/'nested-control.c').write_text(r'''
+#include <stdint.h>
+#include <stdio.h>
+volatile unsigned innerbound;
+extern uint64_t nested(volatile uint64_t *),nested_before(volatile uint64_t *);
+void observe(void *p){(void)p;}
+uint64_t host_bpf_loop(unsigned n,uint64_t (*cb)(unsigned,void*),void *ctx,uint64_t flags){
+ if(flags || n>8388608)return -7;
+ for(unsigned i=0;i<n;++i)if(cb(i,ctx))return i+1;
+ return n;
+}
+int main(void){
+ const unsigned bounds[]={0,1,2,7};
+ for(unsigned i=0;i<4;++i){
+  innerbound=bounds[i];volatile uint64_t a=~0ULL-i,b=a;
+  uint64_t x=nested_before(&a),y=nested(&b);if(x!=y || a!=b)return 3;
+ }
+ puts("nested_complete_calls=4 effects_match=4 errors=0");return 0;
+}
+''')
+    run(['clang-18','-O2',args.out/'nested-control.c',args.out/'nested-before.o',
+         args.out/'nested-host.o','-o',args.out/'nested-control'])
+    run([args.out/'nested-control'])
     result=run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
         root/'tests/typed-kernel-memory/nested_loop_source.c','-o',args.out/'nested.bc'])
     result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),

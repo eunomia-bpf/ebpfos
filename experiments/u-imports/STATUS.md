@@ -8,7 +8,17 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [constant-bound callers/CSV](finite-loop-calls-20261013.md).
+Current compiler step: [multiple proved loops/CSV](multiple-loop-callbacks-20261013.md).
+Original memcmp now admits at375 processed, with its source and real globals
+checked; all2048 complete calls match separate native Linux. Checked compiler
+counts cover every proved source loop; same-root pointer joins retain scalar
+offsets. The initial pointer-state failure is retained and repaired. One final
+nine-function group retains last-bit at505 and five requested rejections;
+all six requested objects/tables are unchanged. Bitmap intersection admits
+with the earlier rule, with no new-rule delta. One isolated original gain;
+annotations+0/total1, containing WK/BusyBox measurement pending.
+
+Previous compiler step: [constant-bound callers/CSV](finite-loop-calls-20261013.md).
 Actual integer constants expose finite source loops through ordinary inlining;
 small proved loops unroll, with wrapping shift guards preserved exactly.
 Twenty canonical call sites are source opportunities, not measured gains.
