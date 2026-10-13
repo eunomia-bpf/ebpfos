@@ -1,0 +1,20 @@
+scope,metric,value,evidence
+image,kernel_commit,6cb6b4ac3c631f613bf3e46f4c6cd0a0d06f3edb,identity.json.gz
+image,image_sha256,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7,identity.json.gz
+image,btf_sha256,30431b234a38fc880894e78d3b3cba1ccc9cac891f69c10319054ab7ecdbc596,identity.json.gz
+image,canonical_config_differences,0,identity.json.gz
+image,pahole_version,1.31,identity.json.gz
+image,native_FUNC_prototypes,20,identity.json.gz
+image,native_execution_coverage,not remeasured,identity.json.gz
+kvm,paired_cases,2048,differential/comparison.json.gz
+kvm,differences,0,differential/comparison.json.gz
+kvm,distinct_results,1648,differential/comparison.json.gz
+kvm,native_equal_one,2048,differential/native-kvm.log.gz
+kvm,bpf_equal_one,2048,differential/bpf-kvm.log.gz
+kvm_rejection,wrong-offset,arg#0 requires BTF object offset 8,wrong-offset/stock-verifier.log.gz
+kvm_rejection,wrong-parent,R1 is of type task_struct but vm_area_struct is expected,wrong-parent/stock-verifier.log.gz
+kvm,processed_instructions,37,differential/stock-verifier.log.gz
+kvm,instruction_limit,1000000,differential/stock-verifier.log.gz
+WK,original_new_admissions,pending,no containing full run
+source,xattr_resolve_name,linked_codegen: bad_inode_rename2 stack arguments; callback own body admitted,wk-20261012T163930Z/per-function.jsonl.gz
+source,d_flags_for_inode,0 writer contracts; 0 read-chain loads; no new rule,build-and-source.tar.gz:dflags-types.log

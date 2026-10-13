@@ -1,0 +1,7 @@
+{
+  "kernel_build": "/workspaces/repository/.build/v-container-kernel-check-20261012",
+  "native_set": "/workspaces/repository/.build/v-container-kernel-check-20261012/native-set-6cb6b4ac3.def",
+  "libbpf_archive": "/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+  "image_sha256": "6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7",
+  "btf_sha256": "30431b234a38fc880894e78d3b3cba1ccc9cac891f69c10319054ab7ecdbc596"
+}

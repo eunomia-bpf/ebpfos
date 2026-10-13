@@ -308,6 +308,8 @@ restored bindings before KVM. Raw failed recipe/config and compiler logs are
 in `results/u-percpu-arithmetic-20261011/`; none of those host refusals is a
 verifier result. The successful candidate identity is separately extracted.
 
+The [merged container image/CSV](../../experiments/v-verifier/CONTAINER-IMAGE-20261012.md) repeats the pahole-version mismatch: the reused LLVM build initially has `CONFIG_PAHOLE_VERSION=125`, so it cannot satisfy WK's canonical configuration check. Rebuilding with the existing pahole 1.31 binary gives zero configuration differences. The settled committed source includes the offset rule and twenty native FUNC prototypes; 2,048 fresh separate-native pairs match and invalid offset/type callers reject. Earlier build diagnostics are retained separately; this supplies no original callback admission or native-import execution coverage.
+
 A reused map-loader binary also carried a C authority helper built before
 the existing final-name decoder: its object lacks `__wk_btf_`, whereas the
 source and current helper contain it. It dropped both accounting globals'
