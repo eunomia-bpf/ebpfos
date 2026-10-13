@@ -76,6 +76,15 @@ class AdmissionLosses(unittest.TestCase):
         self.assertEqual(line(data), '')
         self.assertEqual(csv_parts(data, 'wk-control'), {})
 
+    def test_missing_dependency_does_not_assign_the_callers_verifier_lane(self):
+        row = self.row('blocked', dependency_status='dependency not compiled')
+        before = dict(admitted={'blocked'}, closure_complete={'blocked'})
+        loss = measure([row], before, 'results/prior')['functions'][0]
+        self.assertEqual(loss['cause'], 'dependency not compiled')
+        self.assertEqual(loss['owner'], 'P/U/V/SC (callees)')
+        self.assertEqual(loss['own_body_verdict'], 'not_checked')
+        self.assertEqual(loss['responsible_commit'], '')
+
     def test_lost_compilation_keeps_compiler_cause_and_own_body_state(self):
         before=dict(admitted={'old_success'}, closure_complete={'old_success'})
         row=dict(function='old_success', compiled=False, admitted=False,

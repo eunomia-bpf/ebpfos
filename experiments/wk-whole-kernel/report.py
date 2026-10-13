@@ -189,6 +189,7 @@ def cause(row):
 def owner(cause, candidates):
     if cause.startswith('blocked_subprogram: '): return owner(cause.split(': ',1)[1],candidates)
     category = cause.split(':',1)[0]
+    if category == 'dependency not compiled': return 'P/U/V/SC (callees)'
     if category == 'assembly_decode': return 'P'
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'

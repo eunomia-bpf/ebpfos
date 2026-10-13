@@ -197,6 +197,14 @@ Crossed sets support exploratory breakdowns but explode category count and obscu
 
 Compare the count of a normalized error with its split rows. If one cause dominates only after summing many idiom combinations, fix the report first.
 
+The [October 13 loss-routing readback/CSV](../history/wk-runs/wk-20261013T140427Z-loss-routing.md)
+finds that `dependency not compiled` fell through the owner formatter to V,
+misrouting 18 losses whose callers had no own-body verdict. Route this cause
+to the callee lanes, retaining a concrete observed extern and its compiler
+failure separately when available. Nineteen reporting controls pass; all
+36 own-body and 23 closure loss flags stay unchanged. This corrects triage,
+not admission or causal commit attribution.
+
 ## Related lessons
 
 [zero gain probes](zero-gain-probes.md), [idiom census before patches](idiom-census-before-patches.md), [barrier dependency closure](barrier-dependency-closure.md).

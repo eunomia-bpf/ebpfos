@@ -1,0 +1,55 @@
+function,own_body_lost,closure_lost,busybox_path,compiled,own_body_verdict,cause,owner,diagnostic,responsible_commit,attribution,published_triage_owner,observed_extern,extern_compiler_cause,extern_compiler_lane,repair_commit
+__add_preferred_console,True,False,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=1 off=0 size=8",,cause-based triage; causal commit not isolated,V,,,,
+__hrtimer_cb_get_time,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+__ndelay,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+__udelay,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+__uuid_parse,True,True,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=1 off=0 size=256",,cause-based triage; causal commit not isolated,V,,,,
+acpi_backlight,True,False,False,True,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,Possibly NULL pointer passed to trusted arg0,,cause-based triage; causal commit not isolated,V,,,,
+acpi_os_stall,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+apic_mem_wait_icr_idle_timeout,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern '__const_udelay' [15] section: -2,,cause-based triage; causal commit not isolated,V,__const_udelay,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,
+array_map_meta_equal,True,False,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=0 off=0 size=320",,cause-based triage; causal commit not isolated,V,,,,
+atime_needs_update,True,False,True,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern 'current_time' [111] section: -2,,cause-based triage; causal commit not isolated,V,current_time,,,
+copy_uabi_from_kernel_to_xstate,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32030 is not registered as a KOperation,,cause-based triage; causal commit not isolated,U,,,,
+current_time,True,False,True,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+default_send_IPI_all,True,False,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern '__default_send_IPI_shortcut' [6] section: -2,,cause-based triage; causal commit not isolated,V,__default_send_IPI_shortcut,,,
+default_send_IPI_allbutself,True,False,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern '__default_send_IPI_shortcut' [6] section: -2,,cause-based triage; causal commit not isolated,V,__default_send_IPI_shortcut,,,
+default_send_IPI_self,True,False,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern '__default_send_IPI_shortcut' [6] section: -2,,cause-based triage; causal commit not isolated,V,__default_send_IPI_shortcut,,,
+extract_package,True,False,False,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",,cause-based triage; causal commit not isolated,V,,,,
+get_boottime_timespec,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+guid_parse,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,P/U/V/SC (callees),,,,
+i8042_wait_write,True,True,True,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern '__const_udelay' [22] section: -2,,cause-based triage; causal commit not isolated,V,__const_udelay,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,
+is_free_buddy_page,True,True,False,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first",,cause-based triage; causal commit not isolated,V,,,,
+kthread_probe_data,True,True,False,True,rejected,pointer_provenance: # invalid mem access '<symbol>',V,R8 invalid mem access 'ptr_or_null_',,cause-based triage; causal commit not isolated,V,,,,
+ktime_get_boottime,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+ktime_get_boottime_ns,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+ktime_get_clocktai_ns,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+ktime_get_real,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+ktime_get_real_ns,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,V,,,,
+parse_header,True,True,False,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,"R5 pointer arithmetic on mem_or_null prohibited, null-check it first",,cause-based triage; causal commit not isolated,V,,,,
+pci_biosrom_size,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 31829 is not registered as a KOperation,,cause-based triage; causal commit not isolated,U,,,,
+power_supply_batinfo_ocv2cap,True,True,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated,V,,,,
+romsignature,True,True,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 31829 is not registered as a KOperation,,cause-based triage; causal commit not isolated,U,,,,
+root_dev_setup,True,False,False,True,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,Possibly NULL pointer passed to trusted arg0,,cause-based triage; causal commit not isolated,V,,,,
+set_cmdline_ftrace,True,False,False,True,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,Possibly NULL pointer passed to trusted arg0,,cause-based triage; causal commit not isolated,V,,,,
+set_ps_flags,True,True,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,R2 invalid mem access 'mem_or_null',,cause-based triage; causal commit not isolated,V,,,,
+set_trace_boot_clock,True,False,False,True,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,Possibly NULL pointer passed to trusted arg0,,cause-based triage; causal commit not isolated,V,,,,
+timer_list_next,True,False,False,True,rejected,pointer_provenance: # invalid mem access 'scalar',V,R6 invalid mem access 'scalar',,cause-based triage; causal commit not isolated,V,,,,
+tnum_sbin,True,True,False,False,not_compiled,codegen: LLVM crash during DWARF finalization,U,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9013/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9013/program.o
+ #0 0x00007d976fcc53bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007d976fcc34f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007d976fcc5b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007d976eacf330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007d97705d37c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007d97705e9d5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007d97705ea794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007d97705bbc5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007d976fe1c3d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007d976fe16f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x000055619b4a627f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007d976eab41ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007d976eab428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x000055619b4a0d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)",,callback metadata producer isolated by seven paired host emitter controls; causal introduction commit not isolated; admission recovery pending,WK,,,,028481d8e
+uuid_parse,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated,P/U/V/SC (callees),,,,
+vga_set_palette,True,True,False,True,not_checked,dependency not compiled,P/U/V/SC (callees),libbpf: failed to find BTF for extern 'native_io_delay' [116] section: -2,,cause-based triage; causal commit not isolated,V,native_io_delay,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,

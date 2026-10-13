@@ -1,0 +1,21 @@
+metric,value
+run,results/wk-20261013T140427Z
+next_run,results/wk-20261013T184705Z
+original,20965
+own_body_lost,36
+closure_lost,23
+dependency_losses_rerouted,18
+cached_receipts,17224
+distinct_cached_loads,17224
+completed_loads,17227
+scanned_recent_records,19112
+unavailable_saved_records,0
+malformed_records,0
+census_lower_bound_utc,2026-10-13 17:40:00 UTC
+cache_expectation,retained receipt ceiling; exact next ELF/authority matches pending
+image,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+btf,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95
+loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+next_context_same,True
+compiler_calls,0
+kvm_calls,0
