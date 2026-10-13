@@ -978,3 +978,21 @@ No failed build/guest, encoding refinement, registration, product change or
 new KOperation. Live field/lifetime contracts, caller admission and compiled
 entry remain open; native-aware ranking is pending. Next distinct BusyBox
 candidate: `acpi_ps_get_arg`, subject to WK re-ranking and existing measurements.
+
+The [ACPI argument prototype/CSVs](../experiments/proto/acpi-argument-local-prefix-boundary/README.md)
+uses `acpi_ps_get_arg`, a jump-limit blocker on 841 completed-WK BusyBox paths.
+Its complete prefix retains the original stack-address and nesting effects.
+Both unchanged cut attempts stop with `Unexpected spill user`: an original
+address-valued local is enumerated with SSA spills, although its lifetime ends
+before the sole loop. No split module, record or resumption is emitted.
+The first uncut observer rejects a stack pointer passed as scalar after 17
+processed instructions; preserving the typed fixed-global fixture store and
+public wrapper exposes the real 8,193-jump rejection at 114,674 processed.
+Each separate native run passes all 4,776 model/bookkeeping checks; compiled
+executions and comparisons are zero. The README gives U the exact intended
+cut, saved pointer/count and resumption, with the construction boundary clear.
+No source effect is dropped, no carried-state encoding refined, no product
+rule, registration, new KOperation or admission gain. Source object handling,
+live lifetime/metadata authority and compiled entry remain open; native-aware
+ranking is pending. Next distinct BusyBox candidate:
+`trace_probe_compare_arg_type`, subject to re-ranking and existing measurements.

@@ -1,0 +1,8 @@
+category,cases,result_errors,bookkeeping_errors,compiled_comparisons,raw
+unknown_class,2868,0,0,0,results/proto-acpi-argument-20261013-02
+known_without_args,468,0,0,0,results/proto-acpi-argument-20261013-02
+has_args,1440,0,0,0,results/proto-acpi-argument-20261013-02
+selected_argument,360,0,0,0,results/proto-acpi-argument-20261013-02
+missing_argument,4416,0,0,0,results/proto-acpi-argument-20261013-02
+max_unsigned_index,1194,0,0,0,results/proto-acpi-argument-20261013-02
+lowest_stack_update,2388,0,0,0,results/proto-acpi-argument-20261013-02

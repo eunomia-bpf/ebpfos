@@ -1,0 +1,3 @@
+attempt,native_cases,native_errors,cut1_rc,cut16_rc,uncut_load_rc,compiled_executions,diagnostic,raw
+1,4776,0,-6,-6,-22,0,scalar-only observer rejects source stack pointer; caller-context wrapper; not a direct-store verdict,results/proto-acpi-argument-20261013-01
+2,4776,0,-6,-6,-7,0,pointer store stays typed in its fixed global fixture slot; public wrapper; real jump-limit refusal,results/proto-acpi-argument-20261013-02

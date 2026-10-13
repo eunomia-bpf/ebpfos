@@ -1,0 +1,4 @@
+form,construction_rc,load_rc,processed,limit,total_states,peak_states,source_loops,original_locals,local_lifetime_ends_before_loop,compiled_executions,diagnostic,raw
+uncut,0,-7,114674,1000000,2060,2060,1,1,1,0,The sequence of 8193 jumps is too complex.,results/proto-acpi-argument-20261013-02
+1_step,-6,unrun,unrun,unchanged,unrun,unrun,1,1,1,0,LLVM ERROR: Unexpected spill user,results/proto-acpi-argument-20261013-02
+16_step,-6,unrun,unrun,unchanged,unrun,unrun,1,1,1,0,LLVM ERROR: Unexpected spill user,results/proto-acpi-argument-20261013-02

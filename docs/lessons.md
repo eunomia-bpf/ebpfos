@@ -375,6 +375,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Bit-count IR returned to an unsupported backend operation](lessons/bit-count-backend-reformation.md) — BSR/TZCNT needed source zero semantics and final target-codegen checks.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [Fixed storage lost its entry-block placement or occupied too many scratch slots](lessons/static-helper-scratch-allocation.md) — Entry placement preserved fixed allocations; synchronous scratch reuse avoided a separate frame spill.
+- [An original source object is not a demoted loop value](lessons/source-objects-versus-loop-spills.md) — An address-valued prefix local ends its lifetime before the loop but remains distinct from compiler-created SSA spills; the unchanged cut refuses it.
 - [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
 - [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Generated calls lacked emitted BTF declarations](lessons/generated-call-btf-declarations.md) — Correct LLVM names and types did not supply loader-visible external-call metadata.
