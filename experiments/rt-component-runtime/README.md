@@ -1598,3 +1598,27 @@ python3 experiments/rt-component-runtime/extract_wheel_arrivals.py --run results
 The extractor also checks that the retained complete controller executable is
 unchanged by the measured run's final EOF blank-line cleanup; that retained
 comparison is optional for new runs without a post-run cleanup.
+
+## Rejected wheel loads preserve old work and input
+
+`run_time.py --wheel --load-failure` attempts replacement loading after closing
+entries and accepting the sixteenth BusyBox FIFO request, while an old wheel
+call is still executing. The existing shared C++ diagnostic supplies an invalid
+first instruction or an uninitialized-register read; the real compiled C loader
+returns the verifier's error. It preserves every owner-prefix byte, both complete
+owned records, the accepted input and the live old descriptor. Restoring the
+exact emitted instruction loads the valid candidate without consuming a handle
+for the rejection. The existing migration, cancellation, registration rollback
+and input handover then complete unchanged.
+
+[Analysis and fourteen CSVs](wheel-load-failure-analysis.md) retain the separate
+native/eBPF KVM comparison and preceding arrival regression. Runtime C and all
+five admitted executable sections remain unchanged. The source remains the
+original Linux wheel calculation. Live Linux timer routing and full caller/
+queue/producer closure remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --wheel --load-failure --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-load-failure-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --arrivals --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-load-failure-regression-new
+python3 experiments/rt-component-runtime/extract_wheel_load_failure.py --run results/rt-wheel-load-failure-new --regression results/rt-wheel-load-failure-regression-new
+```

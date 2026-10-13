@@ -1,0 +1,53 @@
+run,stream,rows,comparison,verdict
+rt-wheel-load-failure-20261013-01,cases.csv,160,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,ownership.csv,111,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,held.csv,8,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,effects.csv,444,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,entries.csv,320,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,migrations.csv,111,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,arrivals.csv,223,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,arrival-verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,load-failures.csv,32,complete native/eBPF stream,pass
+rt-wheel-load-failure-20261013-01,load-failure-verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-load-failure-regression-20261013-01,cases.csv,160,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,ownership.csv,111,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,held.csv,8,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,verdict.csv,1,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,effects.csv,444,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,entries.csv,320,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,migrations.csv,111,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,arrivals.csv,215,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-regression-20261013-01,arrival-verdict.csv,1,complete fresh preceding arrival native/eBPF and retained stream,pass
+rt-wheel-load-failure-20261013-01,cases.csv,160,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,ownership.csv,111,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,held.csv,8,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,verdict.csv,1,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,effects.csv,444,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,entries.csv,320,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,migrations.csv,111,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,arrival-verdict.csv,1,complete lifecycle unchanged after failed loads,pass
+rt-wheel-load-failure-20261013-01,arrivals.csv,215,complete preceding input history retained plus eight explicit load-retry observations,pass
+rt-wheel-load-failure-20261013-01,manager.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-20261013-01,v1.o,1,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-20261013-01,v2.o,1,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-20261013-01,component1.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-20261013-01,component2.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-20261013-01,generated.c,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-20261013-01,migration.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-20261013-01,contract1.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-20261013-01,contract2.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-20261013-01,source.bc,1,exact selected original and prepared IR retained,pass
+rt-wheel-load-failure-20261013-01,linux-time-native.bc,1,exact selected original and prepared IR retained,pass
+rt-wheel-load-failure-regression-20261013-01,manager.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-regression-20261013-01,v1.o,1,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-regression-20261013-01,v2.o,1,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-regression-20261013-01,component1.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-regression-20261013-01,component2.o,2,unchanged admitted runtime/source/component executable,pass
+rt-wheel-load-failure-regression-20261013-01,generated.c,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-regression-20261013-01,migration.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-regression-20261013-01,contract1.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-regression-20261013-01,contract2.json,1,unchanged generated migration/BTF contract,pass
+rt-wheel-load-failure-regression-20261013-01,source.bc,1,exact selected original and prepared IR retained,pass
+rt-wheel-load-failure-regression-20261013-01,linux-time-native.bc,1,exact selected original and prepared IR retained,pass
+rt-wheel-load-failure-20261013-01,workload,128,byte-identical BusyBox producer,pass

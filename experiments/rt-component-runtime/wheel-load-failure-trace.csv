@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-wheel-load-failure-20261013-01,native,calc_wheel_index,622,native kernel BusyBox activity; private component requests are separate
+rt-wheel-load-failure-20261013-01,compiled,calc_wheel_index,560,native kernel BusyBox activity; private component requests are separate
+rt-wheel-load-failure-regression-20261013-01,native,calc_wheel_index,521,native kernel BusyBox activity; private component requests are separate
+rt-wheel-load-failure-regression-20261013-01,compiled,calc_wheel_index,645,native kernel BusyBox activity; private component requests are separate
