@@ -25,3 +25,15 @@ The historical handoff selected the current encoder and its dependencies. [AGENT
 ## Notice it early
 
 Inspect loaded library paths and versions as well as executable identity. Reproduce the specific metadata fixture with the exact retained executable/library combination before attributing a full-image change to a patch.
+
+The October 13 [bulk record image/CSVs](../../experiments/p-asm-files/native-objects-20261013.md)
+finds the cached header include and pahole executable paths retired during disk
+cleanup. Its first host preparations fail before any guest; the system encoder
+is v1.25 and cannot replace the image's configured v1.31 recipe. Rebuilding the
+already pinned upstream `1f2805b6` tool and retaining its adjacent libdwarves
+libraries restores that recipe. The source selector uses available kernel
+libbpf headers and the installed `libbpf.so.1` soname. Build logs, exact tool
+identity, `ldd` readback and the successful registration boot are compressed
+under `results/p-native-objects-20261013/`; configuration matches the prior
+image. This is a dependency-retention recurrence, not a compiler or verifier
+failure or a per-entry differential.

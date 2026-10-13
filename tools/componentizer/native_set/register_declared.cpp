@@ -37,7 +37,12 @@ static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
   if (!leaf || !target) return "void-pointer extent has no BTF contract";
   if (btf_is_int(target) && (target->size==1 || scalar)) return "variable buffer/string extent has no BTF contract";
   if (!btf_is_int(target) && !btf_is_enum(target) && !btf_is_enum64(target) && !btf_is_struct(target)) return "unsupported pointee contract";
-  std::set<unsigned> seen; if (flexible(b,leaf,seen)) return "flexible extent has no BTF contract";
+  // A flexible record is an opaque kernel object, not a byte buffer. Stock
+  // get_kfunc_ptr_arg_type rejects its plain-memory fallback (zero-length
+  // arrays are not scalar structs). The remaining path requires a non-NULL,
+  // trusted/referenced BTF object with the matching kernel type identity.
+  // Local BPF allocations cannot match that vmlinux identity. Registration
+  // grants no tail size, direct access, or untyped-buffer conversion.
  }
  return {};
 }
@@ -97,7 +102,13 @@ int main(int argc,char **argv) {
    auto *p=b->type(proto);auto *ret=b->type(b->strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
    out<<(!captured && headers.count(name)?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
    if (captured) out<<"NATIVE_PROTOTYPE("<<name<<")\n";
-   row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && headers.count(name));row["source_prototype"]=captured;++admitted;
+   json::Array objects;
+   for(unsigned i=0;i<btf_vlen(p);++i) {
+    auto *pointer=b->type(b->strip(btf_params(p)[i].type));
+    std::set<unsigned> seen;
+    if(pointer && btf_is_ptr(pointer) && flexible(*b,pointer->type,seen)) objects.push_back(i);
+   }
+   row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && headers.count(name));row["source_prototype"]=captured;row["typed_object_arguments"]=std::move(objects);++admitted;
   }
   rows.push_back(std::move(row));
  }

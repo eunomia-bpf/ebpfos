@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Bulk opaque records/CSVs](native-objects-20261013.md): all 187 declarations
+processed, 130 registered (+5), 57 preparation failures. Existing kernel-BTF
+object checks retain trust, identity and NULL obligations; untyped buffers stay
+refused. Eleven retained caller bodies gain 12 native sites in a scoped check;
+seven host controls and one owned registration boot pass. No per-entry
+differential or original admission claimed. WK next-boundary image `85e24419e96b`;
+the largest P FPU dependency is registered, remaining caller closure stays open.
+
 [Fixed native scalar effects/CSV](native-scalar-effects-20261013.md): complete
 retained bodies supply fixed nonescaping parameter accesses; every caller
 storage domain still checks. Scoped 60-caller feedback removes 110 opaque

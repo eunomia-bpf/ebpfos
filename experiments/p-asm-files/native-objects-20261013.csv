@@ -1,0 +1,32 @@
+scope,name,before,after,evidence
+metric,declared,187,187,selection.json.gz
+metric,registered,125,130,registration/execution.log.gz
+metric,preparation_failures,62,57,postlink-selection.json.gz
+metric,scoped_input_callers,12,12,callers.txt.gz
+metric,scoped_retained_caller_bodies,11,11,before.bc.gz;after.bc.gz
+metric,native_call_sites,27,39,before-new-image-caller-import.log.gz;after-new-image-caller-import.log.gz
+metric,new_original_admissions,0,0,WK pending
+metric,host_controls,0,7,record-controls-pinned.log.gz
+metric,KVM_registration_return_code,,0,registration/execution.log.gz
+metric,KVM_elapsed_seconds,,8.620159449987113,registration.guest.json.gz
+metric,KVM_host_reclaimed,,True,registration.guest.json.gz
+metric,unchanged_retained_body_members,1044,1044,identity.json.gz
+metric,image_sha256,,85e24419e96bfe79e7d3cc7374ac5a68b04b3310bb15819e71eb1e0d279645ad,registration.command.json.gz
+metric,WK212637_waiting_callers_blocked_by_save_fpregs,,176,native-caller-dependencies-20261013.csv;separate historical context
+metric,WK025513_BusyBox_paths_blocked_by_save_fpregs,,845,native-caller-dependencies-20261013.csv;separate historical context
+registration,bpf_selem_unlink_storage_nolock_misc,0,1,selection.json.gz;typed_object_arguments=[0]
+registration,restore_fpregs_from_fpstate,0,1,selection.json.gz;typed_object_arguments=[0]
+registration,save_fpregs_to_fpstate,0,1,selection.json.gz;typed_object_arguments=[0]
+registration,xrstors,0,1,selection.json.gz;typed_object_arguments=[0]
+registration,xsaves,0,1,selection.json.gz;typed_object_arguments=[0]
+caller_native_sites,__switch_to,21,22,before.bc.gz;after.bc.gz
+caller_native_sites,__xfd_enable_feature,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,bpf_selem_unlink_nofail,6,7,before.bc.gz;after.bc.gz
+caller_native_sites,bpf_selem_unlink_storage_nolock,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,copy_fpstate_to_sigframe,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,fixup_exception,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,fpregs_lock_and_load,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,fpu_clone,0,2,before.bc.gz;after.bc.gz
+caller_native_sites,fpu_reset_from_exception_fixup,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,fpu_sync_fpstate,0,1,before.bc.gz;after.bc.gz
+caller_native_sites,switch_fpu_return,0,1,before.bc.gz;after.bc.gz

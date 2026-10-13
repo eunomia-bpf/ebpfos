@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[Bulk opaque-record handoff/CSVs](../experiments/p-asm-files/native-objects-20261013.md):
+all 187 declarations processed; 130 register in image `85e24419e96b`, five
+additional, with 57 remaining preparation failures listed. Existing kernel-BTF
+object checks carry flexible records; unsized byte buffers remain refused.
+One owned KVM registration boot returns zero; eleven retained caller bodies
+gain twelve marked native sites in a scoped check. WK consumes the image at
+its next boundary; original caller admission is pending.
+
 Next-boundary [bulk handoff and failed-entry CSV](../experiments/p-asm-files/native-bulk-20261013.md):
 all 182 declarations processed; 116 registered in image `55dc6d5a6721`,
 including 79 additional entries; 66 preparation failures listed. Its registration

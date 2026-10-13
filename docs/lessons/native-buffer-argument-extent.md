@@ -48,3 +48,23 @@ caller or whole-image admission gain.
 ## Unchanged forwarding recurrence, 2026-10-13
 
 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) finds that `copy_from_bpfptr` forwards its destination and count exactly to both declared native copies, but its logical count ordinal differs from the physical ordinal after source-structure splitting. The generic rule reads whole-value debug bindings and retains `arg:sz:3`; each real caller must prove the extent. Address-only consumers receive scalar values, preserving the logical prototype separately. The non-null address variant refuses projection rather than dropping its precondition. Four positive/twelve refusal host controls, unchanged scoped instructions and 2,048 separate-native pairs pass; containing WK admissions remain pending. Raw: `results/v-buffer-forward-20261013/`.
+
+## Opaque records versus byte spans, 2026-10-13
+
+The bulk selector had also rejected every flexible record, blocking the declared
+FPU-state boundary on 845 previously reported BusyBox paths. Source readback
+finds that `get_kfunc_ptr_arg_type` and `__btf_type_is_scalar_struct` reject the
+plain-memory fallback for zero-length arrays. Its remaining record path checks
+non-NULL trusted/referenced pointers and actual kernel BTF identity through
+`process_kf_arg_ptr_to_btf_id` / `btf_struct_ids_match`; local BPF allocation types
+cannot match that vmlinux identity. This existing opaque-object contract supplies
+no byte-span length or direct flexible-tail access. Callers still owe the
+object's construction, lifetime and execution protocol. Removing the selector's
+blanket record refusal therefore differs from accepting an unsized byte buffer.
+[Bulk record handoff and CSVs](../../experiments/p-asm-files/native-objects-20261013.md)
+process all 187 declarations: five additional registrations, 57 remaining
+preparation failures, three positive/four refusal host controls and one owned
+KVM registration boot. Eleven retained caller bodies gain twelve native call
+sites; original admission remains WK. No kernel argument check, Linux body,
+byte-count contract or verifier budget changes. Raw is compressed under
+`results/p-native-objects-20261013/`.
