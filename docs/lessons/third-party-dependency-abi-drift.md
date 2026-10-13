@@ -34,6 +34,14 @@ controls and actual-library readback match the verified `7adc6c16ff9f` handoff.
 This is library selection, not a new compiler/KVM admission or a replay of the
 earlier frozen compiler snapshot.
 
+The [merged twenty-import handoff/CSV](../history/wk-runs/wk-merged-container-handoff-20261013.md)
+first stops before queue mutation because `btftool` is absent from PATH.
+The repository's existing BTF FUNC reader supplies the actual twenty-name
+readback without building or substituting a compiler tool. The selected image's
+library differs from the earlier archive, so its explicit matching archive
+travels with the queued image/list. The preserved host failure is neither a
+compiler refusal nor a verifier rejection; the active full wave continues.
+
 ## Root cause
 
 The selected packages changed interface generations or mixed independently installed library sets. The October 4 driver and splitter similarly came from revisions exposing different command-line interfaces, as their retained error shows. The report distinguishes the systemic Thrift port from a missing-header fix.

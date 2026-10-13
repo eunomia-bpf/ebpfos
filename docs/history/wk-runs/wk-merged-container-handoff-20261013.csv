@@ -1,0 +1,30 @@
+scope,metric,value
+host merged handoff,kernel_pin,6cb6b4ac3c631f613bf3e46f4c6cd0a0d06f3edb
+host merged handoff,registered_entries,20
+host merged handoff,prior_contracts_unchanged,15
+host merged handoff,added_directives,"[""NATIVE_INLINE_FUNCTION(__rdmsr, __rdmsr, 0)"", ""NATIVE_INLINE_FUNCTION(native_irq_disable, native_irq_disable, KF_DESTRUCTIVE)"", ""NATIVE_FUNCTION(ktime_get, ktime_get, 0)"", ""NATIVE_FUNCTION(ktime_get_ts64, ktime_get_ts64, 0)"", ""NATIVE_FUNCTION(ktime_get_real_ts64, ktime_get_real_ts64, 0)""]"
+host merged handoff,native_function_names,"[""_copy_from_user"", ""copy_from_kernel_nofault"", ""__mod_zone_page_state"", ""_prb_read_valid"", ""__SCT__apic_call_read"", ""__SCT__apic_call_write"", ""__const_udelay"", ""ktime_get_with_offset"", ""native_read_cr4"", ""native_write_cr4"", ""native_save_fl"", ""native_read_msr_safe"", ""__rdmsr"", ""native_irq_disable"", ""strncpy_from_user"", ""strnlen_user"", ""check_zeroed_user"", ""ktime_get"", ""ktime_get_ts64"", ""ktime_get_real_ts64""]"
+host merged handoff,configuration_delta,{}
+host merged handoff,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+host merged handoff,image_sha256,6b7397844ac4dc02340b551c0254ed70f89f47a55a7ced6162dfc16c743fbfa7
+host merged handoff,btf_sha256,30431b234a38fc880894e78d3b3cba1ccc9cac891f69c10319054ab7ecdbc596
+host merged handoff,matching_libbpf_sha256,e69a0fa5f77b4c7a98890bc62049ba7694a73784f392abe846fcfc335409e4bf
+host merged handoff,native_inline_template_sha256,912c7c6e4535c611bcbe8eea637b803ba7c23cd85c61a307b03fcb24910bf9d4
+host merged handoff,guest_btf_sha256,9e2b6d04358dc8763600bcc2d3e1f34117b9767381b89b3e4f8c7f1b9cdc0648
+host merged handoff,selected_FUNC_prototypes_present,20
+host merged handoff,prototype_reader,existing tools/componentizer/test_abi_debug.py:function_linkages
+host merged handoff,first_diagnostic,btftool absent from PATH; stopped before queue mutation
+host merged handoff,active_image_sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+host merged handoff,active_descriptor_sha256,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+host merged handoff,previous_image_sha256,63e42c10b9c3db0ceaf04bfc194f79366a679debca6f5a3da366c3fae26823a1
+host merged handoff,previous_descriptor_sha256,8eb26337b7dfcdd90e41b3b4572ca948b32c2bc58d0b1400e118ed3eacb1192d
+host merged handoff,frozen_list_sha256,0bec915189cb049782e430717fed319e23b542b9875ff5b27601f9d117ae321a
+host merged handoff,guest_cpus,4
+host merged handoff,guest_memory_mb,4096
+host merged handoff,compile_jobs,4
+host merged handoff,load_jobs,6
+host merged handoff,batch_size,128
+host merged handoff,active_controller_pid,1990491
+host merged handoff,active_controller_alive,True
+host merged handoff,full_admission_and_busybox_delta,pending
+host merged handoff,current_wave,wk-20261012T212637Z
