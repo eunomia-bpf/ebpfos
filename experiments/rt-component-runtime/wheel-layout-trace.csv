@@ -1,0 +1,9 @@
+run,mode,target,observed_kernel_calls,scope
+rt-wheel-layout-20261013-03,native,calc_wheel_index,372,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-20261013-03,compiled,calc_wheel_index,517,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-regression-20261013-03,native,calc_wheel_index,396,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-regression-20261013-03,compiled,calc_wheel_index,454,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-20261013-02,native,calc_wheel_index,393,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-20261013-02,compiled,calc_wheel_index,622,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-regression-20261013-02,native,calc_wheel_index,485,native kernel BusyBox activity; component entries remain private
+rt-wheel-layout-regression-20261013-02,compiled,calc_wheel_index,555,native kernel BusyBox activity; component entries remain private

@@ -1,0 +1,46 @@
+run,stream,rows,comparison,verdict
+rt-wheel-layout-20261013-03,cases.csv,160,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,ownership.csv,111,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,held.csv,8,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,verdict.csv,1,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,effects.csv,444,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,entries.csv,320,complete native/eBPF stream,pass
+rt-wheel-layout-20261013-03,migrations.csv,111,complete native/eBPF stream,pass
+rt-wheel-layout-regression-20261013-03,cases.csv,144,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-03,ownership.csv,34,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-03,held.csv,8,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-03,verdict.csv,1,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-03,effects.csv,136,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-03,entries.csv,288,fresh preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-20261013-03,cases.csv,144,"unchanged original ordinary, held and new-version calls",pass
+rt-wheel-layout-regression-20261013-03,manager.o,2,unchanged preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-03,v1.o,1,unchanged preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-03,v2.o,1,unchanged preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-03,component1.o,2,unchanged preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-03,component2.o,2,unchanged preceding wheel executable,pass
+rt-wheel-layout-20261013-03,v1.o,1,unchanged original Linux provider executable,pass
+rt-wheel-layout-20261013-03,v2.o,1,unchanged original Linux provider executable,pass
+rt-wheel-layout-20261013-03,cases.csv,160,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,ownership.csv,111,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,held.csv,8,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,verdict.csv,1,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,effects.csv,444,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,entries.csv,320,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,migrations.csv,111,unchanged first complete layout workflow after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,manager.o,2,unchanged layout executable after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,v1.o,1,unchanged layout executable after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,v2.o,1,unchanged layout executable after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,component1.o,2,unchanged layout executable after macro and whitespace cleanup,pass
+rt-wheel-layout-20261013-03,component2.o,2,unchanged layout executable after macro and whitespace cleanup,pass
+rt-wheel-layout-regression-20261013-02,cases.csv,144,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,ownership.csv,34,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,held.csv,8,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,verdict.csv,1,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,effects.csv,136,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,entries.csv,288,first complete preceding wheel native/eBPF and retained stream,pass
+rt-wheel-layout-regression-20261013-02,manager.o,2,unchanged first preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-02,v1.o,1,unchanged first preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-02,v2.o,1,unchanged first preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-02,component1.o,2,unchanged first preceding wheel executable,pass
+rt-wheel-layout-regression-20261013-02,component2.o,2,unchanged first preceding wheel executable,pass
+rt-wheel-layout-20261013-03,workload,128,unchanged BusyBox FIFO producer,pass

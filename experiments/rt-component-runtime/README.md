@@ -1547,3 +1547,27 @@ its existing extractor with one selected function. `--wheel-unit` then reuses
 that compressed selection; `--unit-tool` selects the existing project extractor
 used for the separate native source. No whole-image preparation/batch or
 canonical copy occurs.
+
+## Timer-wheel owned layout migration
+
+`run_time.py --wheel --layout` adds a zero-reserved prefix to the owned wheel
+record, moving both original values from offsets 0/8 to 8/16. The scalar-pointer
+interface of the original Linux function stays unchanged. Both component entries
+compile against their actual layouts, and the existing C++ BTF generator emits
+forward/reverse copies. The compiled C migration manager closes both entries,
+drains the old call and publishes state, type version and both registrations in
+one epoch. Cancellation and partial registration rollback preserve the old
+binding and current state; an actual old source call after cancellation updates
+the value that the retry must copy. A nonzero reserved prefix refuses reverse
+migration before stores. Inactive destinations are poisoned before every copy.
+
+[Analysis and sixteen CSVs](wheel-layout-analysis.md) retain separate native/eBPF
+KVM histories, including the preceding wheel regression. The object inventory is
+one private pointer-free record. Linux timer queues, timer/work producers,
+escaped object addresses and live BusyBox routes remain further closure work.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --wheel --layout --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-layout-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-layout-regression-new
+python3 experiments/rt-component-runtime/extract_wheel_layout.py --run results/rt-wheel-layout-new --regression results/rt-wheel-layout-regression-new
+```
