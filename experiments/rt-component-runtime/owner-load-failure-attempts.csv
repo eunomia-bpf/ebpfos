@@ -1,0 +1,19 @@
+run,mode,trial,load_result,published,executed,stage,processed,limit,diagnostic,control_rc,workload_rc,early_refusals,body_refusals,outcome
+rt-owner-load-failure-20261013-02,native,7,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,native,6,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,native,1,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,native,0,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,native,5,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,native,2,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,native,3,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,native,4,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,compiled,7,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,compiled,6,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,compiled,1,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,compiled,0,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,compiled,5,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,compiled,2,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-02,compiled,3,-13,False,False,instruction analysis,1,1000000,R9 !read_ok,,,,,
+rt-owner-load-failure-20261013-02,compiled,4,-22,False,False,opcode validation,0,1000000,unknown opcode ff,,,,,
+rt-owner-load-failure-20261013-01,native,,,,,,,,,0,0,8,0,first pair passes; all refusal cases stop before instruction analysis
+rt-owner-load-failure-20261013-01,compiled,,,,,,,,,0,0,8,0,first pair passes; all refusal cases stop before instruction analysis

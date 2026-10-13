@@ -10,10 +10,16 @@ struct OwnerOwner {
 #ifdef RT_OWNER_ABORT
  unsigned aborted=0,reentries=0;std::ofstream aborts{"/output/owner-abort.csv"},abort_times{"/output/owner-abort-timings.csv"};
 #endif
+#ifdef RT_OWNER_LOAD_FAILURE
+ unsigned rejected_loads=0;std::ofstream rejected{"/output/owner-load-failure.csv"},rejected_times{"/output/owner-load-failure-timings.csv"};
+#endif
  OwnerOwner(bool mode,std::atomic<unsigned> *errors):compiled(mode),failures(errors){
   states<<"trial,event,current,generation,binding,closed,handle0,state0,handle1,state1,holder0,holder1,complete_control_state\n";programs<<"trial,variant,handle,fd,program_id,slots,jit_bytes,functions,state_map_id\n";timings<<"trial,prepare_ns,publish_ns,retire_ns\n";markers<<"event,variant,before,after,operation,index,result\n";children<<"trial,event,owner_version,child_version,holder,ticket,complete_control_state\n";
 #ifdef RT_OWNER_ABORT
   aborts<<"trial,event,result,current,binding,closed,holder0,holder1,candidate_handle,candidate_state,generation,complete_control_state\n";abort_times<<"trial,reopen_ns,discard_ns\n";
+#endif
+#ifdef RT_OWNER_LOAD_FAILURE
+  rejected<<"trial,event,result,current,binding,closed,holder,next_handle,candidate_handle,candidate_state,complete_control_state\n";rejected_times<<"trial,rejected_load_ns\n";
 #endif
   for(unsigned v=1;v<=2;++v){std::ifstream f("/owner-contract"+std::to_string(v)+".bin",std::ios::binary);f.read((char *)&contracts[v-1],sizeof(contracts[0]));if(!f)std::exit(33);}
   if(compiled){outer=bpf_object__open_file("/runtime-owner.o",nullptr);if(libbpf_get_error(outer))std::exit(33);auto *program=bpf_object__find_program_by_name(outer,"rt_runtime_manager");if(!program)std::exit(33);
@@ -32,17 +38,34 @@ struct OwnerOwner {
  int fd()const{return data.references[current].fd;}
  void child(unsigned trial,const char *event,struct rt_runtime_owner state){children<<trial<<','<<event<<','<<current+1<<','<<state.binding.code_version<<','<<state.slots[1].record.holders<<','<<state.slots[1].incarnation<<',';for(auto &ref:state.references)ref.fd=0;auto *bytes=(const unsigned char *)&state;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)children<<digits[bytes[i]>>4]<<digits[bytes[i]&15];children<<'\n';children.flush();}
  bpf_object *object()const{return objects[current];}
- void prepare(unsigned trial,unsigned next){objects[next]=bpf_object__open_file(next?"/owner2.o":"/owner1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(33);const char *names[]={".bss",".data.reply.hold"};
+ void prepare(unsigned trial,unsigned next,bool reject=false,const std::function<void(const char *,long long)> &observation={}){(void)reject;(void)observation;objects[next]=bpf_object__open_file(next?"/owner2.o":"/owner1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(33);const char *names[]={".bss",".data.reply.hold"};
   for(unsigned i=0;i<2;++i){maps[next][i]=bpf_object__find_map_by_name(objects[next],names[i]);if(!maps[next][i])std::exit(33);if(objects[current] && next!=current && bpf_map__reuse_fd(maps[next][i],bpf_map__fd(maps[current][i])))std::exit(33);}
   if(bpf_object__prepare(objects[next]))std::exit(33);auto *program=bpf_object__find_program_by_name(objects[next],"rt_runtime_manager");if(!program)std::exit(33);read();data.description={(unsigned)bpf_program__type(program),bpf_program__flags(program)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(program),(unsigned)log.size(),2,(unsigned long long)log.data()};
-  if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(33);memcpy(data.instructions,bpf_program__insns(program),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(program),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned owner-code load");++loads;std::ofstream("/output/owner-code-"+std::to_string(trial)+"-"+std::to_string(next)+"-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
+  if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(33);memcpy(data.instructions,bpf_program__insns(program),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(program),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();
+#ifdef RT_OWNER_LOAD_FAILURE
+  if(reject){auto saved=data.instructions[0];if(trial%2){data.instructions[0]={};data.instructions[0].code=BPF_ALU64|BPF_MOV|BPF_X;data.instructions[0].dst_reg=BPF_REG_0;data.instructions[0].src_reg=BPF_REG_9;}else data.instructions[0].code=0xff;write();auto before=data;
+   rejected_record(trial,"before_rejected_load",0,next);if(observation)observation("before_rejected_load",0);
+   memset(log.data(),0,log.size());auto started=std::chrono::steady_clock::now();auto result=invoke(RT_RUNTIME_LOAD,next);auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();expect(result,trial%2?-EACCES:-EINVAL,"stock verifier refuses invalid unpublished owner");++rejected_loads;
+   std::ofstream("/output/owner-rejected-"+std::to_string(trial)+"-verifier.log")<<log.data();*failures+=memcmp(&before,&data,offsetof(struct rt_runtime_owner,description))!=0;
+   bpf_prog_info old_info={};unsigned old_size=sizeof(old_info);if(bpf_prog_get_info_by_fd(data.references[current].fd,&old_info,&old_size))std::exit(33);
+   rejected_record(trial,"rejected_load_preserves_old_owner",result,next);if(observation)observation("rejected_load_preserves_old_owner",result);
+   data.instructions[0]=saved;write();rejected_times<<trial<<','<<elapsed<<'\n';rejected_times.flush();
+  }
+#endif
+  memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned owner-code load");++loads;std::ofstream("/output/owner-code-"+std::to_string(trial)+"-"+std::to_string(next)+"-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(33);bpf_map_info map_info={};size=sizeof(map_info);if(bpf_map_get_info_by_fd(bpf_map__fd(maps[next][0]),&map_info,&size))std::exit(33);
   programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<info.xlated_prog_len/8<<','<<info.jited_prog_len<<','<<info.nr_func_info<<','<<map_info.id<<'\n';programs.flush();expect(invoke(RT_RUNTIME_SELECT,next),0,"typed owner-code selection");observe(trial,"owner_code_prepared");
+#ifdef RT_OWNER_LOAD_FAILURE
+  if(reject){rejected_record(trial,"valid_retry_prepared",0,next);if(observation)observation("valid_retry_prepared",0);}
+#endif
  }
  void bootstrap(){prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"absent owner-code drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial owner-code publication");++publications;observe(99,"initial_owner_code");}
  ebpfos_u64 enter(unsigned index){auto ticket=invoke(RT_RUNTIME_ENTER,index);if(ticket<=0)std::exit(33);expect(invoke(RT_RUNTIME_CHANGE,index,ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"owner-code entry executes");return ticket;}
  void leave(unsigned index,ebpfos_u64 ticket){expect(invoke(RT_RUNTIME_CHANGE,index,ticket,EBPFOS_EXECUTING,0),0,"owner-code call returned");}
  void marker(const char *event,const rt_runtime_request &request,unsigned version){*failures+=request.before!=version || request.after!=version;markers<<event<<','<<version<<','<<request.before<<','<<request.after<<','<<request.operation<<','<<request.index<<','<<request.response<<'\n';markers.flush();++frames;}
+#ifdef RT_OWNER_LOAD_FAILURE
+ void rejected_record(unsigned trial,const char *event,long long result,unsigned next){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;rejected<<trial<<','<<event<<','<<result<<','<<current+1<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.slots[0].record.holders<<','<<data.owner.next_handle<<','<<data.references[next].handle<<','<<data.references[next].state<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)rejected<<digits[bytes[i]>>4]<<digits[bytes[i]&15];rejected<<'\n';rejected.flush();}
+#endif
 #ifdef RT_OWNER_ABORT
  void abort_record(unsigned trial,const char *event,long long result,unsigned next){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;aborts<<trial<<','<<event<<','<<result<<','<<current+1<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<','<<data.references[next].handle<<','<<data.references[next].state<<','<<data.inventory.generation<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)aborts<<digits[bytes[i]>>4]<<digits[bytes[i]&15];aborts<<'\n';aborts.flush();}
  void abort_held(unsigned trial,unsigned next){auto old=data.references[current].handle;auto candidate=data.references[next].handle;int candidate_fd=data.references[next].fd;
@@ -70,6 +93,9 @@ struct OwnerOwner {
  void finish(){expect(invoke(RT_RUNTIME_GATE),0,"close final owner code");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final owner-code drain");expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"remove final owner-code reference");++closes;observe(8,"all_owner_code_closed");std::ofstream("/output/owner-handover-verdict.csv")<<"loads,closes,publications,held_calls,refusals,frames,failures\n"<<loads<<','<<closes<<','<<publications<<','<<held<<','<<refusals<<','<<frames<<','<<*failures<<'\n';
 #ifdef RT_OWNER_ABORT
   std::ofstream("/output/owner-abort-verdict.csv")<<"aborted_candidates,old_owner_reentries,failures\n"<<aborted<<','<<reentries<<','<<*failures<<'\n';
+#endif
+#ifdef RT_OWNER_LOAD_FAILURE
+  std::ofstream("/output/owner-load-failure-verdict.csv")<<"rejected_loads,successful_loads,closes,publications,failures\n"<<rejected_loads<<','<<loads<<','<<closes<<','<<publications<<','<<*failures<<'\n';
 #endif
   bpf_object__close(objects[current]);objects[current]=nullptr;if(outer)bpf_object__close(outer);}
 };

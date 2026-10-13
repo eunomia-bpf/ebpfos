@@ -6,6 +6,9 @@ owner_reply_states<<"owner,trial,event,result,ticket,generation,binding,holder,c
 #ifdef RT_OWNER_ABORT
 std::ofstream owner_abort_children("/output/owner-abort-child.csv");owner_abort_children<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";
 #endif
+#ifdef RT_OWNER_LOAD_FAILURE
+std::ofstream owner_load_failure_children("/output/owner-load-failure-child.csv");owner_load_failure_children<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";
+#endif
 auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,int fd,Blob memory,struct rt_runtime_owner *oracle,int (*native)(rt_runtime_request *),volatile struct rt_owner_reply_hold *native_hold
 #ifdef RT_OWNER_HANDOVER
  ,long long owner_prepared_ns=0
@@ -68,6 +71,11 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
   expect(command(query,false),-EBUSY,"resumed old owner still sees the pending child reservation");parking_owner.code_owner->marker("abort_reentry",query,outer_version);parking_owner.code_owner->leave(1,query_ticket);
   failures+=returned.load();record("old_owner_reentry_returned",-EBUSY,&owner_abort_children);
   parking_owner.code_owner->reclosed(trial,parking_owner.code_owner->current^1);record("old_owner_reclosed",0,&owner_abort_children);
+#ifdef RT_OWNER_LOAD_FAILURE
+  auto child_before=snapshot();auto retry_start=std::chrono::steady_clock::now();parking_owner.code_owner->prepare(trial,parking_owner.code_owner->current^1,true,[&](const char *event,long long result){
+   auto child_after=snapshot();failures+=memcmp(&child_before,&child_after,offsetof(struct rt_runtime_owner,description))!=0;record(event,result,&owner_load_failure_children);
+  });owner_prepared_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retry_start).count();failures+=returned.load();
+#endif
  }
 #endif
  control=hold_read();control.stop=1;if(compiled)hold.write(&control,sizeof(control));else __sync_lock_test_and_set(&native_hold->stop,1);worker.join();failures+=hold_read().timed_out;
@@ -81,7 +89,7 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
  if(!strcmp(name,"parking")){
   parking_owner.code_owner->marker("held_reply",first,outer_version);parking_owner.code_owner->leave(0,outer_first);
   auto before=snapshot();parking_owner.code_owner->child(trial,"old_owner_returned",before);
-#ifdef RT_OWNER_ABORT
+#if defined(RT_OWNER_ABORT) && !defined(RT_OWNER_LOAD_FAILURE)
   auto retry_start=std::chrono::steady_clock::now();parking_owner.code_owner->prepare(trial,parking_owner.code_owner->current^1);owner_prepared_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retry_start).count();
 #endif
   parking_owner.code_owner->publish(trial,parking_owner.code_owner->current^1,owner_prepared_ns);

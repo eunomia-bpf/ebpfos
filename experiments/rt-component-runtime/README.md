@@ -1262,3 +1262,21 @@ reopen/publication medians are 7.055/6.545 us, including transport. Twenty-one
 CSVs record the first run's eight overwritten owner load logs per guest and
 the corrected pair's seventeen separate logs. Live BusyBox entry replacement
 remains open.
+
+## Failed owner loads while the old call is still active
+
+`run_load.py --owner-load-failure` performs a verifier-refused load and a valid
+retry while an old owner call remains held and a child reservation stays pending.
+The C loader must leave its reference, handle counter and execution inventory
+unchanged on failure. The valid candidate then switches after the old call
+returns. `--owner-abort` repeats the previous abort protocol.
+[Analysis and CSV extracts](owner-load-failure-analysis.md) distinguish early
+opcode refusal from instruction-analysis refusal and retain the full KVM
+ownership/source histories.
+All six guests and 201 comparisons pass, including eight refused loads and
+valid retries with the old call still held, 153 completed inputs/354 Linux calls,
+and fourteen unchanged executable-section controls. The expanded pair separates
+zero-instruction opcode refusal from one-instruction unreadable-register
+refusal. Compiled publication median is 33.540 us, including transport.
+Twenty-three CSVs retain the evidence; live BusyBox entry replacement remains
+open.
