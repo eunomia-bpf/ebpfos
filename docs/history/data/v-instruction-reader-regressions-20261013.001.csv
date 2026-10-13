@@ -1,0 +1,800 @@
+member,line_in_preview,record,key,value
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.rc,-13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.errno,13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.load_instructions,184
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.global_functions,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.verifier_log_bytes,20802
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.verifier_log,"Possibly NULL pointer passed to trusted arg0
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,100067.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/100067.o'
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.rc,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.errno,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.load_instructions,184
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.global_functions,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.verifier_log_bytes,64407
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.verifier_log,processed 248 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,67.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.rc,-13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.errno,13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.load_instructions,278
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.global_functions,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.verifier_log_bytes,31139
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.verifier_log,"Possibly NULL pointer passed to trusted arg0
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107121.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107121.o'
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.rc,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.errno,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.load_instructions,278
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.global_functions,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.verifier_log_bytes,100498
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.verifier_log,processed 386 insns (limit 1000000) max_states_per_insn 0 total_states 14 peak_states 14 mark_read 0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7121.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.rc,-13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.errno,13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.load_instructions,282
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.global_functions,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.verifier_log_bytes,31413
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.verifier_log,"Possibly NULL pointer passed to trusted arg0
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,107123.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107123.o'
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.rc,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.errno,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.load_instructions,282
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.global_functions,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.verifier_log_bytes,101170
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.verifier_log,processed 392 insns (limit 1000000) max_states_per_insn 0 total_states 14 peak_states 14 mark_read 0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,7123.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.rc,-13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.errno,13
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.load_instructions,65
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.global_functions,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.verifier_log_bytes,7725
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.verifier_log,"Possibly NULL pointer passed to trusted arg0
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,115941.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115941.o'
+"
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.rc,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.errno,0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.stage,load
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.load_instructions,65
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.global_functions,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.verifier_log_bytes,17564
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.verifier_log_full,false
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.verifier_log_level,2
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.verifier_log,processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-instruction-reader-regressions-20261013/records.json.gz,0,json,15941.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,.length,8
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[0].function,root_dev_setup
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[0].arm,baseline
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[0].load_id,100067
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[0].sha256,b971d41d5785cc3e98e3e639db368f83216a75a90da5242e589dbd4a2226ad41
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[1].function,root_dev_setup
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[1].arm,candidate
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[1].load_id,67
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[1].sha256,24a88401ecb4005a43cc89db3a6c6798968357ccbbe2db2fc0dded10bcf4ed99
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[2].function,set_trace_boot_clock
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[2].arm,baseline
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[2].load_id,107121
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[2].sha256,8d90d177fd1a90dbd1c7f520308f8def9400675f8babbdae7f1c67d138d34e49
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[3].function,set_trace_boot_clock
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[3].arm,candidate
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[3].load_id,7121
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[3].sha256,77eee1e2193aeb21a874c46bd02b702a18dca1612d02b2ec7e13a7feff4063dc
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[4].function,set_cmdline_ftrace
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[4].arm,baseline
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[4].load_id,107123
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[4].sha256,629e7b3d8a1eb033ed49e377c656a79ad1100abd81c0a920f3cf2456d5131af7
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[5].function,set_cmdline_ftrace
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[5].arm,candidate
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[5].load_id,7123
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[5].sha256,8d7bd8985df56ef68cde957aa397526d2590f7848e22d51b8dcd8f1e8c0568a0
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[6].function,acpi_backlight
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[6].arm,baseline
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[6].load_id,115941
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[6].sha256,83a0590167c3454129a69625ba78066931dad81226335577c8ffa4232b782a49
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[7].function,acpi_backlight
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[7].arm,candidate
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[7].load_id,15941
+v-instruction-reader-regressions-20261013/objects.json.gz,0,json,[7].sha256,84584658c6da9cda4e3f55b5fe528ee8c08141a05eb716b007c3614a2d2c57b9
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=31
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,10,field,btf,13
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,10,field,functions,3
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,10,field,globals,3
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,10,field,instructions,31
+v-instruction-reader-regressions-20261013/differential/bpf-kvm.log,2101,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 789690 (timeout)
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,.length,10
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].label,native-source
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].argv.length,4
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[0].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].label,bpf-source
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].argv.length,4
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[1].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].label,bpf-instructions
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv.length,9
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/assembly.so
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[3],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/kop-bindings.so
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[7],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[2].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].label,bpf-argument-types
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv.length,7
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/types.so
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[5],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[3].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].label,bpf-export-linkage
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv.length,8
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/subprograms.so
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[6],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[4].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].label,bpf-object
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv.length,7
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[0],llc-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[3],-filetype=obj
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[5],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/program.o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[5].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].label,native-runner
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv.length,8
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[2],-static
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[6],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[6].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].label,bpf-runner
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv.length,14
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[2],-static
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[4],-I
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[6],-I
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[9],-lelf
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[10],-lz
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[11],-lzstd
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[12],-o
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[7].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].label,native-kvm
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv.length,16
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[3],host
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[5],4
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[6],-m
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[7],1024
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native-initramfs.gz
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[12],-append
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[8].host_reclaimed,true
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].label,bpf-kvm
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv.length,16
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[3],host
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[5],4
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[6],-m
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[7],1024
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf-initramfs.gz
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[12],-append
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].returncode,0
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].stopped_after_marker,true
+v-instruction-reader-regressions-20261013/differential/commands.json,0,json,[9].host_reclaimed,true
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,entry,koperation_read_control
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,paired_cases,2048
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,differences,0
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,writer_address_input_mask,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,scalar_input_limit,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,observation_start,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,observation_selector,false
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,writer_view,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,verifier_entry,__wk_btf_6b6f7065726174696f6e5f726561645f636f6e74726f6c
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,distinct_results.length,144
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,first_argument_range.length,2
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,first_argument_range[0],1
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,first_argument_range[1],64
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,vcpus,4
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,input_seed_stride,1
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,scalar_global_words.length,0
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,linker_map,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,linker_map_sha256,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-kop-buffer-regressions-20261013/native-control.bc
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,bpf_unit,null
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-kop-buffer-regressions-20261013/bpf-control.bc
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-instruction-reader-regressions-20261013/differential/comparison.json,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-instruction-reader-regressions-20261013/differential/stock-verifier.log,235,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,.length,10
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].label,native-source
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].argv.length,4
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[0].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].label,bpf-source
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].argv.length,4
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[1].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].label,bpf-instructions
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv.length,9
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/assembly.so
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[3],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/kop-bindings.so
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[7],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].argv[8],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[2].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].label,bpf-argument-types
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv.length,7
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/types.so
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[5],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[3].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv.length,8
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/subprograms.so
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[6],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[4].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].label,bpf-object
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv.length,7
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[0],llc-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[5],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/program.o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[5].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].label,native-runner
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv.length,8
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[2],-static
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[6],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[6].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].label,bpf-runner
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv.length,14
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[2],-static
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[4],-I
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[6],-I
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[9],-lelf
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[10],-lz
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[11],-lzstd
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[12],-o
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].argv[13],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[7].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].label,native-kvm
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv.length,16
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[3],host
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[5],4
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[6],-m
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[7],1024
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native-initramfs.gz
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[12],-append
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].returncode,0
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[8].host_reclaimed,true
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].label,bpf-kvm
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv.length,16
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[3],host
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[5],4
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[6],-m
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[7],1024
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/bzImage
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf-initramfs.gz
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[12],-append
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].returncode,1
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].stopped_after_marker,false
+v-instruction-reader-regressions-20261013/differential-image-diagnostic/commands.json.gz,0,json,[9].host_reclaimed,false
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,.length,10
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].label,native-source
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].argv.length,4
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[0].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].label,bpf-source
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].argv.length,4
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[1].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].label,bpf-instructions
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv.length,9
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/assembly.so
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[3],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/kop-bindings.so
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[7],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].argv[8],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[2].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].label,bpf-argument-types
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv.length,7
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/types.so
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/instructions.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[5],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[3].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv.length,8
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[0],opt-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/subprograms.so
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/argument-types.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[6],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[4].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].label,bpf-object
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv.length,7
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[0],llc-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/fixed.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[5],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/program.o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[5].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].label,native-runner
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv.length,8
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[2],-static
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native.bc
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[6],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[6].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].label,bpf-runner
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv.length,14
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[0],clang-18
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[1],-O2
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[2],-static
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[4],-I
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[6],-I
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[9],-lelf
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[10],-lz
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[11],-lzstd
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[12],-o
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].argv[13],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[7].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].label,native-kvm
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv.length,16
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[3],host
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[5],4
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[6],-m
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[7],1024
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/native-initramfs.gz
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[12],-append
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[8].host_reclaimed,true
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].label,bpf-kvm
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv.length,16
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[0],qemu-system-x86_64
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[1],-enable-kvm
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[2],-cpu
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[3],host
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[4],-smp
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[5],4
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[6],-m
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[7],1024
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[8],-kernel
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[10],-initrd
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[11],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/differential/bpf-initramfs.gz
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[12],-append
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[14],-nographic
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].argv[15],-no-reboot
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].returncode,0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].stopped_after_marker,true
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/commands.json.gz,0,json,[9].host_reclaimed,true
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/stock-verifier.log.gz,235,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/bpf-kvm.log.gz,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=31
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/bpf-kvm.log.gz,11,field,btf,13
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/bpf-kvm.log.gz,11,field,functions,3
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/bpf-kvm.log.gz,11,field,globals,3
+v-instruction-reader-regressions-20261013/differential-name-diagnostic/bpf-kvm.log.gz,11,field,instructions,31
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,.length,8
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv.length,13
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[0],clang-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[1],-target
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[2],bpf
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[3],-O2
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[4],-g
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[5],-fno-delete-null-pointer-checks
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[6],-DKOP_REQUIRED_BYTE_READER
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[7],-DKOP_READER_NULL_INPUT
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[8],-emit-llvm
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[9],-c
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[10],/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[11],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].argv[12],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/source.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[0].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv.length,7
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[0],opt-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/assembly.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/kop-bindings.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/source.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[5],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/instructions.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[1].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv.length,6
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[0],opt-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-kop-buffer-regressions-20261013/types.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-btf-types,verify"
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/instructions.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[4],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/types.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[2].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv.length,7
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[0],llc-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/types.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[5],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-NULL/program.o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[3].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv.length,13
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[0],clang-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[1],-target
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[2],bpf
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[3],-O2
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[4],-g
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[5],-fno-delete-null-pointer-checks
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[6],-DKOP_REQUIRED_BYTE_READER
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[7],-DKOP_READER_SHORT_INPUT
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[8],-emit-llvm
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[9],-c
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[10],/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[11],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].argv[12],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/source.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[4].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv.length,7
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[0],opt-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/assembly.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/kop-bindings.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/source.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[5],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/instructions.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[5].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv.length,6
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[0],opt-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-kop-buffer-regressions-20261013/types.so
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-types,verify"
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/instructions.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[4],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/types.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[6].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv.length,7
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[0],llc-18
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[1],-mtriple=bpf
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[2],-mcpu=v3
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[3],-filetype=obj
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[4],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/types.bc
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[5],-o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].argv[6],/workspaces/repository/.build/v-kop-buffer-regressions-20261013/negative-SHORT/program.o
+v-instruction-reader-regressions-20261013/negative-loads/commands.json.gz,0,json,[7].rc,0
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.rc,-22
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.errno,22
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.stage,load
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.load_instructions,23
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.global_functions,0
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_bytes,4281
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_full,false
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_level,2
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.verifier_log,"Caller passes invalid args into func#2 ('koperation_scalar_read')
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,1.libbpf_log,"libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+libbpf: failed to load object '/objects/1.o'
+"
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.rc,-22
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.errno,22
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.stage,load
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.load_instructions,25
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.global_functions,0
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_capacity,8388608
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_bytes,4724
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_full,false
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_level,2
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.verifier_log,"invalid access to map value, value_size=7 off=0 size=8
+Caller passes invalid args into func#2 ('koperation_scalar_read')
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-instruction-reader-regressions-20261013/negative-loads/records.json.gz,0,json,2.libbpf_log,"libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+libbpf: failed to load object '/objects/2.o'
+"
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,call_parameters,1
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,container_relations,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,field_accesses,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,forward_enums,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,global_storage_roots,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,import_prototypes,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,indexed_object_arguments,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,instruction_reader_contracts,1
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,native_global_object_arguments,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,native_global_scalar_reads,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,prototypes,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,read_chain_loads,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-instruction-reader-regressions-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,user_address_copies,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,call_parameters,1
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,container_relations,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,field_accesses,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,forward_enums,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,global_storage_roots,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,import_prototypes,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,indexed_object_arguments,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,instruction_reader_contracts,1
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,native_global_object_arguments,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,native_global_scalar_reads,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,pointer_values,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,prototypes,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,read_chain_loads,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-instruction-reader-regressions-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,user_address_copies,0
+v-instruction-reader-regressions-20261013:artifact-counts,0,json,regular_files,73
+v-instruction-reader-regressions-20261013:artifact-counts,0,json,member_bytes,857465
+v-instruction-reader-regressions-20261013:artifact-counts,0,json,extensions..gz,60
+v-instruction-reader-regressions-20261013:artifact-counts,0,json,extensions..log,11
+v-instruction-reader-regressions-20261013:artifact-counts,0,json,extensions..json,2

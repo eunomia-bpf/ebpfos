@@ -1,0 +1,895 @@
+member,line_in_preview,record,key,value
+proto-perf-exclusive-20261013-01/status-addition.txt.gz,1,observation,text,"[Exclusive performance-event lookup/CSV](../experiments/proto/perf-exclusive-verified-steps/README.md): exclusive_event_installable cuts after loading the next event and checking the list head; nonexclusive unit shortcut, pointer identity and CPU equality/-1 wildcard stay intact. Query CPU address survives while both CPU reads remain in matching-unit iterations. Step/group admit at 235/291; 4,166 separate-native KVM comparisons preserve 229,436 ordered reads, zero errors. Exact edge and ten saved cells recorded for U; WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation."
+proto-perf-exclusive-20261013-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/1.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-perf-exclusive-20261013-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-perf-exclusive-20261013-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-perf-exclusive-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/reduced.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/0.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,rows,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,columns.length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows.length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[0].length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][2],result
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][3],raw
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[1].length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][0],inspection1
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][1],scoped extraction
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][2],missing separate exclusive_event_match definition; already inlined; no KVM
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][3],results/proto-perf-exclusive-inspect-20261013
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[2].length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][0],inspection2
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][1],one-member scope and layout inspection
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][2],complete original body and fields; no KVM
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][3],results/proto-perf-exclusive-inspect-20261013
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[3].length,4
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][0],01
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][1],build and separate native/eBPF KVM
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][2],unsplit rejection; both finite forms admit and all comparisons match
+proto-perf-exclusive-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][3],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-README.md.gz,11,observation,text,the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
+proto-perf-exclusive-20261013-01/published-README.md.gz,21,observation,text,**Result.** Unsplit rejects its loop at instruction 59 after 122 processed
+proto-perf-exclusive-20261013-01/published-README.md.gz,25,observation,text,prefix matches native with the result sentinel unpublished. Done and invalid
+proto-perf-exclusive-20261013-01/published-README.md.gz,28,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-perf-exclusive-20261013-01/published-README.md.gz,80,observation,text,"`exclusive_event_installable.bb.6`. Status is pending 0, complete 1, invalid"
+proto-perf-exclusive-20261013-01/published-README.md.gz,110,observation,text,python3 experiments/proto/perf-exclusive-verified-steps/run.py --out results/<fresh-run>
+proto-perf-exclusive-20261013-01/published-README.md.gz,111,observation,text,python3 experiments/proto/perf-exclusive-verified-steps/extract.py --raw results/<fresh-run>
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,rows,1
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns.length,7
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[0],function
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[3],cause
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,outcomes.length,1
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,outcomes[0].function,exclusive_event_installable
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows.length,1
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][0],exclusive_event_installable
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][2],841
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-perf-exclusive-20261013-01/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-perf-exclusive-20261013-01/published-confirmation.json.gz,0,json,commit,c34338b880c830be79609a7039299a660fb644c5
+proto-perf-exclusive-20261013-01/published-confirmation.json.gz,0,json,origin_main_contains_commit,true
+proto-perf-exclusive-20261013-01/published-confirmation.json.gz,0,json,prototype_clean,true
+proto-perf-exclusive-20261013-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-perf-exclusive-20261013-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/native-ir.log.gz,95,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,rows,2083
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns.length,18
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[0],id
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[2],capabilities
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[3],cpu
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[4],null_context
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[5],self_at
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[6],events_count
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[7],result
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[8],reads
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[9],visited
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[10],backedges
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[11],different_units
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[12],null_units
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[13],same_units
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[14],cpu_reads
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[15],witness
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[16],reason
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,columns[17],raw
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.0,1029
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.1,49
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.2,21
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.3,900
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.4,84
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.result.1,1221
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.result.0,862
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.nonexclusive,483
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.same_cpu,739
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.no_conflict,738
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.query_wildcard,99
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.candidate_wildcard,24
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.length,2083
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.nonexclusive,483
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.same_cpu,739
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.no_conflict,738
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.query_wildcard,99
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.candidate_wildcard,24
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,numeric.events_count.count,2083
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,numeric.events_count.min,0.0
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,numeric.events_count.max,257.0
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,numeric.events_count.sum,70650.0
+proto-perf-exclusive-20261013-01/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-perf-exclusive-20261013-01/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/traced.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-perf-exclusive-20261013-01/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-perf-exclusive-20261013-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native.o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/control""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/control-build.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/control-build.log.gz,1,field,std,"c++17"","
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,9,observation,text,matches native; done and invalid phases leave storage unchanged.
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,13,observation,text,rejected at instruction 64 in its context. The private unsplit form rejects
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,14,observation,text,at instruction 59 after 122 processed instructions and twelve states.
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,40,observation,text,capabilities. Unit mismatch occurs in 824 histories and gates both CPU reads.
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,49,observation,text,that extraction with exact layout checks before either guest. No failed or
+proto-perf-exclusive-20261013-01/published-analysis.md.gz,50,observation,text,host-only attempt receives a KVM verdict. Inspection temporaries were removed
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,rows,4167
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns.length,16
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[3],column_4
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[4],column_5
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[5],column_6
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[6],column_7
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[7],column_8
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[8],column_9
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[9],column_10
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[10],column_11
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[11],column_12
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[12],column_13
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[13],column_14
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[14],column_15
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,columns[15],column_16
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/published-cases.csv.gz,0,json,small_rows.length,0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,rows,4
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns.length,23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][9],122
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][11],12
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][12],12
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 59
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][2],178
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][3],940
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][4],438568
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][5],128
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][6],10
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][8],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][9],235
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][11],18
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][12],18
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][15],2083
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][16],114718
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][17],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][18],36909
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][19],256
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][2],241
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][3],1225
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][4],438568
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][5],128
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][6],10
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][8],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][9],291
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][11],25
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][12],25
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][15],2083
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][16],114718
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][17],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][18],2245
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][19],16
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-perf-exclusive-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/ir-16.log.gz,153,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-exclusive-20261013-01/ir-16.log.gz,295,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-exclusive-20261013-01/ir-16.log.gz,449,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,450,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,454,observation,text,"!7 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,460,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95e92c3d80a94ac9547ee7e6f9f11393"")"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,483,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-exclusive-20261013-01/ir-16.log.gz,496,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-exclusive-20261013-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/1.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-perf-exclusive-20261013-01/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-perf-exclusive-20261013-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/ir-1.log.gz,153,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-exclusive-20261013-01/ir-1.log.gz,295,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-exclusive-20261013-01/ir-1.log.gz,322,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,323,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,327,observation,text,"!7 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,333,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95e92c3d80a94ac9547ee7e6f9f11393"")"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,356,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-exclusive-20261013-01/ir-1.log.gz,369,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-exclusive-20261013-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/16.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv.length,16
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[3],host
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[5],4
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/compiled-guest/initramfs.gz
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-exclusive-20261013-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-exclusive-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/ir-0.log.gz,132,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !116"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,208,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,214,observation,text,"switch i64 %50, label %invalid ["
+proto-perf-exclusive-20261013-01/ir-0.log.gz,241,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,242,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,246,observation,text,"!7 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""55bbe0b07d7e0ab237db471abc9a872d"")"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,252,observation,text,"!13 = !DIFile(filename: ""results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95e92c3d80a94ac9547ee7e6f9f11393"")"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,275,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-exclusive-20261013-01/ir-0.log.gz,288,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-exclusive-20261013-01/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/traced.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/traced-shape.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/0.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-perf-exclusive-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-perf-exclusive-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[3],782022
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native-guest/initramfs.gz
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-exclusive-20261013-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[3],782022
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/compiled-guest/initramfs.gz
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-exclusive-20261013-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-exclusive-20261013-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-perf-exclusive-20261013-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,function,exclusive_event_installable
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-perf-exclusive-20261013-01/context.json.gz,0,json,scope,Exclusive event lookup retains performance-unit identity and CPU wildcard predicates; private source objects; no new operation or full batch
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,.length,1
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].commit,c34338b880c830be79609a7039299a660fb644c5
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].previous,5e5ad7f2ccc5f4a32bfefe66a0c9311fab95a541
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths.length,18
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[0],experiments/proto/perf-exclusive-verified-steps/README.md
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[1],experiments/proto/perf-exclusive-verified-steps/analysis.md
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[2],experiments/proto/perf-exclusive-verified-steps/attempts.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[3],experiments/proto/perf-exclusive-verified-steps/boundaries.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[4],experiments/proto/perf-exclusive-verified-steps/cases.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[5],experiments/proto/perf-exclusive-verified-steps/cases.h
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[6],experiments/proto/perf-exclusive-verified-steps/control.cpp
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[7],experiments/proto/perf-exclusive-verified-steps/coverage.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[8],experiments/proto/perf-exclusive-verified-steps/extract.py
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[9],experiments/proto/perf-exclusive-verified-steps/fixture.h
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[10],experiments/proto/perf-exclusive-verified-steps/measurements.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[11],experiments/proto/perf-exclusive-verified-steps/native-edges.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[12],experiments/proto/perf-exclusive-verified-steps/native.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[13],experiments/proto/perf-exclusive-verified-steps/priority.csv
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[14],experiments/proto/perf-exclusive-verified-steps/reader.bpf.c
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[15],experiments/proto/perf-exclusive-verified-steps/run.py
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[16],experiments/proto/perf-exclusive-verified-steps/shape.cpp
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].paths[17],docs/implementation.md
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].foreign_staged_preserved.length,0
+proto-perf-exclusive-20261013-01/publication.json.gz,0,json,[0].output,"[main c34338b88] proto: preserve exclusive event matching across returning loop steps
+ 18 files changed, 8960 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/README.md
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/analysis.md
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/attempts.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/boundaries.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/cases.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/cases.h
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/control.cpp
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/coverage.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/extract.py
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/fixture.h
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/measurements.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/native-edges.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/native.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/priority.csv
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/reader.bpf.c
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/run.py
+ create mode 100644 experiments/proto/perf-exclusive-verified-steps/shape.cpp
+"
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv.length,16
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[3],host
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[4],-smp
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[5],4
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[6],-m
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[7],1024
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native-guest/initramfs.gz
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[12],-append
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-exclusive-20261013-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-exclusive-20261013-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/members"", ""--entry"", ""exclusive_event_installable"", ""--out"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source-graph.tsv""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/source-ir.log.gz,95,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-exclusive-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-exclusive-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-exclusive-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/shape.cpp:3:
+proto-perf-exclusive-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/sources/perf-exclusive-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-perf-exclusive-20261013-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/16.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-perf-exclusive-20261013-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-perf-exclusive-20261013-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-perf-exclusive-20261013-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-exclusive-20261013-01/native-serial.log.gz,1890,observation,text,PROTO_RESULTS_END
+proto-perf-exclusive-20261013-01/native-host-guest.json.gz,0,json,returncode,0
+proto-perf-exclusive-20261013-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-perf-exclusive-20261013-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-exclusive-20261013-01/compiled-serial.log.gz,741,observation,text,PROTO_RESULTS_END
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,rows,15
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns.length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[0],category
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[1],cases
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[2],reads
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[3],backedges
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[4],installable
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,columns[5],raw
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.nonexclusive,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.null_context,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.exclusive_empty,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.different_units,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.null_unit,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.same_cpu,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.candidate_wildcard,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.query_wildcard,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.other_negative_cpu,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.witness_first,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.witness_middle,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.witness_last,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.self_candidate,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.257_events,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,counts.category.repeat_query_cpu,1
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows.length,15
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][0],nonexclusive
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][1],483
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][2],966
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][3],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][4],483
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][0],null_context
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][1],21
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][2],42
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][4],21
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][0],exclusive_empty
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][1],28
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][2],84
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][3],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][4],28
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][0],different_units
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][1],824
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][2],67960
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][3],26649
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][4],530
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][0],null_unit
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][1],391
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][2],32927
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][3],10296
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][4],259
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][0],same_cpu
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][1],739
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][2],69960
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][3],23535
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][0],candidate_wildcard
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][1],24
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][2],144
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][3],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][0],query_wildcard
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][1],99
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][2],666
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][3],36
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][0],other_negative_cpu
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][1],404
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][2],46546
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][3],14346
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][4],94
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][0],witness_first
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][1],472
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][2],2832
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][3],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][0],witness_middle
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][1],213
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][2],23184
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][3],7881
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][0],witness_last
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][1],177
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][2],44754
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][3],15690
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][0],self_candidate
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][1],84
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][2],7560
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][3],3528
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][4],0
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][0],257_events
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][1],201
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][2],79545
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][3],27657
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][4],39
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14].length,6
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][0],repeat_query_cpu
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][1],288
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][2],73536
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][3],20520
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][4],96
+proto-perf-exclusive-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][5],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/16.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.function,exclusive_event_installable
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 64
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,blocker.callee,exclusive_event_installable
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,blocker.functions,841
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-perf-exclusive-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-perf-exclusive-20261013-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/shape"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/native.bc""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,rows,1
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns.length,9
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[2],header
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[7],source_writes
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows.length,1
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][1],exclusive_event_installable.bb.5 -> exclusive_event_installable.bb.3
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][2],exclusive_event_installable.bb.3
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][3],36909
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][4],546
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][5],already loaded next event %43 assigned to PHI %23; sampled query unit %10 list head %17 and query CPU address %22
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][6],read saved next event unit; matching unit reads candidate CPU then query CPU again; do not reread prior link or unit capabilities
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-perf-exclusive-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-perf-exclusive-20261013-01
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,rows,2083
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns.length,13
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[0],id
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[1],kind
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[2],capabilities
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[3],cpu
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[4],null_context
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[5],self_at
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[6],events_count
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[7],result
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[8],traced_result
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[9],expected
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[10],events
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[11],input_errors
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,columns[12],errors
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.kind.0,1029
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.kind.1,49
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.kind.2,21
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.kind.3,900
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.kind.4,84
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.result.1,1221
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.result.0,862
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.traced_result.1,1221
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,counts.traced_result.0,862
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,outcomes.length,2083
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,numeric.events_count.count,2083
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,numeric.events_count.min,0.0
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,numeric.events_count.max,257.0
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,numeric.events_count.sum,70650.0
+proto-perf-exclusive-20261013-01/published-native.csv.gz,0,json,small_rows.length,0
+proto-perf-exclusive-20261013-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-exclusive-20261013-01/work/1.o""], ""rc"": 0}"
+proto-perf-exclusive-20261013-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-perf-exclusive-20261013-01/compiled/1-verifier.log.gz,898,observation,text,stack depth 0+0+0
+proto-perf-exclusive-20261013-01/compiled/1-verifier.log.gz,899,observation,text,processed 235 insns (limit 1000000) max_states_per_insn 1 total_states 18 peak_states 18 mark_read 0
+proto-perf-exclusive-20261013-01/compiled/0-verifier.log.gz,653,observation,text,infinite loop detected at insn 59
+proto-perf-exclusive-20261013-01/compiled/0-verifier.log.gz,657,observation,text,stack depth 0+24+0
+proto-perf-exclusive-20261013-01/compiled/0-verifier.log.gz,658,observation,text,processed 122 insns (limit 1000000) max_states_per_insn 1 total_states 12 peak_states 12 mark_read 0
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,rows,4167
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns.length,16
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-perf-exclusive-20261013-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-perf-exclusive-20261013-01/compiled/kernel.log.gz,350,observation,text,"[    1.312050] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-perf-exclusive-20261013-01/compiled/kernel.log.gz,357,observation,text,[    1.327465] busybox (68) used greatest stack depth: 13848 bytes left
+proto-perf-exclusive-20261013-01/compiled/kernel.log.gz,362,observation,text,[   12.102637] control (73) used greatest stack depth: 13032 bytes left
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,rows,4
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][3],178
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][4],940
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][5],438568
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][3],241
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1225
+proto-perf-exclusive-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][5],438568
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],4166
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-perf-exclusive-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,53,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,65,observation,text,libbpf: prog 'reference_entry': BPF program load failed: -EINVAL
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,66,observation,text,libbpf: prog 'reference_entry': failed to load: -EINVAL
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,67,observation,text,libbpf: failed to load object '/0.o'
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,120,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-exclusive-20261013-01/compiled/control.log.gz,201,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-exclusive-20261013-01/compiled/16-verifier.log.gz,1228,observation,text,stack depth 0+0+0+0
+proto-perf-exclusive-20261013-01/compiled/16-verifier.log.gz,1229,observation,text,processed 291 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,rows,2083
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns.length,13
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[0],id
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[1],kind
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[2],capabilities
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[3],cpu
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[4],null_context
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[5],self_at
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[6],events_count
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[7],result
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[8],traced_result
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[9],expected
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[10],events
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,columns[12],errors
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,preface.length,0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,schema_known,true
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.kind.0,1029
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.kind.1,49
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.kind.2,21
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.kind.3,900
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.kind.4,84
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.result.1,1221
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.result.0,862
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.1,1221
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.0,862
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,outcomes.length,2083
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,numeric.events_count.count,2083
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,numeric.events_count.min,0.0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,numeric.events_count.max,257.0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,numeric.events_count.sum,70650.0
+proto-perf-exclusive-20261013-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-perf-exclusive-20261013-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-perf-exclusive-20261013-01/native/kernel.log.gz,350,observation,text,"[    1.314455] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-perf-exclusive-20261013-01/native/kernel.log.gz,357,observation,text,[    1.327259] busybox (69) used greatest stack depth: 13848 bytes left
+proto-perf-exclusive-20261013-01/native/kernel.log.gz,358,observation,text,[    1.345645] busybox (73) used greatest stack depth: 13352 bytes left
+proto-perf-exclusive-20261013-01:artifact-counts,0,json,regular_files,104
+proto-perf-exclusive-20261013-01:artifact-counts,0,json,member_bytes,2746823
+proto-perf-exclusive-20261013-01:artifact-counts,0,json,extensions..gz,104

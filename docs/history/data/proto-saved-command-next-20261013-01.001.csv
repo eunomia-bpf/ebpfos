@@ -1,0 +1,963 @@
+member,line_in_preview,record,key,value
+proto-saved-command-next-20261013-01/status-addition.txt.gz,1,observation,text,"[Saved-command table iterator/CSV](../experiments/proto/saved-command-next-verified-steps/README.md): saved_cmdlines_next cuts after the empty-slot advance and sampled-end check; initial skip, single position increment and global/header sampling stay before re-entry. Step/group admit at 367/430; 4,894 separate-native KVM comparisons preserve 398,374 ordered reads and exactly 4,894 position writes, zero errors. Wrap-to-zero retains the original skip; exact edge and eleven saved cells recorded for U. WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation."
+proto-saved-command-next-20261013-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/1.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-saved-command-next-20261013-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-saved-command-next-20261013-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-saved-command-next-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/reduced.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/0.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,rows,3
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,columns.length,4
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows.length,3
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[0].length,4
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][2],result
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][3],raw
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[1].length,4
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][0],inspection
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][1],scoped source and layout inspection
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][2],success; original global and single source write retained; no KVM
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][3],results/proto-saved-command-next-inspect-20261013
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[2].length,4
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][1],build and separate native/eBPF KVM
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][2],unsplit rejection; both finite forms admit and all comparisons match
+proto-saved-command-next-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][3],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-README.md.gz,11,observation,text,parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
+proto-saved-command-next-20261013-01/published-README.md.gz,21,observation,text,**Result.** Unsplit rejects its loop at instruction 59 after 358 processed
+proto-saved-command-next-20261013-01/published-README.md.gz,25,observation,text,"position cell, zero errors. Every pending prefix matches native: the result"
+proto-saved-command-next-20261013-01/published-README.md.gz,27,observation,text,increment. Done and invalid phases leave all storage unchanged.
+proto-saved-command-next-20261013-01/published-README.md.gz,29,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-saved-command-next-20261013-01/published-README.md.gz,52,observation,text,"| 1 | `saved_cmdlines_next.bb.5` → `saved_cmdlines_next.bb.4` | `%39` is the next slot pointer after advancing four bytes past an empty slot; its unsigned comparison against sampled end `%32` passed. Assign it to cursor PHI `%34`. The position write has already occurred. | Read this saved next slot. Do not repeat the position read/write, initial skip or `savedcmd`/table/count reads. |"
+proto-saved-command-next-20261013-01/published-README.md.gz,83,observation,text,"at `saved_cmdlines_next.bb.6`. Status is pending 0, complete 1, invalid phase/null"
+proto-saved-command-next-20261013-01/published-README.md.gz,84,observation,text,record 2. The source position cell is distinct from this published result.
+proto-saved-command-next-20261013-01/published-README.md.gz,117,observation,text,python3 experiments/proto/saved-command-next-verified-steps/run.py --out results/<fresh-run>
+proto-saved-command-next-20261013-01/published-README.md.gz,118,observation,text,python3 experiments/proto/saved-command-next-verified-steps/extract.py --raw results/<fresh-run>
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,rows,1
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns.length,7
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[0],function
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[3],cause
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,outcomes.length,1
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,outcomes[0].function,saved_cmdlines_next
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows.length,1
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][0],saved_cmdlines_next
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T140427Z
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][2],841
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-saved-command-next-20261013-01/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-saved-command-next-20261013-01/published-confirmation.json.gz,0,json,commit,70031416919952730fdf9f07584a39a1a3abd47f
+proto-saved-command-next-20261013-01/published-confirmation.json.gz,0,json,origin_main_contains_commit,true
+proto-saved-command-next-20261013-01/published-confirmation.json.gz,0,json,prototype_clean,true
+proto-saved-command-next-20261013-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-saved-command-next-20261013-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/native-ir.log.gz,72,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,rows,2447
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns.length,19
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[0],id
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[2],length
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[3],start
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[4],first
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[5],initial_position
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[6],position
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[7],count
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[8],null_seq
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[9],count_read
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[10],skipped_initial
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[11],result
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[12],reads
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[13],writes
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[14],visited
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[15],backedges
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[16],witness
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[17],value
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,columns[18],raw
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.0,2400
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.1,15
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.2,16
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.3,16
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.0,2029
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098648,27
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098660,25
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098672,48
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098680,25
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098712,57
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098776,25
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295098904,52
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295099160,25
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295099672,52
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295100696,25
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,counts.result.4295102744,57
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,outcomes.length,2447
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count.count,2447
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count.min,0.0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count.max,1.8446744073709552e+19
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count.sum,1.6602069666338596e+22
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count_read.count,2447
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count_read.min,0.0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count_read.max,1.0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,numeric.count_read.sum,432.0
+proto-saved-command-next-20261013-01/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-saved-command-next-20261013-01/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/traced.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-saved-command-next-20261013-01/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-saved-command-next-20261013-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native.o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/control""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/control-build.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/control-build.log.gz,1,field,std,"c++17"","
+proto-saved-command-next-20261013-01/published-analysis.md.gz,11,observation,text,position and unpublished result; done and invalid phases leave storage unchanged.
+proto-saved-command-next-20261013-01/published-analysis.md.gz,15,observation,text,rejected at instruction 48 in its context. The private unsplit form rejects
+proto-saved-command-next-20261013-01/published-analysis.md.gz,16,observation,text,at instruction 59 after 358 processed instructions and fourteen states.
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,rows,4895
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns.length,20
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[3],column_4
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[4],column_5
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[5],column_6
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[6],column_7
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[7],column_8
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[8],column_9
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[9],column_10
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[10],column_11
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[11],column_12
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[12],column_13
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[13],column_14
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[14],column_15
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[15],column_16
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[16],column_17
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[17],column_18
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[18],column_19
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,columns[19],column_20
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/published-cases.csv.gz,0,json,small_rows.length,0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,rows,4
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns.length,23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][9],358
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][11],14
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][12],14
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 59
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][2],209
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][3],1104
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][4],185656
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][5],136
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][6],11
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][8],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][9],367
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][11],25
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][12],25
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][15],2447
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][16],199187
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][17],2447
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][18],187957
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][19],1024
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][2],272
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][3],1389
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][4],185656
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][5],136
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][6],11
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][8],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][9],430
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][11],33
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][12],33
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][15],2447
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][16],199187
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][17],2447
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][18],11051
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][19],64
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-saved-command-next-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/ir-16.log.gz,174,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-saved-command-next-20261013-01/ir-16.log.gz,313,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-saved-command-next-20261013-01/ir-16.log.gz,468,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-saved-command-next-20261013-01/ir-16.log.gz,469,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-16.log.gz,473,observation,text,"!7 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-16.log.gz,479,observation,text,"!13 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8745fcf5bed0a207701bbec350e8223a"")"
+proto-saved-command-next-20261013-01/ir-16.log.gz,502,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-saved-command-next-20261013-01/ir-16.log.gz,515,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-saved-command-next-20261013-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/1.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-saved-command-next-20261013-01/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-saved-command-next-20261013-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/ir-1.log.gz,174,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-saved-command-next-20261013-01/ir-1.log.gz,313,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-saved-command-next-20261013-01/ir-1.log.gz,341,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-saved-command-next-20261013-01/ir-1.log.gz,342,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-1.log.gz,346,observation,text,"!7 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-1.log.gz,352,observation,text,"!13 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8745fcf5bed0a207701bbec350e8223a"")"
+proto-saved-command-next-20261013-01/ir-1.log.gz,375,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-saved-command-next-20261013-01/ir-1.log.gz,388,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-saved-command-next-20261013-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/16.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv.length,16
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[3],host
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[5],4
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-saved-command-next-20261013-01/work/compiled-guest/initramfs.gz
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-saved-command-next-20261013-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-saved-command-next-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/ir-0.log.gz,152,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !147"
+proto-saved-command-next-20261013-01/ir-0.log.gz,225,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-saved-command-next-20261013-01/ir-0.log.gz,231,observation,text,"switch i64 %46, label %invalid ["
+proto-saved-command-next-20261013-01/ir-0.log.gz,259,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-saved-command-next-20261013-01/ir-0.log.gz,260,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-0.log.gz,264,observation,text,"!7 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""3abad36ec21e43082352b043109bfe4b"")"
+proto-saved-command-next-20261013-01/ir-0.log.gz,270,observation,text,"!13 = !DIFile(filename: ""results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8745fcf5bed0a207701bbec350e8223a"")"
+proto-saved-command-next-20261013-01/ir-0.log.gz,293,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-saved-command-next-20261013-01/ir-0.log.gz,306,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-saved-command-next-20261013-01/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/traced.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/traced-shape.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/0.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-saved-command-next-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-saved-command-next-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[3],788191
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native-guest/initramfs.gz
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-saved-command-next-20261013-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[3],788191
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-saved-command-next-20261013-01/work/compiled-guest/initramfs.gz
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-saved-command-next-20261013-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-saved-command-next-20261013-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-saved-command-next-20261013-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-saved-command-next-20261013-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-saved-command-next-20261013-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-saved-command-next-20261013-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-saved-command-next-20261013-01/context.json.gz,0,json,function,saved_cmdlines_next
+proto-saved-command-next-20261013-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-saved-command-next-20261013-01/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-saved-command-next-20261013-01/context.json.gz,0,json,scope,Saved command-table scan retains initial skip and one-time position write; private source objects; no new operation or full batch
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,.length,1
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].commit,70031416919952730fdf9f07584a39a1a3abd47f
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].previous,f3be9ab7fecd0e15ab9423a698b4ae463f4b6f2f
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths.length,18
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[0],experiments/proto/saved-command-next-verified-steps/README.md
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[1],experiments/proto/saved-command-next-verified-steps/analysis.md
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[2],experiments/proto/saved-command-next-verified-steps/attempts.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[3],experiments/proto/saved-command-next-verified-steps/boundaries.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[4],experiments/proto/saved-command-next-verified-steps/cases.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[5],experiments/proto/saved-command-next-verified-steps/cases.h
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[6],experiments/proto/saved-command-next-verified-steps/control.cpp
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[7],experiments/proto/saved-command-next-verified-steps/coverage.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[8],experiments/proto/saved-command-next-verified-steps/extract.py
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[9],experiments/proto/saved-command-next-verified-steps/fixture.h
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[10],experiments/proto/saved-command-next-verified-steps/measurements.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[11],experiments/proto/saved-command-next-verified-steps/native-edges.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[12],experiments/proto/saved-command-next-verified-steps/native.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[13],experiments/proto/saved-command-next-verified-steps/priority.csv
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[14],experiments/proto/saved-command-next-verified-steps/reader.bpf.c
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[15],experiments/proto/saved-command-next-verified-steps/run.py
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[16],experiments/proto/saved-command-next-verified-steps/shape.cpp
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].paths[17],docs/implementation.md
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].foreign_staged_preserved.length,0
+proto-saved-command-next-20261013-01/publication.json.gz,0,json,[0].output,"[main 700314169] proto: preserve saved-command position writes across returning scans
+ 18 files changed, 10422 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/README.md
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/analysis.md
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/attempts.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/boundaries.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/cases.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/cases.h
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/control.cpp
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/coverage.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/extract.py
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/fixture.h
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/measurements.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/native-edges.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/native.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/priority.csv
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/reader.bpf.c
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/run.py
+ create mode 100644 experiments/proto/saved-command-next-verified-steps/shape.cpp
+"
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv.length,16
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[3],host
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[4],-smp
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[5],4
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[6],-m
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[7],1024
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native-guest/initramfs.gz
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[12],-append
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-saved-command-next-20261013-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-saved-command-next-20261013-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/members"", ""--entry"", ""saved_cmdlines_next"", ""--out"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source-graph.tsv""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/source-ir.log.gz,72,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-saved-command-next-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-saved-command-next-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-saved-command-next-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/shape.cpp:3:
+proto-saved-command-next-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-saved-command-next-20261013-01/work/sources/saved-command-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-saved-command-next-20261013-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/16.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-saved-command-next-20261013-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-saved-command-next-20261013-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-saved-command-next-20261013-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-saved-command-next-20261013-01/native-serial.log.gz,1536,observation,text,PROTO_RESULTS_END
+proto-saved-command-next-20261013-01/native-host-guest.json.gz,0,json,returncode,0
+proto-saved-command-next-20261013-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-saved-command-next-20261013-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-saved-command-next-20261013-01/compiled-serial.log.gz,931,observation,text,PROTO_RESULTS_END
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,rows,15
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns.length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[0],category
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[1],cases
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[2],reads
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[3],writes
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[4],backedges
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[5],found
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,columns[6],raw
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.empty_table,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.no_initial_skip,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.count_causes_skip,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.position_causes_skip,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.position_wrap,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.signed_max_crossing,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.null_seq,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.past_end,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.missing,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.found,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.zero_pid,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.high_bit_pid,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.duplicate_first,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.duplicate_after_skip,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,counts.category.1025_slots,1
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows.length,15
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][0],empty_table
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][1],96
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][2],400
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][3],96
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][4],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][5],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][0],no_initial_skip
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][1],116
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][2],6108
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][3],116
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][4],5464
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][5],47
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][0],count_causes_skip
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][1],316
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][2],29559
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][3],316
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][4],27843
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][5],61
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][0],position_causes_skip
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][1],2015
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][2],163520
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][3],2015
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][4],154650
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][5],310
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][0],position_wrap
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][1],403
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][2],32704
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][3],403
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][4],30930
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][5],62
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][0],signed_max_crossing
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][1],403
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][2],32704
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][3],403
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][4],30930
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][5],62
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][0],null_seq
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][1],15
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][2],5260
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][3],15
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][4],5190
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][5],10
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][0],past_end
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][1],1437
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][2],5980
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][3],1437
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][4],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][5],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][0],missing
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][1],592
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][2],115172
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][3],592
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][4],112120
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][5],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][0],found
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][1],418
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][2],78035
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][3],418
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][4],75837
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][5],418
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][0],zero_pid
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][1],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][2],1404
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][3],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][4],1356
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][5],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][0],high_bit_pid
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][1],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][2],1404
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][3],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][4],1356
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][5],8
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][0],duplicate_first
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][1],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][2],96
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][3],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][4],0
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][5],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][0],duplicate_after_skip
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][1],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][2],5520
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][3],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][4],5424
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][5],16
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[13][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14].length,7
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][0],1025_slots
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][1],397
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][2],144520
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][3],397
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][4],142655
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][5],87
+proto-saved-command-next-20261013-01/published-coverage.csv.gz,0,json,small_rows[14][6],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/16.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.function,saved_cmdlines_next
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 48
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,blocker.callee,saved_cmdlines_next
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,blocker.functions,841
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-saved-command-next-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-saved-command-next-20261013-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/native.bc""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,rows,1
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns.length,10
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[2],header
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[7],source_writes_before_cut
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[8],source_writes_on_resume
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,columns[9],raw
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows.length,1
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0].length,10
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][1],saved_cmdlines_next.bb.5 -> saved_cmdlines_next.bb.4
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][2],saved_cmdlines_next.bb.4
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][3],187957
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][4],976
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][5],already incremented slot pointer %39 assigned to PHI %34; sampled end %32; original entry arguments and exit PHIs
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][6],read next saved slot; never repeat position increment initial skip global/table/count reads
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][7],1
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][8],0
+proto-saved-command-next-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][9],results/proto-saved-command-next-20261013-01
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,rows,2447
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns.length,15
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[0],id
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[1],kind
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[2],length
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[3],start
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[4],initial_position
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[5],count
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[6],null_seq
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[7],result
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[8],traced_result
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[9],expected
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[10],position
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[11],expected_position
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[12],events
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[13],input_errors
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,columns[14],errors
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.kind.0,2400
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.kind.1,15
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.kind.2,16
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.kind.3,16
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.0,2029
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098648,27
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098660,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098672,48
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098680,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098712,57
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098776,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295098904,52
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295099160,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295099672,52
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295100696,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.result.4295102744,57
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.0,2029
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098648,27
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098660,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098672,48
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098680,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098712,57
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098776,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295098904,52
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295099160,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295099672,52
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295100696,25
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,counts.traced_result.4295102744,57
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,outcomes.length,2447
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,numeric.count.count,2447
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,numeric.count.min,0.0
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,numeric.count.max,1.8446744073709552e+19
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,numeric.count.sum,1.6602069666338596e+22
+proto-saved-command-next-20261013-01/published-native.csv.gz,0,json,small_rows.length,0
+proto-saved-command-next-20261013-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-saved-command-next-20261013-01/work/1.o""], ""rc"": 0}"
+proto-saved-command-next-20261013-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-saved-command-next-20261013-01/compiled/1-verifier.log.gz,1234,observation,text,stack depth 0+0+0+0+0
+proto-saved-command-next-20261013-01/compiled/1-verifier.log.gz,1235,observation,text,processed 367 insns (limit 1000000) max_states_per_insn 1 total_states 25 peak_states 25 mark_read 0
+proto-saved-command-next-20261013-01/compiled/0-verifier.log.gz,1070,observation,text,infinite loop detected at insn 59
+proto-saved-command-next-20261013-01/compiled/0-verifier.log.gz,1074,observation,text,stack depth 0+8+0+0+0
+proto-saved-command-next-20261013-01/compiled/0-verifier.log.gz,1075,observation,text,processed 358 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 14 mark_read 0
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,rows,4895
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns.length,20
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-saved-command-next-20261013-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-saved-command-next-20261013-01/compiled/kernel.log.gz,350,observation,text,"[    0.501899] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-saved-command-next-20261013-01/compiled/kernel.log.gz,357,observation,text,[    0.504531] busybox (71) used greatest stack depth: 13848 bytes left
+proto-saved-command-next-20261013-01/compiled/kernel.log.gz,362,observation,text,[   13.859092] control (76) used greatest stack depth: 13032 bytes left
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,rows,4
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][3],209
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1104
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][5],185656
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][3],272
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1389
+proto-saved-command-next-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][5],185656
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],4894
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-saved-command-next-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-saved-command-next-20261013-01/compiled/control.log.gz,59,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-saved-command-next-20261013-01/compiled/control.log.gz,75,observation,text,libbpf: prog 'reference_entry': BPF program load failed: -EINVAL
+proto-saved-command-next-20261013-01/compiled/control.log.gz,76,observation,text,libbpf: prog 'reference_entry': failed to load: -EINVAL
+proto-saved-command-next-20261013-01/compiled/control.log.gz,77,observation,text,libbpf: failed to load object '/0.o'
+proto-saved-command-next-20261013-01/compiled/control.log.gz,136,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-saved-command-next-20261013-01/compiled/control.log.gz,227,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-saved-command-next-20261013-01/compiled/16-verifier.log.gz,1572,observation,text,stack depth 0+0+0+0+0+0
+proto-saved-command-next-20261013-01/compiled/16-verifier.log.gz,1573,observation,text,processed 430 insns (limit 1000000) max_states_per_insn 3 total_states 33 peak_states 33 mark_read 0
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,rows,2447
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns.length,15
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[0],id
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[1],kind
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[2],length
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[3],start
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[4],initial_position
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[5],count
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[6],null_seq
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[7],result
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[8],traced_result
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[9],expected
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[10],position
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[11],expected_position
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[12],events
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[13],input_errors
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,columns[14],errors
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,preface.length,0
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,schema_known,true
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.kind.0,2400
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.kind.1,15
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.kind.2,16
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.kind.3,16
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.0,2029
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098648,27
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098660,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098672,48
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098680,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098712,57
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098776,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295098904,52
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295099160,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295099672,52
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295100696,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.result.4295102744,57
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.0,2029
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098648,27
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098660,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098672,48
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098680,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098712,57
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098776,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295098904,52
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295099160,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295099672,52
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295100696,25
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.4295102744,57
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,outcomes.length,2447
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,numeric.count.count,2447
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,numeric.count.min,0.0
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,numeric.count.max,1.8446744073709552e+19
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,numeric.count.sum,1.6602069666338596e+22
+proto-saved-command-next-20261013-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-saved-command-next-20261013-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-saved-command-next-20261013-01/native/kernel.log.gz,350,observation,text,"[    0.612539] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-saved-command-next-20261013-01/native/kernel.log.gz,357,observation,text,[    0.626416] busybox (72) used greatest stack depth: 13848 bytes left
+proto-saved-command-next-20261013-01/native/kernel.log.gz,358,observation,text,[    0.631796] busybox (75) used greatest stack depth: 13704 bytes left
+proto-saved-command-next-20261013-01/native/kernel.log.gz,359,observation,text,[    0.736492] control (77) used greatest stack depth: 13592 bytes left
+proto-saved-command-next-20261013-01:artifact-counts,0,json,regular_files,104
+proto-saved-command-next-20261013-01:artifact-counts,0,json,member_bytes,2699217
+proto-saved-command-next-20261013-01:artifact-counts,0,json,extensions..gz,104
