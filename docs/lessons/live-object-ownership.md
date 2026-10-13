@@ -33,3 +33,25 @@ Inventory all readers, writers, operations and deferred effects, including teard
 ## Related lessons
 
 [function type safety units](function-type-safety-units.md), [effect ledger retirement](effect-ledger-retirement.md), [switching rollback state](switching-rollback-state.md).
+
+## Data lifetime after removing all compiled versions, October 13
+
+[RT's storage ownership differential](../../experiments/rt-component-runtime/owned-storage-analysis.md)
+removes every independently loaded accounting program and closes its bootstrap
+map descriptors after a completed original Linux update. Without a data owner,
+all eight map IDs disappear and fresh compiled code observes initial total/data
+counters 101/19. The separate native source retains completed state, reaching
+137/55. Valid source admission and successful code removal did not preserve the
+object's lifetime; earlier replacement tests retained another descriptor.
+
+Compiled C now acquires the existing stock map reference independently of code
+and keeps it through removal and compatible reactivation. All 1,216 private
+bytes and one map ID survive eight gaps with no component code loaded; partial
+absent publication rollback retains completed work. Nine saved-handle release
+controls refuse after ownership reuse or removal, including eight numeric FD
+reuses. Final explicit data release observes eventual ENOENT, following the
+[existing deferred-destruction distinction](deferred-bpf-object-destruction.md).
+The primitive grants no typed pointer or layout/alias proof. One explicitly
+inventoried private object is covered; general Linux object/producer discovery,
+real process-mm lifetime and live BusyBox entry binding remain open. Design
+owns the existing lifetime and preservation obligations; no new rule is added.

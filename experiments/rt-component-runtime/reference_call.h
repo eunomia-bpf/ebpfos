@@ -9,6 +9,9 @@ struct rt_reference_call {
  unsigned long long flags;
  long long pages;
  unsigned int hold,before,after;
+#ifdef RT_REFERENCE_STORAGE
+ unsigned int retain;
+#endif
 };
 #else
 #include "pcpu_types.h"

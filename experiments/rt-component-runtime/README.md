@@ -557,3 +557,20 @@ python3 experiments/rt-component-runtime/run_load.py --layout --arrivals --out r
 python3 experiments/rt-component-runtime/run_load.py --layout --out results/rt-loaded-arrival-regression-NEW
 python3 experiments/rt-component-runtime/extract_loaded_arrivals.py --run results/rt-loaded-arrivals-NEW --regression results/rt-loaded-arrival-regression-NEW
 ```
+
+[Data ownership after complete code removal](owned-storage-analysis.md) gives
+compiled C an independent map reference. A no-reference KVM control loses
+completed accounting when fresh code allocates a new map. The repaired native/
+eBPF pair preserves every owned byte and map identity across eight complete
+removals/reactivations: 17 loads, 16 publications and 304 Linux source calls.
+Stale releases refuse after descriptor reuse, and the preceding accounting
+mode passes. This remains private state; live BusyBox replacement is zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --vm --storage --out results/rt-owned-storage-NEW
+python3 experiments/rt-component-runtime/run_load.py --vm --storage-unpinned --out results/rt-storage-unpinned-NEW
+```
+
+The second command is the expected counterexample: the compiled controller
+reports lost accounting. See the analysis and `extract_owned_storage.py` for
+its separate failed-host, no-reference, repaired and regression records.

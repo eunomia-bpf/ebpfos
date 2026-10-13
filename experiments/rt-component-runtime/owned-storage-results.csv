@@ -1,0 +1,8 @@
+run,mode,diagnostic,storage,control_rc,workload_rc,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,effect_partial_rollbacks,effect_removed_ledgers,effect_inverse_refusals,effect_failures,storage_reactivations,storage_acquisitions,storage_releases,stale_storage_refusals,storage_fd_reuse,storage_unowned_map_losses,storage_failures,rows_cases,rows_policy,rows_inflight,rows_effects,rows_held-state,rows_storage
+rt-storage-unpinned-20261013-01,host,unused no-reference diagnostic helper; no guest,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+rt-storage-unpinned-20261013-02,native,missing data owner,1,0,0,17,16,304,17,15,0,16,17,0,16,17,1,0,8,0,0,0,0,8,0,152,73,24,66,32,43
+rt-storage-unpinned-20261013-02,compiled,missing data owner,1,13,143,17,16,304,17,15,0,16,17,158,16,17,1,158,8,0,0,0,0,8,158,152,73,24,66,32,43
+rt-owned-storage-20261013-03,native,owned reference,1,0,0,17,16,304,17,15,0,16,17,0,16,17,1,0,8,9,9,9,8,0,0,152,73,24,66,32,51
+rt-owned-storage-20261013-03,compiled,owned reference,1,0,0,17,16,304,17,15,0,16,17,0,16,17,1,0,8,9,9,9,8,0,0,152,73,24,66,32,51
+rt-owned-storage-regression-20261013-01,native,previous mode,0,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0,,,,,,,,136,57,24,42,32,
+rt-owned-storage-regression-20261013-01,compiled,previous mode,0,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0,,,,,,,,136,57,24,42,32,

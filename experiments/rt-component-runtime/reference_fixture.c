@@ -52,6 +52,18 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
   for(unsigned i=0;i<2 && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
   if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(rt_reference_inventory(data)));break;
  }
+#ifdef RT_REFERENCE_STORAGE
+ case RT_REF_STORAGE_ACQUIRE:result=ebpfos_storage_acquire(&data->storage_owner,&data->storage,request->from);break;
+ case RT_REF_STORAGE_RELEASE:result=ebpfos_storage_release(&data->storage,request->expected);break;
+ case RT_REF_SCAN_ABSENT:{
+  long long generation=ebpfos_execution_snapshot(rt_reference_inventory(data));
+  if(generation<0){result=generation;break;}
+  result=ebpfos_drain_begin_absent(&data->scan,2,generation);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
+  if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(rt_reference_inventory(data)));break;
+ }
+ case RT_REF_ACTIVATE:result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,&data->registrations[index],rt_reference_registry(data));break;
+#endif
 #ifdef RT_REFERENCE_EFFECTS
 #ifdef RT_REFERENCE_LAYOUT
  case RT_REF_PUBLISH:

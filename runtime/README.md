@@ -288,3 +288,20 @@ completion once. Separate native/eBPF KVM matches 144 accepted operations and
 stale-command refusal after record reuse and retirement with a new accepted
 entry pending. The preceding layout mode passes. This extends private component
 execution; source continuations and live caller/context integration remain open.
+
+`compiled/storage.c` retains a prepared map independently of component code.
+The serialized data owner acquires its descriptor through the existing stock
+map-ID helper while a producer reference remains, and ends that lifetime
+explicitly. Code removal leaves data owned. Failed acquisition preserves the
+owner/reference, and delayed releases carry their saved ownership handle so
+numeric descriptor reuse cannot make them close a fresh reference. This grants
+no pointer authority, layout compatibility or discovery; complete data-user and
+producer membership remains the owner's obligation.
+[Storage ownership analysis/CSVs](../experiments/rt-component-runtime/owned-storage-analysis.md)
+reproduce lost accounting without that reference. With compiled ownership,
+separate native/eBPF KVM matches 304 original accounting calls, 17 loads and 16
+publications, preserving all 1,216 owned bytes and map identity through eight
+complete code removals and fresh-code reactivations. Absent publication rollback
+preserves completed data. Explicit final data release eventually removes the
+map ID. The previous accounting mode passes; real caller/context closure and
+live BusyBox binding remain open.

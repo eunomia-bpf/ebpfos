@@ -31,7 +31,11 @@ __attribute__((section("syscall"),used)) int rt_vm_reference(struct rt_reference
   rt_reference_loop(8388608,wait_for_release,(void *)0,0);
   if(!__sync_val_compare_and_swap(&rt_reference_hold.stop,0,0)){rt_reference_hold.timed_out=1;return -110;}
  }
+#ifdef RT_REFERENCE_STORAGE
+ RT_VM_SOURCE(&rt_vm_reference_owned,request->flags,request->retain?0:-request->pages);
+#else
  RT_VM_SOURCE(&rt_vm_reference_owned,request->flags,-request->pages);
+#endif
  request->after=RT_REFERENCE_VARIANT;
  request->block=(struct rt_vm_reference_state){rt_vm_reference_owned.total_vm,rt_vm_reference_owned.exec_vm,rt_vm_reference_owned.stack_vm,rt_vm_reference_owned.data_vm};
  return 0;
