@@ -1,0 +1,43 @@
+kind,name,before,after,detail
+priority,do_arch_prctl_64,,841,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+priority,preempt_schedule_notrace_thunk,,841,dependency not compiled
+priority,preempt_schedule_thunk,,841,dependency not compiled
+regressions,P-owned WK admission losses,,0,WK 140427Z completed run; current image registration causes canonical preparation failure separately
+regression,canonical native preparation,SIGABRT unsupported source scalar result,prepared,"C _Bool source debug/BTF objects have eight bits, LLVM register return one bit; exact boolean encodings required"
+control,boolean width,expected baseline refusal,candidate exact frame import,"one generic C family control, no native Linux entry test/execution"
+control,source-encoding,,refused,original frame remains executable and complete graph/type/checksum comparison stays required
+control,source-width,,refused,original frame remains executable and complete graph/type/checksum comparison stays required
+control,checksum,,refused,original frame remains executable and complete graph/type/checksum comparison stays required
+control,comparison,,refused,original frame remains executable and complete graph/type/checksum comparison stays required
+declaration control,ordinary,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,spelling,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,encoded,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,notrace,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,not-declared,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,return-value,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,argument,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,existing,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,conflict,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,unregistered,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,no-call,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,set-DF,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,wrong-register,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,stack-from-argument,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+declaration control,narrow-stack,,PASS,"prototype declaration only; original asm, register outputs and stack input unchanged; second pass idempotent"
+scoped source calls,before,,0,bound preempt_schedule_thunk void() calls; 2 inline preemption calls remain
+actual prototype,before,,,"image FUNC_PROTO void(), zero args; no generated return/stack value"
+scoped source calls,after,,2,bound preempt_schedule_thunk void() calls; 0 inline preemption calls remain
+actual prototype,after,,"declare !dbg !35722 !ebpfos.native.entry !35723 void @preempt_schedule_thunk() local_unnamed_addr section "".ksyms""","image FUNC_PROTO void(), zero args; no generated return/stack value"
+source-profile compile,before do_arch_prctl_64,,assembly-requirements,rc=1; embly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2148048633
+source-profile compile,after do_arch_prctl_64,,assembly-requirements,rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 at line 2148048633
+canonical compile,canonical-before do_arch_prctl_64,,assembly-requirements,rc=1; uires side effects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+canonical compile,canonical-after do_arch_prctl_64,,assembly-requirements,rc=1; uires side effects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+result,newly admitted,0,0,no source body emits in this step; no guest or full batch started
+image,native registry,207 declared / 150 registered / 57 unavailable,unchanged 278cb70f36ce,.build/p-native-core-boundaries-20261013/image; WK handoff unchanged
+publication trap,f90f92f86d41b5489739bd2fb9ae2a09215c2961,hook present,new header absent,"{""commit"": ""f90f92f86d41b5489739bd2fb9ae2a09215c2961"", ""hooks"": [""#include \""native_set/call_declarations.h\"""", ""    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);"", ""    if(assemblyDeclarations) outs()<<\""{\\\""native_assembly_declarations\\\"":\""<<assemblyDeclarations<<\""}\\n\"";""], ""missing_header_diagnostic"": ""fatal: path 'tools/componentizer/native_set/call_declarations.h' exists on disk, but not in 'f90f92f86'\n"", ""new_header_in_commit"": false, ""recovery"": ""preserve committed shared file, publish verified header and tests; no reset or rollback""}"
+control setup,small raw BTF,pointer storage mismatch,ELF BTF matches,pahole -J embeds the same source BTF in its actual 64-bit object; no product layout check changed
+identity,frozen source,,f90f92f86d41b5489739bd2fb9ae2a09215c2961,"both declaration arms retain V fixed instruction reader changes, same kernel/BTF/recipe; original old canonical failure retained"
+identity,baseline-types.so,,575b4b6770d30e66844cd714e72f4324cebdf3b4d3ba778dbb09595b13139d04,candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+identity,candidate-types.so,,9fc0eade52fcc03500239da6e1ae871b5486545369f09fccd039ef9bcdcd8cd4,candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+identity,fixed-baseline-types.so,,3b560cd8ed65c88277cb8ac996be3788f8e9be18a604f0b1194173cd411d29fd,candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common
+identity,fixed-candidate-types.so,,5a0f569ec2845f25ce2145930b401aeff7986416df6a73dbd00376e8ac8570e6,candidate fixed arms differ only in the missing-declaration rule; boolean-width fix common

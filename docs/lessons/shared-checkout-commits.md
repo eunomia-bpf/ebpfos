@@ -380,3 +380,14 @@ Stage the verified IRQ-only snapshot, preserving those live hunks. The first
 content guard stops staging; a subsequent empty-index commit attempt creates
 no commit. `results/sc-native-void-20261012/kernel-stage.json.gz` retains the
 correction, and final commit guards use fail-fast execution.
+
+## Shared hook captured before its header, 2026-10-13
+
+The [native-call declaration repair/CSV](../../experiments/p-asm-files/native-call-declarations-20261013.md)
+records `f90f92f86` including P's in-progress shared-file hooks while
+`call_declarations.h` was untracked. Reapplying those hooks to that committed
+snapshot first duplicated a local variable. Preserve the committed file and
+V's changes, deduplicate the private snapshot and verify both complete compiler
+arms before publishing the missing header/tests. `publication-gap.json.gz`
+under `results/p-native-call-declarations-20261013/` retains the commit, three
+hooks and missing-header lookup. No shared rollback or lost hunk is used.

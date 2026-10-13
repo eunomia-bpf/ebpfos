@@ -34,3 +34,13 @@ type `unsigned long` repairs inference; all 31 ABI/layout controls pass. Raw:
 The product still reads the actual image BTF.
 
 [btf storage extent](btf-storage-extent.md), [debug type recovery](debug-type-recovery.md), [measurement identity drift](measurement-identity-drift.md).
+
+## Scalar-only raw BTF recurrence, 2026-10-13
+
+The [boolean frame controls/CSV](../../experiments/p-asm-files/native-call-declarations-20261013.md)
+initially stop at “BTF and LLVM pointer storage sizes differ”: the detached
+small metadata lacks a fundamental long type needed for width inference.
+Embedding the same producer BTF with `pahole -J` in its actual 64-bit ELF
+repairs the diagnostic input. The product layout check is unchanged;
+`results/p-native-call-declarations-20261013/boolean-before.log.gz` retains
+the failure, with final source objects and five controls beside it.

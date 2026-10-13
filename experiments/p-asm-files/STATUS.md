@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox native-call declarations/CSV](native-call-declarations-20261013.md): **841 overlapping BusyBox
+closures**, P-owned WK losses 0. Boolean ABI preparation abort repaired;
+two source-profile preemption CALLs now bind through existing checked lowering.
+**0 admissions**: canonical DF/CPU storage and source GS storage remain.
+Twenty host controls pass; no guest or native-entry differential. V/U/SC:
+prototype availability supplies no CPU state or DF fact; WK image unchanged.
+
 [BusyBox debug/preemption boundaries/CSV](native-core-boundaries-20261013.md): WK `140427Z`
 ranks this class at **841 overlapping BusyBox closures**; P-owned losses 0.
 Bulk **207 declared / 150 registered / 57 unavailable**, image `278cb70f36ce`.

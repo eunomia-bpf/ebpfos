@@ -27,3 +27,13 @@ Compare signed and unsigned enums with the same width and values above the signe
 ## Related lessons
 
 [Debug type recovery](debug-type-recovery.md), [product generators](product-generators.md), [scalar entry extension](scalar-entry-extension.md).
+
+## C boolean object versus LLVM register width, 2026-10-13
+
+The [native-call preparation repair/CSV](../../experiments/p-asm-files/native-call-declarations-20261013.md)
+finds `__preempt_count_dec_and_test` aborting canonical preparation after bulk
+registration: source debug/BTF `_Bool` objects are eight bits, LLVM returns `i1`.
+Accept that representation only with both boolean encodings and a one-byte BTF
+result. Source identity and complete graph equality still refuse the canonical
+inlined variants; five host controls retain that distinction. Raw initial
+abort and paired checks: `results/p-native-call-declarations-20261013/`.

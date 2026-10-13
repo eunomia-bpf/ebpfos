@@ -469,13 +469,17 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     if(signature.size()!=reference->arg_size()+1)fail("original body has an incompatible source argument count");
     if(isVoid && signature[0])fail("original void body has an incompatible source type");
     if(!isVoid && !debugResult)fail("original body is missing its source scalar type");
-    if(!isVoid && (debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth() ||
+    auto *nativeResult=proto ? types.image.type(types.image.strip(proto->type)) : nullptr;
+    bool booleanRegister=!isVoid && reference->getReturnType()->isIntegerTy(1) &&
+        debugResult->getEncoding()==dwarf::DW_ATE_boolean && debugResult->getSizeInBits()==8 &&
+        nativeResult && btf_is_int(nativeResult) && nativeResult->size==1 &&
+        (btf_int_encoding(nativeResult)&BTF_INT_BOOL);
+    if(!isVoid && ((!booleanRegister && debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth()) ||
         (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
          debugResult->getEncoding()!=dwarf::DW_ATE_signed_char && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned_char &&
          debugResult->getEncoding()!=dwarf::DW_ATE_boolean)))fail("unsupported source scalar result");
     if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto))
       fail("retained body ABI differs from matching-image FUNC_PROTO");
-    auto *nativeResult=types.image.type(types.image.strip(proto->type));
     if(!isVoid && (!nativeResult || !btf_is_int(nativeResult) ||
         ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed ||
                                                                debugResult->getEncoding()==dwarf::DW_ATE_signed_char) ||
