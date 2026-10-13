@@ -56,7 +56,18 @@ define i1 @native_bool(i32 %n) {
         ('runtime_escape', prefix + 'define ptr @escape() { ret ptr @marker }\n' + caller, {}, 0, True),
         ('alias_escape', prefix + '@alias = alias ptr, ptr @marker\n' + caller, {}, 0, True),
         ('aggregate_escape', prefix + '@other = global [1 x ptr] [ptr @marker]\n' + caller, {}, 0, True),
-        ('module_assembly', prefix + 'module asm ".text"\n' + caller, {}, 0, True),
+        ('module_assembly', prefix + 'module asm ".text"\n' + caller, {}, 1, False),
+        ('module_unrelated_code', prefix + 'module asm ".text; .byte 0xc3"\n' + caller, {}, 1, False),
+        ('module_reference', prefix + 'module asm ".data; .quad marker"\n' + caller, {}, 0, True),
+        ('module_alias', prefix + 'module asm ".set hidden, marker; .data; .quad hidden"\n' + caller, {}, 0, True),
+        ('module_weak_alias', prefix + 'module asm ".weakref hidden, marker; .data; .quad hidden"\n' + caller, {}, 0, True),
+        ('module_symbol_version', prefix + 'module asm ".symver marker, hidden@VERSION; .data; .quad hidden"\n' + caller, {}, 0, True),
+        ('module_temporary_symbol', prefix.replace('@marker', '@.Lmarker') + 'module asm ".data; .quad .Lmarker"\n' + caller, {}, 0, True),
+        ('module_failed', prefix + 'module asm ".invalid_directive marker"\n' + caller, {}, 0, True),
+        ('inline_reference', prefix + 'define void @read_asm() { call void asm sideeffect "movq marker(%rip), %rax", "~{rax},~{memory}"()\n ret void }\n' + caller, {}, 0, True),
+        ('inline_alias', prefix + 'define void @read_asm() { call void asm sideeffect ".set hidden, marker; movq hidden(%rip), %rax", "~{rax},~{memory}"()\n ret void }\n' + caller, {}, 0, True),
+        ('inline_failed', prefix + 'define void @read_asm() { call void asm sideeffect ".invalid_directive", "~{memory}"()\n ret void }\n' + caller, {}, 0, True),
+        ('inline_unrelated', prefix + 'define void @read_asm() { call void asm sideeffect "mfence", "~{memory}"()\n ret void }\n' + caller, {}, 1, False),
         ('real_callback', prefix + '@callback = global ptr @native_bool\n' + caller, {}, 1, True),
     ]
     for name, source, settings, removed, pending in cases:
@@ -67,14 +78,17 @@ define i1 @native_bool(i32 %n) {
                      '-o', output, env={**env, **settings})
         ir = run('llvm-dis', output, '-o', '-').stdout
         assert ('"native_discarded_addressability":1' in result.stdout) == bool(removed), (name, result)
-        assert ('@marker =' not in ir) == bool(removed), (name, ir)
+        marker = '.Lmarker' if name == 'module_temporary_symbol' else 'marker'
+        assert ('@' + marker + ' =' not in ir) == bool(removed), (name, ir)
         assert ('"native_deferred_initializers":1' in result.stdout) == pending, (name, result)
         assert ('section ".ksyms"' not in ir) == pending, (name, ir)
         executable = re.sub(r', !ebpfos\.native\.entry !\d+', '', ir)
         assert '  %b = call i1 @native_bool(i32 %n)\n  ret i1 %b' in executable, (name, ir)
         if name == 'real_callback':
             assert '@callback = global ptr @native_bool' in ir, ir
-        if not pending:
+        # Raw source machine assembly has its separate lifting obligation;
+        # these effect controls assert unchanged IR, not BPF code generation.
+        if not pending and name not in {'module_unrelated_code', 'inline_unrelated'}:
             obj = work / ('addressability-' + name + '.o')
             run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', output, '-o', obj)
             relocations = run('llvm-readelf', '-r', obj).stdout

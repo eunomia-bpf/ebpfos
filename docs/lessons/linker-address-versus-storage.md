@@ -127,3 +127,12 @@ source states, target metadata and completeness flags stay unchanged. Native
 `default_idle` and `mwait_idle` lose two such references each. Real source
 values are retained. Compiler controls pass; original admission awaits WK.
 Raw: `results/sc-static-target-references-20261013/` (compressed).
+
+The [retention-symbol follow-up/CSV](../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
+finds the five delay/clock markers still present in WK `221458` preparation.
+The old cleanup rejected every nonempty module assembly stream. LLVM MC
+parses the canonical stream with no references to those markers; the revised
+rule checks module and expanded inline references, including temporary names,
+while keeping incomplete source bodies and failed parses open. The five-body
+query removes nothing from its partial module. Full import/admission remains
+WK work; raw: `results/sc-retention-symbols-20261013/evidence.tar.gz`.

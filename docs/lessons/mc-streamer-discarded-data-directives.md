@@ -29,3 +29,11 @@ On 2026-10-10, [8dfb8392](https://github.com/eunomia-bpf/ebpfos/commit/8dfb83929
 ## Related lessons
 
 [Combined CR3 sites](combined-cr3-source-site-contract.md), [exception-table types](exception-table-types.md), [explicit relocations](explicit-relocations.md), [source binding before gain](mc-rule-without-image-binding.md).
+
+The [retention-symbol follow-up/CSV](../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
+observes the same silent-callback trap for `.weakref` and `.symver`: its first
+candidate deletes a referenced retention marker in both controls. The reader
+now retains MCContext's parsed symbols, including assembler-local names when
+checking storage. Both alias controls retain the marker; 31 existing/extended
+caller-reference controls pass. No opcode semantics or admission is granted.
+Initial outputs remain in `results/sc-retention-symbols-20261013/evidence.tar.gz`.

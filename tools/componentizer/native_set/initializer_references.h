@@ -9,6 +9,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "../idioms/image_nonnull_assembly.h"
 #include <set>
 
 namespace ebpfos::native_set {
@@ -54,11 +55,36 @@ inline unsigned discardNativeAddressability(llvm::Module &module,
   // Lazy bodies can conceal a load, store or escape of the marker. This pass
   // never materializes a whole source module merely to remove retention.
   if(llvm::any_of(module,[](auto &f){return f.isMaterializable();}) ||
-     !module.getModuleInlineAsm().empty() || !linkedAddressabilityDiscarded(image))return 0;
+     !linkedAddressabilityDiscarded(image))return 0;
   llvm::SmallPtrSet<llvm::GlobalVariable *,16> markers;
   for(auto &global:module.globals())if(retentionOnlyAddressability(global)) {
     auto *function=llvm::cast<llvm::Function>(global.getInitializer()->stripPointerCasts());
     if(sources.count(function->getName().str()))markers.insert(&global);
+  }
+  if(markers.empty())return 0;
+  // Unrelated module assembly is not a runtime use of discarded retention.
+  // MC sees references in instructions, emitted values, aliases and symbol
+  // directives. Failed expansion/parsing stays open. Raw numeric code bytes
+  // cannot name this unallocated, private object; ELF discard and complete
+  // IR uses above remain required, independently of code target analysis.
+  image_nonnull_assembly_detail::ReferenceDecoder decoder;
+  auto inspect=[&](llvm::StringRef text,unsigned dialect) {
+    auto references=decoder.decode(text,dialect,true);
+    if(references.failed || references.opaqueExpression)return false;
+    for(auto *marker:llvm::SmallVector<llvm::GlobalVariable *,16>(markers.begin(),markers.end()))
+      if(references.names.count(marker->getName().str()))markers.erase(marker);
+    return true;
+  };
+  if(!inspect(module.getModuleInlineAsm(),0))return 0;
+  std::set<std::pair<std::string,unsigned>> inspected;
+  for(auto &owner:module)for(auto &instruction:llvm::instructions(owner)) {
+    auto *call=llvm::dyn_cast<llvm::CallBase>(&instruction);
+    auto *assembly=call ? llvm::dyn_cast<llvm::InlineAsm>(call->getCalledOperand()) : nullptr;
+    if(!assembly || assembly->getAsmString().empty())continue;
+    std::string text;
+    if(!asm_lifter::directionAssembly(*call,*assembly,text))return 0;
+    unsigned dialect=assembly->getDialect()==llvm::InlineAsm::AD_ATT ? 0 : 1;
+    if(inspected.emplace(text,dialect).second && !inspect(text,dialect))return 0;
   }
   if(markers.empty())return 0;
   llvm::removeFromUsedLists(module,[&](llvm::Constant *value) {

@@ -105,7 +105,7 @@ public:
     subtarget.reset(target->createMCSubtargetInfo(triple.str(),"x86-64",""));
     if (!registers || !assembly || !opcodes || !subtarget) report_fatal_error("missing assembly reference parser");
   }
-  References decode(StringRef text,unsigned dialect) {
+  References decode(StringRef text,unsigned dialect,bool includeTemporary=false) {
     SourceMgr source;unsigned diagnostics = 0;
     source.setDiagHandler([](const SMDiagnostic &,void *state) {++*static_cast<unsigned *>(state);},&diagnostics);
     source.AddNewSourceBuffer(MemoryBuffer::getMemBufferCopy(text),SMLoc());
@@ -118,6 +118,13 @@ public:
     if (!targetParser) report_fatal_error("missing assembly reference target parser");
     parser->setTargetParser(*targetParser);parser->setAssemblerDialect(dialect);
     streamer.result.failed = parser->Run(false);
+    // Some default streamer callbacks (weak aliases and symbol versions)
+    // emit nothing. Their parsed symbol operands still live in MCContext.
+    // Retention storage additionally needs assembler-local names; callable
+    // entry analysis continues to exclude temporary labels by default.
+    for(auto &symbol:context.getSymbols())
+      if(includeTemporary || !symbol.getValue()->isTemporary())
+        streamer.result.names.insert(symbol.getKey().str());
     streamer.result.diagnostics = diagnostics;
     return std::move(streamer.result);
   }

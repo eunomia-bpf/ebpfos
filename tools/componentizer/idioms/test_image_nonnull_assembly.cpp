@@ -65,6 +65,8 @@ int main() {
   test("module symbol unary",".data\n.quad -sink",true,true,false,true);
   test("module alias",".data\n.set alias, sink\n.quad alias",true,true,false,true);
   test("inline alias",".set alias, sink\ncall alias",false,true,false,true);
+  test("weak alias",".data\n.weakref alias, sink\n.quad alias",true,true,false,true);
+  test("symbol version",".data\n.symver sink, alias@VERSION\n.quad alias",true,true,false,true);
   test("module export directive",".globl sink",true,true,false,true);
   test("module source name definition","sink:\nretq",true,true,false,true);
   test("quoted text not a reference",".data\n.asciz \"sink\"",true,true,true,false);

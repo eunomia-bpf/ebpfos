@@ -126,3 +126,10 @@ bare, missing binding, nonvolatile, LOCK, REP, operand-size and address-size
 forms. This records a decoder fact and conservative refusal; no prefixed
 instruction execution or source misbehavior is claimed. Raw:
 `results/p-rdpmc-20261012/`.
+
+SC's [retention-symbol check/CSV](../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
+initially sends a one-byte raw x86 source stream to LLVM 18 BPF object emission;
+it aborts with `unable to write nop sequence of 7 bytes`. Source-reference
+inspection does not discharge assembly lowering. That case now checks only
+unchanged source IR; separate assembly-free cases check native FUNC BTF and
+call relocations. The initial failure remains in the compressed evidence.
