@@ -89,6 +89,19 @@ casts and integer address arguments retain the static callback treatment.
 The global step is acyclic and every caller must satisfy its actual prototype;
 source completion still follows the original proved count and return.
 
+Wider source interfaces use the existing scalar argument packet ABI for the
+generated step as well as the original function. The loop compiler checks the
+shared physical layout before changing a body: memory pointers, the state
+pointer and every checked pointer/byte-count pair remain in actual argument
+registers; only scalar values enter the immutable caller-owned packet. Source
+types and parameter tags survive the existing remapping pass. An interface
+that cannot preserve those relations retains its original body. The private
+record selection limit still includes all original arguments; actual combined
+stack use remains checked by the verifier. This adds no pointer, nullability
+or memory permission. [Wider interfaces and separate-native control/CSV](../../experiments/u-imports/wide-loop-callbacks-20261013.md)
+record the original zone-watermark admission and 2,048 complete matching calls;
+containing WK acceptance remains pending.
+
 `scalar_shift_counts.h` also outlines large single-input scalar calculations
 in the refinement stage after loop-bound selection. It requires at least ten
 pure nodes in one basic block, one32- or64-bit scalar input and a scalar

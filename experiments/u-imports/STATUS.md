@@ -1,5 +1,12 @@
 # U — generic effect compiler rules
 
+[Wider source interfaces/CSV](wide-loop-callbacks-20261013.md): original
+`__zone_watermark_ok` admits at446 processed after an8193-jump stop at323447.
+2048 complete calls match separate native Linux. Existing scalar packets keep
+pointers and byte counts in registers. Six requested objects/tables unchanged:
+last-bit admits, five loops remain open. One isolated gain; containing WK and
+BusyBox acceptance pending; annotations+0/total1, new KOperations0.
+
 Current work follows the [declared native stage](../../docs/native-set.md#assembly-in-this-stage):
 U owns source nullability, every-writer/phase facts and valid arguments in the
 eBPF logic above the declared functions. Remaining CPU assembly boundaries

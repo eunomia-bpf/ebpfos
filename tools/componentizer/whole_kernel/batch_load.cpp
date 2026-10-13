@@ -26,6 +26,7 @@ static int prepare_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) 
 // that attempt and reopen the same ELF/authority with a larger log buffer.
 static constexpr size_t InitialLogBytes = 8 * 1024 * 1024;
 static constexpr size_t MaxLogBytes = 64 * 1024 * 1024;
+static constexpr size_t MaxQuietLogBytes = 256 * 1024 * 1024;
 static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
                      unsigned log_level = 2) {
   if (argc != 3 && argc != 4) return 2;
@@ -97,8 +98,8 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
   bool full = used >= buffer.size() - 1;
   retry = rc == -ENOSPC && !strcmp(stage, "load") && full;
   std::string prefix = argv[2];
-  if (retry && log_level == 2)
-    prefix += ".log-" + std::to_string(log_bytes);
+  if (retry && (log_level == 2 || log_bytes < MaxQuietLogBytes))
+    prefix += (log_level == 2 ? ".log-" : ".level1-log-") + std::to_string(log_bytes);
   char path[512]; snprintf(path, sizeof(path), "%s.verifier", prefix.c_str());
   FILE *log = fopen(path, "w");
   if (log) { fwrite(buffer.data(), 1, used, log); fclose(log); }
@@ -124,7 +125,12 @@ int main(int argc, char **argv) {
       // All verbose attempts remain saved. Level 1 can discard earlier
       // named successes, so consumers still require actual retained markers;
       // function-info membership alone is no independent body-verdict proof.
-      return load_once(argc, argv, InitialLogBytes, retry, 1);
+      // A failing analysis can fill level 1 too. Keep each incomplete
+      // diagnostic and retry with more storage, without changing work limits.
+      for (size_t quiet = InitialLogBytes;; quiet *= 2) {
+        result = load_once(argc, argv, quiet, retry, 1);
+        if (result || !retry || quiet >= MaxQuietLogBytes) return result;
+      }
     }
   }
 }

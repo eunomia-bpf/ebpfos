@@ -2,6 +2,8 @@
 #pragma once
 #include "returning_loop_steps.h"
 #include "returning_step_debug.h"
+#include "buffer_size_contracts.h"
+#include "scalar_packet_layout.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -68,7 +70,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     using namespace llvm;
     auto &context = source.getContext();
     Module &module = *source.getParent();
-    if (source.isVarArg() || source.arg_size() > 4 ||
+    if (source.isVarArg() || source.arg_size() > 32 ||
         (!source.getReturnType()->isVoidTy() &&
          (!source.getReturnType()->isIntegerTy() ||
           source.getReturnType()->getIntegerBitWidth() > 64))) return false;
@@ -78,6 +80,23 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
             argument.getType()->getIntegerBitWidth() > 64)) ||
           argument.hasByValAttr() || argument.hasInAllocaAttr() ||
           argument.hasAttribute(Attribute::Preallocated)) return false;
+    }
+    if (source.arg_size() > 4) {
+      // Use the existing packet layout for the extra state pointer too.
+      // Typed pointers and every pointer/count relation need actual registers;
+      // scalar packet fields cannot supply those caller-checked relations.
+      SmallVector<Type *, 8> parameters;
+      for (Argument &argument : source.args()) parameters.push_back(argument.getType());
+      parameters.push_back(PointerType::getUnqual(context));
+      auto *type = FunctionType::get(Type::getInt64Ty(context), parameters, false);
+      if (!scalar_packets::eligible(type, source.getAttributes())) return false;
+      auto layout = scalar_packets::shape(type, source.getAttributes());
+      for (auto pair : bufferSizeArguments(source))
+        if (pair.first >= source.arg_size() || pair.second >= source.arg_size() ||
+            !source.getArg(pair.first)->getType()->isPointerTy() ||
+            !source.getArg(pair.second)->getType()->isIntegerTy(64) ||
+            !is_contained(layout.registers, pair.first) ||
+            !is_contained(layout.registers, pair.second)) return false;
     }
     // Moving an address-observed source local into repeated callback stacks
     // needs its own identity/lifetime proof. Keep such functions unchanged.

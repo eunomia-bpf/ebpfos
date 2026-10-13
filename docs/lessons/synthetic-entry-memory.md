@@ -129,3 +129,15 @@ oracle in 63 of 64 cases. This is no short-object rejection and no source
 boundary proof. The corrected negative supplies a real 40-byte map value and
 rejects the required 48-byte range at the call, before execution. Both controls
 remain compressed under `results/v-late-enclosing-writers-20261013/`.
+
+The [wider loop interface control/CSV](../../experiments/u-imports/wide-loop-callbacks-20261013.md)
+first internalized the measured Linux zone predicate. Ordinary optimization
+then captured the private test buffer and removed its pointer argument. Its
+independent step rejected an unbounded offset into that map: this was no test
+of the original six-argument boundary. The corrected fixture preserves the
+original public function through specialization. Its unchanged source body,
+with the measured wider-interface rule, admits and matches 2,048 complete
+calls in separate native and eBPF KVM boots. Both candidates remain under
+`results/u-wide-loop-callbacks-20261013/`; the captured-map specialization
+remains a refused case, and live zone objects and empty linked lists remain
+outside the execution claim.

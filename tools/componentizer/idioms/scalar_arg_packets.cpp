@@ -6,6 +6,7 @@
 #include "scalar_index_arguments.h"
 #include "scalar_source_bits.h"
 #include "buffer_size_arguments.h"
+#include "scalar_packet_layout.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -16,55 +17,9 @@
 #include "llvm/TargetParser/Triple.h"
 using namespace llvm;
 namespace {
-struct Shape {
-  SmallVector<unsigned, 4> registers;
-  SmallVector<unsigned, 8> tail;
-};
-Shape shape(FunctionType *type, AttributeList attributes = {}) {
-  Shape result;
-  // Keep the original register order when it already fits. Otherwise move
-  // every memory pointer into a register. Converted address words always
-  // occupy slots: ptrtoint cannot satisfy a stock scalar-register prototype.
-  bool latePointer = false;
-  for (unsigned i = 4; i < type->getNumParams(); ++i)
-    latePointer |= type->getParamType(i)->isPointerTy();
-  if (latePointer)
-    for (unsigned i = 0; i < type->getNumParams(); ++i)
-      if (type->getParamType(i)->isPointerTy()) result.registers.push_back(i);
-  for (unsigned i = 0; i < type->getNumParams(); ++i)
-    if (result.registers.size() < 4 && !is_contained(result.registers, i) &&
-        !attributes.hasParamAttr(i, "ebpfos.address.word") &&
-        !attributes.hasParamAttr(i, "ebpfos.scalar.index-tail"))
-      result.registers.push_back(i);
-  for (unsigned i = 0; i < type->getNumParams(); ++i)
-    if (!is_contained(result.registers, i)) result.tail.push_back(i);
-  return result;
-}
-bool eligible(FunctionType *type, AttributeList attributes = {}) {
-  if (type->isVarArg()) return false;
-  bool addressWord = false;
-  for (unsigned i=0;i<type->getNumParams();++i)
-    addressWord |= attributes.hasParamAttr(i,"ebpfos.address.word") ||
-        attributes.hasParamAttr(i,"ebpfos.scalar.index-tail");
-  if (type->getNumParams()<=5 && !addressWord) return false;
-  auto word = [](Type *t) {
-    return (t->isIntegerTy() && t->getIntegerBitWidth() <= 64) ||
-           (t->isPointerTy() && t->getPointerAddressSpace() == 0);
-  };
-  auto *result = type->getReturnType();
-  // Packing changes the inputs only. Keep a native pointer result and its
-  // source description intact; stock verification still checks its value.
-  if (!result->isVoidTy() && !word(result)) return false;
-  for (unsigned i = 0; i < type->getNumParams(); ++i) {
-    auto *t = type->getParamType(i);
-    if (!word(t)) return false;
-  }
-  auto plan = shape(type, attributes);
-  if (plan.registers.size() > 4) return false;
-  for (unsigned index : plan.tail)
-    if (!type->getParamType(index)->isIntegerTy()) return false;
-  return true;
-}
+using ebpfos::scalar_packets::Shape;
+using ebpfos::scalar_packets::shape;
+using ebpfos::scalar_packets::eligible;
 FunctionType *packedType(FunctionType *old, AttributeList attributes) {
   SmallVector<Type *, 5> parameters;
   for (unsigned i : shape(old, attributes).registers) parameters.push_back(old->getParamType(i));
