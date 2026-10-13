@@ -8,3 +8,5 @@ saved definition,pending initializer,nop_func,symbol
 saved definition,body retained,True,boolean
 aborted run,per-function compilation started,False,boolean
 aborted run,KVM loads,0,loads
+140427Z assembly report,nop_func status,declared native entry,phase outcome
+140427Z assembly report,nop_func lifted,False,boolean

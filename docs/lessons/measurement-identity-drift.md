@@ -4,6 +4,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [October 13 native-inventory readback/CSV](../history/wk-runs/wk-20261013T132940Z-native-inventory.md)
+initially says SC's assembly repair awaits another compiler boundary. The
+frozen `140427Z` binary already differs from the failed runs, and its saved
+assembly report gives `nop_func` status `declared native entry`, with no
+lifted body. The working-source repair was captured before its commit.
+Commit chronology alone does not establish artifact adoption; inspect the
+actual frozen artifact and recorded phase output. The earlier analysis stays
+compressed, and the corrected CSV adds the observed status. Inventory and
+KVM remain pending; adoption of one phase establishes no admission recovery.
+
 P's October 13 [fixed scalar effect check/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md)
 initially compares a previously prepared caller cohort with the current
 importer. LLVM comparison catches the already-landed stock CPU-read conversion,
