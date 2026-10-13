@@ -1,0 +1,12 @@
+category,cases,reads,writes,left_backedges,parent_backedges,raw
+successor,3516,19008,3516,1050,1068,results/proto-mount-seq-next-20261013-02
+end,156,1968,156,0,690,results/proto-mount-seq-next-20261013-02
+complete_balanced,534,3078,534,186,252,results/proto-mount-seq-next-20261013-02
+left_chain,612,3036,612,0,0,results/proto-mount-seq-next-20261013-02
+right_chain,612,3624,612,0,588,results/proto-mount-seq-next-20261013-02
+alternating_chain,612,3606,612,276,294,results/proto-mount-seq-next-20261013-02
+detached,18,36,18,0,0,results/proto-mount-seq-next-20261013-02
+high_bit_ids,1224,6992,1224,350,586,results/proto-mount-seq-next-20261013-02
+near_maximum_ids,1224,6992,1224,350,586,results/proto-mount-seq-next-20261013-02
+wrapped_end_position,46,644,46,0,230,results/proto-mount-seq-next-20261013-02
+63_mounts,1512,8616,1512,336,744,results/proto-mount-seq-next-20261013-02

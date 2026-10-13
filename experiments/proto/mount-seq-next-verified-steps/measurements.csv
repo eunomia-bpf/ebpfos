@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,2,0,60,1000000,5,5,0,0,0,0,0,0,0,0,infinite loop detected at insn 28,results/proto-mount-seq-next-20261013-02
+1,0,191,1068,35152,168,15,2,2,230,1000000,17,17,1,0,3672,20976,3672,2808,62,0,,results/proto-mount-seq-next-20261013-02
+16,0,254,1353,35152,168,15,2,2,293,1000000,25,25,1,1,3672,20976,3672,72,3,0,,results/proto-mount-seq-next-20261013-02

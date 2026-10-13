@@ -1,0 +1,3 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,position_writes_before_pending,raw
+1,m_next.bb.2 -> m_next.bb.2,m_next.bb.2,1050,408,already-read non-NULL left child; original mount and output-position pointer; other cross-block values,read saved child left link; continue successor descent,0,results/proto-mount-seq-next-20261013-02
+2,m_next.bb.4 -> m_next.bb.3,m_next.bb.3,1758,504,masked parent after right-child comparison; original mount and output-position pointer; other cross-block values,make saved parent current; read its packed parent field,0,results/proto-mount-seq-next-20261013-02
