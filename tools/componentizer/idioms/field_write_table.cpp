@@ -738,15 +738,19 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           auto *object=getUnderlyingObject(destination);
           auto *objectArgument=dyn_cast<Argument>(object);
           auto *objectGlobal=dyn_cast<GlobalVariable>(object);
+          auto *objectCall=dyn_cast<CallBase>(object);
+          bool returnedObject=objectCall &&
+              returnedStorageType(*objectCall,function,signature,image);
           // Field identity alone cannot merge distinct instances or loaded
-          // objects. Summarize exact formals and named global instances.
+          // objects. A returned source root is summarized only on its own
+          // identity-preserving return edges, not on NULL failure returns.
           APInt offset(layout.getIndexTypeSizeInBits(destination->getType()),0);
-          if ((objectArgument && objectArgument->getParent()==&function || objectGlobal) &&
+          if ((objectArgument && objectArgument->getParent()==&function || objectGlobal || returnedObject) &&
               destination->stripAndAccumulateConstantOffsets(layout,offset,true)==object &&
               offset.isSignedIntN(64) &&
               summarized.emplace(object,binding.root,binding.offset).second) {
             if (postconditions) {
-              auto result=ebpfos::pointerFieldResult(*store,dominance);
+              auto result=ebpfos::pointerFieldResult(*store,dominance,returnedObject ? object : nullptr);
               std::string kind="unresolved",argument="";bool nonzero=false;
               if (result.value) {
                 if (isa<ConstantPointerNull>(result.value))kind="null";
@@ -760,19 +764,19 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                   // A return fact must hold at every return, not only at the
                   // representative store or on one construction branch.
                   nonzero=result.returns && origin==PointerOrigin::Source;
-                  for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
-                    if (dominance.isReachableFromEntry(&block))
-                      nonzero &= nonzeroAtStore(result.value,*ret,dominance,nonnullArguments,nonnullOptions);
+                  for (Instruction *context:result.contexts)
+                    nonzero &= nonzeroAtStore(result.value,*context,dominance,nonnullArguments,nonnullOptions);
                 }
               }
               *postconditions<<function.getName()<<'\t'
-                  <<(objectGlobal ? objectGlobal->getName() : StringRef("argument"))<<'\t'
+                  <<(objectGlobal ? objectGlobal->getName() :
+                      returnedObject ? StringRef("returned_object") : StringRef("argument"))<<'\t'
                   <<(objectArgument ? std::to_string(objectArgument->getArgNo()) : "")<<'\t'
                   <<binding.root<<'\t'<<binding.offset<<'\t'<<field->root<<'\t'
                   <<field->offset<<'\t'<<field->name<<'\t'<<result.returns<<'\t'
                   <<kind<<'\t'<<argument<<'\t'<<nonzero<<"\t0\tverify_exclusive_object_pointee_lifetime_all_writers_and_publication\n";
             }
-            if (constructionCalls)for (User *user:function.users()) {
+            if (constructionCalls && !returnedObject)for (User *user:function.users()) {
               auto *call=dyn_cast<CallBase>(user);
               if (!call || call->getCalledFunction()!=&function)continue;
               auto result=ebpfos::imageFieldConstructionAtCall(*call,*store);

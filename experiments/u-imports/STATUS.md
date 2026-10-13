@@ -1,5 +1,15 @@
 # U — generic effect compiler rules
 
+[Returned-field summary/CSV](returned-field-progress-20261013.md): source
+root/NULL returns are separated in the existing constructor analysis.
+Seven/six allocator field results remain unresolved across later calls;
+writer and nullable tables stay exact.26 new,25 existing postcondition and
+10 writer and55 call controls pass;2048 full constructor records match separate Linux.
+One four-original KVM group retains bitmap430/caller433 admission;
+pcpu_next_md_free_region still rejects nullable md_blocks arithmetic60,
+and pcpu_chunk_refresh_hint still rejects the outer restart53. Zero gains,
+annotations+0/total1. These two paths remain U's only priority; WK pending.
+
 [Callback buffer regression/CSV](callback-buffer-regression-20261013.md):
 tnum_sbin's source65-byte writer contract survives outlining, and exact
 private6-bit counter encodings preserve both source intervals. Original

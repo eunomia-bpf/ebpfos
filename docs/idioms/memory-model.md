@@ -157,7 +157,13 @@ opaque call result or NULL, with the complete source/native return type
 checked. Its field stores enter the writer tables, while every unmodeled
 allocation/alias remains unresolved. Both per-CPU chunk constructors now
 record their possible-NULL metadata-array stores; neither establishes a
-published non-null field. No read promotion or annotation is added.
+published non-null field. The [returned-field summary/CSV](../../experiments/u-imports/returned-field-progress-20261013.md)
+selects direct returns of that same root and root/NULL return PHI edges,
+retaining writes and calls after the merge. Failure returns supply no object's
+field guarantee; the root may still be nullable. Seven/six allocator field
+results remain unresolved because later calls may write the slots. All-writer,
+lifetime, exclusive construction and publication obligations stay open.
+No read promotion or annotation is added.
 
 [Callback buffer requirements/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 preserve the existing numeric writable-object ABI before stores are outlined.
