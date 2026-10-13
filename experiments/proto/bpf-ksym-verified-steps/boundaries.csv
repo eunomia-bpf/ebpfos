@@ -1,0 +1,3 @@
+phase,source_latch,source_header,condition,resumption,executed_backedges,required_saved_values,private_saved_cells,record_bytes,raw
+1,bpf_ksym_find.bb.8,bpf_ksym_find.bb.1,full sequence validation changed,resample sequence and selected root,6912,original query; phase; old source exit cells,14,160,results/proto-bpf-ksym-20261013-02
+2,bpf_ksym_find.bb.7,bpf_ksym_find.bb.3,selected child is non-NULL,read start from already selected child,43096,original query; full sampled sequence; -24*copy displacement; selected child pointer; phase,14,160,results/proto-bpf-ksym-20261013-02

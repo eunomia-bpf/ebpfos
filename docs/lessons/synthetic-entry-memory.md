@@ -332,3 +332,21 @@ complete histories and executable sections with the passing pairs. Compare
 observations with the actual lifetime transition, and preserve a diagnostic
 failure separately from a runtime or verifier failure. Both slots here belong
 to a supplied finite inventory; real Linux entry discovery remains open.
+
+## An extracted global still owned the native fixture symbol, October 13
+
+The [latched-tree compiler prototype](../../experiments/proto/bpf-ksym-verified-steps/analysis.md)
+first links both the original initialized `bpf_tree` global and a private
+fixture definition of that symbol. The host linker correctly rejects the
+multiple definition before KVM. For this diagnostic only, the extracted
+global becomes a declaration and the fixture supplies its known 24-byte root
+prefix in a larger private allocation. Both original and observed native
+function bodies compare byte-identically across the binding repair. The
+corrected separate native/eBPF KVM pair completes 5,184 compiled comparisons;
+failed setup stays under `results/proto-bpf-ksym-20261013-01/`.
+
+An unchanged extracted function body does not supply its original live data
+or calling context. This private binding tests source offsets, lookup state
+and read order; it does not establish live symbol-tree admission, RCU/NMI
+lifetime or a product rule for rebinding arbitrary globals. Preserve the
+actual source global contract when the compiler consumes real kernel data.

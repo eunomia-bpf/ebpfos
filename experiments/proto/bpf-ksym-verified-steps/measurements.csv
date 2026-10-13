@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,2,2,0,70,1000000,6,6,0,0,0,0,0,0,0,0,infinite loop detected at insn 56,results/proto-bpf-ksym-20261013-02
+1,0,247,1279,181376,160,14,2,0,2,434,1000000,28,28,2,1,0,2592,150022,50008,503,0,,results/proto-bpf-ksym-20261013-02
+16,0,310,1564,181376,160,14,2,0,2,497,1000000,36,36,2,1,1,2592,150022,2332,31,0,,results/proto-bpf-ksym-20261013-02

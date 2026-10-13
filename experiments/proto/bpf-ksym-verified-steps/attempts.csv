@@ -1,0 +1,6 @@
+attempt,stage,outcome,kvm_executed,detail,raw
+preflight,scoped source extraction,complete,0,Root24bytes;copy24byte node displacement;symbol displacement544,results/proto-bpf-ksym-20261013-preflight
+01,native host link,failed,0,Source and fixture both define bpf_tree,results/proto-bpf-ksym-20261013-01
+02,separate native and eBPF KVM,complete,1,5184 original calls;2592 observed histories;5184 compiled comparisons;zero errors,results/proto-bpf-ksym-20261013-02
+02-first-extract,host report,failed,0,Trailing four writer controls mistaken for trace events;retained failure,results/proto-bpf-ksym-20261013-02
+02-final-extract,host report,complete,0,Reparse identical guest output using explicit event count;no further KVM,results/proto-bpf-ksym-20261013-02

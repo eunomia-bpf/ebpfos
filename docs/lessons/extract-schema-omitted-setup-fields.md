@@ -8,6 +8,17 @@ The 2026-10-10 [negation producer commit](https://github.com/eunomia-bpf/ebpfos/
 
 The [completed negation run](../history/data/px3-negation-complement-carry-20261010-02.md) passed native KVM checks, then its host CSV writer raised `ValueError` because its field list omitted the setup record's `forms`, `widths`, `modes` and `trials`. The retained extraction notice and original runner identify the failure. Corrected schema re-extracted the same archive without another guest.
 
+The October 13 [latched-tree compiler prototype](../../experiments/proto/bpf-ksym-verified-steps/analysis.md)
+repeats this record-boundary mismatch while reading an oracle stream. Each
+row contains an explicit event count, its three-cell events, then four writer
+control cells. The first report treated the suffix as more events and failed
+its count assertion after both KVM guests had completed successfully.
+Restrict the event slice to the recorded count and independently check the
+control suffix. The original extractor, assertion and repaired report remain
+under `results/proto-bpf-ksym-20261013-02/`; 5,184 compiled comparisons are
+re-extracted from the same outputs without another guest. A report assertion
+is not a native execution mismatch or a verifier rejection.
+
 ## Root cause
 
 On 2026-10-11 the assembly verdict reader repeated this schema mismatch in

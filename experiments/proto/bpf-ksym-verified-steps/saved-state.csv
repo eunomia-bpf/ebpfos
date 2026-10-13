@@ -1,0 +1,21 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,original address query,,results/proto-bpf-ksym-20261013-02
+1,8,unused,,results/proto-bpf-ksym-20261013-02
+2,16,unused,,results/proto-bpf-ksym-20261013-02
+3,24,unused,,results/proto-bpf-ksym-20261013-02
+4,32,phase 0 initial / 1 retry / 2 descent / 3 complete,1; 2; 3,results/proto-bpf-ksym-20261013-02
+5,40,completed symbol address,%bpf_ksym_find.bb.9.v3,results/proto-bpf-ksym-20261013-02
+6,48,captured original address query,%capture.v0,results/proto-bpf-ksym-20261013-02
+7,56,sampled full 32-bit sequence,%bpf_ksym_find.bb.1.v0,results/proto-bpf-ksym-20261013-02
+8,64,selected copy index,%bpf_ksym_find.bb.1.v3,results/proto-bpf-ksym-20261013-02
+9,72,sampled selected root,%bpf_ksym_find.bb.1.v6,results/proto-bpf-ksym-20261013-02
+10,80,-24 times copy displacement,%bpf_ksym_find.bb.2.v0,results/proto-bpf-ksym-20261013-02
+11,88,current latch-node address,%bpf_ksym_find.bb.3.v1,results/proto-bpf-ksym-20261013-02
+12,96,selected left-field address,%bpf_ksym_find.bb.5.v0,results/proto-bpf-ksym-20261013-02
+13,104,selected right-field address,%bpf_ksym_find.bb.6.v0,results/proto-bpf-ksym-20261013-02
+14,112,already loaded child pointer,%bpf_ksym_find.bb.7.v2,results/proto-bpf-ksym-20261013-02
+15,120,current RB-node PHI,reload word 14; reload word 9,results/proto-bpf-ksym-20261013-02
+16,128,selected child-field PHI,reload word 12; reload word 13,results/proto-bpf-ksym-20261013-02
+17,136,tentative latch-node candidate PHI,0; reload word 11,results/proto-bpf-ksym-20261013-02
+18,144,validated return PHI,reload word 17,results/proto-bpf-ksym-20261013-02
+19,152,current RB-node cross-block reload,reload word 15,results/proto-bpf-ksym-20261013-02
