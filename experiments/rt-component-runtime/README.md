@@ -1396,3 +1396,27 @@ The first two host attempts retain the full-translation-unit build failure and
 BTF ambiguity caused by a fixture omitting source typedefs. The repaired fixture
 uses Linux's actual `time64_t`/`__s64` chain; no linker check is weakened. All raw
 output is compressed, and the canonical IR, BTF and image are reused in place.
+
+
+## Time-component entry registrations
+
+`run_time.py --effects` connects the original Linux time-record component to
+compiled C's existing registration journal. Two entry slots select the retained
+program under the same entry writer. Publication records both inverses, a
+failure at the second slot reverses the first, retiring old code preserves the
+new registrations, and final removal clears both before closing the program.
+An inverse mismatch retains the old closed graph and descriptor; after restoring
+only the diagnostic input, the old entries reopen and execute before a fresh
+publication attempt. Ordinary source calls retain their existing direct calls.
+
+[Analysis and CSVs](time-effects-analysis.md) retain the separate KVM evidence,
+the incorrect completed-slot observation and its correction. The function itself
+performs no Linux callback, timer or work registration. Source registration
+idiom discovery, time-record layout migration and real BusyBox entry routing
+remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --effects --out results/rt-time-effects-new
+python3 experiments/rt-component-runtime/run_time.py --out results/rt-time-effects-regression-new
+python3 experiments/rt-component-runtime/extract_time_effects.py --run results/rt-time-effects-new --first results/rt-time-effects-20261013-01 --regression results/rt-time-effects-regression-new --attempts results/rt-time-effects-20261013-02
+```

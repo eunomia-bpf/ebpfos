@@ -312,3 +312,23 @@ Matching member widths alone does not reproduce an existing published BTF
 contract. Keep source types and their retained aliases when building a fixture;
 the fixture still supplies its own caller/object inventory and proves no live
 Linux alias closure or layout migration. No new rule or product gate is added.
+
+
+## Completed runtime slots clear their code version, October 13
+
+The [time-entry registration step](../../experiments/rt-component-runtime/time-effects-analysis.md)
+adds observations for both registered entry slots. Its first observation-enabled
+native guest completes 152 original Linux calls but reports 152 diagnostic
+failures: the observer expects the code version to remain in a returned slot.
+`ebpfos_execution_change` deliberately clears that version when the last holder
+returns. The corrected observer requires zero code version and holders after
+return while independently requiring the live registry to retain the selected
+program. The compiled policy is unchanged; the first and corrected passing
+pairs retain identical complete source, owner, hold and effect histories.
+
+Raw `results/rt-time-effects-20261013-02/` retains the failed native verdict;
+its compiled guest was never launched. The analysis and extracts compare its
+complete histories and executable sections with the passing pairs. Compare
+observations with the actual lifetime transition, and preserve a diagnostic
+failure separately from a runtime or verifier failure. Both slots here belong
+to a supplied finite inventory; real Linux entry discovery remains open.

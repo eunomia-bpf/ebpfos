@@ -1,0 +1,52 @@
+run,stream,rows,comparison,verdict
+rt-time-effects-20261013-01,cases.csv,152,complete native/eBPF stream,pass
+rt-time-effects-20261013-01,ownership.csv,51,complete native/eBPF stream,pass
+rt-time-effects-20261013-01,held.csv,8,complete native/eBPF stream,pass
+rt-time-effects-20261013-01,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-effects-20261013-01,effects.csv,204,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,cases.csv,152,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,ownership.csv,51,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,held.csv,8,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,effects.csv,204,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,entries.csv,304,complete native/eBPF stream,pass
+rt-time-effects-20261013-03,cases.csv,152,unchanged first/final effect workflow,pass
+rt-time-effects-20261013-03,ownership.csv,51,unchanged first/final effect workflow,pass
+rt-time-effects-20261013-03,held.csv,8,unchanged first/final effect workflow,pass
+rt-time-effects-20261013-03,verdict.csv,1,unchanged first/final effect workflow,pass
+rt-time-effects-20261013-03,effects.csv,204,unchanged first/final effect workflow,pass
+rt-time-effects-20261013-03,manager.o,2,unchanged executable with entry observations,pass
+rt-time-effects-20261013-03,v1.o,1,unchanged executable with entry observations,pass
+rt-time-effects-20261013-03,v2.o,1,unchanged executable with entry observations,pass
+rt-time-effects-20261013-03,component1.o,2,unchanged executable with entry observations,pass
+rt-time-effects-20261013-03,component2.o,2,unchanged executable with entry observations,pass
+rt-time-effects-regression-20261013-01,cases.csv,144,complete native/eBPF stream,pass
+rt-time-effects-regression-20261013-01,ownership.csv,26,complete native/eBPF stream,pass
+rt-time-effects-regression-20261013-01,held.csv,8,complete native/eBPF stream,pass
+rt-time-effects-regression-20261013-01,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-effects-regression-20261013-01,cases.csv,144,unchanged complete preceding time workflow,pass
+rt-time-effects-regression-20261013-01,ownership.csv,26,unchanged complete preceding time workflow,pass
+rt-time-effects-regression-20261013-01,held.csv,8,unchanged complete preceding time workflow,pass
+rt-time-effects-regression-20261013-01,verdict.csv,1,unchanged complete preceding time workflow,pass
+rt-time-effects-regression-20261013-01,manager.o,2,unchanged preceding time executable,pass
+rt-time-effects-regression-20261013-01,v1.o,1,unchanged preceding time executable,pass
+rt-time-effects-regression-20261013-01,v2.o,1,unchanged preceding time executable,pass
+rt-time-effects-regression-20261013-01,component1.o,2,unchanged preceding time executable,pass
+rt-time-effects-regression-20261013-01,component2.o,2,unchanged preceding time executable,pass
+rt-time-effects-20261013-03,v1.o,1,unchanged Linux component executable,pass
+rt-time-effects-20261013-03,v2.o,1,unchanged Linux component executable,pass
+rt-time-effects-20261013-03,component1.o,2,unchanged Linux component executable,pass
+rt-time-effects-20261013-03,component2.o,2,unchanged Linux component executable,pass
+rt-time-effects-20261013-03,contract1.json,1,unchanged source BTF contract,pass
+rt-time-effects-20261013-03,contract2.json,1,unchanged source BTF contract,pass
+rt-time-effects-20261013-03,cases.csv,144,unchanged complete preceding source cases; eight retry calls additional,pass
+rt-time-effects-20261013-02,cases.csv,152,observer-only native failure; complete earlier workflow unchanged,pass
+rt-time-effects-20261013-02,ownership.csv,51,observer-only native failure; complete earlier workflow unchanged,pass
+rt-time-effects-20261013-02,held.csv,8,observer-only native failure; complete earlier workflow unchanged,pass
+rt-time-effects-20261013-02,effects.csv,204,observer-only native failure; complete earlier workflow unchanged,pass
+rt-time-effects-20261013-02,verdict.csv,1,unchanged native execution counts; only observer failure count differs,pass
+rt-time-effects-20261013-02,manager.o,2,observer correction leaves executable runtime and components unchanged,pass
+rt-time-effects-20261013-02,v1.o,1,observer correction leaves executable runtime and components unchanged,pass
+rt-time-effects-20261013-02,v2.o,1,observer correction leaves executable runtime and components unchanged,pass
+rt-time-effects-20261013-02,component1.o,2,observer correction leaves executable runtime and components unchanged,pass
+rt-time-effects-20261013-02,component2.o,2,observer correction leaves executable runtime and components unchanged,pass

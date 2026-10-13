@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-effects-20261013-01,native,set_normalized_timespec64,3427,"native kernel activity under BusyBox, not component routing"
+rt-time-effects-20261013-01,compiled,set_normalized_timespec64,3524,"native kernel activity under BusyBox, not component routing"
+rt-time-effects-20261013-03,native,set_normalized_timespec64,3497,"native kernel activity under BusyBox, not component routing"
+rt-time-effects-20261013-03,compiled,set_normalized_timespec64,3580,"native kernel activity under BusyBox, not component routing"

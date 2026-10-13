@@ -1,0 +1,2 @@
+run,scope,source_calls,observer_failures,reason
+rt-time-effects-20261013-02,native guest only; compiled guest not launched,152,152,Completed slot code_version is cleared by execution_change; corrected observer requires zero after return while registrations remain live.

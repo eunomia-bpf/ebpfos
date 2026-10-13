@@ -30,6 +30,11 @@ int main(int argc,char **argv)
 {
  if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  unsigned failures=0,loads=0,closes=0,publications=0,calls=0,refusals=0,current=0;
+#ifdef RT_OWNER_EFFECTS
+ unsigned rollbacks=0,inverse_refusals=0,entries_count=0,active_entry[2]={};
+ std::ofstream entries("/output/entries.csv");entries<<"ordinal,event,slot,ticket,code_version,holders,binding,cell_owner,cell_target,cell_incarnation\n";
+ std::ofstream effects("/output/effects.csv");effects<<"trial,event,reference,handle,reference_state,ledger_owner,ledger_state,applied,recorded,slot,record_state,before_owner,before_target,before_incarnation,after_owner,after_target,after_incarnation,cell_owner,cell_target,cell_incarnation\n";
+#endif
  auto expect=[&](long long r,long long wanted,const char *label){if(r!=wanted){fprintf(stderr,"time %s: %lld expected %lld\n",label,r,wanted);++failures;}};
  std::vector<char> log(16<<20);bpf_object *manager=nullptr,*objects[2]={};bpf_map *owned_maps[2]={},*hold_maps[2]={};int manager_fd=-1;Blob memory,owned[2],holds[2];struct rt_runtime_owner data={};ebpfos_link_contract contracts[2]={};
  std::ofstream ordinary("/output/ordinary.csv");ordinary<<"iteration,trial,variant,call_ns\n";
@@ -41,23 +46,80 @@ int main(int argc,char **argv)
  auto read=[&](){if(compiled)memory.read(&data,sizeof(data));else data=native_time_owner;};auto write=[&](){if(compiled)memory.write(&data,sizeof(data));else native_time_owner=data;};
  auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={};request.operation=operation;request.index=index;request.expected=expected;request.from=from;request.to=to;if(compiled){bpf_test_run_opts r={};r.sz=sizeof(r);r.ctx_in=&request;r.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&r)||r.retval)std::exit(5);}else if(native_time_manager(&request))std::exit(5);read();return request.response;};
  auto value=[&](){struct timespec64 state={};if(compiled)owned[current].read(&state,sizeof(state));else state=native_time_owned;return state;};
- auto observe=[&](unsigned trial,const char *event){read();auto state=value();auto normalized=data;for(auto &reference:normalized.references)reference.fd=0;states<<trial<<','<<event<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed;for(auto &reference:data.references)states<<','<<reference.handle<<','<<reference.state;states<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<','<<state.tv_sec<<','<<state.tv_nsec<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];states<<'\n';states.flush();};
+ auto observe=[&](unsigned trial,const char *event){read();auto state=value();auto normalized=data;for(auto &reference:normalized.references)reference.fd=0;states<<trial<<','<<event<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed;for(auto &reference:data.references)states<<','<<reference.handle<<','<<reference.state;states<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<','<<state.tv_sec<<','<<state.tv_nsec<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];states<<'\n';states.flush();
+#ifdef RT_OWNER_EFFECTS
+ for(unsigned v=0;v<2;++v){const auto &ref=data.references[v];for(unsigned i=0;i<2;++i){const auto &record=ref.ledger.records[i];const auto &cell=data.registry.cells[i];effects<<trial<<','<<event<<','<<v<<','<<ref.handle<<','<<ref.state<<','<<ref.ledger.owner<<','<<ref.ledger.state<<','<<ref.ledger.applied<<','<<ref.ledger.recorded<<','<<i<<','<<record.state<<','<<record.before.owner<<','<<record.before.target<<','<<record.before.incarnation<<','<<record.after.owner<<','<<record.after.target<<','<<record.after.incarnation<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation<<'\n';}}effects.flush();
+#endif
+ };
  auto prepare=[&](unsigned trial,unsigned next){auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);owned_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time.hold");if(!owned_maps[next]||!hold_maps[next])std::exit(6);if(objects[current] && next!=current){if(bpf_map__reuse_fd(owned_maps[next],bpf_map__fd(owned_maps[current]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(hold_maps[current])))std::exit(6);}if(bpf_object__prepare(objects[next]))std::exit(6);
   auto *p=bpf_object__find_program_by_name(objects[next],"rt_time_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(6);bpf_map_info mi={};size=sizeof(mi);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&mi,&size))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<mi.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
   owned[next].locate(objects[next],owned_maps[next],".data.time","rt_time_owned",sizeof(timespec64));holds[next].locate(objects[next],hold_maps[next],".data.time.hold","rt_time_hold",sizeof(struct rt_time_hold));
   data.contracts[next].layouts[0]^=1;write();expect(invoke(RT_RUNTIME_SELECT,next),-EPROTO,"wrong owned layout refuses linking");++refusals;data.contracts[next]=contracts[next];write();expect(invoke(RT_RUNTIME_SELECT,next),0,"typed selection");return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();};
- auto enter=[&](){auto ticket=invoke(RT_RUNTIME_ENTER);if(ticket<=0)std::exit(7);expect(invoke(RT_RUNTIME_CHANGE,0,ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"entry executes");return ticket;};auto leave=[&](ebpfos_u64 ticket){expect(invoke(RT_RUNTIME_CHANGE,0,ticket,EBPFOS_EXECUTING,0),0,"call returned");};
+
+#ifdef RT_OWNER_EFFECTS
+ auto entry_observe=[&](unsigned ordinal,const char *event,unsigned slot,ebpfos_u64 ticket){const auto &record=data.slots[slot].record;const auto &cell=data.registry.cells[slot];failures+=record.code_version!=(record.holders?data.references[current].handle:0) || cell.owner!=data.references[current].handle || cell.target!=data.references[current].handle || cell.incarnation!=data.binding.incarnation;entries<<ordinal<<','<<event<<','<<slot<<','<<ticket<<','<<record.code_version<<','<<record.holders<<','<<data.binding.code_version<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation<<'\n';entries.flush();};
+#endif
+ auto enter=[&](unsigned slot=0){auto ticket=invoke(RT_RUNTIME_ENTER,slot);if(ticket<=0)std::exit(7);expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"entry executes");
+#ifdef RT_OWNER_EFFECTS
+ active_entry[slot]=++entries_count;entry_observe(active_entry[slot],"executing",slot,ticket);
+#endif
+ return ticket;};
+ auto leave=[&](ebpfos_u64 ticket,unsigned slot=0){expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_EXECUTING,0),0,"call returned");
+#ifdef RT_OWNER_EFFECTS
+ entry_observe(active_entry[slot],"returned",slot,ticket);
+#endif
+ };
  auto call=[&](rt_time_request &request){if(compiled){bpf_test_run_opts r={};r.sz=sizeof(r);r.ctx_in=&request;r.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(data.references[current].fd,&r)||r.retval)std::exit(7);}else if(current?native_time_entry_2(&request):native_time_entry_1(&request))std::exit(7);};
  printf("iteration,trial,variant,seconds,nanoseconds,result_seconds,result_nanoseconds,before,after,owned_seconds,owned_nanoseconds\n");
  auto output=[&](unsigned iteration,unsigned trial,const rt_time_request &request){auto state=value();++calls;failures+=request.before!=current+1 || request.after!=current+1 || request.result.tv_nsec<0 || request.result.tv_nsec>=1000000000 || memcmp(&state,&request.result,sizeof(state));printf("%u,%u,%u,%lld,%lld,%lld,%ld,%u,%u,%lld,%ld\n",iteration,trial,current+1,request.seconds,request.nanoseconds,request.result.tv_sec,request.result.tv_nsec,request.before,request.after,state.tv_sec,state.tv_nsec);};
+
+#ifdef RT_OWNER_EFFECTS
+ // Inject an inverse-record mismatch while admission is closed; runtime C owns every inverse.
+ auto inverse_refusal=[&](unsigned trial){
+  read();auto state=value();auto saved=data.references[current].ledger.records[1].after.target;data.references[current].ledger.records[1].after.target^=1;write();auto expected=data;expected.inventory.generation+=2;int fd=data.references[current].fd;
+  expect(invoke(RT_RUNTIME_REMOVE,current,data.references[current].handle),-ESTALE,"inverse mismatch retains both entry routes and code");++refusals;++inverse_refusals;
+  failures+=memcmp(&expected,&data,offsetof(struct rt_runtime_owner,description)) || fcntl(fd,F_GETFD)<0;auto retained=value();failures+=memcmp(&state,&retained,sizeof(state));observe(trial,"inverse_refused");
+  data.references[current].ledger.records[1].after.target=saved;write();
+ };
+#endif
  data.binding.closed=1;data.required=contracts[0];write();prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"initial absent drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial publication");++publications;observe(99,"initial");
- for(unsigned trial=0;trial<8;++trial){for(unsigned j=0;j<16;++j){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+j+1)return 8;const long long ns[]={-3000000001LL,-2000000000LL,-1000000001LL,-1000000000LL,-1LL,0LL,999999999LL,1000000000LL,2000000001LL};rt_time_request request={};request.seconds=(long long)(seed%201)-100;request.nanoseconds=ns[iteration%9];auto ticket=enter();auto call_started=std::chrono::steady_clock::now();call(request);auto call_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-call_started).count();ordinary<<iteration<<','<<trial<<','<<current+1<<','<<call_ns<<'\n';leave(ticket);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
+ for(unsigned trial=0;trial<8;++trial){for(unsigned j=0;j<16;++j){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+j+1)return 8;const long long ns[]={-3000000001LL,-2000000000LL,-1000000001LL,-1000000000LL,-1LL,0LL,999999999LL,1000000000LL,2000000001LL};rt_time_request request={};request.seconds=(long long)(seed%201)-100;request.nanoseconds=ns[iteration%9];unsigned route=0;
+#ifdef RT_OWNER_EFFECTS
+ route=iteration%2;
+#endif
+ auto ticket=enter(route);auto call_started=std::chrono::steady_clock::now();call(request);auto call_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-call_started).count();ordinary<<iteration<<','<<trial<<','<<current+1<<','<<call_ns<<'\n';leave(ticket,route);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
   struct rt_time_hold h={};if(compiled)holds[current].write(&h,sizeof(h));else{native_time_hold.entered=0;native_time_hold.stop=0;native_time_hold.timed_out=0;}auto ticket=enter();rt_time_request request={};request.seconds=-10+(long long)trial;request.nanoseconds=trial%2?-1000000001LL:1000000001LL;request.hold=1;std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);auto hold_read=[&](){struct rt_time_hold r={};if(compiled)holds[current].read(&r,sizeof(r));else{r.entered=__sync_val_compare_and_swap(&native_time_hold.entered,0,0);r.stop=__sync_val_compare_and_swap(&native_time_hold.stop,0,0);r.timed_out=__sync_val_compare_and_swap(&native_time_hold.timed_out,0,0);}return r;};while(!hold_read().entered){if(returned || std::chrono::steady_clock::now()>deadline)std::exit(9);std::this_thread::yield();}
   unsigned next=current^1;auto prepared_ns=prepare(trial,next);expect(invoke(RT_RUNTIME_GATE),0,"close admission");auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held call blocks drain");expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"held call blocks publication");expect(invoke(RT_RUNTIME_RELEASE,current,old),-EBUSY,"held call retains code");expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"closed admission refuses entry");refusals+=4;observe(trial,"held_refuses");auto state=value();held_states<<trial<<",held,"<<state.tv_sec<<','<<state.tv_nsec<<','<<data.slots[0].record.holders<<','<<data.binding.code_version<<','<<data.binding.closed<<'\n';h=hold_read();h.stop=1;if(compiled)holds[current].write(&h,sizeof(h));else __sync_lock_test_and_set(&native_time_hold.stop,1);worker.join();failures+=hold_read().timed_out;leave(ticket);output(0,trial,request);
-  expect(invoke(RT_RUNTIME_SCAN,0,old),0,"actual return drains");unsigned retiring=current;auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_PUBLISH,next),0,"replacement publication");auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++publications;current=next;observe(trial,"published");auto published_value=value();failures+=memcmp(&state,&published_value,sizeof(state));rt_time_request continued={};continued.seconds=state.tv_sec;continued.nanoseconds=state.tv_nsec+1000000000LL;auto new_ticket=enter();call(continued);leave(new_ticket);output(1000+trial,trial,continued);auto completed=value();
+  expect(invoke(RT_RUNTIME_SCAN,0,old),0,"actual return drains");
+#ifdef RT_OWNER_EFFECTS
+  inverse_refusal(trial);expect(invoke(RT_RUNTIME_REOPEN,0,old),0,"old registration reopens after inverse refusal");expect(invoke(RT_RUNTIME_REOPEN,0,old),-EALREADY,"duplicate reopen refuses");++refusals;
+  rt_time_request retry={};retry.seconds=state.tv_sec;retry.nanoseconds=state.tv_nsec;auto retry_ticket=enter(1);call(retry);leave(retry_ticket,1);output(2000+trial,trial,retry);observe(trial,"old_reentered");
+  expect(invoke(RT_RUNTIME_GATE),0,"close old routes again");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh post-reentry drain");
+  auto prior_registry=data.registry;auto prior_value=value();data.references[next].ledger.records[1].before.target^=1;write();expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"second route fails after first applied");++refusals;++rollbacks;
+  failures+=memcmp(&prior_registry,&data.registry,sizeof(prior_registry)) || data.binding.code_version!=old || !data.binding.closed || data.references[next].state!=EBPFOS_PROGRAM_PREPARED || data.references[next].ledger.state!=EBPFOS_EFFECT_ROLLED_BACK || data.references[next].ledger.applied || data.references[next].ledger.records[0].state!=EBPFOS_EFFECT_REVERSED || data.references[next].ledger.records[1].state!=EBPFOS_EFFECT_PENDING;
+  auto after_rollback=value();failures+=memcmp(&prior_value,&after_rollback,sizeof(prior_value));observe(trial,"partial_rollback");
+  expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"rollback keeps both routes closed");++refusals;expect(invoke(RT_RUNTIME_SELECT,next),0,"rebuild typed entry ledger");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh drain after rollback");
+#endif
+  unsigned retiring=current;auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_PUBLISH,next),0,"replacement publication");auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++publications;current=next;observe(trial,"published");auto published_value=value();failures+=memcmp(&state,&published_value,sizeof(state));rt_time_request continued={};continued.seconds=state.tv_sec;continued.nanoseconds=state.tv_nsec+1000000000LL;unsigned new_route=0;
+#ifdef RT_OWNER_EFFECTS
+ new_route=1;
+#endif
+ auto new_ticket=enter(new_route);call(continued);leave(new_ticket,new_route);output(1000+trial,trial,continued);auto completed=value();
   expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old scan");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");times<<trial<<','<<prepared_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
  }
- expect(invoke(RT_RUNTIME_GATE),0,"final close");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final drain");expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"final removal");++closes;observe(8,"removed");
- std::ofstream("/output/verdict.csv")<<"loads,closes,publications,source_calls,held_calls,refusals,failures\n"<<loads<<','<<closes<<','<<publications<<','<<calls<<",8,"<<refusals<<','<<failures<<'\n';bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
+ expect(invoke(RT_RUNTIME_GATE),0,"final close");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final drain");
+#ifdef RT_OWNER_EFFECTS
+ inverse_refusal(8);expect(invoke(RT_RUNTIME_SCAN,0,last),0,"fresh drain for inverse retry");
+#endif
+ expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"final removal");++closes;observe(8,"removed");
+
+#ifdef RT_OWNER_EFFECTS
+ for(const auto &cell:data.registry.cells)failures+=cell.owner || cell.target || cell.incarnation;
+ for(const auto &ref:data.references)failures+=ref.handle || ref.fd || ref.state || ref.ledger.state!=EBPFOS_EFFECT_REMOVED || ref.ledger.applied;
+ std::ofstream("/output/verdict.csv")<<"loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures\n"<<loads<<','<<closes<<','<<publications<<','<<calls<<",8,"<<refusals<<','<<rollbacks<<','<<inverse_refusals<<','<<failures<<'\n';
+#else
+ std::ofstream("/output/verdict.csv")<<"loads,closes,publications,source_calls,held_calls,refusals,failures\n"<<loads<<','<<closes<<','<<publications<<','<<calls<<",8,"<<refusals<<','<<failures<<'\n';
+#endif
+ bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }

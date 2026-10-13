@@ -1,0 +1,7 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures
+rt-time-effects-20261013-01,native,9,9,9,152,8,74,8,9,0
+rt-time-effects-20261013-01,compiled,9,9,9,152,8,74,8,9,0
+rt-time-effects-20261013-03,native,9,9,9,152,8,74,8,9,0
+rt-time-effects-20261013-03,compiled,9,9,9,152,8,74,8,9,0
+rt-time-effects-regression-20261013-01,native,9,9,9,144,8,41,,,0
+rt-time-effects-regression-20261013-01,compiled,9,9,9,144,8,41,,,0
