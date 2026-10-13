@@ -4,10 +4,20 @@
 #define RT_REFERENCE_HOLD_DELAY
 #ifdef RT_REFERENCE_LAYOUT
 #define rt_pcpu_reference rt_entry_a
+#ifdef RT_REFERENCE_PERCPU
+#include "pcpu_percpu_entry.c"
+#else
 #include "pcpu_reference_entry.c"
+#endif
 #else
 #define rt_vm_reference rt_entry_a
 #include "vm_reference_entry.c"
 #endif
 __attribute__((section("syscall"),used)) int rt_entry_b(struct rt_reference_call *request)
-{ return rt_entry_a(request); }
+{
+#ifdef RT_REFERENCE_PERCPU
+ return rt_pcpu_worker(request);
+#else
+ return rt_entry_a(request);
+#endif
+}

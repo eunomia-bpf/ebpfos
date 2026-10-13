@@ -15,7 +15,11 @@ struct rt_reference_call {
 };
 #else
 #include "pcpu_types.h"
-struct rt_reference_call { struct pcpu_block_md block; unsigned int start,end,hold,before,after; };
+struct rt_reference_call { struct pcpu_block_md block; unsigned int start,end,hold,before,after;
+#ifdef RT_REFERENCE_PERCPU
+ unsigned int cpu;
+#endif
+ };
 extern struct pcpu_block_md rt_reference_owned;
 extern struct pcpu_block_md_v2 rt_reference_owned_v2;
 #endif

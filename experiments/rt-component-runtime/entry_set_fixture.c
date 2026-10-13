@@ -17,7 +17,16 @@ extern struct pcpu_block_md_v2 rt_reference_owned_v2;
 extern volatile struct rt_runtime_hold rt_runtime_hold;
 #else
 struct rt_entry_set_data rt_entry_set_data;
-#ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_PERCPU
+#include "pcpu_percpu_storage.h"
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+struct pcpu_block_md rt_pcpu_old[RT_PCPU_CPUS];
+struct pcpu_block_md_v2 rt_pcpu_new[RT_PCPU_CPUS];
+#else
+struct rt_pcpu_old_map rt_pcpu_old __attribute__((section(".maps"),used));
+struct rt_pcpu_new_map rt_pcpu_new __attribute__((section(".maps"),used));
+#endif
+#elif defined(RT_REFERENCE_LAYOUT)
 struct pcpu_block_md rt_reference_owned __attribute__((section(".data.layout.old")))={.first_free=128,.nr_bits=128};
 struct pcpu_block_md_v2 rt_reference_owned_v2 __attribute__((section(".data.layout.new")))={0};
 #endif
@@ -119,16 +128,36 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
   result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
 #ifdef RT_REFERENCE_LAYOUT
  case RT_SET_MIG_BEGIN:
-  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
+  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=
+#ifdef RT_REFERENCE_PERCPU
+   RT_PCPU_CPUS;
+#else
+   1;
+#endif
   result=ebpfos_entry_set_migration_begin(&data->domain,&data->scan,&data->migration,registration);break;
  case RT_SET_MIG_COPY:
   if(data->migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING || data->migration.transaction.cursor.token!=request->expected ||
      data->migration.transaction.cursor.selected_version!=set->handle || set->state!=EBPFOS_SET_MIGRATING){result=-ESTALE;break;}
+#ifdef RT_REFERENCE_PERCPU
+  if(request->to>=RT_PCPU_CPUS || request->to!=data->migration.transaction.cursor.completed){result=-EINVAL;break;}
+  {struct pcpu_block_md *old=rt_pcpu_old_at(request->to);struct pcpu_block_md_v2 *new=rt_pcpu_new_at(request->to);
+   if(!old || !new){result=-ENOENT;break;}
+   result=request->from==2?rt_migrate_forward(old,new):rt_migrate_reverse(new,old);
+   if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,request->to);}
+#else
   result=request->from==2?rt_migrate_forward(&rt_reference_owned,&rt_reference_owned_v2):rt_migrate_reverse(&rt_reference_owned_v2,&rt_reference_owned);
-  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);break;
+  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);
+#endif
+  break;
  case RT_SET_MIG_PUBLISH:result=ebpfos_entry_set_migration_publish(&data->domain,&data->migration,registration,request->expected);break;
  case RT_SET_MIG_ABORT:result=ebpfos_entry_set_migration_abort(&data->domain,&data->migration,registration,request->expected,-(int)(request->from?request->from:5));break;
- case RT_SET_MIG_PREFIX:rt_reference_owned_v2.reserved^=1;result=0;break;
+ case RT_SET_MIG_PREFIX:
+#ifdef RT_REFERENCE_PERCPU
+  {struct pcpu_block_md_v2 *object=rt_pcpu_new_at(request->to);if(!object){result=-ENOENT;break;}object->reserved^=1;}
+#else
+  rt_reference_owned_v2.reserved^=1;
+#endif
+  result=0;break;
 #endif
 #else
   result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
@@ -148,6 +177,13 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  case RT_SET_RUNTIME_HOLD:
   runtime_loop(8388608,runtime_released,(void *)0,0);
   if(!__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0)){rt_runtime_hold.timed_out=1;result=-110;}else result=0;break;
+#endif
+#ifdef RT_REFERENCE_PERCPU
+ case RT_SET_PCPU_INITIALIZE:
+  result=0;
+  for(unsigned cpu=0;cpu<RT_PCPU_CPUS;++cpu){struct pcpu_block_md *old=rt_pcpu_old_at(cpu);if(!old){result=-ENOENT;break;}
+   *old=(struct pcpu_block_md){.first_free=128,.nr_bits=128};}
+  break;
 #endif
  case RT_SET_ENTER:result=ebpfos_execution_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_SET_CHANGE:result=ebpfos_execution_change(rt_set_inventory(data),&data->slots[request->index],request->expected,request->from,request->to);break;

@@ -46,3 +46,21 @@ the correct descriptions; 16,384 actual source calls and complete states
 match original Linux exports called directly in a separate native guest.
 These are bootstrap/diagnostic references held by open libbpf objects, not
 the retired native route or complete cross-object publication.
+
+## Larger CPU-local test entry retained a call to another root, 2026-10-13
+
+The [four-record allocator test](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+first makes its second syscall root call its first root, relying on ordinary
+inlining as the smaller wrappers had done. CPU-local lookup makes the wrapper
+large enough that the call remains. Native guest preparation refuses
+`bad call relo against 'rt_entry_a' in section 'syscall'` before loading or
+executing a source entry; cleanup terminates its producer. Raw:
+`results/rt-entry-set-percpu-20261013-03/`.
+
+Both test roots now call a common private worker in the ordinary subprogram
+section. The original Linux allocator remains its own direct typed subprogram,
+with both admitted layout-specific providers unchanged. Separate native/eBPF
+KVM then compares 152 entries/304 source calls across four CPU-local records.
+This repairs the root/member distinction without forcing Linux-body inlining,
+changing verifier rules or introducing a native callable bridge. The preceding
+runtime-handover differential also passes with all complete streams unchanged.

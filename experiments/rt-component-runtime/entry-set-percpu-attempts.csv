@@ -1,0 +1,5 @@
+run,mode,guest_executed,reason,compiled_executed,control_rc
+rt-entry-set-percpu-20261013-01,host,False,preprocessor terminator shares line with closing brace; corrected conditional syntax,,
+rt-entry-set-percpu-20261013-02,host,False,controller saw BPF helpers instead of native C declarations; corrected shared header linkage,,
+rt-entry-set-percpu-20261013-03,native preparation,True,non-inlined test root called another syscall root; use common private worker,False,7
+rt-entry-set-percpu-20261013-04,native+compiled,True,all CPU-local calls and four-record epochs match,True,0

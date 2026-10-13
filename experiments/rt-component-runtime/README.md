@@ -699,3 +699,25 @@ python3 experiments/rt-component-runtime/extract_entry_set_runtime.py \
   --run results/NEW-RUN --host-failure results/rt-entry-set-runtime-20261013-01 \
   --native-failure results/rt-entry-set-runtime-20261013-02 --regression results/NEW-REGRESSION
 ```
+
+[Four-record CPU-local migration/CSVs](entry-set-percpu-analysis.md) apply the
+complete loaded entry set to actual per-CPU maps on four KVM CPUs. Each accepted
+operation retains its CPU selection; both source variants execute on every CPU.
+Separate native/eBPF guests match 152 entries/304 original allocator calls, with
+other-CPU cells unchanged after every entry. Publication waits for all four
+copies; cancellation preserves active state and arrivals, and the final inverse
+can refuse after three inactive copies. Full CPU matrices, all transaction and
+journal bytes match. The prior runtime-handover differential passes and its
+13 streams match pushed evidence. Syntax/C++-interface and root-call relocation
+failures are retained. The report distinguishes actual function-table rejection
+from the earlier unknown-opcode diagnostic. No new compiler/verifier rule,
+KOperation, native-set entry or whole-image batch is added; live binding stays open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_percpu.py \
+  --run results/NEW-RUN --syntax-failure results/rt-entry-set-percpu-20261013-01 \
+  --linkage-failure results/rt-entry-set-percpu-20261013-02 \
+  --entry-failure results/rt-entry-set-percpu-20261013-03 --regression results/NEW-REGRESSION
+```

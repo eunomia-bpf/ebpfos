@@ -17,6 +17,10 @@
 #include <sys/syscall.h>
 #include "entry_set_fixture.h"
 #include "reference_call.h"
+#ifdef RT_REFERENCE_PERCPU
+#include "pcpu_percpu_storage.h"
+#include <sched.h>
+#endif
 extern "C" {
 int native_set_manager(const rt_entry_set_request *);
 extern struct rt_entry_set_data native_set_data;
@@ -28,6 +32,9 @@ extern struct pcpu_block_md native_reference_owned;
 extern struct pcpu_block_md_v2 native_reference_owned_v2;
 #else
 unsigned rt_vm_reference_extent(void);void rt_vm_reference_snapshot(void *);
+#endif
+#ifdef RT_REFERENCE_PERCPU
+unsigned rt_native_cpu(void){return sched_getcpu();}
 #endif
 long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size)
 {int result=syscall(__NR_bpf,cmd,attr,size);return result<0?-errno:result;}
@@ -59,7 +66,11 @@ int main(int argc,char **argv)
 #endif
  struct rt_entry_set_data data={};bpf_object *manager=nullptr;int manager_fd=-1;Blob manager_memory;
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_PERCPU
+ int percpu_fds[2]={-1,-1};
+#else
  Blob layout_memory[2];
+#endif
 #endif
  if(compiled){
 #ifdef RT_REFERENCE_HANDOVER
@@ -73,8 +84,14 @@ int main(int argc,char **argv)
 #endif
   bpf_map *map=bpf_object__find_map_by_name(manager,".bss");manager_memory.locate(manager,map,".bss","rt_entry_set_data",sizeof(data));
 #ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_PERCPU
+  if(libbpf_num_possible_cpus()!=RT_PCPU_CPUS)return 3;
+  auto *old=bpf_object__find_map_by_name(manager,"rt_pcpu_old"),*next=bpf_object__find_map_by_name(manager,"rt_pcpu_new");
+  if(!old||!next)return 3;percpu_fds[0]=bpf_map__fd(old);percpu_fds[1]=bpf_map__fd(next);
+#else
   layout_memory[0].locate(manager,bpf_object__find_map_by_name(manager,".data.layout.old"),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
   layout_memory[1].locate(manager,bpf_object__find_map_by_name(manager,".data.layout.new"),".data.layout.new","rt_reference_owned_v2",sizeof(pcpu_block_md_v2));
+#endif
 #endif
  }
  auto read=[&](){if(compiled)manager_memory.read(&data,sizeof(data));else data=native_set_data;};
@@ -131,7 +148,14 @@ int main(int argc,char **argv)
  unsigned active_variant=0;int active_fds[2]={-1,-1};ebpfos_u64 discarded_handle=0;int discarded_fd=-1;
 #ifdef RT_REFERENCE_LAYOUT
  auto extent=[](unsigned v){return (unsigned)(v==1?sizeof(pcpu_block_md):sizeof(pcpu_block_md_v2));};
+#ifdef RT_REFERENCE_PERCPU
+ auto storage=[&](unsigned v){std::vector<unsigned char> bytes(RT_PCPU_CPUS*extent(v));unsigned key=0;if(compiled){if(bpf_map_lookup_elem(percpu_fds[v-1],&key,bytes.data()))std::exit(3);}else memcpy(bytes.data(),v==1?(const void *)rt_pcpu_old:(const void *)rt_pcpu_new,bytes.size());return bytes;};
+ expect(invoke(RT_SET_PCPU_INITIALIZE),0,"initialize all actual CPU records");
+ unsigned partial_copy_refusals=0,copy_order_refusals=0,source_cpu_checks=0;
+ std::ofstream cpu_calls("/output/cpu-calls.csv");cpu_calls<<"ordinal,variant,entry,expected_cpu,actual_cpu,complete_before,complete_after,other_cpus_unchanged\n";
+#else
  auto storage=[&](unsigned v){std::vector<unsigned char> bytes(extent(v));if(compiled)layout_memory[v-1].read(bytes.data(),bytes.size());else memcpy(bytes.data(),v==1?(const void *)&native_reference_owned:(const void *)&native_reference_owned_v2,bytes.size());return bytes;};
+#endif
  unsigned cancelled=0,reverse_refusals=0,stale_migrations=0;
  std::ofstream copy_times("/output/copy-timings.csv");copy_times<<"trial,begin_ns,copy_ns,publish_ns\n";
  std::ofstream migrations("/output/migrations.csv");migrations<<"trial,event,generation,binding,closed,token,retiring,selected,expected,completed,phase,error,candidate,state,loaded,old_storage,new_storage,transaction_storage\n";
@@ -139,6 +163,14 @@ int main(int argc,char **argv)
   migrations<<trial<<','<<event<<','<<data.domain.inventory.generation<<','<<data.domain.binding.code_version<<','<<data.domain.binding.closed<<','<<c.token<<','<<c.retiring_version<<','<<c.selected_version<<','<<c.expected<<','<<c.completed<<','<<c.phase<<','<<c.error<<','<<s.handle<<','<<s.state<<','<<s.loaded;
   auto hex=[&](const void *pointer,unsigned count){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i)migrations<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   for(unsigned v=1;v<=2;++v){auto bytes=storage(v);migrations<<',';hex(bytes.data(),bytes.size());}migrations<<',';hex(&data.migration,sizeof(data.migration));migrations<<'\n';migrations.flush();};
+#ifdef RT_REFERENCE_PERCPU
+ auto copy_all=[&](ebpfos_u64 token,unsigned variant){
+  for(unsigned cpu=0;cpu<RT_PCPU_CPUS;++cpu){
+   expect(invoke(RT_SET_MIG_COPY,0,0,token,variant,cpu),0,"copy actual CPU record");
+   if(cpu+1<RT_PCPU_CPUS){expect(invoke(RT_SET_MIG_PUBLISH,0,0,token),-EAGAIN,"CPU prefix cannot publish any entry");++partial_copy_refusals;}
+  }
+ };
+#endif
  auto snapshot=[&](unsigned trial,const char *event,Blob &){auto bytes=storage(active_variant?active_variant:1);states<<trial<<','<<event<<',';static const char digits[]="0123456789abcdef";for(auto byte:bytes)states<<digits[byte>>4]<<digits[byte&15];states<<'\n';states.flush();return bytes;};
 #else
  unsigned extent=rt_vm_reference_extent();
@@ -146,20 +178,34 @@ int main(int argc,char **argv)
 #endif
  auto prepare=[&](unsigned variant){candidate=bpf_object__open_file(variant==1?"/component1.o":"/component2.o",nullptr);if(libbpf_get_error(candidate))std::exit(7);
 #ifdef RT_REFERENCE_LAYOUT
-  const char *section=variant==1?".data.layout.old":".data.layout.new";auto *map=bpf_object__find_map_by_name(candidate,section);
+#ifdef RT_REFERENCE_PERCPU
+  const char *section=variant==1?"rt_pcpu_old":"rt_pcpu_new";
+#else
+  const char *section=variant==1?".data.layout.old":".data.layout.new";
+#endif
+auto *map=bpf_object__find_map_by_name(candidate,section);
 #else
   auto *map=bpf_object__find_map_by_name(candidate,".data.vmowned");
 #endif
   auto *hold=bpf_object__find_map_by_name(candidate,".data.reference");if(!map || !hold)std::exit(7);
 #ifdef RT_REFERENCE_LAYOUT
-  if(compiled && bpf_map__reuse_fd(map,layout_memory[variant-1].fd))std::exit(7);
+  if(compiled && bpf_map__reuse_fd(map,
+#ifdef RT_REFERENCE_PERCPU
+   percpu_fds[variant-1]
+#else
+   layout_memory[variant-1].fd
+#endif
+   ))std::exit(7);
   if(active_object && bpf_map__reuse_fd(hold,active_hold.fd))std::exit(7);
 #else
   if(active_object && (bpf_map__reuse_fd(map,active_owned.fd) || bpf_map__reuse_fd(hold,active_hold.fd)))std::exit(7);
 #endif
   if(bpf_object__prepare(candidate))std::exit(7);
 #ifdef RT_REFERENCE_LAYOUT
-  candidate_owned.locate(candidate,map,section,variant==1?"rt_reference_owned":"rt_reference_owned_v2",extent(variant));read();data.contract=contracts[variant-1];write();
+#ifndef RT_REFERENCE_PERCPU
+  candidate_owned.locate(candidate,map,section,variant==1?"rt_reference_owned":"rt_reference_owned_v2",extent(variant));
+#endif
+  read();data.contract=contracts[variant-1];write();
 #else
   candidate_owned.locate(candidate,map,".data.vmowned","rt_vm_reference_owned",extent);
 #endif
@@ -192,10 +238,24 @@ int main(int argc,char **argv)
  auto check_targets=[&](){read();for(unsigned i=0;i<2;++i){auto &cell=(*rt_set_registry(&data)).cells[i];failures+=cell.owner!=data.domain.binding.code_version || cell.target!=data.active_members[i].program.handle || cell.incarnation!=data.domain.binding.incarnation;}++target_checks;};
 #endif
  auto close_member=[&](unsigned entry,unsigned active,ebpfos_u64 handle,bool raw=false){int fd=active?data.active_members[entry].program.fd:data.members[entry].program.fd;expect(invoke(RT_SET_CLOSE,entry,active,handle,raw),0,"close owned entry");++closes;errno=0;failures+=fcntl(fd,F_GETFD)>=0 || errno!=EBADF;};
- auto source=[&](unsigned variant,unsigned entry,int fd,rt_reference_call &request){int error;
+ auto source=[&](unsigned variant,unsigned entry,int fd,rt_reference_call &request,unsigned cpu=0){int error;
+#ifdef RT_REFERENCE_PERCPU
+  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(cpu,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+  auto before=storage(variant);
+#else
+  (void)cpu;
+#endif
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);error=bpf_prog_test_run_opts(fd,&run);if(!error)error=(int)run.retval;}
   else error=variant==1?(entry?native_entry_b_1(&request):native_entry_a_1(&request)):(entry?native_entry_b_2(&request):native_entry_a_2(&request));
   if(error){fprintf(stderr,"source error %d\n",error);++failures;}failures+=request.before!=variant || request.after!=variant;++outer_calls;
+#ifdef RT_REFERENCE_PERCPU
+  auto after=storage(variant);bool preserved=true;unsigned width=extent(variant);
+  for(unsigned i=0;i<RT_PCPU_CPUS;++i)if(i!=cpu)preserved&=!memcmp(before.data()+i*width,after.data()+i*width,width);
+  failures+=request.cpu!=cpu || !preserved;++source_cpu_checks;
+  cpu_calls<<outer_calls<<','<<variant<<','<<entry<<','<<cpu<<','<<request.cpu<<',';
+  auto hex=[&](const std::vector<unsigned char> &b){static const char digits[]="0123456789abcdef";for(auto x:b)cpu_calls<<digits[x>>4]<<digits[x&15];};
+  hex(before);cpu_calls<<',';hex(after);cpu_calls<<','<<preserved<<'\n';cpu_calls.flush();
+#endif
  };
 #ifdef RT_REFERENCE_ARRIVALS
  unsigned accepted=0,completed_operations=0,occupied_refusals=0,stale_entries=0,stale_completions=0,deferred=0,parked=0;
@@ -209,6 +269,10 @@ int main(int argc,char **argv)
   auto *bytes=(const unsigned char *)&record;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<sizeof(record);++i)arrivals<<digits[bytes[i]>>4]<<digits[bytes[i]&15];arrivals<<'\n';arrivals.flush();
   failures+=record.operation!=operation[index] || record.arguments.first!=first[index] || record.arguments.second!=second[index];};
  auto accept_operation=[&](unsigned trial,unsigned index,ebpfos_u64 number,unsigned begin,unsigned end){
+#ifdef RT_REFERENCE_PERCPU
+  unsigned cpu=number>=2000?(number-2001)%RT_PCPU_CPUS:((number-1000)/3+(number-1000)%3)%RT_PCPU_CPUS;
+  number|=(ebpfos_u64)cpu<<32; // Stable operation context, never an encoded pointer.
+#endif
   previous_acceptance[index]=acceptance[index];previous_claimant[index]=claimant[index];operation[index]=number;first[index]=begin;second[index]=end;
   auto result=invoke(RT_SET_ARRIVAL_ACCEPT,index,0,number,begin,end);if(result<=0)std::exit(15);acceptance[index]=result;++accepted;
   failures+=data.arrivals[index].acceptance!=acceptance[index] || data.arrivals[index].state!=EBPFOS_ARRIVAL_WAITING;
@@ -275,7 +339,11 @@ int main(int argc,char **argv)
 #else
   held.flags=2;held.pages=trial+1;held.retain=1;
 #endif
-  std::atomic<bool> returned{false};std::thread worker([&](){source(active_variant,held_entry,active_fds[held_entry],held);returned=true;});
+  std::atomic<bool> returned{false};std::thread worker([&](){source(active_variant,held_entry,active_fds[held_entry],held
+#ifdef RT_REFERENCE_PERCPU
+   ,operation[1]>>32
+#endif
+   );returned=true;});
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
   do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
   if(!hold.entered || returned)std::exit(10);auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
@@ -345,7 +413,14 @@ int main(int argc,char **argv)
   auto unaccepted=data.arrivals[1];expect(invoke(RT_SET_ARRIVAL_ACCEPT,1,0,1002+trial*3,64+trial*4,72+trial*4),-EAGAIN,"acceptance defers while copier owns writer");++deferred;
   failures+=memcmp(&unaccepted,&data.arrivals[1],sizeof(unaccepted))!=0;observe_arrival(trial,"preserved_during_reserved_copy",0);
 #endif
-  expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next),0,"copy actual object before cancellation");observe_migration(trial,"copied_before_cancel");
+  expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next),0,"copy actual object before cancellation");
+#ifdef RT_REFERENCE_PERCPU
+  auto once_old=storage(1),once_new=storage(2);
+  expect(invoke(RT_SET_MIG_COPY,0,0,cancelled_token,next),-EINVAL,"completed CPU cannot copy twice");++copy_order_refusals;
+  failures+=storage(1)!=once_old||storage(2)!=once_new;
+  expect(invoke(RT_SET_MIG_PUBLISH,0,0,cancelled_token),-EAGAIN,"one of four CPUs cannot publish layout");++partial_copy_refusals;
+#endif
+  observe_migration(trial,"copied_before_cancel");
   expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");++cancelled;
 #ifdef RT_REFERENCE_HANDOVER
   if(trial%2){runtime.observe(trial,"saved_runtime_finished");runtime.publish(trial,next_runtime,runtime_prepare_ns);rebind_manager();}
@@ -358,12 +433,34 @@ int main(int argc,char **argv)
 #endif
   prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after cancellation");
   if(next==1){
-   expect(invoke(RT_SET_MIG_PREFIX),0,"set unsupported prefix value");auto unsupported=storage(2),unchanged_target=storage(1);
+#ifdef RT_REFERENCE_PERCPU
+   expect(invoke(RT_SET_MIG_PREFIX,0,0,0,0,RT_PCPU_CPUS-1),0,"set unsupported final CPU prefix");
+#else
+   expect(invoke(RT_SET_MIG_PREFIX),0,"set unsupported prefix value");
+#endif
+   auto unsupported=storage(2),unchanged_target=storage(1);
    auto inverse_token=invoke(RT_SET_MIG_BEGIN);if(inverse_token<=0)return 14;
-   expect(invoke(RT_SET_MIG_COPY,0,0,inverse_token,next),-ERANGE,"generated inverse refuses information loss");++reverse_refusals;
+#ifdef RT_REFERENCE_PERCPU
+   for(unsigned cpu=0;cpu+1<RT_PCPU_CPUS;++cpu)expect(invoke(RT_SET_MIG_COPY,0,0,inverse_token,next,cpu),0,"copy supported inverse CPU prefix");
+   expect(invoke(RT_SET_MIG_COPY,0,0,inverse_token,next,RT_PCPU_CPUS-1),-ERANGE,"generated inverse refuses final CPU information loss");
+#else
+   expect(invoke(RT_SET_MIG_COPY,0,0,inverse_token,next),-ERANGE,"generated inverse refuses information loss");
+#endif
+++reverse_refusals;
    expect(invoke(RT_SET_MIG_ABORT,0,0,inverse_token,ERANGE),-ERANGE,"abort with actual inverse error");
-   failures+=storage(2)!=unsupported || storage(1)!=unchanged_target || data.candidate_registration.set.state!=EBPFOS_SET_READY || data.migration.transaction.cursor.error!=-ERANGE;
-   observe_migration(trial,"inverse_refused_complete_set");expect(invoke(RT_SET_MIG_PREFIX),0,"restore supported current prefix");
+   failures+=storage(2)!=unsupported ||
+#ifdef RT_REFERENCE_PERCPU
+    memcmp(storage(1).data()+(RT_PCPU_CPUS-1)*extent(1),unchanged_target.data()+(RT_PCPU_CPUS-1)*extent(1),extent(1))!=0 ||
+#else
+    storage(1)!=unchanged_target ||
+#endif
+ data.candidate_registration.set.state!=EBPFOS_SET_READY || data.migration.transaction.cursor.error!=-ERANGE;
+   observe_migration(trial,"inverse_refused_complete_set");
+#ifdef RT_REFERENCE_PERCPU
+   expect(invoke(RT_SET_MIG_PREFIX,0,0,0,0,RT_PCPU_CPUS-1),0,"restore supported final CPU prefix");
+#else
+   expect(invoke(RT_SET_MIG_PREFIX),0,"restore supported current prefix");
+#endif
    prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after inverse refusal");
   }
 #endif
@@ -374,7 +471,11 @@ int main(int argc,char **argv)
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,cancelled_token),-ESTALE,"stale transaction cannot publish entry set");
   expect(invoke(RT_SET_MIG_ABORT,0,1,rollback_token),-ESTALE,"wrong set cannot cancel migration");
   expect(invoke(RT_SET_MIG_PUBLISH,0,1,rollback_token),-ESTALE,"wrong set cannot publish migration");stale_migrations+=4;
+#ifdef RT_REFERENCE_PERCPU
+  copy_all(rollback_token,next);
+#else
   expect(invoke(RT_SET_MIG_COPY,0,0,rollback_token,next),0,"copy before partial registration publication");
+#endif
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,rollback_token),-ESTALE,"partial layout publication reverses actual journal");++partial_rollbacks;
   observe_migration(trial,"partial_layout_publication_reversed");
 #else
@@ -392,7 +493,12 @@ int main(int argc,char **argv)
 #ifdef RT_REFERENCE_LAYOUT
   auto begin_start=std::chrono::steady_clock::now();auto final_token=invoke(RT_SET_MIG_BEGIN);if(final_token<=0)return 14;
   auto begin_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin_start).count();
-  auto copy_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_MIG_COPY,0,0,final_token,next),0,"generated migration before whole-set publication");
+  auto copy_start=std::chrono::steady_clock::now();
+#ifdef RT_REFERENCE_PERCPU
+  copy_all(final_token,next);
+#else
+  expect(invoke(RT_SET_MIG_COPY,0,0,final_token,next),0,"generated migration before whole-set publication");
+#endif
   auto copy_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-copy_start).count();observe_migration(trial,"copied_for_publication");
 #endif
   auto pub_start=std::chrono::steady_clock::now();
@@ -447,7 +553,11 @@ int main(int argc,char **argv)
 #ifdef RT_SET_EFFECTS
   check_targets();observe_effects(trial,"replacement_retained");
 #endif
-  source(next,warm_entry,active_fds[warm_entry],warm);
+  source(next,warm_entry,active_fds[warm_entry],warm
+#ifdef RT_REFERENCE_PERCPU
+   ,operation[0]>>32
+#endif
+   );
 #ifdef RT_REFERENCE_ARRIVALS
   complete_operation(trial,0,warm_entry,next,warm);
 #endif
@@ -455,7 +565,11 @@ int main(int argc,char **argv)
 #ifdef RT_REFERENCE_ARRIVALS
   auto second_segment=begin_operation(trial,1);expect(invoke(RT_SET_CHANGE,1,0,second_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute second parked input");
   rt_reference_call second_call={};second_call.start=data.arrivals[1].arguments.first;second_call.end=data.arrivals[1].arguments.second;
-  source(next,1,active_fds[1],second_call);complete_operation(trial,1,1,next,second_call);leave_slot(1,second_segment);
+  source(next,1,active_fds[1],second_call
+#ifdef RT_REFERENCE_PERCPU
+   ,operation[1]>>32
+#endif
+   );complete_operation(trial,1,1,next,second_call);leave_slot(1,second_segment);
 #endif
   observe(trial,"retired_and_reentered");snapshot(trial,"new_set_state",active_owned);
   for(unsigned request=0;request<16;++request){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 11;
@@ -478,7 +592,11 @@ int main(int argc,char **argv)
 #ifdef RT_SET_EFFECTS
    check_targets();
 #endif
-   source(next,entry,active_fds[entry],call);
+   source(next,entry,active_fds[entry],call
+#ifdef RT_REFERENCE_PERCPU
+   ,operation[0]>>32
+#endif
+   );
 #ifdef RT_REFERENCE_ARRIVALS
    complete_operation(trial,0,entry,next,call);
 #endif
@@ -531,6 +649,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_REFERENCE_ARRIVALS
  std::ofstream("/output/arrival-verdict.csv")<<"accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,parked,failures\n"<<accepted<<','<<completed_operations<<','<<occupied_refusals<<','<<stale_entries<<','<<stale_completions<<','<<deferred<<','<<parked<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_PERCPU
+ std::ofstream("/output/percpu-verdict.csv")<<"cpus,source_cpu_checks,partial_copy_refusals,copy_order_refusals,failures\n"<<RT_PCPU_CPUS<<','<<source_cpu_checks<<','<<partial_copy_refusals<<','<<copy_order_refusals<<','<<failures<<'\n';
 #endif
  return failures?12:0;
 }

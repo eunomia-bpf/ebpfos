@@ -1,0 +1,4 @@
+object,run,source_run,byte_identical,scope
+v1.o,rt-entry-set-percpu-20261013-04,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider
+v2.o,rt-entry-set-percpu-20261013-04,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider
+four-record CPU domain,rt-entry-set-percpu-20261013-04,,,"actual per-CPU maps, four pinned CPUs, complete record matrix; no general Linux per-CPU object discovery"

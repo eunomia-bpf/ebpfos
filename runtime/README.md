@@ -385,3 +385,16 @@ The preceding arrival mode passes with all complete streams unchanged. Runtime
 record layouts and this handover remain fixed; general task/producer/alias
 membership, source effects, physical reclamation and live BusyBox binding remain
 open. Original Linux bodies and direct source objects are unchanged.
+
+[Four CPU-local records in one layout epoch/CSVs](../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+now use actual stock per-CPU maps with the compiled complete-entry migration,
+journal and arrival protocol. Generated copying advances each matching old/new
+CPU cell once; publication refuses until all four supplied objects finish.
+Separate native/eBPF KVM matches 152 CPU-selected entries, 304 original allocator
+calls and full four-record matrices. Every source call preserves the other
+three cells. Partial-copy cancellation, an inverse refusal after three copies,
+partial journal rollback and pending input survive; 56 incomplete publications
+and eight repeated copies refuse. The original provider bodies are unchanged.
+The prior runtime-handover differential passes with all 13 streams unchanged.
+Four CPUs are reserved fixture resources; kernel per-CPU placement, hotplug,
+general object/alias/producer discovery and live BusyBox binding remain open.

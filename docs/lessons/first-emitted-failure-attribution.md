@@ -72,3 +72,20 @@ For a repaired compiler crash, inspect the subsequent exact loader/verifier mess
 [MC rule versus image binding](mc-rule-without-image-binding.md),
 [zero-gain probes](zero-gain-probes.md),
 [unmeasured load-group bodies](missing-load-group-bodies.md).
+
+## A corrupted first call fails function-table validation first, 2026-10-13
+
+The [four-record entry-set extractor](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+initially assumes the invalid `0xff` first instruction receives the same
+unknown-opcode diagnostic as the prior smaller roots. The new root begins with
+a call to its private worker. Replacing that call removes a discovered
+subprogram entry, so all eight second-entry negative loads per guest report
+`number of funcs in func_info doesn't match number of subprogs`, with zero
+instructions processed, before opcode decoding. Raw:
+`results/rt-entry-set-percpu-20261013-04/`.
+
+The repaired report retains that actual earliest failure; the previous runtime
+regression still reports unknown opcode. Both runtime tests already pass their
+real `EINVAL` load/rollback controls. No bytecode, compiler, verifier or execution
+changes follow the extraction repair. A deliberately changed instruction is
+not evidence that validation reached that instruction's opcode check.

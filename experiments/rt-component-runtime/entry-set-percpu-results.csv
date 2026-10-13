@@ -1,0 +1,9 @@
+run,mode,component,control_rc,workload_rc,loaded_entries,closed_entries,rejected_second_entries,publications,source_calls,outer_calls,refusals,reused_failed_entry_fds,failures,partial_rollbacks,inverse_refusals,removed_journals,repeated_removals,target_checks,residual_targets,cancelled_copies,reverse_refusals,stale_commands,accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,parked,loads,closes,held_calls,saved_calls,cpus,source_cpu_checks,partial_copy_refusals,copy_order_refusals
+rt-entry-set-percpu-20261013-04,native,allocator,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16,,,,,,,,
+rt-entry-set-percpu-20261013-04,compiled,allocator,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16,,,,,,,,
+rt-entry-set-percpu-regression-20261013-01,native,allocator,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16,,,,,,,,
+rt-entry-set-percpu-regression-20261013-01,compiled,allocator,0,0,26,26,8,9,304,152,88,8,0,8,1,9,9,137,0,8,4,32,152,152,608,150,300,8,16,,,,,,,,
+rt-entry-set-percpu-regression-20261013-01,native,whole runtime,,,,,,9,,,64,,0,,,,,,,,,,,,,,,,,9,9,4,4,,,,
+rt-entry-set-percpu-regression-20261013-01,compiled,whole runtime,,,,,,9,,,64,,0,,,,,,,,,,,,,,,,,9,9,4,4,,,,
+rt-entry-set-percpu-20261013-04,native,per-CPU records,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,4,152,56,8
+rt-entry-set-percpu-20261013-04,compiled,per-CPU records,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,4,152,56,8

@@ -1,0 +1,14 @@
+run,stream,rows,native_compiled_equal,previous_run,complete_stream_equal
+rt-entry-set-percpu-regression-20261013-01,cases.csv,128,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,sets.csv,34,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,state.csv,58,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,verdict.csv,1,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,effects.csv,36,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,effect-verdict.csv,1,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,migrations.csv,44,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,migration-verdict.csv,1,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,arrivals.csv,696,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,arrival-verdict.csv,1,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,operations.csv,152,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,runtime.csv,34,True,rt-entry-set-runtime-20261013-03,True
+rt-entry-set-percpu-regression-20261013-01,runtime-verdict.csv,1,True,rt-entry-set-runtime-20261013-03,True

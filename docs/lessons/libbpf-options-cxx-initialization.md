@@ -25,3 +25,19 @@ Compile the C++ loader with its actual warning flags before launching KVM. Read 
 ## Related lessons
 
 [Wrapper module flags](px2-wrapper-module-flags.md), [oracle stack alignment](native-oracle-module-stack-alignment.md), [guest output attribution](interleaved-serial-records.md).
+
+## Shared CPU-storage declarations selected the C branch for C++, 2026-10-13
+
+The [four-record runtime test](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+emits its C source/manager objects, then its strict C++ controller includes
+BPF map and helper declarations intended for C. Implicit `void *` function/
+record conversions fail, and the native array observation sees a map descriptor
+instead of an array. Raw host-only attempt:
+`results/rt-entry-set-percpu-20261013-02/`; no guest runs.
+
+The shared header now exposes the native array declarations to the C++
+controller, retains C linkage for the native CPU query and uses typed NULLs.
+The compiled BPF side keeps its actual map/helper declarations. This repairs
+the selected language interface rather than relaxing warnings or changing
+Linux bodies/verifier facts. Later separate KVM guests pass; the first source
+syntax failure is retained independently in attempt 01.

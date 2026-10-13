@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls,lost
+rt-entry-set-percpu-20261013-04,native,pcpu_block_update,8469,5468,False
+rt-entry-set-percpu-20261013-04,compiled,pcpu_block_update,10177,6866,False
+rt-entry-set-percpu-regression-20261013-01,native,pcpu_block_update,13094,8723,False
+rt-entry-set-percpu-regression-20261013-01,compiled,pcpu_block_update,11023,7146,False
