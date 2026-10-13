@@ -95,3 +95,14 @@ with 134; buffered output is incomplete and no compiled guest runs. The
 errors. Test allocation capacity must include deliberately stored tail data,
 not just the source's logical bitmap extent. The source counts, loop work and
 verifier limits remain unchanged; live descriptor ownership stays unmeasured.
+
+The [merged native-image handoff/CSV](../history/wk-runs/wk-native-merged-20261013.md)
+repeats the diagnostic-context mismatch: V's generic SYSCALL fixture was
+loaded with the component flag and rejected its context write at instruction
+19, before the global body's independent check. The same three object bytes
+in the original ordinary mode admit the exact-offset global and retain the
+wrong-offset/wrong-parent refusals. Both KVM archives remain in
+`results/wk-native-merged-20261013/`. Program flags select different entry
+contexts; retain the original fixture mode and never credit that ordinary
+load as admission of a WK component body. Native permission controls and
+the original APIC caller continue to use the component context unchanged.
