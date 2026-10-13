@@ -67,6 +67,7 @@ as a satisfied dependency.
 | APIC ICR-read binding (`__SCT__apic_call_icr_read`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original selected-driver 64-bit register read | SC |
 | APIC ICR-write binding (`__SCT__apic_call_icr_write`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original selected-driver register write | SC |
 | APIC ICR-idle binding (`__SCT__apic_call_wait_icr_idle`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original hardware completion wait | SC |
+| APIC CPU-IPI binding (`__SCT__apic_call_send_IPI`) | 12,862 compiled roots blocked in saved WK `212637`; original selected-driver CPU dispatch | SC |
 | APIC self-IPI binding (`__SCT__apic_call_send_IPI_self`) | Missing selected-driver IPI dispatch on CORE and BusyBox paths, including `arch_irq_work_raise` | SC |
 | APIC all-CPU IPI binding (`__SCT__apic_call_send_IPI_all`) | Missing selected-driver hardware broadcast in the common core | SC |
 | APIC all-but-self IPI binding (`__SCT__apic_call_send_IPI_allbutself`) | Missing selected-driver hardware broadcast in the common core | SC |
@@ -306,6 +307,7 @@ boundaries await their own interface and context selection.
 | APIC ICR-read binding | Kernel-read helper | Register original trampoline: selected-driver register ordering and 64-bit ICR composition differ from a generic memory read. |
 | APIC ICR-write binding | Stock helper/kfunc registry | Register original trampoline: no identical ICR/IPI interface; preserve both original `u32` arguments and `KF_DESTRUCTIVE`. Original CPU, IRQ and destination obligations remain. |
 | APIC ICR-idle binding | Stock helper/kfunc registry | Register original trampoline: hardware completion polling has no identical helper. Preserve the original wait and execution context. |
+| APIC CPU-IPI binding | Stock CPU-mask and signal helpers | Register the original trampoline: CPU sets and userspace signals do not send this hardware IPI. Preserve `void(int, int)`, configured CPU index `0..NR_CPUS-1`, vector `0..255`, and `KF_DESTRUCTIVE`. The configured array bound does not establish online/destination or IRQ protocol. |
 | APIC self-IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: no identical hardware self-interrupt interface. Preserve `void(int)`, bound the vector to eight bits and keep `KF_DESTRUCTIVE`; original interrupt/context obligations remain. |
 | APIC all-CPU IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: BPF program fan-out does not send a hardware IPI to all CPUs. Preserve `void(int)`, the eight-bit vector and destructive-call permission. |
 | APIC all-but-self IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: no identical hardware broadcast excluding the current CPU. Preserve `void(int)`, the eight-bit vector and destructive-call permission. |
@@ -400,3 +402,8 @@ hrtimer dispatcher rejects on the fifteen-entry image and loads on the scoped
 eighteen-entry image; twelve output/import controls pass. The source pin also
 contains the previously landed safe-MSR entry, excluded from this frozen image.
 No function execution or WK whole-image gain is claimed.
+
+The [configured CPU-IPI check/CSV](../experiments/sc-static-calls/NATIVE-CPU-20261013.md)
+adds the original single-CPU trampoline to the shared list. A generic count
+contract carries the actual C configuration into BTF; two unchanged original
+callers load, eleven controls pass, and WK whole-image acceptance is pending.

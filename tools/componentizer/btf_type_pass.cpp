@@ -47,6 +47,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/TargetParser/Triple.h"
 #include <cstdlib>
+#include <tuple>
 #include <functional>
 #include <optional>
 #include <tuple>
@@ -283,14 +284,18 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
   struct Frame { Function *caller; Key key; SmallVector<Instruction *,8> instructions; };
   SmallVector<Frame,8> frames;
   for(Function &caller:module) {
-    std::map<Key,unsigned> indexes;
+    // LLVM can clone a complete inline frame into another block, and give
+    // caller branches that frame's location. Each block must independently
+    // match the entire retained body; a split partial frame still refuses.
+    std::map<std::tuple<DISubprogram *,DILocation *,BasicBlock *>,unsigned> indexes;
     for(Instruction &instruction:instructions(caller)) {
       auto location=instruction.getDebugLoc();
       if(!location || !location->getInlinedAt())continue;
       auto *scope=location->getScope()->getSubprogram();
       if(!scope || !list.inlineSources.count(scope->getName().str()))continue;
       Key key{scope,location->getInlinedAt()};
-      auto inserted=indexes.emplace(key,frames.size());
+      auto inserted=indexes.emplace(std::make_tuple(scope,location->getInlinedAt(),
+                                                    instruction.getParent()),frames.size());
       if(inserted.second)frames.push_back({&caller,key,{}});
       frames[inserted.first->second].instructions.push_back(&instruction);
     }
@@ -433,6 +438,18 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
             isa<GlobalValue>(operand) || isa<ConstantExpr>(operand)) {operands=false;break;}
         comparison->setOperand(n,operand);
       }
+      // Ordinary tail hints describe LLVM calls; inline assembly is emitted
+      // verbatim rather than as a C tail transfer. Keep explicit musttail /
+      // notail constraints, call attributes, operands and clobbers intact.
+      auto *actualCall=dyn_cast<CallInst>(actual);
+      auto *expectedCall=dyn_cast<CallInst>(comparison);
+      auto ordinaryTail=[](CallInst *call) {
+        return call && (call->getTailCallKind()==CallInst::TCK_None ||
+                        call->getTailCallKind()==CallInst::TCK_Tail);
+      };
+      if(actualCall && actualCall->isInlineAsm() && expectedCall &&
+          expectedCall->isInlineAsm() && ordinaryTail(actualCall) && ordinaryTail(expectedCall))
+        expectedCall->setTailCallKind(actualCall->getTailCallKind());
       bool same=operands && actual->isIdenticalTo(comparison) && semanticMetadata(actual)==semanticMetadata(expected);
       comparison->deleteValue();if(!same)return refuse("inline instruction graph differs from original retained body");
       values[expected]=actual;
@@ -568,14 +585,26 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           continue;
         }
         std::string expected=args[2];
-        if(contract.macro=="NATIVE_ENUM_MAX") {
+        if(contract.macro=="NATIVE_ENUM_MAX" || contract.macro=="NATIVE_COUNT_MAX") {
           unsigned id=types.image.strip(btf_params(proto)[index].type);
+          std::string record=args[2],sentinel;
+          if(contract.macro=="NATIVE_COUNT_MAX") {
+            auto *scalar=types.image.type(id);
+            if(!scalar || (!btf_is_int(scalar) && !btf_is_enum(scalar) && !btf_is_enum64(scalar)) ||
+                (scalar->size!=4 && scalar->size!=8))fail(mapping.second,"count contract requires a 32/64-bit integer");
+            record="ebpfos_native_scalar_counts";
+            sentinel="__native_count_"+mapping.second+"_"+std::to_string(index);
+            auto counts=types.image.find(BTF_KIND_ENUM,record);
+            auto wide=types.image.find(BTF_KIND_ENUM64,record);counts.insert(counts.end(),wide.begin(),wide.end());
+            if(counts.size()!=1)fail(mapping.second,"missing or ambiguous configured count enum");
+            id=counts.front();
+          } else sentinel=args[3];
           auto *enumeration=types.image.type(id);uint64_t bound=0;bool found=false;
           if(!enumeration || (!btf_is_enum(enumeration) && !btf_is_enum64(enumeration)) ||
-              types.image.name(id)!=args[2])fail(mapping.second,"enum contract differs from image argument");
+              types.image.name(id)!=record)fail(mapping.second,"enum contract differs from image argument");
           for(unsigned i=0;i<btf_vlen(enumeration);++i) {
             unsigned offset=btf_is_enum(enumeration) ? btf_enum(enumeration)[i].name_off : btf_enum64(enumeration)[i].name_off;
-            if(StringRef(btf__name_by_offset(types.image.data,offset))!=args[3])continue;
+            if(StringRef(btf__name_by_offset(types.image.data,offset))!=sentinel)continue;
             if(found)fail(mapping.second,"ambiguous enum sentinel");
             if(btf_is_enum(enumeration) && btf_kflag(enumeration) && btf_enum(enumeration)[i].val<=0)
               fail(mapping.second,"enum sentinel must be positive");
@@ -583,6 +612,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
                 uint64_t(btf_enum64(enumeration)[i].val_lo32) | uint64_t(btf_enum64(enumeration)[i].val_hi32)<<32;
           }
           if(!found || !bound || bound>INT64_MAX)fail(mapping.second,"missing or invalid enum sentinel");
+          if(contract.macro=="NATIVE_COUNT_MAX" && bound-1>UINT32_MAX)
+            fail(mapping.second,"configured count exceeds the scalar maximum contract");
           expected="arg:max:"+std::to_string(bound-1);
         }
         auto tags=types.image.storageDeclTags.find(ids[0]);bool found=false;

@@ -46,6 +46,7 @@ extern void __ebpfos_bound_apic_call_send_IPI_all(int);
 extern void __ebpfos_bound_apic_call_send_IPI_allbutself(int);
 extern void __ebpfos_bound_apic_call_send_IPI_mask(const struct cpumask *, int);
 extern void __ebpfos_bound_apic_call_send_IPI_mask_allbutself(const struct cpumask *, int);
+extern void __ebpfos_bound_apic_call_send_IPI(int, int);
 extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
 extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
 
@@ -318,6 +319,27 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	 * This also works on images whose stock JIT excludes exceptions.
 	 */
 	return 0;
+#elif CONTROL_CASE == 93
+	__ebpfos_bound_apic_call_send_IPI(0, 251);
+#elif CONTROL_CASE == 94
+	__ebpfos_bound_apic_call_send_IPI(__native_count___SCT__apic_call_send_IPI_0 - 1, 251);
+#elif CONTROL_CASE == 95
+	__ebpfos_bound_apic_call_send_IPI(__native_count___SCT__apic_call_send_IPI_0, 251);
+#elif CONTROL_CASE == 96
+	__ebpfos_bound_apic_call_send_IPI(-1, 251);
+#elif CONTROL_CASE == 97
+	__ebpfos_bound_apic_call_send_IPI(0, 256);
+#elif CONTROL_CASE == 98
+	__ebpfos_bound_apic_call_send_IPI(*(u32 *)ctx, 251);
+#elif CONTROL_CASE == 99
+	u32 cpu = *(u32 *)ctx;
+	if (cpu >= __native_count___SCT__apic_call_send_IPI_0)
+		return 0;
+	__ebpfos_bound_apic_call_send_IPI(cpu, 251);
+#elif CONTROL_CASE == 100
+	__ebpfos_bound_apic_call_send_IPI(0, *(u32 *)ctx);
+#elif CONTROL_CASE == 101
+	__ebpfos_bound_apic_call_send_IPI(0, *(u32 *)ctx & 255);
 #else
 #error unknown CONTROL_CASE
 #endif

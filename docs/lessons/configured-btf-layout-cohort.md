@@ -72,3 +72,14 @@ scalar control was an invalid diagnostic assumption. Clang also exits zero
 with 42 ignored context-guard attribute warnings. The captured primitive
 prototypes agree with LLVM, but that does not recover ignored context tags or
 establish pointer/context authority.
+
+The [October 13 CPU-IPI check/CSV](../../experiments/sc-static-calls/NATIVE-CPU-20261013.md)
+finds no BTF VAR for `__per_cpu_offset`, so the descriptor cannot supply its
+array length through that variable. Four guest CPUs and a rounded CPU-mask
+word also do not establish the configured capacity. The generic native list
+now emits its actual C count as BTF enum metadata: `NR_CPUS=8` becomes an
+index maximum of seven in the same image's original function prototype.
+`configured-count.json.gz` and `image-btf.raw.gz` remain under
+`results/sc-native-cpu-20261013/`. Zero, negative, mismatched and overflowing
+count controls refuse; this capacity contract establishes no online-CPU or
+IRQ protocol and the load controls execute no hardware call.

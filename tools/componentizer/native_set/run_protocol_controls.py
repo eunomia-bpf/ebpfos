@@ -129,6 +129,17 @@ CASES = [
     (90, "global_scalar_duplicate_tag", "reject", "invalid scalar maximum"),
     (91, "global_scalar_callback", "reject", "callback function not static"),
     (92, "global_scalar_exception_callback", "reject", "scalar maximum contracts are unsupported for callbacks"),
+    (93, "apic_ipi_cpu_zero", "accept", ""),
+    (94, "apic_ipi_cpu_last", "accept", ""),
+    (95, "apic_ipi_cpu_outside", "reject", "scalar exceeds declared maximum"),
+    (96, "apic_ipi_cpu_negative", "reject", "scalar exceeds declared maximum"),
+    (97, "apic_ipi_cpu_bad_vector", "reject", "scalar exceeds declared maximum"),
+    (98, "apic_ipi_cpu_unknown", "reject", "scalar exceeds declared maximum"),
+    (99, "apic_ipi_cpu_guarded", "accept", ""),
+    (100, "apic_ipi_cpu_unknown_vector", "reject", "scalar exceeds declared maximum"),
+    (101, "apic_ipi_cpu_guarded_vector", "accept", ""),
+    (93, "apic_ipi_cpu_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (93, "apic_ipi_cpu_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):

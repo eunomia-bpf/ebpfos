@@ -27,8 +27,10 @@ enum choice { FIRST, LAST, CHOICE_COUNT };
 __attribute__((btf_decl_tag("bpf_kfunc")))
 long native_read(const struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),
                  enum choice n __attribute__((btf_decl_tag("arg:max:1")))) { return p->value + n; }
+enum ebpfos_native_scalar_counts { __native_count_native_bool_0 = 4 };
+static enum ebpfos_native_scalar_counts __attribute__((used)) native_count_btf;
 __attribute__((btf_decl_tag("bpf_kfunc")))
-_Bool native_bool(unsigned n) { return n != 0; }
+_Bool native_bool(unsigned n __attribute__((btf_decl_tag("arg:max:3")))) { return n != 0; }
 __attribute__((btf_decl_tag("bpf_kfunc")))
 long native_user(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address")))) { return (long)p; }
 long native_pair(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address"))),
@@ -59,6 +61,7 @@ NATIVE_ARG(native_read, 0, "arg:untrusted")
 NATIVE_ENUM_MAX(native_read, 1, choice, CHOICE_COUNT)
 NATIVE_ALIAS(source_alias, native_read)
 NATIVE_FUNCTION(native_bool, native_bool, 0)
+NATIVE_COUNT_MAX(native_bool, 0, CONTROL_COUNT)
 NATIVE_FUNCTION(native_user, native_user, 0)
 NATIVE_ARG(native_user, 0, "arg:address")
 NATIVE_POINTEE_TAG(native_user, 0, "user")
@@ -500,6 +503,8 @@ def main():
             expected = {('bpf_kfunc', -1)}
             if name == 'native_read':
                 expected |= {('arg:untrusted', 0), ('arg:max:1', 1)}
+            if name == 'native_bool':
+                expected.add(('arg:max:3', 0))
             if name == 'native_user':
                 expected.add(('arg:address', 0))
             assert tags == expected, (name, tags)
@@ -511,6 +516,20 @@ def main():
         assert re.search(r'!' + second + r' = !\{!"source_alias", !"native_read",', twice), twice
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'twice.bc', '-o', work / 'twice.o')
         print('imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS')
+        for label, value, expected_error in [
+                ('zero', '0', 'missing or invalid enum sentinel'),
+                ('negative', '-1', 'enum sentinel must be positive'),
+                ('mismatched', '5', 'image is missing declared parameter DECL_TAG'),
+                ('overflow', '4294967297ULL', 'configured count exceeds')]:
+            source = work / ('count-' + label + '.c')
+            image = work / ('count-' + label + '.o')
+            source.write_text(NATIVE.replace('__native_count_native_bool_0 = 4',
+                                             '__native_count_native_bool_0 = ' + value))
+            run('clang', '-O1', '-g', '-target', 'bpf', '-c', source, '-o', image)
+            failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'source.bc',
+                         '-disable-output', env={**env, 'EBPFOS_TYPE_BTF': str(image)}, good=False)
+            assert expected_error in failed.stderr, failed.stderr
+            print('configured_count_' + label + '_refusal PASS')
         # No list means the pass is an exact no-op, including its metadata kinds.
         no_list = {key: value for key, value in os.environ.items()
                    if key not in ('EBPFOS_NATIVE_SET', 'EBPFOS_TYPE_BTF')}

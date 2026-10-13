@@ -1,0 +1,132 @@
+kind,name,variant,status,value,detail,raw
+identity,contracts,,load-only,e4451893682821dd8d15b71fc7c3f5721a154ffc17f27bd80da7c30e8a99789c,loader=dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175; elapsed_seconds=16.14443978574127,results/sc-native-cpu-20261013/contracts.identity.json.gz
+load,apic_ipi_cpu_bad_vector,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_bad_vector,contracts,sha256,d9460c5b3152ac1a59bff98f0db16b00eb5816712d082b5b92632da4119511db,,
+load,apic_ipi_cpu_guarded,contracts,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('8', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_guarded,contracts,sha256,52de1f540162e83dc6c3ea5d2ddd19589184e162685ad8f4d628c3fd207be51e,,
+load,apic_ipi_cpu_guarded_vector,contracts,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('6', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_guarded_vector,contracts,sha256,1cbb81bca35cfd36f97d6701891127066ba7a6ea240324215414cb233555e1a5,,
+load,apic_ipi_cpu_last,contracts,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('5', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_last,contracts,sha256,4c5252fe3dc7db9c37c5317403d5ad3ce4c81004dc0940b889d6b021f8521028,,
+load,apic_ipi_cpu_negative,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_negative,contracts,sha256,48686d2a89b4d723633f8c653f42d50a8e4f8508d5118d7b15f7ec03a283672f,,
+load,apic_ipi_cpu_no_boot,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_no_boot,contracts,sha256,0303c6f80ee5e1e785e26965520c091edec9a0d75899ef8ca593841a6a9e3ad0,,
+load,apic_ipi_cpu_ordinary_import_filtered,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_ordinary_import_filtered,contracts,sha256,0303c6f80ee5e1e785e26965520c091edec9a0d75899ef8ca593841a6a9e3ad0,,
+load,apic_ipi_cpu_outside,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_outside,contracts,sha256,0e8e8058c7c46863befe29a034b73e1cc5971c2c6d0182acc3950eb538305abb,,
+load,apic_ipi_cpu_unknown,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_unknown,contracts,sha256,dbf9935694b967840211c8e8f4db46cc58197e74822aab63e92011573c0fe04a,,
+load,apic_ipi_cpu_unknown_vector,contracts,pass,-13,"stage=load; expected=reject; diagnostic_matched=True; processed/limit=('3', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_unknown_vector,contracts,sha256,4ca4ee58764640b7a8dc8b63ab601720ddf7af612b125e6270ab6e9f8cd89c04,,
+load,apic_ipi_cpu_zero,contracts,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('5', '1000000')",results/sc-native-cpu-20261013/contracts.verifiers.tar.gz
+object,apic_ipi_cpu_zero,contracts,sha256,0303c6f80ee5e1e785e26965520c091edec9a0d75899ef8ca593841a6a9e3ad0,,
+identity,originals,,load-only,e4451893682821dd8d15b71fc7c3f5721a154ffc17f27bd80da7c30e8a99789c,loader=dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175; elapsed_seconds=14.053508625365794,results/sc-native-cpu-20261013/originals.identity.json.gz
+load,native_send_call_func_single_ipi_after,originals,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('12', '1000000')",results/sc-native-cpu-20261013/originals.verifiers.tar.gz
+object,native_send_call_func_single_ipi_after,originals,sha256,0c8d407b7eab0ea06c3a7972f2a5629097a3c5dc305d886c1a7e40525cb4a890,,
+load,native_send_call_func_single_ipi_before,originals,recorded failure,-2,stage=open; expected=reject; diagnostic_matched=True; no named-body verifier verdict,results/sc-native-cpu-20261013/originals.verifiers.tar.gz
+object,native_send_call_func_single_ipi_before,originals,sha256,02f9f51ffdb3b22baeccbe152e0ff2d27185875acbda11a0a5339ada9ef41113,,
+load,native_smp_send_reschedule_after,originals,pass,0,"stage=load; expected=accept; diagnostic_matched=True; processed/limit=('20', '1000000')",results/sc-native-cpu-20261013/originals.verifiers.tar.gz
+object,native_smp_send_reschedule_after,originals,sha256,cdb172ff450ed1f6185c0acd7995e14b866b2d085c5b4cbcb6fbcf97203aa541,,
+load,native_smp_send_reschedule_before,originals,recorded failure,-2,stage=open; expected=reject; diagnostic_matched=True; no named-body verifier verdict,results/sc-native-cpu-20261013/originals.verifiers.tar.gz
+object,native_smp_send_reschedule_before,originals,sha256,9ac39c9097d46b7728a9a519f60cbf8a704828ae5620d56da05e47a983fe0133,,
+identity,matched-old,,load-only,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,loader=dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175; elapsed_seconds=6.539827919565141,results/sc-native-cpu-20261013/matched-old.identity.json.gz
+load,apic_ipi_cpu_guarded,matched-old,pass,-22,stage=load; expected=reject; diagnostic_matched=True; no named-body verifier verdict,results/sc-native-cpu-20261013/matched-old.verifiers.tar.gz
+object,apic_ipi_cpu_guarded,matched-old,sha256,52de1f540162e83dc6c3ea5d2ddd19589184e162685ad8f4d628c3fd207be51e,,
+load,apic_ipi_cpu_zero,matched-old,pass,-22,stage=load; expected=reject; diagnostic_matched=True; no named-body verifier verdict,results/sc-native-cpu-20261013/matched-old.verifiers.tar.gz
+object,apic_ipi_cpu_zero,matched-old,sha256,0303c6f80ee5e1e785e26965520c091edec9a0d75899ef8ca593841a6a9e3ad0,,
+pair,apic_ipi_cpu_zero,old/new,identical,0303c6f80ee5e1e785e26965520c091edec9a0d75899ef8ca593841a6a9e3ad0,old: BTF extern missing; new: load rc0; no execution,
+pair,apic_ipi_cpu_guarded,old/new,identical,52de1f540162e83dc6c3ea5d2ddd19589184e162685ad8f4d628c3fd207be51e,old: BTF extern missing; new: load rc0; no execution,
+compile,native_smp_send_reschedule,before,compiled,0,,results/sc-native-cpu-20261013/callers.json.gz
+compile,native_smp_send_reschedule,after,compiled,0,,results/sc-native-cpu-20261013/callers.json.gz
+compile,native_send_call_func_single_ipi,before,compiled,0,,results/sc-native-cpu-20261013/callers.json.gz
+compile,native_send_call_func_single_ipi,after,compiled,0,,results/sc-native-cpu-20261013/callers.json.gz
+body-bytes,native_smp_send_reschedule,before/after,equal,88,.text only; call relocation changes,results/sc-native-cpu-20261013/body-byte-comparison.json.gz
+body-bytes,native_send_call_func_single_ipi,before/after,equal,24,.text only; call relocation changes,results/sc-native-cpu-20261013/body-byte-comparison.json.gz
+barrier,ktime_get_real_ts64,saved WK 212637,rank,12867,CORE=1586; originals=14974; BusyBox=845; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,ktime_get,saved WK 212637,rank,12866,CORE=1586; originals=14972; BusyBox=844; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,fwnode_property_read_int_array,saved WK 212637,rank,12871,CORE=1584; originals=14978; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,fwnode_get_next_child_node,saved WK 212637,rank,12866,CORE=1584; originals=14974; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,ktime_get_ts64,saved WK 212637,rank,12866,CORE=1584; originals=14972; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_eoi,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_icr_read,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_icr_write,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_native_eoi,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI_all,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI_allbutself,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI_mask,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI_mask_allbutself,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_send_IPI_self,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_wait_icr_idle,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_wakeup_secondary_cpu,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+barrier,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,saved WK 212637,rank,12862,CORE=1584; originals=14967; BusyBox=843; overlapping reach,results/sc-native-ipi-20261013/rankings.json.gz
+contract,configured CPU count,native C/BTF,positive,8,"maximum=7; no BTF VAR __per_cpu_offset; capacity only, no online/destination/IRQ proof",results/sc-native-cpu-20261013/configured-count.json.gz
+host,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_opcode_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_constant_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_flags_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_effect_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_tail_kind_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_checksum_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_source_type_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_incomplete_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_intermediate_escape_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_foreign_instruction_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_split_frame_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_missing_result_use_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_template_calling_convention_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_mixed_module_restores_match_and_preserves_refused_frame,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_missing_template_unequal_names_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_effect_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_memory_clobber_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_checksum_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_incomplete_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_intermediate_escape_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_foreign_instruction_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_void_inline_split_frame_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_inline_unsupported_arguments_and_blocks_preserve_original_input,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,unchanged_scalar_forwarding_preserves_actual_parameter_bound,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,configured_count_zero_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,configured_count_negative_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,configured_count_mismatched_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,configured_count_overflow_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,disabled_noop,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,static_call_schema,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,renamed_mapping_existing_native_definition,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,no_debug_input_extern_btf,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,width_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,space_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,aggregate_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,variadic_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,callsite_abi_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_initializer_pointer_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_initializer_aggregate_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_initializer_integer_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_initializer_llvm.used_retention,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,native_initializer_llvm.compiler.used_retention,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_width_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,target_convention_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_byval_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_inreg_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_address_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_musttail_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,fastcc_call_convention_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,missing_tag_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,missing_user_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,sentinel_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,missing_function_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+host,grammar_refusal,,pass,,,results/sc-native-cpu-20261013/native-final-host-tests.log.gz
+scope,original admissions,scoped L1,new,2,"native_send_call_func_single_ipi, native_smp_send_reschedule; WK full counts pending",
+scope,API matrix,scoped L1,pass,11,4 accepts/7 rejects; no hardware execution,
+input,.build/sc-native-cpu-20261013/native-set.def,,sha256,6e2bdd759e961dc2f5f81c6958bd3d0c4636a3e3a5afaf4ed4edccc07bb65d37,,
+input,.build/sc-native-cpu-20261013/before.def,,sha256,bfae6897100b7f142b38fc54c56f4664e31b0444e5ad76570e4d8d8ce50cb98d,,
+input,.build/sc-native-cpu-20261013/types.so,,sha256,d60efc08302fe73d73090762e18e7f0e6c3ed7de269f9d139e30a0df7924cbc3,,
+input,.build/sc-global-scalar-20261013/driver,,sha256,3bf5abc19b6a1fa9213596d529b01c55aa7c94e47fbfb5229483c3b8a4809cbe,,
+input,.build/sc-native-cpu-20261013/check_callers.py,,sha256,3cdb69afb40396156a84deffdf97db0d18cf7f9d2cb7df97abe7ca7dce9b6d89,,
+host,initial expected tag set,,failure retained,1,new arg:max:3 was omitted from the expected set; expectation fixed,results/sc-native-cpu-20261013/native-host-tests.log.gz

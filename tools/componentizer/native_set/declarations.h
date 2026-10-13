@@ -70,7 +70,8 @@ inline List read(const char *path) {
         list.inlineSources.insert(row.arguments[0]);
       }
     } else if(row.macro=="NATIVE_ALIAS") {if(count!=2)fail();}
-    else if(row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG" || row.macro=="NATIVE_ENUM_MAX") {
+    else if(row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG" || row.macro=="NATIVE_ENUM_MAX" ||
+            row.macro=="NATIVE_COUNT_MAX") {
       if(count!=(row.macro=="NATIVE_ENUM_MAX" ? 4u : 3u))fail();list.contracts.push_back(row);continue;
     } else fail();
     auto inserted=list.sources.emplace(row.arguments[0],row.arguments[1]);
