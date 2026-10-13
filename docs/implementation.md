@@ -917,3 +917,30 @@ encoding refinement, registration, product change or new KOperation. Live RCU,
 object lifetime, typed result authority and compiled runtime entry remain open;
 native-aware admission/ranking is pending. Next distinct BusyBox candidate:
 `lookup_constant`, subject to WK re-ranking and existing measurements.
+
+The [constant-table prototype/CSVs](../experiments/proto/constant-lookup-verified-steps/README.md)
+is published in `e1d17b33e`: `lookup_constant`, eleven completed-WK BusyBox
+paths. The unchanged two-edge cut admits at 296/359 processed instructions;
+uncut exceeds 8,193 jumps. All 2,344 separate-native/JIT comparisons preserve
+318,718 ordered reads, zero errors; 1,172 original calls match independent
+first-key selection. NULL sentinel, empty key, duplicate first match and signed
+value/fallback bits retain their distinctions. The README gives U exact cuts,
+the unchanged 232-byte record and resumption. No registration, product change,
+encoding refinement or new KOperation; live lifetime/caller authority and
+native-aware ranking remain open.
+
+The [postorder prototype/CSVs](../experiments/proto/rb-postorder-verified-steps/README.md)
+uses `rb_next_postorder`, a loop-bound blocker on five completed-WK BusyBox
+paths. The unchanged shared-latch cut admits at 204/267 processed instructions;
+uncut rejects at 53. All 6,826 separate-native/JIT comparisons preserve 22,762
+ordered reads, zero errors; 3,413 original calls match recursive enumeration.
+Fifty composed successor sequences visit each node once and finish at the root.
+Native reads independently recover 984 left and 625 right child follows,
+matching all single-step phases. The README gives U the exact shared cut,
+unchanged 120-byte record and resumption without repeating parent/sibling
+selection. Complete all-black trees and other diagnostic topologies keep their
+scopes separate. No failed build/guest, source cap, encoding refinement,
+registration, product change or new KOperation. Live reader/lifetime/result
+authority and compiled entry remain open; native-aware ranking is pending.
+Next distinct BusyBox candidate: `tree_contains_unbindable`, subject to WK
+re-ranking and existing measurements.

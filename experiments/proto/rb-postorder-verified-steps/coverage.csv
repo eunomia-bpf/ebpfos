@@ -1,0 +1,12 @@
+category,cases,events,left_backedges,right_backedges,maximum_events,raw
+null_request,50,0,0,0,0,results/proto-rb-postorder-20261012-01
+root_finished,49,49,0,0,1,results/proto-rb-postorder-20261012-01
+return_parent_from_right,1656,3312,0,0,2,results/proto-rb-postorder-20261012-01
+return_parent_without_sibling,1252,3756,0,0,3,results/proto-rb-postorder-20261012-01
+descend_right_sibling,406,4264,984,625,513,results/proto-rb-postorder-20261012-01
+empty_tree,1,0,0,0,0,results/proto-rb-postorder-20261012-01
+complete_black_tree,430,1658,189,0,11,results/proto-rb-postorder-20261012-01
+low_bit_diagnostics,24,69,3,0,6,results/proto-rb-postorder-20261012-01
+single_chain,1287,3146,0,0,3,results/proto-rb-postorder-20261012-01
+sibling_chain,1323,5148,626,625,513,results/proto-rb-postorder-20261012-01
+left_preferred_forks,348,1360,166,0,132,results/proto-rb-postorder-20261012-01

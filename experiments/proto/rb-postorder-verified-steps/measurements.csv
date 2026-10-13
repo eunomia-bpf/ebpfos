@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,1,1,0,53,1000000,5,5,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 35,319,results/proto-rb-postorder-20261012-01,unrun
+1,0,138,756,61472,120,9,1,0,1,204,1000000,16,16,1,1,0,3413,11381,0,11848,1609,254,0,,45099,results/proto-rb-postorder-20261012-02,results/proto-rb-postorder-20261012-01
+16,0,201,1041,61472,120,9,1,0,1,267,1000000,24,24,1,1,1,3413,11381,0,10316,77,15,0,,56078,results/proto-rb-postorder-20261012-02,results/proto-rb-postorder-20261012-01
