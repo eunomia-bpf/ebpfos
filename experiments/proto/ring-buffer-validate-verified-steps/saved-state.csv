@@ -1,0 +1,40 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,page argument,,results/proto-ring-buffer-validate-20261013-01
+1,8,unused,,results/proto-ring-buffer-validate-20261013-01
+2,16,unused,,results/proto-ring-buffer-validate-20261013-01
+3,24,unused,,results/proto-ring-buffer-validate-20261013-01
+4,32,phase 0 initial / 1 saved loop header / 2 complete,1; 2,results/proto-ring-buffer-validate-20261013-01
+5,40,source i32 result zero extended; 0xffffffff means -1,reload word 34,results/proto-ring-buffer-validate-20261013-01
+6,48,captured page pointer,%capture.v0,results/proto-ring-buffer-validate-20261013-01
+7,56,sampled commit truncated to 32-bit signed tail,%rb_validate_buffer.bb.0.v2,results/proto-ring-buffer-validate-20261013-01
+8,64,initial page timestamp,%rb_validate_buffer.bb.1.v1,results/proto-ring-buffer-validate-20261013-01
+9,72,page data base address,%rb_validate_buffer.bb.1.v2,results/proto-ring-buffer-validate-20261013-01
+10,80,current record address,%rb_validate_buffer.bb.2.v4,results/proto-ring-buffer-validate-20261013-01
+11,88,header sampled by length helper,%rb_validate_buffer.bb.2.v6,results/proto-ring-buffer-validate-20261013-01
+12,96,length helper type_len,%rb_validate_buffer.bb.2.v8,results/proto-ring-buffer-validate-20261013-01
+13,104,padding length,%rb_event_length.bb.2.i.v4,results/proto-ring-buffer-validate-20261013-01
+14,112,small data payload length,%rb_event_length.bb.3.i.v0,results/proto-ring-buffer-validate-20261013-01
+15,120,variable data payload length,%rb_event_length.bb.4.i.v2,results/proto-ring-buffer-validate-20261013-01
+16,128,data total length,%rb_event_length.bb.5.i.v1,results/proto-ring-buffer-validate-20261013-01
+17,136,second header read after length checks,%rb_validate_buffer.bb.3.v1,results/proto-ring-buffer-validate-20261013-01
+18,144,timestamp after time extension,%rb_validate_buffer.bb.4.v9,results/proto-ring-buffer-validate-20261013-01
+19,152,absolute low 59 bits,%rb_validate_buffer.bb.5.v8,results/proto-ring-buffer-validate-20261013-01
+20,160,previous timestamp high 5 bits,%rb_validate_buffer.bb.5.v9,results/proto-ring-buffer-validate-20261013-01
+21,168,absolute timestamp with restored high bits,%rb_validate_buffer.bb.6.v0,results/proto-ring-buffer-validate-20261013-01
+22,176,absolute timestamp after high-bit rollover,%rb_validate_buffer.bb.7.v0,results/proto-ring-buffer-validate-20261013-01
+23,184,data event count increment,%rb_validate_buffer.bb.10.v0,results/proto-ring-buffer-validate-20261013-01
+24,192,timestamp after data delta,%rb_validate_buffer.bb.10.v3,results/proto-ring-buffer-validate-20261013-01
+25,200,next record offset,%rb_validate_buffer.bb.12.v2,results/proto-ring-buffer-validate-20261013-01
+26,208,record offset PHI,0; reload word 25,results/proto-ring-buffer-validate-20261013-01
+27,216,event count PHI,0; reload word 33,results/proto-ring-buffer-validate-20261013-01
+28,224,full timestamp PHI,reload word 32; reload word 8,results/proto-ring-buffer-validate-20261013-01
+29,232,length helper payload PHI,reload word 14; reload word 15,results/proto-ring-buffer-validate-20261013-01
+30,240,length helper result PHI,4294967295; 8; reload word 13; reload word 16,results/proto-ring-buffer-validate-20261013-01
+31,248,corrected absolute timestamp PHI,reload word 19; reload word 21; reload word 22,results/proto-ring-buffer-validate-20261013-01
+32,256,timestamp after record PHI,reload word 18; reload word 24; reload word 31; reload word 35,results/proto-ring-buffer-validate-20261013-01
+33,264,event count after record PHI,reload word 23; reload word 36,results/proto-ring-buffer-validate-20261013-01
+34,272,source result PHI,0; 4294967295; reload word 33,results/proto-ring-buffer-validate-20261013-01
+35,280,cross-block timestamp PHI reload,reload word 28,results/proto-ring-buffer-validate-20261013-01
+36,288,cross-block count PHI reload,reload word 27,results/proto-ring-buffer-validate-20261013-01
+37,296,cross-block offset PHI reload,reload word 26,results/proto-ring-buffer-validate-20261013-01
+38,304,cross-block length PHI reload,reload word 30,results/proto-ring-buffer-validate-20261013-01

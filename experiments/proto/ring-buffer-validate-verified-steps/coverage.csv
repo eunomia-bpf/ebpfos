@@ -1,0 +1,17 @@
+pattern,original_calls,compiled_comparisons,parsed_records,backedges,data,padding,time_extend,time_stamp,high_bits_restored,time_rollover,invalid_length,overlong_record,backward_time,errors,raw
+0,144,288,1560,1530,1560,0,0,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+1,144,288,1560,1530,1560,0,0,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+2,144,288,1560,1530,1560,0,0,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+3,144,288,1560,1530,0,1560,0,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+4,144,288,1560,1530,1560,0,0,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+5,144,288,1560,1530,0,0,1560,0,0,0,0,60,0,0,results/proto-ring-buffer-validate-20261013-01
+6,144,288,1066,1020,0,0,0,1066,533,13,0,44,26,0,results/proto-ring-buffer-validate-20261013-01
+7,144,288,930,882,414,174,171,171,144,144,0,42,27,0,results/proto-ring-buffer-validate-20261013-01
+8,144,288,1530,1530,1530,0,0,0,0,0,90,0,0,0,results/proto-ring-buffer-validate-20261013-01
+9,144,288,1530,1530,1530,0,0,0,0,0,0,90,0,0,results/proto-ring-buffer-validate-20261013-01
+10,144,288,1530,1530,1530,0,0,0,0,0,90,0,0,0,results/proto-ring-buffer-validate-20261013-01
+11,144,288,1530,1530,1530,0,0,0,0,0,90,0,0,0,results/proto-ring-buffer-validate-20261013-01
+12,144,288,1530,1530,1530,0,0,0,0,0,90,0,0,0,results/proto-ring-buffer-validate-20261013-01
+13,144,288,1530,1530,1530,0,0,0,0,0,0,90,0,0,results/proto-ring-buffer-validate-20261013-01
+14,144,288,1560,1530,1530,0,0,30,15,15,0,60,15,0,results/proto-ring-buffer-validate-20261013-01
+15,144,288,1086,1044,0,0,0,1086,543,10,0,48,20,0,results/proto-ring-buffer-validate-20261013-01

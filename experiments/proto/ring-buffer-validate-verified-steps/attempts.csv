@@ -1,0 +1,6 @@
+stage,raw,outcome
+source member guess,results/proto-ring-buffer-validate-20261013-preflight/extraction.log.gz,rb_read_data_buffer definition absent because inlined; no source or guest
+root-only source inspection,results/proto-ring-buffer-validate-20261013-preflight/extraction-retry.log.gz,real rb_event_length call found; unused CPU argument absent; no guest
+actual closure preparation,results/proto-ring-buffer-validate-20261013-preflight/extraction-closure.log.gz,root and real length helper retained; no guest
+native KVM,results/proto-ring-buffer-validate-20261013-01/native/,"2304 originals and observed clones agree on results, input bytes and source read order"
+compiled KVM,results/proto-ring-buffer-validate-20261013-01/compiled/,4608 comparisons; step/group independently admit; unsplit complexity rejection

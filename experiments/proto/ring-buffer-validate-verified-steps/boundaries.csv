@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved_tail_word,saved_data_word,saved_offset_word,saved_count_word,saved_timestamp_word,conservative_words,record_bytes,native_backedges,compiled_pending,resumption,raw
+1,rb_validate_buffer.bb.12,rb_validate_buffer.bb.2,next offset is less than sampled signed tail,7,9,26,27,28,39,312,22836,22836,read length helper header at saved data base plus saved offset; keep sampled tail and timestamp state,results/proto-ring-buffer-validate-20261013-01

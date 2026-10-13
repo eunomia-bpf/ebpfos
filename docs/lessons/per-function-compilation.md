@@ -198,6 +198,22 @@ The [October 11 single-call ABI repair/CSVs](../../experiments/v-verifier/SINGLE
 
 ## Root cause
 
+The [ring-buffer validator prototype](../../experiments/proto/ring-buffer-validate-verified-steps/analysis.md)
+finds a scoped-extraction counterpart on October 13: the C source names
+`rb_read_data_buffer`, but canonical optimization already inlined that
+definition. Listing it as a required member fails before output or KVM.
+Root-only inspection instead reveals the real remaining `rb_event_length`
+call and the optimized one-pointer root ABI. Retaining that actual helper
+keeps the native oracle's ordinary call; the observation/BPF copies inline
+its same body. The corrected pair independently checks step/group and
+matches 4,608 separate-native KVM comparisons. Raw member guesses and
+corrected extraction remain in
+`results/proto-ring-buffer-validate-20261013-preflight/`; the complete pair
+is in `results/proto-ring-buffer-validate-20261013-01/`. Its private unsplit
+control rejects for jump complexity while WK retains its original loop-bound
+verdict. Actual canonical definitions/calls, fixture rejection and original
+body admission remain distinct; no gain follows from the extraction repair.
+
 The [October 11 assembly-bearing memory ABI repair/CSVs](../../experiments/v-verifier/ASSEMBLY-MEMORY-ABI-20261011.md)
 shows that LLVM inlining preserves inline assembly rather than resolving or
 discarding it. Kallsyms' `update_iter` fails at a wide helper call while the
