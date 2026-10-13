@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox status conversion/CSV](native-status-shifts-20261013.md): completed WK
+`140427Z` ranks `do_arch_prctl_64` at **841 BusyBox closures**; P-owned losses 0.
+Two original user-store sites now bind (canonical native calls 6→8);
+53 paired host controls pass. **0 newly admitted**: CPU storage and preemption
+call ABI remain; no source body emits or KVM fixture is substituted.
+V/SC: the two original preemption thunks are next, at 841 closures each.
+
 [BusyBox FPU caller binding/CSV](native-fpu-callers-20261013.md): save/restore boundaries
 rank **839 / 838 overlapping BusyBox closures**, each with 613 waiting native
 callers in completed WK `084455Z`. Nine affected originals gain ten imports;

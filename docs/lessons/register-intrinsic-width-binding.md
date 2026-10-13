@@ -21,3 +21,18 @@ Only the reviewed i64 ABI received that encoding; other widths remained unbound.
 ## Notice it early
 
 Use mixed i32/i64/i128 read and write intrinsic fixtures. Inspect actual LLVM result/value types and retain unresolved records instead of assigning a plausible whole-register opcode. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+
+## Signed status through a wide shift, 2026-10-13
+
+The [BusyBox native caller status conversion/CSV](../../experiments/p-asm-files/native-status-shifts-20261013.md)
+finds that LLVM represents `(long)(int)status` in original `do_arch_prctl_64`
+as an i64 PHI followed by `shl 32; ashr exact 32`. Its checked register macro
+only defines the low 32 status bits. The existing truncation/masking observer
+refused this equivalent representation. A fixed left shift discarding every
+bit above bit 31 makes later observations independent of those upper bits;
+`nuw`/`nsw`, status-as-count, smaller shifts and out-of-width shifts still refuse.
+All 39 write and 14 read controls pass in each expected baseline/candidate arm.
+Two original user-store calls now use checked native prototypes; CPU storage
+and preemption call ABI remain. This host/compiler check runs no source body,
+KVM guest or native-entry differential. Raw:
+`results/p-native-segment-callers-20261013/`.

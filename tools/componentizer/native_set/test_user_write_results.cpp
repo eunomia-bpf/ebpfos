@@ -5,6 +5,9 @@
 #include <cassert>
 using namespace llvm;
 using namespace ebpfos::native_set;
+#ifndef EXPECT_STATUS_SHIFTS
+#define EXPECT_STATUS_SHIFTS 1
+#endif
 int main() {
  LLVMContext context;unsigned controls=0;
  auto check=[&](unsigned width,StringRef variant,bool expected) {
@@ -13,7 +16,8 @@ int main() {
   auto *pointer=PointerType::get(context,0), *otherPointer=PointerType::get(context,1);
   auto *value=Type::getIntNTy(context,width*8);
   auto *tuple=StructType::get(context,{pointer,Type::getInt64Ty(context)});
-  auto *function=Function::Create(FunctionType::get(Type::getInt32Ty(context),
+  bool shifted=variant.starts_with("shift-");
+  auto *function=Function::Create(FunctionType::get(shifted ? Type::getInt64Ty(context) : Type::getInt32Ty(context),
       {pointer,value},false),GlobalValue::ExternalLinkage,"caller",module);
   IRBuilder<> b(BasicBlock::Create(context,"entry",function));
   auto *read=Intrinsic::getDeclaration(&module,Intrinsic::read_register,{b.getInt64Ty()});
@@ -43,7 +47,16 @@ int main() {
   if (variant=="wide-status") b.CreateICmpEQ(integer,b.getInt64(1ull<<40));
   if (variant=="pointer-status") b.CreateLoad(b.getInt32Ty(),status);
   if (variant=="merged-status") integer=b.CreateSelect(b.CreateICmpEQ(data,Constant::getNullValue(data->getType())),integer,b.getInt64(0));
-  b.CreateRet(b.CreateTrunc(integer,b.getInt32Ty()));
+  if (shifted) {
+   if (variant=="shift-count") integer=b.CreateShl(b.getInt64(1),integer);
+   else {
+    auto *shift=cast<BinaryOperator>(b.CreateShl(integer,b.getInt64(variant=="shift-wide" ? 31 : variant=="shift-poison" ? 64 : 32)));
+    if (variant=="shift-nuw") shift->setHasNoUnsignedWrap();
+    if (variant=="shift-nsw") shift->setHasNoSignedWrap();
+    integer=b.CreateAShr(shift,b.getInt64(32));
+   }
+   b.CreateRet(integer);
+  } else b.CreateRet(b.CreateTrunc(integer,b.getInt32Ty()));
   List list;std::string native="ebpfos_native_put_user_"+std::to_string(width);
   if (variant!="undeclared") list.sources[native]=native;
   unsigned bound=bindUserWriteResults(module,list);
@@ -66,6 +79,9 @@ int main() {
  for (unsigned width:{1,2,4,8}) check(width,"ordinary",true);
  check(8,"merged-status",true);
  check(8,"unproved-call",true);
+ for (unsigned width:{1,2,4,8}) check(width,"shift-status",EXPECT_STATUS_SHIFTS);
+ for (StringRef variant:{"shift-wide","shift-count","shift-nuw","shift-nsw","shift-poison"})
+  check(8,variant,false);
  for (StringRef variant:{"nocheck","extra-code","sidecar","wrong-stack","pointer-data","address-space",
        "wrong-value-bank","extra-clobber","pure","wrong-width","wide-status","pointer-status","undeclared"})
   check(8,variant,false);

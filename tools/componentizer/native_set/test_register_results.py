@@ -11,6 +11,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--no-status-shifts', dest='status_shifts',
+                        action='store_false', help='Expect the old shift refusal')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
@@ -21,6 +23,11 @@ def main():
         cases = [
             ('mask32', 'mask', True, True, True, 0, True),
             ('truncate32', 'truncate', True, True, True, 0, True),
+            ('shift32', 'shift', True, True, True, 0, args.status_shifts),
+            ('shift31', 'shift_wide', True, True, True, 0, False),
+            ('shift_count', 'shift_count', True, True, True, 0, False),
+            ('shift_nsw', 'shift_nsw', True, True, True, 0, False),
+            ('shift_nuw', 'shift_nuw', True, True, True, 0, False),
             ('role_alias', 'mask', True, True, True, 0, True),
             ('ordinary_lookalike', 'mask', False, True, True, 0, False),
             ('unbound_stack', 'mask', True, False, True, 0, False),
@@ -37,6 +44,11 @@ def main():
             body = '%n = ptrtoint ptr %e to i64\n'
             body += {'mask': '%v = and i64 %n, 4294967295\nret i64 %v',
                      'truncate': '%t = trunc i64 %n to i32\n%v = zext i32 %t to i64\nret i64 %v',
+                     'shift': '%t = shl i64 %n, 32\n%v = ashr exact i64 %t, 32\nret i64 %v',
+                     'shift_wide': '%t = shl i64 %n, 31\n%v = ashr i64 %t, 31\nret i64 %v',
+                     'shift_count': '%v = shl i64 1, %n\nret i64 %v',
+                     'shift_nsw': '%t = shl nsw i64 %n, 32\n%v = ashr i64 %t, 32\nret i64 %v',
+                     'shift_nuw': '%t = shl nuw i64 %n, 32\n%v = ashr i64 %t, 32\nret i64 %v',
                      'wide': 'ret i64 %n',
                      'dereference': '%v = load i64, ptr %e\nret i64 %v'}[use]
             source = work / (label + '.ll')

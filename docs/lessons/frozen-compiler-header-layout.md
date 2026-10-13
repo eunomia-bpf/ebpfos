@@ -560,3 +560,17 @@ compiler or admission gate.
 ## Separate generated BTF outputs for paired controls, 2026-10-13
 
 The [constant-record check/CSV](../../experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) initially omits `binding.h` from its selected-file snapshot and returns 1 at compilation. Two later control executables share one fixture path and its generated BTF files; one reports `cannot parse source BTF: -5`, so that paired launch supplies no control verdict. A complete committed include tree and separate output directories repair the setup; the isolated old control fails the intended positive and the final compiler suite passes. Raw attempts remain in `results/sc-constant-record-effects-20261013/`.
+
+## Retired binaries during a scoped check, 2026-10-13
+
+The [BusyBox status conversion/CSV](../../experiments/p-asm-files/native-status-shifts-20261013.md)
+starts after WK's recorded `140427Z` directory retires. Rather than mixing live
+compiler headers with an old recipe, it recovers 24 exact recorded binary hashes
+from retained runs and rebuilds the missing assembly plugin from recorded
+`cc99036a`, with the full relative include tree. Source/canonical paired checks
+then finish; no identical rebuilt-binary or whole-image result is claimed.
+The initial missing-tool paths and cross-filesystem hard-link attempt stop
+before compilation. Owned links stay on the repository filesystem, and the
+controller's actual tool directory is checked before retry. Evidence and
+source snapshots remain compressed under
+`results/p-native-segment-callers-20261013/`.

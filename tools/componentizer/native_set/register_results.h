@@ -26,6 +26,18 @@ inline bool status32Consumers(llvm::Value &status) {
     if (!constant) constant=dyn_cast<ConstantInt>(mask->getOperand(1));
     if (constant && constant->getValue().getActiveBits()<=32) continue;
    }
+   // LLVM also represents (long)(int)status as shl 32 / ashr 32.
+   // The left shift already discards every undefined upper status bit;
+   // later consumers can only observe the retained low bits. Overflow
+   // flags would instead observe those discarded bits through poison.
+   if (auto *shift=dyn_cast<BinaryOperator>(use);shift &&
+       shift->getOpcode()==Instruction::Shl && shift->getOperand(0)==value &&
+       !shift->hasNoUnsignedWrap() && !shift->hasNoSignedWrap()) {
+    auto *amount=dyn_cast<ConstantInt>(shift->getOperand(1));
+    unsigned bits=shift->getType()->getIntegerBitWidth();
+    if (amount && amount->getValue().ult(bits) &&
+        bits-amount->getZExtValue()<=32) continue;
+   }
    if ((isa<PHINode>(use) || isa<SelectInst>(use) || isa<FreezeInst>(use)) &&
        integerUses(cast<Value>(use))) continue;
    return false;
