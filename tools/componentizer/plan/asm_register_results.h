@@ -285,6 +285,20 @@ inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
 // leaf must be a stack read, every use of those leaves must be transport to
 // this one write, and every path between read and write must preserve RSP.
 // The proof is over IR values/CFG edges, not source assembly spellings.
+// A source-frame binder can retain its proved returning RSP identity on the
+// replacement call. The fact belongs to that call site, not every call to a
+// native function. Do not accept nonordinary ABI calls or register observers.
+inline bool returningStackIdentity(CallInst &call) {
+  auto *target=call.getCalledFunction();
+  return call.hasFnAttr("ebpfos.asm.stack-identity") && target &&
+      !target->isIntrinsic() && !target->isVarArg() && !target->getAddressSpace() &&
+      call.getCallingConv()==CallingConv::C && target->getCallingConv()==CallingConv::C &&
+      call.getFunctionType()==target->getFunctionType() && !call.isMustTailCall() &&
+      !call.getNumOperandBundles() &&
+      !call.hasFnAttr(Attribute::NoReturn) && !call.hasFnAttr(Attribute::ReturnsTwice) &&
+      !target->hasFnAttribute(Attribute::Naked) && !target->hasFnAttribute(Attribute::NoReturn) &&
+      !target->hasFnAttribute(Attribute::ReturnsTwice);
+}
 inline unsigned closeMergedStackIdentities(Function &function,
     ArrayRef<CallInst *> sourceStackIdentities={}) {
   auto stack=isStackRegisterIntrinsic;
@@ -392,6 +406,7 @@ inline unsigned closeMergedStackIdentities(Function &function,
             // its returning stack identity. The caller supplies only imports
             // whose full frame/ABI was checked, never an arbitrary callee.
             if (llvm::is_contained(sourceStackIdentities,call)) continue;
+            if (returningStackIdentity(*call)) continue;
             auto *target=call->getCalledFunction();
             if (target && target->hasFnAttribute("ebpfos.asm.stack-identity") && target->hasFnAttribute(Attribute::AlwaysInline)) continue;
             return finish(false);

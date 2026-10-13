@@ -68,6 +68,13 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox returning-call stack facts/CSV](../experiments/p-asm-files/native-stack-facts-20261013.md)
+retains existing source-frame proofs on replacement call sites. The source
+`do_arch_prctl_64` body now emits; real KVM stops at its incoming maybe-NULL
+task-field store (V/U), with zero new admissions. Same 153-entry image; WK's
+source-unit input is `.build/p-native-stack-facts-20261013/source-unit/native.bc`.
+No new native entry, hardware lifting or KOperation.
+
 [BusyBox source extern declarations/CSV](../experiments/p-asm-files/native-extern-debug-20261013.md)
 retains complete original source types and matching extern VAR metadata before
 source-unit extraction. With the same 153-entry image, the original source

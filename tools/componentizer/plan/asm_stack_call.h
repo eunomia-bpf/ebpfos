@@ -86,7 +86,10 @@ static bool liftStackCall(CallInst *call) {
       write->getArgOperand(1) == call;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  builder.CreateCall(callee); // Preserve scheduling and other effects.
+  auto *replacement=builder.CreateCall(callee); // Preserve scheduling and other effects.
+  // The decoded frame is one ordinary returning CALL, with RSP input/output
+  // identity. Keep this existing fact through a later CFG merge and inlining.
+  replacement->addFnAttr(Attribute::get(call->getContext(),"ebpfos.asm.stack-identity"));
   errs() << "P_ASM_CALL\t" << call->getFunction()->getName() << '\t' << target
          << '\t' << callee->getName() << '\t' << (closed ? "sp_identity" : "live_sp") << '\n';
   if (closed) write->eraseFromParent();

@@ -1,0 +1,72 @@
+group,item,value,evidence
+priority,do_arch_prctl_64 BusyBox closures,841,results/wk-history/wk-20261013T140427Z.tar.gz: summary.json.gz
+regressions,P-owned admission losses,0,results/wk-history/wk-20261013T140427Z.tar.gz: admission_losses.functions
+identity,compiler_source_commit,b360273a01b9ea91a4f749fa9bca53924d22dd8c,identity.json.gz
+identity,kernel_commit,0b058769b91ae66a485273a212af835b3e66e7f8,identity.json.gz
+identity,image_sha256,de7f6a7f825d467115bcc224abbb8a61cec2c9e6d07b4c3bf400b5483f3f95d5,identity.json.gz
+identity,source_unit_input,/workspaces/repository/.build/p-native-extern-debug-20261013/source-unit/source.bc,identity.json.gz
+identity,source_input_sha256,d8395b0d937f406bb5b73156dcd6c5d7b3cc88d4419b87e1fc6a8ba959163794,identity.json.gz
+identity,declared,210,identity.json.gz
+identity,registered,153,identity.json.gz
+identity,unavailable,57,identity.json.gz
+identity,baseline-types.so SHA256,908800bc911a09ec8ce918d1ef9896747af8b09929e44edcb40bc1c6ff481558,identity.json.gz
+identity,candidate-types.so SHA256,cef0fb35b3271803c0a18135d032e03a886fdb73e26182c1ed926c8a4a2f4f4d,identity.json.gz
+identity,baseline-assembly.so SHA256,7e330930bd46ede806b4c068ccd17842e50fcde4d60465ac5de26c326228bd61,identity.json.gz
+identity,candidate-assembly.so SHA256,5e3ce9259111839d8bf15a5e467040d5c829cfd36eab80345f4a90bc7388d938,identity.json.gz
+identity,stack-query SHA256,a3e3b773129df0d6e5ccbd49de863e5b624348587801ecee48f63e8def3abd0d,identity.json.gz
+compile,before root stage,codegen,compile-results.json.gz
+compile,before root rc,-6,compile-results.json.gz
+compile,before called stage,codegen,compile-results.json.gz
+compile,before called rc,-6,compile-results.json.gz
+compile,after root stage,compiled,compile-results.json.gz
+compile,after root rc,0,compile-results.json.gz
+compile,after called stage,compiled,compile-results.json.gz
+compile,after called rc,0,compile-results.json.gz
+compile,baseline diagnostic,Named registers not implemented for this target,before-root-codegen.log.gz
+setup,first extraction,symbolic native declaration lost; existing NativeSet replay restores it,compile-setup-first.json.gz; check-setup-first.py.gz
+transport,before RSP reads,4,before-types.bc.gz
+transport,before RSP writes,1,before-types.bc.gz
+effects,before calls excluding debug/stack transport,20,before-effect-calls.json.gz
+effects,before stores,4,before-types.bc.gz
+transport,after RSP reads,0,after-types.bc.gz
+transport,after RSP writes,0,after-types.bc.gz
+effects,after calls excluding debug/stack transport,20,after-effect-calls.json.gz
+effects,after stores,4,after-types.bc.gz
+control,merged_calls,PASS,controls.log.gz
+control,one_call_unproved,PASS,controls.log.gz
+control,all_calls_unproved,PASS,controls.log.gz
+control,stack_observed,PASS,controls.log.gz
+control,other_effect,PASS,controls.log.gz
+control,dynamic_alloca,PASS,controls.log.gz
+control,different_register,PASS,controls.log.gz
+control,changed_restore,PASS,controls.log.gz
+control,noreturn_target,PASS,controls.log.gz
+control,returns_twice_target,PASS,controls.log.gz
+control,naked_target,PASS,controls.log.gz
+control,non_C_ABI,PASS,controls.log.gz
+control,noreturn_site,PASS,controls.log.gz
+control,returns_twice_site,PASS,controls.log.gz
+control,unrelated_stack_read,PASS,controls.log.gz
+differential,cases,8192,family-callers/family.csv.gz
+differential,errors,0,family-callers/family.log.gz
+differential,compared,"exact result, call count, call trace, untouched escape storage",family.c.gz
+guest,complete,True,family-callers.guest.json.gz
+guest,returncode,0,family-callers.guest.json.gz
+guest,elapsed_seconds,11.04433306120336,family-callers.guest.json.gz
+guest,host_reclaimed,True,family-callers.guest.json.gz
+guest,source_admission_claim,False,family-callers.guest.json.gz
+guest,timeout seconds,240,family-callers.command.json.gz; tools/kvm_guest.py
+actual caller,rc,-13,guest-results.json.gz
+actual caller,errno,13,guest-results.json.gz
+actual caller,stage,load,guest-results.json.gz
+actual caller,load_instructions,237,guest-results.json.gz
+actual caller,global_functions,0,guest-results.json.gz
+actual caller,verifier_log_capacity,8388608,guest-results.json.gz
+actual caller,verifier_log_bytes,24807,guest-results.json.gz
+actual caller,verifier_log_full,False,guest-results.json.gz
+actual caller,verifier_log_level,2,guest-results.json.gz
+actual caller,first rejection,R7 invalid mem access 'mem_or_null',family-callers/caller.verifier.gz
+actual caller,processed instructions,29,family-callers/caller.verifier.gz
+scope,original called bodies,"x86_fsbase_read_task,x86_gsbase_read_task",check.py.gz; after-called.bc.gz
+admission,newly admitted original caller,0,family-callers/caller.verifier.gz
+execution,Linux caller invoked,False,run_guest.py.gz: load only

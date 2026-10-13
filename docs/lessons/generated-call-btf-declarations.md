@@ -81,3 +81,12 @@ FS-reader KVM loads move from open `-2` to named-body admission at 105 processed
 instructions, with unchanged source instructions and no entry execution.
 Raw commands, source objects, 33 host controls and both logs:
 `results/p-native-extern-debug-20261013/`.
+
+The [returning-call check/CSV](../../experiments/p-asm-files/native-stack-facts-20261013.md)
+again loses an unreferenced native declaration when a diagnostic extracts
+before restoring symbolic assembly-call dependencies. `llvm-extract` sees no
+LLVM operand use for the named MC CALL; replaying the existing NativeSet pass
+after extraction restores the actual checked declaration. The failed setup
+and corrected same-source pair are retained in
+`results/p-native-stack-facts-20261013/compile-setup-first.json.gz` and
+`commands.json.gz`; declaration recovery supplies no stack identity by itself.

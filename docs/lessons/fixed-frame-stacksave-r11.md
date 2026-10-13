@@ -23,3 +23,20 @@ The compiler removed the proven redundant pair before code generation and retain
 ## Notice it early
 
 Inspect post-inline/post-O2 IR for stack intrinsics and dynamic allocations, then inspect the emitted registers. Keep dynamic and escaped-save negative cases so a cleanup cannot silently erase source frame behavior.
+
+## Returning-call facts lost between passes, 2026-10-13
+
+The [BusyBox call-transport repair/CSV](../../experiments/p-asm-files/native-stack-facts-20261013.md)
+finds four RSP reads and a merged restore surviving in source `do_arch_prctl_64`:
+separate source binders proved the returning frames but kept that fact only
+in a transient call list. Once other branches lowered, the existing CFG/SSA
+proof no longer knew all calls preserved RSP. Persist the proved fact per call
+site, with ordinary ABI checks; never infer it for every native function or
+remove an observed stack address. The paired same-source compiler check clears
+LLVM's named-register backend stop while retaining 20 effect calls and four
+stores. One KVM family differential matches 8,192 cases; the actual Linux
+caller still rejects its maybe-NULL task-field store and is not executed.
+`results/p-native-stack-facts-20261013/` retains before/after IR, checks and logs.
+LLVM 18 CallBase string attributes require `Attribute::get`; unlike Function,
+its `addFnAttr` has no string overload. The first/final compiler-build logs in
+the same run record this API correction without changing the rule's scope.

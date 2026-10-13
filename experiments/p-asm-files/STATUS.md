@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox returning-call stack facts/CSV](native-stack-facts-20261013.md): **841 overlapping
+BusyBox closures**, P-owned losses 0. Source `do_arch_prctl_64` newly compiles;
+**0 new admissions**: actual named-body KVM check reaches a maybe-NULL task-field
+store at 29 processed instructions (V/U). Existing frame proofs persist per call;
+20 effect calls/four stores remain, four RSP reads/one restore close. One generic
+KVM family differential passes 8,192 cases; 15 host controls pass, no Linux entry
+execution. Same 153-entry image and `.build/p-native-stack-facts-20261013/source-unit/native.bc`
+are ready for WK source joining; no new hardware lifting or KOperation.
+
 [BusyBox source extern declarations/CSV](native-extern-debug-20261013.md): **841 overlapping
 BusyBox closures**, P-owned losses 0. **1 source-profile original FS-reader named body admits**
 in paired KVM loads (open -2 → load 0, 105 processed); entry uninvoked.

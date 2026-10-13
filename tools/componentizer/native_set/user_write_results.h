@@ -128,6 +128,9 @@ inline unsigned bindUserWriteResults(llvm::Module &module,const List &list) {
   auto stack=projectedStackIdentity(*call,projection);
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   auto *status=builder.CreateCall(target,{call->getArgOperand(1),call->getArgOperand(0)},"user.write.status");
+  // This full MC-checked macro already supplied the transient identity list.
+  // Retain that per-site fact when a different branch lowers in a later pass.
+  status->addFnAttr(Attribute::get(module.getContext(),"ebpfos.asm.stack-identity"));
   stackIdentities.push_back(status);
   status->copyMetadata(*call);status->setMetadata("srcloc",nullptr);
   auto *address=builder.CreateIntToPtr(builder.CreateZExt(status,builder.getInt64Ty()),tuple->getElementType(0));
