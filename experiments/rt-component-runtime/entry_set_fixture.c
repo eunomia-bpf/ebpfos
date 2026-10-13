@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "entry_set_fixture.h"
 #include <linux/errno.h>
+#ifdef RT_REFERENCE_PERCPU
+#include "pcpu_percpu_storage.h"
+#endif
 #ifdef RT_SET_EFFECTS
 #include "../../runtime/compiled/execution_writer.h"
 #endif
@@ -18,7 +21,6 @@ extern volatile struct rt_runtime_hold rt_runtime_hold;
 #else
 struct rt_entry_set_data rt_entry_set_data;
 #ifdef RT_REFERENCE_PERCPU
-#include "pcpu_percpu_storage.h"
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 struct pcpu_block_md rt_pcpu_old[RT_PCPU_CPUS];
 struct pcpu_block_md_v2 rt_pcpu_new[RT_PCPU_CPUS];

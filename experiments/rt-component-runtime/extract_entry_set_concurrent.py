@@ -23,11 +23,14 @@ def main():
     parser.add_argument('--regression', type=Path, required=True)
     parser.add_argument('--attempts', type=Path, nargs='*', default=[])
     parser.add_argument('--to', type=Path, default=HERE)
+    parser.add_argument('--prefix', default='entry-set-concurrent')
+    parser.add_argument('--baseline', type=Path, default=ROOT / 'results/rt-entry-set-percpu-20261013-04')
+    parser.add_argument('--runtime-regression', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
         fields = list(dict.fromkeys(k for record in records for k in record))
-        path = args.to / ('entry-set-concurrent-' + suffix + '.csv')
+        path = args.to / (args.prefix + '-' + suffix + '.csv')
         with path.open('w', newline='') as output:
             writer = csv.DictWriter(output, fields, lineterminator='\n')
             writer.writeheader()
@@ -35,14 +38,19 @@ def main():
         assert path.stat().st_size <= 1000000, path
 
     results, verifier, programs, context, timings, measurements, trace = [], [], [], [], [], [], []
+    runtime_states = []
     for run in (args.run, args.regression):
-        concurrent = run == args.run
+        configuration = json.loads(raw(run, 'context.json'))
+        concurrent = configuration.get('concurrent', False)
+        runtime = configuration['runtime_handover']
         count = 160 if concurrent else 152
         streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if concurrent else ())
+        if runtime:
+            streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
             assert raw(run / 'native', name) == raw(run / 'compiled', name), (run, name)
         context.extend(dict(run=run.name, field=k, value=json.dumps(v, sort_keys=True))
-                       for k, v in json.loads(raw(run, 'context.json')).items())
+                       for k, v in configuration.items())
         for mode in ('native', 'compiled'):
             directory = run / mode
             assert raw(directory, 'control.rc').strip() == raw(directory, 'workload.rc').strip() == '0'
@@ -84,14 +92,29 @@ def main():
             assert len(list(directory.glob('entry-*-loaded-*.log.gz'))) == 26
             assert len(list(directory.glob('entry-*-rejected.log.gz'))) == 8
             if mode == 'compiled':
-                log = raw(directory, 'manager-verifier.log')
+                log = raw(directory, 'runtime-owner-verifier.log' if runtime else 'manager-verifier.log')
                 processed = re.search(r'processed (\d+) insns \(limit (\d+)\)', log)
                 assert processed and processed[2] == '1000000'
-                assert rows(directory, 'manager-admission.csv')[0]['error'] == '0'
-                verifier.append(dict(run=run.name, mode=mode, object='manager', verdict='admitted',
+                if not runtime:
+                    assert rows(directory, 'manager-admission.csv')[0]['error'] == '0'
+                verifier.append(dict(run=run.name, mode=mode, object='independent owner' if runtime else 'manager', verdict='admitted',
                                      processed=processed[1], limit=processed[2],
-                                     raw_log=str(directory / 'manager-verifier.log.gz')))
-            for name in ('timings.csv', 'copy-timings.csv'):
+                                     raw_log=str(directory / ('runtime-owner-verifier.log.gz' if runtime else 'manager-verifier.log.gz'))))
+            if runtime:
+                record = rows(directory, 'runtime-verdict.csv')[0]
+                assert [int(record[k]) for k in ('loads', 'closes', 'publications', 'held_calls',
+                                                'saved_calls', 'refusals', 'failures')] == [9, 9, 9, 4, 4, 68, 0]
+                results.append(dict(run=run.name, mode=mode, stream='runtime-verdict.csv', **record))
+                programs.extend(dict(run=run.name, mode=mode, component='runtime', **r) for r in rows(directory, 'runtime-programs.csv'))
+                logs = sorted(directory.glob('runtime-[0-9]*.log.gz'))
+                assert len(logs) == 9
+                for path in logs:
+                    log = gzip.decompress(path.read_bytes()).decode()
+                    processed = re.search(r'processed (\d+) insns \(limit (\d+)\)', log)
+                    assert processed and processed[2] == '1000000'
+                    verifier.append(dict(run=run.name, mode=mode, object=path.name, verdict='admitted',
+                                         processed=processed[1], limit=processed[2], raw_log=str(path)))
+            for name in ('timings.csv', 'copy-timings.csv') + (('runtime-timings.csv',) if runtime else ()):
                 records = rows(directory, name)
                 for field in records[0]:
                     if field == 'trial':
@@ -112,12 +135,28 @@ def main():
                               calls=total_calls, busybox_calls=busybox_calls))
 
     regression = []
-    previous = ROOT / 'results/rt-entry-set-percpu-20261013-04'
+    previous = args.baseline
+    regression_configuration = json.loads(raw(args.regression, 'context.json'))
+    regression_streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if regression_configuration.get('concurrent', False) else ())
     for mode in ('native', 'compiled'):
-        for name in STREAMS:
+        for name in regression_streams:
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
             regression.append(dict(run=args.regression.name, baseline=previous.name, mode=mode, stream=name,
                                    complete_stream_equal=True))
+    if args.runtime_regression:
+        previous = ROOT / 'results/rt-entry-set-runtime-20261013-03'
+        streams = STREAMS[:-2] + ('runtime.csv', 'runtime-verdict.csv')
+        for mode in ('native', 'compiled'):
+            directory = args.runtime_regression / mode
+            assert raw(directory, 'control.rc').strip() == raw(directory, 'workload.rc').strip() == '0'
+            for name in streams:
+                assert raw(directory, name) == raw(previous / mode, name), (mode, name)
+                regression.append(dict(run=args.runtime_regression.name, baseline=previous.name,
+                                       mode=mode, stream=name, complete_stream_equal=True))
+            record = rows(directory, 'runtime-verdict.csv')[0]
+            assert [int(record[k]) for k in ('loads', 'closes', 'publications', 'held_calls',
+                                            'saved_calls', 'refusals', 'failures')] == [9, 9, 9, 4, 4, 64, 0]
+            results.append(dict(run=args.runtime_regression.name, mode=mode, stream='runtime-verdict.csv', **record))
 
     frames = rows(args.run / 'compiled', 'concurrent.csv')
     assert len(frames) == 32
@@ -196,10 +235,78 @@ def main():
     for name in ('v1.o', 'v2.o'):
         assert restored[name] == gzip.decompress(retained_blob(provider, name + '.gz'))
         metadata.append(dict(object=name, byte_identical=True, baseline=provider.name))
+    if json.loads(raw(args.run, 'context.json'))['runtime_handover']:
+        previous = ROOT / 'results/rt-entry-set-concurrent-20261013-04'
+        for name in ('component1.o.gz', 'component2.o.gz'):
+            assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((previous / name).read_bytes())
+            metadata.append(dict(object=name, byte_identical=True, baseline=previous.name))
+        handover = rows(args.run / 'compiled', 'handover.csv')
+        assert len(handover) == 24
+        for trial in range(8):
+            observations = {r['event']: r for r in handover if int(r['trial']) == trial}
+            if not trial % 2:
+                before = observations['prepared_runtime_with_retained_source_pointers']
+                after = observations['new_runtime_with_retained_source_pointers']
+                assert before['holder1'] == before['holder2'] == after['holder1'] == after['holder2'] == '1'
+                assert before['source_binding'] == after['source_binding'] and after['source_closed'] == '0'
+            else:
+                first = observations['saved_runtime_after_one_cpu_copy']
+                copied = observations['saved_runtime_after_four_cpu_copies']
+                before = observations['source_layout_published_old_runtime_quiescent']
+                after = observations['new_runtime_after_successful_layout_publication']
+                assert first['completed'] == '1' and copied['completed'] == '4'
+                assert first['runtime_holder'] == copied['runtime_holder'] == '2'
+                assert first['phase'] == copied['phase'] == '1'
+                assert first['runtime_closed'] == copied['runtime_closed'] == before['runtime_closed'] == '1'
+                assert first['source_closed'] == copied['source_closed'] == '1'
+                assert before['runtime_holder'] == '0' and before['source_closed'] == '0' and before['phase'] == '3'
+                assert after['phase'] == '3' and after['completed'] == after['expected'] == '4'
+                assert copied['complete_arrivals'] == before['complete_arrivals'] == after['complete_arrivals']
+            assert before['old_storage'] == after['old_storage'] and before['new_storage'] == after['new_storage']
+            assert before['transaction_storage'] == after['transaction_storage']
+            assert before['complete_arrivals'] == after['complete_arrivals']
+            assert before['runtime_binding'] != after['runtime_binding'] and before['runtime_variant'] != after['runtime_variant']
+            assert after['runtime_closed'] == after['runtime_holder'] == '0'
+        maps = rows(args.run / 'compiled', 'handover-maps.csv')
+        assert len(maps) == 24 and len({(r['old_map_id'], r['new_map_id']) for r in maps}) == 1
+        assert all(r['old_map_id'] != r['new_map_id'] for r in maps)
+        runtime_states = rows(args.run / 'compiled', 'runtime.csv')
+        assert len(runtime_states) == 34
+        assert runtime_states[-1]['binding'] == runtime_states[-1]['state0'] == runtime_states[-1]['state1'] == '0'
+        for trial in range(8):
+            observations = {r['event']: r for r in runtime_states if int(r['trial']) == trial}
+            blocked = observations['saved_runtime_refuses' if trial % 2 else 'held_runtime_refuses']
+            assert blocked['holder0'] == ('2' if trial % 2 else '1') and blocked['closed'] == '1'
+            finished = observations['saved_runtime_finished' if trial % 2 else 'held_runtime_finished']
+            assert finished['holder0'] == '0' and finished['closed'] == '1'
+        write('handover', handover)
+        write('maps', maps)
+        write('runtime', runtime_states)
+        contracts = []
+        for variant in (1, 2):
+            contracts.extend(dict(variant=variant, field=k, value=json.dumps(v, sort_keys=True))
+                             for k, v in json.loads(raw(args.run, f'runtime-contract{variant}.json')).items())
+        assert gzip.decompress((args.run / 'runtime-contract1.bin.gz').read_bytes()) == gzip.decompress((args.run / 'runtime-contract2.bin.gz').read_bytes())
+        write('contracts', contracts)
     attempts = []
     for run in args.attempts:
         guest = (run / 'native').exists()
         if guest:
+            if run.name.startswith('rt-percpu-runtime-'):
+                assert raw(run / 'native', 'control.rc').strip() == '20'
+                assert raw(run / 'native', 'workload.rc').strip() == '143'
+                assert not (run / 'compiled').exists()
+                assert len(rows(run / 'native', 'operations.csv')) == 20
+                assert len(rows(run / 'native', 'runtime.csv')) == 5
+                log = raw(run / 'native', 'control.log')
+                if log:
+                    assert 'runtime reuse missing map rt_pcpu_old candidate=1 current=0' in log
+                    reason = 'repeated reuse cannot find current map by original name; retain actual map objects before reuse'
+                else:
+                    reason = 'undifferentiated control exit during next runtime preparation; completed first replacement and 20 source entries'
+                attempts.append(dict(run=run.name, guest_executed=True, compiled_executed=False,
+                                     completed_source_entries=20, control_rc=20, reason=reason))
+                continue
             assert raw(run / 'native', 'control.rc').strip() == '8'
             assert raw(run / 'native', 'workload.rc').strip() == '143'
             assert not (run / 'compiled').exists()

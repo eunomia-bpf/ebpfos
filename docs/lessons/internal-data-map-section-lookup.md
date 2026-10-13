@@ -35,6 +35,24 @@ source calls, including held old entries. No map lease or verifier rule changes.
 
 The controller guessed the generated prefix instead of using the API's internal-section lookup. The actual admitted map name was shorter than the guessed name; successful loading did not repair that host lookup.
 
+The October 13 [CPU-local runtime handover](../../experiments/rt-component-runtime/percpu-runtime-analysis.md)
+repeats this during the next manager preparation. Runs
+`results/rt-percpu-runtime-20261013-01/` and `-02/` complete one actual manager
+replacement and 20 source entries in the native guest, then exit 20 before
+loading the next manager. The second run adds the missing diagnostic:
+`runtime reuse missing map rt_pcpu_old candidate=1 current=0`. The current
+replacement object is no longer found through its original map name. The
+retained linked libbpf source assigns the reused map's name from kernel map
+information; exact old/new display names were not captured here either.
+
+The corrected boundary keeps each actual map object found before reuse, uses
+that object for subsequent duplication, field lookup and rebinding, and clears
+its pointer when the containing object closes. Run 03 completes all nine
+manager loads/closes in both guests. All 24 compiled observations retain the
+same two physical map IDs and matching complete CPU-record, journal and arrival
+state through handover. This repairs bootstrap reference management, not a
+compiler admission rule or new runtime policy gate.
+
 ## Options and trade-offs
 
 Selecting an internal map by its section expresses this fixture's storage

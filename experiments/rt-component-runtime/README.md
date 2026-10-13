@@ -740,3 +740,23 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --attempts results/rt-entry-set-concurrent-20261013-01 \
   results/rt-entry-set-concurrent-20261013-02 results/rt-entry-set-concurrent-20261013-03
 ```
+
+[CPU-local runtime handover/CSVs](percpu-runtime-analysis.md) replace the actual
+loaded allocator manager while two old source calls retain pointers, and while
+saved migration continuations finish a successful four-record publication.
+Separate native/eBPF KVM match nine manager loads/closes, 160 completed inputs,
+320 original calls, 24 joint manager/data observations and unchanged physical
+map IDs. Source component objects are byte-identical to the preceding concurrent
+step. The map-name reuse failure and its repair are retained. Existing concurrent
+and global-storage runtime tests remain the regressions; live binding stays open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --runtime-handover --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --out results/NEW-CONCURRENT-REGRESSION
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-GLOBAL-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --regression results/NEW-CONCURRENT-REGRESSION \
+  --baseline results/rt-entry-set-concurrent-20261013-04 \
+  --runtime-regression results/NEW-GLOBAL-REGRESSION --prefix percpu-runtime \
+  --attempts results/rt-percpu-runtime-20261013-01 results/rt-percpu-runtime-20261013-02
+```

@@ -11,6 +11,7 @@ extern volatile struct rt_runtime_hold native_runtime_hold;
 }
 struct RuntimeOwner {
  bool compiled;unsigned current=0;unsigned loads=0,closes=0,publications=0,held_calls=0,saved_calls=0,refusals=0;
+ bpf_map *maps[2][4]={};
  bpf_object *handover=nullptr,*objects[2]={};int handover_fd=-1;Blob memory,hold;
  struct rt_runtime_owner data={};ebpfos_link_contract contracts[2]={};
  ebpfos_u64 segment=0;unsigned holder=0;std::vector<char> log=std::vector<char>(32<<20);
@@ -49,10 +50,23 @@ struct RuntimeOwner {
  bpf_object *object()const{return objects[current];}
  void prepare(unsigned trial,unsigned index){
   objects[index]=bpf_object__open_file(index?"/manager2.o":"/manager1.o",nullptr);if(libbpf_get_error(objects[index]))std::exit(20);
-  if(objects[current] && index!=current){for(const char *name:{".bss",".data.layout.old",".data.layout.new",".data.runtime.hold"}){
-   auto *map=bpf_object__find_map_by_name(objects[index],name),*old=bpf_object__find_map_by_name(objects[current],name);
-   if(!map||!old||bpf_map__reuse_fd(map,bpf_map__fd(old)))std::exit(20);}}
-  if(bpf_object__prepare(objects[index]))std::exit(20);
+  const char *names[]={".bss",
+#ifdef RT_REFERENCE_PERCPU
+   "rt_pcpu_old","rt_pcpu_new",
+#else
+   ".data.layout.old",".data.layout.new",
+#endif
+   ".data.runtime.hold"};
+  for(unsigned i=0;i<4;++i){
+   // libbpf can rename a reused map. Retain its actual object before reuse.
+   maps[index][i]=bpf_object__find_map_by_name(objects[index],names[i]);
+   if(!maps[index][i]){fprintf(stderr,"runtime preparation missing map %s\n",names[i]);std::exit(20);}
+   if(objects[current] && index!=current){
+    int error=bpf_map__reuse_fd(maps[index][i],bpf_map__fd(maps[current][i]));
+    if(error){fprintf(stderr,"runtime reuse %s: %d\n",names[i],error);std::exit(20);}
+   }
+  }
+  int preparation=bpf_object__prepare(objects[index]);if(preparation){fprintf(stderr,"runtime object preparation: %d\n",preparation);std::exit(20);}
   auto *program=bpf_object__find_program_by_name(objects[index],"rt_entry_set_manager");if(!program)std::exit(20);read();
   data.description={(unsigned)bpf_program__type(program),bpf_program__flags(program)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(objects[index])),bpf_program__func_info_cnt(program),(unsigned)log.size(),2,(unsigned long long)log.data()};
   if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS||data.description.functions>64)std::exit(20);
@@ -64,7 +78,8 @@ struct RuntimeOwner {
   expect(invoke(RT_RUNTIME_SELECT,index),0,"typed runtime and storage selection");
  }
  void bootstrap(){prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"absent runtime drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial runtime publication");++publications;bind_hold();observe(99,"initial_runtime");}
- void bind_hold(){hold.locate(object(),bpf_object__find_map_by_name(object(),".data.runtime.hold"),".data.runtime.hold","rt_runtime_hold",sizeof(struct rt_runtime_hold));}
+ bpf_map *map(unsigned index)const{return maps[current][index];}
+ void bind_hold(){hold.locate(object(),map(3),".data.runtime.hold","rt_runtime_hold",sizeof(struct rt_runtime_hold));}
  void enter(){
   if(segment){expect(invoke(RT_RUNTIME_CHANGE,0,segment,EBPFOS_SAVED_RETURN,EBPFOS_EXECUTING),0,"resume exact saved runtime");holder=EBPFOS_EXECUTING;return;}
   auto result=invoke(RT_RUNTIME_ENTER);if(result<=0)std::exit(20);segment=result;
@@ -86,6 +101,9 @@ struct RuntimeOwner {
   struct rt_runtime_hold control={};if(compiled)hold.write(&control,sizeof(control));else memset((void *)&native_runtime_hold,0,sizeof(control));
   enter();unsigned version=current+1;int source_fd=fd();rt_entry_set_request request={RT_SET_RUNTIME_HOLD,0,0,0,0,0};std::atomic<bool> returned{false};
   std::thread worker([&](){
+#ifdef RT_REFERENCE_CONCURRENT
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+#endif
    int error;if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);error=bpf_prog_test_run_opts(source_fd,&run);if(!error)error=run.retval;}
    else error=version==1?native_set_manager(&request):native_set_manager_2(&request);
    if(error)++*failures;returned=true;
@@ -110,7 +128,7 @@ struct RuntimeOwner {
   auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();errno=0;*failures+=fcntl(retired_fd,F_GETFD)>=0||errno!=EBADF;
   expect(invoke(RT_RUNTIME_RELEASE,current,old),-ESTALE,"saved old ownership cannot close replacement");++refusals;
   expect(invoke(RT_RUNTIME_CHANGE,1,pending,EBPFOS_PENDING_ENTRY,0),0,"release replacement prelude");
-  bpf_object__close(objects[retiring]);objects[retiring]=nullptr;bind_hold();observe(trial,"old_runtime_closed_new_live");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
+  bpf_object__close(objects[retiring]);objects[retiring]=nullptr;for(auto &map:maps[retiring])map=nullptr;bind_hold();observe(trial,"old_runtime_closed_new_live");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
  }
  void finish(){expect(invoke(RT_RUNTIME_GATE),0,"close final runtime");auto last=data.references[current].handle;
   expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final runtime drain");expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"remove final runtime reference");++closes;observe(8,"all_runtime_descriptors_closed");

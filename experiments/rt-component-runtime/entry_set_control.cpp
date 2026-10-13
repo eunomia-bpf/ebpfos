@@ -85,11 +85,20 @@ int main(int argc,char **argv)
   int error=bpf_object__load(manager);std::ofstream("/output/manager-admission.csv")<<"error\n"<<error<<'\n';std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)return 4;
   manager_fd=bpf_program__fd(program);
 #endif
-  bpf_map *map=bpf_object__find_map_by_name(manager,".bss");manager_memory.locate(manager,map,".bss","rt_entry_set_data",sizeof(data));
+#ifdef RT_REFERENCE_HANDOVER
+  bpf_map *map=runtime.map(0);
+#else
+  bpf_map *map=bpf_object__find_map_by_name(manager,".bss");
+#endif
+  manager_memory.locate(manager,map,".bss","rt_entry_set_data",sizeof(data));
 #ifdef RT_REFERENCE_LAYOUT
 #ifdef RT_REFERENCE_PERCPU
   if(libbpf_num_possible_cpus()!=RT_PCPU_CPUS)return 3;
+#ifdef RT_REFERENCE_HANDOVER
+  auto *old=runtime.map(1),*next=runtime.map(2);
+#else
   auto *old=bpf_object__find_map_by_name(manager,"rt_pcpu_old"),*next=bpf_object__find_map_by_name(manager,"rt_pcpu_new");
+#endif
   if(!old||!next)return 3;percpu_fds[0]=bpf_map__fd(old);percpu_fds[1]=bpf_map__fd(next);
 #else
   layout_memory[0].locate(manager,bpf_object__find_map_by_name(manager,".data.layout.old"),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
@@ -101,9 +110,15 @@ int main(int argc,char **argv)
  auto write=[&](){if(compiled)manager_memory.write(&data,sizeof(data));else native_set_data=data;};
 #ifdef RT_REFERENCE_HANDOVER
  auto rebind_manager=[&](){
-  if(compiled){manager=runtime.object();manager_fd=runtime.fd();manager_memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_entry_set_data",sizeof(data));
-   layout_memory[0].locate(manager,bpf_object__find_map_by_name(manager,".data.layout.old"),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
-   layout_memory[1].locate(manager,bpf_object__find_map_by_name(manager,".data.layout.new"),".data.layout.new","rt_reference_owned_v2",sizeof(pcpu_block_md_v2));}
+  if(compiled){manager=runtime.object();manager_fd=runtime.fd();manager_memory.locate(manager,runtime.map(0),".bss","rt_entry_set_data",sizeof(data));
+#ifdef RT_REFERENCE_PERCPU
+   auto *old=runtime.map(1),*next=runtime.map(2);
+   if(!old||!next)std::exit(3);percpu_fds[0]=bpf_map__fd(old);percpu_fds[1]=bpf_map__fd(next);
+#else
+   layout_memory[0].locate(manager,runtime.map(1),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
+   layout_memory[1].locate(manager,runtime.map(2),".data.layout.new","rt_reference_owned_v2",sizeof(pcpu_block_md_v2));
+#endif
+  }
   read();
  };
 #endif
@@ -171,8 +186,8 @@ int main(int argc,char **argv)
   auto hex=[&](const void *pointer,unsigned count){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i)migrations<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   for(unsigned v=1;v<=2;++v){auto bytes=storage(v);migrations<<',';hex(bytes.data(),bytes.size());}migrations<<',';hex(&data.migration,sizeof(data.migration));migrations<<'\n';migrations.flush();};
 #ifdef RT_REFERENCE_PERCPU
- auto copy_all=[&](ebpfos_u64 token,unsigned variant){
-  for(unsigned cpu=0;cpu<RT_PCPU_CPUS;++cpu){
+ auto copy_all=[&](ebpfos_u64 token,unsigned variant,unsigned first_cpu=0){
+  for(unsigned cpu=first_cpu;cpu<RT_PCPU_CPUS;++cpu){
    expect(invoke(RT_SET_MIG_COPY,0,0,token,variant,cpu),0,"copy actual CPU record");
    if(cpu+1<RT_PCPU_CPUS){expect(invoke(RT_SET_MIG_PUBLISH,0,0,token),-EAGAIN,"CPU prefix cannot publish any entry");++partial_copy_refusals;}
   }
@@ -354,6 +369,24 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   auto hex=[&](const void *pointer,unsigned size){static const char digits[]="0123456789abcdef";auto *b=(const unsigned char *)pointer;for(unsigned i=0;i<size;++i)concurrent<<digits[b[i]>>4]<<digits[b[i]&15];};
   concurrent<<',';hex(data.slots,sizeof(data.slots));concurrent<<',';hex(data.arrivals,sizeof(data.arrivals));concurrent<<'\n';concurrent.flush();};
 #endif
+#if defined(RT_REFERENCE_HANDOVER) && defined(RT_REFERENCE_PERCPU)
+ std::ofstream handover_states("/output/handover.csv"),handover_maps("/output/handover-maps.csv");
+ handover_states<<"trial,event,runtime_variant,runtime_binding,runtime_closed,runtime_holder,source_binding,source_closed,holder1,holder2,phase,completed,expected,old_storage,new_storage,transaction_storage,complete_arrivals\n";
+ handover_maps<<"trial,event,runtime_variant,old_map_id,new_map_id\n";
+ auto handover_state=[&](unsigned trial,const char *event){read();runtime.read();auto &c=data.migration.transaction.cursor;
+  handover_states<<trial<<','<<event<<','<<runtime.current+1<<','<<runtime.data.binding.code_version<<','<<runtime.data.binding.closed<<','<<runtime.data.slots[0].record.holders<<','<<data.domain.binding.code_version<<','<<data.domain.binding.closed<<','<<data.slots[1].record.holders<<',';
+#ifdef RT_REFERENCE_CONCURRENT
+  handover_states<<data.slots[2].record.holders;
+#else
+  handover_states<<0;
+#endif
+  handover_states<<','<<c.phase<<','<<c.completed<<','<<c.expected;
+  auto hex=[&](const void *pointer,unsigned size){static const char digits[]="0123456789abcdef";auto *b=(const unsigned char *)pointer;for(unsigned i=0;i<size;++i)handover_states<<digits[b[i]>>4]<<digits[b[i]&15];};
+  for(unsigned v=1;v<=2;++v){auto bytes=storage(v);handover_states<<',';hex(bytes.data(),bytes.size());}
+  handover_states<<',';hex(&data.migration,sizeof(data.migration));handover_states<<',';hex(data.arrivals,sizeof(data.arrivals));handover_states<<'\n';handover_states.flush();
+  if(compiled){handover_maps<<trial<<','<<event<<','<<runtime.current+1;for(int fd:percpu_fds){bpf_map_info info={};unsigned size=sizeof(info);if(bpf_map_get_info_by_fd(fd,&info,&size))std::exit(3);handover_maps<<','<<info.id;}handover_maps<<'\n';handover_maps.flush();}
+ };
+#endif
  for(unsigned trial=0;trial<8;++trial){
 #ifdef RT_REFERENCE_CONCURRENT
   cpu_set_t manager_affinity;CPU_ZERO(&manager_affinity);CPU_SET((trial+2)%RT_PCPU_CPUS,&manager_affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(manager_affinity),&manager_affinity))return 18;
@@ -412,8 +445,14 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   unsigned next_runtime=runtime.current^1;auto runtime_start=std::chrono::steady_clock::now();runtime.prepare(trial,next_runtime);
   auto runtime_prepare_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-runtime_start).count();
   if(!(trial%2)){
+#ifdef RT_REFERENCE_PERCPU
+   handover_state(trial,"prepared_runtime_with_retained_source_pointers");
+#endif
    runtime.held(trial,next_runtime);read();failures+=data.runtime_before!=runtime.current+1||data.runtime_after!=runtime.current+1||data.result!=0;
    runtime.publish(trial,next_runtime,runtime_prepare_ns);rebind_manager();
+#ifdef RT_REFERENCE_PERCPU
+   handover_state(trial,"new_runtime_with_retained_source_pointers");
+#endif
   }
 #endif
   auto bad_start=std::chrono::steady_clock::now();prepare(next);load(trial,0,next,false);discarded_handle=(*rt_set_candidate(&data)).handle;discarded_fd=data.members[0].program.fd;
@@ -483,7 +522,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_LAYOUT
   auto cancelled_token=invoke(RT_SET_MIG_BEGIN);if(cancelled_token<=0)return 14;
 #ifdef RT_REFERENCE_HANDOVER
+#ifndef RT_REFERENCE_PERCPU
   if(trial%2){runtime.close_and_refuse(trial,next_runtime,"saved_runtime_refuses");++runtime.saved_calls;}
+#endif
 #endif
   for(unsigned i=0;i<2;++i)expect(invoke(RT_SET_CLOSE,i,0,selected),-EBUSY,"migration retains every candidate entry");
   expect(invoke(RT_SET_ENTER,1),-EAGAIN,"migration retains admission writer");
@@ -502,7 +543,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   observe_migration(trial,"copied_before_cancel");
   expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");++cancelled;
 #ifdef RT_REFERENCE_HANDOVER
+#ifndef RT_REFERENCE_PERCPU
   if(trial%2){runtime.observe(trial,"saved_runtime_finished");runtime.publish(trial,next_runtime,runtime_prepare_ns);rebind_manager();}
+#endif
 #endif
   failures+=snapshot(trial,"cancel_preserves_post_drain_state",active_owned)!=drained_bytes || data.candidate_registration.set.state!=EBPFOS_SET_READY || data.migration.transaction.cursor.error!=-EIO;
   observe_migration(trial,"cancelled_complete_set");
@@ -574,7 +617,19 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   auto begin_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin_start).count();
   auto copy_start=std::chrono::steady_clock::now();
 #ifdef RT_REFERENCE_PERCPU
+#ifdef RT_REFERENCE_HANDOVER
+  if(trial%2){
+   expect(invoke(RT_SET_MIG_COPY,0,0,final_token,next,0),0,"first CPU copy before saved-runtime closure");
+   expect(invoke(RT_SET_MIG_PUBLISH,0,0,final_token),-EAGAIN,"one copied CPU cannot publish");++partial_copy_refusals;
+   runtime.close_and_refuse(trial,next_runtime,"saved_runtime_refuses");++runtime.saved_calls;
+   handover_state(trial,"saved_runtime_after_one_cpu_copy");
+   copy_all(final_token,next,1);
+   runtime.expect(runtime.invoke(RT_RUNTIME_PUBLISH,next_runtime),-EBUSY,"completed copying still retains runtime continuation");++runtime.refusals;
+   handover_state(trial,"saved_runtime_after_four_cpu_copies");
+  }else copy_all(final_token,next);
+#else
   copy_all(final_token,next);
+#endif
 #else
   expect(invoke(RT_SET_MIG_COPY,0,0,final_token,next),0,"generated migration before whole-set publication");
 #endif
@@ -593,6 +648,15 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   observe_migration(trial,"published_complete_layout_set");
 #endif
   auto closed_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-closed_start).count();
+#if defined(RT_REFERENCE_HANDOVER) && defined(RT_REFERENCE_PERCPU)
+  if(trial%2){
+   runtime.observe(trial,"saved_runtime_finished");handover_state(trial,"source_layout_published_old_runtime_quiescent");
+   auto old_bytes=storage(1),new_bytes=storage(2);auto migration=data.migration;auto waiting0=data.arrivals[0],waiting1=data.arrivals[1];
+   runtime.publish(trial,next_runtime,runtime_prepare_ns);rebind_manager();
+   failures+=storage(1)!=old_bytes || storage(2)!=new_bytes || memcmp(&migration,&data.migration,sizeof(migration)) || memcmp(&waiting0,&data.arrivals[0],sizeof(waiting0)) || memcmp(&waiting1,&data.arrivals[1],sizeof(waiting1));
+   handover_state(trial,"new_runtime_after_successful_layout_publication");
+  }
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
   observe_arrival(trial,"waiting_in_published_layout",0);observe_arrival(trial,"waiting_in_published_layout",1);

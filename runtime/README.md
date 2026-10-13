@@ -407,3 +407,14 @@ Separate KVM guests match 160 completed entries/320 original Linux calls.
 Runtime policy remains compiled C, with unchanged direct source subprograms,
 stock verifier budgets and streaming inventory primitives. General Linux
 holder discovery and live BusyBox entry binding remain open.
+
+[Runtime handover over CPU-local allocator records/CSVs](../experiments/rt-component-runtime/percpu-runtime-analysis.md)
+combine actual manager replacement with two retained source pointers and the
+four-record layout epoch. Four saved manager continuations complete successful
+layout publication before retirement; four held manager calls finish while both
+source pointers remain in their original graph. Separate KVM guests match nine
+manager loads/closes, 160 source entries/320 Linux calls and complete state.
+The same two physical map IDs survive all compiled manager handovers. Bootstrap
+now retains actual map objects before descriptor reuse instead of rediscovering
+their names. Manager and independent-handover layouts remain fixed; general
+holder discovery and live BusyBox entry binding remain open.

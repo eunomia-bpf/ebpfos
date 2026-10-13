@@ -9,7 +9,6 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--effects',action='store_true');p.add_argument('--unsafe-remove',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--runtime-handover',action='store_true');p.add_argument('--percpu',action='store_true');p.add_argument('--concurrent',action='store_true');a=p.parse_args()
  if a.concurrent:a.percpu=True
  if a.percpu:
-  if a.runtime_handover:p.error('--percpu currently changes allocator storage only')
   a.arrivals=True
  if a.runtime_handover:a.arrivals=True
  if a.arrivals:a.layout=True
@@ -109,7 +108,7 @@ def main():
     expected=b'12' if a.unsafe_remove and name=='control' else b'0'
     if gzip.decompress((out/mode/(name+'.rc.gz')).read_bytes()).strip()!=expected:raise RuntimeError(mode+' '+name+' failed')
    print(mode+' KVM complete',flush=True)
-  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ())+(('migrations.csv','migration-verdict.csv') if a.layout else ())+(('arrivals.csv','arrival-verdict.csv','operations.csv') if a.arrivals else ())+(('runtime.csv','runtime-verdict.csv') if a.runtime_handover else ())+(('cpu-calls.csv','percpu-verdict.csv') if a.percpu else ())+(('concurrent.csv','concurrent-verdict.csv') if a.concurrent else ()):
+  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ())+(('migrations.csv','migration-verdict.csv') if a.layout else ())+(('arrivals.csv','arrival-verdict.csv','operations.csv') if a.arrivals else ())+(('runtime.csv','runtime-verdict.csv') if a.runtime_handover else ())+(('cpu-calls.csv','percpu-verdict.csv') if a.percpu else ())+(('concurrent.csv','concurrent-verdict.csv') if a.concurrent else ())+(('handover.csv',) if a.percpu and a.runtime_handover else ()):
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   verdict=next(csv.DictReader(io.StringIO(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode())))
   if verdict['failures']!=('2' if a.unsafe_remove else '0'):raise RuntimeError('failed verdict')
