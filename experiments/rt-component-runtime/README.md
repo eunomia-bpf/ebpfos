@@ -808,3 +808,36 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
 The regression argument here rechecks retained manager-handover evidence;
 it does not run a new guest. Complete object bytes can differ through generated
 migration debug directories even when executable sections match.
+
+[Execution ticket collision and repair/CSVs](slot-tokens-analysis.md) reproduce
+a false zero with two actual source calls still running: per-slot counters
+issued the same ticket and accepted crossed completions. Product runtime C now
+uses the inventory writer's sequence for distinct reservation tickets. Both KVM
+guests reject all sixteen crossed completions, finish 168 inputs/336 original
+calls and pass a fresh actual-manager replacement regression. Original source
+objects remain unchanged. The former image/library tree was removed by cleanup;
+the commands below reuse a retained L1 image and library in place. Live BusyBox
+binding remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-slot-tokens \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-COUNTEREXAMPLE
+python3 experiments/rt-component-runtime/run_entry_set.py --slot-tokens --racing-claims \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --runtime-handover \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --regression results/NEW-REGRESSION \
+  --baseline results/rt-percpu-runtime-20261013-03 \
+  --state-baseline results/rt-racing-claims-20261013-02 \
+  --slot-counterexample results/NEW-COUNTEREXAMPLE \
+  --attempts results/rt-slot-tokens-unsafe-20261013-01 --prefix slot-tokens
+```
+
+The negative mode restores only three small old runtime sources for compiled
+replay. Execution tickets now differ from old histories; extraction compares
+conserved Linux state/counts to those baselines and checks each new guest's
+complete ticket/holder histories against its native oracle.

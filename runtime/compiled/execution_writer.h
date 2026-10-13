@@ -21,11 +21,14 @@ static inline void release(struct ebpfos_execution_inventory *inventory, ebpfos_
 /* Caller holds this inventory's writer; permission and kind were checked
  * before reservation. A failed reservation changes no execution record. */
 static inline long long reserve_execution(struct ebpfos_execution_slot *slot,
- ebpfos_u64 version,unsigned int kind)
+ ebpfos_u64 version,unsigned int kind,ebpfos_u64 generation)
 {
  if(slot->record.holders)return -EBUSY;
  if(slot->incarnation>=(~0ULL>>1))return -EOVERFLOW;
- ++slot->incarnation;
+ /* Tickets name a reservation within this inventory, not a per-slot count.
+  * A counter local to each slot lets another live slot accept the same ticket. */
+ if(slot->incarnation>=generation+1)return -ESTALE;
+ slot->incarnation=generation+1;
  slot->record.kind=kind;slot->record.code_version=version;
  slot->record.holders=EBPFOS_PENDING_ENTRY;
  return (long long)slot->incarnation;

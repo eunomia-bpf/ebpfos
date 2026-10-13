@@ -427,6 +427,17 @@ once. Both KVM guests finish 168 inputs/336 original Linux calls with complete
 state matching the preceding producer test. Source objects remain unchanged.
 Claims through distinct slots and live BusyBox entry binding remain open.
 
+[Execution ticket namespace repair/CSVs](../experiments/rt-component-runtime/slot-tokens-analysis.md)
+fix a false quiescent state reproduced in native/eBPF KVM. Two local slot
+counters both issued ticket 1; swapped completion requests cleared two records
+while their actual source calls still ran. Reservations now use the inventory
+writer's distinct ticket, shared with the bound input claimant. All sixteen
+wrong-slot completions refuse without changing either held record. Both guests
+finish 168 inputs/336 source calls, and actual manager replacement passes again.
+Public layouts remain fixed. Inventory lifetime and membership must stay stable;
+old local-counter reservations must finish before adopting the new protocol.
+General holder discovery and live BusyBox entry binding remain open.
+
 [Runtime handover over CPU-local allocator records/CSVs](../experiments/rt-component-runtime/percpu-runtime-analysis.md)
 combine actual manager replacement with two retained source pointers and the
 four-record layout epoch. Four saved manager continuations complete successful

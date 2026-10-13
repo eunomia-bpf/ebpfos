@@ -7,6 +7,11 @@ struct ebpfos_execution_slot {
  struct ebpfos_execution_record record;
  ebpfos_u64 incarnation;
 };
+/* A reservation uses the inventory writer's non-repeating positive ticket.
+ * Tickets are unique across slots in that inventory; a ticket from another
+ * slot cannot complete this one. Inventory and slot membership/lifetime stay
+ * fixed through all retained reservations. Different inventories have separate
+ * ticket spaces and may not exchange slots or reset a live inventory. */
 struct ebpfos_entry_binding {
  ebpfos_u64 code_version, closed, incarnation;
 };

@@ -33,8 +33,8 @@ struct ebpfos_arrival_entry { ebpfos_u64 acceptance; unsigned int kind; };
  * reading a recycled record's current acceptance would select another owner.
  * Reserve the bound pending execution segment and claim that exact operation
  * in one writer interval. Failure changes neither record nor execution slot.
- * A positive return is the claimant token. While its execution holder exists,
- * the owner reads the reserved slot's stable incarnation for execution_change.
+ * A positive return is the claimant token and the reserved execution ticket.
+ * Both name this same writer interval; the owner retains it for execution_change.
  * Inventory, slot, binding and operation have one stable association, valid
  * nonoverlapping storage and owner-supplied context/entry authority. */
 long long ebpfos_arrival_begin_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,

@@ -52,7 +52,7 @@ long long ebpfos_arrival_begin_bound(struct ebpfos_execution_inventory *inventor
  else if(record->state==EBPFOS_ARRIVAL_DONE)result=-EALREADY;
  else if(record->state!=EBPFOS_ARRIVAL_WAITING)result=-EINVAL;
  else {
-  result=reserve_execution(slot,binding->code_version,kind);
+  result=reserve_execution(slot,binding->code_version,kind,generation);
   if(result>0){record->claimant=generation+1;record->state=EBPFOS_ARRIVAL_CLAIMED;result=generation+1;}
  }
  release(inventory,generation);return result;

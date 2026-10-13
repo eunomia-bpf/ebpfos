@@ -16,6 +16,9 @@ STREAMS = ('cases.csv', 'sets.csv', 'state.csv', 'verdict.csv', 'effects.csv',
            'effect-verdict.csv', 'migrations.csv', 'migration-verdict.csv',
            'arrivals.csv', 'arrival-verdict.csv', 'operations.csv',
            'cpu-calls.csv', 'percpu-verdict.csv')
+DATA_STREAMS = ('cases.csv', 'state.csv', 'verdict.csv', 'cpu-calls.csv',
+                'arrival-verdict.csv', 'effect-verdict.csv', 'migration-verdict.csv',
+                'percpu-verdict.csv', 'concurrent-verdict.csv')
 
 
 def executable_sections(blob):
@@ -49,6 +52,7 @@ def main():
     parser.add_argument('--response-first', type=Path)
     parser.add_argument('--interrupted', type=Path)
     parser.add_argument('--state-baseline', type=Path)
+    parser.add_argument('--slot-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -74,6 +78,8 @@ def main():
             streams += ('offer-verdict.csv',)
         if claims:
             streams += ('claim-states.csv', 'claim-verdict.csv')
+        if configuration.get('slot_tokens'):
+            streams += ('slot-tokens.csv', 'slot-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -113,6 +119,10 @@ def main():
                 record = rows(directory, 'claim-verdict.csv')[0]
                 assert [int(record[k]) for k in ('pairs', 'winners', 'busy', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 8, 8, 168, 168, 336, 0]
                 results.append(dict(run=run.name, mode=mode, stream='claim-verdict.csv', **record))
+            if configuration.get('slot_tokens'):
+                record = rows(directory, 'slot-verdict.csv')[0]
+                assert [int(record[k]) for k in ('pairs', 'refusals', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 16, count, count, count * 2, 0]
+                results.append(dict(run=run.name, mode=mode, stream='slot-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
                 log = gzip.decompress(path.read_bytes()).decode()
@@ -181,6 +191,10 @@ def main():
     regression_streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if regression_configuration.get('concurrent', False) else ())
     if regression_configuration['runtime_handover']:
         regression_streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
+    if regression_configuration.get('inventory_tickets'):
+        # Opaque execution tickets changed. Compare Linux state and multiplicity;
+        # each guest's full ticket/holder histories remain independently checked.
+        regression_streams = DATA_STREAMS + ('runtime-verdict.csv', 'handover.csv')
     for mode in ('native', 'compiled'):
         for name in regression_streams:
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
@@ -190,7 +204,8 @@ def main():
         configuration = json.loads(raw(args.run, 'context.json'))
         assert configuration.get('racing_claims') and configuration.get('racing_arrivals')
         for mode in ('native', 'compiled'):
-            for name in STREAMS + ('concurrent.csv', 'concurrent-verdict.csv', 'offer-verdict.csv'):
+            baseline_streams = DATA_STREAMS + ('offer-verdict.csv',) if configuration.get('slot_tokens') else STREAMS + ('concurrent.csv', 'concurrent-verdict.csv', 'offer-verdict.csv')
+            for name in baseline_streams:
                 current_text = raw(args.run / mode, name)
                 previous_text = raw(args.state_baseline / mode, name)
                 projected = name in ('arrivals.csv', 'operations.csv')
@@ -299,10 +314,11 @@ def main():
         current = gzip.decompress((args.run / name).read_bytes())
         previous = gzip.decompress((args.state_baseline / name).read_bytes())
         same_code = executable_sections(current) == executable_sections(previous)
-        assert same_code
+        if not json.loads(raw(args.run, 'context.json')).get('slot_tokens'):
+            assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference='generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference='inventory-wide execution tickets' if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -387,7 +403,10 @@ def main():
                 slot_before = struct.unpack('<QIIQ', bytes.fromhex(state['slot_before']))
                 slot_after = struct.unpack('<QIIQ', bytes.fromhex(state['slot_after']))
                 assert slot_before[1] == 0 and slot_after[:3] == (int(state['binding']), 4, 2)
-                assert slot_after[3] == slot_before[3] + 1 == int(state['incarnation_after'])
+                if json.loads(raw(args.run, 'context.json')).get('slot_tokens') or json.loads(raw(args.run, 'context.json')).get('inventory_tickets'):
+                    assert slot_after[3] == winner == int(state['incarnation_after']) and slot_after[3] > slot_before[3]
+                else:
+                    assert slot_after[3] == slot_before[3] + 1 == int(state['incarnation_after'])
                 assert slot_before[3] == int(state['incarnation_before']) and state['holders'] == '4'
                 assert state['source_calls_before'] == state['source_calls_after']
                 observations = [r for r in rows(directory, 'arrivals.csv') if r['operation'] == state['operation']]
@@ -402,6 +421,46 @@ def main():
             all_claims.extend(dict(mode=mode, **r) for r in claim_states)
         write('claim-attempts', all_attempts)
         write('claim-states', all_claims)
+    if args.slot_counterexample:
+        diagnostic, ticket_rows = [], []
+        for mode in ('native', 'compiled'):
+            directory = args.slot_counterexample / mode
+            assert raw(directory, 'control.rc').strip() == '12' and raw(directory, 'workload.rc').strip() == '143'
+            record = rows(directory, 'slot-counterexample.csv')[0]
+            assert [int(record[k]) for k in ('token1', 'token2', 'accepted_cross_completions', 'scan_result', 'blockers', 'live_source_calls', 'failures')] == [1, 1, 2, 0, 0, 2, 0]
+            unsafe_attempts = rows(directory, 'slot-tokens.csv')
+            assert len(unsafe_attempts) == 1
+            value = unsafe_attempts[0]
+            assert value['first_returned'] == value['second_returned'] == '0'
+            before, after = bytes.fromhex(value['before']), bytes.fromhex(value['after'])
+            for index in (0, 24):
+                old = struct.unpack('<QIIQ', before[index:index+24]);new = struct.unpack('<QIIQ', after[index:index+24])
+                assert old[1] == 1 and old[3] == 1 and new[0] == new[1] == 0 and new[2:] == old[2:]
+            diagnostic.append(dict(run=args.slot_counterexample.name, mode=mode, **record))
+            ticket_rows.extend(dict(run=args.slot_counterexample.name, mode=mode, **r) for r in unsafe_attempts)
+        write('slot-counterexample', diagnostic)
+        write('slot-unsafe', ticket_rows)
+    if json.loads(raw(args.run, 'context.json')).get('slot_tokens'):
+        ticket_rows = []
+        for mode in ('native', 'compiled'):
+            directory = args.run / mode
+            records = rows(directory, 'slot-tokens.csv')
+            assert len(records) == 8
+            for record in records:
+                tokens = [int(record[k]) for k in ('token1', 'token2')]
+                assert tokens[0] != tokens[1] and all(t > 0 and t & 1 for t in tokens)
+                assert record['result1'] == record['result2'] == '-116'
+                assert record['first_returned'] == record['second_returned'] == '0'
+                assert record['before'] == record['after']
+                value = bytes.fromhex(record['before']);assert len(value) == 48
+                for ordinal in range(2):
+                    slot = struct.unpack('<QIIQ', value[ordinal*24:(ordinal+1)*24])
+                    assert slot[0] > 0 and slot[1:3] == (1, 2) and slot[3] == tokens[ordinal]
+            for observation in rows(directory, 'arrivals.csv'):
+                if observation['event'] == 'claimed_in_published_set':
+                    assert observation['slot_incarnation'] == observation['claimant']
+            ticket_rows.extend(dict(mode=mode, **r) for r in records)
+        write('slot-tokens', ticket_rows)
     if racing:
         offers = []
         for mode in ('native', 'compiled'):
@@ -493,8 +552,12 @@ def main():
             assert 'R2 unbounded memory access' in log and 'processed 38 insns' in log
             reason = 'callback-exposed selector reloaded without range; separate callback context preserves original selector'
         elif (run / 'failure.log.gz').exists():
-            assert 'misleading indentation' in raw(run, 'failure.log')
-            reason = 'host indentation diagnostic; no guest'
+            log = raw(run, 'failure.log')
+            if 'libbpf.a' in log and 'no such file or directory' in log:
+                reason = 'retired RT build tree removed the libbpf archive; no guest'
+            else:
+                assert 'misleading indentation' in log
+                reason = 'host indentation diagnostic; no guest'
         else:
             assert 'incomplete-edit runner was explicitly terminated' in raw(run, 'orchestration.log')
             reason = 'interrupted incomplete local edit before guest launch'

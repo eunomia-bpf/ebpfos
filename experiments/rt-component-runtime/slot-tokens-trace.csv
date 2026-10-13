@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-slot-tokens-20261013-01,native,pcpu_block_update,11848,6824
+rt-slot-tokens-20261013-01,compiled,pcpu_block_update,9081,5489
+rt-slot-runtime-regression-20261013-01,native,pcpu_block_update,25886,14826
+rt-slot-runtime-regression-20261013-01,compiled,pcpu_block_update,12210,6888

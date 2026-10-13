@@ -353,7 +353,8 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   long long result=answers[0]>0?answers[0]:answers[1];
   auto expected=before;expected.claimant=result;expected.state=EBPFOS_ARRIVAL_CLAIMED;
   failures+=memcmp(&expected,&data.arrivals[index],sizeof(expected))!=0 || rt_set_inventory(&data)->generation!=generation+4 ||
-   (ebpfos_u64)result!=generation+1 || data.slots[index].incarnation!=slot.incarnation+1 ||
+   (ebpfos_u64)result!=generation+1 ||
+   data.slots[index].incarnation!=(ebpfos_u64)result || data.slots[index].incarnation<=slot.incarnation ||
    data.slots[index].record.holders!=EBPFOS_PENDING_ENTRY || data.slots[index].record.kind!=EBPFOS_TASK_SEGMENT ||
    data.slots[index].record.code_version!=rt_set_binding(&data)->code_version || source_before!=outer_calls;
   for(unsigned actor=0;actor<2;++actor)claim_attempts<<trial<<','<<actor<<','<<operation[index]<<','<<acceptance[index]<<','<<answers[actor]<<','<<attempts[actor]<<'\n';
@@ -481,6 +482,11 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
    failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;observe_arrival(trial,"accepted",index);}
  };
 #endif
+#ifdef RT_REFERENCE_TICKETS
+ unsigned ticket_pairs=0,ticket_refusals=0;
+ std::ofstream tickets("/output/slot-tokens.csv");
+ tickets<<"trial,token1,token2,result1,result2,first_returned,second_returned,before,after\n";
+#endif
  for(unsigned trial=0;trial<8;++trial){
 #ifdef RT_REFERENCE_CONCURRENT
   cpu_set_t manager_affinity;CPU_ZERO(&manager_affinity);CPU_SET((trial+2)%RT_PCPU_CPUS,&manager_affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(manager_affinity),&manager_affinity))return 18;
@@ -528,6 +534,31 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.cpu_entered[operation[2]>>32])break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !other_returned);
   if(!hold.cpu_entered[operation[2]>>32] || other_returned || returned)std::exit(10);
   concurrent_state(trial,"both_source_pointers_retained",returned,other_returned);
+#ifdef RT_REFERENCE_TICKETS
+  auto before1=data.slots[1],before2=data.slots[2];
+  auto result1=invoke(RT_SET_CHANGE,1,0,other_segment,EBPFOS_EXECUTING,0);
+  auto result2=invoke(RT_SET_CHANGE,2,0,segment,EBPFOS_EXECUTING,0);
+  tickets<<trial<<','<<segment<<','<<other_segment<<','<<result1<<','<<result2<<','<<returned.load()<<','<<other_returned.load();
+  auto hex=[&](const void *pointer,unsigned size){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)tickets<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  tickets<<',';hex(&before1,sizeof(before1));hex(&before2,sizeof(before2));tickets<<',';hex(&data.slots[1],sizeof(before1));hex(&data.slots[2],sizeof(before2));tickets<<'\n';tickets.flush();++ticket_pairs;
+#ifdef RT_UNSAFE_SLOT_TICKETS
+  expect(result1,0,"old ticket from second slot incorrectly finishes first");
+  expect(result2,0,"old ticket from first slot incorrectly finishes second");
+  expect(invoke(RT_SET_GATE),0,"close diagnostic admission");
+  auto zero=invoke(RT_SET_SCAN,0,0,old);unsigned live=(!returned.load())+(!other_returned.load());
+  failures+=segment!=other_segment || zero!=0 || live!=2 || data.scan.blockers!=0 || !data.scan.finished;
+  std::ofstream("/output/slot-counterexample.csv")<<"token1,token2,accepted_cross_completions,scan_result,blockers,live_source_calls,failures\n"<<segment<<','<<other_segment<<','<<(result1==0)+(result2==0)<<','<<zero<<','<<data.scan.blockers<<','<<live<<','<<failures<<'\n';
+  hold.cpu_stop[operation[1]>>32]=1;hold.cpu_stop[operation[2]>>32]=1;
+  if(compiled)active_hold.write(&hold,sizeof(hold));
+  else{__sync_lock_test_and_set(&native_reference_hold.cpu_stop[operation[1]>>32],1);__sync_lock_test_and_set(&native_reference_hold.cpu_stop[operation[2]>>32],1);}
+  worker.join();other_worker.join();if(failures)std::exit(19);std::exit(12);
+#else
+  expect(result1,-ESTALE,"second slot ticket cannot finish first source call");
+  expect(result2,-ESTALE,"first slot ticket cannot finish second source call");ticket_refusals+=2;
+  failures+=segment==other_segment || returned.load() || other_returned.load() ||
+   memcmp(&before1,&data.slots[1],sizeof(before1)) || memcmp(&before2,&data.slots[2],sizeof(before2));
+#endif
+#endif
 #else
   if(!hold.entered || returned)std::exit(10);
 #endif
@@ -905,6 +936,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_CLAIMS
  std::ofstream("/output/claim-verdict.csv")<<"pairs,winners,busy,accepted,completed,source_calls,failures\n"<<claim_pairs<<','<<claim_winners<<','<<claim_busy<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_TICKETS
+ std::ofstream("/output/slot-verdict.csv")<<"pairs,refusals,accepted,completed,source_calls,failures\n"<<ticket_pairs<<','<<ticket_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);
 #ifdef RT_REFERENCE_HANDOVER
