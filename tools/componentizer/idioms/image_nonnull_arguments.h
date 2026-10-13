@@ -73,6 +73,58 @@ inline bool checkedNonnullArgument(const llvm::Argument &argument) {
   return false;
 }
 
+// A mandatory bounded read can require an incoming memory object without
+// asserting a source non-null fact. The global call contract checks the actual
+// pointer and its existing extent; do not seed all-caller inference or LLVM's
+// null-undefined optimizations with this requirement. NULL-sensitive interfaces
+// retain their source branches and their nullable ABI.
+inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
+  using namespace llvm;
+  if(!bytes || !argument.getType()->isPointerTy() ||
+      argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||
+      argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+      argument.hasPreallocatedAttr())return false;
+  SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(isa<PtrToIntInst>(user))return false;
+      if(auto *comparison=dyn_cast<ICmpInst>(user))
+        if(isa<ConstantPointerNull>(comparison->getOperand(0)) ||
+            isa<ConstantPointerNull>(comparison->getOperand(1)))return false;
+      if(isa<GetElementPtrInst>(user) || isa<BitCastInst>(user) ||
+          isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user))
+        if(user->getType()->isPointerTy())pending.push_back(user);
+    }
+  }
+  Function &function=*argument.getParent();DominatorTree dominance(function);
+  SmallVector<ReturnInst *,8> returns;
+  for(BasicBlock &block:function)
+    if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+      if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
+  if(returns.empty())return false;
+  const DataLayout &layout=function.getParent()->getDataLayout();
+  for(Instruction &instruction:instructions(function)) {
+    Value *pointer=nullptr;Type *access=nullptr;
+    if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+      pointer=load->getPointerOperand();access=load->getType();
+    } else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction)) {
+      pointer=atomic->getPointerOperand();access=atomic->getValOperand()->getType();
+    } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+      pointer=atomic->getPointerOperand();access=atomic->getCompareOperand()->getType();
+    }
+    if(!pointer || pointer->getType()->getPointerAddressSpace() || !access->isSized())continue;
+    int64_t offset=0;
+    if(GetPointerBaseWithConstantOffset(pointer,offset,layout)!=&argument || offset<0)continue;
+    auto width=layout.getTypeStoreSize(access);
+    if(width.isScalable() || !width.getFixedValue() || uint64_t(offset)>=bytes ||
+        width.getFixedValue()>bytes-uint64_t(offset))continue;
+    if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;
+  }
+  return false;
+}
+
 namespace image_nonnull_detail {
 inline bool closedCalls(llvm::Value &value, llvm::Function &function,
     llvm::SmallPtrSetImpl<llvm::Value *> &seen,

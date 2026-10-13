@@ -4,6 +4,7 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Required memory objects](REQUIRED-MEMORY-20261013.md) | Pending WK; 280 checked arguments change in 268 of the 359 `mem_or_null` failures | 2,048 separate-native pairs, zero differences; nullable/short callers reject |
 | [Checked buffer forwarding](FORWARDED-BUFFERS-20261013.md) | Pending WK; split copy-helper prototype repaired, instructions unchanged | 2,048 separate-native pairs, zero differences |
 | [Identity-only table ABI](IDENTITY-TABLE-ABI-20261013.md) | Pending WK; xattr linked codegen clears | 2,048 separate-native pairs, zero differences |
 | [Checked container arguments](CONTAINER-ARGUMENTS-20261012.md) | Pending WK; three rejected rotates retain six contracts | 2,048 separate-native pairs, zero differences |
@@ -18,4 +19,4 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 | [Inlined scalar output register ABI](REGISTER-OUTPUT-ABI-20261012.md) | Pending next containing WK run; four measured helpers gain eight-byte output prototypes, unchanged executable bytes | 8,192 pairs, zero differences; NULL/scalar callers reject |
 | Largest memory-null type cluster | No new rule; sampled source/L1 layouts differ | Source diagnostics only |
 
-Priority: BusyBox type failures above the declared native set. Container checks are in WK's queued merged image; xattr's retained callback ABI is repaired. Checked buffer forwarding is pushed for the logic above native copies; original gains remain pending. Saved syscall/exec small-return failures require P/SC's native get-user register interfaces; U owns nullability and per-CPU. No new KOperations.
+Priority: the largest whole-image type causes, beginning with `mem_or_null`. Required memory contracts extend U's shared nullability code at the coordinator's direction; original gains await WK. Container, xattr and buffer rules also await a containing run. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.

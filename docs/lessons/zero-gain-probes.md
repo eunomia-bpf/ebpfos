@@ -2,6 +2,16 @@
 
 A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
 
+V's [October 13 required-memory control/CSV](../../experiments/v-verifier/REQUIRED-MEMORY-20261013.md)
+initially matched 2,048 pairs through an older fault-safe byte-reader ABI, with
+no new contract. Retaining a mixed record view exercises the actual requirement:
+the baseline rejects `mem_or_null`, while the candidate matches 2,048 pairs and
+refuses nullable/short callers. Check the emitted argument contract before
+crediting a differential. The writer fixture's `union_writer` assertion also
+fails on the baseline; paired declaration tags and executable sections match,
+so that assertion is not a candidate regression. Raw is retained compressed in
+`results/v-required-memory-20261013/raw.tar.gz`.
+
 U's [source upper-bound check/CSV](../../experiments/u-imports/source-loop-bounds-20261011.md)
 exposes LLVM-proved maxima in two core originals while retaining their source
 conditions. Four paired KVM loads gain zero admissions: bounding the BTF

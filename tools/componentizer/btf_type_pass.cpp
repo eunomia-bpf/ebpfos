@@ -2069,7 +2069,17 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             variable->getAnnotations().empty();
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
-        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord && !requiredReader) {retained.push_back(node);continue;}
+        // This is a checked requirement of the existing bounded-memory ABI,
+        // not all-caller inference. Preserve native/untrusted identity and
+        // every original qualifier; only otherwise nullable memory changes.
+        bool requiredMemory=!unobserved && !readonlyMemory && !nativeRecord &&
+            variable->getType()==source && variable->getAnnotations().empty() &&
+            sourcePointer && sourcePointer->getTag()==dwarf::DW_TAG_pointer_type &&
+            sourcePointer->getSizeInBits()==module.getDataLayout().getPointerSizeInBits(0) &&
+            extent && extent->getSizeInBits() && !(extent->getSizeInBits()%8) &&
+            (!isa<DICompositeType>(extent) || !cast<DICompositeType>(extent)->isForwardDecl()) &&
+            ebpfos::requiresIncomingMemoryObject(*function.getArg(index-1),extent->getSizeInBits()/8);
+        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord && !requiredReader && !requiredMemory) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -2108,7 +2118,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           // Preparation may retain a writer profile after optimization removed
           // its stores. An erased, unused/read-only pointee has no writable
           // extent: use its actual access profile, preserving source.value-abi.
-          MDString::get(context,requiredReader || (!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
+          MDString::get(context,requiredReader || requiredMemory || (!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
               (!nativeRecord && nonnull))) ?
               "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),

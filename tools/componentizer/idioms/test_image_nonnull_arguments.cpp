@@ -39,6 +39,42 @@ static void test(StringRef name, StringRef source, std::set<std::string> expecte
   ++cases;
 }
 int main() {
+  auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected) {
+    LLVMContext context;SMDiagnostic diagnostic;
+    auto module=parseAssemblyString("define i64 @entry(ptr %p,i1 %c) null_pointer_is_valid {\n"+
+        body.str()+"\n}\n",diagnostic,context);
+    if(!module || verifyModule(*module,&errs()))std::exit(11);
+    module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    auto *function=module->getFunction("entry");std::string before;raw_string_ostream stream(before);
+    module->print(stream,nullptr);stream.flush();
+    bool actual=ebpfos::requiresIncomingMemoryObject(*function->getArg(0),bytes);
+    std::string after;raw_string_ostream replay(after);module->print(replay,nullptr);replay.flush();
+    if(actual!=expected || before!=after || function->getArg(0)->hasNonNullAttr()) {
+      errs()<<"required memory mismatch "<<name<<" actual="<<actual<<'\n';std::exit(12);
+    }
+    ++cases;
+  };
+  required("mandatory read","%v=load i64,ptr %p\nret i64 %v",8,true);
+  required("writer proof stays separate","store i64 7,ptr %p\nret i64 7",8,false);
+  required("mandatory atomic","%v=atomicrmw add ptr %p,i64 1 seq_cst\nret i64 %v",8,true);
+  required("within object","%q=getelementptr i8,ptr %p,i64 8\n%v=load i64,ptr %q\nret i64 %v",16,true);
+  required("outside object","%q=getelementptr i8,ptr %p,i64 8\n%v=load i64,ptr %q\nret i64 %v",8,false);
+  required("short object","%v=load i64,ptr %p\nret i64 %v",4,false);
+  required("unknown object","%v=load i64,ptr %p\nret i64 %v",0,false);
+  required("optional access",R"(
+    br i1 %c,label %read,label %done
+  read: %v=load i64,ptr %p
+    ret i64 %v
+  done: ret i64 0)",8,false);
+  required("nullable source",R"(
+    %null=icmp eq ptr %p,null
+    br i1 %null,label %done,label %read
+  read: %v=load i64,ptr %p
+    ret i64 %v
+  done: ret i64 0)",8,false);
+  required("late NULL observation","%v=load i64,ptr %p\n%n=icmp eq ptr %p,null\n%x=zext i1 %n to i64\nret i64 %x",8,false);
+  required("numeric address observation","%v=load i64,ptr %p\n%x=ptrtoint ptr %p to i64\nret i64 %x",8,false);
+  required("unbounded index","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,false);
   auto cyclic = [&](StringRef name, StringRef seed, StringRef alternative,
                     bool checked, bool accepted) {
     std::string text = R"(
