@@ -1,0 +1,4 @@
+scope,metric,value,unit,raw_source
+pending verification context,kernel_build,/var/tmp/sc-native-set-20261012/image,path,identity.json.gz
+pending verification context,image_sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e,image,identity.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
