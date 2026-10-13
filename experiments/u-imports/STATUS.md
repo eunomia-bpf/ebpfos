@@ -1,5 +1,15 @@
 # U — generic effect compiler rules
 
+[Two-core loop check/CSV](core-loop-progress-20261013.md): original
+_find_next_bit admits at430 processed and its actual find_next_clump8 caller
+at433;2048 complete pairs (4096 source calls) match separate native Linux.
+The generic read-only periodic-state proof covers the full64-bit period;
+no source cap, new KOperation or annotation. pcpu_next_md_free_region still
+rejects nullable md_blocks arithmetic at60; its real pcpu_chunk_refresh_hint
+caller rejects the outer restart loop at53. These two remain U's only
+priority; allocator publication and progress facts are the next obligations.
+Annotations+0/total1; WK/BusyBox closure credit pending.
+
 [Callback scope repair/CSV](callback-debug-20261013.md): all28 WK missing-call-
 location failures reproduce before and generate objects after. Three original
 bodies gain named KVM checks; one full object loads, two stop at later callees.

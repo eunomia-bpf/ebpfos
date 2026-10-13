@@ -4,6 +4,7 @@
 #include "returning_step_debug.h"
 #include "buffer_size_contracts.h"
 #include "scalar_packet_layout.h"
+#include "periodic_read_loops.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -315,7 +316,10 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
         std::optional<uint64_t> bound;
         if (count && count->getAPInt().getActiveBits() <= 64)
           bound = count->getAPInt().getZExtValue();
-        else bound = chunkedCountdown(*loop);
+        else {
+          bound = chunkedCountdown(*loop);
+          if (!bound) bound = periodicReadLoopBound(*loop);
+        }
         if (!bound) { proved = false; break; }
         // Even a short finite loop can multiply verifier paths when it makes
         // several choices per traversal. This is an outlining selection

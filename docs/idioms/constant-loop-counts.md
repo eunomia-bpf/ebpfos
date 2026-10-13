@@ -38,6 +38,34 @@ underflows: each continuing traversal subtracts C, and the last subtracts
 the remaining x. For a w-bit x, at most `ceil((2^w-1)/C)` traversals suffice.
 An entered zero terminates in its first traversal too.
 
+`periodic_read_loops.h` supplies another source maximum. It requires the
+original loop's `mustprogress` contract, a read-only nonsynchronizing function,
+one integer header PHI of at most64 bits, one latch and outside predecessor,
+and an odd constant modular increment of that PHI. Nested loops, volatile or
+atomic reads, writes, all non-debug calls (including machine-state intrinsics),
+explicit undefined/poison operands and unsupported operations refuse.
+The accepted loop contains only deterministic value computations, ordinary
+integer reads and branches. This adds no pointer, extent or field fact.
+
+For a w-bit state, addition by an odd integer has period2^w. The loop writes
+no memory and has no external observation or synchronization. On a defined
+sequential source execution, its ordinary initialized reads see unchanged
+memory; racing or invalid accesses are not justified by this argument.
+After a full period the same state, invariant inputs, addresses, reads and
+branches would repeat forever. That contradicts the source's progress
+contract. Therefore every defined traversal exits before that repeated
+header, and2^w-1 maximum backedges suffice. The original wrapping comparison
+and early result remain intact; a small diagnostic input bound is not used.
+This is our finite-state inference from LLVM's
+[progress semantics](https://www.llvm.org/docs/LangRef.html#llvm-loop-mustprogress-metadata),
+not a new LLVM or verifier guarantee. Ordinary memory, caller and lifetime
+obligations still apply at every generated call.
+
+The [two-core and real-caller check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)
+records full2^64 coverage through three synchronous helper levels for the
+original bitmap. Its caller admits too; the allocator still rejects nullable
+metadata, and its caller retains an unproved outer restart loop.
+
 The rule reuses the returning-step cut and runs it through synchronous stock
 `bpf_loop` callbacks. For a loop with maximum B backedges per entry, its
 containing loop permits at most B+1 entries of each child. In preorder, multiply

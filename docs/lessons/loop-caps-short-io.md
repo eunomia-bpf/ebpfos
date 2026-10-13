@@ -4,6 +4,20 @@ A compiler-imposed loop or byte cap can produce an admitted program that returns
 
 ## What happened
 
+The October13 [two-core bitmap check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)
+uses source progress together with a complete modular-state proof, rather
+than a chosen scan size. An odd w-bit counter repeats after2^w states;
+ordinary unchanged reads and no observable loop operations make that repeat
+an infinite suffix, excluded by the actual source progress contract. The
+compiler refuses volatile/atomic reads, writes, non-debug calls and absent
+progress. Full16-bit host periods and2,048 separate-native pairs support the
+implemented shape; invalid/racing memory and arbitrary retry loops gain no
+bound. The original bitmap and clump caller admit; allocator metadata and
+outer restart remain open. The rule and exact limitations live in
+[constant loop counts](../idioms/constant-loop-counts.md); this is not a
+general numeric guarantee from `mustprogress` alone.
+
+
 The October 13 [counted-byte-search prototype](../../experiments/proto/memchr-verified-steps/analysis.md)
 repeats the distinction in a diagnostic controller rather than a source
 lowering. Its first single-call driver stops 24 long requests after 4,096
