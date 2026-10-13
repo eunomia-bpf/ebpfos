@@ -195,3 +195,25 @@ and `-02/`. A memory extent is not the complete input contract: retain the
 operation's existing mode fields and state the fixture's initial mode.
 No source field is reset during compiled execution, no state encoding is
 refined, and no new all-caller product assumption follows from these fixtures.
+
+## Scalar input facts retained inside the body, 2026-10-13
+
+The [physical-range lookup prototype](../../experiments/proto/acpi-map-verified-steps/analysis.md)
+initially supplies UINT_MAX as an unsigned i32 size. All 468 native calls and
+936 compiled comparisons match, but canonical `acpi_map_vaddr_lookup` uses
+`zext nneg i32`: a negative signed i32 bit pattern violates this retained LLVM
+input fact and makes the conversion poison, as specified by [LLVM 18](https://releases.llvm.org/18.1.8/docs/LangRef.html#zext-to-instruction). The 117 such original inputs
+and their 234 compiled comparisons remain diagnostic only, explicitly marked
+in the initial CSV. No mismatch or verifier rejection reveals that bad domain.
+
+Replace only UINT_MAX with INT_MAX in the fixture, retaining the instruction
+flag and generic loop cut. Fresh separate native/JIT KVM guests match all
+936 valid-domain comparisons, including unsigned i64 end wrap near the
+physical-address maximum. Native and BPF executable/relocation sections stay
+identical across attempts. Review source instruction flags as well as argument
+types before crediting a synthetic entry: an unsigned C type alone does not
+justify broadening a whole-program-optimized IR body's domain. Actual callers
+must preserve that source fact; private record admission does not establish it.
+Both attempts remain compressed under `results/proto-acpi-map-20261013-01/`
+and `results/proto-acpi-map-20261013-02/`; the prototype analysis and extracts
+retain their distinct scope. No product/compiler/verifier rule changes.

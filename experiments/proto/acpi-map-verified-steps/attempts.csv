@@ -1,0 +1,5 @@
+attempt,stage,native_rc,compiled_rc,outside_size_domain,raw
+name parser source inspection,known stack-address local; no repeated compilation or guest,unrun,unrun,0,results/proto-acpi-name-length-20261013-preflight
+range source preflight,one recursive canonical extraction,unrun,unrun,0,results/proto-acpi-map-20261013-preflight
+01,both guests match; 117 original inputs violate retained nneg size assumption; diagnostic only for those rows,0,0,117,results/proto-acpi-map-20261013-01
+02,replace UINT_MAX by INT_MAX only in fixture; both fresh guests pass; source and split unchanged,0,0,0,results/proto-acpi-map-20261013-02

@@ -1,0 +1,36 @@
+value,instruction
+%capture.v0,"getelementptr i64, ptr %0, i64 1"
+%capture.v1,"load i64, ptr %capture.v0, align 8"
+%capture.v2,"getelementptr i64, ptr %0, i64 2"
+%capture.v3,"load i64, ptr %capture.v2, align 8"
+%capture.v4,trunc i64 %capture.v3 to i32
+%acpi_map_vaddr_lookup.bb.0.v0,zext nneg i32 %capture.v4 to i64
+%acpi_map_vaddr_lookup.bb.0.v1,"add i64 %acpi_map_vaddr_lookup.bb.0.v0, %capture.v1"
+%acpi_map_vaddr_lookup.bb.0.v2,"call i64 @probe_read(i64 4294967312, i64 8, i64 1, i64 1)"
+%acpi_map_vaddr_lookup.bb.0.v3,inttoptr i64 %acpi_map_vaddr_lookup.bb.0.v2 to ptr
+%acpi_map_vaddr_lookup.bb.0.v4,"icmp eq ptr %acpi_map_vaddr_lookup.bb.0.v3, inttoptr (i64 4294967312 to ptr)"
+%acpi_map_vaddr_lookup.bb.1.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.3.v2, %acpi_map_vaddr_lookup.bb.3 ], [ %acpi_map_vaddr_lookup.bb.0.v3, %acpi_map_vaddr_lookup.bb.0 ]"
+%acpi_map_vaddr_lookup.bb.1.v1,"getelementptr inbounds %struct.acpi_ioremap, ptr %acpi_map_vaddr_lookup.bb.1.v0, i64 0, i32 2"
+%acpi_map_vaddr_lookup.bb.1.v2,ptrtoint ptr %acpi_map_vaddr_lookup.bb.1.v1 to i64
+%acpi_map_vaddr_lookup.bb.1.v3,"call i64 @probe_read(i64 %acpi_map_vaddr_lookup.bb.1.v2, i64 8, i64 0, i64 0)"
+%acpi_map_vaddr_lookup.bb.1.v4,"icmp ugt i64 %acpi_map_vaddr_lookup.bb.1.v3, %capture.v1"
+%acpi_map_vaddr_lookup.bb.2.v0,"getelementptr inbounds %struct.acpi_ioremap, ptr %acpi_map_vaddr_lookup.bb.1.v0, i64 0, i32 3"
+%acpi_map_vaddr_lookup.bb.2.v1,ptrtoint ptr %acpi_map_vaddr_lookup.bb.2.v0 to i64
+%acpi_map_vaddr_lookup.bb.2.v2,"call i64 @probe_read(i64 %acpi_map_vaddr_lookup.bb.2.v1, i64 8, i64 0, i64 0)"
+%acpi_map_vaddr_lookup.bb.2.v3,"add i64 %acpi_map_vaddr_lookup.bb.2.v2, %acpi_map_vaddr_lookup.bb.1.v3"
+%acpi_map_vaddr_lookup.bb.2.v4,"icmp ugt i64 %acpi_map_vaddr_lookup.bb.0.v1, %acpi_map_vaddr_lookup.bb.2.v3"
+%acpi_map_vaddr_lookup.bb.3.v0,ptrtoint ptr %acpi_map_vaddr_lookup.bb.1.v0 to i64
+%acpi_map_vaddr_lookup.bb.3.v1,"call i64 @probe_read(i64 %acpi_map_vaddr_lookup.bb.3.v0, i64 8, i64 1, i64 1)"
+%acpi_map_vaddr_lookup.bb.3.v2,inttoptr i64 %acpi_map_vaddr_lookup.bb.3.v1 to ptr
+%acpi_map_vaddr_lookup.bb.3.v3,"icmp eq ptr %acpi_map_vaddr_lookup.bb.3.v2, inttoptr (i64 4294967312 to ptr)"
+%acpi_map_vaddr_lookup.bb.4.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.1.v0, %acpi_map_vaddr_lookup.bb.2 ]"
+%acpi_map_vaddr_lookup.bb.4.v1,"phi i64 [ %acpi_map_vaddr_lookup.bb.1.v3, %acpi_map_vaddr_lookup.bb.2 ]"
+%acpi_map_vaddr_lookup.bb.4.v2,"icmp eq ptr %acpi_map_vaddr_lookup.bb.4.v0, null"
+%acpi_map_vaddr_lookup.bb.5.v0,"getelementptr inbounds %struct.acpi_ioremap, ptr %acpi_map_vaddr_lookup.bb.4.v0, i64 0, i32 1"
+%acpi_map_vaddr_lookup.bb.5.v1,ptrtoint ptr %acpi_map_vaddr_lookup.bb.5.v0 to i64
+%acpi_map_vaddr_lookup.bb.5.v2,"call i64 @probe_read(i64 %acpi_map_vaddr_lookup.bb.5.v1, i64 8, i64 1, i64 0)"
+%acpi_map_vaddr_lookup.bb.5.v3,inttoptr i64 %acpi_map_vaddr_lookup.bb.5.v2 to ptr
+%acpi_map_vaddr_lookup.bb.5.v4,"sub i64 %capture.v1, %acpi_map_vaddr_lookup.bb.4.v1"
+%acpi_map_vaddr_lookup.bb.5.v5,"getelementptr i8, ptr %acpi_map_vaddr_lookup.bb.5.v3, i64 %acpi_map_vaddr_lookup.bb.5.v4"
+%acpi_map_vaddr_lookup.bb.6.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.5.v5, %acpi_map_vaddr_lookup.bb.5 ], [ null, %acpi_map_vaddr_lookup.bb.4 ], [ null, %acpi_map_vaddr_lookup.bb.0 ], [ null, %acpi_map_vaddr_lookup.bb.3 ]"
+%acpi_map_vaddr_lookup.bb.6.v1,ptrtoint ptr %acpi_map_vaddr_lookup.bb.6.v0 to i64

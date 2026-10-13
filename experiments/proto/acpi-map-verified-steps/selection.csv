@@ -1,0 +1,3 @@
+function,decision,raw
+acpi_ns_get_internal_name_length,source inspection only; same stack-address local as earlier acpi_ps_get_arg; no compile or guest repeated,results/proto-acpi-name-length-20261013-preflight
+acpi_map_vaddr_lookup,unmeasured 838-path list/range lookup; measured here,results/proto-acpi-map-20261013-02

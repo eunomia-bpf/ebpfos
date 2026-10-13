@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,pending,errors,raw
+0,-22,infinite loop detected at insn 43,0,0,48,0,0,67,1000000,6,6,0,0,0,0,0,0,results/proto-acpi-map-20261013-02
+1,0,,218,1129,160,14,1,285,1000000,22,22,1,0,468,25798,9373,0,results/proto-acpi-map-20261013-02
+16,0,,281,1414,160,14,1,354,1000000,30,30,1,1,468,25798,461,0,results/proto-acpi-map-20261013-02

@@ -1177,3 +1177,20 @@ and resumption without replaying index/node/slot effects. No state refinement,
 cap, new KOperation, product edit, full run or admission gain; live authority,
 lifetime, locking and compiled re-entry remain open. Next distinct candidates:
 `xas_next_entry` and `acpi_map_vaddr_lookup`, subject to WK ranking and READMEs.
+
+PX2's [physical-range mapping lookup prototype](../experiments/proto/acpi-map-verified-steps/README.md)
+uses canonical `acpi_map_vaddr_lookup`, an unmeasured 838-path loop blocker
+in completed WK `084455Z`. The unchanged single-edge cut saves the next
+already-read list node and wrapping request end; admission takes 285/354
+processed instructions with a 160-byte record. All 936 corrected separate
+native/JIT comparisons preserve 51,596 ordered reads, exact displaced pointers
+and input bytes, zero errors; 468 originals match the model. Native-derived
+9,373 backedges match single-step pending returns. Initial UINT_MAX fixtures
+violate retained `zext nneg i32`; matching out-of-domain rows remain diagnostic.
+Fresh INT_MAX fixtures pass with unchanged executable source sections. The
+source-only parser selection hits already measured stack-address bookkeeping
+and is not recompiled. README gives U the exact cut, source facts, cells and
+resumption. No state refinement, cap, new KOperation, product edit, full run
+or admission gain; live authority, mutex/RCU lifetime and compiled re-entry
+remain open. Next unmeasured parsing candidate: `glob_match_str`, subject to
+its real helper closure and WK re-ranking.

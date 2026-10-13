@@ -1,0 +1,15 @@
+object,section,bytes,same,sha256,before,after
+0.o,.text,1448,1,336b98e6e8f3bec12a5842e2016fe894cbbbfa5d52c694e8f9ad206b6d9f5bc6,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+0.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+0.o,.rel.text,224,1,57909d26ee19ad026855e19f6d55fd460b65af3dbf9af751e83f3d1c9b793d28,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+0.o,.reltc,32,1,ece7905e808675bd876bd5c7da2402af6e7061a977dcf066819186818bc25fb1,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+1.o,.text,1720,1,2181eba04ebae7b10af01ea2dbffb92306230e0fec35d00d7bbf876e66d3e01c,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+1.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+1.o,.rel.text,224,1,6535aab80c27a30e31646610b0ee20c7c493913e612d53c103de77c2e3683e8a,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+1.o,.reltc,32,1,b13c2d3beeefab4f1a42e9091e0d6c500732221920ec3904300b10d7213dde87,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+16.o,.text,2224,1,0656a2ddf2b4b62ce72b1b03c3c3b20d688e734cac5db656c3b4e5292693b01f,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+16.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+16.o,.rel.text,480,1,c8424aba5aaa1893205a4a2341029df09aee1fadc19474870cb133e8c624657a,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+16.o,.reltc,32,1,1d5540713689ad4806d300215051156e2cbfa6676cfd9dac0bc32d8d82211c37,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+native.o,.text,309,1,bf20a0fb0c228fc786d5ed1475372956ca1915ef2596809364d90e05ab806ed8,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02
+native.o,.rela.text,192,1,bf0198a14cdd678a22877f5b00d10b735f6aa6e625aa4b93b8ea094c5c3190e0,results/proto-acpi-map-20261013-01,results/proto-acpi-map-20261013-02

@@ -1,0 +1,15 @@
+cell,storage_bits,kind,source_value,source_statement,first_written_value,referenced_cell
+6,64,cross-block value,%capture.v1,"load i64, ptr %capture.v0, align 8",%capture.v1,
+7,64,cross-block value,%capture.v4,trunc i64 %capture.v3 to i32,%capture.v4,
+8,64,cross-block value,%acpi_map_vaddr_lookup.bb.0.v1,"add i64 %acpi_map_vaddr_lookup.bb.0.v0, %capture.v1",%acpi_map_vaddr_lookup.bb.0.v1,
+9,64,cross-block value,%acpi_map_vaddr_lookup.bb.0.v3,inttoptr i64 %acpi_map_vaddr_lookup.bb.0.v2 to ptr,%acpi_map_vaddr_lookup.bb.0.v3,
+10,64,cross-block value,%acpi_map_vaddr_lookup.bb.1.v3,"call i64 @probe_read(i64 %acpi_map_vaddr_lookup.bb.1.v2, i64 8, i64 0, i64 0)",%acpi_map_vaddr_lookup.bb.1.v3,
+11,64,cross-block value,%acpi_map_vaddr_lookup.bb.3.v2,inttoptr i64 %acpi_map_vaddr_lookup.bb.3.v1 to ptr,%acpi_map_vaddr_lookup.bb.3.v2,
+12,64,cross-block value,%acpi_map_vaddr_lookup.bb.5.v5,"getelementptr i8, ptr %acpi_map_vaddr_lookup.bb.5.v3, i64 %acpi_map_vaddr_lookup.bb.5.v4",%acpi_map_vaddr_lookup.bb.5.v5,
+13,64,PHI,%acpi_map_vaddr_lookup.bb.1.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.3.v2, %acpi_map_vaddr_lookup.bb.3 ], [ %acpi_map_vaddr_lookup.bb.0.v3, %acpi_map_vaddr_lookup.bb.0 ]",%9,
+14,64,PHI,%acpi_map_vaddr_lookup.bb.4.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.1.v0, %acpi_map_vaddr_lookup.bb.2 ]",%24,
+15,64,PHI,%acpi_map_vaddr_lookup.bb.4.v1,"phi i64 [ %acpi_map_vaddr_lookup.bb.1.v3, %acpi_map_vaddr_lookup.bb.2 ]",%23,
+16,64,PHI,%acpi_map_vaddr_lookup.bb.6.v0,"phi ptr [ %acpi_map_vaddr_lookup.bb.5.v5, %acpi_map_vaddr_lookup.bb.5 ], [ null, %acpi_map_vaddr_lookup.bb.4 ], [ null, %acpi_map_vaddr_lookup.bb.0 ], [ null, %acpi_map_vaddr_lookup.bb.3 ]",0,
+17,64,generated PHI reload,%12,"load i64, ptr %state.slot23, align 8",%12,13
+18,64,generated PHI reload,%35,"load i64, ptr %state.slot25, align 8",%35,15
+19,64,generated PHI reload,%36,"load i64, ptr %state.slot24, align 8",%36,14
