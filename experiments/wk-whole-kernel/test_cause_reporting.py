@@ -101,6 +101,29 @@ class LinkedCompilerCauses(unittest.TestCase):
             [('types: unmaterialized native function address',2,'SC')])
         self.assertEqual(len(clusters[0]['diagnostic_breakdown']),2)
 
+    def test_linked_debug_locations_keep_the_actual_failure_and_named_diagnostics(self):
+        rows=[]
+        for symbol,idioms in [('strlen',[]),('release_reference_state',['loop'])]:
+            text=('bounded_loop_callback source_function callbacks=15\n'
+                  'inlinable function call in a function with debug info must have a !dbg location\n'
+                  f'  call void @{symbol}(ptr %value)\n'
+                  'LLVM ERROR: Broken module found, compilation aborted!')
+            row=self.row('refine',text)
+            row['idiom_candidates']=idioms
+            rows.append(row)
+            self.assertEqual(cause(row),'refine: missing direct-call debug location')
+            self.assertEqual(row['verifier_message'],text)
+            self.assertEqual(owner(cause(row),[]),'U')
+            self.assertEqual(row['own_body_verdict'],'not_checked')
+            self.assertEqual(compiler_cause(dict(compiler_stage='refine'),
+                'LLVM ERROR: unimplemented opcode\n'+text)[0],'refine: unimplemented opcode')
+        clusters=failure_clusters(rows)
+        self.assertEqual([(r['cause'],r['functions']) for r in clusters],
+            [('refine: missing direct-call debug location',2)])
+        self.assertEqual(len(clusters[0]['diagnostic_breakdown']),2)
+        self.assertEqual(len(clusters[0]['idiom_breakdown']),2)
+        self.assertEqual(owner('codegen: missing direct-call debug location',[]),'WK')
+
     def test_dependencies_process_stops_and_named_verdicts_keep_priority(self):
         text='error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required'
         row=self.row('assembly-requirements',text,dependency_status='dependency not compiled')

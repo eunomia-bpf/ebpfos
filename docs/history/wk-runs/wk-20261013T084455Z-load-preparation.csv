@@ -1,0 +1,18 @@
+scope,metric,value,unit,raw_source
+inventory,prepared functions,21628,functions,compilation-only.jsonl.gz
+inventory,original denominator,20965,functions,compiler-checkpoint.json.gz
+compilation,compiled originals,18430,functions,compilation-only.jsonl.gz
+compilation,compiled auxiliaries,534,functions,compilation-only.jsonl.gz
+preparation,load candidates,17250,objects,verdict-cache-inputs.json.gz
+preparation,original candidates,16792,objects,verdict-cache-inputs.json.gz
+preparation,auxiliary candidates,458,objects,verdict-cache-inputs.json.gz
+preparation,dependency not compiled,1685,functions,load-dependency-refusals.json.gz
+preparation,dependency not compiled originals,1609,functions,load-dependency-refusals.json.gz
+preparation,linked failures,29,functions,load-preparation-readback/readback.json.gz
+preparation,missing direct-call debug location,28,functions,link/*/refine.gz
+preparation,unsupported stack arguments,1,functions,link/10252/codegen.gz
+load cache,reused before KVM,0,loads,load-preparation-readback/controller-log.txt.gz
+load cache,fresh KVM candidates,17250,loads,verdict-cache-inputs.json.gz
+guest,CPUs,4,CPUs,verdict-cache-inputs.json.gz
+guest,memory,4096,MiB,verdict-cache-inputs.json.gz
+scope,full admission and closure complete,False,boolean,no summary.json.gz

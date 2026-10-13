@@ -26,6 +26,15 @@ stripping is credited as compilation. Forty-nine host reporting controls
 normalize the crash separately from semantic LLVM errors; the active batch's
 compiler, instructions and verifier remain unchanged.
 
+The [completed October 13 load preparation/CSVs](../history/wk-runs/wk-20261013T084455Z-load-preparation.md)
+exposes 28 linked `refine` aborts after successful own-body compilation. LLVM
+reports that an inlinable call in a function with debug info lacks a `!dbg`
+location; the logs also identify bounded-loop callback refinement. This is
+phase-based U triage, not an isolated causal commit or established bad metadata
+producer. Retain the full diagnostics and label these unchecked preparation
+failures separately from verifier rejection. Fifty-one host reporting controls
+pass; the active compiler and image stay fixed, with no debug stripping or retry.
+
 ## What happened
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).

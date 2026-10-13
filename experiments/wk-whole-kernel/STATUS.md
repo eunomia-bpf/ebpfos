@@ -34,6 +34,8 @@ Initial compile-cache population: 18366.9s before reporting/audit; load cache lo
 
 Callees/bindings ranked by compiled functions blocked (overlapping): `dr_node_release` 13387 (not compiled, SC); `fwnode_property_read_int_array` 13385 (not compiled, SC); `do_swap` 13382 (not compiled, SC); `fwnode_get_next_child_node` 13380 (not compiled, SC); `__next_mem_range` 13379 (not compiled, V).
 
+Active preparation complete: **17,250 KVM candidates** (16,792 originals/458 auxiliaries), 1,685 dependency-not-compiled stops, 29 linked failures: missing direct-call debug location 28 (U triage), argument ABI 1 (V). Cache 0 reused on the fixed new image; full admission/closure/BusyBox pending. [Preparation analysis/CSVs](../../docs/history/wk-runs/wk-20261013T084455Z-load-preparation.md).
+
 Closure requires every recorded eBPF dependency, including auxiliaries, to admit; open edges block it. [Analysis/CSV](../../docs/history/wk-runs/wk-20261013T025513Z.md); full cause/idiom/callee breakdown and named flags: `results/wk-history/wk-20261013T025513Z.tar.gz`. Compressed P9 inputs remain; unused raw retires after the analysis/CSV push.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --jobs 4 --batch-size 128 --watch --publish --load-jobs 6 --kernel-build /workspaces/repository/.build/p-native-source-prototypes-20261013/image --native-set /workspaces/repository/.build/p-native-source-prototypes-20261013/image/native-list/linux/ebpfos_native_set.def`.

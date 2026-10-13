@@ -193,6 +193,8 @@ def owner(cause, candidates):
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
     if 'LLVM crash during DWARF finalization' in cause: return 'WK'
+    if 'missing direct-call debug location' in cause:
+        return 'U' if category == 'refine' else 'WK'
     if 'unmaterialized native function address' in cause: return 'SC'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
@@ -240,6 +242,8 @@ def compiler_cause(row, text):
         diagnostic = next(line.strip() for line in text.splitlines()
                           if 'unmaterialized native function address' in line)
         return stage+': unmaterialized native function address', diagnostic
+    if 'inlinable function call in a function with debug info must have a !dbg location' in text:
+        return stage+': missing direct-call debug location', text.strip()
     if ('PLEASE submit a bug report' in text and
             ('llvm::DIE::getUnitDie()' in text or 'llvm::DwarfDebug::finalizeModuleInfo()' in text)):
         return stage+': LLVM crash during DWARF finalization', text.strip()
@@ -313,7 +317,10 @@ def refresh_preparation_failures(run, rows):
                 if category.startswith('linked_'):
                     failed = dict(compiled=False, compiler_stage=stage,
                                   compiler_message=diagnostic)
-                    row['preparation_cause'] = compiler_cause(failed, text)[0]
+                    normalized, detail = compiler_cause(failed, text)
+                    row['preparation_cause'] = normalized
+                    if normalized.endswith(': missing direct-call debug location'):
+                        row['verifier_message'] = detail
                 break
 
 

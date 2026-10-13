@@ -1,0 +1,847 @@
+id,function,original,stage,rc,cause,owner,causal_commit,raw_source,diagnostic
+1410,proc_pid_arch_status,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/1410/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ll backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %40 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %89 = call i32 @num_to_str(ptr noundef %84, i32 noundef %88, i64 noundef %69, i32 noundef 0) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/1410/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/1410/refine.bc
+ #0 0x00007ff08758f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ff08758d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ff08758fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ff086399330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ff0863f2b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ff08639927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ff08637c8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ff0874e70c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ff0874e6efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ff087744a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005f41ec403896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007ff087717261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005f41ec3fca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005f41ec409411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007ff08637e1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007ff08637e28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005f41ec3f6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+7278,t_show.7630,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/7278/refine.gz,"bounded_loop_callback t_show.7630 backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %17 = call i64 @strlen(ptr noundef %.reload1.i) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7278/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7278/refine.bc
+ #0 0x000071f4ff9ff3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000071f4ff9fd4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000071f4ff9ffb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000071f4fe809330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000071f4fe862b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000071f4fe80927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000071f4fe7ec8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000071f4ff9570c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071f4ff956efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000071f4ffbb4a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005dcdd35e8896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000071f4ffb87261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005dcdd35e1a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005dcdd35ee411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000071f4fe7ee1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000071f4fe7ee28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005dcdd35db705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+7389,trace_print_bputs_msg_only,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/7389/refine.gz,"bounded_loop_callback trace_seq_puts backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %13 = call i64 @strlen(ptr noundef %5) #7
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7389/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7389/refine.bc
+ #0 0x00007c4e3081b3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007c4e308194f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007c4e3081bb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007c4e2f625330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007c4e2f67eb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007c4e2f62527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007c4e2f6088ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007c4e307730c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007c4e30772efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007c4e309d0a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005ea62d19e896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007c4e309a3261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005ea62d197a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005ea62d1a4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007c4e2f60a1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007c4e2f60a28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005ea62d191705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+7391,trace_print_printk_msg_only,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/7391/refine.gz,"bounded_loop_callback trace_seq_puts backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %13 = call i64 @strlen(ptr noundef %5) #7
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7391/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7391/refine.bc
+ #0 0x00007ef9f0bb23bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ef9f0bb04f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ef9f0bb2b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ef9ef9bc330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ef9efa15b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ef9ef9bc27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ef9ef99f8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ef9f0b0a0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ef9f0b09efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ef9f0d67a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000060e798986896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007ef9f0d3a261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000060e79897fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000060e79898c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007ef9ef9a11ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007ef9ef9a128b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000060e798979705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+7439,trace_seq_puts,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/7439/refine.gz,"bounded_loop_callback trace_seq_puts backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %13 = call i64 @strlen(ptr noundef %5) #6
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7439/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/7439/refine.bc
+ #0 0x000074326bd533bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000074326bd514f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000074326bd53b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000074326ab5d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000074326abb6b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000074326ab5d27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000074326ab408ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000074326bcab0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000074326bcaaefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000074326bf08a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000061c3fbdae896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000074326bedb261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000061c3fbda7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000061c3fbdb4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000074326ab421ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000074326ab4228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000061c3fbda1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+8654,mark_ptr_or_null_regs,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/8654/refine.gz,"constant_loop_count mark_ptr_or_null_regs backedges=10
+finite_effect_loop mark_ptr_or_null_regs trips=11
+halving_loop_bound btf_find_struct_meta iterations<=64
+bounded_loop_callback release_reference_nomark backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @release_reference_state(ptr noundef %3, i32 noundef %.reload6.i) #11
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8654/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8654/refine.bc
+ #0 0x00007985f131d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007985f131b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007985f131db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007985f0127330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007985f0180b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007985f012727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007985f010a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007985f12750c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007985f1274efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007985f14d2a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005e4ab337e896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007985f14a5261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005e4ab3377a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005e4ab3384411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007985f010c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007985f010c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005e4ab3371705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+8659,release_reference_nomark,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/8659/refine.gz,"bounded_loop_callback release_reference_nomark backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @release_reference_state(ptr noundef %3, i32 noundef %.reload6.i) #7
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8659/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8659/refine.bc
+ #0 0x0000732d583ca3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000732d583c84f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000732d583cab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000732d571d4330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000732d5722db2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000732d571d427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000732d571b78ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000732d583220c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000732d58321efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000732d5857fa01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000587818473896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x0000732d58552261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000058781846ca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000587818479411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x0000732d571b91ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x0000732d571b928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000587818466705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+8685,release_reference,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/8685/refine.gz,"constant_loop_count release_reference backedges=10
+finite_effect_loop release_reference trips=11
+bounded_loop_callback release_reference_nomark backedges=4294967294 callbacks=4294967295 stack_bytes=56 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @release_reference_state(ptr noundef %3, i32 noundef %.reload6.i) #10
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8685/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8685/refine.bc
+ #0 0x00007821e61d03bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007821e61ce4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007821e61d0b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007821e4fda330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007821e5033b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007821e4fda27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007821e4fbd8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007821e61280c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007821e6127efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007821e6385a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005bf15dc1c896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007821e6358261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005bf15dc15a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005bf15dc22411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007821e4fbf1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007821e4fbf28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005bf15dc0f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+8717,release_lock_state,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/8717/refine.gz,"bounded_loop_callback release_lock_state backedges=4294967294 callbacks=4294967295 stack_bytes=88 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @release_reference_state(ptr noundef %3, i32 noundef %.reload9.i) #7
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8717/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/8717/refine.bc
+ #0 0x00007b2a0592d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b2a0592b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b2a0592db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b2a04737330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b2a04790b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b2a0473727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b2a0471a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b2a058850c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b2a05884efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007b2a05ae2a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000567d6ab48896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007b2a05ab5261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x0000567d6ab41a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000567d6ab4e411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007b2a0471c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007b2a0471c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000567d6ab3b705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+10252,ebpfos_kprog_component_filter,True,codegen,1,codegen: unsupported argument ABI,V (ABI triage),,link/10252/codegen.gz,"error: <unknown>:0:0: in function ebpfos_kop_cmp_mask_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_current_task_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_load32_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_tzcnt64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_compiler_barrier_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_bit64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_atomic32_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_atomic64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_xadd64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+"
+11501,need_update,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/11501/refine.gz,"bounded_loop_callback need_update backedges=288230376151711743 callbacks=288230376151711744 stack_bytes=48 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %27 = call ptr @memchr_inv(ptr noundef %26, i32 noundef 0, i64 noundef 10) #5
+inlinable function call in a function with debug info must have a !dbg location
+  %41 = call ptr @memchr_inv(ptr noundef %40, i32 noundef 0, i64 noundef 61) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11501/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11501/refine.bc
+ #0 0x000073b4548773bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000073b4548754f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000073b454877b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000073b453681330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000073b4536dab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000073b45368127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000073b4536648ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000073b4547cf0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000073b4547ceefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000073b454a2ca01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000059dd12fa5896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000073b4549ff261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000059dd12f9ea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000059dd12fab411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000073b4536661ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000073b45366628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000059dd12f98705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+11523,vmstat_show,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/11523/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback vmstat_show backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %23 = call i64 @strlen(ptr noundef %.reload4.i) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call void @seq_put_decimal_ull_width(ptr noundef %3, ptr noundef nonnull @.str.3.24830, i64 noundef %41, i32 noundef 0) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11523/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11523/refine.bc
+ #0 0x000074ce46de73bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000074ce46de54f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000074ce46de7b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000074ce45bf1330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000074ce45c4ab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000074ce45bf127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000074ce45bd48ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000074ce46d3f0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000074ce46d3eefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000074ce46f9ca01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000062ec44e59896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000074ce46f6f261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000062ec44e52a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000062ec44e5f411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000074ce45bd61ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000074ce45bd628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000062ec44e4c705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+11640,pcpu_alloc_area,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/11640/refine.gz,"bounded_loop_callback pcpu_next_md_free_region backedges=2149580798 callbacks=2149580799 stack_bytes=72 levels=2 independent_state=0
+bounded_loop_callback pcpu_block_update_hint_alloc backedges=576460752303423487 callbacks=576460752303423488 stack_bytes=88 levels=3 independent_state=0
+bounded_loop_callback __bitmap_set backedges=67108863 callbacks=67108864 stack_bytes=88 levels=2 independent_state=1
+bounded_loop_callback __bitmap_clear backedges=67108863 callbacks=67108864 stack_bytes=88 levels=2 independent_state=1
+bounded_loop_callback _find_last_bit backedges=288230376151711743 callbacks=288230376151711744 stack_bytes=48 levels=3 independent_state=1
+scalar_computation pcpu_alloc_area nodes=32
+scalar_computation pcpu_alloc_area nodes=32
+scalar_computation pcpu_alloc_area nodes=21
+scalar_computation pcpu_chunk_relocate nodes=21
+scalar_computation pcpu_block_update nodes=33
+scalar_computation pcpu_block_update nodes=32
+scalar_computation _find_next_bit nodes=22
+scalar_computation _find_next_bit nodes=27
+scalar_computation _find_next_zero_bit nodes=22
+scalar_computation _find_next_zero_bit nodes=27
+scalar_computation _find_last_bit.bounded.step nodes=21
+scalar_computation _find_last_bit.bounded.step nodes=17
+inlinable function call in a function with debug info must have a !dbg location
+  %49 = call i64 @_find_next_zero_bit(ptr noundef %46, i64 noundef 1024, i64 noundef %48) #12
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_refresh_hint(ptr %.val8.i, ptr %.val9.i, i32 noundef %19) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %100 = call i64 @_find_next_zero_bit(ptr noundef %98, i64 noundef 1024, i64 noundef %99) #12
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_refresh_hint(ptr %.val.i, ptr %.val7.i, i32 noundef %22) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_chunk_refresh_hint(ptr noundef %3, i1 noundef zeroext false) #13
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11640/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11640/refine.bc
+ #0 0x000077291c86c3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000077291c86a4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000077291c86cb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000077291b676330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000077291b6cfb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000077291b67627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000077291b6598ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000077291c7c40c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000077291c7c3efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000077291ca21a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005a58fe851896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000077291c9f4261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005a58fe84aa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005a58fe857411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000077291b65b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000077291b65b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005a58fe844705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+11645,pcpu_free_area,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/11645/refine.gz,"bounded_loop_callback pcpu_free_area backedges=576460752303423487 callbacks=576460752303423488 stack_bytes=136 levels=3 independent_state=0
+bounded_loop_callback pcpu_next_md_free_region backedges=2149580798 callbacks=2149580799 stack_bytes=72 levels=2 independent_state=0
+bounded_loop_callback __bitmap_clear backedges=67108863 callbacks=67108864 stack_bytes=88 levels=2 independent_state=1
+bounded_loop_callback _find_last_bit backedges=288230376151711743 callbacks=288230376151711744 stack_bytes=48 levels=3 independent_state=1
+scalar_computation pcpu_chunk_relocate nodes=21
+scalar_computation pcpu_block_update nodes=33
+scalar_computation pcpu_block_update nodes=32
+scalar_computation _find_next_bit nodes=22
+scalar_computation _find_next_bit nodes=27
+scalar_computation pcpu_free_area.bounded.callback nodes=21
+scalar_computation _find_last_bit.bounded.step nodes=21
+scalar_computation _find_last_bit.bounded.step nodes=17
+inlinable function call in a function with debug info must have a !dbg location
+  %72 = call i64 @_find_next_bit(ptr noundef %65, i64 noundef %71, i64 noundef %67) #12
+inlinable function call in a function with debug info must have a !dbg location
+  call void @__bitmap_clear(ptr noundef %76, i32 noundef %.reload4.i, i32 noundef %74) #12
+inlinable function call in a function with debug info must have a !dbg location
+  %110 = call i64 @_find_last_bit(ptr noundef %109, i64 noundef %104) #12
+inlinable function call in a function with debug info must have a !dbg location
+  %130 = call i64 @_find_next_bit(ptr noundef %128, i64 noundef 1024, i64 noundef %129) #12
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_update(ptr noundef %94, i32 noundef %.reload25.reload32.i, i32 noundef %134) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_update(ptr noundef %.reload14.i, i32 noundef 0, i32 noundef %.reload27.reload36.i) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_chunk_refresh_hint(ptr noundef %3, i1 noundef zeroext true) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_update(ptr noundef %176, i32 noundef %178, i32 noundef %.reload27.reload38.i) #13
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_chunk_relocate(ptr noundef %3, i32 noundef %.reload23.reload.i) #13
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11645/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11645/refine.bc
+ #0 0x000076b475eb13bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076b475eaf4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076b475eb1b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076b474cbb330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076b474d14b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076b474cbb27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076b474c9e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076b475e090c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076b475e08efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076b476066a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000060aaa68a5896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000076b476039261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000060aaa689ea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000060aaa68ab411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000076b474ca01ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000076b474ca028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000060aaa6898705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+11662,pcpu_block_update_hint_alloc,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/11662/refine.gz,"bounded_loop_callback pcpu_block_update_hint_alloc backedges=576460752303423487 callbacks=576460752303423488 stack_bytes=88 levels=3 independent_state=0
+bounded_loop_callback pcpu_next_md_free_region backedges=2149580798 callbacks=2149580799 stack_bytes=72 levels=2 independent_state=0
+scalar_computation pcpu_block_update nodes=33
+scalar_computation pcpu_block_update nodes=32
+scalar_computation _find_next_bit nodes=22
+scalar_computation _find_next_bit nodes=27
+scalar_computation _find_next_zero_bit nodes=22
+scalar_computation _find_next_zero_bit nodes=27
+inlinable function call in a function with debug info must have a !dbg location
+  %49 = call i64 @_find_next_zero_bit(ptr noundef %46, i64 noundef 1024, i64 noundef %48) #10
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_refresh_hint(ptr %.val8.i, ptr %.val9.i, i32 noundef %19) #11
+inlinable function call in a function with debug info must have a !dbg location
+  %100 = call i64 @_find_next_zero_bit(ptr noundef %98, i64 noundef 1024, i64 noundef %99) #10
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_block_refresh_hint(ptr %.val.i, ptr %.val7.i, i32 noundef %22) #11
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @pcpu_chunk_refresh_hint(ptr noundef %3, i1 noundef zeroext false) #11
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11662/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/11662/refine.bc
+ #0 0x0000773a56e533bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000773a56e514f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000773a56e53b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000773a55c5d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000773a55cb6b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000773a55c5d27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000773a55c408ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000773a56dab0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000773a56daaefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000773a57008a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000064788bac3896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x0000773a56fdb261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000064788babca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000064788bac9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x0000773a55c421ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x0000773a55c4228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000064788bab6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+13733,seq_put_decimal_ull,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/13733/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13733/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13733/refine.bc
+ #0 0x000076eef74c23bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076eef74c04f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076eef74c2b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076eef62cc330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076eef6325b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076eef62cc27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076eef62af8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076eef741a0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076eef7419efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076eef7677a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000062b20ebec896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000076eef764a261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000062b20ebe5a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000062b20ebf2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000076eef62b11ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000076eef62b128b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000062b20ebdf705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+13734,seq_put_decimal_ull_width,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/13734/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #12
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #13
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13734/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13734/refine.bc
+ #0 0x000071ecc3a3c3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000071ecc3a3a4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000071ecc3a3cb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000071ecc2846330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000071ecc289fb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000071ecc284627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000071ecc28298ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000071ecc39940c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071ecc3993efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000071ecc3bf1a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000650b0a6e0896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000071ecc3bc4261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x0000650b0a6d9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000650b0a6e6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000071ecc282b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000071ecc282b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000650b0a6d3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+13735,seq_put_decimal_ll,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/13735/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ll backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %40 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #12
+inlinable function call in a function with debug info must have a !dbg location
+  %89 = call i32 @num_to_str(ptr noundef %84, i32 noundef %88, i64 noundef %69, i32 noundef 0) #13
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13735/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13735/refine.bc
+ #0 0x000071e17b1d03bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000071e17b1ce4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000071e17b1d0b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000071e179fda330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000071e17a033b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000071e179fda27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000071e179fbd8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000071e17b1280c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071e17b127efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000071e17b385a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005f951b68e896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000071e17b358261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005f951b687a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005f951b694411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000071e179fbf1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000071e179fbf28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005f951b681705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+13762,__seq_puts,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/13762/refine.gz,"bounded_loop_callback __seq_puts backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=56 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %13 = call i64 @strlen(ptr noundef %5) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13762/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13762/refine.bc
+ #0 0x000076903a6ec3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076903a6ea4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076903a6ecb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007690394f6330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076903954fb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007690394f627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007690394d98ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076903a6440c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076903a643efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076903a8a1a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005d3cc1022896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000076903a874261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005d3cc101ba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005d3cc1028411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007690394db1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007690394db28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005d3cc1015705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+13813,xattr_list_one,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/13813/refine.gz,"bounded_loop_callback xattr_list_one backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %16 = call i64 @strlen(ptr noundef %7) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13813/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13813/refine.bc
+ #0 0x00007e2ec39d43bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e2ec39d24f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e2ec39d4b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e2ec27de330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e2ec2837b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e2ec27de27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e2ec27c18ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e2ec392c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e2ec392befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007e2ec3b89a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000063118bcae896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007e2ec3b5c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000063118bca7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000063118bcb4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007e2ec27c31ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007e2ec27c328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000063118bca1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+14418,show_vma_header_prefix,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/14418/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches seq_put_hex_ll muxes=1
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+scalar_computation seq_put_hex_ll nodes=17
+scalar_computation seq_put_hex_ll nodes=22
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #14
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #15
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14418/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14418/refine.bc
+ #0 0x0000745f1ae503bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000745f1ae4e4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000745f1ae50b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000745f19c5a330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000745f19cb3b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000745f19c5a27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000745f19c3d8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000745f1ada80c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000745f1ada7efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000745f1b005a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000060643ec41896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x0000745f1afd8261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000060643ec3aa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000060643ec47411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x0000745f19c3f1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x0000745f19c3f28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000060643ec34705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+14427,__show_smap,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/14427/refine.gz,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14427/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14427/refine.bc
+ #0 0x000079c0904833bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000079c0904814f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000079c090483b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000079c08f28d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000079c08f2e6b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000079c08f28d27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000079c08f2708ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000079c0903db0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000079c0903daefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000079c090638a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000587995d55896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000079c09060b261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x0000587995d4ea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000587995d5b411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000079c08f2721ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000079c08f27228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000587995d48705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+14609,render_cap_t,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/14609/refine.gz,"constant_scalar_switches seq_put_hex_ll muxes=1
+bounded_loop_callback render_cap_t backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+scalar_computation seq_put_hex_ll nodes=17
+scalar_computation seq_put_hex_ll nodes=22
+inlinable function call in a function with debug info must have a !dbg location
+  %15 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #7
+inlinable function call in a function with debug info must have a !dbg location
+  call void @seq_put_hex_ll(ptr noundef %3, ptr noundef null, i64 noundef %33, i32 noundef 16) #8
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14609/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14609/refine.bc
+ #0 0x00007b6f809353bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b6f809334f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b6f80935b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b6f7f73f330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b6f7f798b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b6f7f73f27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b6f7f7228ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b6f8088d0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b6f8088cefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007b6f80aeaa01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000060d83a23a896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007b6f80abd261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000060d83a233a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000060d83a240411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007b6f7f7241ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007b6f7f72428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000060d83a22d705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+14640,cmdline_proc_show,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/14640/refine.gz,"bounded_loop_callback cmdline_proc_show backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %15 = call i64 @strlen(ptr noundef %.reload1.i) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14640/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14640/refine.bc
+ #0 0x00007cf1f2f533bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007cf1f2f514f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007cf1f2f53b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007cf1f1d5d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007cf1f1db6b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007cf1f1d5d27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007cf1f1d408ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007cf1f2eab0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007cf1f2eaaefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007cf1f3108a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000628d030a7896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007cf1f30db261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x0000628d030a0a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000628d030ad411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007cf1f1d421ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007cf1f1d4228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000628d0309a705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+14687,erase_header,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/14687/refine.gz,"bounded_loop_callback erase_header backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=40 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call void @rb_erase(ptr noundef %30, ptr noundef %33) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14687/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/14687/refine.bc
+ #0 0x000078f5aae5a3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000078f5aae584f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000078f5aae5ab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000078f5a9c64330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000078f5a9cbdb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000078f5a9c6427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000078f5a9c478ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000078f5aadb20c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000078f5aadb1efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000078f5ab00fa01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005aac89112896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000078f5aafe2261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005aac8910ba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005aac89118411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000078f5a9c491ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000078f5a9c4928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005aac89105705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+18315,early_serial8250_rs2_setup,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/18315/refine.gz,"bounded_loop_callback early_serial8250_write backedges=4294967294 callbacks=4294967295 stack_bytes=64 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload1.i, i8 noundef zeroext 13) #6
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload.i, i8 noundef zeroext %25) #6
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18315/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18315/refine.bc
+ #0 0x000078d23da543bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000078d23da524f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000078d23da54b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000078d23c85e330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000078d23c8b7b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000078d23c85e27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000078d23c8418ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000078d23d9ac0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000078d23d9abefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000078d23dc09a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x0000595bd7cb0896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000078d23dbdc261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x0000595bd7ca9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x0000595bd7cb6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000078d23c8431ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000078d23c84328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x0000595bd7ca3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+18316,early_serial8250_setup,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/18316/refine.gz,"bounded_loop_callback early_serial8250_write backedges=4294967294 callbacks=4294967295 stack_bytes=64 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload1.i, i8 noundef zeroext 13) #6
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload.i, i8 noundef zeroext %25) #6
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18316/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18316/refine.bc
+ #0 0x00007fc26a9473bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007fc26a9454f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007fc26a947b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007fc269751330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007fc2697aab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007fc26975127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007fc2697348ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007fc26a89f0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007fc26a89eefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007fc26aafca01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000063cab14f1896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007fc26aacf261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000063cab14eaa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000063cab14f7411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007fc2697361ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007fc26973628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000063cab14e4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+18320,early_serial8250_write,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/18320/refine.gz,"bounded_loop_callback early_serial8250_write backedges=4294967294 callbacks=4294967295 stack_bytes=64 levels=2 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload1.i, i8 noundef zeroext 13) #5
+inlinable function call in a function with debug info must have a !dbg location
+  call fastcc void @serial_putc(ptr noundef %.reload.i, i8 noundef zeroext %25) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18320/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/18320/refine.bc
+ #0 0x000070209978d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070209978b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070209978db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000702098597330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007020985f0b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070209859727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070209857a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007020996e50c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007020996e4efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000702099942a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005a823eed0896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x0000702099915261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005a823eec9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005a823eed6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000070209857c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000070209857c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005a823eec3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+20658,seq_buf_puts,True,refine,-6,refine: missing direct-call debug location,U (callback refinement triage),,link/20658/refine.gz,"bounded_loop_callback seq_buf_puts backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=56 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %13 = call i64 @strlen(ptr noundef %5) #5
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/20658/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/20658/refine.bc
+ #0 0x00007e774fd8d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e774fd8b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e774fd8db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e774eb97330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e774ebf0b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e774eb9727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e774eb7a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e774fce50c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e774fce4efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007e774ff42a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00006533e2f81896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007e774ff15261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00006533e2f7aa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00006533e2f87411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007e774eb7c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007e774eb7c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00006533e2f74705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
