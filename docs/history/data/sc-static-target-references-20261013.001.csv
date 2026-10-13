@@ -1,0 +1,50 @@
+member,line_in_preview,record,key,value
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.head,7903ca075a732a47aa164f585540b74d59f110b0
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.owned_overlay.length,4
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.owned_overlay[0],tools/componentizer/static_calls/pass.cpp
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.owned_overlay[1],tools/componentizer/static_calls/function_references.h
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.owned_overlay[2],tools/componentizer/static_calls/test_registry_references.cpp
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.owned_overlay[3],tools/componentizer/indirect_calls/lower.h
+sc-static-target-references-20261013/context.json.gz,0,json,snapshot.no_canonical_copies,true
+sc-static-target-references-20261013/context.json.gz,0,json,scope,"2 saved static candidate arrays, 4 original caller bodies; generic compiler controls; no whole-image discovery, compilation or admission"
+sc-static-target-references-20261013/context.json.gz,0,json,selected_query_source,WK 20261013T184705Z prepared linked IR read in place
+sc-static-target-references-20261013/context.json.gz,0,json,prototype_query,"source FUNC lookup, generated binding metadata/attributes; missing/ambiguous diagnostic FUNC IDs remain 0; product lowering uses its original complete source prototype analysis"
+sc-static-target-references-20261013/context.json.gz,0,json,original_admission,pending next WK recipe
+sc-static-target-references-20261013/context.json.gz,0,json,new_kvm_runs,0
+sc-static-target-references-20261013/context.json.gz,0,json,baseline_control,old pass and old indirect lowering restored in frozen tree; new identity API included only for test expectation
+sc-static-target-references-20261013/context.json.gz,0,json,canonical_copies,0
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,commit,c915b77a3dc2a341a7a9d961c54c735410e75a5e
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,prior_head,1826419a66a16985a1de5a3833de746676d41b1f
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths.length,12
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/frozen-compiler-header-layout.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[2],docs/lessons/linker-address-versus-storage.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[3],docs/lessons/llvm-diagnostic-printing-rebuilds-metadata-slots.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[5],experiments/sc-static-calls/static-target-references-20261013.csv
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[6],tools/componentizer/indirect_calls/lower.h
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[7],tools/componentizer/static_calls/README.md
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[8],tools/componentizer/static_calls/function_references.h
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[9],tools/componentizer/static_calls/pass.cpp
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[10],tools/componentizer/static_calls/test.py
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,paths[11],tools/componentizer/static_calls/test_registry_references.cpp
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/pass.cpp,555a53456ca179bafb4349fe18017a0ce630140ccdb6056f0299eaf1abb1daac
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/function_references.h,2891eb703186ad8936cc9f59474178a659961a75a4d4dc777749392001e56a85
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/test_registry_references.cpp,96ecae3ac9e838f013c6faabe1b842aa500a19aa2081bf660ed40d12eed84ed4
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/test.py,309919b1b62384d5bed92e1dd085119c7bd42b8f79b7fe759434db1d256b9555
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/README.md,fcdeb9ceca41677bfab0e1ed584c84acd010f3face8997d9777b44cafcc7ac20
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/indirect_calls/lower.h,e291de3f0435ae734e4a37e387f3bc844a9f6768e224346ccb6ed5f24e407589
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/linker-address-versus-storage.md,faabefac769d2a301aaefd12e001063fece10d81604fade5d5bf0ba1c3bdd5d6
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/llvm-diagnostic-printing-rebuilds-metadata-slots.md,f6569603470e5018d1fcb0dc417408a13a2c2ad193ac04c1d75c5e78dc5e5794
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/frozen-compiler-header-layout.md,3ae735f35ddd4e41159a6239f6d25987637ead73cdeeaa0a4774fb950383a58a
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,3523d1e637873d41bb6cb1ebf0ab9baa9bec538534e624340d8128b0503e7d42
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md,343554d1724b25dc01b51ef8b701a2f5bf70b4a28a464451bd68c5184250edab
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/static-target-references-20261013.csv,bb741fba913163197286ad049753fcf24e08cc513f8c51998de6556e8a23c7e2
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-static-target-references-20261013/parent-publication.json.gz,0,json,kernel_gitlink,555968c86fe64e7bb254ad583a45e39c76b2dc75
+sc-static-target-references-20261013:artifact-counts,0,json,regular_files,4
+sc-static-target-references-20261013:artifact-counts,0,json,member_bytes,13282830
+sc-static-target-references-20261013:artifact-counts,0,json,extensions..gz,4
