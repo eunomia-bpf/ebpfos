@@ -12,6 +12,9 @@
 #include <fstream>
 #include <thread>
 #include <vector>
+#ifdef RT_REFERENCE_CONCURRENT
+#include <mutex>
+#endif
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/syscall.h>
@@ -133,7 +136,11 @@ int main(int argc,char **argv)
 #endif
  rt_set_binding(&data)->closed=1;write();
  std::ofstream sets("/output/sets.csv"),states("/output/state.csv"),programs("/output/programs.csv"),times("/output/timings.csv");
- sets<<"trial,event,generation,binding,closed,incarnation,owner,candidate,expected,loaded,state,error,active,active_expected,active_loaded,active_state,member0,ordinal0,member1,ordinal1,active0,active1,slot0,holder0,slot1,holder1\n";
+ sets<<"trial,event,generation,binding,closed,incarnation,owner,candidate,expected,loaded,state,error,active,active_expected,active_loaded,active_state,member0,ordinal0,member1,ordinal1,active0,active1,slot0,holder0,slot1,holder1"
+#ifdef RT_REFERENCE_CONCURRENT
+  ",slot2,holder2"
+#endif
+  "\n";
 #ifdef RT_REFERENCE_LAYOUT
  states<<"trial,event,complete_owned_storage\n";
 #else
@@ -238,6 +245,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  auto check_targets=[&](){read();for(unsigned i=0;i<2;++i){auto &cell=(*rt_set_registry(&data)).cells[i];failures+=cell.owner!=data.domain.binding.code_version || cell.target!=data.active_members[i].program.handle || cell.incarnation!=data.domain.binding.incarnation;}++target_checks;};
 #endif
  auto close_member=[&](unsigned entry,unsigned active,ebpfos_u64 handle,bool raw=false){int fd=active?data.active_members[entry].program.fd:data.members[entry].program.fd;expect(invoke(RT_SET_CLOSE,entry,active,handle,raw),0,"close owned entry");++closes;errno=0;failures+=fcntl(fd,F_GETFD)>=0 || errno!=EBADF;};
+#ifdef RT_REFERENCE_CONCURRENT
+ std::mutex source_observations;
+#endif
  auto source=[&](unsigned variant,unsigned entry,int fd,rt_reference_call &request,unsigned cpu=0){int error;
 #ifdef RT_REFERENCE_PERCPU
   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(cpu,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
@@ -247,11 +257,21 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);error=bpf_prog_test_run_opts(fd,&run);if(!error)error=(int)run.retval;}
   else error=variant==1?(entry?native_entry_b_1(&request):native_entry_a_1(&request)):(entry?native_entry_b_2(&request):native_entry_a_2(&request));
+#ifdef RT_REFERENCE_CONCURRENT
+  std::lock_guard<std::mutex> lock(source_observations);
+#endif
   if(error){fprintf(stderr,"source error %d\n",error);++failures;}failures+=request.before!=variant || request.after!=variant;++outer_calls;
 #ifdef RT_REFERENCE_PERCPU
   auto after=storage(variant);bool preserved=true;unsigned width=extent(variant);
   for(unsigned i=0;i<RT_PCPU_CPUS;++i)if(i!=cpu)preserved&=!memcmp(before.data()+i*width,after.data()+i*width,width);
-  failures+=request.cpu!=cpu || !preserved;++source_cpu_checks;
+#ifdef RT_REFERENCE_CONCURRENT
+  // Another retained source pointer may legitimately change its own cell.
+  failures+=request.cpu!=cpu || (!request.hold && !preserved);
+  failures+=memcmp(&request.block,after.data()+cpu*width+(variant==2?8:0),sizeof(request.block))!=0;
+#else
+  failures+=request.cpu!=cpu || !preserved;
+#endif
+  ++source_cpu_checks;
   cpu_calls<<outer_calls<<','<<variant<<','<<entry<<','<<cpu<<','<<request.cpu<<',';
   auto hex=[&](const std::vector<unsigned char> &b){static const char digits[]="0123456789abcdef";for(auto x:b)cpu_calls<<digits[x>>4]<<digits[x&15];};
   hex(before);cpu_calls<<',';hex(after);cpu_calls<<','<<preserved<<'\n';cpu_calls.flush();
@@ -259,8 +279,8 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  };
 #ifdef RT_REFERENCE_ARRIVALS
  unsigned accepted=0,completed_operations=0,occupied_refusals=0,stale_entries=0,stale_completions=0,deferred=0,parked=0;
- ebpfos_u64 acceptance[2]={},claimant[2]={},previous_acceptance[2]={},previous_claimant[2]={},operation[2]={};
- unsigned first[2]={},second[2]={};
+ ebpfos_u64 acceptance[RT_SET_ACTORS]={},claimant[RT_SET_ACTORS]={},previous_acceptance[RT_SET_ACTORS]={},previous_claimant[RT_SET_ACTORS]={},operation[RT_SET_ACTORS]={};
+ unsigned first[RT_SET_ACTORS]={},second[RT_SET_ACTORS]={};
  std::ofstream arrivals("/output/arrivals.csv"),operations("/output/operations.csv");
  arrivals<<"trial,event,index,expected_operation,expected_first,expected_second,operation,first,second,acceptance,claimant,state,binding,closed,slot_version,holders,slot_incarnation,source_calls,complete_record\n";
  operations<<"trial,operation,index,entry,variant,first,second,acceptance,claimant,source_calls,complete_returned_value\n";
@@ -270,7 +290,11 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   failures+=record.operation!=operation[index] || record.arguments.first!=first[index] || record.arguments.second!=second[index];};
  auto accept_operation=[&](unsigned trial,unsigned index,ebpfos_u64 number,unsigned begin,unsigned end){
 #ifdef RT_REFERENCE_PERCPU
-  unsigned cpu=number>=2000?(number-2001)%RT_PCPU_CPUS:((number-1000)/3+(number-1000)%3)%RT_PCPU_CPUS;
+  unsigned cpu=
+#ifdef RT_REFERENCE_CONCURRENT
+   number>=3000?(number-3000+1)%RT_PCPU_CPUS:
+#endif
+   number>=2000?(number-2001)%RT_PCPU_CPUS:((number-1000)/3+(number-1000)%3)%RT_PCPU_CPUS;
   number|=(ebpfos_u64)cpu<<32; // Stable operation context, never an encoded pointer.
 #endif
   previous_acceptance[index]=acceptance[index];previous_claimant[index]=claimant[index];operation[index]=number;first[index]=begin;second[index]=end;
@@ -320,7 +344,20 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #else
  printf("iteration,trial,entry,variant,total,exec,stack,data\n");
 #endif
+#ifdef RT_REFERENCE_CONCURRENT
+ unsigned joint_drains=0,remaining_refusals=0;
+ std::ofstream concurrent("/output/concurrent.csv");concurrent<<"trial,event,binding,closed,generation,slot0,holder0,slot1,holder1,slot2,holder2,arrival0,arrival1,arrival2,first_returned,second_returned,scan_finished,scan_error,source_calls,complete_slots,complete_arrivals\n";
+ auto concurrent_state=[&](unsigned trial,const char *event,bool first_returned,bool second_returned){read();concurrent<<trial<<','<<event<<','<<data.domain.binding.code_version<<','<<data.domain.binding.closed<<','<<data.domain.inventory.generation;
+  for(auto &slot:data.slots)concurrent<<','<<slot.record.code_version<<','<<slot.record.holders;
+  for(auto &arrival:data.arrivals)concurrent<<','<<arrival.state;
+  concurrent<<','<<first_returned<<','<<second_returned<<','<<data.scan.finished<<','<<data.scan.error<<','<<outer_calls*2;
+  auto hex=[&](const void *pointer,unsigned size){static const char digits[]="0123456789abcdef";auto *b=(const unsigned char *)pointer;for(unsigned i=0;i<size;++i)concurrent<<digits[b[i]>>4]<<digits[b[i]&15];};
+  concurrent<<',';hex(data.slots,sizeof(data.slots));concurrent<<',';hex(data.arrivals,sizeof(data.arrivals));concurrent<<'\n';concurrent.flush();};
+#endif
  for(unsigned trial=0;trial<8;++trial){
+#ifdef RT_REFERENCE_CONCURRENT
+  cpu_set_t manager_affinity;CPU_ZERO(&manager_affinity);CPU_SET((trial+2)%RT_PCPU_CPUS,&manager_affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(manager_affinity),&manager_affinity))return 18;
+#endif
   unsigned next=active_variant^3,held_entry=trial%2;ebpfos_u64 old=rt_set_active(&data)->handle;
   struct rt_reference_hold hold={};if(compiled)active_hold.write(&hold,sizeof(hold));else memset((void *)&native_reference_hold,0,sizeof(native_reference_hold));
 #ifdef RT_REFERENCE_ARRIVALS
@@ -345,8 +382,29 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
    );returned=true;});
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
-  do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
-  if(!hold.entered || returned)std::exit(10);auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
+  do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(
+#ifdef RT_REFERENCE_CONCURRENT
+   hold.cpu_entered[operation[1]>>32]
+#else
+   hold.entered
+#endif
+   ){break;}
+   std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
+#ifdef RT_REFERENCE_CONCURRENT
+  if(!hold.cpu_entered[operation[1]>>32] || returned)std::exit(10);
+  accept_operation(trial,2,3000+trial,(trial%8)*16,(trial%8)*16+9);
+  auto other_segment=begin_operation(trial,2);expect(invoke(RT_SET_CHANGE,2,0,other_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"second CPU executes accepted operation");
+  rt_reference_call other={};other.hold=1;other.start=first[2];other.end=second[2];
+  std::atomic<bool> other_returned{false};unsigned other_entry=held_entry^1;
+  std::thread other_worker([&](){source(active_variant,other_entry,active_fds[other_entry],other,operation[2]>>32);other_returned=true;});
+  deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.cpu_entered[operation[2]>>32])break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !other_returned);
+  if(!hold.cpu_entered[operation[2]>>32] || other_returned || returned)std::exit(10);
+  concurrent_state(trial,"both_source_pointers_retained",returned,other_returned);
+#else
+  if(!hold.entered || returned)std::exit(10);
+#endif
+  auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
 #ifdef RT_REFERENCE_ARRIVALS
   accept_operation(trial,0,1001+trial*3,(trial%8)*16,(trial%8)*16+8);auto conserved_input=data.arrivals[0];
 #endif
@@ -387,18 +445,39 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   expect(invoke(RT_SET_ARRIVAL_BEGIN,0,0,acceptance[0]),-EAGAIN,"accepted input parks behind held old entry");++parked;
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"parked_with_old_call",0);
 #endif
+#ifdef RT_REFERENCE_CONCURRENT
+  concurrent_state(trial,"closed_with_two_calls_and_waiting_input",returned,other_returned);
+  hold.cpu_stop[operation[1]>>32]=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.cpu_stop[operation[1]>>32],1);
+#else
   hold.stop=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.stop,1);
+#endif
   worker.join();failures+=held.after!=active_variant;
 #ifdef RT_REFERENCE_ARRIVALS
   complete_operation(trial,1,held_entry,active_variant,held);leave_slot(1,segment);
 #else
   leave_slot(0,segment);
 #endif
+#ifdef RT_REFERENCE_CONCURRENT
+  expect(invoke(RT_SET_SCAN,0,0,old),-EBUSY,"remaining CPU retains old source pointer");
+  expect(invoke(RT_SET_MIG_BEGIN),-EBUSY,"one completed CPU cannot start layout copy");++remaining_refusals;
+  expect(invoke(RT_SET_PUBLISH),-EBUSY,"one completed CPU cannot publish new entries");++remaining_refusals;
+  expect(invoke(RT_SET_RETIRE,0,1,old),-EBUSY,"remaining CPU cannot lose old descriptors");++remaining_refusals;
+  failures+=other_returned.load() || rt_set_binding(&data)->code_version!=old || !rt_set_binding(&data)->closed;
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;
+  concurrent_state(trial,"first_finished_second_still_retained",returned,other_returned);
+  if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));
+  hold.cpu_stop[operation[2]>>32]=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.cpu_stop[operation[2]>>32],1);
+  other_worker.join();failures+=other.after!=active_variant;
+  complete_operation(trial,2,other_entry,active_variant,other);leave_slot(2,other_segment);++joint_drains;
+#endif
   auto drained_bytes=snapshot(trial,"drained_state",active_owned);
 #ifndef RT_REFERENCE_LAYOUT
   failures+=drained_bytes!=held_bytes;
 #endif
   expect(invoke(RT_SET_SCAN,0,0,old),0,"complete old drain");
+#ifdef RT_REFERENCE_CONCURRENT
+  concurrent_state(trial,"both_finished_complete_drain",returned,other_returned);
+#endif
 #ifdef RT_SET_EFFECTS
   auto conserved_registry=(*rt_set_registry(&data));
 #ifdef RT_REFERENCE_LAYOUT
@@ -636,6 +715,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  for(unsigned i=0;i<2;++i)if((*rt_set_registry(&data)).cells[i].target){++residual_targets;++failures;}
  observe_effects(8,"all_descriptors_closed");
  std::ofstream("/output/effect-verdict.csv")<<"partial_rollbacks,inverse_refusals,removed_journals,repeated_removals,target_checks,residual_targets\n"<<partial_rollbacks<<','<<inverse_refusals<<','<<removed_journals<<','<<repeated_removals<<','<<target_checks<<','<<residual_targets<<'\n';
+#endif
+#ifdef RT_REFERENCE_CONCURRENT
+ std::ofstream("/output/concurrent-verdict.csv")<<"joint_drains,remaining_call_refusals,accepted,completed,source_calls,failures\n"<<joint_drains<<','<<remaining_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);
 #ifdef RT_REFERENCE_HANDOVER

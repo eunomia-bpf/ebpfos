@@ -1,0 +1,3 @@
+object,byte_identical,baseline
+v1.o,True,rt-busybox-pcpu-20261012-03
+v2.o,True,rt-busybox-pcpu-20261012-03

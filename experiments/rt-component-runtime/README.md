@@ -721,3 +721,22 @@ python3 experiments/rt-component-runtime/extract_entry_set_percpu.py \
   --linkage-failure results/rt-entry-set-percpu-20261013-02 \
   --entry-failure results/rt-entry-set-percpu-20261013-03 --regression results/NEW-REGRESSION
 ```
+
+[Two retained CPU-local calls and joint drain/CSVs](entry-set-concurrent-analysis.md)
+exercise the loaded allocator set with two actual source syscalls on different
+CPUs and a third accepted input waiting. Releasing only the first call still
+refuses migration, publication and retirement. Both must finish before the
+four-record migration and complete entry/journal publication. Separate native
+and compiled KVM match 160 inputs, 320 original calls and 32 full holder/input
+observations. The previous four-record test remains unchanged. The callback
+context range failure is retained and repaired without changing verifier rules.
+These remain private allocator objects; live BusyBox replacement remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --regression results/NEW-REGRESSION \
+  --attempts results/rt-entry-set-concurrent-20261013-01 \
+  results/rt-entry-set-concurrent-20261013-02 results/rt-entry-set-concurrent-20261013-03
+```

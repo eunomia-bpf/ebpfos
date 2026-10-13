@@ -1,0 +1,4 @@
+run,guest_executed,source_executed,reason
+rt-entry-set-concurrent-20261013-01,False,False,interrupted incomplete local edit before guest launch
+rt-entry-set-concurrent-20261013-02,False,False,host indentation diagnostic; no guest
+rt-entry-set-concurrent-20261013-03,True,False,callback-exposed selector reloaded without range; separate callback context preserves original selector

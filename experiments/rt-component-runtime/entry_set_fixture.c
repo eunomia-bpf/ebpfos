@@ -51,13 +51,17 @@ static long runtime_released(unsigned ordinal,void *unused)
 #endif
 __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct rt_entry_set_request *request)
 {
- if(!request || request->index>1)return -EINVAL;
+ if(!request || request->index>=RT_SET_ACTORS)return -EINVAL;
+ if(request->index>1 && request->operation!=RT_SET_ENTER && request->operation!=RT_SET_CHANGE &&
+    request->operation!=RT_SET_ARRIVAL_ACCEPT && request->operation!=RT_SET_ARRIVAL_BEGIN &&
+    request->operation!=RT_SET_ARRIVAL_COMPLETE)return -EINVAL;
  struct rt_entry_set_data *data=&rt_entry_set_data;
  struct ebpfos_entry_set *set=request->active?rt_set_active(data):rt_set_candidate(data);
 #ifdef RT_SET_EFFECTS
  struct ebpfos_entry_set_registration *registration=request->active?&data->active_registration:&data->candidate_registration;
 #endif
- struct ebpfos_entry_set_member *member=request->active?&data->active_members[request->index]:&data->members[request->index];
+ unsigned member_index=request->index<2?request->index:0;
+ struct ebpfos_entry_set_member *member=request->active?&data->active_members[member_index]:&data->members[member_index];
 #ifdef RT_REFERENCE_HANDOVER
  data->runtime_before=RT_RUNTIME_VARIANT;
 #endif
@@ -105,8 +109,8 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  case RT_SET_REOPEN:result=ebpfos_execution_reopen(rt_set_inventory(data),rt_set_binding(data),request->expected);break;
  case RT_SET_SCAN:{
   long long generation=ebpfos_execution_snapshot(rt_set_inventory(data));if(generation<0){result=generation;break;}
-  result=request->expected?ebpfos_drain_begin(&data->scan,request->expected,2,generation):ebpfos_drain_begin_absent(&data->scan,2,generation);
-  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
+  result=request->expected?ebpfos_drain_begin(&data->scan,request->expected,RT_SET_ACTORS,generation):ebpfos_drain_begin_absent(&data->scan,RT_SET_ACTORS,generation);
+  for(unsigned i=0;i<RT_SET_ACTORS && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
   if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(rt_set_inventory(data)));break;
  }
  case RT_SET_RETIRE:

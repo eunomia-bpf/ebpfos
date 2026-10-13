@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Check two retained CPU-local calls, joint drain and the separate KVM oracle."""
+import argparse
+import csv
+import gzip
+import json
+import re
+import statistics
+import struct
+from pathlib import Path
+from extract_loaded_arrivals import raw, rows
+from run_minmax import HERE, ROOT, retained_blob, retained_work_members
+
+STREAMS = ('cases.csv', 'sets.csv', 'state.csv', 'verdict.csv', 'effects.csv',
+           'effect-verdict.csv', 'migrations.csv', 'migration-verdict.csv',
+           'arrivals.csv', 'arrival-verdict.csv', 'operations.csv',
+           'cpu-calls.csv', 'percpu-verdict.csv')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run', type=Path, required=True)
+    parser.add_argument('--regression', type=Path, required=True)
+    parser.add_argument('--attempts', type=Path, nargs='*', default=[])
+    parser.add_argument('--to', type=Path, default=HERE)
+    args = parser.parse_args()
+
+    def write(suffix, records):
+        fields = list(dict.fromkeys(k for record in records for k in record))
+        path = args.to / ('entry-set-concurrent-' + suffix + '.csv')
+        with path.open('w', newline='') as output:
+            writer = csv.DictWriter(output, fields, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(records)
+        assert path.stat().st_size <= 1000000, path
+
+    results, verifier, programs, context, timings, measurements, trace = [], [], [], [], [], [], []
+    for run in (args.run, args.regression):
+        concurrent = run == args.run
+        count = 160 if concurrent else 152
+        streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if concurrent else ())
+        for name in streams:
+            assert raw(run / 'native', name) == raw(run / 'compiled', name), (run, name)
+        context.extend(dict(run=run.name, field=k, value=json.dumps(v, sort_keys=True))
+                       for k, v in json.loads(raw(run, 'context.json')).items())
+        for mode in ('native', 'compiled'):
+            directory = run / mode
+            assert raw(directory, 'control.rc').strip() == raw(directory, 'workload.rc').strip() == '0'
+            for name in ('verdict.csv', 'migration-verdict.csv', 'arrival-verdict.csv', 'percpu-verdict.csv'):
+                record = rows(directory, name)[0]
+                assert record['failures'] == '0'
+                results.append(dict(run=run.name, mode=mode, stream=name, **record))
+            verdict = rows(directory, 'verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('loaded_entries', 'closed_entries', 'rejected_second_entries',
+                                             'publications', 'source_calls', 'outer_calls')] == [26, 26, 8, 9, count * 2, count]
+            arrival = rows(directory, 'arrival-verdict.csv')[0]
+            assert int(arrival['accepted']) == int(arrival['completed']) == count
+            effect = rows(directory, 'effect-verdict.csv')[0]
+            assert [int(effect[k]) for k in ('partial_rollbacks', 'inverse_refusals', 'removed_journals',
+                                           'repeated_removals', 'target_checks', 'residual_targets')] == [8, 1, 9, 9, 137, 0]
+            results.append(dict(run=run.name, mode=mode, stream='effect-verdict.csv', **effect))
+            if concurrent:
+                record = rows(directory, 'concurrent-verdict.csv')[0]
+                assert [int(record[k]) for k in ('joint_drains', 'remaining_call_refusals', 'accepted',
+                                                'completed', 'source_calls', 'failures')] == [8, 24, 160, 160, 320, 0]
+                results.append(dict(run=run.name, mode=mode, stream='concurrent-verdict.csv', **record))
+            programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
+            for path in sorted(directory.glob('entry-*.log.gz')):
+                log = gzip.decompress(path.read_bytes()).decode()
+                processed = re.search(r'processed (\d+) insns \(limit (\d+)\)', log)
+                rejected = '-rejected.' in path.name
+                if rejected:
+                    reason = "number of funcs in func_info doesn't match number of subprogs"
+                    assert reason in log
+                else:
+                    reason = 'original source body checked'
+                    assert processed and "pcpu_block_update') is safe for any args" in log
+                if processed:
+                    assert processed[2] == '1000000'
+                verifier.append(dict(run=run.name, mode=mode, object=path.name,
+                                     verdict='rejected' if rejected else 'admitted',
+                                     processed=processed[1] if processed else '', limit=processed[2] if processed else '',
+                                     reason=reason, raw_log=str(path)))
+            assert len(list(directory.glob('entry-*-loaded-*.log.gz'))) == 26
+            assert len(list(directory.glob('entry-*-rejected.log.gz'))) == 8
+            if mode == 'compiled':
+                log = raw(directory, 'manager-verifier.log')
+                processed = re.search(r'processed (\d+) insns \(limit (\d+)\)', log)
+                assert processed and processed[2] == '1000000'
+                assert rows(directory, 'manager-admission.csv')[0]['error'] == '0'
+                verifier.append(dict(run=run.name, mode=mode, object='manager', verdict='admitted',
+                                     processed=processed[1], limit=processed[2],
+                                     raw_log=str(directory / 'manager-verifier.log.gz')))
+            for name in ('timings.csv', 'copy-timings.csv'):
+                records = rows(directory, name)
+                for field in records[0]:
+                    if field == 'trial':
+                        continue
+                    values = [int(r[field]) for r in records if int(r[field])]
+                    timings.extend(dict(run=run.name, mode=mode, stream=name, measure=field, ordinal=i,
+                                        nanoseconds=value) for i, value in enumerate(values))
+                    measurements.append(dict(run=run.name, mode=mode, stream=name, measure=field,
+                                             samples=len(values), minimum=min(values), median=statistics.median(values),
+                                             maximum=max(values), unit='ns'))
+            log = raw(directory, 'workload.trace')
+            target = raw(directory, 'trace-target').strip()
+            assert target in ('pcpu_block_update', 'pcpu_alloc_noprof') and 'LOST' not in log
+            total_calls = len(re.findall(r': ' + target + r'\b', log))
+            busybox_calls = len(re.findall(r'^\s*[^\n]*busybox[^\n]*: ' + target + r'\b', log, re.M))
+            assert total_calls > 0 and busybox_calls > 0
+            trace.append(dict(run=run.name, mode=mode, target=target,
+                              calls=total_calls, busybox_calls=busybox_calls))
+
+    regression = []
+    previous = ROOT / 'results/rt-entry-set-percpu-20261013-04'
+    for mode in ('native', 'compiled'):
+        for name in STREAMS:
+            assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
+            regression.append(dict(run=args.regression.name, baseline=previous.name, mode=mode, stream=name,
+                                   complete_stream_equal=True))
+
+    frames = rows(args.run / 'compiled', 'concurrent.csv')
+    assert len(frames) == 32
+    for trial in range(8):
+        observations = {r['event']: r for r in frames if int(r['trial']) == trial}
+        both = observations['both_source_pointers_retained']
+        closed = observations['closed_with_two_calls_and_waiting_input']
+        one = observations['first_finished_second_still_retained']
+        drained = observations['both_finished_complete_drain']
+        assert both['holder1'] == both['holder2'] == '1' and both['closed'] == '0'
+        assert both['slot1'] == both['slot2'] == both['binding']
+        assert closed['closed'] == '1' and closed['arrival0'] == '1'
+        assert closed['first_returned'] == closed['second_returned'] == '0'
+        assert one['holder1'] == '0' and one['holder2'] == '1' and one['slot2'] == one['binding']
+        assert one['first_returned'] == '1' and one['second_returned'] == '0'
+        assert one['scan_finished'] == '1' and one['scan_error'] == '0' and one['closed'] == '1'
+        # A complete scan with a blocker returns EBUSY without a validation error.
+        assert drained['holder0'] == drained['holder1'] == drained['holder2'] == '0'
+        assert drained['scan_finished'] == '1' and drained['scan_error'] == '0'
+        assert drained['arrival0'] == '1' and drained['arrival1'] == drained['arrival2'] == '3'
+        assert len({r['binding'] for r in observations.values()}) == 1
+        for r in observations.values():
+            assert len(bytes.fromhex(r['complete_slots'])) == 72
+            assert len(bytes.fromhex(r['complete_arrivals'])) == 144
+        # Input zero is accepted only after the initial two-holder observation.
+        assert bytes.fromhex(closed['complete_arrivals'])[:48] == bytes.fromhex(one['complete_arrivals'])[:48] == bytes.fromhex(drained['complete_arrivals'])[:48]
+
+    operations = rows(args.run / 'compiled', 'operations.csv')
+    calls = rows(args.run / 'compiled', 'cpu-calls.csv')
+    assert len(operations) == len(calls) == len({r['operation'] for r in operations}) == 160
+    assert [int(r['source_calls']) for r in operations] == list(range(2, 321, 2))
+    for operation, call in zip(operations, calls):
+        cpu = int(operation['operation']) >> 32
+        sequence = int(operation['operation']) & 0xffffffff
+        width = 32 if call['variant'] == '1' else 40
+        assert int(call['expected_cpu']) == int(call['actual_cpu']) == cpu
+        assert call['variant'] == operation['variant'] and call['entry'] == operation['entry']
+        before, after = bytes.fromhex(call['complete_before']), bytes.fromhex(call['complete_after'])
+        assert len(before) == len(after) == width * 4
+        assert after[cpu * width + (8 if width == 40 else 0):(cpu + 1) * width] == bytes.fromhex(operation['complete_returned_value'])
+        held = 3000 <= sequence < 3008 or (1000 <= sequence < 1024 and (sequence - 1000) % 3 == 0)
+        if not held:
+            assert call['other_cpus_unchanged'] == '1'
+            assert all(before[i * width:(i + 1) * width] == after[i * width:(i + 1) * width] for i in range(4) if i != cpu)
+    for trial in range(8):
+        held = [r for r in operations if int(r['trial']) == trial and int(r['operation']) & 0xffffffff in (1000 + trial * 3, 3000 + trial)]
+        assert len(held) == 2 and len({int(r['operation']) >> 32 for r in held}) == 2
+        assert len({r['entry'] for r in held}) == 2 and len({r['variant'] for r in held}) == 1
+
+    arrivals = rows(args.run / 'compiled', 'arrivals.csv')
+    for r in arrivals:
+        assert r['operation'] == r['expected_operation'] and r['first'] == r['expected_first'] and r['second'] == r['expected_second']
+        value = bytes.fromhex(r['complete_record'])
+        assert len(value) == 48
+        assert struct.unpack('<QQQQQI', value[:44]) == tuple(int(r[k]) for k in ('first', 'second', 'operation', 'acceptance', 'claimant', 'state'))
+    states = rows(args.run / 'compiled', 'state.csv')
+    for trial in range(8):
+        values = {r['event']: r['complete_owned_storage'] for r in states if int(r['trial']) == trial}
+        assert values['held_before_preparation'] == values['failed_candidate_preserves_state']
+        assert values['drained_state'] == values['cancel_preserves_post_drain_state'] == values['partial_publication_preserves_state']
+    migrations = rows(args.run / 'compiled', 'migrations.csv')
+    assert len(migrations) == 44
+    for r in migrations:
+        assert len(bytes.fromhex(r['old_storage'])) == 128 and len(bytes.fromhex(r['new_storage'])) == 160
+        if r['event'] == 'copied_for_publication':
+            assert r['expected'] == r['completed'] == '4' and r['phase'] == '1'
+            old, new = bytes.fromhex(r['old_storage']), bytes.fromhex(r['new_storage'])
+            for cpu in range(4):
+                assert new[cpu * 40:cpu * 40 + 8] == bytes(8)
+                assert old[cpu * 32:(cpu + 1) * 32] == new[cpu * 40 + 8:(cpu + 1) * 40]
+        if r['event'] == 'published_complete_layout_set':
+            assert r['phase'] == '3' and r['binding'] == r['selected'] and r['closed'] == '0'
+    provider = ROOT / 'results/rt-busybox-pcpu-20261012-03'
+    restored = retained_work_members(args.run, ('v1.o', 'v2.o'))
+    metadata = []
+    for name in ('v1.o', 'v2.o'):
+        assert restored[name] == gzip.decompress(retained_blob(provider, name + '.gz'))
+        metadata.append(dict(object=name, byte_identical=True, baseline=provider.name))
+    attempts = []
+    for run in args.attempts:
+        guest = (run / 'native').exists()
+        if guest:
+            assert raw(run / 'native', 'control.rc').strip() == '8'
+            assert raw(run / 'native', 'workload.rc').strip() == '143'
+            assert not (run / 'compiled').exists()
+            log = raw(run / 'native', 'entry-99-0-loaded-0.log')
+            assert 'R2 unbounded memory access' in log and 'processed 38 insns' in log
+            reason = 'callback-exposed selector reloaded without range; separate callback context preserves original selector'
+        elif (run / 'failure.log.gz').exists():
+            assert 'misleading indentation' in raw(run, 'failure.log')
+            reason = 'host indentation diagnostic; no guest'
+        else:
+            assert 'incomplete-edit runner was explicitly terminated' in raw(run, 'orchestration.log')
+            reason = 'interrupted incomplete local edit before guest launch'
+        attempts.append(dict(run=run.name, guest_executed=guest, source_executed=False, reason=reason))
+    for suffix, records in (('results', results), ('verifier', verifier), ('programs', programs),
+                            ('context', context), ('timings', timings), ('measurements', measurements),
+                            ('trace', trace), ('regression', regression), ('metadata', metadata),
+                            ('concurrent', frames), ('operations', operations), ('cpu-calls', calls),
+                            ('arrivals', arrivals), ('state', states), ('migrations', migrations)):
+        write(suffix, records)
+    if attempts:
+        write('attempts', attempts)
+    for suffix in ('cases', 'sets', 'effects'):
+        write(suffix, rows(args.run / 'compiled', suffix + '.csv'))
+    print(json.dumps(dict(accepted=160, source_calls=320, joint_drains=8, observations=len(frames),
+                          arrival_observations=len(arrivals), verifier_records=len(verifier), measurements=measurements), indent=2))
+
+
+if __name__ == '__main__':
+    main()

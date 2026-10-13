@@ -67,6 +67,25 @@ parser access or verifier budget and grants no typed source-pointer lifetime.
 Check the emitted operand of the access, rather than the spelling of an earlier
 source guard. All failures remain in the prototype's compressed raw and CSVs.
 
+## Retained CPU selection across a callback
+
+The RT two-CPU drain test at `results/rt-entry-set-concurrent-20261013-03/`
+passed the address of its checked CPU selector to `bpf_loop`. The helper call
+made its stack slot potentially modified; the following stop-array access
+reloaded an unbounded scalar and rejected at 38 processed instructions with
+`R2 unbounded memory access`. No source entry executed. The callback has its
+own range check, but that does not restore the caller's earlier scalar fact.
+
+The repaired C entry gives the callback a separate scalar context copy and
+retains the original selector for its actual CPU-local pointer and final stop
+check. This copies diagnostic context only, not Linux owned state. KVM then
+admits both variants and executes two simultaneously retained source pointers,
+with 160 entries/320 original calls matching a separate native guest.
+[Analysis and CSV](../../experiments/rt-component-runtime/entry-set-concurrent-analysis.md)
+retain the rejection, source change and complete result. No verifier rule or
+budget changes; keeping source values outside callback-exposed storage preserves
+the checked relation without assuming a callback cannot write its context.
+
 ## Related lessons
 
 [regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [caller and PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).

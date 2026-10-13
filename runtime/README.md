@@ -398,3 +398,12 @@ and eight repeated copies refuse. The original provider bodies are unchanged.
 The prior runtime-handover differential passes with all 13 streams unchanged.
 Four CPUs are reserved fixture resources; kernel per-CPU placement, hotplug,
 general object/alias/producer discovery and live BusyBox binding remain open.
+
+[Joint drain of two CPU-local source pointers/CSVs](../experiments/rt-component-runtime/entry-set-concurrent-analysis.md)
+now measures two executing callers on different CPUs and a third conserved
+input. Finishing one caller still refuses migration, publication and descriptor
+retirement; only the complete supplied inventory permits the layout epoch.
+Separate KVM guests match 160 completed entries/320 original Linux calls.
+Runtime policy remains compiled C, with unchanged direct source subprograms,
+stock verifier budgets and streaming inventory primitives. General Linux
+holder discovery and live BusyBox entry binding remain open.

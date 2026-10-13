@@ -12,6 +12,11 @@
 #ifdef RT_REFERENCE_ARRIVALS
 #include "../../runtime/compiled/arrival.h"
 #endif
+#ifdef RT_REFERENCE_CONCURRENT
+#define RT_SET_ACTORS 3
+#else
+#define RT_SET_ACTORS 2
+#endif
 #define RT_SET_INSTRUCTIONS 4096
 /* Transport capacity only; preparation refuses larger roots. */
 struct rt_entry_set_data {
@@ -30,9 +35,9 @@ struct rt_entry_set_data {
  struct ebpfos_entry_binding binding;
 #endif
  struct ebpfos_entry_set_member members[2],active_members[2];
- struct ebpfos_execution_slot slots[2];
+ struct ebpfos_execution_slot slots[RT_SET_ACTORS];
 #ifdef RT_REFERENCE_ARRIVALS
- struct ebpfos_arrival_record arrivals[2];
+ struct ebpfos_arrival_record arrivals[RT_SET_ACTORS];
 #endif
  struct ebpfos_drain_scan scan;
  struct ebpfos_link_contract contract;
