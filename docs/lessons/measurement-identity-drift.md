@@ -4,6 +4,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+SC's [October 13 hub-writer readback/CSV](../../experiments/sc-static-calls/HUB-WRITER-AUTHORITY-20261013.md)
+again finds image-local IDs: the CPU image gives APIC 30797 and an empty
+join, while WK's selected ELF gives 30796 and `restore_override_callbacks`.
+With `kernel_build` set, WK's identity key `vmlinux.btf` hashes the complete
+selected ELF, not its extracted `.BTF` section. The generic readback uses
+that existing identity and resolves native members before joining; its
+different-image control refuses before producing a CSV. Six corrected joins
+and all 7,079 unscoped-writer counts match the saved tables. This is host
+diagnostic evidence, with zero effects discharged and no admission gain.
+
 P's [idle-family readback/CSVs](../../experiments/p-asm-files/native-idle-20261013.md)
 finds a reporting recurrence: the earlier IRQ report says 21 imports and
 excludes five APIC bindings, but its retained list and actual ELF registration
