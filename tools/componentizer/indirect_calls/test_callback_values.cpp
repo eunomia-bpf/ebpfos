@@ -269,7 +269,58 @@ static void checkPrivateSelectorControls(const char *btf) {
     assert(!verifyModule(module,&errs()));
   }
 }
+static void checkLiteralRecordControls(const char *path,const char *btf) {
+  for(StringRef mode:{"constant","open","external","assembly","contract","bundle","optnone","unknown-selector"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *caller=module->getFunction("local_carrier");assert(caller);
+    CallInst *previous=nullptr;StoreInst *stored=nullptr;
+    for(auto &operation:instructions(caller)) {
+      if(auto *call=dyn_cast<CallInst>(&operation);
+          call && function(call->getCalledOperand())==module->getFunction("local_middle"))previous=call;
+      if(auto *store=dyn_cast<StoreInst>(&operation))stored=store;
+    }
+    assert(previous && stored);
+    if(mode!="open")stored->setOperand(0,module->getFunction("target"));
+    IRBuilder<> builder(context);auto *word=builder.getInt64Ty();auto *pointer=builder.getPtrTy();
+    auto *helper=Function::Create(FunctionType::get(word,{pointer,word,pointer},false),
+      mode=="external" ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage,
+      "literal_record_helper",*module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",helper));
+    if(mode=="assembly")builder.CreateCall(InlineAsm::get(
+      FunctionType::get(builder.getVoidTy(),{},false),"nop","~{memory}",true),{});
+    auto *invoke=BasicBlock::Create(context,"invoke",helper),*fallback=BasicBlock::Create(context,"fallback",helper);
+    builder.CreateCondBr(builder.CreateICmpEQ(helper->getArg(2),
+      ConstantExpr::getIntToPtr(builder.getInt64(3),pointer)),invoke,fallback);
+    builder.SetInsertPoint(invoke);auto *callback=builder.CreateLoad(pointer,helper->getArg(0));
+    builder.CreateRet(builder.CreateCall(FunctionType::get(word,{word},false),callback,{helper->getArg(1)}));
+    builder.SetInsertPoint(fallback);builder.CreateRet(helper->getArg(1));
+    if(mode=="contract")helper->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
+    if(mode=="optnone"){caller->addFnAttr(Attribute::OptimizeNone);caller->addFnAttr(Attribute::NoInline);}
+    builder.SetInsertPoint(previous);
+    Value *selector=mode=="unknown-selector" ? static_cast<Value *>(caller->getArg(0)) :
+      ConstantExpr::getIntToPtr(builder.getInt64(3),pointer);
+    SmallVector<Value *> actuals{previous->getArgOperand(0),previous->getArgOperand(1),selector};
+    CallInst *call=nullptr;
+    if(mode=="bundle") {
+      OperandBundleDef bundle("deopt",std::vector<Value *>{builder.getInt32(1)});
+      call=builder.CreateCall(helper,actuals,{bundle});
+    } else call=builder.CreateCall(helper,actuals);
+    previous->replaceAllUsesWith(call);previous->eraseFromParent();
+    assert(!verifyModule(*module,&errs()));
+    CallbackSpecialize pass;pass.inlineLocalRecords(*module,btf);
+    bool expected=mode=="constant" || mode=="unknown-selector",dependency=false,direct=false,indirect=false;
+    for(auto &operation:instructions(caller))if(auto *invoke=dyn_cast<CallBase>(&operation)) {
+      dependency |= function(invoke->getCalledOperand())==helper;
+      direct |= function(invoke->getCalledOperand())==module->getFunction("target");
+      indirect |= !invoke->isInlineAsm() && !function(invoke->getCalledOperand());
+    }
+    assert(dependency==!expected && direct==expected && !indirect);
+    assert(!verifyModule(*module,&errs()));
+    errs()<<"literal_record_control "<<mode<<" inlined="<<expected<<"\n";
+  }
+}
 static void checkLocalRecordControls(const char *path,const char *btf) {
+  checkLiteralRecordControls(path,btf);
   for(StringRef mode:{"control","constant","mismatch","caller-optnone","contract","bundle","external","unmaterialized","assembly","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *carrier=module->getFunction("local_carrier");
@@ -1095,7 +1146,7 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
+    {"local_record_controls",10},{"literal_record_fallback_controls",8},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
     {"lowered_memory_controls",13},{"readonly_koperation_controls",14},{"koperation_lookup_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

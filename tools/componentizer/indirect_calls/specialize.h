@@ -260,31 +260,33 @@ struct CallbackSpecialize {
              call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              inlinedHelpers.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
-          if(!source.prototype(callee) && callsAbsentParameter(call,callee,source)) {
-            calls.emplace_back(call,false);absent.insert(call);continue;
-          }
-          if(!literalHelperInputs(call,callee).empty()) {
-            // The exact actual operands can close a selector helper even
-            // when the native image has no callable BTF for that helper.
-            calls.emplace_back(call,false);literals.insert(call);continue;
-          }
-          if(!callee->hasLocalLinkage())continue;
+          bool record=false;
           // A callback record is not a reason to import machine effects
           // into this caller. Preserve the typed direct helper dependency;
           // its actual assembly remains a separate compilation obligation.
-          if(llvm::any_of(instructions(callee),[](auto &operation) {
+          bool assembly=llvm::any_of(instructions(callee),[](auto &operation) {
             auto *invoke=dyn_cast<CallBase>(&operation);
             return invoke && invoke->isInlineAsm();
-          }))continue;
-          bool selected=false;
-          for(auto &argument:call->args())
+          });
+          if(callee->hasLocalLinkage() && !assembly)for(auto &argument:call->args())
             if(localCallbackRecord(dyn_cast<AllocaInst>(getUnderlyingObject(argument)),source)) {
-              calls.emplace_back(call,true);selected=true;break;
+              record=true;break;
             }
+          if(!source.prototype(callee) && callsAbsentParameter(call,callee,source)) {
+            calls.emplace_back(call,record);absent.insert(call);continue;
+          }
+          if(!literalHelperInputs(call,callee).empty()) {
+            // A selector proof may need the actual local record as well.
+            // Keep that independently supported inlining path if proof of
+            // the literal operands alone refuses the remaining callback.
+            calls.emplace_back(call,record);literals.insert(call);continue;
+          }
+          if(record) {calls.emplace_back(call,true);continue;}
+          if(!callee->hasLocalLinkage() || assembly)continue;
           // A private IR helper may have no native FUNC/prototype after
           // native optimization. Inline its actual body rather than inventing
           // a callback contract for that missing signature.
-          if(!selected && !source.prototype(callee) && closedPrivateCallbacks(call,callee,source))
+          if(!source.prototype(callee) && closedPrivateCallbacks(call,callee,source))
             calls.emplace_back(call,false);
         }
       }
@@ -297,6 +299,13 @@ struct CallbackSpecialize {
         bool literal=literals.count(call);
         bool inlined=missing ? inlineAbsentHelper(call,callee) : literal ?
           inlineLiteralHelper(call,callee) : InlineFunction(*call,information).isSuccess();
+        if(!inlined && record && (missing || literal)) {
+          // A failed optional partial evaluation must not suppress ordinary
+          // inlining with a proved, typed local callback record. No target,
+          // field effect, machine-memory permission or loop cap is invented.
+          inlined=InlineFunction(*call,information).isSuccess();
+          missing=false;literal=false;
+        }
         if(inlined) {
           changed.insert(caller);if(missing)++absentCallbackInlined;
           else if(literal){++literalHelpersInlined;callbacks.insert(caller);}

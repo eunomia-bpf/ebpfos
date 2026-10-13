@@ -1,0 +1,286 @@
+kind,function,arm,stage,count,instructions,busybox,core,image,detail
+source_query,,before,verified,52,,,,,local_records=0;literal_helpers=0
+source_query,,after,verified,52,,,,,local_records=35;literal_helpers=20
+source_calls,__register_btf_kfunc_id_set,before,,0,813,,,,"callees=__do_trace_kfree,__ebpfos_direct_varargs__printk,__ebpfos_direct_varargs_snprintf,__kmalloc_cache_noprof,__kmalloc_noprof,__sort_r,btf_check_iter_arg,btf_get_module_btf,btf_put,btf_type_skip_modifiers,kfree,strcmp"
+source_calls,__register_btf_kfunc_id_set,after,,0,1270,,,,"callees=__do_trace_kfree,__ebpfos_direct_varargs__printk,__ebpfos_direct_varargs_snprintf,__kmalloc_cache_noprof,__kmalloc_noprof,btf_check_iter_arg,btf_get_module_btf,btf_id_cmp_func.10397,btf_kfunc_kop_desc_cmp,btf_put,btf_type_skip_modifiers,kfree,strcmp"
+source_calls,__x64_sys_setgroups,before,,0,202,,,,"callees=__ebpfos_asm_role___get_user_4_u_,__sort_r,cap_capable,groups_alloc,kvfree,set_current_groups"
+source_calls,__x64_sys_setgroups,after,,0,433,,,,"callees=__ebpfos_asm_role___get_user_4_u_,cap_capable,gid_cmp,groups_alloc,kvfree,set_current_groups"
+source_calls,acpi_fan_probe,before,,0,745,,,,"callees=__devm_add_action,__ebpfos_callback_265,__ebpfos_direct_varargs__dev_err,__ebpfos_direct_varargs__dev_info,__sort_r,acpi_check_dsm,acpi_device_update_power,acpi_evaluate_dsm,acpi_evaluate_object,acpi_extract_package,acpi_fan_create_attributes,acpi_fan_delete_attributes,acpi_fan_dsm_set_trip_points,acpi_get_handle,acpi_install_notify_handler,acpi_remove_notify_handler,devm_kmalloc,kernfs_remove_by_name_ns,kfree,strncmp,sysfs_do_create_link_sd,thermal_cooling_device_unregister"
+source_calls,acpi_fan_probe,after,,0,958,,,,"callees=__devm_add_action,__ebpfos_callback_265,__ebpfos_direct_varargs__dev_err,__ebpfos_direct_varargs__dev_info,acpi_check_dsm,acpi_device_update_power,acpi_evaluate_dsm,acpi_evaluate_object,acpi_extract_package,acpi_fan_create_attributes,acpi_fan_delete_attributes,acpi_fan_dsm_set_trip_points,acpi_fan_speed_cmp,acpi_get_handle,acpi_install_notify_handler,acpi_remove_notify_handler,devm_kmalloc,kernfs_remove_by_name_ns,kfree,strncmp,sysfs_do_create_link_sd,thermal_cooling_device_unregister"
+source_calls,add_subprog,before,,0,108,,,,"callees=__ebpfos_direct_varargs_verbose,__sort_r,bpf_find_containing_subprog"
+source_calls,add_subprog,after,,0,343,,,,"callees=__ebpfos_direct_varargs_verbose,bpf_find_containing_subprog,cmp_subprogs"
+source_calls,alloc_groups_to_nodes,before,,0,63,,,,callees=__sort_r
+source_calls,alloc_groups_to_nodes,after,,0,296,,,,callees=ncpus_cmp_func
+source_calls,arch_prepare_bpf_dispatcher,before,,0,27,,,,"callees=__sort_r,emit_bpf_dispatcher"
+source_calls,arch_prepare_bpf_dispatcher,after,,0,260,,,,"callees=cmp_ips,emit_bpf_dispatcher"
+source_calls,bpf_add_kfunc_desc,before,,0,482,,,,"callees=__ebpfos_direct_varargs_verbose,__kmalloc_cache_noprof,__kmalloc_large_noprof,__sort_r,btf_distill_func_proto,fetch_kfunc_meta,kallsyms_lookup_name"
+source_calls,bpf_add_kfunc_desc,after,,0,695,,,,"callees=__ebpfos_direct_varargs_verbose,__kmalloc_cache_noprof,__kmalloc_large_noprof,btf_distill_func_proto,fetch_kfunc_meta,kallsyms_lookup_name,kfunc_desc_cmp_by_id_off"
+source_calls,bpf_compute_subprog_arg_access,before,,0,765,,,,"callees=__ebpfos_direct_varargs_bpf_verifier_log_write,__ebpfos_direct_varargs_snprintf,__kvmalloc_node_noprof,__sort_r,analyze_subprog,bpf_vlog_reset,call_instance,fmt_spis_mask,kvfree,print_bpf_insn"
+source_calls,bpf_compute_subprog_arg_access,after,,0,969,,,,"callees=__ebpfos_direct_varargs_bpf_verifier_log_write,__ebpfos_direct_varargs_snprintf,__kvmalloc_node_noprof,analyze_subprog,bpf_vlog_reset,call_instance,cmp_instances,fmt_spis_mask,kvfree,print_bpf_insn"
+source_calls,bpf_do_misc_fixups,before,,5,2443,,,,"callees=__ebpfos_direct_varargs_bpf_log,__ebpfos_direct_varargs_bpf_verifier_log_write,__kvmalloc_node_noprof,__sort_r,adjust_jmp_off,bpf_fixup_kfunc_call,bpf_jit_add_poke_descriptor,bpf_jit_get_kop_payload,bpf_jit_inlines_helper_call,bpf_jit_supports_far_kfunc_call,bpf_patch_insn_data,bpf_user_rnd_init_once,bpf_validate_kop_proof_seq,kvfree,verifier_remove_insns"
+source_calls,bpf_do_misc_fixups,after,,5,2631,,,,"callees=__ebpfos_direct_varargs_bpf_log,__ebpfos_direct_varargs_bpf_verifier_log_write,__kvmalloc_node_noprof,adjust_jmp_off,bpf_fixup_kfunc_call,bpf_jit_add_poke_descriptor,bpf_jit_get_kop_payload,bpf_jit_inlines_helper_call,bpf_jit_supports_far_kfunc_call,bpf_patch_insn_data,bpf_user_rnd_init_once,bpf_validate_kop_proof_seq,kfunc_desc_cmp_by_imm_off,kvfree,verifier_remove_insns"
+source_calls,btf_check_sec_info,before,,0,116,,,,"callees=__sort_r,btf_verifier_log"
+source_calls,btf_check_sec_info,after,,0,341,,,,"callees=btf_sec_info_cmp,btf_verifier_log"
+source_calls,btf_parse_struct_metas,before,,0,428,,,,"callees=__kmalloc_cache_noprof,__sort_r,btf_find_by_name_kind,btf_find_kptr,btf_parse_fields,btf_struct_metas_free,kfree,krealloc_node_align_noprof"
+source_calls,btf_parse_struct_metas,after,,0,655,,,,"callees=__kmalloc_cache_noprof,btf_find_by_name_kind,btf_find_kptr,btf_id_cmp_func.10397,btf_parse_fields,btf_struct_metas_free,kfree,krealloc_node_align_noprof"
+source_calls,btf_relocate,before,,0,1304,,,,"callees=__ebpfos_direct_varargs__printk,__kvmalloc_node_noprof,__sort_r,btf_field_iter_init,btf_field_iter_next,cmp_btf_name_size,kvfree"
+source_calls,btf_relocate,after,,0,1502,,,,"callees=__ebpfos_direct_varargs__printk,__kvmalloc_node_noprof,btf_field_iter_init,btf_field_iter_next,cmp_btf_name_size,kvfree"
+source_calls,clean_sort_range,before,,0,101,,,,callees=__sort_r
+source_calls,clean_sort_range,after,,0,332,,,,callees=cmp_range
+source_calls,e820__update_table,before,,0,236,,,,callees=__sort_r
+source_calls,e820__update_table,after,,0,457,,,,callees=cpcompare
+source_calls,groups_sort,before,,0,19,,,,callees=__sort_r
+source_calls,groups_sort,after,,0,256,,,,callees=gid_cmp
+source_calls,register_btf_id_dtor_kfuncs,before,,0,404,,,,"callees=__ebpfos_direct_varargs__printk,__sort_r,btf_get_module_btf,btf_put,kfree,krealloc_node_align_noprof,strcmp"
+source_calls,register_btf_id_dtor_kfuncs,after,,0,629,,,,"callees=__ebpfos_direct_varargs__printk,btf_get_module_btf,btf_id_cmp_func.10397,btf_put,kfree,krealloc_node_align_noprof,strcmp"
+source_calls,setup_xstate_cache,before,,0,99,,,,callees=__sort_r
+source_calls,setup_xstate_cache,after,,0,322,,,,callees=compare_xstate_offsets
+source_calls,sort_extable,before,,0,20,,,,callees=__sort_r
+source_calls,sort_extable,after,,0,198,,,,"callees=cmp_ex_sort,swap_ex"
+source_calls,sort_insn_array_uniq,before,,0,51,,,,callees=__sort_r
+source_calls,sort_insn_array_uniq,after,,0,288,,,,callees=cmp_ptr_to_u32
+source_calls,sort_main_extable,before,,0,42,,,,"callees=__ebpfos_direct_varargs__printk,__sort_r"
+source_calls,sort_main_extable,after,,0,213,,,,"callees=__ebpfos_direct_varargs__printk,cmp_ex_sort,swap_ex"
+source_calls,sort_range,before,,0,17,,,,callees=__sort_r
+source_calls,sort_range,after,,0,250,,,,callees=cmp_range
+source_calls,static_call_init,before,,0,181,,,,"callees=__mutex_lock_slowpath,__mutex_unlock_slowpath,__sort_r,arch_static_call_transform,cpus_read_lock,cpus_read_unlock"
+source_calls,static_call_init,after,,0,354,,,,"callees=__mutex_lock_slowpath,__mutex_unlock_slowpath,arch_static_call_transform,cpus_read_lock,cpus_read_unlock,static_call_site_cmp,static_call_site_swap"
+barrier_reach,do_swap,before,,,,836,1575,14858,saved WK graph; dependency reach only
+barrier_reach,__sort_r,before,,,,836,1575,14857,saved WK graph; dependency reach only
+barrier_reach,__vfs_getxattr,before,,,,838,1575,14846,saved WK graph; dependency reach only
+barrier_reach,__wake_up_common,before,,,,837,1576,14847,saved WK graph; dependency reach only
+barrier_reach,do_swap,after,,,,0,0,6,saved WK graph; dependency reach only
+barrier_reach,__sort_r,after,,,,0,0,5,saved WK graph; dependency reach only
+barrier_reach,__vfs_getxattr,after,,,,838,1575,14846,saved WK graph; dependency reach only
+barrier_reach,__wake_up_common,after,,,,837,1576,14847,saved WK graph; dependency reach only
+scoped_compilation,__register_btf_kfunc_id_set,before,compiled,,675,,,,
+wk_context_difference,__register_btf_kfunc_id_set,,instruction_count_differs,,675,,,,WK instructions=681; cause unisolated; no original-object equality claim
+scoped_compilation,__x64_sys_setgroups,before,codegen,,,,,,"error: kernel-src/kernel/groups.c:64:7: in function __x64_sys_setgroups i64 (ptr): only small returns supported
+
+"
+scoped_compilation,__register_btf_kfunc_id_set,after,compiled,,921,,,,
+scoped_compilation,__x64_sys_setgroups,after,codegen,,,,,,"error: kernel-src/kernel/groups.c:64:7: in function __x64_sys_setgroups i64 (ptr): only small returns supported
+
+"
+scoped_compilation,acpi_fan_probe,before,compiled,,631,,,,
+scoped_compilation,add_subprog,before,compiled,,99,,,,
+wk_context_difference,add_subprog,,instruction_count_differs,,99,,,,WK instructions=105; cause unisolated; no original-object equality claim
+scoped_compilation,acpi_fan_probe,after,compiled,,926,,,,
+scoped_compilation,add_subprog,after,compiled,,366,,,,
+scoped_compilation,alloc_groups_to_nodes,before,compiled,,39,,,,
+scoped_compilation,arch_prepare_bpf_dispatcher,before,compiled,,37,,,,
+scoped_compilation,alloc_groups_to_nodes,after,compiled,,167,,,,
+scoped_compilation,arch_prepare_bpf_dispatcher,after,compiled,,149,,,,
+scoped_compilation,bpf_add_kfunc_desc,before,compiled,,500,,,,
+scoped_compilation,bpf_compute_subprog_arg_access,before,compiled,,648,,,,
+scoped_compilation,bpf_add_kfunc_desc,after,compiled,,728,,,,
+scoped_compilation,bpf_compute_subprog_arg_access,after,compiled,,759,,,,
+scoped_compilation,btf_check_sec_info,before,compiled,,108,,,,
+scoped_compilation,bpf_do_misc_fixups,before,types,,,,,,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi bpf_patch_insn_data
+pointer_result_abi __kvmalloc_node_noprof
+ADDRESS_VALUE_ARGUMENTS bpf_patch_insn_data arguments=1 unused=0 read=1
+ADDRESS_VALUE_ARGUMENTS bpf_jit_get_kop_payload arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS bpf_jit_add_poke_descriptor arguments=1 unused=0 read=1
+SCALAR_ARG_PACKETS functions=4 calls=25 parameter_projections=0 address_values=4
+unresolved indirect call in bpf_do_misc_fixups: i32 (i64, ptr) struct bpf_kop.instantiate_insn unattributed_memory_writes line=1684
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) struct bpf_verifier_ops.gen_ld_abs no_function_targets unattributed_memory_writes line=1881
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) memory_flow missing_btf_prototype no_function_targets line=2198
+unresolved indirect call in bpf_do_misc_fixups: ptr (i32, ptr) struct bpf_verifier_ops.get_func_proto unattributed_memory_writes line=2525
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) memory_flow missing_btf_prototype no_function_targets line=2606
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":198,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":13,""indexed_object_arguments"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":2,""pointer_exchanges"":0,""pointer_values"":212,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":3,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+scoped_compilation,btf_check_sec_info,after,compiled,,183,,,,
+scoped_compilation,btf_parse_struct_metas,before,compiled,,301,,,,
+wk_context_difference,btf_parse_struct_metas,,instruction_count_differs,,301,,,,WK instructions=305; cause unisolated; no original-object equality claim
+scoped_compilation,bpf_do_misc_fixups,after,types,,,,,,"unctions=0 scratch_bytes=0
+pointer_result_abi bpf_patch_insn_data
+pointer_result_abi __kvmalloc_node_noprof
+ADDRESS_VALUE_ARGUMENTS bpf_patch_insn_data arguments=1 unused=0 read=1
+ADDRESS_VALUE_ARGUMENTS bpf_jit_get_kop_payload arguments=2 unused=0 read=2
+ADDRESS_VALUE_ARGUMENTS bpf_jit_add_poke_descriptor arguments=1 unused=0 read=1
+ADDRESS_VALUE_ARGUMENTS kfunc_desc_cmp_by_imm_off arguments=2 unused=0 read=2
+SCALAR_ARG_PACKETS functions=4 calls=28 parameter_projections=0 address_values=6
+unresolved indirect call in bpf_do_misc_fixups: i32 (i64, ptr) struct bpf_kop.instantiate_insn unattributed_memory_writes line=1684
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) struct bpf_verifier_ops.gen_ld_abs no_function_targets unattributed_memory_writes line=1881
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) memory_flow missing_btf_prototype no_function_targets line=2198
+unresolved indirect call in bpf_do_misc_fixups: ptr (i32, ptr) struct bpf_verifier_ops.get_func_proto unattributed_memory_writes line=2525
+unresolved indirect call in bpf_do_misc_fixups: i32 (ptr, ptr) memory_flow missing_btf_prototype no_function_targets line=2606
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":194,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":13,""indexed_object_arguments"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":2,""pointer_exchanges"":0,""pointer_values"":226,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":3,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+scoped_compilation,btf_parse_struct_metas,after,compiled,,419,,,,
+scoped_compilation,btf_relocate,before,compiled,,896,,,,
+wk_context_difference,btf_relocate,,instruction_count_differs,,896,,,,WK instructions=902; cause unisolated; no original-object equality claim
+scoped_compilation,clean_sort_range,before,compiled,,93,,,,
+scoped_compilation,clean_sort_range,after,compiled,,218,,,,
+scoped_compilation,e820__update_table,before,compiled,,389,,,,
+scoped_compilation,btf_relocate,after,compiled,,1049,,,,
+scoped_compilation,e820__update_table,after,compiled,,513,,,,
+scoped_compilation,groups_sort,before,compiled,,20,,,,
+scoped_compilation,groups_sort,after,compiled,,128,,,,
+scoped_compilation,setup_xstate_cache,before,compiled,,85,,,,
+scoped_compilation,register_btf_id_dtor_kfuncs,before,compiled,,302,,,,
+scoped_compilation,setup_xstate_cache,after,compiled,,201,,,,
+scoped_compilation,sort_extable,before,compiled,,29,,,,
+scoped_compilation,sort_extable,after,compiled,,129,,,,
+scoped_compilation,register_btf_id_dtor_kfuncs,after,compiled,,415,,,,
+scoped_compilation,sort_insn_array_uniq,before,compiled,,49,,,,
+scoped_compilation,sort_main_extable,before,compiled,,52,,,,
+scoped_compilation,sort_insn_array_uniq,after,compiled,,159,,,,
+scoped_compilation,sort_main_extable,after,compiled,,162,,,,
+scoped_compilation,sort_range,before,compiled,,19,,,,
+scoped_compilation,sort_range,after,compiled,,142,,,,
+scoped_compilation,static_call_init,before,compiled,,125,,,,
+scoped_compilation,static_call_init,after,compiled,,247,,,,
+host_control,data-write,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""data-write"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":false}"
+host_control,data-read,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""data-read"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":false}"
+host_control,callback-write,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""callback-write"",""pass"":true,""scoped_callback_write"":true,""unknown_writes"":false}"
+host_control,callback-read,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""callback-read"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":false}"
+host_control,partial,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""partial"",""pass"":true,""scoped_callback_write"":true,""unknown_writes"":false}"
+host_control,overrun,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""overrun"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,unknown,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""unknown"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,missing,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""missing"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,malformed,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""malformed"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,extra-pointer,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""extra-pointer"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,erased-data,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""erased-data"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,bundle,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""bundle"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,unknown-index,,pass,,,,,,"{""kind"":""lowered_memory_control"",""mode"":""unknown-index"",""pass"":true,""scoped_callback_write"":false,""unknown_writes"":true}"
+host_control,direct,,pass,,,,,,"{""accepted"":true,""kind"":""immutable_load_control"",""mode"":""direct"",""pass"":true}"
+host_control,getter-context,,pass,,,,,,"{""accepted"":true,""kind"":""immutable_load_control"",""mode"":""getter-context"",""pass"":true}"
+host_control,mutable,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""mutable"",""pass"":true}"
+host_control,external-init,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""external-init"",""pass"":true}"
+host_control,volatile,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""volatile"",""pass"":true}"
+host_control,atomic,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""atomic"",""pass"":true}"
+host_control,offset,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""offset"",""pass"":true}"
+host_control,partial,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""partial"",""pass"":true}"
+host_control,partition,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""partition"",""pass"":true}"
+host_control,partition-parent,,pass,,,,,,"{""accepted"":false,""kind"":""immutable_load_control"",""mode"":""partition-parent"",""pass"":true}"
+host_control,wrong-target,,pass,,,,,,"{""accepted"":true,""kind"":""immutable_load_control"",""mode"":""wrong-target"",""pass"":true}"
+host_control,return,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""return"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":false}"
+host_control,frame,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""frame"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":false}"
+host_control,missing,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""missing"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,malformed,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""malformed"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,extra-pointer,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""extra-pointer"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,bundle,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""bundle"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,ordinary,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""ordinary"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,invalid-id,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""invalid-id"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,source-token,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-token"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":false}"
+host_control,source-missing,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-missing"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,source-malformed,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-malformed"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,source-neighbor,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-neighbor"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,source-durable,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-durable"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":false}"
+host_control,source-bad-attribute,,pass,,,,,,"{""kind"":""readonly_koperation_control"",""mode"":""source-bad-attribute"",""newly_closed_fields"":0,""pass"":true,""unknown_writes"":true}"
+host_control,none,,pass,,,,,,"{""function"":false,""kind"":""koperation_lookup_control"",""memory"":false,""metadata_kinds_after"":40,""metadata_kinds_before"":40,""mode"":""none"",""pass"":true,""readonly"":false}"
+host_control,unrelated,,pass,,,,,,"{""function"":false,""kind"":""koperation_lookup_control"",""memory"":false,""metadata_kinds_after"":41,""metadata_kinds_before"":41,""mode"":""unrelated"",""pass"":true,""readonly"":false}"
+host_control,missing-memory,,pass,,,,,,"{""function"":true,""kind"":""koperation_lookup_control"",""memory"":false,""metadata_kinds_after"":42,""metadata_kinds_before"":42,""mode"":""missing-memory"",""pass"":true,""readonly"":false}"
+host_control,malformed-function,,pass,,,,,,"{""function"":false,""kind"":""koperation_lookup_control"",""memory"":false,""metadata_kinds_after"":42,""metadata_kinds_before"":42,""mode"":""malformed-function"",""pass"":true,""readonly"":false}"
+host_control,memory-read,,pass,,,,,,"{""function"":true,""kind"":""koperation_lookup_control"",""memory"":true,""metadata_kinds_after"":43,""metadata_kinds_before"":43,""mode"":""memory-read"",""pass"":true,""readonly"":false}"
+host_control,memory-write,,pass,,,,,,"{""function"":true,""kind"":""koperation_lookup_control"",""memory"":true,""metadata_kinds_after"":43,""metadata_kinds_before"":43,""mode"":""memory-write"",""pass"":true,""readonly"":false}"
+host_control,readonly,,pass,,,,,,"{""function"":true,""kind"":""koperation_lookup_control"",""memory"":false,""metadata_kinds_after"":43,""metadata_kinds_before"":43,""mode"":""readonly"",""pass"":true,""readonly"":true}"
+host_control,extract,,pass,,,,,,"{""function"":true,""kind"":""koperation_lookup_control"",""memory"":true,""metadata_kinds_after"":43,""metadata_kinds_before"":43,""mode"":""extract"",""pass"":true,""readonly"":false}"
+host_control,protected-body,,pass,,,,,,"{""decoded_cache_present"":true,""kind"":""effect_cache_control"",""mode"":""protected-body"",""pass"":true,""source_writes"":false}"
+host_control,protected-store,,pass,,,,,,"{""decoded_cache_present"":true,""kind"":""effect_cache_control"",""mode"":""protected-store"",""pass"":true,""source_writes"":false}"
+host_control,protected-declaration,,pass,,,,,,"{""decoded_cache_present"":true,""kind"":""effect_cache_control"",""mode"":""protected-declaration"",""pass"":true,""source_writes"":true}"
+host_control,source-token,,pass,,,,,,"{""decoded_cache_present"":false,""kind"":""effect_cache_control"",""mode"":""source-token"",""pass"":true,""source_writes"":false}"
+host_control,ordinary-write,,pass,,,,,,"{""decoded_cache_present"":true,""kind"":""effect_cache_control"",""mode"":""ordinary-write"",""pass"":true,""source_writes"":true}"
+host_control,,,pass,,,,,,"{""actual_footprint_retained"":true,""expired"":true,""kind"":""cpu_source_lifetime_control"",""pass"":true}"
+host_control,record,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""record"",""pass"":true,""selected"":true,""source_type"":135,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,scalar,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""scalar"",""pass"":true,""selected"":true,""source_type"":1,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,data-store,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""data-store"",""pass"":true,""selected"":true,""source_type"":135,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,callback-store,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""callback-store"",""pass"":true,""selected"":true,""source_type"":135,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,callback-load,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""callback-load"",""pass"":true,""selected"":true,""source_type"":135,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,wrong-layout,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""wrong-layout"",""pass"":true,""selected"":true,""source_type"":0,""unknown_writer"":false,""unresolved_call"":false}"
+host_control,missing-tag,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""missing-tag"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,malformed-tag,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""malformed-tag"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,wrong-helper,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""wrong-helper"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,bundle,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""bundle"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,argument,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""argument"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,wrong-section,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""wrong-section"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,extra-input,,pass,,,,,,"{""kind"":""cpu_selection_control"",""mode"":""extra-input"",""pass"":true,""selected"":false,""source_type"":0,""unknown_writer"":true,""unresolved_call"":true}"
+host_control,matched,,pass,,,,,,"{""indirect"":false,""kind"":""stock_helper_control"",""mode"":""matched"",""pass"":true}"
+host_control,missing,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""missing"",""pass"":true}"
+host_control,bad-name,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""bad-name"",""pass"":true}"
+host_control,bad-width,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""bad-width"",""pass"":true}"
+host_control,wrong-id,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""wrong-id"",""pass"":true}"
+host_control,argument,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""argument"",""pass"":true}"
+host_control,return-width,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""return-width"",""pass"":true}"
+host_control,writes,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""writes"",""pass"":true}"
+host_control,bundle,,pass,,,,,,"{""indirect"":true,""kind"":""stock_helper_control"",""mode"":""bundle"",""pass"":true}"
+host_control,retained,,pass,,,,,,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""retained"",""pass"":true,""targets"":1}"
+host_control,stored,,pass,,,,,,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""stored"",""pass"":true,""targets"":2}"
+host_control,mixed,,pass,,,,,,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""mixed"",""pass"":true,""targets"":2}"
+host_control,erased,,pass,,,,,,"{""closed"":true,""kind"":""cpu_initializer_control"",""mode"":""erased"",""pass"":true,""targets"":1}"
+host_control,missing,,pass,,,,,,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""missing"",""pass"":true,""targets"":0}"
+host_control,wrong-type,,pass,,,,,,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""wrong-type"",""pass"":true,""targets"":0}"
+host_control,extra-operand,,pass,,,,,,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""extra-operand"",""pass"":true,""targets"":0}"
+host_control,external,,pass,,,,,,"{""closed"":false,""kind"":""cpu_initializer_control"",""mode"":""external"",""pass"":true,""targets"":0}"
+host_control,metadata-only,,pass,,,,,,"{""address_taken"":false,""kind"":""cpu_initializer_control"",""mode"":""metadata-only"",""pass"":true,""survives_dce"":false}"
+host_control,liveness,,pass,,,,,,"{""address_taken"":true,""kind"":""cpu_initializer_control"",""mode"":""liveness"",""pass"":true,""survives_dce"":true}"
+host_control,original,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""original"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":false}"
+host_control,data,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""data"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":false}"
+host_control,scalar,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""scalar"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":false}"
+host_control,callback,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""callback"",""pass"":true,""scoped_writer"":true,""source_type"":0,""unknown_writer"":false}"
+host_control,overlap,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""overlap"",""pass"":true,""scoped_writer"":true,""source_type"":0,""unknown_writer"":false}"
+host_control,overrun,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""overrun"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,load,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""load"",""pass"":true,""scoped_writer"":false,""source_type"":103,""unknown_writer"":false}"
+host_control,scalar-load,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""scalar-load"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":false}"
+host_control,narrow-load,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":false,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""narrow-load"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":false}"
+host_control,no-source-init,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""no-source-init"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,erased,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""erased"",""pass"":true,""scoped_writer"":true,""source_type"":0,""unknown_writer"":false}"
+host_control,wrong-layout,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""wrong-layout"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,missing-tag,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""missing-tag"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,not-percpu,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""not-percpu"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,metadata-only,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""metadata-only"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,unknown-address,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""unknown-address"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,mixed-domain,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":false,""kind"":""cpu_assembly_domain_control"",""mode"":""mixed-domain"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+host_control,wrong-segment,,pass,,,,,,"{""callback_reads"":false,""callback_writes"":true,""domain"":true,""kind"":""cpu_assembly_domain_control"",""mode"":""wrong-segment"",""pass"":true,""scoped_writer"":false,""source_type"":0,""unknown_writer"":true}"
+literal_record_fallback,constant,,pass,,,,,,inlined=1
+literal_record_fallback,open,,pass,,,,,,inlined=0
+literal_record_fallback,external,,pass,,,,,,inlined=0
+literal_record_fallback,assembly,,pass,,,,,,inlined=0
+literal_record_fallback,contract,,pass,,,,,,inlined=0
+literal_record_fallback,bundle,,pass,,,,,,inlined=0
+literal_record_fallback,optnone,,pass,,,,,,inlined=0
+literal_record_fallback,unknown-selector,,pass,,,,,,inlined=1
+original_body_comparison,__sort_r,,LLVM_diff_equal,,,,,,
+original_body_comparison,acpi_fan_notify_handler,,LLVM_diff_equal,,,,,,
+original_body_comparison,acpi_fan_notify_remove,,LLVM_diff_equal,,,,,,
+original_body_comparison,acpi_fan_speed_cmp,,LLVM_diff_equal,,,,,,
+original_body_comparison,btf_id_cmp_func.10397,,LLVM_diff_equal,,,,,,
+original_body_comparison,btf_kfunc_kop_desc_cmp,,LLVM_diff_equal,,,,,,
+original_body_comparison,btf_sec_info_cmp,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_btf_name_size,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_ex_sort,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_instances,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_ips,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_ptr_to_u32,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_range,,LLVM_diff_equal,,,,,,
+original_body_comparison,cmp_subprogs,,LLVM_diff_equal,,,,,,
+original_body_comparison,compare_xstate_offsets,,LLVM_diff_equal,,,,,,
+original_body_comparison,cpcompare,,LLVM_diff_equal,,,,,,
+original_body_comparison,disasm_kfunc_name,,LLVM_diff_equal,,,,,,
+original_body_comparison,do_swap,,LLVM_diff_equal,,,,,,
+original_body_comparison,gid_cmp,,LLVM_diff_equal,,,,,,
+original_body_comparison,kfunc_desc_cmp_by_id_off,,LLVM_diff_equal,,,,,,
+original_body_comparison,kfunc_desc_cmp_by_imm_off,,LLVM_diff_equal,,,,,,
+original_body_comparison,ncpus_cmp_func,,LLVM_diff_equal,,,,,,
+original_body_comparison,sort,,LLVM_diff_equal,,,,,,
+original_body_comparison,sort_nonatomic,,LLVM_diff_equal,,,,,,
+original_body_comparison,sort_r,,LLVM_diff_equal,,,,,,
+original_body_comparison,sort_r_nonatomic,,LLVM_diff_equal,,,,,,
+original_body_comparison,static_call_site_cmp,,LLVM_diff_equal,,,,,,
+original_body_comparison,static_call_site_swap,,LLVM_diff_equal,,,,,,
+original_body_comparison,swap_ex,,LLVM_diff_equal,,,,,,
+original_body_comparison,verbose,,LLVM_diff_equal,,,,,,
+initial_source_selection,,,refused,,,,,,Four requested helper names have no original definition
+duplicate_lowering,,,refused,,,,,,indirect fields already lowered; use scoped optional-rule query
+metadata_only_liveness,,,failed_then_corrected,,,,,,WK reader asserted null ValueAsMetadata; retain metadata references during selection
+host_build,,,failed_then_corrected,,,,,,C++ conditional pointer operands needed common Value type
+baseline_new_control,,,reproduced,,,,,,Old optional selector refusal suppresses local-record inlining; baseline assertion exit -6
+scope_linkage,,,corrected,,,,,,Preserve private source helper linkage; restore retained data attributes
+kvm_differential,,,not_run,,,,,,No new closure fixture or guest
+whole_image_admission,,,pending_WK,,,,,,No full image compilation/admission launched by SC

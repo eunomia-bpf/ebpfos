@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Optional proof suppressed a supported local-record rule](lessons/optional-proof-suppressed-local-record.md) — A literal-only refusal skipped valid callback-record inlining on the shared sorting path.
+
 - [Reduced function comparisons](lessons/llvm-diff-reduced-function-scope.md) — LLVM's module comparison crashed; three reduced function pairs matched, with the enclosing graph still unproved.
 
 - [Matching layouts did not resolve a native BTF argument](lessons/duplicate-native-btf-record-contracts.md) — Three VMA records pass layout matching; nominal ambiguity withholds the enclosing-object contract.

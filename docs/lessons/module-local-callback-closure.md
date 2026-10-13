@@ -1,5 +1,12 @@
 # One LLVM module did not contain every possible callback
 
+The [October 13 sorting check/CSV](../../experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
+initially exported six diagnostic roots before call discovery, suppressing
+private-helper rules. Selection now preserves source function linkage;
+temporary retention only prevents deletion. All 26 saved incoming sorting
+callers are inspected, with no signature-wide target enumeration or external
+input closure inferred from that selected module.
+
 Enumerating address-taken functions in one module is unsound when an external caller can pass another module's callback. A signature match describes possible types, not a closed target set.
 
 ## What happened

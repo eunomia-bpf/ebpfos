@@ -1,5 +1,13 @@
 # Compiler-owned references need LLVM liveness
 
+The [October 13 sorting comparison/CSV](../../experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
+repeats this trap in a bounded source query: GlobalDCE drops metadata-only
+binding targets, then WK extraction asserts on a null ValueAsMetadata.
+The diagnostic now retains every referenced global during selection, removes
+the temporary retention list, and restores retained source data attributes
+before analysis. Both 22-function extractions then complete. Raw failure and
+corrected reader remain in `results/sc-helper-parameter-types-20261013/`.
+
 Load metadata can be required by the kernel even when no executable instruction references it. Treating the compiler-emitted GPL license as an ordinary coalescible constant allowed GlobalDCE to remove it from a linked program. [LK C++ scalar-entry report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
 ## What happened
