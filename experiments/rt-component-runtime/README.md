@@ -1247,3 +1247,18 @@ native/eBPF KVM outcomes: eight held owner replacements, 250 whole-call markers,
 owner programs retain one shared owner-state map. Compiled publication median
 is 19.556 us, including transport. Nineteen CSVs retain the evidence; live
 BusyBox entry replacement remains open.
+
+## Aborting an owner update and resuming the old owner
+
+`run_load.py --owner-abort` rejects an unpublished owner's layout contract,
+closes that candidate and uses the existing compiled reopen operation to resume
+the unchanged old binding while its first call is still held. A new old-version
+call observes the conserved child reservation, and a fresh candidate then
+replaces the owner after its old call returns. `--owner-handover` repeats the
+preceding replacement protocol. [Analysis and CSVs](owner-abort-analysis.md)
+retain 180 matching comparisons, eight abort/re-entry trials followed by eight
+successful replacements, and 153 completed inputs/354 Linux calls. Compiled
+reopen/publication medians are 7.055/6.545 us, including transport. Twenty-one
+CSVs record the first run's eight overwritten owner load logs per guest and
+the corrected pair's seventeen separate logs. Live BusyBox entry replacement
+remains open.

@@ -32,3 +32,21 @@ September 25 adopted restricted unique IDs and line-separated emission in the hi
 ## Notice it early
 
 Compare the original fixture record count and IDs with the invocations and output paths the actual runner will produce. Exercise whitespace, empty and duplicate IDs before any guest starts, and check refusal rather than an empty passing matrix. The [retained fixture](https://github.com/eunomia-bpf/ebpfos/blob/3360cf4e853982374a9ab48ac09b240668447d7a/tests/kvm-test-busybox/check.sh) checks those malformed shapes with a stage stub; a real workload verdict still needs its guest oracle.
+
+## Two owner loads shared a verifier-log name, October 13
+
+The [RT owner-abort analysis/CSVs](../../experiments/rt-component-runtime/owner-abort-analysis.md)
+loads a rejected candidate and its fresh retry in the same trial and version
+slot. Both wrote `owner-code-<trial>-<slot>-verifier.log`. The first primary
+native/eBPF pair completed correctly, with seventeen distinct program IDs and
+matching state histories, but retained only nine owner load logs per guest.
+Eight earlier admission logs were overwritten and remain unavailable; later
+success logs do not reconstruct them. Raw:
+`results/rt-owner-abort-20261013-01/`.
+
+The filename now includes the loaded reference's non-repeating handle. The
+corrected pair is `results/rt-owner-abort-20261013-02/`; its extractor compares
+the complete earlier/final histories and checks a separate retained log for
+each loaded program. This repeats the existing result-path collision trap.
+It changes diagnostic output naming, not publication policy, verification or
+an ordinary call path. Both compressed raw roots remain retained.

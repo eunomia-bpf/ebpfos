@@ -3,6 +3,9 @@
 unsigned owner_reply_trials=0,owner_reply_correct=0,owner_reply_lost=0,owner_reply_busy=0,owner_reply_drains=0,owner_reply_cleaned=0;
 std::ofstream owner_reply_states("/output/owner-replies.csv"),owner_reply_times("/output/owner-reply-timings.csv");
 owner_reply_states<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";owner_reply_times<<"owner,trial,elapsed_ns\n";
+#ifdef RT_OWNER_ABORT
+std::ofstream owner_abort_children("/output/owner-abort-child.csv");owner_abort_children<<"owner,trial,event,result,ticket,generation,binding,holder,code_version,incarnation,input0,input1,complete_mm_storage\n";
+#endif
 auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,int fd,Blob memory,struct rt_runtime_owner *oracle,int (*native)(rt_runtime_request *),volatile struct rt_owner_reply_hold *native_hold
 #ifdef RT_OWNER_HANDOVER
  ,long long owner_prepared_ns=0
@@ -19,10 +22,10 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
 #endif
   reader.read(&value,sizeof(value));}else value=*oracle;return value;};
  auto hold_read=[&](){struct rt_owner_reply_hold value={};if(compiled)hold.read(&value,sizeof(value));else{value.armed=__sync_val_compare_and_swap(&native_hold->armed,0,0);value.entered=__sync_val_compare_and_swap(&native_hold->entered,0,0);value.stop=__sync_val_compare_and_swap(&native_hold->stop,0,0);value.timed_out=__sync_val_compare_and_swap(&native_hold->timed_out,0,0);}return value;};
- auto command=[&](rt_runtime_request &request){
+ auto command=[&](rt_runtime_request &request,bool tracked=true){(void)tracked;
 #ifdef RT_OWNER_HANDOVER
   bool owned=!strcmp(name,"parking");unsigned owner_version=owned?parking_owner.code_owner->current+1:1;ebpfos_u64 execution=0;
-  if(owned && request.operation!=RT_RUNTIME_ENTER)execution=parking_owner.code_owner->enter(0);
+  if(owned && tracked && request.operation!=RT_RUNTIME_ENTER)execution=parking_owner.code_owner->enter(0);
   int actual_fd=owned?parking_owner.owner_fd:fd;
   auto actual_native=owned && parking_owner.code_owner->current?native_parking_manager_2:native;
 #else
@@ -30,7 +33,7 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
 #endif
   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(actual_fd,&run)||run.retval)std::exit(32);}else if(actual_native(&request))std::exit(32);
 #ifdef RT_OWNER_HANDOVER
-  if(owned){if(request.operation!=RT_RUNTIME_ENTER)parking_owner.code_owner->marker("reply_test_command",request,owner_version);if(execution)parking_owner.code_owner->leave(0,execution);}
+  if(owned){if(tracked && request.operation!=RT_RUNTIME_ENTER)parking_owner.code_owner->marker("reply_test_command",request,owner_version);if(execution)parking_owner.code_owner->leave(0,execution);}
 #endif
 #ifdef RT_LEGACY_OWNER_REPLY
   return snapshot().result;
@@ -38,8 +41,8 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
   return request.response;
 #endif
  };
- ebpfos_u64 ticket=0;auto record=[&](const char *event,long long result){auto state=snapshot();read();owner_reply_states<<name<<','<<trial<<','<<event<<','<<result<<','<<ticket<<','<<state.inventory.generation<<','<<state.binding.code_version<<','<<state.slots[1].record.holders<<','<<state.slots[1].record.code_version<<','<<state.slots[1].incarnation;
-  auto hex=[&](const void *pointer,unsigned count){owner_reply_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i)owner_reply_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};for(auto &input:data.arrivals)hex(&input,sizeof(input));std::vector<unsigned char> mm(owned_extent);if(compiled){auto reader=owned[current];reader.fd=data.storage.fd;reader.read(mm.data(),mm.size());}else rt_vm_reference_snapshot(mm.data());hex(mm.data(),mm.size());owner_reply_states<<'\n';owner_reply_states.flush();};
+ ebpfos_u64 ticket=0;auto record=[&](const char *event,long long result,std::ostream *destination=nullptr){auto &output=destination?*destination:owner_reply_states;auto state=snapshot();read();output<<name<<','<<trial<<','<<event<<','<<result<<','<<ticket<<','<<state.inventory.generation<<','<<state.binding.code_version<<','<<state.slots[1].record.holders<<','<<state.slots[1].record.code_version<<','<<state.slots[1].incarnation;
+  auto hex=[&](const void *pointer,unsigned count){output<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i)output<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};for(auto &input:data.arrivals)hex(&input,sizeof(input));std::vector<unsigned char> mm(owned_extent);if(compiled){auto reader=owned[current];reader.fd=data.storage.fd;reader.read(mm.data(),mm.size());}else rt_vm_reference_snapshot(mm.data());hex(mm.data(),mm.size());output<<'\n';output.flush();};
  struct rt_owner_reply_hold control={1,0,0,0};if(compiled)hold.write(&control,sizeof(control));else{native_hold->entered=0;native_hold->stop=0;native_hold->timed_out=0;__sync_lock_test_and_set(&native_hold->armed,1);}
 #ifdef RT_OWNER_HANDOVER
  ebpfos_u64 outer_first=0;unsigned outer_version=1;if(!strcmp(name,"parking")){outer_version=parking_owner.code_owner->current+1;outer_first=parking_owner.code_owner->enter(0);}
@@ -55,6 +58,18 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
 #ifdef RT_OWNER_HANDOVER
  if(!strcmp(name,"parking")){parking_owner.code_owner->marker("second_reply",second,outer_version);parking_owner.code_owner->leave(1,outer_second);parking_owner.code_owner->close_held(trial,parking_owner.code_owner->current^1);}
 #endif
+#ifdef RT_OWNER_ABORT
+ if(!strcmp(name,"parking")){
+  auto before=snapshot();parking_owner.code_owner->child(trial,"old_owner_before_abort",before);record("before_owner_abort",ticket,&owner_abort_children);
+  parking_owner.code_owner->abort_held(trial,parking_owner.code_owner->current^1);
+  auto after=snapshot();failures+=memcmp(&before,&after,offsetof(struct rt_runtime_owner,description))!=0;
+  parking_owner.code_owner->child(trial,"old_owner_reopened",after);record("old_owner_reopened",0,&owner_abort_children);
+  auto query_ticket=parking_owner.code_owner->enter(1);rt_runtime_request query={};query.operation=RT_RUNTIME_SCAN;query.expected=reserved.binding.code_version;
+  expect(command(query,false),-EBUSY,"resumed old owner still sees the pending child reservation");parking_owner.code_owner->marker("abort_reentry",query,outer_version);parking_owner.code_owner->leave(1,query_ticket);
+  failures+=returned.load();record("old_owner_reentry_returned",-EBUSY,&owner_abort_children);
+  parking_owner.code_owner->reclosed(trial,parking_owner.code_owner->current^1);record("old_owner_reclosed",0,&owner_abort_children);
+ }
+#endif
  control=hold_read();control.stop=1;if(compiled)hold.write(&control,sizeof(control));else __sync_lock_test_and_set(&native_hold->stop,1);worker.join();failures+=hold_read().timed_out;
 #ifdef RT_LEGACY_OWNER_REPLY
  expect(first_result,-EBUSY,"previous shared reply overwrites the first ticket");++owner_reply_lost;
@@ -66,11 +81,17 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
  if(!strcmp(name,"parking")){
   parking_owner.code_owner->marker("held_reply",first,outer_version);parking_owner.code_owner->leave(0,outer_first);
   auto before=snapshot();parking_owner.code_owner->child(trial,"old_owner_returned",before);
+#ifdef RT_OWNER_ABORT
+  auto retry_start=std::chrono::steady_clock::now();parking_owner.code_owner->prepare(trial,parking_owner.code_owner->current^1);owner_prepared_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retry_start).count();
+#endif
   parking_owner.code_owner->publish(trial,parking_owner.code_owner->current^1,owner_prepared_ns);
   parking_owner.rebind_owner();auto after=snapshot();failures+=after.slots[1].incarnation!=ticket || after.slots[1].record.holders!=EBPFOS_PENDING_ENTRY;
   failures+=memcmp(&before,&after,offsetof(struct rt_runtime_owner,description))!=0;
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(after.references[parking_owner.current].fd,&info,&size))std::exit(33);
   parking_owner.code_owner->child(trial,"new_owner_bound",after);
+#ifdef RT_OWNER_ABORT
+  record("new_owner_bound_after_abort",0,&owner_abort_children);
+#endif
  }
 #endif
  rt_runtime_request scan={};scan.operation=RT_RUNTIME_SCAN;scan.expected=reserved.binding.code_version;expect(command(scan),-EBUSY,"pending owner frame still blocks drain");++owner_reply_drains;record("pending_frame_blocks_drain",-EBUSY);
@@ -83,6 +104,9 @@ auto owner_reply_trial=[&](const char *name,unsigned trial,bpf_object *object,in
  finish.expected=first_result;
 #endif
  expect(command(finish),0,"release unexecuted owner prelude");++owner_reply_cleaned;record("unexecuted_reservation_released",0);++owner_reply_trials;
+#ifdef RT_OWNER_ABORT
+ if(!strcmp(name,"parking"))record("saved_ticket_completed_after_abort",0,&owner_abort_children);
+#endif
  owner_reply_times<<name<<','<<trial<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';owner_reply_times.flush();
 };
 auto test_runtime_owner_reply=[&](unsigned trial){owner_reply_trial("management",trial,runtime.handover,runtime.handover_fd,runtime.memory,&native_runtime_owner,native_runtime_manager,&native_runtime_reply_hold);runtime.read();};

@@ -24,7 +24,7 @@ struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;
 #endif
 };
 enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH,
- RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE };
+ RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE,RT_RUNTIME_REOPEN };
 extern struct rt_runtime_owner rt_runtime_owner;
 int rt_runtime_manager(struct rt_runtime_request *);
 #ifdef RT_OWNER_REPLY_TEST

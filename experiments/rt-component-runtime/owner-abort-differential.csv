@@ -1,0 +1,181 @@
+run,stream,rows,comparison,verdict
+rt-owner-abort-20261013-02,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,cases.csv,177,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,runtime-parking.csv,105,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,runtime-parking-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,parking-owner.csv,59,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,parking-owner-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,parking-owner-frames.csv,17,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-replies.csv,80,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-reply-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-handover.csv,43,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-handover-frames.csv,258,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-handover-child.csv,32,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-abort.csv,72,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-abort-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-20261013-02,owner-abort-child.csv,48,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,cases.csv,177,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,policy.csv,73,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,inflight.csv,24,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,effects.csv,66,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,effect-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered.csv,103,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered-inputs.csv,127,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered-input-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,held-state.csv,32,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,ordinary-registered.csv,128,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,ordinary-registered-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,storage.csv,51,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered-storage.csv,87,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,registered-storage-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,storage-rotation.csv,104,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,storage-rotation-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,runtime.csv,34,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,runtime-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,reference-handover.csv,32,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,reference-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,runtime-parking.csv,105,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,runtime-parking-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner.csv,59,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner-frames.csv,17,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-replies.csv,80,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-reply-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover.csv,35,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-verdict.csv,1,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-frames.csv,250,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-child.csv,16,fresh complete native/eBPF stream,pass
+rt-owner-abort-regression-20261013-01,verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,cases.csv,177,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,policy.csv,73,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,inflight.csv,24,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,effects.csv,66,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,effect-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered.csv,103,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered-inputs.csv,127,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered-input-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,held-state.csv,32,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,ordinary-registered.csv,128,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,ordinary-registered-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,storage.csv,51,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,storage-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered-storage.csv,87,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,registered-storage-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,storage-rotation.csv,104,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,storage-rotation-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,runtime.csv,34,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,runtime-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,reference-handover.csv,32,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,reference-handover-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,runtime-parking.csv,105,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,runtime-parking-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner.csv,59,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,parking-owner-frames.csv,17,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-replies.csv,80,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-reply-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover.csv,35,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-verdict.csv,1,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-frames.csv,250,unchanged preceding owner replacement stream,pass
+rt-owner-abort-regression-20261013-01,owner-handover-child.csv,16,unchanged preceding owner replacement stream,pass
+rt-owner-abort-20261013-02,verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,cases.csv,177,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,policy.csv,73,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,inflight.csv,24,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,effects.csv,66,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,effect-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered.csv,103,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered-inputs.csv,127,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered-input-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,held-state.csv,32,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,ordinary-registered.csv,128,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,ordinary-registered-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,storage.csv,51,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,storage-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered-storage.csv,87,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,registered-storage-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,storage-rotation.csv,104,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,storage-rotation-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,runtime.csv,34,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,runtime-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,reference-handover.csv,32,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,reference-handover-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,runtime-parking.csv,105,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,runtime-parking-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,parking-owner.csv,59,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,parking-owner-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,parking-owner-frames.csv,17,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,owner-replies.csv,80,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-20261013-02,owner-reply-verdict.csv,1,unchanged complete child/source stream through owner abort,pass
+rt-owner-abort-regression-20261013-01,manager1.o,2,unchanged executable ELF sections,pass
+rt-owner-abort-regression-20261013-01,manager2.o,2,unchanged executable ELF sections,pass
+rt-owner-abort-regression-20261013-01,parking1.o,2,unchanged executable ELF sections,pass
+rt-owner-abort-regression-20261013-01,parking2.o,2,unchanged executable ELF sections,pass
+rt-owner-abort-20261013-02,manager1.o,2,unchanged child executable sections through owner replacement,pass
+rt-owner-abort-20261013-02,manager2.o,2,unchanged child executable sections through owner replacement,pass
+rt-owner-abort-20261013-02,parking1.o,2,unchanged child executable sections through owner replacement,pass
+rt-owner-abort-20261013-02,parking2.o,2,unchanged child executable sections through owner replacement,pass
+rt-owner-abort-20261013-01,verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,cases.csv,177,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,policy.csv,73,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,inflight.csv,24,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,effects.csv,66,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,effect-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered.csv,103,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered-inputs.csv,127,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered-input-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,held-state.csv,32,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,ordinary-registered.csv,128,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,ordinary-registered-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,storage.csv,51,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,storage-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered-storage.csv,87,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,registered-storage-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,storage-rotation.csv,104,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,storage-rotation-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,runtime.csv,34,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,runtime-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,reference-handover.csv,32,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,reference-handover-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,runtime-parking.csv,105,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,runtime-parking-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,parking-owner.csv,59,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,parking-owner-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,parking-owner-frames.csv,17,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-replies.csv,80,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-reply-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-handover.csv,43,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-handover-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-handover-frames.csv,258,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-handover-child.csv,32,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-abort.csv,72,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-abort-verdict.csv,1,unchanged complete first/final history after log filename repair,pass
+rt-owner-abort-20261013-01,owner-abort-child.csv,48,unchanged complete first/final history after log filename repair,pass

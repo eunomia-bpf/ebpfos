@@ -52,6 +52,7 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
   if(!result)result=ebpfos_link_finish(&data->selection);break;
  case RT_RUNTIME_PUBLISH:result=ebpfos_program_reference_publish(&data->inventory,&data->binding,&data->scan,&data->selection,reference);break;
  case RT_RUNTIME_GATE:result=ebpfos_execution_close(&data->inventory,&data->binding);break;
+ case RT_RUNTIME_REOPEN:result=ebpfos_execution_reopen(&data->inventory,&data->binding,request->expected);break;
  case RT_RUNTIME_SCAN:{
   long long generation=ebpfos_execution_snapshot(&data->inventory);if(generation<0){result=generation;break;}
   result=request->expected?ebpfos_drain_begin(&data->scan,request->expected,2,generation):ebpfos_drain_begin_absent(&data->scan,2,generation);
