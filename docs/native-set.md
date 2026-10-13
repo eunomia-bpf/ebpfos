@@ -149,6 +149,7 @@ returns zero in KVM. WK's active 32-import run remains unchanged.
 | `native_load_gs_index` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_read_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_write_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__wrgsbase_inactive` | 13,376 compiled functions blocked (12,961 originals) in `wk-20261013T025513Z`: SWAPGS remains unlowered; smallest existing out-of-line GS writer, retaining both swaps and FRED/XenPV selection; original CPU-owned, IRQ-disabled context and scalar contract required; registration pending | P (SC prototype/context) |
 | `x86_gsbase_read_cpu_inactive` | Original IRQ/CPU-feature envelope registered; GS family matches; WK admission pending | P (SC prototype/dispatch) |
 | `x86_gsbase_write_cpu_inactive` | Original IRQ/CPU-feature envelope registered with low-canonical scalar bound; GS family matches; WK admission pending | P (SC prototype/dispatch) |
 | `current_save_fsgs` | Original IRQ-guarded FS/GS snapshot envelope registered; `copy_thread` dependency, WK admission pending | P (SC prototype/dispatch) |
@@ -258,6 +259,15 @@ returns zero in KVM. WK's active 32-import run remains unchanged.
 | `trace_init_iter` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
+
+The completed-compilation checkpoint `wk-20261013T025513Z` adds only
+`__wrgsbase_inactive`, giving **183 currently declared functions**. This existing
+private hardware envelope also remains an ordinary call from `__switch_to`;
+the public GS wrapper does not replace that call. Its source reach includes
+843 BusyBox-path functions (699 currently compiled), with overlapping blockers.
+The body is uncompiled at SWAPGS; declaration supplies no registration,
+admission or predicted closure gain. The active 32-import run and queued
+116-import image stay fixed. [Selection and CSV](history/wk-runs/wk-native-gs-boundary-selection-20261013.md).
 
 The joined native wave adds only `ktime_get_ts64`, giving **170 functions currently declared**. The adjacent clock getters were already selected; all three remain uncompiled in this wave. [Current ranks, named compiler delta and CSV](history/wk-runs/wk-20261012T212637Z-compiled-name-delta.md). This declaration is not a registration or an admission gain.
 

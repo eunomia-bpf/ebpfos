@@ -2,6 +2,15 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [private GS-boundary selection/CSV](../history/wk-runs/wk-native-gs-boundary-selection-20261013.md)
+finds that the registered public writer cannot satisfy an ordinary private call
+from `__switch_to`. The existing out-of-line `__wrgsbase_inactive` retains the
+paired swaps and CPU-feature branch, with an IRQ-disabled source context. Its
+uncompiled SWAPGS body blocks 13,376 compiled functions; 843 BusyBox paths reach
+it, including 699 compiled roots. Declaration and overlapping source reach
+supply neither registration nor predicted admission gains. Preserve the
+smallest complete source envelope and its context when choosing native entries.
+
 The [abandoned-baseline recovery/CSV](../history/wk-runs/wk-archive-baseline-recovery-20261013.md)
 retains a completed-compilation stop: historical archives also contain abandoned
 attempts with no summary. Baseline lookup must skip those incomplete records.
