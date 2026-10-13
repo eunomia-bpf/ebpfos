@@ -78,3 +78,4 @@ merged_build,U/V integration,__bitmap_weighted_or,ELF identical to measured,,,,m
 merged_build,U/V integration,__bitmap_weighted_xor,ELF identical to measured,,,,merged-equality.json.gz
 merged_build,U/V integration,reader family,ELF identical to measured,,,,merged-equality.json.gz
 artifact,actually loaded/executed compiler,loop-counts-bits-verified.so,f61638f32409a8daa7752ffcbe2e7d8a7873be802bcb5900b2caf235de3a1a13,,,,compiler-final.tar.gz
+differential_load_counterexample,initial reader-family topology,koperation_read_control,rejected; 0 BPF cases executed,-13,24,R2 bitwise operator &= on pointer prohibited; guest terminal V_SCALAR_RC=1,reader-differential/stock-verifier.log.gz; reader-differential/bpf-kvm.log.gz

@@ -75,3 +75,13 @@ defined selectors and actual constants retain finite alternatives. Raw
 five boundary cases, both compiler suites and unchanged scoped core effects.
 This is a compiler-analysis correction, with no guest execution or admission
 gain established.
+
+The [private reader-state control/CSV](../../experiments/v-verifier/PRIVATE-INTEGER-STATE-20261013.md)
+repeats the stack-pointer/NULL selection failure: LLVM18 emits a pointer mask,
+and KVM rejects `R2 bitwise operator &= on pointer prohibited` at24 processed
+instructions, before any BPF case executes. The actual load returns `-EACCES`;
+the guest reports `V_SCALAR_RC=1`, despite the controller's generic incomplete
+message. Fixed input buffers and source predicates on their reads isolate the
+state-transport rule;2,048 final separate-native pairs match. The pointer-select
+lowering remains unresolved. Both topologies and raw failures are retained in
+`results/v-private-integer-state-20261013/`.
