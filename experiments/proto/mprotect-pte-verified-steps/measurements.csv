@@ -1,0 +1,4 @@
+quantum,load_rc,initial_load_rc,initial_log_bytes,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,-28,67108863,0,0,0,6,48,0,1,1,0,351946,1000000,9609,1999,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-mprotect-pte-verified-steps-20261013-02
+1,0,0,69004,313,1577,40960,31,248,25,1,0,1,454,1000000,27,27,1,0,2686,59465,48306,510,0,,results/proto-mprotect-pte-verified-steps-20261013-01
+16,0,0,79821,376,1862,40960,31,248,25,1,0,1,517,1000000,35,35,1,1,2686,59465,2696,31,0,,results/proto-mprotect-pte-verified-steps-20261013-01

@@ -1,0 +1,3 @@
+raw,scope,native_rc,compiled_rc,negative_load_rc,accepted_forms,comparisons,errors
+results/proto-mprotect-pte-verified-steps-20261013-01,separate original-native and compiled execution,0,0,-28,2,5372,0
+results/proto-mprotect-pte-verified-steps-20261013-02,same uncut object; compact statistics; no source entry execution,unrun,0,-7,0,0,0

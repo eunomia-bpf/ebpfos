@@ -4,6 +4,17 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [protection-batch scan prototype/CSVs](../../experiments/proto/mprotect-pte-verified-steps/analysis.md)
+repeats the negative-log saturation: its first uncut load returns ENOSPC
+with 67,108,863 bytes, while the tail records the 8,193-jump stop. The
+`results/proto-mprotect-pte-verified-steps-20261013-02/` KVM guest reloads
+only the exact uncut object on the same image using level-four statistics.
+E2BIG confirms 351,946 processed instructions, 9,609 states and 1,999 peak
+states, matching the saturated attempt. It executes no source entry;
+5,372 separate native/JIT comparisons and complete accepted-step logs remain
+in `-01/`. Future negative controls use compact logging. No program or
+verifier budget changes to repair the diagnostic.
+
 The [skipped allocator interval prototype/CSVs](../../experiments/proto/percpu-zero-area-verified-steps/analysis.md)
 repeats this with a 16-MiB level-six buffer: the exact admitted step returns
 ENOSPC with 16,777,215 logged bytes in
