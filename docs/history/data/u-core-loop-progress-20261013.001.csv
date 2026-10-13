@@ -1,0 +1,186 @@
+member,line_in_preview,record,key,value
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_next_md_free_region-after.o'
+u-core-loop-progress-20261013/periodic-controls.log.gz,5,observation,text,AssertionError: volatile_scan
+u-core-loop-progress-20261013/bpf-periodic-bitmap-serial.log.gz,448,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 377169 (timeout)
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_next_md_free_region-before.o'
+u-core-loop-progress-20261013/bpf-periodic-bitmap-verifier.log.gz,2,observation,text,processed 449 insns (limit 1000000) max_states_per_insn 3 total_states 44 peak_states 44 mark_read 0
+u-core-loop-progress-20261013/periodic-controls-final.log.gz,7,observation,text,AssertionError: /usr/bin/ld: .build/u-core-loop-progress/periodic-controls/after.o: in function `odd_scan':
+u-core-loop-progress-20261013/periodic-controls-final.log.gz,10,observation,text,/usr/bin/ld: final link failed: bad value
+u-core-loop-progress-20261013/periodic-controls-final.log.gz,11,observation,text,clang-18: error: linker command failed with exit code 1 (use -v to see invocation)
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_chunk_refresh_hint-before.o'
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,rc,-13
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,errno,13
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,load_instructions,118
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_bytes,29940
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,rc,-28
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,errno,28
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,load_instructions,179
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,verifier_log_full,true
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-8388608.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,3,repeated_observation,occurrences,2
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,3,repeated_observation,last_source_line,8
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,4,repeated_observation,occurrences,2
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,4,repeated_observation,last_source_line,9
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,5,repeated_observation,occurrences,3
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,5,repeated_observation,last_source_line,15
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,5,observation,text,libbpf: failed to load object '/find_next_clump8-before.o'
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,13,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.load.log.gz,14,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,rc,-28
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,errno,28
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,load_instructions,179
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,verifier_log_full,true
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.log-16777216.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_bit-before.o'
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,rc,-7
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,errno,7
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,load_instructions,179
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,verifier_log_capacity,33554432
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,verifier_log_bytes,16890558
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-before.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,rc,0
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,errno,0
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,load_instructions,297
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,global_functions,7
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,verifier_log_bytes,114343
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-find_next_clump8-after.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv.length,16
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[2],-cpu
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[3],host
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[4],-smp
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[5],4
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[6],-m
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[7],1024
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[8],-kernel
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[10],-initrd
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-loop-progress/guests/cores-with-real-callers-initramfs.gz
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[12],-append
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[14],-nographic
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,argv[15],-no-reboot
+u-core-loop-progress-20261013/cores-with-real-callers-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-core-loop-progress-20261013/periodic-controls-final2.log.gz,2,observation,text,source_bounds=1 refusals=5 compiler_verify=pass
+u-core-loop-progress-20261013/periodic-controls-final2.log.gz,2,field,source_bounds,1
+u-core-loop-progress-20261013/periodic-controls-final2.log.gz,2,field,refusals,5
+u-core-loop-progress-20261013/periodic-controls-final2.log.gz,2,field,compiler_verify,pass
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,rc,-13
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,errno,13
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,load_instructions,118
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_bytes,29940
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv.length,16
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[2],-cpu
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[3],host
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[4],-smp
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[5],4
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[6],-m
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[7],1024
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[8],-kernel
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[10],-initrd
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-loop-progress/guests/native-periodic-bitmap-initramfs.gz
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[12],-append
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[14],-nographic
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,argv[15],-no-reboot
+u-core-loop-progress-20261013/native-periodic-bitmap-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-core-loop-progress-20261013/previous-controls.log.gz,6,observation,text,warning: ignoring debug info with an invalid version (0) in .build/u-core-loop-progress/previous-controls/nested-host.ll
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,rc,0
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,errno,0
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,load_instructions,282
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,global_functions,6
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,verifier_log_bytes,112439
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-after.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,rc,-22
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,errno,22
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,load_instructions,341
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,verifier_log_bytes,59381
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-before.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,rc,-22
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,errno,22
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,load_instructions,150
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,verifier_log_bytes,20088
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-_find_next_bit-before.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/cores-with-real-callers-serial.log.gz,8170,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 361314 (timeout)
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,rc,-22
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,errno,22
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,stage,load
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,load_instructions,341
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,global_functions,0
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,verifier_log_capacity,8388608
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,verifier_log_bytes,59381
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,verifier_log_full,false
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.json.gz,0,json,verifier_log_level,2
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv.length,16
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[2],-cpu
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[3],host
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[4],-smp
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[5],4
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[6],-m
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[7],1024
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[8],-kernel
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[10],-initrd
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-loop-progress/guests/bpf-periodic-bitmap-initramfs.gz
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[12],-append
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[14],-nographic
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,argv[15],-no-reboot
+u-core-loop-progress-20261013/bpf-periodic-bitmap-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-core-loop-progress-20261013/cores-with-real-callers-pcpu_chunk_refresh_hint-after.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_chunk_refresh_hint-after.o'
+u-core-loop-progress-20261013:artifact-counts,0,json,regular_files,118
+u-core-loop-progress-20261013:artifact-counts,0,json,member_bytes,2219196
+u-core-loop-progress-20261013:artifact-counts,0,json,extensions..gz,118
