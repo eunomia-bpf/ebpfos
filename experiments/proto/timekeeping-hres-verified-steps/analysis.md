@@ -71,3 +71,15 @@ It excludes waiting for real callers, contention, publication and retirement;
 it does not contain 128 independently loaded source functions. Original
 raw availability for the earlier core measurements is recorded by the
 readback and is distinct from their already published analyses.
+
+Publication `45cd387e2` contains only the sixteen prototype files and the lane
+update. The temporary index created from HEAD lacks cached file information;
+Git therefore refreshes unrelated tracked reports before finishing. The
+attempted process stop finds it already complete and sends no signal. A host
+metadata diagnostic reproduces zero timestamps/size in the fresh index versus
+retained cached information in the shared index. Its initial incorrect literal
+size assertion is corrected to the positive-size property. Compressed
+`publication.json.gz` and `publication-stat-cache.json.gz` retain scope and
+observations; [git-index.csv](git-index.csv) extracts the two metadata rows.
+This changes no compiler, guest or timing result. The existing shared-checkout
+lesson records the recurrence; no new rule is introduced.

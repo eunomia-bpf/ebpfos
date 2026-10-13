@@ -1,5 +1,18 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [clocksource-flag prototype publication](../../experiments/proto/timekeeping-hres-verified-steps/analysis.md)
+creates its temporary index with `read-tree HEAD`. The owned commit refreshes
+unrelated archived reports before completing; no stop signal or retry occurs.
+A later host metadata check confirms the temporary HEAD index has zero file
+stat information for a retained report, while the shared index has its cached
+949,976-byte size and timestamps. This explains the avoidable refresh, rather
+than a compiler or guest delay. Preserve cached information when preparing an
+isolated commit index, together with the existing requirement to preserve
+foreign staged entries. The small [extract](../../experiments/proto/timekeeping-hres-verified-steps/git-index.csv)
+and compressed `publication-stat-cache.json.gz` retain the diagnostic, including
+the initial incorrect literal-size assertion. No timed before/after comparison
+or additional execution is claimed.
+
 The [October 12 fixed-memory repair/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
 first pushed the kernel using the parent's `main` ref; that ref does not exist
 in this submodule. Checking its existing upstream and pushing
