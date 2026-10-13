@@ -12,6 +12,7 @@
 #include "read_loads.h"
 #include "checked_read_body.h"
 #include "record_representation_transfers.h"
+#include "identity_only_function_tables.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -462,14 +463,14 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     if (!scope || !scope->getType() || scope->getType()->getTypeArray().size() != old->arg_size() + 1) continue;
     SmallVector<CallInst *, 8> callers;
     bool unsupported = false;
-    for (User *user : old->users()) {
-      auto *call = dyn_cast<CallInst>(user);
-      if (!call || call->getCalledFunction() != old ||
+    for (Use &use : old->uses()) {
+      auto *call = dyn_cast<CallInst>(use.getUser());
+      if (!call || !call->isCallee(&use) || call->getCalledFunction() != old ||
           call->getFunctionType() != old->getFunctionType() ||
-          call->isMustTailCall() || call->hasOperandBundles()) { unsupported = true; break; }
+          call->isMustTailCall() || call->hasOperandBundles()) { unsupported = true; continue; }
       callers.push_back(call);
     }
-    if (unsupported && !describeOnly) continue;
+    if (unsupported && !describeOnly && !identityOnlyFunctionTables(*old)) continue;
     SmallVector<unsigned, 8> selected;
     SmallVector<unsigned, 8> discarded;
     SmallVector<unsigned, 8> numericViews;
@@ -658,6 +659,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       selected.push_back(index); readers.push_back(index);
     }
     if (selected.empty() || pointers - selected.size() > 4) continue;
+    // Identity-only table references permit dropping unused capabilities,
+    // never scalarizing a live pointer or changing a callable read interface.
+    if (unsupported && !describeOnly && selected.size()!=discarded.size())continue;
     if (!old->isDeclaration()) {
       SmallPtrSet<MemCpyInst *, 16> selectedCopies;
       for (unsigned index : readers) {
@@ -857,6 +861,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     }
     errs() << "ADDRESS_VALUE_ARGUMENTS " << next->getName() << " arguments=" << selected.size()
            << " unused=" << discarded.size() << " read=" << readers.size() << '\n';
+    // Opaque function-address leaves keep their identity and logical source
+    // prototype. Direct calls above already carry the checked physical ABI.
+    old->replaceAllUsesWith(next);
     changed += selected.size(); old->eraseFromParent();
   }
   return changed;

@@ -1,0 +1,73 @@
+scope,key,value,evidence
+WK,baseline_run,wk-20261012T163930Z,experiments/wk-whole-kernel/STATUS.md
+WK,new_original_admissions,pending,WK next containing full run
+scoped host,original_root,xattr_resolve_name,host-and-source.tar.gz:members
+scoped host,linked_source_definitions,22,host-and-source.tar.gz:members
+scoped host,baseline_codegen_rc,1,host-and-source.tar.gz:baseline-codegen.log
+scoped host,baseline_failure,bad_inode_rename2: stack arguments are not supported,host-and-source.tar.gz:baseline-codegen.log
+scoped host,candidate_codegen_rc,0,host-and-source.tar.gz:candidate-codegen.log
+scoped host,candidate_instruction_slots,188,host-and-source.tar.gz:candidate-program.o
+host-final,source_prototype_retained,True,host-and-source.tar.gz:host-final/summary.json
+host-final,table_initializer_retained,True,host-and-source.tar.gz:host-final/summary.json
+host-final,unknown_calls_refused,True,host-and-source.tar.gz:host-final/summary.json
+host-final,kvm_claim,False,host-and-source.tar.gz:host-final/summary.json
+abi-regression-final,positive_cases,25,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,excluded_cases,38,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,read_address_argument_type_checks,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,idempotent,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,pointer_result_and_source_prototype_retained,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,prepared_reader_slot_retained_and_body_rechecked,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,read_forwarding_declarations_retained_and_changed_bodies_rechecked,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,extracted_logical_abi_preserved,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,linker_refuses_pointer_record_mismatch,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,callback_table_source_prototype_preserved,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,unused_argument_linker_refuses_pointer_record_mismatch,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,unused_call_preserves_operand_effects,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,returned_view_profiles,14,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,excluded_returned_view_profiles,16,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,returned_call_results_checked_for_writes,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,scalar_return_callers_close_returned_view_uses,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,explicit_narrow_address_roundtrip_excluded,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,pointer_promises_do_not_change_prepared_result_interface,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,returned_views_lower_in_either_module_order_and_after_extraction,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,pointer_derived_indices_use_prepared_address_words_after_extraction,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,narrowed_alignment_indices_and_forwarded_views_retained,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,null_and_reconstructed_index_bases_excluded,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,loaded_indices_keep_input_interface_and_packed_records_are_not_repacked,True,host-and-source.tar.gz:abi-regression-final/summary.json
+abi-regression-final,stock_admission_claim,False,host-and-source.tar.gz:abi-regression-final/summary.json
+KVM differential,paired_cases,2048,differential/comparison.json.gz
+KVM differential,differences,0,differential/comparison.json.gz
+KVM differential,image_sha256,57f7ab4a0c858960b4e9b80d6b760d6b9685f38b4c17ed43ae28534e373713fc,differential/comparison.json.gz
+KVM differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json.gz
+KVM differential,verifier_entry,__wk_btf_69676e6f7265645f696e70757473,differential/comparison.json.gz
+KVM differential,vcpus,4,differential/comparison.json.gz
+KVM differential,input_seed_stride,17,differential/comparison.json.gz
+KVM differential,distinct_result_values,1352,differential/comparison.json.gz
+KVM differential,effect_count_equals_initial_plus_five,True,differential/native-kvm.log.gz;differential/bpf-kvm.log.gz
+KVM differential,independent_globals,2,differential/stock-verifier.log.gz
+KVM differential,processed_instructions,61,differential/stock-verifier.log.gz
+KVM differential,instruction_limit,1000000,differential/stock-verifier.log.gz
+KVM differential,initializer_code_relocation,libbpf skipped .rel.data.rel.ro; control never reads contents,differential/bpf-kvm.log.gz
+failed diagnostic,first_plugin_selection,unknown component-subprograms pass; no KVM,attempt-plugin.log.gz
+failed diagnostic,first_entry_selection,globals admitted; MISSING_GLOBAL_ROOT; BPF not executed,attempt-root/bpf-kvm.log.gz
+identity,.build/v-identity-table-20261013/arg-packets.so,7fdff384832a1887fba57e9b5ed722a20fe78c359dea1a6571edb0789e7a8254,host-and-source.tar.gz; compiler source snapshot
+identity,.build/wk-whole-kernel/20261012T212637Z/arg-packets.so,e2e7abec795be5dd22d70dfb52ef41e72f0af68d071d3985986962cfac3329f4,host-and-source.tar.gz; compiler source snapshot
+identity,.build/v-identity-table-20261013/refine.bc,9c35c081c65ae0987ead095cf0cf2774f74845bde16fe502da242a859ca3d55e,host-and-source.tar.gz; compiler source snapshot
+identity,.build/v-identity-table-20261013/candidate-program.o,4c6d1d1ee0e5870d9179ce088d72945f1ebd86969c6fee2a2a7225fc32c339f0,host-and-source.tar.gz; compiler source snapshot
+identity,.build/v-identity-table-20261013/differential/program.o,d1eb425c6f1238d22affe9659d82546affd7fb209500aa45eeadb2da8baa2d57,host-and-source.tar.gz; compiler source snapshot
+identity,tools/componentizer/idioms/address_value_arguments.h,91716a0c0db4a9106efefd2ea4f6b0ef5f7e68de5857d0570389c0c265008ac2,host-and-source.tar.gz; compiler source snapshot
+identity,tools/componentizer/idioms/identity_only_function_tables.h,e416d11f43f9d63f26f2bc363db705533cf9523ff998ca01149d70300fa8ff26,host-and-source.tar.gz; compiler source snapshot
+host control,identity,True,host-and-source.tar.gz:host-final/summary.json
+host control,two-identities,True,host-and-source.tar.gz:host-final/summary.json
+host control,mutable,False,host-and-source.tar.gz:host-final/summary.json
+host control,public-table,False,host-and-source.tar.gz:host-final/summary.json
+host control,load,False,host-and-source.tar.gz:host-final/summary.json
+host control,publish,False,host-and-source.tar.gz:host-final/summary.json
+host control,unknown-consumer,False,host-and-source.tar.gz:host-final/summary.json
+host control,function-publication,False,host-and-source.tar.gz:host-final/summary.json
+host control,numeric-input,False,host-and-source.tar.gz:host-final/summary.json
+host control,indirect,False,host-and-source.tar.gz:host-final/summary.json
+identity,baseline_argument_plugin_sha256,86ab10ad34f559d7eee2f61bc20f9fb76dabbb8e258a643431351c162204b286,host-and-source.tar.gz:baseline-arg-packets.so
+identity,executed_argument_plugin_sha256,0666fbb2ed0ab191ade8d30127213f0590e41809af34c9cbdca59cbf78c08f47,initial control compiler; only later change restricts public tables
+host control,final_control_object_matches_executed_bytes,True,differential-products.tar.gz:program.o;executed-program.o

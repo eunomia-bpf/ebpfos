@@ -1,9 +1,11 @@
 # Verifier lane status
 
-Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `235356` has 3,015 own-body admissions and no losses against `210138` across changed compiler/image context. Later rules require their next containing full run; the earlier [type readback/CSV](WK-TYPE-READBACK-20261012.md) retains its `210138` scope.
+Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `163930` has 3,184 own-body admissions and 2,872 closed originals; its sole admission loss is U-owned `tk_xtime_add`. V candidates below await a containing full run.
 
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| [Identity-only table ABI](IDENTITY-TABLE-ABI-20261013.md) | Pending WK; xattr linked codegen clears | 2,048 separate-native pairs, zero differences |
+| [Checked container arguments](CONTAINER-ARGUMENTS-20261012.md) | Pending WK; three rejected rotates retain six contracts | 2,048 separate-native pairs, zero differences |
 | Historical V regression repairs | Four original losses remain admitted; later `is_x86_event` PMU phase failure stays open | Existing rule-specific controls |
 | [Opaque scalar-record parameter views](OPAQUE-RECORD-ARGUMENTS-20261011.md) | **1: `acpi_get_resource_memory`**, also newly closure-complete in WK `235356`; whole-context gain | 8,192 pairs, zero differences |
 | [Literal index-table arguments](CONSTANT-INDEX-ARGUMENTS-20261011.md) | 0 across four callers in containing WK `210138` | 8,192 pairs, zero differences |
@@ -14,4 +16,4 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 | [Inlined scalar output register ABI](REGISTER-OUTPUT-ABI-20261012.md) | Pending next containing WK run; four measured helpers gain eight-byte output prototypes, unchanged executable bytes | 8,192 pairs, zero differences; NULL/scalar callers reject |
 | Largest memory-null type cluster | No new rule; sampled source/L1 layouts differ | Source diagnostics only |
 
-Priority remains [core nofault copy](NOFAULT-HUB-20261011.md): R8 binding emits. [WK's scope](../../docs/history/wk-runs/wk-20261011T235356Z-hub-load-stop-readback.md) stops at missing `init_top_pgt` extern BTF; [U's subsequently pushed initializer repair](../u-imports/cpu-initializer-witnesses-20261012.md) opens the real linked body but rejects unsized argument 0 before own-body verification. Source/destination range typing remains open; next containing WK verdict pending. No new pointer/write contract or per-CPU change. [Historical technical record](../../docs/history/2026-10-10-v-verifier-rounds.md#status).
+Priority: BusyBox type failures above the declared native set. Container checks are in WK's queued merged image; xattr's retained callback ABI is repaired. Original gains remain pending. U owns nullability and per-CPU; no new KOperations.

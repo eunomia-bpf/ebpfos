@@ -8,6 +8,18 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
+The [October 13 table-identity repair/CSV](../../experiments/v-verifier/IDENTITY-TABLE-ABI-20261013.md)
+finds the same six-argument body retained by a constant operation table in
+`xattr_resolve_name`. A standalone unused-input ABI did not survive its
+address-taken linked context. Closing every table consumer to equality permits
+that existing ABI while retaining the table, dependencies, source prototype
+and argument-producing effects; loads, publication and unknown invocations
+still refuse. Scoped codegen clears, and 2,048 separate-native pairs match.
+Original admission remains pending WK. The control never reads the table's
+code values: libbpf skips their data relocation. Its first execution selection
+missed the emitted BTF name after both globals admitted; the corrected run is
+separate from that harness stop. Raw: `results/v-identity-table-20261013/`.
+
 On 2026-10-11 the new typed-object pass reintroduced this boundary: it added
 `arg:untrusted` declaration tags to five completely unused record pointers in
 `bad_inode_rename2`. Those compiler-added tags prevented the existing zero-word
