@@ -1,0 +1,134 @@
+function,movement,previous_compiled,current_compiled,previous_own_body_admitted,previous_closure_complete,current_stage,current_cause,owner,rc,causal_commit,diagnostic
+__mod_zone_page_state,gained,False,True,False,False,,,,,,
+__x64_sys_uprobe,gained,False,True,False,False,,,,,,
+_copy_from_user,gained,False,True,False,False,,,,,,
+_install_special_mapping,gained,False,True,False,False,,,,,,
+check_zeroed_user,gained,False,True,False,False,,,,,,
+copy_from_kernel_nofault,gained,False,True,False,False,,,,,,
+is_optimized,gained,False,True,False,False,,,,,,
+kernel_fpu_end,gained,False,True,False,False,,,,,,
+map_vdso_once,gained,False,True,False,False,,,,,,
+native_write_cr0,gained,False,True,False,False,,,,,,
+strncpy_from_user,gained,False,True,False,False,,,,,,
+strnlen_user,gained,False,True,False,False,,,,,,
+vma_is_special_mapping,gained,False,True,False,False,,,,,,
+bpf_mprog_pos_after,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9512/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9512/program.o
+ #0 0x000075cf521b83bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075cf521b64f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075cf521b8b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075cf50fc2330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075cf52ac67c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x000075cf52adcd5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x000075cf52add794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x000075cf52aaec5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x000075cf5230f3d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x000075cf52309f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x00006472b9dfc27f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x000075cf50fa71ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x000075cf50fa728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x00006472b9df6d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+bpf_mprog_pos_before,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9511/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9511/program.o
+ #0 0x00007b0e07e7e3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b0e07e7c4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b0e07e7eb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b0e06c88330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b0e0878c7c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007b0e087a2d5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007b0e087a3794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007b0e08774c5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007b0e07fd53d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007b0e07fcff92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x000057ebe8e4127f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007b0e06c6d1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007b0e06c6d28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x000057ebe8e3bd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+copy_map_value,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/8493/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/8493/program.o
+ #0 0x000074b60c95a3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000074b60c9584f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000074b60c95ab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000074b60b764330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000074b60d2687c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x000074b60d27ed5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x000074b60d27f794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x000074b60d250c5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x000074b60cab13d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x000074b60caabf92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x00006215b50ec27f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x000074b60b7491ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x000074b60b74928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x00006215b50e6d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+msr_init,lost,True,False,False,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+swiotlb_init_io_tlb_pool,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/6103/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/6103/program.o
+ #0 0x00007d9fca1c93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007d9fca1c74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007d9fca1c9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007d9fc8fd3330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007d9fcaad77c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007d9fcaaedd5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007d9fcaaee794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007d9fcaabfc5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007d9fca3203d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007d9fca31af92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x000056e16b68d27f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007d9fc8fb81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007d9fc8fb828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x000056e16b687d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+tnum_sbin,lost,True,False,True,True,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9013/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/9013/program.o
+ #0 0x00007d976fcc53bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007d976fcc34f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007d976fcc5b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007d976eacf330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007d97705d37c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007d97705e9d5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007d97705ea794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007d97705bbc5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007d976fe1c3d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007d976fe16f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x000055619b4a627f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007d976eab41ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007d976eab428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x000055619b4a0d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+vgacon_adjust_height,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/15845/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/15845/program.o
+ #0 0x00007a865eb393bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007a865eb374f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007a865eb39b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007a865d943330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007a865f4477c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007a865f45dd5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007a865f45e794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007a865f42fc5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007a865ec903d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007a865ec8af92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x00005d92df6e527f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007a865d9281ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007a865d92828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x00005d92df6dfd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"
+vgacon_do_font_op,lost,True,False,False,False,codegen,codegen: LLVM crash during DWARF finalization,WK,-11,,"PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/15844/assembly-requirements.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/source-units/15844/program.o
+ #0 0x00007571ec7513bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007571ec74f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007571ec751b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007571eb55b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007571ed05f7c0 llvm::DIE::getUnitDie() const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16b47c0)
+ #5 0x00007571ed075d5c llvm::DwarfDebug::finalizeModuleInfo() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cad5c)
+ #6 0x00007571ed076794 llvm::DwarfDebug::endModule() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16cb794)
+ #7 0x00007571ed047c5a llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169cc5a)
+ #8 0x00007571ec8a83d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+ #9 0x00007571ec8a2f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#10 0x000058641415627f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#11 0x00007571eb5401ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#12 0x00007571eb54028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#13 0x0000586414150d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)"

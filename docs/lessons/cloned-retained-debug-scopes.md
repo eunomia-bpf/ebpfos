@@ -35,6 +35,16 @@ producer. Retain the full diagnostics and label these unchecked preparation
 failures separately from verifier rejection. Fifty-one host reporting controls
 pass; the active compiler and image stay fixed, with no debug stripping or retry.
 
+The [next joined compilation/CSV](../history/wk-runs/wk-20261013T140427Z-compile-delta.md)
+recurs in seven original bodies: `bpf_mprog_pos_after`, `bpf_mprog_pos_before`,
+`copy_map_value`, `swiotlb_init_io_tlb_pool`, `tnum_sbin`, `vgacon_adjust_height`
+and `vgacon_do_font_op`. Each actual `llc-18` stage log returns −11 and retains
+DWARF-finalization frames. Named comparison and archived stage-log readback
+verify these compilation losses; only `tnum_sbin` had prior own-body/closure
+admission. The producer and causal commit remain unisolated. Preserve the full
+failed diagnostics and route emitter triage to WK; no debug stripping or retry
+counts as compilation, and the active batch stays fixed.
+
 ## What happened
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
