@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[TRAP boundary readback/CSV](native-trap-boundaries-20261013.md): original
+BUG/WARN declarations captured. `BUG_func` imports with zero calls; its
+alternative-patching address remains an obligation. WARN's varargs frame and
+architectural exception entry remain SC work. No new registration or execution.
+
 [Unchecked MSR follow-up/CSVs](native-msr-apic-20261012.md): original `__rdmsr`
 is registered; one combined family matches all 4,096 safe/unchecked read pairs.
 Unsupported canonical frames now refuse unchanged instead of aborting; 54 host

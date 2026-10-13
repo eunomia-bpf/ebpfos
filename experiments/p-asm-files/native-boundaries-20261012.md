@@ -33,3 +33,8 @@ new compilation, verifier admission or KVM execution. Existing KOperations stay.
 
 [FPU prototype and extent readback](native-fpu-boundaries-20261012.md) refines
 the six FPU candidates against canonical and retained L1 BTF.
+
+[TRAP readback/CSV](native-trap-boundaries-20261013.md) distinguishes the
+ordinary `BUG_func` prototype from its actual code-address uses, WARN's
+variadic caller frame and architectural exception entry. Registration and
+address resolution remain separate SC/WK obligations.

@@ -338,6 +338,10 @@ inline frames refuse unchanged rather than aborting; reconstruction and WK
 admission remain pending. Its frozen seventeen-entry image excludes concurrent
 clock additions and does not replace WK's queue.
 
+[TRAP boundary readback/CSV](../experiments/p-asm-files/native-trap-boundaries-20261013.md)
+hands SC/WK the original BUG/WARN prototypes, code-address use and
+architectural-entry obligations; no additional registration is claimed.
+
 The [original inline CR4 check/CSV](../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 adds list-driven original header-body retention and exact zero-argument scalar
 frame restoration. Two original TLB callers load; the other three retain

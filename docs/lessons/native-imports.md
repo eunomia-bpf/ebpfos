@@ -4,6 +4,13 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October 13 TRAP boundary readback/CSV](../../experiments/p-asm-files/native-trap-boundaries-20261013.md)
+repeats the code-address distinction: importing original `BUG_func` reports
+one removed native body and zero calls, while `prep_patch_site` retains its
+address in alternative-patching arithmetic. A recorded dependency on a native
+function can require its original code value; a registered call does not
+materialize that value. Four selected names only, no new KVM or admission.
+
 The [U archive](../history/2026-10-10-u-imports-rounds.md), sections CLOSURE-CUT, CUT-KFUNC-REGISTRATION and FINAL-CUT-AUTHORITY, records the 2026-10-04–05 direct-call cut, generated kfunc registrations and denied-target retries. The [two-pipeline history](../history/m2-busybox-two-pipeline-20261005.md) records 3,428 static native sites in 855 compiled objects and 266 in 140 admitted objects; these were not observed calls. The [native-route measurement archive](../history/m2-busybox-native-route-measurements.md) and [pre-end-state plan](../history/2026-10-06-implementation-before-end-state.md) record counted native dependencies and D_L. [4fc6ead1](https://github.com/eunomia-bpf/ebpfos/commit/4fc6ead1) removed the transitional design on 2026-10-06.
 
 On October 1 [the clean tty status](https://github.com/eunomia-bpf/ebpfos/blob/d0015804/components/clean/tty/STATUS.md) reported Clang 18.1.3 host compilation of V1/V2 with 128/256-byte synchronous chunks at `results/tty-20261001/host-build.log`. Its `kernel-btf.raw` contained copy_from_iter but neither tty_emit nor iter_revert. The lane could not edit kernel source and required other lanes' services before loading; no guest execution was claimed. The status explicitly required terminal output processing for general tty equivalence. [74388c31](https://github.com/eunomia-bpf/ebpfos/commit/74388c31) removed these manual components that morning.

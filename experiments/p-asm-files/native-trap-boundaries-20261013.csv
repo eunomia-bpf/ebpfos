@@ -1,0 +1,13 @@
+check,boundary,key_data,verdict,scope
+capture,BUG_func,void(void),pass,"original header; captured pointer, not a registration"
+capture,__WARN_trap,"void(struct bug_entry *, ...)",pass,original variadic declaration; unsupported plain kfunc ABI
+image,BUG_func,6 executable bytes; 1 FUNC,pass,actual seventeen-import image; not registered
+image,exc_invalid_op,58 executable bytes; pt_regs static size 168,pass,"architectural entry, not ordinary call context"
+image,__WARN_trap,6 executable bytes; 0 FUNC,pass,special frame/varargs entry
+import,BUG_func,1 entry; 1 deleted body; 0 calls,host diagnostic,native-set pass only; retained address operands
+address-use,prep_patch_site,select + ptrtoint + subtraction,retained,source alternatives need original code-address identity
+busybox,four selected names,0 matching execution rows,scoped,selected names only; no closure or whole-image scan
+configuration,CONFIG_BUG,disabled,observed,retained configured headers; no source-site bug table
+encoder-initial,two captured variables,0 BTF VAR; 2 ELF objects,failed,canonical encoder omitted static declaration variables
+encoder-corrected,two captured variables,2 BTF VAR,pass,existing global-var-capable encoder
+execution,new TRAP differential,0 KVM runs,not run,existing terminal-trap family evidence unchanged

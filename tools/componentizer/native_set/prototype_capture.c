@@ -7,6 +7,7 @@
 #include <linux/string.h>
 #include <asm/msr.h>
 #include <asm/alternative.h>
+#include <asm/bug.h>
 #include <asm/nospec-branch.h>
 #include <asm/page.h>
 #include <asm/uaccess.h>
@@ -25,6 +26,8 @@ CAPTURE(copy_page);
 CAPTURE(write_ibpb);
 CAPTURE(clear_bhb_loop);
 CAPTURE(nop_func);
+CAPTURE(BUG_func);
+CAPTURE(__WARN_trap);
 CAPTURE(memcpy);
 CAPTURE(__memcpy);
 CAPTURE(memmove);
