@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Scalar extern binding/CSV](native-global-reads-20261013.md): three original callers clear extern
+opening; **0 newly admitted**. Repaired image `f8f116a8505e` retains
+143 native registrations and all 234 previous VAR names. Twenty compiler
+controls and three paired KVM loads pass their recorded checks. U retry and
+V buffer-argument failures remain. Priority correction: the earlier 838 is
+reverse source-graph reach, not a current WK BusyBox blocker count. Stop that
+cohort; take only BusyBox-ranked extern/native-boundary failures next.
+
 [PMU source callers/CSV](native-pmu-callers-20261013.md): existing early boundary
 preservation/import adds 45 native sites in 26 originals; `x86_perf_event_update`
 newly compiles, no scoped compilation loss. Sixteen controls pass. Its real

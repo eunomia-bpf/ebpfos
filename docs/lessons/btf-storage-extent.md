@@ -56,3 +56,20 @@ preparation, not a native-image layout change or admission gain.
 [raw BTF pointer width inference](raw-btf-pointer-width-inference.md), [debug type recovery](debug-type-recovery.md), [changed vmlinux](changed-vmlinux.md), [source census authority](source-census-authority.md).
 
 The retained [October 4 native-globals record](../history/data/i-native-globals-20261004.tar.gz.md) distinguishes its contemporary patched pahole v1.28 identity from later v1.31 documentation. Its compact raw preserves native verdicts and matching-image input tables, but the former full guest/control archive is unavailable at this review. The reported repair removes first relocation barriers without adding admissions; later stock failures remain explicit. Encoder metadata validity does not establish source closure, permitted native calls or execution of global reads.
+
+## Allocated VAR recurrence, 2026-10-13
+
+The [scalar extern readback/CSV](../../experiments/p-asm-files/native-global-reads-20261013.md)
+repeats six optional `global_var` DATASEC overlaps: duplicate `init_uts_ns` /
+`linux_banner` and source scalars narrowed by LTO. KVM rejects image BTF before
+any caller checks; ordinary `var` also omits the four queried ordinary globals.
+The existing stock producer remains in use, followed by the generic ELF-allocation
+preparer in `tools/componentizer/native_set/prepare_global_vars.cpp`, before
+Linux resolves IDs. It removes 578 ambiguous/stale descriptions, preserves all
+234 prior VAR names, and permits registration in KVM. Its exact comparison uses
+the ELF **passed to pahole**, not the later kallsyms-linked ELF (a discarded
+host diagnostic removes 3,214 descriptions). Source layouts do not establish
+allocated extents or field/pointee authority. The caller import accepts only
+complete scalar-read graphs, with no writer, pointer escape, init/exit or per-CPU
+binding. Twenty host controls pass; three actual callers reach U/V failures,
+with zero new admissions. Raw: `results/p-native-global-reads-20261013/`.

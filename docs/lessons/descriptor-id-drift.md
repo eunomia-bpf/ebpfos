@@ -87,3 +87,14 @@ Compare the operation name/prototype behind the actual encoded number on both im
 [changed vmlinux](changed-vmlinux.md), [measurement identity drift](measurement-identity-drift.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
 
 The [October 2 function-metadata retry](../history/data/p-funcinfo-current-20261002.tar.gz.md) preserves another pair of distinct failures. The saved old object stops at an unregistered compiler-barrier identifier before instruction analysis; rebuilding with the archived newer image's identifier reaches the synthetic entry's scalar-pointer refusal. The saved disassembly comparison reports equal instructions after identifier mapping, while the object hashes differ. Its supplemental CSV names the image-local operation/FUNC-ID pairs from the historical writer and preserves both failures. Reaching the later refusal removes the earlier metadata error for this object but isolates no particular intervening kernel change; neither attempt admits or executes the program. The proof-expansion and arena route remain historical, with no current admission gain inferred.
+
+## Global-VAR metadata recurrence, 2026-10-13
+
+The [scalar extern readback/CSV](../../experiments/p-asm-files/native-global-reads-20261013.md)
+renumbers BTF while retaining the native list. Three saved objects reject old
+IDs 31924 / 32019 / 32045 as non-functions before instruction checks. Recompiling
+only the actual three unlowered units with the existing image binder and actual
+new BTF resolves the real operations; all three then reach distinct U/V failures.
+Both preparation failures and the final paired loads remain compressed under
+`results/p-native-global-reads-20261013/`. There is no new identity gate, opcode
+lifting, admission or execution claim.

@@ -36,6 +36,7 @@
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
+#include "native_set/read_globals.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -276,6 +277,18 @@ static const btf_type *prototype(ImageTypes &types, Function &function) {
   return result && btf_is_func_proto(result) ? result : nullptr;
 }
 #include "btf_storage_types.h"
+struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("native global reads require EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned count=ebpfos::native_set::importGlobalScalarReads(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+    outs()<<json::Value(json::Object{{"native_global_scalar_reads",count}})<<'\n';
+    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 static bool matches(ImageTypes &types, Function &function, const btf_type *proto) {
   if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size() ||
       !matches(types,function.getReturnType(),proto->type))return false;
@@ -1847,6 +1860,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
     changed |= chainLoads!=0 || callTypes!=0 || unused!=0;
+    unsigned globalReads=ebpfos::native_set::importGlobalScalarReads(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+    changed |= globalReads!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
@@ -1856,7 +1872,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
+        {"native_global_scalar_reads",globalReads},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -2676,6 +2692,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
         if (name=="ebpfos-native-set")passes.addPass(NativeSet());
+        else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());

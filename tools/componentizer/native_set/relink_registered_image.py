@@ -145,10 +145,28 @@ args = sys.argv[1:]
 raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
 """)
     wrapper.chmod(0o755)
+    # Global VAR emission can retain pre-LTO source sizes and duplicate
+    # allocation views. Prepare BTF against the same ELF pahole consumes,
+    # before resolving IDs; stock BTF/verifier checks remain unchanged.
+    btf_include = output / "native-resolver/include"
+    btf_include.mkdir()
+    (btf_include / "bpf").symlink_to(source / "tools/lib/bpf", target_is_directory=True)
+    global_vars = output / "native-resolver/prepare-global-vars"
+    run("global-vars-tool", ["clang++-18", "-std=c++17", "-I" + str(btf_include),
+        Path(__file__).resolve().with_name("prepare_global_vars.cpp"),
+        "-l:libbpf.so.1", "-lelf", "-lz", "-o", global_vars])
+    pahole = output / "configured-pahole.py"
+    pahole.write_text("#!/usr/bin/env python3\nimport subprocess, sys\n" +
+        "args = sys.argv[1:]\n" +
+        "result = subprocess.run(" + repr([str(args.pahole.resolve())]) + " + args)\n" +
+        "if result.returncode: raise SystemExit(result.returncode)\n" +
+        "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n" +
+        "if target: raise SystemExit(subprocess.call(" + repr([str(global_vars)]) + " + [args[-1], target]))\n")
+    pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",
-                   "OBJCOPY": "llvm-objcopy-18", "PAHOLE": str(args.pahole.resolve()),
-                   "PAHOLE_FLAGS": "-j1 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --lang_exclude=rust",
+                   "OBJCOPY": "llvm-objcopy-18", "PAHOLE": str(pahole),
+                   "PAHOLE_FLAGS": "-j1 --btf_features=encode_force,var,global_var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --lang_exclude=rust",
                    "RESOLVE_BTFIDS": str(resolver / "resolve_btfids"), "KBUILD_LDS": "vmlinux.lds"}
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",

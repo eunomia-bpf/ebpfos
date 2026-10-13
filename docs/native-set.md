@@ -68,6 +68,13 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[Scalar extern binding readback/CSV](../experiments/p-asm-files/native-global-reads-20261013.md):
+image `f8f116a8505e` retains the same 200 declarations / 143 registered /
+57 unavailable; ordinary allocated VAR metadata is restored with real ELF
+extents and unchanged stock validation. Three original callers clear extern
+opening, none newly admits. Their current BusyBox blocker count is unestablished;
+reverse source reach is not a path-blocking count. WK image selection pending.
+
 [APIC register bulk handoff/CSVs](../experiments/p-asm-files/native-apic-registers-20261013.md):
 all 200 declarations processed; 143 registered, 57 failures unchanged, image
 `75764d09c4ff`. Three additional original register primitives retain configured
