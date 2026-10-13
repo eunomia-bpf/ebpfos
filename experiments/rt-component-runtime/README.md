@@ -1201,3 +1201,19 @@ management and parking objects. Runtime publication medians are 1.490/7.170 us
 native/compiled, including transport. A closed-descriptor test-reader failure
 and a host C++ declaration failure are repaired and retained. Live BusyBox
 entry replacement remains open.
+
+## Replace the parking entry itself
+
+[Analysis and 19 CSVs](parking-handover-analysis.md): an independent instance of
+the existing compiled C owner now loads, links, switches and closes both parking
+versions. Eight actual acceptance calls block publication until their old frames
+return; accepted input survives parking and management replacement, descriptor
+rotation and registration rollback. Separate native/eBPF KVM passes 153 inputs,
+354 Linux calls, 17 whole-call marker records and 85 comparisons. Parking loads,
+closes and publishes nine times, with 80 refusals including incompatible layouts
+and retired-descriptor execution. The preceding removal-race regression and
+its executable bytecode stay unchanged. Parking publication medians are
+1.440/6.745 us native/compiled, including transport. Candidate preparation and
+the diagnostic hold are included in this mode's old `accept_ns` field; it is
+not a plain acceptance latency. The owner implementations themselves and live
+BusyBox entry bindings remain outside this tested replacement set.

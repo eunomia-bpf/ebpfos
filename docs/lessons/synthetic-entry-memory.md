@@ -257,3 +257,19 @@ original error in `report-private-request-error.log.gz`. Neither failure is a
 verifier rejection or evidence of lost product ownership. These tests still
 supply private object/producer membership and do not establish live Linux
 caller, alias or producer closure.
+
+## Successor preparation also needs the current map owner, October 13
+
+The [parking replacement follow-up/CSVs](../../experiments/rt-component-runtime/parking-handover-analysis.md)
+applies the preceding closed-descriptor lesson to preparation. Management's
+bootstrap map descriptors close during its first replacement; parking's
+bootstrap hold descriptor likewise closes when its first version is retired.
+Successor preparation reuses the current parking object's actual shared-map
+references, and the diagnostic reader binds to that successor after retirement.
+It does not cache a bootstrap descriptor number across subsequent epochs.
+Both first-build KVM pairs pass: eight held parking replacements, 153 completed
+inputs and 85 comparisons, including the preceding data-removal regression.
+The old `accept_ns` timing now includes preparation plus a deliberately held
+acceptance in replacement mode; its larger value is not ordinary acceptance
+overhead. Private markers distinguish versions without changing the source
+operation or proving real Linux caller/producer closure. No new rule is added.

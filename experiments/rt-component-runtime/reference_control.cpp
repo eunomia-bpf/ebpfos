@@ -19,7 +19,7 @@
 #ifdef RT_RUNTIME_PARKING
 #include "reference_parking.h"
 #endif
-#ifdef RT_PARKING_REMOVAL
+#ifdef RT_STORAGE_WRITER_HOLD
 #include "reference_storage_hold.h"
 #endif
 extern "C" {
@@ -27,7 +27,7 @@ int native_reference_manager(rt_reference_request *);
 #ifdef RT_RUNTIME_PARKING
 int native_reference_park(rt_parking_request *);
 #endif
-#ifdef RT_PARKING_REMOVAL
+#ifdef RT_STORAGE_WRITER_HOLD
 extern volatile struct rt_storage_hold native_storage_hold;
 #endif
 extern struct rt_reference_data native_reference_data;
@@ -73,6 +73,9 @@ static bpf_map *source_bss(bpf_object *object)
 #endif
 #ifdef RT_VM_MANAGER_HANDOVER
 #include "entry_set_runtime_control.h"
+#endif
+#ifdef RT_PARKING_HANDOVER
+#include "parking_owner_control.h"
 #endif
 int main(int argc,char **argv)
 {

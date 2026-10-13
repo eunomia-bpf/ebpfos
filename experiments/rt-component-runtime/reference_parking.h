@@ -6,6 +6,9 @@ struct rt_parking_request {
  ebpfos_u64 operation;
  struct ebpfos_arrival_arguments arguments;
  long long response;
+#ifdef RT_PARKING_HANDOVER
+ unsigned int before,after;
+#endif
 };
 int rt_reference_park(struct rt_parking_request *);
 #endif

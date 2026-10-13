@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Test interleaving control, linked only in the removal-race fixture. */
+/* Test interleaving control, linked only in storage-writer hold fixtures. */
 #include "reference_storage_hold.h"
 volatile struct rt_storage_hold rt_storage_hold __attribute__((section(".data.storage.hold")))={0};
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE

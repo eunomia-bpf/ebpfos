@@ -5,8 +5,9 @@ from pathlib import Path
 from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retained_blob,retained_work_members
 from run_pcpu import guest_launch
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');p.add_argument('--data-arrivals',action='store_true');p.add_argument('--unsafe-data-end',action='store_true');p.add_argument('--program-retention',action='store_true');p.add_argument('--unsafe-retention',action='store_true');p.add_argument('--registered-entry',action='store_true');p.add_argument('--unsafe-registered-entry',action='store_true');p.add_argument('--registered-arrivals',action='store_true');p.add_argument('--registered-direct',action='store_true');p.add_argument('--registered-storage',action='store_true');p.add_argument('--storage-rotation',action='store_true');p.add_argument('--runtime-handover',action='store_true');p.add_argument('--runtime-parking',action='store_true');p.add_argument('--parking-removal',action='store_true');p.add_argument('--registered-handoff',action='store_true');p.add_argument('--unsafe-registered-arrivals',action='store_true');p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-vm-registered-direct-20261013-02');p.add_argument('--component-run',type=Path);p.add_argument('--kernel-headers-build',type=Path,default=ROOT/'.build/v-container-kernel-check-20261012');p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/p-native-source-prototypes-20261013/image');p.add_argument('--libbpf',type=Path,default=ROOT/'.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a');a=p.parse_args()
- if a.parking_removal:a.runtime_parking=True
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');p.add_argument('--data-arrivals',action='store_true');p.add_argument('--unsafe-data-end',action='store_true');p.add_argument('--program-retention',action='store_true');p.add_argument('--unsafe-retention',action='store_true');p.add_argument('--registered-entry',action='store_true');p.add_argument('--unsafe-registered-entry',action='store_true');p.add_argument('--registered-arrivals',action='store_true');p.add_argument('--registered-direct',action='store_true');p.add_argument('--registered-storage',action='store_true');p.add_argument('--storage-rotation',action='store_true');p.add_argument('--runtime-handover',action='store_true');p.add_argument('--runtime-parking',action='store_true');p.add_argument('--parking-removal',action='store_true');p.add_argument('--parking-handover',action='store_true');p.add_argument('--registered-handoff',action='store_true');p.add_argument('--unsafe-registered-arrivals',action='store_true');p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-vm-registered-direct-20261013-02');p.add_argument('--component-run',type=Path);p.add_argument('--kernel-headers-build',type=Path,default=ROOT/'.build/v-container-kernel-check-20261012');p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/p-native-source-prototypes-20261013/image');p.add_argument('--libbpf',type=Path,default=ROOT/'.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a');a=p.parse_args()
+ a.storage_writer_hold=a.parking_removal or a.parking_handover
+ if a.storage_writer_hold:a.runtime_parking=True
  if a.runtime_parking:a.runtime_handover=True
  if a.runtime_handover:a.storage_rotation=True
  if a.storage_rotation:a.registered_storage=True
@@ -43,7 +44,9 @@ def main():
   extra=[HERE/n for n in ('reference_fixture.h','reference_fixture.c','reference_control.cpp','reference_call.h','pcpu_reference_entry.c')] if a.references else []
   if a.registered_storage:extra.append(HERE/"registered_storage.h")
   if a.storage_rotation:extra.append(HERE/"storage_rotation.h")
-  if a.parking_removal:extra += [HERE/n for n in ("reference_storage_hold.h","reference_storage_hold.c","reference_removal_control.h")]
+  if a.storage_writer_hold:extra += [HERE/n for n in ("reference_storage_hold.h","reference_storage_hold.c")]
+  if a.parking_removal:extra.append(HERE/"reference_removal_control.h")
+  if a.parking_handover:extra.append(HERE/"parking_owner_control.h")
   if a.runtime_parking:extra += [HERE/n for n in ("reference_parking.h","reference_parking.c","reference_parking_control.h")]
   if a.runtime_handover:extra += [HERE/n for n in ("entry_set_runtime.h","entry_set_runtime.c","entry_set_runtime_control.h","reference_handover.h")]+[link/"runtime_contract.cpp"]
   if a.data_arrivals or a.registered_storage:extra += [ROOT/'runtime/compiled'/n for n in ('storage_arrivals.h','storage_arrivals.c')]
@@ -83,7 +86,9 @@ def main():
   if a.storage_rotation:common.append("-DRT_STORAGE_ROTATION")
   if a.runtime_handover:common.append("-DRT_VM_MANAGER_HANDOVER")
   if a.runtime_parking:common.append("-DRT_RUNTIME_PARKING")
-  if a.parking_removal:common += ["-DRT_PARKING_REMOVAL","-DEBPFOS_TEST_STORAGE_WRITER_HOLD"]
+  if a.storage_writer_hold:common += ["-DRT_STORAGE_WRITER_HOLD","-DEBPFOS_TEST_STORAGE_WRITER_HOLD"]
+  if a.parking_removal:common.append("-DRT_PARKING_REMOVAL")
+  if a.parking_handover:common.append("-DRT_PARKING_HANDOVER")
   if a.registered_handoff:common.append('-DRT_REGISTERED_HANDOFF')
   if a.registered_arrivals:common.append('-DRT_REGISTERED_ARRIVALS')
   if a.unsafe_registered_arrivals:common.append('-DRT_UNSAFE_REGISTERED_ARRIVALS')
@@ -143,7 +148,7 @@ def main():
   if a.registered_entry:sources += [('registered_entry',HERE/'registered_entry_legacy.c' if a.unsafe_registered_entry else ROOT/'runtime/compiled/registered_entry.c')]
   if a.layout:sources += [(name,HERE/'program_migration_legacy.c' if name=='program_migration' and a.unsafe_retention else ROOT/'runtime/compiled'/(name+'.c')) for name in ('program_migration','migration')]+[('generated',work/'generated.c')]
   rename=['-Drt_reference_data=native_reference_data','-Drt_reference_manager=native_reference_manager'] if a.references else ['-Drt_load_data=native_load_data','-Drt_load_manager=native_load_manager']
-  if a.parking_removal:sources.append(("storage_hold",HERE/"reference_storage_hold.c"));rename += ["-Drt_storage_hold=native_storage_hold"]
+  if a.storage_writer_hold:sources.append(("storage_hold",HERE/"reference_storage_hold.c"));rename += ["-Drt_storage_hold=native_storage_hold"]
   if a.runtime_handover:rename+=['-Drt_runtime_hold=native_runtime_hold']
   if a.registered_entry:rename+=['-Drt_registered_hold=native_registered_hold']
   if a.program_retention:rename+=['-Drt_program_hold=native_program_hold']
@@ -165,18 +170,28 @@ def main():
    command(out,['llvm-link-18',*owner_bc,'-o',work/'runtime-owner.bc'],'assemble-runtime-owner');emit('runtime-owner',lower('runtime-owner',work/'runtime-owner.bc'))
    command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,link/'runtime_contract.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'runtime-contract'],'build-runtime-contract')
    for version in (1,2):
-    command(out,[work/'runtime-contract',work/f'manager{version}.o','rt_reference_manager',work/f'runtime-contract{version}.bin',work/f'runtime-contract{version}.json','--storage-type','rt_reference_data','--storage-type','rt_runtime_hold',*(['--storage-type','rt_storage_hold'] if a.parking_removal else [])],f'runtime-contract{version}')
+    command(out,[work/'runtime-contract',work/f'manager{version}.o','rt_reference_manager',work/f'runtime-contract{version}.bin',work/f'runtime-contract{version}.json','--storage-type','rt_reference_data','--storage-type','rt_runtime_hold',*(['--storage-type','rt_storage_hold'] if a.storage_writer_hold else [])],f'runtime-contract{version}')
     for extension in ('bin','json'):packed(out/f'runtime-contract{version}.{extension}.gz',(work/f'runtime-contract{version}.{extension}').read_bytes())
   if a.runtime_parking:
    command(out,[*common,'-emit-llvm','-c',HERE/'reference_parking.c','-o',work/'parking-fixture.bc'],'parking-source')
    command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_reference_data=native_reference_data','-Drt_reference_park=native_reference_park','-c',HERE/'reference_parking.c','-o',work/'parking-native.o'],'parking-native');native.append(work/'parking-native.o')
-   command(out,['llvm-link-18',work/'parking-fixture.bc',*[work/(n+'.bc') for n in ('storage_arrivals','storage','drain','load')],*([work/'storage_hold.bc'] if a.parking_removal else []),'-o',work/'parking.bc'],'assemble-parking');emit('parking',lower('parking',work/'parking.bc'))
-   command(out,[work/'runtime-contract',work/'parking.o','rt_reference_park',work/'parking-contract.bin',work/'parking-contract.json','--storage-type','rt_reference_data',*(['--storage-type','rt_storage_hold'] if a.parking_removal else [])],'parking-contract')
+   command(out,['llvm-link-18',work/'parking-fixture.bc',*[work/(n+'.bc') for n in ('storage_arrivals','storage','drain','load')],*([work/'storage_hold.bc'] if a.storage_writer_hold else []),'-o',work/'parking.bc'],'assemble-parking');emit('parking',lower('parking',work/'parking.bc'))
+   command(out,[work/'runtime-contract',work/'parking.o','rt_reference_park',work/'parking-contract.bin',work/'parking-contract.json','--storage-type','rt_reference_data',*(['--storage-type','rt_storage_hold'] if a.storage_writer_hold else [])],'parking-contract')
    for extension in ('bin','json'):packed(out/f'parking-contract.{extension}.gz',(work/f'parking-contract.{extension}').read_bytes())
    shared=json.loads(json.loads((work/'parking-contract.json').read_text())['type_versions'])['rt_reference_data']
    for version in (1,2):
     actual=json.loads(json.loads((work/f'runtime-contract{version}.json').read_text())['type_versions'])['rt_reference_data']
     if shared!=actual:raise RuntimeError('parking entry and runtime have incompatible shared storage')
+  if a.parking_handover:
+   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_runtime_owner=native_parking_owner','-Drt_runtime_manager=native_parking_manager','-Drt_runtime_license=native_parking_owner_license','-c',HERE/'entry_set_runtime.c','-o',work/'parking-owner-native.o'],'parking-owner-native');native.append(work/'parking-owner-native.o')
+   (work/'parking1.o').write_bytes((work/'parking.o').read_bytes())
+   for extension in ('bin','json'):(work/f'parking-contract1.{extension}').write_bytes((work/f'parking-contract.{extension}').read_bytes())
+   command(out,[*common,'-DRT_PARKING_VARIANT=2','-emit-llvm','-c',HERE/'reference_parking.c','-o',work/'parking-fixture2.bc'],'parking2-source')
+   command(out,[*common,'-DRT_PARKING_VARIANT=2','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_reference_data=native_reference_data','-Drt_reference_park=native_reference_park_2','-Drt_parking_license=native_parking_license_2','-c',HERE/'reference_parking.c','-o',work/'parking2-native.o'],'parking2-native');native.append(work/'parking2-native.o')
+   command(out,['llvm-link-18',work/'parking-fixture2.bc',*[work/(n+'.bc') for n in ('storage_arrivals','storage','drain','load','storage_hold')],'-o',work/'parking2.bc'],'assemble-parking2');emit('parking2',lower('parking2',work/'parking2.bc'))
+   command(out,[work/'runtime-contract',work/'parking2.o','rt_reference_park',work/'parking-contract2.bin',work/'parking-contract2.json','--storage-type','rt_reference_data','--storage-type','rt_storage_hold'],'parking-contract2')
+   for version in (1,2):
+    for extension in ('bin','json'):packed(out/f'parking-contract{version}.{extension}.gz',(work/f'parking-contract{version}.{extension}').read_bytes())
   if a.references:
    for variant in (1,2):
     target=work/f'native-worker-{variant}.o'
@@ -186,7 +201,7 @@ def main():
   if a.vm:native.append(work/'v2-native.o')
   if a.layout:
    command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native += [work/'oracle.o',work/'v2-native.o']
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_DATA_ARRIVALS'] if a.data_arrivals else []),*(['-DRT_REFERENCE_UNSAFE_DATA_END'] if a.unsafe_data_end else []),*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REGISTERED_ARRIVALS'] if a.registered_arrivals else []),*(['-DRT_REGISTERED_DIRECT'] if a.registered_direct else []),*(['-DRT_REGISTERED_STORAGE'] if a.registered_storage else []),*(['-DRT_STORAGE_ROTATION'] if a.storage_rotation else []),*(['-DRT_VM_MANAGER_HANDOVER'] if a.runtime_handover else []),*(['-DRT_RUNTIME_PARKING'] if a.runtime_parking else []),*(['-DRT_PARKING_REMOVAL'] if a.parking_removal else []),*(['-DRT_REGISTERED_HANDOFF'] if a.registered_handoff else []),*(['-DRT_UNSAFE_REGISTERED_ARRIVALS'] if a.unsafe_registered_arrivals else []),*(['-DRT_REGISTERED_ENTRY'] if a.registered_entry else []),*(['-DRT_UNSAFE_REGISTERED_ENTRY'] if a.unsafe_registered_entry else []),*(['-DRT_PROGRAM_RETENTION'] if a.program_retention else []),*(['-DRT_PROGRAM_UNSAFE_RETENTION'] if a.unsafe_retention else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_DATA_ARRIVALS'] if a.data_arrivals else []),*(['-DRT_REFERENCE_UNSAFE_DATA_END'] if a.unsafe_data_end else []),*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REGISTERED_ARRIVALS'] if a.registered_arrivals else []),*(['-DRT_REGISTERED_DIRECT'] if a.registered_direct else []),*(['-DRT_REGISTERED_STORAGE'] if a.registered_storage else []),*(['-DRT_STORAGE_ROTATION'] if a.storage_rotation else []),*(['-DRT_VM_MANAGER_HANDOVER'] if a.runtime_handover else []),*(['-DRT_RUNTIME_PARKING'] if a.runtime_parking else []),*(['-DRT_STORAGE_WRITER_HOLD'] if a.storage_writer_hold else []),*(['-DRT_PARKING_REMOVAL'] if a.parking_removal else []),*(['-DRT_PARKING_HANDOVER'] if a.parking_handover else []),*(['-DRT_REGISTERED_HANDOFF'] if a.registered_handoff else []),*(['-DRT_UNSAFE_REGISTERED_ARRIVALS'] if a.unsafe_registered_arrivals else []),*(['-DRT_REGISTERED_ENTRY'] if a.registered_entry else []),*(['-DRT_UNSAFE_REGISTERED_ENTRY'] if a.unsafe_registered_entry else []),*(['-DRT_PROGRAM_RETENTION'] if a.program_retention else []),*(['-DRT_PROGRAM_UNSAFE_RETENTION'] if a.unsafe_retention else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   workload=retained['workload']
   if not a.registered_handoff:workload=workload.replace(b'"$i" -le 130',b'"$i" -le 128')
   if a.registered_handoff:
@@ -201,7 +216,7 @@ def main():
   if a.arrivals:scope+=' Accepted layout-independent scalar operations remain in stable records until bound dispatch; no source continuation transfer.'
   if a.storage:scope+=' Runtime-owned map reference preserves completed accounting after all component programs and bootstrap map descriptors close; compatible absent-domain activation.'
   if a.data_arrivals:scope+=' Object-bound acceptance and complete execution/arrival inspection protect data removal through absent-code intervals.'
-  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],compiler_run=str(a.compiler_run.resolve()),component_run=str(prepared),stages=record['lowering_stages'],libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),parking_removal=a.parking_removal,runtime_parking=a.runtime_parking,runtime_handover=a.runtime_handover,storage_rotation=a.storage_rotation,registered_storage=a.registered_storage,registered_direct=a.registered_direct,kernel_headers_build=str(a.kernel_headers_build.resolve()) if a.vm else None,registered_handoff=a.registered_handoff,registered_arrivals=a.registered_arrivals,unsafe_registered_arrivals=a.unsafe_registered_arrivals,registered_entry=a.registered_entry,unsafe_registered_entry=a.unsafe_registered_entry,program_retention=a.program_retention,unsafe_retention=a.unsafe_retention,references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,data_arrivals=a.data_arrivals,unsafe_data_end=a.unsafe_data_end,scope=scope),indent=2).encode())
+  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],compiler_run=str(a.compiler_run.resolve()),component_run=str(prepared),stages=record['lowering_stages'],libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),parking_handover=a.parking_handover,parking_removal=a.parking_removal,runtime_parking=a.runtime_parking,runtime_handover=a.runtime_handover,storage_rotation=a.storage_rotation,registered_storage=a.registered_storage,registered_direct=a.registered_direct,kernel_headers_build=str(a.kernel_headers_build.resolve()) if a.vm else None,registered_handoff=a.registered_handoff,registered_arrivals=a.registered_arrivals,unsafe_registered_arrivals=a.unsafe_registered_arrivals,registered_entry=a.registered_entry,unsafe_registered_entry=a.unsafe_registered_entry,program_retention=a.program_retention,unsafe_retention=a.unsafe_retention,references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,data_arrivals=a.data_arrivals,unsafe_data_end=a.unsafe_data_end,scope=scope),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v if v else ""}.o':work/f'component{v if v else ""}.o' for v in variants}}
@@ -209,6 +224,8 @@ def main():
     files.update({f'manager{version}.o':work/f'manager{version}.o' for version in (1,2)});files.update({f'runtime-contract{version}.bin':work/f'runtime-contract{version}.bin' for version in (1,2)})
     if mode=='compiled':files['runtime-owner.o']=work/'runtime-owner.o'
    if a.runtime_parking and mode=='compiled':files['parking.o']=work/'parking.o'
+   if a.parking_handover:
+    files.update({f'parking{version}.o':work/f'parking{version}.o' for version in (1,2)});files.update({f'parking-contract{version}.bin':work/f'parking-contract{version}.bin' for version in (1,2)})
    if a.references:files['contract.bin']=work/'contract.bin'
    if a.layout:files.update({f'contract{variant}.bin':work/f'contract{variant}.bin' for variant in (1,2)})
    if mode=='compiled':files[manager+'.o']=work/(manager+'.o')
@@ -230,6 +247,7 @@ def main():
   if a.registered_storage:comparisons+=("registered-storage.csv","registered-storage-verdict.csv")
   if a.storage_rotation:comparisons+=("storage-rotation.csv","storage-rotation-verdict.csv")
   if a.runtime_handover:comparisons+=("runtime.csv","runtime-verdict.csv","reference-handover.csv","reference-handover-verdict.csv")
+  if a.parking_handover:comparisons+=("parking-owner.csv","parking-owner-verdict.csv","parking-owner-frames.csv")
   if a.parking_removal:comparisons+=("removal-race.csv","removal-race-verdict.csv")
   if a.runtime_parking:comparisons+=("runtime-parking.csv","runtime-parking-verdict.csv")
   if a.registered_direct and a.vm:comparisons+=("ordinary-registered.csv","ordinary-registered-verdict.csv")

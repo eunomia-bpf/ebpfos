@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bootstrap a stable compiled entry over the same typed input inventory.
 bpf_object *parking_object=nullptr;int parking_fd=-1;Blob parking_memory;
+#ifdef RT_PARKING_HANDOVER
+ParkingOwner parking_owner(compiled,&failures,manager_memory.fd,compiled?bpf_map__fd(runtime.maps[runtime.current][2]):-1);parking_owner.bootstrap();
+if(compiled){parking_object=parking_owner.object();parking_fd=parking_owner.fd();parking_memory.locate(parking_object,parking_owner.maps[parking_owner.current][0],".bss","rt_reference_data",sizeof(data));failures+=map_id(parking_memory.fd)!=map_id(manager_memory.fd);}
+#else
 if(compiled){
  parking_object=bpf_object__open_file("/parking.o",nullptr);if(libbpf_get_error(parking_object))std::exit(29);
  auto *map=bpf_object__find_map_by_name(parking_object,".bss");auto *program=bpf_object__find_program_by_name(parking_object,"rt_reference_park");if(!map || !program)std::exit(29);
  if(bpf_map__reuse_fd(map,manager_memory.fd))std::exit(29);
-#ifdef RT_PARKING_REMOVAL
+#ifdef RT_STORAGE_WRITER_HOLD
  auto *hold_map=bpf_object__find_map_by_name(parking_object,".data.storage.hold");if(!hold_map || bpf_map__reuse_fd(hold_map,bpf_map__fd(runtime.maps[runtime.current][2])))std::exit(29);
 #endif
  std::vector<char> log(32<<20);bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());
@@ -13,6 +17,7 @@ if(compiled){
  parking_fd=bpf_program__fd(program);parking_memory.locate(parking_object,map,".bss","rt_reference_data",sizeof(data));
  failures+=map_id(parking_memory.fd)!=map_id(manager_memory.fd);
 }
+#endif
 unsigned parked_accepted=0,parked_completed=0,parking_busy=0,parking_closed=0,parking_data_blocks=0,parking_ended=0;
 ebpfos_u64 parked_acceptance=0;struct ebpfos_arrival_record parked_input={};
 std::ofstream parking_states("/output/runtime-parking.csv"),parking_meta("/output/runtime-parking-meta.csv"),parking_times("/output/runtime-parking-timings.csv");
@@ -29,9 +34,13 @@ auto parking_record=[&](unsigned trial,const char *event,long long result){
 };
 auto park_raw=[&](unsigned index,ebpfos_u64 operation,ebpfos_u64 first,ebpfos_u64 second){
  rt_parking_request request={};request.index=index;request.operation=operation;request.arguments={first,second};
+#ifdef RT_PARKING_HANDOVER
+ return parking_owner.call(request);
+#else
  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(parking_fd,&run) || run.retval)std::exit(29);}
  else if(native_reference_park(&request))std::exit(29);
  return request.response;
+#endif
 };
 auto park=[&](unsigned index,ebpfos_u64 operation,ebpfos_u64 first,ebpfos_u64 second){auto result=park_raw(index,operation,first,second);read();return result;};
 #ifdef RT_PARKING_REMOVAL
@@ -41,12 +50,28 @@ auto accept_parked_input=[&](unsigned trial){
  auto input0=data.arrivals[0];auto slot0=data.slots[0];auto slot1=data.slots[1];auto storage_reference=data.storage;
  expect(runtime.invoke(RT_RUNTIME_ENTER,1),-11,"runtime admission is closed for incoming work");++parking_closed;
  parking_record(trial,"incoming_operation_cannot_enter_closed_runtime",-11);
- auto started=std::chrono::steady_clock::now();auto accepted=park(1,60000+trial,2,trial+1);if(accepted<=0)std::exit(29);
+ auto started=std::chrono::steady_clock::now();
+#ifdef RT_PARKING_HANDOVER
+ unsigned parking_next=parking_owner.current^1;parking_owner.prepare(trial,parking_next);
+ auto parking_prepared_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();
+ // A layout mismatch refuses selection while the old parking graph stays live.
+ auto compatible=parking_owner.data.contracts[parking_next];parking_owner.data.contracts[parking_next].layouts[0]^=1;parking_owner.write();parking_owner.expect(parking_owner.invoke(RT_RUNTIME_SELECT,parking_next),-EPROTO,"incompatible shared parking layout refuses");++parking_owner.refusals;parking_owner.observe(trial,"bad_parking_layout_refused",-EPROTO);
+ parking_owner.data.contracts[parking_next]=compatible;parking_owner.write();parking_owner.expect(parking_owner.invoke(RT_RUNTIME_SELECT,parking_next),0,"repair parking selection");
+ auto accepted=parking_owner.held(trial,parking_next);read();
+#else
+ auto accepted=park(1,60000+trial,2,trial+1);
+#endif
+ if(accepted<=0)std::exit(29);
  parking_times<<trial<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';parking_times.flush();
  parked_acceptance=accepted;parked_input=data.arrivals[1];++parked_accepted;++registered_accepted;
  failures+=memcmp(&input0,&data.arrivals[0],sizeof(input0)) || memcmp(&slot0,&data.slots[0],sizeof(slot0)) || memcmp(&slot1,&data.slots[1],sizeof(slot1)) || memcmp(&storage_reference,&data.storage,sizeof(storage_reference));
  failures+=parked_input.arguments.first!=2 || parked_input.arguments.second!=trial+1 || parked_input.operation!=60000+trial || parked_input.state!=EBPFOS_ARRIVAL_WAITING || parked_input.claimant;
  parking_record(trial,"stable_entry_accepts_while_old_runtime_is_held",accepted);
+#ifdef RT_PARKING_HANDOVER
+ parking_owner.publish(trial,parking_next,parking_prepared_ns);
+ if(compiled){parking_object=parking_owner.object();parking_fd=parking_owner.fd();parking_memory.locate(parking_object,parking_owner.maps[parking_owner.current][0],".bss","rt_reference_data",sizeof(data));}
+ read();failures+=memcmp(&parked_input,&data.arrivals[1],sizeof(parked_input)) || memcmp(&input0,&data.arrivals[0],sizeof(input0)) || memcmp(&slot0,&data.slots[0],sizeof(slot0)) || memcmp(&slot1,&data.slots[1],sizeof(slot1));
+#endif
  expect(park(1,61000+trial,4,999),-16,"occupied parking record retains original operation");++parking_busy;
  failures+=memcmp(&parked_input,&data.arrivals[1],sizeof(parked_input));parking_record(trial,"duplicate_offer_preserves_parked_input",-16);
 };
@@ -70,5 +95,9 @@ auto parking_finish=[&](){
  auto completed=data.arrivals[1];expect(park(1,60009,2,1),-19,"stable entry refuses input after object removal");++parking_ended;
  failures+=memcmp(&completed,&data.arrivals[1],sizeof(completed));parking_record(8,"ended_object_refuses_stable_entry_input",-19);
  std::ofstream("/output/runtime-parking-verdict.csv")<<"accepted,completed,closed_runtime_refusals,occupied_record_refusals,data_destruction_refusals,ended_object_refusals,source_calls,failures\n"<<parked_accepted<<','<<parked_completed<<','<<parking_closed<<','<<parking_busy<<','<<parking_data_blocks<<','<<parking_ended<<','<<calls<<','<<failures<<'\n';
+#ifdef RT_PARKING_HANDOVER
+ parking_owner.finish();
+#else
  if(parking_object)bpf_object__close(parking_object);
+#endif
 };
