@@ -1,0 +1,3 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-arrivals-20261013-02,native,set_normalized_timespec64,3714,separate native kernel BusyBox activity; no component routing
+rt-time-arrivals-20261013-02,compiled,set_normalized_timespec64,3936,separate native kernel BusyBox activity; no component routing

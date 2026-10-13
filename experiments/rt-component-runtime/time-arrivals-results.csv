@@ -1,0 +1,7 @@
+run,mode,stream,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures,accepted,deferred,completed,acknowledged
+rt-time-arrivals-20261013-02,native,verdict.csv,9,9,9,160,8,237,8,9,0,,,,
+rt-time-arrivals-20261013-02,native,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8
+rt-time-arrivals-20261013-02,compiled,verdict.csv,9,9,9,160,8,237,8,9,0,,,,
+rt-time-arrivals-20261013-02,compiled,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8
+rt-time-arrivals-layout-regression-20261013-01,native,verdict.csv,9,9,9,160,8,126,8,9,0,,,,
+rt-time-arrivals-layout-regression-20261013-01,compiled,verdict.csv,9,9,9,160,8,126,8,9,0,,,,

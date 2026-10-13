@@ -350,3 +350,26 @@ or calling context. This private binding tests source offsets, lookup state
 and read order; it does not establish live symbol-tree admission, RCU/NMI
 lifetime or a product rule for rebinding arbitrary globals. Preserve the
 actual source global contract when the compiler consumes real kernel data.
+
+
+## Entry closure after a deferred input, October 13
+
+The [time-component BusyBox input step](../../experiments/rt-component-runtime/time-arrivals-analysis.md)
+adds a real FIFO request reserved against old code, then closes admission and
+returns that unstarted request to waiting. Its first native guest completes all
+160 source calls and all eight accepted requests but reports eight diagnostic
+failures: the inherited layout schedule tries to close that already closed
+entry again and expects success. The actual compiled policy returns `EALREADY`.
+Remove the redundant command in the arrival mode and keep a fresh drain after
+deferral; retain the original close in the preceding layout mode. Four final
+native/eBPF guests pass, and the preceding layout histories/executables remain
+unchanged. Runtime and source executable sections are unchanged by this
+controller correction; the failed native verdict remains compressed.
+
+Raw `results/rt-time-arrivals-20261013-01/` ran no compiled guest. Removing a
+writer operation changes generations and reservation tokens; only the explicitly
+projected failure-history comparison normalizes those and positive token results.
+Fresh native/eBPF histories are compared completely. All actual accepted scalar
+arguments, operation identity, errors, states, targets and source multiplicity
+remain measured. A schedule must follow the actual lifetime transitions, not
+assume a close is idempotent or replay work after relinquishing its reservation.

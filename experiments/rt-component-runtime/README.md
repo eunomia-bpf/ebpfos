@@ -1445,3 +1445,28 @@ python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-t
 python3 experiments/rt-component-runtime/run_time.py --effects --out results/rt-time-layout-regression-new
 python3 experiments/rt-component-runtime/extract_time_layout.py --run results/rt-time-layout-new --first results/rt-time-layout-20261013-02 --regression results/rt-time-layout-regression-new --attempts results/rt-time-layout-20261013-01
 ```
+
+
+## BusyBox requests arriving during time-layout changes
+
+`run_time.py --arrivals` parks the actual sixteenth FIFO request from each
+BusyBox workload group in compiled C's existing scalar-arrival record. Entry
+reservation atomically claims that input and its typed registered target. An
+unstarted reservation blocks layout migration until it relinquishes its old
+selection; its scalar arguments then survive cancellation, partial publication
+rollback, migration and old-code retirement. The same BusyBox request selects
+the newly published layout, executes once, completes its actual frame and input
+together, then receives its acknowledgement. Executing work cannot be deferred;
+stale tickets and duplicate completion cannot replay it.
+
+[Analysis and CSVs](time-arrivals-analysis.md) retain all eight accepted requests,
+160 original Linux calls per guest, the removed redundant-close command and the
+fresh unchanged layout regression. This exercises real workload FIFO traffic
+through the private compiled component; native kernel BusyBox syscall paths
+are still separate and live replacement remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-arrivals-new
+python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-arrivals-regression-new
+python3 experiments/rt-component-runtime/extract_time_arrivals.py --run results/rt-time-arrivals-new --regression results/rt-time-arrivals-regression-new --counterexample results/rt-time-arrivals-20261013-01
+```

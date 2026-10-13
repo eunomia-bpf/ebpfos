@@ -1,0 +1,2 @@
+run,scope,source_calls,accepted,completed,failures,reason
+rt-time-arrivals-20261013-01,native guest only; no compiled guest,160,8,8,8,Controller redundantly closes already closed entry after pre-execution deferral; runtime correctly returns EALREADY. Remove the extra command; runtime policy unchanged.

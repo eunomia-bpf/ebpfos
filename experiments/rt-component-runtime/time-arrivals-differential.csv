@@ -1,0 +1,40 @@
+run,stream,rows,comparison,verdict
+rt-time-arrivals-20261013-02,cases.csv,160,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,ownership.csv,111,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,held.csv,8,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,effects.csv,444,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,entries.csv,320,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,migrations.csv,111,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,arrivals.csv,215,complete native/eBPF stream,pass
+rt-time-arrivals-20261013-02,arrival-verdict.csv,1,complete native/eBPF stream,pass
+rt-time-arrivals-layout-regression-20261013-01,cases.csv,160,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,ownership.csv,111,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,held.csv,8,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,verdict.csv,1,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,effects.csv,444,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,entries.csv,320,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,migrations.csv,111,fresh complete preceding layout native/eBPF and retained stream,pass
+rt-time-arrivals-layout-regression-20261013-01,manager.o,2,unchanged preceding layout executable,pass
+rt-time-arrivals-layout-regression-20261013-01,v1.o,1,unchanged preceding layout executable,pass
+rt-time-arrivals-layout-regression-20261013-01,v2.o,1,unchanged preceding layout executable,pass
+rt-time-arrivals-layout-regression-20261013-01,component1.o,2,unchanged preceding layout executable,pass
+rt-time-arrivals-layout-regression-20261013-01,component2.o,2,unchanged preceding layout executable,pass
+rt-time-arrivals-20261013-02,v1.o,1,unchanged source provider/component executable,pass
+rt-time-arrivals-20261013-02,v2.o,1,unchanged source provider/component executable,pass
+rt-time-arrivals-20261013-02,component1.o,2,unchanged source provider/component executable,pass
+rt-time-arrivals-20261013-02,component2.o,2,unchanged source provider/component executable,pass
+rt-time-arrivals-20261013-02,generated.c,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-arrivals-20261013-02,relayout.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-arrivals-20261013-02,migration.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-arrivals-20261013-02,contract1.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-arrivals-20261013-02,contract2.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-arrivals-20261013-02,workload,128,byte-identical BusyBox workload producer,pass
+rt-time-arrivals-20261013-02,cases.csv,160,complete keyed source cases; exactly eight parked rows use the new version,pass
+rt-time-arrivals-20261013-01,cases.csv,160,complete source sequence unchanged after removing redundant close,pass
+rt-time-arrivals-20261013-01,manager.o,2,runtime/source executables unchanged after controller correction,pass
+rt-time-arrivals-20261013-01,v1.o,1,runtime/source executables unchanged after controller correction,pass
+rt-time-arrivals-20261013-01,v2.o,1,runtime/source executables unchanged after controller correction,pass
+rt-time-arrivals-20261013-01,component1.o,2,runtime/source executables unchanged after controller correction,pass
+rt-time-arrivals-20261013-01,component2.o,2,runtime/source executables unchanged after controller correction,pass
+rt-time-arrivals-20261013-01,arrivals.csv,215,"projected semantic input history unchanged; generation, tickets and positive result tokens normalized",pass
