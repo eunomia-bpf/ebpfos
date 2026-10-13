@@ -1,0 +1,2 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,propagation_would_overmount.bb.4 -> propagation_would_overmount.bb.3,propagation_would_overmount.bb.3,15080,251,already-read non-NULL master pointer; cached from group and nonzero comparison; other cross-block values,make saved master current and read its group; do not repeat sharing/root gates or cached from group read,0,results/proto-mount-overmount-20261013-02

@@ -1,0 +1,5 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,controller build,extra closing brace before main body ended,0,0,results/proto-mount-overmount-20261013-01
+2,scoped extraction and separate guests,1246 native calls and 2492 compiled comparisons; zero errors,1,1,results/proto-mount-overmount-20261013-02
+2,initial report extraction,expected field-print lines absent after actual C++ layout validation; no guest failure,1,1,results/proto-mount-overmount-20261013-02
+2,corrected report extraction,ordered histories and saved-phase counts match; zero errors,1,1,results/proto-mount-overmount-20261013-02
