@@ -1,0 +1,885 @@
+member,line_in_preview,record,key,value
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before-types.bc"", ""--entry"", ""pcpu_chunk_refresh_hint"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,read_chain_loads,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/strcmp-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before-types.bc"", ""--entry"", ""strcmp"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/__lookup_mnt-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/11674.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/_find_last_bit-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after-types.bc"", ""--entry"", ""_find_last_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,rc,-28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,errno,28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,load_instructions,149
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_full,true
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-8388608.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/__lookup_mnt-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/13612.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/__lookup_mnt-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/6445.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/strcmp-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after-types.bc"", ""--entry"", ""strcmp"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/strcmp-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/strcmp-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv.length,16
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[1],-enable-kvm
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[2],-cpu
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[3],host
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[4],-smp
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[5],4
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[6],-m
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[7],1024
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[8],-kernel
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[10],-initrd
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-busybox-next-group/guests/six-next-layer-initramfs.gz
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[12],-append
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[14],-nographic
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,argv[15],-no-reboot
+u-busybox-next-group-20261013/six-next-layer-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-busybox-next-group-20261013/_find_last_bit-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/_find_last_bit-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/_find_last_bit-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/units"", ""--input"", ""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/prepared/linked.bc"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/source"", ""--select-function=ktime_get_coarse_real_ts64_mg"", ""--select-function=pcpu_chunk_refresh_hint"", ""--select-function=__lookup_mnt"", ""--select-function=_find_next_zero_bit"", ""--select-function=_find_last_bit"", ""--select-function=strcmp""], ""rc"": 0}"
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"ktime_get_coarse_real_ts64_mg"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"pcpu_chunk_refresh_hint"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"__lookup_mnt"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"_find_next_zero_bit"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"_find_last_bit"","
+u-busybox-next-group-20261013/selected-source-extraction.log.gz,1,field,select-function,"strcmp""],"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/strcmp-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/_find_next_zero_bit-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/__lookup_mnt-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/__lookup_mnt-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/15239.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_last_bit-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/strcmp-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/strcmp-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/strcmp-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,rc,-22
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,errno,22
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,load_instructions,120
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,verifier_log_bytes,49459
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/_find_last_bit-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/_find_last_bit-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,rc,-7
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,errno,7
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,load_instructions,149
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,verifier_log_bytes,2219980
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.json.gz,0,json,verifier_log_level,1
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,rc,-28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,errno,28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,load_instructions,149
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_full,true
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-16777216.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/strcmp-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/strcmp-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/strcmp-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,3,repeated_observation,occurrences,4
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,3,repeated_observation,last_source_line,18
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,4,repeated_observation,occurrences,4
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,4,repeated_observation,last_source_line,19
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,5,repeated_observation,occurrences,5
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,5,repeated_observation,last_source_line,25
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_last_bit.o'
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,23,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.load.log.gz,24,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,rc,-22
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,errno,22
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,load_instructions,70
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,verifier_log_bytes,15406
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,field_accesses,6
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,pointer_values,1
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,read_chain_loads,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/_find_last_bit-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/_find_last_bit-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/_find_last_bit-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,call_parameters,2
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,read_chain_loads,2
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/strcmp-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/_find_last_bit-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before-types.bc"", ""--entry"", ""_find_last_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,read_chain_loads,2
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":4,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,call_parameters,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,integer_pointer_values,2
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,pointer_values,2
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,read_chain_loads,4
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/__lookup_mnt-after-types.log.gz,5,observation,text,pointer_result_abi __lookup_mnt
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/__lookup_mnt-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'pcpu_next_md_free_region' [23] section: -2
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/__lookup_mnt-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,field_accesses,7
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,import_prototypes,1
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,pointer_values,7
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,read_chain_loads,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/__lookup_mnt-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/__lookup_mnt-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/strcmp-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/20730.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/strcmp-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,field_accesses,6
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,pointer_values,1
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,read_chain_loads,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,field_accesses,7
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,import_prototypes,1
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,pointer_values,7
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,read_chain_loads,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after-types.bc"", ""--entry"", ""ktime_get_coarse_real_ts64_mg"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/strcmp-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/_find_last_bit-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-_find_next_zero_bit.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_zero_bit.o'
+u-busybox-next-group-20261013/_find_next_zero_bit-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before-types.bc"", ""--entry"", ""ktime_get_coarse_real_ts64_mg"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/strcmp-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/_find_last_bit-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/_find_last_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/_find_last_bit-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/__lookup_mnt-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/__lookup_mnt-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,read_chain_loads,2
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/strcmp-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/strcmp-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/strcmp-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/_find_next_zero_bit-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/_find_last_bit-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/_find_last_bit-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-after-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-after-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/__lookup_mnt-after-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/__lookup_mnt-after-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/_find_last_bit-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-__lookup_mnt.load.log.gz,5,observation,text,libbpf: failed to load object '/__lookup_mnt.o'
+u-busybox-next-group-20261013/six-next-layer-strcmp.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-strcmp.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-strcmp.load.log.gz,5,observation,text,libbpf: failed to load object '/strcmp.o'
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/strcmp-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/_find_next_zero_bit-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-busybox-next-group/source/15235.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/native.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-native.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before.o""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-before-object.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-object.log.gz,1,field,mtriple,"bpf"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-object.log.gz,1,field,mcpu,"v3"","
+u-busybox-next-group-20261013/_find_next_zero_bit-before-object.log.gz,1,field,filetype,"obj"","
+u-busybox-next-group-20261013/__lookup_mnt-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after-types.bc"", ""--entry"", ""__lookup_mnt"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_last_bit-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/assembly.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/__lookup_mnt-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/callback.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-callback.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-busybox-next-group/loop-counts.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/optimize.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_last_bit-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,rc,-28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,errno,28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,load_instructions,149
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_capacity,67108864
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_bytes,67108863
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_full,true
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-67108864.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/ktime_get_coarse_real_ts64_mg/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/ktime_get_coarse_real_ts64_mg-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,rc,-2
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,errno,2
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,stage,open
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,load_instructions,0
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_bytes,0
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/native.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/idioms.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,call_parameters,2
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,read_chain_loads,2
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/strcmp-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,rc,-22
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,errno,22
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,load_instructions,37
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,verifier_log_bytes,6656
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-strcmp.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,rc,-22
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,errno,22
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,load_instructions,56
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_capacity,8388608
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_bytes,12427
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_full,false
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/__lookup_mnt-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":4,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,call_parameters,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,integer_pointer_values,2
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,pointer_values,2
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,read_chain_loads,4
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/__lookup_mnt-before-types.log.gz,5,observation,text,pointer_result_abi __lookup_mnt
+u-busybox-next-group-20261013/_find_next_zero_bit-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before-types.bc"", ""--entry"", ""_find_next_zero_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-before-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,rc,-28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,errno,28
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,stage,load
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,load_instructions,149
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,global_functions,0
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_full,true
+u-busybox-next-group-20261013/six-next-layer-_find_last_bit.log-33554432.json.gz,0,json,verifier_log_level,2
+u-busybox-next-group-20261013/strcmp-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after.fields"", ""--report"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/after.sites""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-after-fields.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/six-next-layer-serial.log.gz,55578,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 4063364 (timeout)
+u-busybox-next-group-20261013/_find_next_zero_bit-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_next_zero_bit-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/_find_next_zero_bit-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after-types.bc"", ""--entry"", ""pcpu_chunk_refresh_hint"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/pcpu_chunk_refresh_hint/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/pcpu_chunk_refresh_hint-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/strcmp/memory-lowering.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/strcmp-memory-lowering.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/strcmp-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-busybox-next-group-20261013/strcmp-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-busybox-next-group-20261013/__lookup_mnt-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before-types.bc"", ""--entry"", ""__lookup_mnt"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/__lookup_mnt/before-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/__lookup_mnt-before-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/before-types.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,call_parameters,1
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,container_relations,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,field_accesses,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,forward_enums,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,pointer_values,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,prototypes,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,read_chain_loads,1
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-busybox-next-group-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-busybox-next-group-20261013/six-next-layer-ktime_get_coarse_real_ts64_mg.load.log.gz,5,observation,text,libbpf: failed to load object '/ktime_get_coarse_real_ts64_mg.o'
+u-busybox-next-group-20261013/_find_last_bit-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-busybox-next-group/_find_last_bit/refine.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_last_bit-evolution.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013/_find_last_bit-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-busybox-next-group-20261013/_find_next_zero_bit-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after-types.bc"", ""--entry"", ""_find_next_zero_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-busybox-next-group/_find_next_zero_bit/after-driver.bc""], ""rc"": 0}"
+u-busybox-next-group-20261013/_find_next_zero_bit-after-driver.log.gz,1,json_log_field,rc,0
+u-busybox-next-group-20261013:artifact-counts,0,json,regular_files,132
+u-busybox-next-group-20261013:artifact-counts,0,json,member_bytes,9319220
+u-busybox-next-group-20261013:artifact-counts,0,json,extensions..gz,132

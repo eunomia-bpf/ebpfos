@@ -1,0 +1,613 @@
+member,line_in_preview,record,key,value
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,call_parameters,1
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,field_accesses,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,read_chain_loads,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/_find_last_bit-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,load_instructions,130
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-16777216.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/bpf-nested-fixture-serial.log.gz,374,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 4055554 (timeout)
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_bit-after.o'
+u-nested-callbacks-20261013/_find_next_bit-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-before-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/memory-lowering.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-memory-lowering.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/_find_next_bit-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-nested-callbacks-20261013/fixture-entry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/nested_loop_entry.c"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-entry.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-entry.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after-types.bc"", ""--entry"", ""_find_last_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-after-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv.length,16
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[1],-enable-kvm
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[2],-cpu
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[3],host
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[4],-smp
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[5],4
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[6],-m
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[7],1024
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[8],-kernel
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[10],-initrd
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-nested-callbacks/guests/native-nested-fixture-initramfs.gz
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[12],-append
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[14],-nographic
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,argv[15],-no-reboot
+u-nested-callbacks-20261013/native-nested-fixture-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_next_bit-before.o'
+u-nested-callbacks-20261013/fixture-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DNESTED"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_execute.cpp"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-native.o"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-native""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-native-executor.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,observation,text,"{""call_parameters"":3,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":11,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,call_parameters,3
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,field_accesses,11
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,pointer_values,3
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,read_chain_loads,8
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv.length,16
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[1],-enable-kvm
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[2],-cpu
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[3],host
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[4],-smp
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[5],4
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[6],-m
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[7],1024
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[8],-kernel
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[10],-initrd
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-nested-callbacks/guests/bpf-nested-fixture-initramfs.gz
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[12],-append
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[14],-nographic
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,argv[15],-no-reboot
+u-nested-callbacks-20261013/bpf-nested-fixture-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-nested-callbacks-20261013/_find_last_bit-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-after-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-after-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/_find_last_bit-after-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/_find_last_bit-after-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/fixture-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-lowered.bc"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-entry.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-linked.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-link.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-nested-callbacks-20261013/_find_next_bit-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/_find_next_bit-after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-after-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-after-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/_find_next_bit-after-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/_find_next_bit-after-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/fixture-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNESTED"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-bpf""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-bpf-executor.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-nested-callbacks/source/15239.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/native.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-native.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_last_bit-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,load_instructions,101
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,verifier_log_bytes,8388607
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.json.gz,0,json,verifier_log_level,1
+u-nested-callbacks-20261013/pcpu_next_md_free_region-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/callback.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-callback.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,load_instructions,130
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-33554432.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,rc,-22
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,errno,22
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,load_instructions,117
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,verifier_log_bytes,86127
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,verifier_log_full,false
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-before.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/pcpu_next_md_free_region/after.o,6eb4845d915bdae10006399a09e7d8428f2922699415801849e758348ff38a42
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/pcpu_next_md_free_region/before.o,16a70a34321d671d5808e2fea31872acb8c1bc814a64533a4f22b71537e4b77f
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/_find_last_bit/after.o,6fde0ce54c346145e2c9d7bb601d04014a17de920a122d9e856f6300fbfd347a
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/_find_last_bit/before.o,b60ea7cb6c02968c30e15f156fe68b748244be3d7b5ae0fe5452c16b7c0c2564
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/_find_next_bit/after.o,3c3555366b1de6aef417d280f8aad94ea87299fad655cb98507aea89630017de
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/_find_next_bit/before.o,3c3555366b1de6aef417d280f8aad94ea87299fad655cb98507aea89630017de
+u-nested-callbacks-20261013/final-products-equality.json.gz,0,json,.build/u-nested-callbacks/fixture-bpf.o,1d6e3294eb011539bf38190010388d39ded06a4554434b416d069ec213e4bb19
+u-nested-callbacks-20261013/_find_last_bit-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/memory-lowering.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-memory-lowering.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/_find_last_bit-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/optimize.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,observation,text,"{""call_parameters"":3,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,call_parameters,3
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,field_accesses,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,pointer_values,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,read_chain_loads,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/_find_next_bit-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/callback.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-callback.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"","
+u-nested-callbacks-20261013/_find_next_bit-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after-types.bc"", ""--entry"", ""pcpu_next_md_free_region"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-before-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-before-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/_find_last_bit-before-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/_find_last_bit-before-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/_find_last_bit-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before-types.bc"", ""--entry"", ""_find_last_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-before-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,rc,-22
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,errno,22
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,load_instructions,117
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,verifier_log_bytes,86127
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,verifier_log_full,false
+u-nested-callbacks-20261013/selected-three-core-scans-_find_next_bit-after.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,load_instructions,130
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.log-8388608.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/plugin-build-final.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/.build/u-nested-callbacks/compiler/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/loop-counts.so""], ""rc"": 0}"
+u-nested-callbacks-20261013/plugin-build-final.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/plugin-build-final.log.gz,1,field,std,"c++17"","
+u-nested-callbacks-20261013/plugin-build-final.log.gz,1,field,std,"c++17"","
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,3,repeated_observation,occurrences,3
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,3,repeated_observation,last_source_line,13
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,4,repeated_observation,occurrences,3
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,4,repeated_observation,last_source_line,14
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,5,repeated_observation,occurrences,4
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,5,repeated_observation,last_source_line,20
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_next_md_free_region-before.o'
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,18,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.load.log.gz,19,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,load_instructions,101
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-33554432.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,rc,-7
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,errno,7
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,load_instructions,130
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_capacity,67108864
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_bytes,37646250
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_full,false
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-before.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,rc,-13
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,errno,13
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,load_instructions,118
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_bytes,29940
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_full,false
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/_find_next_bit-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-nested-callbacks/source/15234.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/native.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-native.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_next_bit-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before-types.bc"", ""--entry"", ""pcpu_next_md_free_region"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/fixture-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-bpf.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-bpf.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/fixture-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/fixture-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/fixture-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,3,repeated_observation,occurrences,5
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,3,repeated_observation,last_source_line,23
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,4,repeated_observation,occurrences,5
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,4,repeated_observation,last_source_line,24
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,5,repeated_observation,occurrences,5
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,5,repeated_observation,last_source_line,25
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.load.log.gz,5,observation,text,libbpf: failed to load object '/_find_last_bit-before.o'
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-nested-callbacks-20261013/_find_next_bit-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-evolution.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,load_instructions,101
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-16777216.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/_find_next_bit-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/assembly.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-assembly.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-nested-callbacks-20261013/_find_next_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/_find_next_bit-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-nested-callbacks-20261013/_find_next_bit-after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after-types.bc"", ""--entry"", ""_find_next_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-after-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/induction.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scaled.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/rounded.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/identities.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/roundtrips.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/tables.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/scalar-switches.so"","
+u-nested-callbacks-20261013/_find_last_bit-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,load_instructions,101
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,verifier_log_capacity,67108864
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,verifier_log_bytes,67108863
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-67108864.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/incomplete-4g-observation.json.gz,0,json,observation,"Controller session disappeared and no output verdict was recovered; no live guest with this exact initramfs remained. Cumulative cgroup oom_kill=28 with no before measurement or per-PID event, so cause unassigned."
+u-nested-callbacks-20261013/incomplete-4g-observation.json.gz,0,json,memory_events,"low 0
+high 0
+max 0
+oom 0
+oom_kill 28
+oom_group_kill 0
+"
+u-nested-callbacks-20261013/_find_last_bit-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/assembly.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-assembly.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-nested-callbacks-20261013/_find_last_bit-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/_find_last_bit-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/callback.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,call_parameters,1
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,field_accesses,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,read_chain_loads,2
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/_find_next_bit-after-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/_find_last_bit-callback.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/callback.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-callback.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-callback.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"","
+u-nested-callbacks-20261013/_find_last_bit-callback.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/native.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/idioms.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_next_bit-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-nested-callbacks-20261013/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-unroll-loops"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/nested_loop_source.c"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-original.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-source.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/after.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-after-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,rc,-28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,errno,28
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,stage,load
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,load_instructions,101
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,global_functions,0
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,verifier_log_full,true
+u-nested-callbacks-20261013/selected-three-core-scans-_find_last_bit-before.log-8388608.json.gz,0,json,verifier_log_level,2
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/after.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-after-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/idioms.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/assembly.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-assembly.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/kop-bindings.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-nested-callbacks-20261013/native-nested-fixture-serial.log.gz,70,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 4055245 (timeout)
+u-nested-callbacks-20261013/pcpu_next_md_free_region-native.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/u-nested-callbacks/source/11675.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/native.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-native.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-native.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-native.log.gz,1,field,passes,"ebpfos-native-set,verify"","
+u-nested-callbacks-20261013/host-and-source-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_bounded_loop_callbacks.py"", ""--plugin"", ""/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/controls""], ""rc"": 0}"
+u-nested-callbacks-20261013/host-and-source-controls.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/after.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-after-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/native.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/idioms.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_last_bit-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/optimize.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_next_bit-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-nested-callbacks-20261013/_find_next_bit-before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/driver"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before-types.bc"", ""--entry"", ""_find_next_bit"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before-driver.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-before-driver.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before-driver.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-before-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-before-object.log.gz,1,field,mtriple,"bpf"","
+u-nested-callbacks-20261013/_find_next_bit-before-object.log.gz,1,field,mcpu,"v3"","
+u-nested-callbacks-20261013/_find_next_bit-before-object.log.gz,1,field,filetype,"obj"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/assembly.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/optimize.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/memory.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/bounds.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/cttz.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/returns.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/offsets.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/_find_last_bit-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/memory-lowering.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-memory-lowering.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/assembly.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/before.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-before-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/fixture-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-original.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-lowered.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-lowering.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/fixture-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-nested-callbacks/loop-counts.so"","
+u-nested-callbacks-20261013/fixture-lowering.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv.length,16
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[1],-enable-kvm
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[2],-cpu
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[3],host
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[4],-smp
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[5],4
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[6],-m
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[7],1024
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[8],-kernel
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[10],-initrd
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-nested-callbacks/guests/selected-three-core-scans-initramfs.gz
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[12],-append
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[14],-nographic
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,argv[15],-no-reboot
+u-nested-callbacks-20261013/selected-three-core-scans-command.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+u-nested-callbacks-20261013/fixture-native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-original.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-native.o""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-native-object.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-nested-callbacks-20261013/selected-three-core-scans-pcpu_next_md_free_region-after.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_next_md_free_region-after.o'
+u-nested-callbacks-20261013/pcpu_next_md_free_region-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-evolution.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-nested-callbacks-20261013/_find_last_bit-before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/field-tool"", ""--input"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before-driver.bc"", ""--btf"", ""/var/tmp/sc-global-scalar-20261013-final-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before.fields"", ""--report"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before.sites""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-before-fields.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_next_bit/before-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,call_parameters,1
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,field_accesses,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,pointer_values,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,read_chain_loads,2
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/_find_next_bit-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/native.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/pcpu_next_md_free_region/idioms.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/loop-counts.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/sections.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/clamp.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/pcpu_next_md_free_region-idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+u-nested-callbacks-20261013/fixture-private.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,verify"", ""-internalize-public-api-list=bounded_entry,bounded_input,bounded_license"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-linked.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/fixture-bpf.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/fixture-private.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/fixture-private.log.gz,1,field,passes,"internalize,verify"","
+u-nested-callbacks-20261013/fixture-private.log.gz,1,field,internalize-public-api-list,"bounded_entry,bounded_input,bounded_license"","
+u-nested-callbacks-20261013/bpf-nested-fixture-verifier.log.gz,5788,observation,text,processed 923 insns (limit 1000000) max_states_per_insn 8 total_states 104 peak_states 143 mark_read 0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/refine.bc"", ""-o"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/before-types.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/types.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/abi.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/arg-packets.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/subprograms.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/fences.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261013T025513Z/wide-integers.so"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,call_parameters,1
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,container_argument_contracts,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,container_relations,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,field_accesses,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,forward_enums,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,global_storage_roots,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,import_prototypes,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,integer_pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,koperation_pointer_results,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,loop_pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,pointer_exchanges,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,pointer_values,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,prototypes,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,read_chain_loads,1
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,typed_object_parameters,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,unused_pointer_operands,0
+u-nested-callbacks-20261013/_find_last_bit-before-types.log.gz,3,json_log_field,user_address_copies,0
+u-nested-callbacks-20261013/_find_last_bit-evolution.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<scalar-evolution>"", ""-disable-output"", ""/workspaces/repository/.build/u-nested-callbacks/_find_last_bit/refine.bc""], ""rc"": 0}"
+u-nested-callbacks-20261013/_find_last_bit-evolution.log.gz,1,json_log_field,rc,0
+u-nested-callbacks-20261013/_find_last_bit-evolution.log.gz,1,field,passes,"print<scalar-evolution>"","
+u-nested-callbacks-20261013:artifact-counts,0,json,regular_files,108
+u-nested-callbacks-20261013:artifact-counts,0,json,member_bytes,13338709
+u-nested-callbacks-20261013:artifact-counts,0,json,extensions..gz,108
