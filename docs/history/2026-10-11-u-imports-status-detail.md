@@ -476,3 +476,26 @@ has no completed verdict. Original gains0, annotations+0/total1, containing
 WK acceptance pending. Next-layer group measurement and publication facts
 remain open; wrapping bitmap/retry loops acquire no inferred cap.
 
+
+## Archived narrative (before the 2026-10-13 twelfth condense)
+
+Current compiler step: [short proved loops/CSV](short-loop-callbacks-20261013.md).
+Original inactive_is_low now admits at407 processed versus the before
+1,000,001 work stop; all2048 complete calls match separate native Linux.
+Generic selection accepts short finite loops with several source choices;
+ordinary completion and the proved source maximum remain unchanged.
+The actual ten-load group retains int_sqrt and last-bit admission plus five
+requested rejections. All six requested objects/tables remain identical.
+Initial missing argument descriptions and a fixture call-convention mismatch
+are retained and repaired. One isolated gain, annotations+0/total1;
+containing WK/BusyBox measurement pending.
+
+Previous compiler step: [multiple proved loops/CSV](multiple-loop-callbacks-20261013.md).
+Original memcmp now admits at375 processed, with its source and real globals
+checked; all2048 complete calls match separate native Linux. Checked compiler
+counts cover every proved source loop; same-root pointer joins retain scalar
+offsets. The initial pointer-state failure is retained and repaired. One final
+nine-function group retains last-bit at505 and five requested rejections;
+all six requested objects/tables are unchanged. Bitmap intersection admits
+with the earlier rule, with no new-rule delta. One isolated original gain;
+annotations+0/total1, containing WK/BusyBox measurement pending.
