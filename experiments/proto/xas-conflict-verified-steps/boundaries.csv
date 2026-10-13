@@ -1,0 +1,4 @@
+phase,latch,header,condition,saved,resume,effects
+1,29 / bb.5,29 / bb.5,initial descent loaded another encoded node,encoded child; fixed source index; cursor/offset addresses; exit values,decode saved child; select next slot from cached index,xa_node and xa_offset stores already performed
+2,77 / bb.14,58 / bb.9,scan loaded NULL or parent climb found a parent,current node; byte offset; cached node shift; requested shift; iterator addresses,test cached shift and offset; continue range or finish,offset advance or parent/offset stores and next shift read already performed
+3,.preheader / bb.16,.preheader / bb.16,later subtree descent loaded another encoded node,encoded child; iterator node/offset addresses; outer-loop/exit values,decode saved child; store node and zero offset; read child slot zero,previous node and zero-offset stores already performed

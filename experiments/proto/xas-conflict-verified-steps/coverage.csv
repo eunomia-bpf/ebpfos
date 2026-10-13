@@ -1,0 +1,2 @@
+original_calls,observed_native_calls,compiled_comparisons,nonnull_cases,null_cases,maximum_height,three_level_cases,maximum_events,ordered_events,ordered_reads,ordered_writes,pending_returns,phase1,phase2,phase3,errors
+816,816,1632,368,448,3,12,818,143778,98770,45008,20883,146,20725,12,0

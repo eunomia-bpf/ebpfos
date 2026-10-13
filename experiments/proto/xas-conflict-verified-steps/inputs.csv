@@ -1,0 +1,5 @@
+raw,role,executed
+results/proto-xas-conflict-20261013-preflight,single canonical leaf extraction and configured source IR,0
+results/proto-xas-conflict-20261013-01,saved objects; controller build failure; no guest,0
+results/proto-xas-conflict-20261013-02,completed pair with third returning edge unexercised,1608
+results/proto-xas-conflict-20261013-03,final three-loop resumption and iterator-write comparison,1632

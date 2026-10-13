@@ -1,0 +1,4 @@
+raw,scope,native_cases,compiled_comparisons,phase3_pending,verdict
+results/proto-xas-conflict-20261013-01,controller counter indices outside two-cell fixture,0,0,0,host build failure; no guest
+results/proto-xas-conflict-20261013-02,corrected indices; two-level trees; third returning edge unexercised,804,1608,0,zero execution errors
+results/proto-xas-conflict-20261013-03,three-level later subtree; all three one-step resumptions execute,816,1632,12,zero execution errors

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,events,reads,writes,pending,phase1,phase2,phase3,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,3,3,0,219,1000000,18,18,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 162,results/proto-xas-conflict-20261013-03
+1,0,569,3132,263184,64,512,58,3,0,3,782,1000000,58,58,1,0,816,71889,49385,22504,19737,146,19579,12,260,0,,results/proto-xas-conflict-20261013-03
+16,0,632,3417,263184,64,512,58,3,0,3,845,1000000,66,66,1,1,816,71889,49385,22504,1146,0,1146,0,16,0,,results/proto-xas-conflict-20261013-03
