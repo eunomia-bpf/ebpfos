@@ -68,3 +68,8 @@ The [ranked core readback](core-readback.md) and [CSV](core-readback.csv)
 join the already measured scheduler, timekeeping, allocator and list/tree
 answers. `python3 readback.py` verifies the small retained extracts without
 repeating a compiler or KVM run; original failed outlining controls remain.
+
+The [core and RT handoff](handoff.md) checks sixteen separate-guest core
+forms against retained extracts and reproduces the completed 8/32/128-entry
+runtime timings from compressed KVM output. It distinguishes historical
+caller ranks, later WK blockers and unavailable original raw paths.

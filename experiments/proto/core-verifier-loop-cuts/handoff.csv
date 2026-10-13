@@ -1,0 +1,41 @@
+kind,area,function,historical_compiled_callers,historical_rank_run,wk_busybox_paths,wk_body_admitted,form,processed,limit,comparisons,errors,entries,phase,median_ns,min_load_median_ns,max_load_median_ns,evidence,raw,raw_retained
+core,list,ftrace_lookup_ip,12272,wk-20261011T175901Z,843,0,1 calls per entry,235,1000000,368,0,,,,,,ftrace-lookup-verified-steps/README.md,results/proto-ftrace-lookup-verified-steps-20261011-01,0
+core,list,ftrace_lookup_ip,12272,wk-20261011T175901Z,843,0,16 calls per entry,304,1000000,368,0,,,,,,ftrace-lookup-verified-steps/README.md,results/proto-ftrace-lookup-verified-steps-20261011-01,0
+core,tree,__radix_tree_lookup,12269,wk-20261011T175901Z,844,0,1 calls per entry,519,1000000,320,0,,,,,,radix-lookup-verified-steps/README.md,results/proto-radix-lookup-verified-steps-20261012-01,0
+core,tree,__radix_tree_lookup,12269,wk-20261011T175901Z,844,0,16 calls per entry,567,1000000,320,0,,,,,,radix-lookup-verified-steps/README.md,results/proto-radix-lookup-verified-steps-20261012-01,0
+core,tree,xas_load,12269,wk-20261011T175901Z,843,0,1 calls per entry,439,1000000,1278,0,,,,,,xas-load-verified-steps/README.md,results/proto-xas-load-verified-steps-20261012-02,0
+core,tree,xas_load,12269,wk-20261011T175901Z,843,0,16 calls per entry,497,1000000,1278,0,,,,,,xas-load-verified-steps/README.md,results/proto-xas-load-verified-steps-20261012-02,0
+core,list,hash_contains_ip,12267,wk-20261011T175901Z,843,0,1 calls per entry,287,1000000,2364,0,,,,,,hash-contains-verified-steps/README.md,results/proto-hash-contains-verified-steps-20261012-01,0
+core,list,hash_contains_ip,12267,wk-20261011T175901Z,843,0,16 calls per entry,406,1000000,2364,0,,,,,,hash-contains-verified-steps/README.md,results/proto-hash-contains-verified-steps-20261012-01,0
+core,timekeeping,ktime_get_coarse_real_ts64_mg,12265,wk-20261011T175901Z,846,0,1 calls per entry,436,1000000,294,0,,,,,,coarse-clock-verified-steps/README.md,results/proto-coarse-clock-verified-steps-20261012-01,0
+core,timekeeping,ktime_get_coarse_real_ts64_mg,12265,wk-20261011T175901Z,846,0,16 calls per entry,501,1000000,294,0,,,,,,coarse-clock-verified-steps/README.md,results/proto-coarse-clock-verified-steps-20261012-01,0
+core,allocator,pcpu_chunk_refresh_hint,12264,wk-20261011T175901Z,847,0,1 calls per entry,57046,1000000,480,0,,,,,,percpu-hint-verified-steps/README.md,results/proto-percpu-hint-verified-steps-20261012-04,0
+core,allocator,pcpu_chunk_refresh_hint,12264,wk-20261011T175901Z,847,0,16 calls per entry,57109,1000000,480,0,,,,,,percpu-hint-verified-steps/README.md,results/proto-percpu-hint-verified-steps-20261012-04,0
+core,list,__lookup_mnt,12263,wk-20261011T175901Z,845,0,1 calls per entry,268,1000000,380,0,,,,,,mount-lookup-verified-steps/README.md,results/proto-mount-lookup-verified-steps-20261012-02,1
+core,list,__lookup_mnt,12263,wk-20261011T175901Z,845,0,16 calls per entry,400,1000000,380,0,,,,,,mount-lookup-verified-steps/README.md,results/proto-mount-lookup-verified-steps-20261012-02,1
+core,scheduler,native_sched_clock,12263,wk-20261011T175901Z,843,0,1 calls per entry,716,1000000,1652,0,,,,,,sched-clock-verified-steps/README.md,results/proto-sched-clock-verified-steps-20261012-04,1
+core,scheduler,native_sched_clock,12263,wk-20261011T175901Z,843,0,16 calls per entry,768,1000000,1652,0,,,,,,sched-clock-verified-steps/README.md,results/proto-sched-clock-verified-steps-20261012-04,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,close,220,210,220,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,idle_scan,80,80,80,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,reopen,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,8,close_scan_reopen,510,510,510,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,close,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,drained_scan,100,100,100,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,reopen,210,210,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,8,close_scan_reopen,520,520,520,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,close,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,idle_scan,200,200,210,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,reopen,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,32,close_scan_reopen,1740,1730,1750,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,close,760,760,760,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,drained_scan,240,240,250,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,reopen,770,770,770,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,32,close_scan_reopen,1780,1770,1780,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,close,2980,2970,2980,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,idle_scan,640,600,680,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,reopen,3010,3010,3010,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,idle records,,1000000,303,0,128,close_scan_reopen,6620,6590,6670,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,close,2980,2970,2980,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,drained_scan,770,770,800,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,reopen,3010,3010,3010,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
+runtime,runtime,close / inspect / reopen,,,,,held records completed,,1000000,303,0,128,close_scan_reopen,6760,6760,6780,entry-drain-scaling/README.md,results/proto-entry-drain-scaling-20261012-07,1
