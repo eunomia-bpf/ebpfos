@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Source prototype repair/CSVs](native-source-prototypes-20261013.md): all 183
+declarations processed; 120 register, three additional original assembly
+functions. The remaining 63 preparation failures are listed. Actual C
+prototypes supply ABI; array-decayed pointers retain extent refusals. Generic
+host controls and one owned registration boot pass; guest reclaimed. WK
+next-boundary image is `533673dfcfd0`; admission and closure gains pending.
+
 [Private GS writer/CSVs](native-gs-writer-20261013.md): all 183 declarations
 processed; 117 register, one additional, and the same 66 preparation failures
 remain. Original 12-byte body and both swaps are unchanged; low-canonical

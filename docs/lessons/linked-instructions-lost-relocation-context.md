@@ -72,3 +72,13 @@ separate. The retained family test exercises the actual restored-input path.
 [missing source-object fallback](missing-source-object-fallback.md),
 [rebinding to the wrong image](assembly-rebind-used-rebuilt-image.md),
 [literal read spans](mc-literal-needs-complete-access-span.md).
+
+The [October 13 source-prototype registration/CSV](../../experiments/p-asm-files/native-source-prototypes-20261013.md)
+reuses the original entry/alternative objects in place. An initial host
+byte-identity assertion fails because Linux relinking moves `x86_pred_cmd` by
+4,096 bytes: the original `write_ibpb` RIP-relative load gets a new displacement
+to that same symbol. The corrected readback retains both raw disassemblies,
+checks the unchanged archive members and the actual resolved operand, and
+reports this byte difference explicitly. Registration boot success is separate
+from caller admission or executing the private function. Raw:
+`results/p-native-source-prototypes-20261013/`.

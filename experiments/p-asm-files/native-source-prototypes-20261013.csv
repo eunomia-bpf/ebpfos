@@ -1,0 +1,25 @@
+metric,value
+declared,183
+registered,120
+additional,3
+preparation failures,63
+registration initcall rc,0
+guest complete,True
+guest host reclaimed,True
+guest seconds,7.53597900737077
+guest CPUs,4
+guest MiB,1024
+guest timeout seconds,240
+image SHA256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+ELF SHA256,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95
+frozen native list SHA256,639e602d1dcd27b2ec80e863797ef6838232b79b44c888faa8cf4f94861dc44c
+kernel commit,d3549a5a0c7202844adcab9af15da276443f57b1
+host selector controls,pass
+actual compiler list parser,120 entries
+withdrawn array-decayed pointer proposals,2
+host missing-header preparation failures,1
+host byte-identity readback failures,1
+native bodies rewritten,0
+new KOperations,0
+original admission gain claimed,0
+WK boundary,pending

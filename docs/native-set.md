@@ -77,6 +77,11 @@ Latest [private GS writer handoff/CSV](../experiments/p-asm-files/native-gs-writ
 all 183 declarations processed; 117 register in image `e1949e02a1e8`,
 with the same 66 preparation failures. WK consumes it at the next boundary.
 
+[Source-prototype update/CSVs](../experiments/p-asm-files/native-source-prototypes-20261013.md):
+all 183 declarations processed; 120 register in image `533673dfcfd0`,
+with 63 preparation failures. Three original assembly declarations supply
+missing FUNC prototypes; array-decayed pointers remain refused. WK next boundary.
+
 | Function | Blocking cause when added | Owner of the eBPF form |
 |---|---|---|
 | `_copy_from_user` | nullable pointer arithmetic after the access window | V / P |

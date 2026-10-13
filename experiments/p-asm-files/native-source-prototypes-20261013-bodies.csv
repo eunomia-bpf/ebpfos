@@ -1,0 +1,4 @@
+function,bytes,linked_bytes_equal,relocated_original_operand,prototype
+write_ibpb,47,False,True,void(void)
+clear_bhb_loop,166,True,False,void(void)
+nop_func,5,True,False,void(void)

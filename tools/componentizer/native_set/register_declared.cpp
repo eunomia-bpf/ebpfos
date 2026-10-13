@@ -7,6 +7,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
 #include <fstream>
+#include <memory>
 #include <regex>
 #include <sstream>
 using namespace llvm;
@@ -41,8 +42,9 @@ static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
  return {};
 }
 int main(int argc,char **argv) {
- if (argc!=8) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF\n";return 2; }
+ if (argc!=8 && argc!=9) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF]\n";return 2; }
  ebpfos::BTF image(argv[4]),inlined(argv[6]); if (!image.data||!inlined.data) { errs()<<image.error<<inlined.error;return 1; }
+ std::unique_ptr<ebpfos::BTF> source; if (argc==9) { source=std::make_unique<ebpfos::BTF>(argv[8]); if (!source->data) { errs()<<source->error; return 1; } }
  auto object=object::ObjectFile::createObjectFile(argv[5]); if (!object) { errs()<<toString(object.takeError());return 1; }
  std::set<std::string> code;
  for (auto symbol:object->getBinary()->symbols()) { auto name=symbol.getName();auto section=symbol.getSection(); if (!name||!section) { if(!name)consumeError(name.takeError());if(!section)consumeError(section.takeError());continue; } if (*section!=object->getBinary()->section_end() && (*section)->isText() && object::ELFSymbolRef(symbol).getSize()) code.insert(name->str()); }
@@ -63,15 +65,39 @@ int main(int argc,char **argv) {
  unsigned admitted=0,failed=0;
  for (const auto &name:names) {
   json::Object row{{"function",name}};if (existing.count(name)) { row["status"]="existing";rows.push_back(std::move(row));continue; }
-  const auto &b=headers.count(name)?inlined:image;auto ids=b.find(BTF_KIND_FUNC,name);std::string why;
-  if (ids.size()!=1) why="missing unique original FUNC prototype";
-  else if (!headers.count(name) && !code.count(name)) why="missing original executable symbol";
-  else why=unsupported(b,b.type(ids.front())->type);
+  const ebpfos::BTF *b=headers.count(name)?&inlined:&image;auto ids=b->find(BTF_KIND_FUNC,name);std::string why;
+  unsigned proto=ids.size()==1 ? b->type(ids.front())->type : 0;bool captured=false;
+  // Only an absent FUNC can borrow a configured source declaration. Existing
+  // ambiguity is never resolved by selecting another prototype.
+  if (ids.empty() && source) {
+   auto variables=source->find(BTF_KIND_VAR,"ebpfos_proto_"+name);
+   if (variables.size()==1) {
+    auto *variable=source->type(variables.front());auto *pointer=source->type(source->strip(variable->type));
+    if (pointer && btf_is_ptr(pointer)) {
+     auto *p=source->type(source->strip(pointer->type));
+     if (p && btf_is_func_proto(p)) { proto=source->strip(pointer->type);b=source.get();captured=true; }
+    }
+   }
+  }
+  if (!proto) why="missing unique original FUNC prototype";
+  else if ((captured || !headers.count(name)) && !code.count(name)) why="missing original executable symbol";
+  else {
+   why=unsupported(*b,proto);
+   // A C array parameter decays to a pointer in FUNC_PROTO. For assembly,
+   // even a single primitive pointer cannot establish its accessed extent.
+   if (captured && why.empty()) {
+    auto *p=b->type(proto);
+    if (p->type && btf_is_ptr(b->type(b->strip(p->type)))) why="assembly pointer result has no source contract";
+    for (unsigned i=0;i<btf_vlen(p) && why.empty();++i)
+     if (btf_is_ptr(b->type(b->strip(btf_params(p)[i].type)))) why="assembly pointer extent has no source contract";
+   }
+  }
   if (!why.empty()) { row["status"]="failed";row["reason"]=why;++failed; }
   else {
-   auto *p=b.type(b.type(ids.front())->type);auto *ret=b.type(b.strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
-   out<<(headers.count(name)?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
-   row["status"]="selected";row["prototype_id"]=b.type(ids.front())->type;row["inline"]=bool(headers.count(name));++admitted;
+   auto *p=b->type(proto);auto *ret=b->type(b->strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
+   out<<(!captured && headers.count(name)?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
+   if (captured) out<<"NATIVE_PROTOTYPE("<<name<<")\n";
+   row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && headers.count(name));row["source_prototype"]=captured;++admitted;
   }
   rows.push_back(std::move(row));
  }

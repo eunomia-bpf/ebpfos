@@ -69,6 +69,9 @@ inline List read(const char *path) {
         if(row.arguments[0]!=row.arguments[1])fail();
         list.inlineSources.insert(row.arguments[0]);
       }
+    } else if(row.macro=="NATIVE_PROTOTYPE") {
+      if(count!=1)fail();
+      continue; // Retained original C prototype; the matching image checks it.
     } else if(row.macro=="NATIVE_ALIAS") {if(count!=2)fail();}
     else if(row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG" || row.macro=="NATIVE_ENUM_MAX" ||
             row.macro=="NATIVE_COUNT_MAX") {

@@ -123,3 +123,13 @@ receipts expose a later declaration-metadata defect in the same cohort. Both
 observations remain; repairing the latter does not establish compilation or
 closure of the former. The [P reports](../../experiments/p-asm-files/native-bulk-20261013.md)
 now state this distinction explicitly.
+
+The [source-prototype registration/CSV](../../experiments/p-asm-files/native-source-prototypes-20261013.md)
+finds another extent loss: Linux declares `rdmsr_safe_regs` and
+`wrmsr_safe_regs` with `u32 regs[8]`, but FUNC_PROTO retains only a pointer.
+An initial host proposal incorrectly selected both using the four-byte
+pointee size. It was withdrawn before any image or guest; the generic selector
+now refuses assembly pointers without source extent contracts. Retaining an
+actual C declaration supplies the ABI, not its array access span. Raw
+`results/p-native-source-prototypes-20261013/` keeps that proposal and the
+corrected controls. No source function or verifier rule is changed.
