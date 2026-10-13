@@ -8,7 +8,17 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [values surviving a cut/CSV](live-loop-values-20261013.md).
+Current compiler step: [source-bounded callbacks/CSV](bounded-loop-callbacks-20261013.md).
+Generic source maximum counts use synchronous stock `bpf_loop`, completing the
+ordinary call with live caller storage. Matched KVM pairs newly admit original
+`i8042_wait_write` and `acpi_os_stall`, retaining actual native delay calls;
+8193-jump failures become191/163 processed instructions. All560 representative
+records match separate native Linux, with108 host comparisons and seven
+unchanged refusal bodies. Callback BTF counterexamples are repaired and retained.
+Annotations+0/total1; containing WK acceptance pending. Bitmap and allocator
+source bodies remain unchanged; their returning-call integration stays open.
+
+Previous compiler step: [values surviving a cut/CSV](live-loop-values-20261013.md).
 Bitmap child/caller records56/96 to24/48 bytes; allocator child/caller176/424
 to64/168. All six finite implementations retain paired named KVM admission.
 The actual bitmap scan and original string controls give5120 separate-native

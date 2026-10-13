@@ -28,6 +28,42 @@ runtime cap, failure path, verifier rule or instruction budget is changed.
 LLVM's usual dead-code removal can discard the old condition computation only
 where it has no other observable use.
 
+## Completing source-bounded loops through the stock helper
+
+`bounded_loop_callbacks.h` handles one natural loop when the compiler proves
+a maximum backedge count. It uses the unpredicated ScalarEvolution maximum,
+or the unsigned recurrence `x -= min(x, C)` with constant positive C and a
+latch that continues exactly when the new x is nonzero. The latter never
+underflows: each continuing traversal subtracts C, and the last subtracts
+the remaining x. For a w-bit x, at most `ceil((2^w-1)/C)` traversals suffice.
+An entered zero terminates in its first traversal too.
+
+The rule reuses the returning-step cut and runs it through synchronous stock
+`bpf_loop` callbacks. With maximum B backedges, B+1 callbacks suffice to reach
+the original return. Each cut saves the original progress; early source exits
+stop the helper. The wrapper retains the ordinary function signature and
+returns the saved source result. Source arguments are evaluated once and
+saved in its private stack record. Pointer values remain typed stack spills;
+source objects stay at their original addresses. The helper has no scheduling
+or asynchronous callback boundary, so the caller stack and execution context
+remain live for the complete operation. Stock context, reference, lock, stack
+and memory checks still apply.
+
+Selection currently requires at least 8,192 maximum backedges, at most
+8,388,608 callbacks, no source stack allocation, void or integer returns,
+integer or pointer arguments, and a record of at most 256 bytes. These are compiler selection
+limits: unsupported functions retain their original bodies. The helper count
+must cover the proved source maximum; it never supplies an early source exit.
+Nested or unproved loops cannot inherit this count. The refinement pipeline
+invokes `ebpfos-bounded-loop-callbacks` before type preparation.
+
+The callback is internal, has a static BTF description and retains both named
+parameters after debug-builder finalization. The wrapper keeps existing source
+parameter annotations; the rule grants no argument, field, lifetime or writer
+permission. [Scoped native-caller pairs and separate-native differential/CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
+original admissions and 560 representative matches. Whole-image WK acceptance
+and ordinary returning calls for the bitmap and allocator remain open.
+
 This is a scalar induction-variable transformation keyed by IR and an existing
 compiler analysis. It has no function-name cases or assembly-text matching.
 Its execution coverage is recorded in the assembly lane's

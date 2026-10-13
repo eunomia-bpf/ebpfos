@@ -1,5 +1,17 @@
 # The generated global’s unnamed parameter invalidated program BTF
 
+## Synchronous loop callbacks, 2026-10-13
+
+The [bounded-loop rule and CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md)
+reproduces `Invalid arg#1` for a generated callback. Its debug-value instructions
+named the parameters, but the retained list was empty after finalization with
+an existing compile unit. Install the retained list after `DIBuilder::finalize`
+and preserve the original wrapper annotations. A second load accepted BTF but
+rejected `callback function not static`: internal LLVM linkage also needs
+`DISPFlagLocalToUnit` in its BTF description. The final real KVM execution
+matches all 560 separate-native records. Both failures remain under
+`results/u-bounded-callbacks-20261013/`; discarded BTF supplies no admission.
+
 ## Builder-order recurrence, 2026-10-12
 
 `btf__add_func_param` extends the last FUNC_PROTO. Creating its pointer type

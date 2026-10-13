@@ -1,0 +1,220 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "returning_loop_steps.h"
+#include "../whole_kernel/btf_function_names.h"
+#include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/PassManager.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+
+namespace ebpfos {
+// A synchronous helper invocation completes the ordinary source call. The
+// count is a proved source bound, never a compiler allowance for partial work.
+struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
+  static uint64_t chunkedCountdown(llvm::Loop &loop) {
+    using namespace llvm;
+    auto *latch = loop.getLoopLatch();
+    if (!latch) return 0;
+    auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
+    if (!branch || !branch->isConditional()) return 0;
+    unsigned continuing = branch->getSuccessor(0) == loop.getHeader() ? 0 : 1;
+    if (branch->getSuccessor(continuing) != loop.getHeader() ||
+        loop.contains(branch->getSuccessor(1 - continuing))) return 0;
+    auto *test = dyn_cast<ICmpInst>(branch->getCondition());
+    if (!test || (continuing == 0 ? test->getPredicate() != ICmpInst::ICMP_NE :
+                                  test->getPredicate() != ICmpInst::ICMP_EQ)) return 0;
+    auto *zero = dyn_cast<ConstantInt>(test->getOperand(1));
+    auto *subtract = dyn_cast<BinaryOperator>(test->getOperand(0));
+    if (!zero || !zero->isZero() || !subtract || subtract->getOpcode() != Instruction::Sub)
+      return 0;
+    auto *remaining = dyn_cast<PHINode>(subtract->getOperand(0));
+    auto *chunk = dyn_cast<IntrinsicInst>(subtract->getOperand(1));
+    if (!remaining || remaining->getParent() != loop.getHeader() ||
+        remaining->getNumIncomingValues() != 2 ||
+        remaining->getIncomingValueForBlock(latch) != subtract ||
+        !chunk || chunk->getIntrinsicID() != Intrinsic::umin) return 0;
+    ConstantInt *size = nullptr;
+    if (chunk->getArgOperand(0) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(1));
+    else if (chunk->getArgOperand(1) == remaining) size = dyn_cast<ConstantInt>(chunk->getArgOperand(0));
+    unsigned bits = remaining->getType()->getIntegerBitWidth();
+    if (!size || size->isZero() || bits > 63) return 0;
+    // x - min(x,C) never underflows. Every continuing traversal subtracts C;
+    // the final traversal subtracts the remaining x. This also terminates an
+    // entered zero in one traversal. ceil((2^w-1)/C) traversals suffice.
+    uint64_t largest = (uint64_t(1) << bits) - 1;
+    uint64_t divisor = size->getZExtValue();
+    return largest / divisor + (largest % divisor != 0) - 1;
+  }
+
+  static bool lower(llvm::Function &source, uint64_t backedges) {
+    using namespace llvm;
+    auto &context = source.getContext();
+    Module &module = *source.getParent();
+    if (source.isVarArg() || source.arg_size() > 4 ||
+        (!source.getReturnType()->isVoidTy() &&
+         (!source.getReturnType()->isIntegerTy() ||
+          source.getReturnType()->getIntegerBitWidth() > 64))) return false;
+    for (Argument &argument : source.args()) {
+      if ((!argument.getType()->isPointerTy() &&
+           (!argument.getType()->isIntegerTy() ||
+            argument.getType()->getIntegerBitWidth() > 64)) ||
+          argument.hasByValAttr() || argument.hasInAllocaAttr() ||
+          argument.hasAttribute(Attribute::Preallocated)) return false;
+    }
+    // Moving an address-observed source local into repeated callback stacks
+    // needs its own identity/lifetime proof. Keep such functions unchanged.
+    for (Instruction &inst : instructions(source))
+      if (isa<AllocaInst>(inst)) return false;
+    auto *old = source.getSubprogram();
+    SmallVector<Metadata *, 8> retained;
+    if (old) for (DINode *node : old->getRetainedNodes()) retained.push_back(node);
+    SmallVector<DILocalVariable *, 8> sourceVariables(source.arg_size(), nullptr);
+    for (Instruction &inst : instructions(source))
+      if (auto *value = dyn_cast<DbgVariableIntrinsic>(&inst)) {
+        auto *variable = value->getVariable();
+        if (variable->getScope() == old && variable->getArg() &&
+            variable->getArg() <= source.arg_size())
+          sourceVariables[variable->getArg() - 1] = variable;
+      }
+    SmallVector<Type *, 8> parameters;
+    for (Argument &argument : source.args()) parameters.push_back(argument.getType());
+    parameters.push_back(PointerType::getUnqual(context));
+    auto *step = Function::Create(FunctionType::get(Type::getInt64Ty(context), parameters, false),
+        GlobalValue::InternalLinkage, source.getName() + ".bounded.step", module);
+    ValueToValueMapTy values;
+    for (unsigned i = 0; i < source.arg_size(); ++i) values[source.getArg(i)] = step->getArg(i);
+    SmallVector<ReturnInst *, 8> returns;
+    CloneFunctionInto(step, &source, values, CloneFunctionChangeType::LocalChangesOnly, returns);
+    step->setAttributes(AttributeList()); step->setCallingConv(CallingConv::C);
+    for (ReturnInst *ret : returns) {
+      IRBuilder<> builder(ret);
+      Value *result = ret->getReturnValue() ?
+          builder.CreateZExtOrTrunc(ret->getReturnValue(), builder.getInt64Ty()) : builder.getInt64(0);
+      builder.CreateRet(result); ret->eraseFromParent();
+    }
+    auto plan = returning_steps::cut(*step, *step->getArg(source.arg_size()));
+    // Leave room for the wrapper and caller's stack. This is a selection
+    // heuristic; the stock verifier still checks the actual combined stack.
+    unsigned slots = plan.slots + source.arg_size();
+    if (!plan || plan.loops != 1 || slots > 32) { step->eraseFromParent(); return false; }
+    auto *callback = Function::Create(FunctionType::get(Type::getInt64Ty(context),
+        {Type::getInt32Ty(context), PointerType::getUnqual(context)}, false),
+        GlobalValue::InternalLinkage, source.getName() + ".bounded.callback", module);
+    IRBuilder<> body(BasicBlock::Create(context, "entry", callback));
+    Value *record = callback->getArg(1);
+    SmallVector<Value *, 8> arguments;
+    for (unsigned i = 0; i < source.arg_size(); ++i) {
+      Value *cell = body.CreateConstGEP1_64(body.getInt64Ty(), record, plan.slots + i);
+      arguments.push_back(body.CreateLoad(source.getArg(i)->getType(), cell));
+    }
+    arguments.push_back(record);
+    auto *call = body.CreateCall(step, arguments);
+    body.CreateRet(body.CreateZExt(body.CreateICmpNE(call, body.getInt64(0)), body.getInt64Ty()));
+    InlineFunctionInfo info;
+    if (!InlineFunction(*call, info).isSuccess()) {
+      callback->eraseFromParent(); step->eraseFromParent(); return false;
+    }
+    step->eraseFromParent();
+    // A static helper callback has its own BTF prototype and is checked in
+    // the caller's context. No new global argument or field contract is added.
+    std::string debugName = wk::btfFunctionName(callback->getName());
+    if (debugName.size() >= 128) { callback->eraseFromParent(); return false; }
+    DIBuilder debug(module, true);
+    auto *file = old ? old->getFile() : debug.createFile("bounded_loop_callbacks", ".");
+    auto *unit = old ? old->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,
+        file, "LLVM bounded loop callbacks", false, "", 0);
+    auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
+    auto *index = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+    auto *scope = debug.createFunction(file, debugName, debugName, file, 1,
+        debug.createSubroutineType(debug.getOrCreateTypeArray({word, index,
+            debug.createPointerType(nullptr, 64)})), 1, DINode::FlagPrototyped,
+        DISubprogram::SPFlagDefinition | DISubprogram::SPFlagLocalToUnit);
+    scope->replaceUnit(unit); callback->setSubprogram(scope);
+    auto *location = DILocation::get(context, 1, 0, scope);
+    SmallVector<Metadata *, 2> callbackVariables;
+    for (unsigned i = 0; i < 2; ++i) {
+      auto *variable = debug.createParameterVariable(scope, i ? "context" : "index",
+          i + 1, file, 1, i ? static_cast<DIType *>(debug.createPointerType(nullptr, 64)) : index);
+      callbackVariables.push_back(variable);
+      debug.insertDbgValueIntrinsic(callback->getArg(i), variable, debug.createExpression(),
+          location, &*callback->getEntryBlock().getFirstInsertionPt());
+    }
+    callback->addFnAttr(Attribute::NoInline);
+    // deleteBody() clears source linkage/debug information; remove blocks
+    // directly so existing callers, source BTF and the original ABI survive.
+    for (BasicBlock &block : source) block.dropAllReferences();
+    while (!source.empty()) source.begin()->eraseFromParent();
+    for (auto attr : {Attribute::Memory, Attribute::NoSync, Attribute::NoFree,
+                     Attribute::NoReturn, Attribute::WillReturn, Attribute::MustProgress})
+      source.removeFnAttr(attr);
+    IRBuilder<> entry(BasicBlock::Create(context, "entry", &source));
+    auto *storage = entry.CreateAlloca(ArrayType::get(entry.getInt64Ty(), slots), nullptr, "loop.context");
+    storage->setAlignment(Align(8));
+    for (unsigned i = 0; i < plan.slots; ++i)
+      entry.CreateStore(entry.getInt64(0), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, i));
+    for (unsigned i = 0; i < source.arg_size(); ++i)
+      entry.CreateStore(source.getArg(i), entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, plan.slots + i));
+    auto *helperType = FunctionType::get(entry.getInt64Ty(),
+        {entry.getInt32Ty(), entry.getPtrTy(), entry.getPtrTy(), entry.getInt64Ty()}, false);
+    Value *helper = ConstantExpr::getIntToPtr(entry.getInt64(181), entry.getPtrTy());
+    // One callback per cut, plus one to reach the original return. There is
+    // exactly one natural loop, whose maximum backedge count was proved.
+    entry.CreateCall(helperType, helper, {entry.getInt32(backedges + 1), callback, storage, entry.getInt64(0)});
+    if (source.getReturnType()->isVoidTy()) entry.CreateRetVoid();
+    else entry.CreateRet(entry.CreateTruncOrBitCast(entry.CreateLoad(entry.getInt64Ty(),
+        entry.CreateConstGEP1_64(entry.getInt64Ty(), storage, 1)), source.getReturnType()));
+    if (old && old->getType()) for (unsigned i = 0; i < source.arg_size(); ++i) {
+      auto *variable = sourceVariables[i];
+      auto types = old->getType()->getTypeArray();
+      if (!variable && types.size() == source.arg_size() + 1)
+        variable = debug.createParameterVariable(old, ("argument" + Twine(i)).str(), i + 1,
+            file, old->getLine(), cast<DIType>(types[i + 1]));
+      // Preserve any existing checked BTF annotations on the source variable.
+      if (variable) {
+        if (!llvm::is_contained(retained, variable)) retained.push_back(variable);
+        debug.insertDbgValueIntrinsic(source.getArg(i), variable,
+            debug.createExpression(), DILocation::get(context, old->getLine(), 0, old),
+            &*source.getEntryBlock().getFirstInsertionPt());
+      }
+    }
+    debug.finalize();
+    // With an existing compile unit, finalization does not retain the new
+    // callback parameters. BTF needs retained parameter names, including an
+    // otherwise unused index. Install them after finalization, preserving the
+    // original source annotations independently of the generated callback.
+    scope->replaceRetainedNodes(MDNode::get(context, callbackVariables));
+    if (old) old->replaceRetainedNodes(MDNode::get(context, retained));
+    errs() << "bounded_loop_callback " << source.getName() << " backedges=" << backedges
+           << " callbacks=" << backedges + 1 << " stack_bytes=" << slots * 8 << '\n';
+    return true;
+  }
+
+  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
+    using namespace llvm;
+    auto &functions = analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    SmallVector<std::pair<Function *, uint64_t>, 16> plans;
+    for (Function &function : module) {
+      if (function.isDeclaration()) continue;
+      auto &loops = functions.getResult<LoopAnalysis>(function);
+      auto all = loops.getLoopsInPreorder();
+      if (all.size() != 1) continue;
+      auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
+      auto *count = dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
+      // The stock helper rejects counts above 2^23. Refuse those bounds;
+      // never split off or silently discard the unfinished source operation.
+      uint64_t maximum = count && count->getAPInt().getActiveBits() <= 23 ?
+          count->getAPInt().getZExtValue() : chunkedCountdown(*all.front());
+      if (maximum < 8192 || maximum >= (1u << 23)) continue;
+      plans.emplace_back(&function, maximum);
+    }
+    bool changed = false;
+    for (auto [function, maximum] : plans) {
+      changed |= lower(*function, maximum);
+      functions.invalidate(*function, PreservedAnalyses::none());
+    }
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+} // namespace ebpfos
