@@ -1,0 +1,2 @@
+function,wk_run,wk_compiled,wk_admitted,cause,busybox_blocked_paths,busybox_executed_events,source,previous_measured_readmes,raw
+find_filesystem,wk-20261012T212637Z,1,0,loop_bound: infinite loop detected at insn #,844,1,kernel-src/fs/filesystems.c,0,results/proto-filesystem-lookup-verified-steps-20261013-01

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,maximum_pending,phase1,phase2,errors,rejection,raw
+0,-22,0,0,0,6,48,2,2,0,0,239,1000000,20,20,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 37,results/proto-filesystem-lookup-verified-steps-20261013-01
+1,0,220,1195,921632,31,248,2,0,2,25,304,1000000,23,23,1,0,419,57211,24320,4095,3510,20810,0,,results/proto-filesystem-lookup-verified-steps-20261013-01
+16,0,283,1480,921632,31,248,2,0,2,25,367,1000000,31,31,1,1,419,57211,1398,255,367,1031,0,,results/proto-filesystem-lookup-verified-steps-20261013-01
