@@ -434,3 +434,5 @@ record control now retains its ordinary memory interface through an empty
 compiler escape barrier; only the candidate adds the checked non-null tag.
 Baseline and nullable/short callers reject; 2,048 separate-native pairs match.
 Four actual source contracts change with identical instructions, pending WK.
+
+V’s [typed writer boundary readback/CSV](../../experiments/v-verifier/TYPED-WRITER-BOUNDARY-20261013.md) reads all thirteen WK `084455Z` receipts before landing a root-contract candidate. Every rejection is at a call into one of ten shared callees, rather than at the root’s writer parameter. The root candidate is withheld: it would leave the actual failing edge unchanged. The source checks and compressed receipts preserve zero admissions and no new KVM execution. Diagnose the named call instruction before treating a changed root contract as a repair.
