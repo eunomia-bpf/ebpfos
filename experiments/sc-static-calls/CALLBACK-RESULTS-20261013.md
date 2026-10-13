@@ -12,3 +12,4 @@ Xattr/wait source-call reports are unchanged. Last completed headline remains
 3,202 admitted / 2,876 closed of 20,965; active WK `084455` predates this rule.
 Raw: `results/sc-callback-results-20261013/` (compressed); [CSV](callback-results-20261013.csv).
 Initial layout refusal, failed compiler controls and corrected checks remain.
+Initial CSV CRLF publication refusal and the LF repair also remain in raw.

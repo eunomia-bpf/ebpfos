@@ -102,3 +102,10 @@ the controller. Naming the plugins `btf-types-candidate.so` and
 `btf-types-control.so` restores standard-library lookup. The failed import is
 retained in `results/p-irq-family-20261013/python-shadow-diagnostic.log.gz`;
 28 host controls and both later owned KVM guests complete separately.
+
+The [October 13 helper publication/CSV](../../experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md)
+again fails before publication because a sibling `types.so` shadows Python's
+standard module. Renaming the plugin to `producer-types.so` preserves its
+bytes and repairs lookup. The raw directory retains
+`python-types-shadowing-refusal.log.gz` and the rename digest; compiler tests
+already passed, and no guest or git mutation began in the failed import.

@@ -144,3 +144,9 @@ the diagnostic. Initial files and the failed staged check remain in
 `results/p-register-progress-20261011.tar.gz`, under `publication-before/`.
 The failed check stopped the dependent commit; compiler and KVM results did
 not change during the format repair.
+
+The [callback-result extract/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+repeats default CRLF on October 13: the temporary commit index's whitespace
+check refuses all 126 lines. Explicit LF preserves parsed fields; the retry
+passes. `results/sc-callback-results-20261013/csv-newline-publication-refusal.log.gz`
+retains the refusal. This changes publication formatting, not compiler results.

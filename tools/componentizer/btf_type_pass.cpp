@@ -34,6 +34,7 @@
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
+#include "native_set/stock_helper_reads.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -769,6 +770,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
     unsigned registerResults=ebpfos::native_set::bindUserReadResults(module,list);
+    unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
     unsigned inlineRefusals=0;
     unsigned inlineFrames=restoreNativeInlineFrames(module,types,list,inlineRefusals);
     auto &context=module.getContext();DIBuilder debug(module,true);
@@ -889,6 +891,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     }
     if(imports.empty()) {
       debug.finalize();
+      if(stockReads) {
+        outs()<<"{\"native_entries\":0,\"stock_helper_reads\":"<<stockReads<<"}\n";
+        return PreservedAnalyses::none();
+      }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
       return PreservedAnalyses::all();
     }
@@ -1003,6 +1009,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
           <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
+          <<",\"stock_helper_reads\":"<<stockReads
           <<",\"native_inline_frames\":"<<inlineFrames<<",\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
     return PreservedAnalyses::none();
   }

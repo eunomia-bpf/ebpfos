@@ -1,0 +1,17 @@
+kind,name,verdict,detail,raw_path
+matcher_control,exact,pass,,matcher-controls.log.gz
+matcher_control,equivalent_spelling,pass,,matcher-controls.log.gz
+matcher_control,other_symbol,pass,,matcher-controls.log.gz
+matcher_control,private_symbol,pass,,matcher-controls.log.gz
+matcher_control,other_section,pass,,matcher-controls.log.gz
+matcher_control,volatile,pass,,matcher-controls.log.gz
+matcher_control,memory_barrier,pass,,matcher-controls.log.gz
+matcher_control,wrong_segment,pass,,matcher-controls.log.gz
+matcher_control,changed_result,pass,,matcher-controls.log.gz
+matcher_control,shifted_source,pass,,matcher-controls.log.gz
+matcher_control,missing_provider,pass,,matcher-controls.log.gz
+retained_source_match,tools/componentizer/native_set/stock_helper_reads.h,pass,cbe63738a7c5f814bf18514aa78a68b7927c3e221ff7e046ca6fea5fe73ea102,results/sc-stock-cpu-20261013.tar.gz:source-and-tools.tar.gz:compiler-final/tools/componentizer/native_set/stock_helper_reads.h
+retained_source_match,tools/componentizer/native_set/stock_helper_cpu_execute.c,pass,9176eb587a2923d0203bc20c05512c6c45b98cb077dc111942010b3ecd19dbb1,results/sc-stock-cpu-20261013.tar.gz:source-and-tools.tar.gz:stock_helper_cpu_execute.c
+execution,new_KVM_runs,0,256 prior pure-read matches retained in STOCK-CPU-20261013.md,results/sc-stock-cpu-20261013.tar.gz
+admission,original_functions_newly_admitted,unmeasured,Containing WK run pending,
+diagnostic,python_types_so_shadowing,reproduced then repaired,plugin bytes unchanged; renamed producer-types.so,python-types-shadowing-refusal.log.gz

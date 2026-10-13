@@ -124,3 +124,4 @@ cpu_assembly_domain_control,mixed-domain,after,pass,,,,,callback-controls-check.
 cpu_assembly_domain_control,wrong-segment,after,pass,,,,,callback-controls-check.log.gz
 admission,original_functions_newly_admitted,unmeasured,,WK containing run pending; no new KVM,,,,
 diagnostic,default_pahole_unknown_kind_17,readback,376,rc=0;not used for product type evidence,,,,pahole-diagnostic.log.gz
+diagnostic,csv_record_terminator,publication_guard,126,CRLF staged check rc2; LF passes; parsed fields unchanged,,,,csv-newline-publication-refusal.log.gz
