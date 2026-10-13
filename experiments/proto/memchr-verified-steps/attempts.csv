@@ -1,0 +1,3 @@
+raw,scope,native_rc,compiled_rc,attempted_comparisons,failed_requests,error_fields,primitive_driver_ceiling,native_reused
+results/proto-memchr-20261013-01,old compiled-driver ceiling; source stays pending,0,6,2452,24,88,4096,0
+results/proto-memchr-20261013-02,compiled-driver ceiling repaired; final comparisons counted once,0,0,2452,0,0,32768,1

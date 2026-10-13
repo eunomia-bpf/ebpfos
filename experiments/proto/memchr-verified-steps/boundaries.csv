@@ -1,0 +1,2 @@
+latch,header,phase,after,raw
+memchr.bb.2,memchr.bb.1,1,nonmatching byte; save advanced cursor and decremented count; resume zero-count test,results/proto-memchr-20261013-02

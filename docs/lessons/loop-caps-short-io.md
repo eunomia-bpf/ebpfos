@@ -4,6 +4,21 @@ A compiler-imposed loop or byte cap can produce an admitted program that returns
 
 ## What happened
 
+The October 13 [counted-byte-search prototype](../../experiments/proto/memchr-verified-steps/analysis.md)
+repeats the distinction in a diagnostic controller rather than a source
+lowering. Its first single-call driver stops 24 long requests after 4,096
+pending entries, then reports 88 error fields when it checks their records
+as complete. The source result sentinel, input and access checks remain
+unchanged; the sixteen-call form completes all 1,226 requests. Raising only
+the driver's ceiling to 32,768 completes 2,452 comparisons and 500,752 ordered
+reads with zero errors. Native evidence is reused; BPF executable sections
+and relocations are identical. A full miss saves count zero at its final
+backedge and completes at the next header without another read. Pending
+status, not the work counter or driver ceiling, determines whether completion
+has occurred. Raw `results/proto-memchr-20261013-01/` and `-02/` retain both
+attempts. Linux source work and verifier limits are unchanged.
+
+
 The 2026-10-02 [char large-read record](../history/toolchain-before-end-state/retired-takeover/experiments/modules/char/large-read-summary.md), raw `results/m3-char-large-boundary-20261002/`, records a 65,536-byte zero read returning 16,384 under a four-page lowering budget. Sixteen quanta repaired that tested case without raising verifier limits. A 131,072-byte request still returned 65,536 versus native’s full result and intentionally failed. These native-route experiments were later retired.
 
 An earlier instance occurred on 2026-08-31: [f7e2b863](https://github.com/eunomia-bpf/ebpfos/commit/f7e2b863) limited iput retries to fit the then-request budget, leaving paths through atomic_dec_and_test, iput_final and eviction unfinished. The [September verifier model](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/verifier-model.md) explicitly identifies the semantic loss. This was not merely short I/O: a cap could leave an inode reference outstanding. Current faithful continuation must retain that cleanup obligation; the retired cap is no fix for stock rejection.

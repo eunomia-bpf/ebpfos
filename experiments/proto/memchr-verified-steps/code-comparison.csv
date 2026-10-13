@@ -1,0 +1,13 @@
+before,after,quantum,section,bytes,identical,whole_ELF_identical,scope
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,0,.text,536,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,0,tc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,0,.rel.text,64,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,0,.reltc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,1,.text,752,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,1,tc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,1,.rel.text,64,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,1,.reltc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,16,.text,1256,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,16,tc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,16,.rel.text,320,1,0,driver ceiling repair; executable instructions and relocations unchanged
+results/proto-memchr-20261013-01,results/proto-memchr-20261013-02,16,.reltc,32,1,0,driver ceiling repair; executable instructions and relocations unchanged

@@ -1,0 +1,2 @@
+native_cases,compiled_comparisons,zero_length,null_empty_input,matches,misses,out_of_byte_characters,zero_byte_searches,post_extent_only,maximum_count,source_count_width,errors
+1226,2452,19,5,1077,149,520,9,64,8192,64,0
