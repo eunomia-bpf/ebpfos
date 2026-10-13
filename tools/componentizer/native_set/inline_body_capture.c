@@ -20,6 +20,7 @@
 #include <asm/mwait.h>
 #include <asm/nospec-branch.h>
 #include <asm/special_insns.h>
+#include <asm/sync_core.h>
 #include <asm/tsc.h>
 
 #define RETAIN(name) \
@@ -28,6 +29,7 @@ RETAIN(native_irq_disable);
 RETAIN(native_irq_enable);
 RETAIN(native_local_irq_save);
 RETAIN(native_local_irq_restore);
+RETAIN(iret_to_self);
 RETAIN(native_safe_halt);
 RETAIN(native_halt);
 RETAIN(native_read_cr0);

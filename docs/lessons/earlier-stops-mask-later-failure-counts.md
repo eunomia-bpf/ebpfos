@@ -21,3 +21,13 @@ I preserved the censored rows and declined a causal admission gain from the cate
 ## Notice it early
 
 For each root leaving a cluster, record whether it cleared that stage, stopped earlier, left the cohort or was not attempted. Compare the actual unchanged submitted objects when isolating a metadata change. Do not turn a lower category count into an admission, execution or performance delta. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
+
+The [self-IRET caller check/CSVs](../../experiments/p-asm-files/native-iret-callers-20261013.md)
+clears seven PUSH compilation failures with the existing native-frame rule.
+One original caller admits in KVM; two others reach libbpf's unsupported
+`boot_cpu_data` extern section before the verifier starts. Their empty verifier
+logs are object-opening failures, not zero-work admissions or verifier
+rejections. Original source placement does not itself supply a typed native
+export, so no binding, value or ownership is guessed. Four other callers retain
+real compiled-dependency obligations. Raw full triplets and the comparable
+seven compiler pairs remain in `results/p-native-iret-callers-20261013/`.

@@ -120,6 +120,16 @@ from the type. Seventeen lack a unique original FUNC and two exceed the physical
 argument ABI. These are preparation failures; the other 116 entries register
 successfully in one KVM image. Registration and caller admission remain separate.
 
+The [self-IRET caller check/CSVs](../../experiments/p-asm-files/native-iret-callers-20261013.md)
+finds another inventory distinction: the unit reader appends imported
+`native_entry` rows that intentionally have no eBPF unit file. A scoped
+controller that iterated every row stopped after its seven real baseline
+failures; selecting the seven requested original names fixes that host error.
+Their candidate bodies all compile, and one independent global body admits
+in KVM. Native inventory rows receive no eBPF body credit. Raw selection
+failure, compiler pairs and complete load triplets are compressed under
+`results/p-native-iret-callers-20261013/`.
+
 The [declaration extraction repair/CSVs](../../experiments/p-asm-files/native-declarations-20261013.md)
 finds all 179 native-caller extern failures before verifier entry: their local
 BTF lost the imported declaration section/prototype during extraction. Keep

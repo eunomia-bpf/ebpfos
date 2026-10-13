@@ -1,0 +1,54 @@
+scope,function_or_metric,before,after,detail,raw_evidence
+metric,declared,188,188,,selection.log.gz
+metric,registered,130,131,,registration/execution.log.gz
+metric,preparation_failures,57,57,,postlink-selection.json.gz
+metric,scoped_originals_compiled,0,7,,scoped-compile-results.json.gz
+metric,exact_native_frames,0,7,,after-frame-import.log.gz
+metric,marked_native_call_sites,17,24,,after-frame-import.log.gz
+metric,scoped_originals_admitted,0,1,,callers/3.verifier.gz
+metric,KVM_caller_loads,0,3,,load-results.json.gz
+metric,KVM_open_metadata_stops,0,2,,callers/2.libbpf.gz;callers/5.libbpf.gz
+metric,caller_field_permissions,0,0,,zero-field-authority.tsv.gz
+metric,image_sha256,,1efb1060a4035beffbed3580333ef7bde6a0a1bbbdd5aeeb842e6c8c9f10ed66,,identity.json.gz
+metric,kernel_commit,,f355ee2dc316b51d481ed498952188482c8f25f7,,identity.json.gz
+compiler,patch_site,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,poison_endbr,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,text_poke_early,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,do_sync_core,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,__static_call_transform,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,__static_call_update_early,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+compiler,ftrace_modify_code_direct,assembly-requirements,compiled,same saved WK stages and binaries,scoped-compile-results.json.gz
+KVM_caller,text_poke_early,,-95,open;processed/logged instructions=0,callers/2.json.gz;2.verifier.gz
+KVM_caller,do_sync_core,,0,load;processed/logged instructions=8,callers/3.json.gz;3.verifier.gz
+KVM_caller,__static_call_update_early,,-95,open;processed/logged instructions=0,callers/5.json.gz;5.verifier.gz
+WK084455_source_reach,do_sync_core,15417,838,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,__static_call_transform,15416,838,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,do_softirq,15416,838,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,page_fault_oops,15416,838,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,patch_site,9,0,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,poison_endbr,7,0,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,ftrace_modify_code_direct,3,0,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,__static_call_update_early,1,0,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,common_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_apic_timer_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_call_function,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_call_function_single,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_error_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_irq_work,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_reboot,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_spurious_apic_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_thermal,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,fred_sysvec_x86_platform_ipi,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,spurious_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_apic_timer_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_call_function,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_call_function_single,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_error_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_irq_work,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_reboot,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_spurious_apic_interrupt,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_thermal,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,sysvec_x86_platform_ipi,1,0,"IRQ-stack;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+WK084455_source_reach,text_poke_early,1,0,"self-IRET;overlapping source roots/BusyBox membership, not admission predictions",source-ranking.json.gz
+guest,registration,,8.535509924404323,complete=True;host_reclaimed=True,registration.guest.json.gz
+guest,callers,,14.622384716756642,complete=True;host_reclaimed=True,callers.guest.json.gz

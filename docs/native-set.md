@@ -68,6 +68,12 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[Self-IRET caller handoff/CSVs](../experiments/p-asm-files/native-iret-callers-20261013.md):
+all 188 declarations processed; 131 registered in image `1efb1060a403`, with
+57 preparation failures. Original `iret_to_self` uses the existing exact-frame
+import; seven callers newly compile and `do_sync_core` admits in scoped KVM.
+No native-entry differential or new KOperation; WK next-boundary counts pending.
+
 [Bulk opaque-record handoff/CSVs](../experiments/p-asm-files/native-objects-20261013.md):
 all 187 declarations processed; 130 register in image `85e24419e96b`, five
 additional, with 57 remaining preparation failures listed. Existing kernel-BTF
@@ -119,6 +125,7 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | APIC mask IPI binding (`__SCT__apic_call_send_IPI_mask`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch | SC |
 | APIC mask-all-but-self binding (`__SCT__apic_call_send_IPI_mask_allbutself`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch excluding this CPU | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
+| `iret_to_self` | Original self-IRET serialization sequence; seven PUSH callers in WK `084455Z`, exact inline-frame import | P (SC prototype/dispatch) |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |

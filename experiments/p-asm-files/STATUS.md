@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Self-IRET callers/CSVs](native-iret-callers-20261013.md): existing exact-frame
+import clears all seven PUSH compilation failures; original `do_sync_core`
+newly admits in scoped KVM. Two further native-only callers stop at an unsupported
+`boot_cpu_data` extern; four retain ordinary dependencies. Bulk 188 declarations /
+131 registered / 57 preparation failures; no native-entry differential, new
+matcher or KOperation. WK image `1efb1060a403`; whole-image acceptance pending.
+Next SC/P: IRQ-stack callback contract, 22 callers; `do_softirq` and
+`page_fault_oops` reach 838 overlapping recorded BusyBox paths.
+
 [Bulk opaque records/CSVs](native-objects-20261013.md): all 187 declarations
 processed, 130 registered (+5), 57 preparation failures. Existing kernel-BTF
 object checks retain trust, identity and NULL obligations; untyped buffers stay
