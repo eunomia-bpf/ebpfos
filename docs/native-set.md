@@ -68,6 +68,12 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox CPU-context bulk/CSV](../experiments/p-asm-files/native-cpu-getters-20261013.md):
+**210 declared / 153 registered / 57 unavailable**, image `de7f6a7f825d`.
+Original current-task/FS-base boundaries cover the 841-path class; one source
+reader emits, no admission (caller extern metadata). Pointer result stays
+nullable and canonical reconstruction stays refused; WK next boundary pending.
+
 [BusyBox debug/preemption boundary bulk/CSV](../experiments/p-asm-files/native-core-boundaries-20261013.md):
 **207 declared / 150 registered / 57 unavailable**, image `278cb70f36ce`.
 WK `140427Z`: 841 overlapping BusyBox closures; six original boundaries added,
@@ -354,6 +360,9 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `__preempt_count_dec_and_test` | Original CPU-local decrement-and-test; do_arch_prctl_64: 841 BusyBox closures | P / U |
 | `preempt_schedule_thunk` | Original .S entry around the scheduling call; WK 140427Z: 841 BusyBox closures | P / V / SC |
 | `preempt_schedule_notrace_thunk` | Original .S entry around the scheduling call; WK 140427Z: 841 BusyBox closures | P / V / SC |
+
+| `get_current` | Original typed CPU-current-task getter; do_arch_prctl_64 / x86_fsbase_read_task: 841 overlapping BusyBox closures; nullable result and source context contracts retained | P / U / V |
+| `rdfsbase`, `wrfsbase` | Smallest original FS-base register boundaries inside BusyBox task readers/writers; 841 overlapping closures; source CPU-feature guard retained | P / V / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 

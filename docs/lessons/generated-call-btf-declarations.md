@@ -57,3 +57,14 @@ direct forwarding versus dereference, escape and mixed uses. The existing
 driver supplies scalar address bits, and the original global loads in KVM;
 failed/final logs are `original-copy.verifiers.tar.gz` and
 `timespec-address.verifiers.tar.gz` in the same raw run.
+
+## Existing kernel VAR versus missing caller-object VAR, 2026-10-13
+
+The [CPU-context caller/CSV](../../experiments/p-asm-files/native-cpu-getters-20261013.md)
+emits `x86_fsbase_read_task`, then KVM libbpf reports missing BTF for
+`boot_cpu_data`. Binary readback finds image VAR 34760 but caller-object VAR
+lookup `-2`; no source-global debug description attaches to that declaration.
+Keep object emission and image registration separate: no verifier ran, and
+removing a live extern or inventing its source layout cannot close it.
+Raw load log, both VAR queries and the real source body remain compressed in
+`results/p-native-cpu-getters-20261013/`.

@@ -1,0 +1,98 @@
+kind,name,before,after,detail
+priority,do_arch_prctl_64,,841,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+priority,x86_fsbase_read_task,,841,dependency not compiled
+regressions,P-owned admission losses,,0,WK 140427Z completed verdicts
+bulk,declared,207,210,
+bulk,registered,150,153,
+bulk,unavailable,57,57,
+registration,__clear_user,,failed,"{""function"": ""__clear_user"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,__mb,,failed,"{""function"": ""__mb"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,__monitor,,failed,"{""function"": ""__monitor"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,__monitorx,,failed,"{""function"": ""__monitorx"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,__next_mem_range,,failed,"{""function"": ""__next_mem_range"", ""reason"": ""more than five physical BPF arguments"", ""status"": ""failed""}"
+registration,__next_mem_range_rev,,failed,"{""function"": ""__next_mem_range_rev"", ""reason"": ""more than five physical BPF arguments"", ""status"": ""failed""}"
+registration,__perf_event_stop,,failed,"{""function"": ""__perf_event_stop"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,__rmb,,failed,"{""function"": ""__rmb"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,__vfs_getxattr,,failed,"{""function"": ""__vfs_getxattr"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,__vfs_removexattr,,failed,"{""function"": ""__vfs_removexattr"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,__wake_up_common,,failed,"{""function"": ""__wake_up_common"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,__wmb,,failed,"{""function"": ""__wmb"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,arch___change_bit,,failed,"{""function"": ""arch___change_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch___clear_bit,,failed,"{""function"": ""arch___clear_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch___set_bit,,failed,"{""function"": ""arch___set_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_clear_bit,,failed,"{""function"": ""arch_clear_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_get_random_longs,,failed,"{""function"": ""arch_get_random_longs"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_get_random_seed_longs,,failed,"{""function"": ""arch_get_random_seed_longs"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_set_bit,,failed,"{""function"": ""arch_set_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_test_and_clear_bit,,failed,"{""function"": ""arch_test_and_clear_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,arch_test_and_set_bit,,failed,"{""function"": ""arch_test_and_set_bit"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,blake2s_compress,,failed,"{""function"": ""blake2s_compress"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,clflush,,failed,"{""function"": ""clflush"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,clflushopt,,failed,"{""function"": ""clflushopt"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,clwb,,failed,"{""function"": ""clwb"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,copy_mc_enhanced_fast_string,,failed,"{""function"": ""copy_mc_enhanced_fast_string"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,copy_page,,failed,"{""function"": ""copy_page"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,copy_to_nontemporal,,failed,"{""function"": ""copy_to_nontemporal"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,csum_partial_copy_generic,,failed,"{""function"": ""csum_partial_copy_generic"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,event_triggers_call,,failed,"{""function"": ""event_triggers_call"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,filter_match_preds,,failed,"{""function"": ""filter_match_preds"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,fwnode_property_present,,failed,"{""function"": ""fwnode_property_present"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,fwnode_property_read_int_array,,failed,"{""function"": ""fwnode_property_read_int_array"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,get_current,,selected,"{""function"": ""get_current"", ""inline"": true, ""prototype_id"": 3, ""source_prototype"": false, ""status"": ""selected""}"
+registration,insb,,failed,"{""function"": ""insb"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,insl,,failed,"{""function"": ""insl"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,insw,,failed,"{""function"": ""insw"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,kallsyms_lookup_names,,failed,"{""function"": ""kallsyms_lookup_names"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,memcpy,,failed,"{""function"": ""memcpy"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,memmove,,failed,"{""function"": ""memmove"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,memset,,failed,"{""function"": ""memset"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,memset16,,failed,"{""function"": ""memset16"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,memset32,,failed,"{""function"": ""memset32"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,memset64,,failed,"{""function"": ""memset64"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,native_flush_tlb_global,,failed,"{""function"": ""native_flush_tlb_global"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,native_set_ldt,,failed,"{""function"": ""native_set_ldt"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,outsb,,failed,"{""function"": ""outsb"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,outsl,,failed,"{""function"": ""outsl"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,outsw,,failed,"{""function"": ""outsw"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,raw_copy_from_user,,failed,"{""function"": ""raw_copy_from_user"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,rdfsbase,,selected,"{""function"": ""rdfsbase"", ""inline"": true, ""prototype_id"": 372, ""source_prototype"": false, ""status"": ""selected""}"
+registration,rdmsr_safe_regs,,failed,"{""function"": ""rdmsr_safe_regs"", ""reason"": ""assembly pointer extent has no source contract"", ""status"": ""failed""}"
+registration,sha256_blocks_avx,,failed,"{""function"": ""sha256_blocks_avx"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,sha256_blocks_avx2,,failed,"{""function"": ""sha256_blocks_avx2"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,sha256_blocks_ni,,failed,"{""function"": ""sha256_blocks_ni"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,sha256_blocks_ssse3,,failed,"{""function"": ""sha256_blocks_ssse3"", ""reason"": ""variable buffer/string extent has no BTF contract"", ""status"": ""failed""}"
+registration,sha256_finup_2x_arch,,failed,"{""function"": ""sha256_finup_2x_arch"", ""reason"": ""missing unique original FUNC prototype"", ""status"": ""failed""}"
+registration,text_poke,,failed,"{""function"": ""text_poke"", ""reason"": ""void-pointer extent has no BTF contract"", ""status"": ""failed""}"
+registration,wrfsbase,,selected,"{""function"": ""wrfsbase"", ""inline"": true, ""prototype_id"": 852, ""source_prototype"": false, ""status"": ""selected""}"
+registration,wrmsr_safe_regs,,failed,"{""function"": ""wrmsr_safe_regs"", ""reason"": ""assembly pointer extent has no source contract"", ""status"": ""failed""}"
+prototype,get_current,,45120,"{""arguments"": [], ""func_id"": 45120, ""function"": ""get_current"", ""prototype_id"": 20792, ""result"": {""id"": 262, ""name"": ""task_struct *"", ""pointee_extent"": 2368, ""pointee_id"": 58239, ""pointee_kind"": 4, ""size"": 8}}"
+prototype,rdfsbase,,54911,"{""arguments"": [], ""func_id"": 54911, ""function"": ""rdfsbase"", ""prototype_id"": 3480, ""result"": {""id"": 61368, ""name"": ""unsigned long"", ""size"": 8}}"
+prototype,wrfsbase,,62646,"{""arguments"": [{""argument_name"": ""fsbase"", ""id"": 61368, ""name"": ""unsigned long"", ""size"": 8}], ""func_id"": 62646, ""function"": ""wrfsbase"", ""prototype_id"": 25110, ""result"": {""id"": 0, ""name"": ""void"", ""size"": 0}}"
+source native calls,x86_fsbase_read_task before,,1,three additional checked current-task getter sites across two originals
+source native calls,do_arch_prctl_64 before,,10,three additional checked current-task getter sites across two originals
+source native calls,x86_fsbase_read_task after,,2,three additional checked current-task getter sites across two originals
+source native calls,do_arch_prctl_64 after,,12,three additional checked current-task getter sites across two originals
+source-profile compiler,x86_fsbase_read_task before,,assembly-requirements,rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in x86_fsbase_read_task at line 2148048633
+source-profile compiler,do_arch_prctl_64 before,,assembly-requirements,rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 at line 2148048633
+source-profile compiler,x86_fsbase_read_task after,,compiled,rc=0;
+source-profile compiler,do_arch_prctl_64 after,,codegen,rc=-6; lvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7e9f) #20 0x000060551345727f main (/usr/lib/llvm-18/bin/llc+0x1627f) #21 0x00007c3037a861ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca) #22 0x00007c3037a8628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b) #23 0x0000605513451d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)
+canonical compiler,x86_fsbase_read_task canonical-before,,assembly-requirements,rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in x86_fsbase_read_task at line 2148048675
+canonical compiler,do_arch_prctl_64 canonical-before,,assembly-requirements,rc=1; 64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+canonical compiler,x86_fsbase_read_task canonical-after,,assembly-requirements,rc=1; error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in x86_fsbase_read_task at line 2148048675
+canonical compiler,do_arch_prctl_64 canonical-after,,assembly-requirements,rc=1; x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64 unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2148048675
+KVM caller,x86_fsbase_read_task,,open,"{""errno"": 2, ""function"": ""x86_fsbase_read_task"", ""global_functions"": 0, ""id"": ""0"", ""load_instructions"": 0, ""rc"": -2, ""stage"": ""open"", ""verifier_log_bytes"": 0, ""verifier_log_capacity"": 8388608, ""verifier_log_full"": false, ""verifier_log_level"": 2}; no named body verified or executed"
+extern BTF,boot_cpu_data,,VAR 34760,/workspaces/repository/.build/p-native-cpu-getters-20261013/image/vmlinux
+extern BTF,boot_cpu_data,,VAR -2,/tmp/p-native-cpu-getters-20261013/after/0/load.o
+remaining source backend,do_arch_prctl_64,,Named registers not implemented for this target,source assembly-requirements clears; real LLVM RSP observation remains; do not erase an unproved transport
+controls,pointer frame before,,expected abort,registered pointer return is outside existing scalar inline-frame matching
+controls,pointer frame after,,unchanged refusal,source executable body unchanged; no raw scalar-to-pointer conversion
+controls,direct pointer boundary,,checked native call,actual pointer FUNC_PROTO and nullable result kept; no lifetime/non-null assumption
+KVM guest,registration,,complete,"{""complete"": true, ""elapsed_seconds"": 7.535758159123361, ""host_reclaimed"": true, ""returncode"": 0, ""source_admission_claim"": false}; timeout=240; owned process group/PDEATHSIG; power-off/reclaimed"
+KVM guest,callers,,complete,"{""complete"": true, ""elapsed_seconds"": 8.036258953623474, ""host_reclaimed"": true, ""returncode"": 0, ""source_admission_claim"": false}; timeout=240; owned process group/PDEATHSIG; power-off/reclaimed"
+result,newly compiled source body,0,1,"x86_fsbase_read_task; canonical bodies retain previous first assembly stops, no compilation loss"
+result,newly admitted,0,0,caller open stops at boot_cpu_data object BTF metadata before verifier
+source identity,canonical/native-source config,equal,equal,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,frozen source,,cf2f1998784903bf5cbdad51403e3be6257378e2,aa9346425c5f287347e2d9d3d3bca0c041955abee43f8fa9427563b522874065
+image,WK next boundary,,de7f6a7f825d467115bcc224abbb8a61cec2c9e6d07b4c3bf400b5483f3f95d5,/workspaces/repository/.build/p-native-cpu-getters-20261013/image
+kernel,pushed first,,0b058769b91ae66a485273a212af835b3e66e7f8,"three new registrations/includes only, original hardware bodies unchanged"
+handoff,original process_64.c source replay,,.build/p-native-cpu-getters-20261013/source-unit/native.bc,existing generic configured-source preparation; 63 final checked native calls; same canonical config; source-unit integration and complete verdicts are WK work

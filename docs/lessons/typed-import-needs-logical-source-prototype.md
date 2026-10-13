@@ -65,3 +65,13 @@ source-boundary retention clear ten native sites and compile `__show_regs`,
 but cannot justify a fabricated C result or altered direction-flag/context
 effect for that inline call. Its scoped first failure stays recorded in
 `results/p-native-core-boundaries-20261013/`; caller admission remains unmeasured.
+
+## Registered pointer boundary versus reconstructable frame, 2026-10-13
+
+The [CPU-context bulk/CSV](../../experiments/p-asm-files/native-cpu-getters-20261013.md)
+registers original `get_current` with its actual `task_struct *` prototype and
+nullable result. The existing restorer supports scalar/void results, so a
+canonical pointer frame must remain unchanged rather than abort preparation
+or become an integer-to-trusted-pointer cast. Three host controls record old
+abort, byte-preserved refusal and checked direct pointer call; actual canonical
+frames remain refused under `results/p-native-cpu-getters-20261013/`.

@@ -450,8 +450,10 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
       return assembly && assembly->hasSideEffects();
     });
+    bool scalarResult=reference && (reference->getReturnType()->isVoidTy() ||
+        (reference->getReturnType()->isIntegerTy() && reference->getReturnType()->getIntegerBitWidth()<=64));
     if(reference && !reference->isVarArg() &&
-        (!scalarArguments || reference->size()!=1 || (!reference->arg_empty() && !effectFrame))) {
+        (!scalarArguments || !scalarResult || reference->size()!=1 || (!reference->arg_empty() && !effectFrame))) {
       errs()<<"native inline "<<name<<" in "<<frame.caller->getName()
             <<": refused frame: non-scalar, computational or multi-block boundary uses existing lowering\n";
       ++refusals;continue;

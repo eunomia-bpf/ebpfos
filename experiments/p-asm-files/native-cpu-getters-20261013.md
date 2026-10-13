@@ -1,0 +1,9 @@
+# BusyBox CPU-context boundaries
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Bulk original `get_current` / FS-base boundaries; preserve unsupported pointer frames | 0; source `x86_fsbase_read_task` newly compiles | No native-entry differential; 3 host controls, registration boot and real caller KVM load |
+
+Before selection, WK `140427Z` ranks `do_arch_prctl_64` / `x86_fsbase_read_task` at **841 overlapping BusyBox closures**; P-owned admission losses 0. **210 declared / 153 registered / 57 unavailable**, listed in the [key CSV](native-cpu-getters-20261013.csv). Three checked getter calls are added (11→14) using the original `task_struct *` result and conservative `KF_RET_NULL`; CPU-feature guards and caller lifetime/NULL obligations remain.
+The source reader emits but its KVM load stops before verification: object `boot_cpu_data` VAR missing (`-2`), while image VAR 34760 exists. V: this is caller extern metadata, not an absent native provider. Source `do_arch_prctl_64` reaches LLVM's named-register backend stop. Canonical pointer frames remain untouched; both canonical roots retain their assembly stops, with two FS-base sites additionally bound. Unsupported pointer-return frame reconstruction now refuses instead of aborting; direct typed calls still bind. No new lifting, KOperation, verifier rule or admission is claimed.
+WK next-boundary image `.build/p-native-cpu-getters-20261013/image`, SHA `de7f6a7f825d`, kernel `0b058769b9` pushed first. Source replay uses the identical canonical kernel configuration. Compressed raw `results/p-native-cpu-getters-20261013/` retains selection/failures, paired source/canonical checks, frame controls and two owned 240-second KVM guests (power-off/reclaimed). Same-config original source-unit replay is ready at `.build/p-native-cpu-getters-20261013/source-unit/native.bc` (before source linking); containing full-run effect remains WK work.

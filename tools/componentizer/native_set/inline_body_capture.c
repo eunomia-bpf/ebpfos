@@ -12,6 +12,7 @@
 #include <asm/archrandom.h>
 #include <asm/checksum.h>
 #include <asm/cpuid/api.h>
+#include <asm/current.h>
 #include <asm/desc.h>
 #include <asm/debugreg.h>
 #include <asm/preempt.h>
@@ -28,6 +29,9 @@
 
 #define RETAIN(name) \
 	static __typeof__(&name) const __used ebpfos_body_##name = &name
+RETAIN(get_current);
+RETAIN(rdfsbase);
+RETAIN(wrfsbase);
 RETAIN(native_get_debugreg);
 RETAIN(__preempt_count_add);
 RETAIN(__preempt_count_sub);

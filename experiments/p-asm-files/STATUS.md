@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox CPU-context boundaries/CSV](native-cpu-getters-20261013.md): **841 overlapping BusyBox
+closures**, P-owned losses 0. Bulk **210 / 153 / 57**, image `de7f6a7f825d`.
+Source `x86_fsbase_read_task` newly compiles; **0 admits**: KVM open stops on
+`boot_cpu_data` object VAR metadata, while the image VAR exists (V).
+Three getter sites bind with original pointer type and nullable contract.
+Canonical pointer frames/DF/CPU storage remain; source syscall reaches a named
+register backend stop. Three controls and registration boot pass; the same-config source-unit replay
+is ready before linking at `.build/p-native-cpu-getters-20261013/source-unit/native.bc`.
+
 [BusyBox native-call declarations/CSV](native-call-declarations-20261013.md): **841 overlapping BusyBox
 closures**, P-owned WK losses 0. Boolean ABI preparation abort repaired;
 two source-profile preemption CALLs now bind through existing checked lowering.
