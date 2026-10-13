@@ -125,3 +125,18 @@ fixture repairs, final `-08` admits 130 programs and rejects the deliberately
 unreleased reference for ownership, then executes native and compiled boots
 separately. BTF presence, actual hook availability and ownership remain
 separate facts. No new product permission flag or context rule follows.
+
+## Caller registration after a native bulk, 2026-10-13
+
+The [debug-register/XCR bulk/CSV](../../experiments/p-asm-files/native-xcr-debug-20261013.md)
+registers all selected originals, but the actual debug-restore caller still
+stops at the existing per-CPU read KOperation. Binary readback confirms FUNC
+35152 is `bpf_ebpfos_kop_percpu_area_read64` in the same image; the guest says
+it is unregistered before processing instructions. Registration of a declared
+native set does not establish availability of unrelated compiler-required
+operations. Preserve the actual image/program-type failure for U rather than
+crediting emission or changing verifier semantics. The xstate caller separately
+fails an ordinary `cr4_update_irqsoff` extern whose image FUNC exists (39816);
+its real compiled body or declared native registration is still required.
+Raw BTF queries, registration and caller logs:
+`results/p-native-xcr-debug-20261013/`.

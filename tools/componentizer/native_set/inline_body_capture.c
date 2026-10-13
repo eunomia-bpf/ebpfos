@@ -17,6 +17,7 @@
 #include <asm/debugreg.h>
 #include <asm/preempt.h>
 #include <asm/fsgsbase.h>
+#include <asm/fpu/xcr.h>
 #include <asm/gsseg.h>
 #include <asm/io.h>
 #include <asm/irqflags.h>
@@ -33,6 +34,9 @@ RETAIN(get_current);
 RETAIN(rdfsbase);
 RETAIN(wrfsbase);
 RETAIN(native_get_debugreg);
+RETAIN(native_set_debugreg);
+RETAIN(xgetbv);
+RETAIN(xsetbv);
 RETAIN(__preempt_count_add);
 RETAIN(__preempt_count_sub);
 RETAIN(__preempt_count_dec_and_test);

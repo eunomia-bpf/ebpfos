@@ -1,0 +1,138 @@
+group,item,value,evidence
+priority,hw_breakpoint_restore BusyBox closures,841,results/wk-history/wk-20261013T184705Z.tar.gz: summary.json.gz
+priority,copy_fpstate_to_sigframe BusyBox closures,841,results/wk-history/wk-20261013T184705Z.tar.gz: summary.json.gz
+priority,fpu__init_cpu_xstate BusyBox closures,841,results/wk-history/wk-20261013T184705Z.tar.gz: summary.json.gz
+regressions,P-owned admission losses,0,results/wk-history/wk-20261013T184705Z.tar.gz: admission_losses.functions
+bulk,declared,213,selection.json.gz
+bulk,registered,156,selection.json.gz
+bulk,unavailable,57,selection.json.gz
+bulk,additional,3,selection.json.gz
+unavailable,__clear_user,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__mb,missing unique original FUNC prototype,selection.json.gz
+unavailable,__monitor,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__monitorx,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__next_mem_range,more than five physical BPF arguments,selection.json.gz
+unavailable,__next_mem_range_rev,more than five physical BPF arguments,selection.json.gz
+unavailable,__perf_event_stop,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__rmb,missing unique original FUNC prototype,selection.json.gz
+unavailable,__vfs_getxattr,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,__vfs_removexattr,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,__wake_up_common,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__wmb,missing unique original FUNC prototype,selection.json.gz
+unavailable,arch___change_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch___clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch___set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_get_random_longs,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_get_random_seed_longs,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_test_and_clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_test_and_set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,blake2s_compress,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,clflush,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,clflushopt,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,clwb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,copy_mc_enhanced_fast_string,missing unique original FUNC prototype,selection.json.gz
+unavailable,copy_page,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,copy_to_nontemporal,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,csum_partial_copy_generic,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,event_triggers_call,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,filter_match_preds,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,fwnode_property_present,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,fwnode_property_read_int_array,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,insb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,insl,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,insw,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,kallsyms_lookup_names,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memcpy,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memmove,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memset,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memset16,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memset32,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memset64,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,native_flush_tlb_global,missing unique original FUNC prototype,selection.json.gz
+unavailable,native_set_ldt,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsl,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsw,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,raw_copy_from_user,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,rdmsr_safe_regs,assembly pointer extent has no source contract,selection.json.gz
+unavailable,sha256_blocks_avx,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_avx2,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_ni,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_ssse3,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_finup_2x_arch,missing unique original FUNC prototype,selection.json.gz
+unavailable,text_poke,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,wrmsr_safe_regs,assembly pointer extent has no source contract,selection.json.gz
+BTF,native_set_debugreg FUNC,49880,readback.json.gz
+BTF,native_set_debugreg result,void / 0 bytes,readback.json.gz
+BTF,native_set_debugreg arg 0,regno / int / 4 bytes,readback.json.gz
+BTF,native_set_debugreg arg 1,value / unsigned long / 8 bytes,readback.json.gz
+BTF,xgetbv FUNC,63015,readback.json.gz
+BTF,xgetbv result,unsigned long long / 8 bytes,readback.json.gz
+BTF,xgetbv arg 0,index / unsigned int / 4 bytes,readback.json.gz
+BTF,xsetbv FUNC,63030,readback.json.gz
+BTF,xsetbv result,void / 0 bytes,readback.json.gz
+BTF,xsetbv arg 0,index / unsigned int / 4 bytes,readback.json.gz
+BTF,xsetbv arg 1,value / unsigned long long / 8 bytes,readback.json.gz
+identity,image_sha256,c7a04cb694ad31ce31af4ae18fac112de7b6c13a264196adecad2b371b8dc509,readback.json.gz
+identity,compiler source commit,95ae44c81d49f9d71fdd5e90e78667180b37e70b,compiler-source-commit.txt.gz
+identity,types_plugin SHA256,81218801b73a7be3a5b54e59ae1b16ec076c085639f5065df6f3593510092644,identity.json.gz
+identity,assembly_plugin SHA256,5e3ce9259111839d8bf15a5e467040d5c829cfd36eab80345f4a90bc7388d938,identity.json.gz
+identity,kernel commit,62a85cdf2a9cd70a5b403efbbbff2ed965456227,kernel-publication.json.gz
+source compile,before hw_breakpoint_restore,assembly-requirements rc=1,compile-results.json.gz
+source compile,before copy_fpstate_to_sigframe,assembly-requirements rc=1,compile-results.json.gz
+source compile,before fpu__init_cpu_xstate,assembly-requirements rc=1,compile-results.json.gz
+source compile,after hw_breakpoint_restore,compiled rc=0,compile-results.json.gz
+source compile,after copy_fpstate_to_sigframe,assembly-requirements rc=1,compile-results.json.gz
+source compile,after fpu__init_cpu_xstate,compiled rc=0,compile-results.json.gz
+source imports,before hw_breakpoint_restore,0,imports.json.gz
+source imports,before copy_fpstate_to_sigframe,3,imports.json.gz
+source imports,before fpu__init_cpu_xstate,5,imports.json.gz
+source imports,after hw_breakpoint_restore,6,imports.json.gz
+source imports,after copy_fpstate_to_sigframe,4,imports.json.gz
+source imports,after fpu__init_cpu_xstate,6,imports.json.gz
+canonical compile,before hw_breakpoint_restore,assembly-requirements rc=1,canonical-results.json.gz
+canonical compile,before copy_fpstate_to_sigframe,assembly-requirements rc=1,canonical-results.json.gz
+canonical compile,before fpu__init_cpu_xstate,assembly-requirements rc=1,canonical-results.json.gz
+canonical compile,after hw_breakpoint_restore,assembly-requirements rc=1,canonical-results.json.gz
+canonical compile,after copy_fpstate_to_sigframe,assembly-requirements rc=1,canonical-results.json.gz
+canonical compile,after fpu__init_cpu_xstate,compiled rc=0,canonical-results.json.gz
+canonical imports,before hw_breakpoint_restore,0,canonical-imports.json.gz
+canonical imports,before copy_fpstate_to_sigframe,1,canonical-imports.json.gz
+canonical imports,before fpu__init_cpu_xstate,4,canonical-imports.json.gz
+canonical imports,after hw_breakpoint_restore,0,canonical-imports.json.gz
+canonical imports,after copy_fpstate_to_sigframe,2,canonical-imports.json.gz
+canonical imports,after fpu__init_cpu_xstate,5,canonical-imports.json.gz
+actual caller,hw_breakpoint_restore rc,-2,load-results.json.gz
+actual caller,hw_breakpoint_restore errno,2,load-results.json.gz
+actual caller,hw_breakpoint_restore stage,load,load-results.json.gz
+actual caller,hw_breakpoint_restore load_instructions,43,load-results.json.gz
+actual caller,hw_breakpoint_restore global_functions,0,load-results.json.gz
+actual caller,hw_breakpoint_restore verifier_log_bytes,150,load-results.json.gz
+actual caller,fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,hw_breakpoint_restore stop,unregistered bpf_ebpfos_kop_percpu_area_read64 (BTF FUNC 35152),callers/debug.verifier.gz; stopped-kfunc-query.json.gz
+actual caller,fpu__init_cpu_xstate stop,ordinary cr4_update_irqsoff extern; image FUNC 39816,callers/xstate.libbpf.gz; stopped-kfunc-query.json.gz
+result,new admissions,0,load-results.json.gz
+result,source newly compiled,"hw_breakpoint_restore,fpu__init_cpu_xstate",compile-results.json.gz
+result,canonical newly compiled,fpu__init_cpu_xstate,canonical-results.json.gz
+scope,Linux caller entries invoked,False,load.py.gz: loader only
+scope,native-entry differential tests,0,docs/native-set.md: operator current-stage rule
+guest,registration complete,True,registration.guest.json.gz
+guest,registration returncode,0,registration.guest.json.gz
+guest,registration elapsed_seconds,8.036408201791346,registration.guest.json.gz
+guest,registration host_reclaimed,True,registration.guest.json.gz
+guest,registration source_admission_claim,False,registration.guest.json.gz
+guest,registration wall timeout seconds,240,registration.command.json.gz; tools/kvm_guest.py
+guest,callers complete,True,callers.guest.json.gz
+guest,callers returncode,0,callers.guest.json.gz
+guest,callers elapsed_seconds,8.149360366165638,callers.guest.json.gz
+guest,callers host_reclaimed,True,callers.guest.json.gz
+guest,callers source_admission_claim,False,callers.guest.json.gz
+guest,callers wall timeout seconds,240,callers.command.json.gz; tools/kvm_guest.py
+registration,native set initcall rc,0,registration/execution.log.gz

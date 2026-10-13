@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox debug-register/XCR bulk/CSV](../experiments/p-asm-files/native-xcr-debug-20261013.md):
+**213 declared / 156 registered / 57 unavailable**, image `c7a04cb694ad`.
+Three original scalar header functions cover the 841-path caller class in
+WK `184705Z`; source debug/xstate callers and canonical xstate now emit.
+Registration boot passes; no new admission or entry differential. Existing
+per-CPU registration remains U work; `cr4_update_irqsoff` is the next P/V native
+boundary. WK handoff includes `source-units/` before source linking.
+
 [BusyBox returning-call stack facts/CSV](../experiments/p-asm-files/native-stack-facts-20261013.md)
 retains existing source-frame proofs on replacement call sites. The source
 `do_arch_prctl_64` body now emits; real KVM stops at its incoming maybe-NULL
@@ -378,6 +386,10 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 
 | `get_current` | Original typed CPU-current-task getter; do_arch_prctl_64 / x86_fsbase_read_task: 841 overlapping BusyBox closures; nullable result and source context contracts retained | P / U / V |
 | `rdfsbase`, `wrfsbase` | Smallest original FS-base register boundaries inside BusyBox task readers/writers; 841 overlapping closures; source CPU-feature guard retained | P / V / SC |
+
+| `native_set_debugreg` | Original debug-register setter: `hw_breakpoint_restore` and `use_temporary_mm`, each 841 BusyBox closures in WK 184705Z | P / V / SC |
+| `xgetbv` | Original XCR getter: `copy_fpstate_to_sigframe`, 841 BusyBox closures in WK 184705Z | P / V / SC |
+| `xsetbv` | Original XCR setter: `fpu__init_cpu_xstate`, 841 BusyBox closures in WK 184705Z | P / V / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 

@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox debug-register/XCR bulk/CSV](native-xcr-debug-20261013.md): **841 overlapping
+BusyBox closures each**, P-owned losses 0 in WK `184705Z`. All **213 / 156 / 57**,
+image `c7a04cb694ad`; three unchanged scalar header boundaries added in one bulk.
+Source imports 8→16, canonical 5→7; source debug restore/xstate init and canonical
+xstate init newly emit, **0 admissions**. Real loads expose existing per-CPU
+KOperation registration (U) and `cr4_update_irqsoff` native dependency (P/V).
+No entry differential or Linux entry execution; registration boot passes.
+WK image and `.build/p-native-xcr-debug-20261013/source-units/` are ready.
+
 [BusyBox returning-call stack facts/CSV](native-stack-facts-20261013.md): **841 overlapping
 BusyBox closures**, P-owned losses 0. Source `do_arch_prctl_64` newly compiles;
 **0 new admissions**: actual named-body KVM check reaches a maybe-NULL task-field
