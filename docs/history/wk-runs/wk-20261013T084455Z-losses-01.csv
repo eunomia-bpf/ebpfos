@@ -1,0 +1,191 @@
+function,own_body_lost,closure_lost,busybox_path,compiled,own_body_verdict,cause,owner,diagnostic,responsible_commit,attribution
+__irq_msi_compose_msg,True,False,False,True,not_checked,dependency binding unresolved,SC,libbpf: failed to find BTF for extern 'native_apic_mem_eoi': -2,,cause-based triage; causal commit not isolated
+__printk_cpu_sync_try_get,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+__x64_sys_clock_getres,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32030 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+__x64_sys_clock_gettime,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32030 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+__x64_sys_getcpu,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32030 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+_kstrtol,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+_kstrtoul,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+_kstrtoull,True,False,False,True,rejected,pointer_provenance: # invalid mem access 'scalar',V,R7 invalid mem access 'scalar',,cause-based triage; causal commit not isolated
+acpi_dev_uid_to_integer,True,False,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=0 off=0 size=1",,cause-based triage; causal commit not isolated
+acpi_gpe_set_masked_gpes,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+acpi_ut_get_next_predefined_method,True,True,False,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V,At subprogram exit the register R0 is not a scalar value (mem),,cause-based triage; causal commit not isolated
+amd_get_dr_addr_mask,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+apic_ipi_shorthand,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+apply_microcode_late,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+atkbd_set_force_release,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+bitmap_getnum,True,False,False,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V,At subprogram exit the register R0 is not a scalar value (mem),,cause-based triage; causal commit not isolated
+boot_cpu_init,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+bp_constraints_is_locked,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+bpf_dynptr_set_null,True,True,False,True,rejected,other: pointer store: destination is not writable,V,pointer store: destination is not writable,,cause-based triage; causal commit not isolated
+bpf_get_smp_processor_id,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+bpf_map_sum_elem_count,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+bpf_prog_get_stats,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+branch_emulate_op,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32030 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+cmdline_parse_kernelcore,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+cmdline_parse_movablecore,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+collect_cpu_info,True,True,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32036 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+copy_irq_alloc_info,True,True,False,True,rejected,other: pointer store: destination is not writable,V,pointer store: destination is not writable,,cause-based triage; causal commit not isolated
+coredump_filter_setup,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+cpu_init_udelay,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+cpufreq_driver_resolve_freq,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+cpufreq_generic_frequency_table_verify,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+cpufreq_this_cpu_can_update,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+debug_alt,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+default_init,True,True,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+default_init_apic_ldr,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+deferred_probe_timeout_setup,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+desc_read_finalized_seq,True,True,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+devinfo_start,True,True,False,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V,At subprogram exit the register R0 is not a scalar value (mem),,cause-based triage; causal commit not isolated
+early_initrd,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+event_trigger_parse_num,True,False,False,True,rejected,other: # type=scalar expected=fp,V,R1 type=scalar expected=fp,,cause-based triage; causal commit not isolated
+ftrace_test_record,True,True,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+ftrace_traceoff_count,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#1 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+ftrace_traceon_count,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#1 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+ftrace_update_record,True,True,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+hrtimer_cb_get_time,True,True,False,True,rejected,pointer_provenance: # invalid mem access '<symbol>',V,R1 invalid mem access 'untrusted_ptr_or_null_',,cause-based triage; causal commit not isolated
+hybrid_set_capacity_of_cpus,True,False,False,True,rejected,pointer_provenance: # invalid mem access 'scalar',V,R2 invalid mem access 'scalar',,cause-based triage; causal commit not isolated
+init_dl_rq,True,True,False,True,rejected,other: pointer store: destination is not writable,V,pointer store: destination is not writable,,cause-based triage; causal commit not isolated
+int_seq_start,True,True,False,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V,At subprogram exit the register R0 is not a scalar value (mem),,cause-based triage; causal commit not isolated
+intel_collect_cpu_info,True,True,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32036 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+irq_affinity_setup,True,False,False,True,not_checked,dependency binding unresolved,SC,libbpf: failed to find BTF for extern 'bitmap_parselist' [12] section: -2,,cause-based triage; causal commit not isolated
+irq_resend_init,True,True,False,True,rejected,other: pointer store: destination is not writable,V,pointer store: destination is not writable,,cause-based triage; causal commit not isolated
+is_kfunc_arg_const_mem_size,True,False,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=0 off=0 size=248",,cause-based triage; causal commit not isolated
+kstrtoint,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtoll,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtos16,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtos8,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtou16,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtou8,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtouint,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+kstrtoull,True,False,False,True,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"invalid access to memory, mem_size=1 off=1 size=1",,cause-based triage; causal commit not isolated
+lapic_timer_shutdown,True,True,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32036 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+load_ucode_intel_ap,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32036 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+loglevel,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+lpj_setup,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+match_hex,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+match_int,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+match_octal,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+match_u64,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+match_uint,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+maxcpus,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+microcode_loader_disabled,True,True,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32006 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+mnt_get_count,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+mnt_get_writers,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+mount_param,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+native_smp_prepare_boot_cpu,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+native_write_cr0,True,False,False,False,native,native_entry: original native body; kfunc call boundary,SC,original native body; kfunc call boundary,,cause-based triage; causal commit not isolated
+nrcpus,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+ntp_tick_adj_setup,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+parse_alloc_mptable_opt,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+percpu_is_read_locked,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+perf_event__output_id_sample,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#3 ('__wk_btf_706572665f6f75747075745f636f7079'),,cause-based triage; causal commit not isolated
+pnp_setup_reserve_dma,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+pnp_setup_reserve_io,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+pnp_setup_reserve_irq,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+pnp_setup_reserve_mem,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+prb_final_commit,True,False,False,True,rejected,ownership: # must be referenced or trusted,U,R1 must be referenced or trusted,,cause-based triage; causal commit not isolated
+proc_pid_arch_status,True,False,False,True,not_checked,refine: missing direct-call debug location,U,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ll backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=64 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %40 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %89 = call i32 @num_to_str(ptr noundef %84, i32 noundef %88, i64 noundef %69, i32 noundef 0) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/1410/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/1410/refine.bc
+ #0 0x00007ff08758f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ff08758d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ff08758fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ff086399330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ff0863f2b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ff08639927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ff08637c8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ff0874e70c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ff0874e6efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ff087744a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x00005f41ec403896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007ff087717261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x00005f41ec3fca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x00005f41ec409411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007ff08637e1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007ff08637e28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x00005f41ec3f6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,cause-based triage; causal commit not isolated
+pty_write_room,True,True,False,True,rejected,pointer_provenance: # invalid mem access '<symbol>',V,R1 invalid mem access 'untrusted_ptr_or_null_',,cause-based triage; causal commit not isolated
+range_tree_init,True,True,False,True,rejected,other: pointer store: destination is not writable,V,pointer store: destination is not writable,,cause-based triage; causal commit not isolated
+rcu_expedited_store,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+rcu_normal_store,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+reload_ucode_intel,True,False,False,True,not_checked,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,kfunc btf_id 32036 is not registered as a KOperation,,cause-based triage; causal commit not isolated
+ring_buffer_event_time_stamp,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+ring_buffer_iter_empty,True,True,False,True,rejected,pointer_provenance: # invalid mem access '<symbol>',V,R2 invalid mem access 'untrusted_ptr_or_null_',,cause-based triage; causal commit not isolated
+root_delay_setup,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+seq_put_decimal_ull,True,False,False,True,not_checked,refine: missing direct-call debug location,U,"exact_loop_count num_to_str backedges=(-1 + (zext i32 %17 to i64))<nsw>
+constant_scalar_switches put_dec_trunc8 muxes=4
+constant_scalar_switches put_dec_full8 muxes=4
+bounded_loop_callback seq_put_decimal_ull_width backedges=18446744073709551614 callbacks=18446744073709551615 stack_bytes=72 levels=3 independent_state=0
+inlinable function call in a function with debug info must have a !dbg location
+  %42 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #13
+inlinable function call in a function with debug info must have a !dbg location
+  %69 = call i32 @num_to_str(ptr noundef %66, i32 noundef %68, i64 noundef %7, i32 noundef %58) #14
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/induction.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loop-counts.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scaled.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/rounded.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/identities.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/roundtrips.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/tables.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/scalar-switches.so -passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13733/memory-lowering.bc -o /workspaces/repository/.build/wk-whole-kernel/20261013T084455Z/loads/13733/refine.bc
+ #0 0x000076eef74c23bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076eef74c04f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076eef74c2b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076eef62cc330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076eef6325b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076eef62cc27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076eef62af8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076eef741a0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076eef7419efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076eef7677a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000062b20ebec896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x000076eef764a261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000062b20ebe5a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000062b20ebf2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x000076eef62b11ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x000076eef62b128b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000062b20ebdf705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,cause-based triage; causal commit not isolated
+serial_base_match,True,False,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V,R6 invalid mem access 'mem_or_null',,cause-based triage; causal commit not isolated
+set_buf_size,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+set_dhash_entries,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+set_ftrace_filter,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_74726163655f617070656e645f626f6f745f706172616d'),,cause-based triage; causal commit not isolated
+set_ftrace_notrace,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_74726163655f617070656e645f626f6f745f706172616d'),,cause-based triage; causal commit not isolated
+set_graph_function,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_74726163655f617070656e645f626f6f745f706172616d'),,cause-based triage; causal commit not isolated
+set_graph_max_depth_function,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+set_graph_notrace_function,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_74726163655f617070656e645f626f6f745f706172616d'),,cause-based triage; causal commit not isolated
+set_ihash_entries,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+set_mhash_entries,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+set_mphash_entries,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),,cause-based triage; causal commit not isolated
+set_trace_boot_options,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_74726163655f617070656e645f626f6f745f706172616d'),,cause-based triage; causal commit not isolated
+set_tracing_thresh,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_init_pkru,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_possible_cpus,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_print_fatal_signals,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_show_lapic,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_slub_max_order,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+setup_slub_min_order,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+simple_strtoll,True,False,False,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,Caller passes invalid args into func#2 ('__wk_btf_73696d706c655f7374726e746f6c6c'),,cause-based triage; causal commit not isolated
+srcu_readers_active,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
+sscanf,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+sugov_should_update_freq,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tick_assert_timekeeping_handover,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tick_nohz_user_enter_prepare,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tick_nohz_user_enter_prepare.6673,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tick_nohz_user_enter_prepare.841,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tick_resume_check_broadcast,False,True,False,True,admitted,dependency closure incomplete,P/U/V/SC (callees),,,cause-based triage; causal commit not isolated
+tlb_gather_mmu,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+trace_ctx_hex,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+trace_wake_hex,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+trackpoint_is_dt_capable,True,False,False,True,not_checked,verifier_limit: BPF program is too large. Processed # insn,U,BPF program is too large. Processed 1000001 insn,,cause-based triage; causal commit not isolated
+tsc_early_khz_setup,True,False,False,True,not_checked,no_diagnostic,V,,,cause-based triage; causal commit not isolated
+tty_encode_baud_rate,True,False,False,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+tty_ldiscs_seq_start,True,True,False,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V,At subprogram exit the register R0 is not a scalar value (mem),,cause-based triage; causal commit not isolated
+update_deadline,True,True,True,True,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V,arg#0 fixed memory cannot erase typed write authority,,cause-based triage; causal commit not isolated
+x86_vector_select,True,False,False,True,not_checked,dependency binding unresolved,SC,libbpf: failed to find BTF for extern 'x86_fwspec_is_ioapic' [19] section: -2,,cause-based triage; causal commit not isolated
+zone_reclaimable_pages,True,True,False,True,rejected,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,math between map_value pointer and register with unbounded min value is not allowed,,cause-based triage; causal commit not isolated
