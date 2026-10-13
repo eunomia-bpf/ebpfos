@@ -55,6 +55,13 @@ __attribute__((section("syscall"))) int user_window_entry(struct user_window_req
 		user_window_observation.returned = _copy_from_user(user_window_observation.destination, source, count);
 	} else if (operation == USER_WINDOW_MSR) {
 		unsigned int index = (unsigned int)request->address;
+#ifdef USER_WINDOW_MSR_FAULT_WRITES
+		/* Exercise constant specialization and original exception recovery. */
+		__wrmsrq(0xdeadbeefU, 0);
+		__wrmsrq(0xdeadbeefU, 0x1234567887654321ULL);
+		__wrmsrq(0xdeadbeefU, ~0ULL);
+		(void)__rdmsr(0xdeadbeefU);
+#endif
 		unsigned long long value = __rdmsr(index);
 		/* Kernel entry addresses vary across the two native images. */
 		user_window_observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);

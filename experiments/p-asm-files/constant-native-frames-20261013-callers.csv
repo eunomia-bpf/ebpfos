@@ -1,0 +1,59 @@
+function,native_calls_restored,boundaries,prior_wk_compiled,prior_first_stop,current_admission
+x86_perf_event_set_period,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+x86_pmu_disable_all,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+perf_clear_dirty_counters,2,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+amd_pmu_v2_disable_all,1,__wrmsrq,True,,WK pending
+amd_pmu_v2_handle_irq,1,__wrmsrq,True,,WK pending
+amd_pmu_v2_snapshot_branch_stack,1,__wrmsrq,True,,WK pending
+amd_pmu_disable_event,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+amd_pmu_cpu_starting,1,__wrmsrq,True,,WK pending
+amd_pmu_lbr_reset,3,__wrmsrq,True,,WK pending
+x86_pmu_amd_ibs_starting_cpu,2,__wrmsrq,True,,WK pending
+perf_ibs_start,2,__wrmsrq,True,,WK pending
+intel_pmu_save_and_restart,1,__wrmsrq,True,,WK pending
+intel_pmu_nhm_enable_all,2,__wrmsrq,True,,WK pending
+icl_update_topdown_event,2,__wrmsrq,False,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,WK pending
+icl_set_topdown_event_period,2,__wrmsrq,True,,WK pending
+intel_pmu_disable_event_ext,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+intel_pmu_disable_all,1,__wrmsrq,True,,WK pending
+intel_pmu_snapshot_arch_branch_stack,2,__wrmsrq,True,,WK pending
+intel_pmu_snapshot_branch_stack,1,__wrmsrq,True,,WK pending
+intel_pmu_handle_irq,2,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+intel_pmu_disable_event,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+intel_pmu_read_event,1,__wrmsrq,True,,WK pending
+x86_pmu_disable_event,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+intel_pmu_pebs_disable_all,1,__wrmsrq,True,,WK pending
+intel_pmu_lbr_reset_32,1,__wrmsrq,True,,WK pending
+intel_pmu_lbr_reset_64,3,__wrmsrq,True,,WK pending
+intel_pmu_lbr_reset,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+intel_pmu_lbr_restore,3,__wrmsrq,True,,WK pending
+intel_pmu_lbr_disable_all,1,__wrmsrq,True,,WK pending
+pt_event_start,1,__wrmsrq,True,,WK pending
+zhaoxin_pmu_disable_all,1,__wrmsrq,True,,WK pending
+zhaoxin_pmu_disable_event,1,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+__switch_to,1,__wrmsrq,False,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",WK pending
+handle_xfd_event,1,__wrmsrq,True,,WK pending
+mask_and_ack_8259A,2,__inb,True,,WK pending
+native_calibrate_cpu_early,8,__inb,True,,WK pending
+cet_disable,2,__wrmsrq,True,,WK pending
+check_null_seg_clears_base,1,__wrmsrq,False,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",WK pending
+identify_cpu,2,__wrmsrq,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+syscall_init,2,__wrmsrq,True,,WK pending
+cpu_init,2,__wrmsrq,False,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",WK pending
+x86_amd_ssb_disable,1,__wrmsrq,True,,WK pending
+init_ia32_feat_ctl,1,__wrmsrq,True,,WK pending
+early_init_intel,1,__wrmsrq,True,,WK pending
+intel_collect_cpu_info,1,__wrmsrq,True,,WK pending
+__apply_microcode,2,__wrmsrq,True,,WK pending
+native_play_dead,1,__wrmsrq,True,,WK pending
+tsc_store_and_check_tsc_adjust,1,__wrmsrq,True,,WK pending
+lapic_timer_shutdown,1,__wrmsrq,True,,WK pending
+print_PIC,8,__inb,True,,WK pending
+l1d_flush_evaluate,1,__wrmsrq,True,,WK pending
+vgacon_startup,1,__inb,True,,WK pending
+vgacon_do_font_op,2,__inb,True,,WK pending
+io_idle,2,__inb;__inl,True,,WK pending
+serial8250_config_port,1,__inb,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+serial8250_do_shutdown,1,__inb,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+serial8250_do_startup,1,__inb,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+mc146818_set_time,1,__inb,True,,WK pending

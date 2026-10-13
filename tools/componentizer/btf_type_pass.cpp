@@ -34,6 +34,8 @@
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
+#include "llvm/Analysis/ConstantFolding.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -448,7 +450,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     if(!sourceIdentity(frame.key.first,reference->getSubprogram()))return refuse("source checksum/type differs from retained body");
     SmallVector<Instruction *,8> executable;
     for(auto *instruction:frame.instructions)if(!isa<DbgInfoIntrinsic>(instruction))executable.push_back(instruction);
-    if(executable.size()!=body.size())return refuse("inline frame is incomplete or has extra executable instructions");
+    if(executable.empty() || executable.size()>body.size())return refuse("inline frame is incomplete or has extra executable instructions");
     auto *block=executable.front()->getParent();
     for(auto *instruction:frame.instructions)if(instruction->getParent()!=block)return refuse("inline frame spans basic blocks");
     unsigned position=0;
@@ -459,11 +461,55 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       if(&*it==executable.back())break;
     }
     DenseMap<Value *,Value *> values;
-    for(unsigned index=0;index<body.size();++index) {
-      auto *expected=body[index],*actual=executable[index];
-      if(expected->getNumOperands()!=actual->getNumOperands())
+    // Debug constants propose a specialization; they never establish it.
+    // The complete executable graph below must still match after LLVM folds
+    // only pure constant arithmetic. Conflicting or unavailable values refuse.
+    for(auto *instruction:frame.instructions)if(auto *debug=dyn_cast<DbgValueInst>(instruction)) {
+      auto *variable=debug->getVariable();
+      if(!variable->isParameter() || variable->getScope()!=frame.key.first ||
+          variable->getArg()>reference->arg_size() ||
+          debug->getNumVariableLocationOps()!=1 || debug->getExpression()->getNumElements())continue;
+      auto *constant=dyn_cast<ConstantInt>(debug->getValue());
+      auto *argument=reference->getArg(variable->getArg()-1);
+      if(!constant || constant->getType()!=argument->getType())continue;
+      auto inserted=values.try_emplace(argument,constant);
+      if(!inserted.second && inserted.first->second!=constant)
+        return refuse("conflicting constant argument specialization");
+    }
+    unsigned actualIndex=0;
+    for(auto *expected:body) {
+      Instruction *comparison=expected->clone();
+      for(unsigned n=0;n<expected->getNumOperands();++n)
+        if(auto found=values.find(expected->getOperand(n));found!=values.end())
+          comparison->setOperand(n,found->second);
+      bool constantArithmetic=comparison->getType()->isIntegerTy() &&
+          semanticMetadata(comparison).empty() &&
+          (isa<BinaryOperator>(comparison) || isa<CastInst>(comparison) || isa<CmpInst>(comparison)) &&
+          llvm::all_of(comparison->operands(),[](Use &operand){return isa<ConstantInt>(operand.get());});
+      bool present=actualIndex<executable.size() && executable[actualIndex]->isIdenticalTo(comparison);
+      if(constantArithmetic && !present)if(auto *folded=ConstantFoldInstruction(comparison,module.getDataLayout())) {
+        comparison->deleteValue();
+        if(isa<UndefValue>(folded) || isa<PoisonValue>(folded))
+          return refuse("constant argument specialization is undefined");
+        values[expected]=folded;continue;
+      }
+      if(actualIndex==executable.size()) {
+        comparison->deleteValue();
+        // A discarded scalar result can leave only the effect in the caller.
+        // Omit a pure, non-trapping suffix only; escapes are checked below.
+        auto suffix=ArrayRef<Instruction *>(body).drop_front(llvm::find(body,expected)-body.begin());
+        if(!isVoid && effectFrame && llvm::all_of(suffix,[&](Instruction *instruction) {
+          return !instruction->mayHaveSideEffects() && !instruction->mayReadFromMemory() &&
+              semanticMetadata(instruction).empty() && isSafeToSpeculativelyExecute(instruction);
+        }))break;
+        return refuse("inline frame is incomplete or has extra executable instructions");
+      }
+      auto *actual=executable[actualIndex++];
+      if(expected->getNumOperands()!=actual->getNumOperands()) {
+        comparison->deleteValue();
         return refuse("inline instruction operand count differs from original retained body");
-      Instruction *comparison=expected->clone();bool operands=true;
+      }
+      bool operands=true;
       for(unsigned n=0;n<expected->getNumOperands();++n) {
         Value *operand=expected->getOperand(n);
         if(auto found=values.find(operand);found!=values.end())operand=found->second;
@@ -503,7 +549,8 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       comparison->deleteValue();if(!same)return refuse("inline instruction graph differs from original retained body");
       values[expected]=actual;
     }
-    auto *result=isVoid ? nullptr : cast<Instruction>(values.lookup(output));
+    if(actualIndex!=executable.size())return refuse("inline frame is incomplete or has extra executable instructions");
+    auto *result=isVoid ? nullptr : dyn_cast_or_null<Instruction>(values.lookup(output));
     SmallPtrSet<Instruction *,8> members(executable.begin(),executable.end());
     SmallVector<WeakTrackingVH,5> arguments;
     for(Argument &argument:reference->args()) {
@@ -520,7 +567,9 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       if(instruction!=result)return refuse("intermediate inline value escapes the frame");
       escaped=true;
     }
-    if(!isVoid && !escaped)return refuse("inline scalar boundary has no external result use");
+    // An unused result does not remove a volatile hardware effect. Preserve
+    // that complete effect as a native call even when its scalar is discarded.
+    if(!isVoid && !escaped && !effectFrame)return refuse("inline scalar boundary has no external result use");
     return Plan{&frame,reference,result,executable,arguments};
     };
     if(auto plan=inspect())plans.push_back(*plan);

@@ -384,3 +384,16 @@ unsupported BPF MC instruction in the fixture; omit that native profiling as in
 the existing IRQ diagnostic. LLVM 18 `DITypeRefArray` uses `size()`, not `empty()`.
 Both host build failures remain in `results/p-native-scalar-frames-20261013/`.
 The 702 restored frames are source imports; caller admission remains WK work.
+
+
+The [constant-frame follow-up/CSVs](../../experiments/p-asm-files/constant-native-frames-20261013.md)
+finds optimized callers missing constant arithmetic or an unused scalar tail,
+while their volatile assembly effects remain. Debug constants only propose
+specialization: the executable graph must match after LLVM folds pure integer
+operations, and undefined folds refuse. Preserve an identical unfolded graph
+before attempting folding. Discard only a non-trapping pure suffix with no
+escaping intermediate; false constants, changed operands, missing bindings,
+trapping suffixes and escaped values refuse in host controls. The initial
+shared-family discarded-read refusal and old unused-result expectation remain
+under `results/p-native-constant-frames-20261013/`. The 94 additional imports
+are not new original admissions; WK measures those separately.

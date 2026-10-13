@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Constant native-frame arguments/CSVs](constant-native-frames-20261013.md):
+the same 344-caller cohort gains 94 imports across 58 callers, with no prior
+native-call-count loss. Restored frames total 796; 254 refusals remain.
+4,096 separate-native observations match after constant fault writes and a
+discarded fault read. No new KOperation/image; original admission remains WK.
+
 [Scalar native-frame arguments/CSVs](scalar-native-frames-20261013.md): one
 cohort covers 344 callers; 702 complete effect frames restored across 262.
 Computational lowering remains. 4,096 separate-native MSR observations match,

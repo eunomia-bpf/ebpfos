@@ -303,6 +303,12 @@ unsigned long native_frame(void) { return 0; }
         (work / 'inline-negative.ll').write_text(ir)
         refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-negative.ll',
                       '-o', work / 'inline-refused.bc', env=env)
+        if name == 'missing_result_use':
+            assert '"native_inline_frames":1' in refused.stdout and '"native_inline_refusals":0' in refused.stdout
+            restored = run('llvm-dis', work / 'inline-refused.bc', '-o', '-').stdout
+            assert ' asm ' not in restored and 'call i64 @native_frame()' in restored
+            print('native_inline_unused_result_preserves_complete_effect PASS')
+            continue
         assert 'refused frame' in refused.stderr, (name, refused.stderr)
         refusals = 2 if name == 'split_frame' else 1
         assert f'"native_inline_refusals":{refusals}' in refused.stdout, (name, refused.stdout)
@@ -535,6 +541,87 @@ unsigned long native_multiblock_frame(void) { return 0; }
     print('native_inline_computational_scalar_frame_keeps_existing_lowering PASS')
 
 
+
+def constant_inline_frame_controls(work, plugin):
+    source = work / 'constant-inline.c'
+    source.write_text(r"""
+static __attribute__((always_inline)) inline void native_constant_frame(unsigned index, unsigned long value) {
+    asm volatile("" : : "r"(index), "r"((unsigned)value), "r"((unsigned)(value >> 32)) : "memory");
+}
+static __attribute__((always_inline)) inline unsigned long native_discarded_frame(unsigned input) {
+    unsigned long value;
+    asm volatile("" : "=r"(value) : "r"(input) : "memory");
+    return value ^ input;
+}
+#ifdef RETAIN_ORIGINAL
+static __typeof__(&native_constant_frame) const __attribute__((used)) retained_constant = &native_constant_frame;
+static __typeof__(&native_discarded_frame) const __attribute__((used)) retained_discarded = &native_discarded_frame;
+#endif
+void constant_caller(unsigned index) { native_constant_frame(index, 0x1234567887654321UL); }
+void zero_caller(void) { native_constant_frame(7, 0); }
+void dynamic_caller(unsigned index, unsigned long value) { native_constant_frame(index, value); }
+void discarded_caller(unsigned input) { (void)native_discarded_frame(input); }
+""")
+    image = work / 'constant-image.c'
+    image.write_text('void native_constant_frame(unsigned index, unsigned long value) {}\n'
+                     'unsigned long native_discarded_frame(unsigned input) { return input; }\n')
+    selection = work / 'constant-inline.def'
+    selection.write_text('NATIVE_INLINE_FUNCTION(native_constant_frame, native_constant_frame, 0)\n'
+                         'NATIVE_INLINE_FUNCTION(native_discarded_frame, native_discarded_frame, 0)\n')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'constant-inline.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'constant-template.bc')
+    run('clang', '-O1', '-g', '-target', 'bpf', '-c', image, '-o', work / 'constant-image.o')
+    env = {**os.environ, 'EBPFOS_NATIVE_SET': str(selection),
+           'EBPFOS_TYPE_BTF': str(work / 'constant-image.o'),
+           'EBPFOS_NATIVE_INLINE_IR': str(work / 'constant-template.bc')}
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'constant-inline.bc',
+                 '-o', work / 'constant-import.bc', env=env)
+    assert '"native_inline_frames":4' in result.stdout and '"native_inline_refusals":0' in result.stdout, result
+    after = run('llvm-dis', work / 'constant-import.bc', '-o', '-').stdout
+    assert ' asm ' not in after and after.count('call void @native_constant_frame(') == 3
+    assert re.search(r'call void @native_constant_frame\(i32 noundef %0, i64 noundef 1311768467139281697\)', after), after
+    assert re.search(r'call void @native_constant_frame\(i32 noundef 7, i64 noundef 0\)', after), after
+    assert 'call i64 @native_discarded_frame(' in after
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'constant-import.bc', '-o', work / 'constant-import.o')
+    print('native_inline_constant_specialization_and_discarded_effect PASS')
+    retained = run('llvm-dis', work / 'constant-template.bc', '-o', '-').stdout
+    unsafe = retained.replace(' = xor i64 ', ' = udiv i64 ')
+    assert unsafe != retained
+    (work / 'constant-unsafe-template.ll').write_text(unsafe)
+    refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'constant-inline.bc',
+                  '-o', work / 'constant-unsafe.bc',
+                  env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'constant-unsafe-template.ll')})
+    assert '"native_inline_frames":3' in refused.stdout and '"native_inline_refusals":1' in refused.stdout, refused
+    print('native_inline_discarded_result_must_have_nontrapping_suffix PASS')
+    before = run('llvm-dis', work / 'constant-inline.bc', '-o', '-').stdout
+    dynamic = re.search(r'^define [^\n]*@dynamic_caller\([^\n]*\).*?^}', before, re.M | re.S)[0]
+    unoptimized = before.replace(dynamic, dynamic.replace('i64 %1', 'i64 1311768467139281697'))
+    assert unoptimized != before
+    (work / 'constant-unfolded.ll').write_text(unoptimized)
+    preserved = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'constant-unfolded.ll',
+                    '-o', work / 'constant-unfolded.bc', env=env)
+    assert '"native_inline_frames":4' in preserved.stdout and '"native_inline_refusals":0' in preserved.stdout, preserved
+    print('native_inline_unfolded_constant_graph_remains_supported PASS')
+    negatives = {
+        'false_debug_constant': before.replace('metadata i64 1311768467139281697,', 'metadata i64 1311768467139281698,'),
+        'changed_assembly_operand': before.replace('i32 -2023406815, i32 305419896)', 'i32 -2023406814, i32 305419896)'),
+        'missing_debug_constant': re.sub(r'^.*@llvm.dbg.value\(metadata i64 1311768467139281697,.*\n', '', before, flags=re.M),
+    }
+    discarded = re.search(r'^define [^\n]*@discarded_caller\([^\n]*\).*?^}', before, re.M | re.S)[0]
+    assembly = next(line for line in discarded.splitlines() if ' asm ' in line)
+    output = assembly.strip().split(' = ')[0]
+    negatives['discarded_intermediate_escape'] = before.replace(assembly, assembly + '\n  call void @escape(i64 ' + output + ')') + '\ndeclare void @escape(i64)\n'
+    for name, ir in negatives.items():
+        assert ir != before, name
+        (work / 'constant-negative.ll').write_text(ir)
+        refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'constant-negative.ll',
+                      '-o', work / 'constant-negative.bc', env=env)
+        assert '"native_inline_frames":3' in refused.stdout and '"native_inline_refusals":1' in refused.stdout, (name, refused)
+        surviving = run('llvm-dis', work / 'constant-negative.bc', '-o', '-').stdout
+        assert ' asm sideeffect ' in surviving
+        print('native_inline_constant_' + name + '_refusal PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -546,6 +633,7 @@ def main():
         inline_frame_controls(work, plugin)
         void_inline_frame_controls(work, plugin)
         unsupported_inline_frame_controls(work, plugin)
+        constant_inline_frame_controls(work, plugin)
         if args.static_plugin:
             static_call_controls(work, plugin, args.static_plugin)
         (work / 'native.c').write_text(NATIVE)

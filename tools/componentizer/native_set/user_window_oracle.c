@@ -61,6 +61,12 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 	case USER_WINDOW_MSR:
 	{
 		u32 index = (u32)data.request.address;
+#ifdef USER_WINDOW_MSR_FAULT_WRITES
+		__wrmsrq(0xdeadbeefU, 0);
+		__wrmsrq(0xdeadbeefU, 0x1234567887654321ULL);
+		__wrmsrq(0xdeadbeefU, ~0ULL);
+		(void)__rdmsr(0xdeadbeefU);
+#endif
 		u64 value = __rdmsr(index);
 		data.observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);
 		break;
