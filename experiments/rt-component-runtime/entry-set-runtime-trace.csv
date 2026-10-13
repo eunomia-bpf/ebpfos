@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls,lost
+rt-entry-set-runtime-20261013-03,native,pcpu_block_update,12866,8862,False
+rt-entry-set-runtime-20261013-03,compiled,pcpu_block_update,13385,8767,False
+rt-entry-set-runtime-regression-20261013-01,native,pcpu_block_update,8002,5178,False
+rt-entry-set-runtime-regression-20261013-01,compiled,pcpu_block_update,9528,6350,False

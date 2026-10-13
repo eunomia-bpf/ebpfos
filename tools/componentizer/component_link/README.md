@@ -20,14 +20,20 @@ includes the missing-argument-description rejection and its repair.
 `runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
 symbol, canonical callable prototype and interface type-version dictionary
 as three SHA256 fingerprints for `runtime/compiled/link.c`. Its CLI is
-`runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME]`; words use little
+`runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME] [--storage-type TYPE]...`; words use little
 endian order. This is publication-time compatibility data, not verifier
 evidence or a signature. The complete loader still needs code references,
 callee argument/context contracts and every accessed layout outside the
 callable interface. The [compiled policy measurement](../../../experiments/rt-component-runtime/link-analysis.md)
 keeps those obligations separate from the admitted metadata scan.
 The optional BTF name pairs a logical symbol with its actual compiler-emitted
-function record. `loaded_exports.cpp` inspects resident program function
+function record. Explicit exported storage types can also enter the
+layout dictionary, so reusing a global map requires its actual BTF layout
+version even when that type is absent from the callable prototype. Equivalent
+named declarations from several linked C units yield one version; missing or
+conflicting layouts refuse. These names do not discover complete owners,
+aliases or users. [Loaded runtime handover/CSVs](../../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+exercise the actual shared metadata and allocator storage contracts. `loaded_exports.cpp` inspects resident program function
 records and BTF for bootstrap/diagnostics, distinguishing callable global
 subprograms from context roots and private helpers. [KVM loading evidence](../../../experiments/rt-component-runtime/loaded-analysis.md)
 does not establish independently loaded cross-object calls or code retirement.

@@ -6,7 +6,8 @@ from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retai
 from run_pcpu import guest_launch
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--effects',action='store_true');p.add_argument('--unsafe-remove',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--arrivals',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--effects',action='store_true');p.add_argument('--unsafe-remove',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--runtime-handover',action='store_true');a=p.parse_args()
+ if a.runtime_handover:a.arrivals=True
  if a.arrivals:a.layout=True
  if a.layout:
   if a.unsafe_remove:p.error('--layout requires protected journal removal')
@@ -16,7 +17,7 @@ def main():
  units=('entry_set','program','load','execution','drain','link')+(('entry_set_effects','effects','execution_effects') if a.effects else ())+(('entry_set_migration','migration') if a.layout else ())+(('arrival',) if a.arrivals else ())
  try:
   inputs=[Path(__file__),HERE/'run_minmax.py',HERE/'run_pcpu.py',*[HERE/n for n in ('entry_set_fixture.h','entry_set_fixture.c','entry_set_control.cpp','entry_set_source.c','vm_reference_entry.c','reference_call.h')],
-   *[ROOT/'runtime/compiled'/(n+'.'+s) for n in units for s in ('c','h') if n!='execution_effects'],*[ROOT/'runtime/compiled'/n for n in ('execution_writer.h','program_effects.h')],*([ROOT/'runtime/compiled/arrival_writer.h'] if a.arrivals else []),*([ROOT/'runtime/compiled/execution_effects.c'] if a.effects else []),*([HERE/n for n in ('pcpu_reference_entry.c','pcpu_types.h','pcpu_native.c','layout_schema.c')] if a.layout else []),*([ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')] if a.layout else []),*[link/n for n in ('compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']
+   *[ROOT/'runtime/compiled'/(n+'.'+s) for n in units for s in ('c','h') if n!='execution_effects'],*[ROOT/'runtime/compiled'/n for n in ('execution_writer.h','program_effects.h')],*([ROOT/'runtime/compiled/arrival_writer.h'] if a.arrivals else []),*([HERE/n for n in ('entry_set_runtime.h','entry_set_runtime.c','entry_set_runtime_control.h')] if a.runtime_handover else []),*([link/'runtime_contract.cpp'] if a.runtime_handover else []),*([ROOT/'runtime/compiled/execution_effects.c'] if a.effects else []),*([HERE/n for n in ('pcpu_reference_entry.c','pcpu_types.h','pcpu_native.c','layout_schema.c')] if a.layout else []),*([ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')] if a.layout else []),*[link/n for n in ('compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']
   for path in inputs:packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(ROOT/'results/rt-packed-reorder-20261012-03',work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils'],text=True))
@@ -33,6 +34,7 @@ def main():
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,*(['-DRT_REFERENCE_LAYOUT'] if a.layout else ['-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE'])]
   if a.effects:common.append('-DRT_SET_EFFECTS')
   if a.arrivals:common.append('-DRT_REFERENCE_ARRIVALS')
+  if a.runtime_handover:common.append('-DRT_REFERENCE_HANDOVER')
   build=ROOT/'.build/u-cpu-image-172/fixture-free-image';headers=build.parent/'source'
   kernel=['-D__KERNEL__','-DMODULE','-DKBUILD_MODNAME="rt_entry_set"','-include',headers/'include/linux/kconfig.h','-include',headers/'include/linux/compiler_types.h']
   for path in (headers/'arch/x86/include',build/'arch/x86/include/generated',headers/'include',build/'include',headers/'arch/x86/include/uapi',build/'arch/x86/include/generated/uapi',headers/'include/uapi',build/'include/generated/uapi'):kernel+=['-I',path]
@@ -63,19 +65,36 @@ def main():
   if a.layout:sources.append(('generated',work/'generated.c'))
   for name,path in sources:
    command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))
-   target=work/(name+'-native.o');command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_entry_set_data=native_set_data','-Drt_entry_set_manager=native_set_manager','-Drt_reference_owned=native_reference_owned','-Drt_reference_owned_v2=native_reference_owned_v2','-c',path,'-o',target],name+'-native');native.append(target)
+   target=work/(name+'-native.o');command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_entry_set_data=native_set_data','-Drt_entry_set_manager=native_set_manager','-Drt_reference_owned=native_reference_owned','-Drt_reference_owned_v2=native_reference_owned_v2',*(['-Drt_runtime_hold=native_runtime_hold'] if a.runtime_handover else []),'-c',path,'-o',target],name+'-native');native.append(target)
   if a.layout:
    command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native.append(work/'oracle.o')
-  current=work/'manager.bc';command(out,['llvm-link-18',*bitcode,'-o',current],'assemble-manager');emit('manager',lower('manager',current))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_LAYOUT'] if a.layout else ['-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE']),*(['-DRT_SET_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_SET_UNSAFE_REMOVE'] if a.unsafe_remove else []),'-I',HERE,*includes,HERE/'entry_set_control.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  current=work/'manager.bc';command(out,['llvm-link-18',*bitcode,'-o',current],'assemble-manager');emit('manager1' if a.runtime_handover else 'manager',lower('manager',current))
+  if a.runtime_handover:
+   command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DRT_RUNTIME_VARIANT=2','-emit-llvm','-c',HERE/'entry_set_fixture.c','-o',work/'fixture2.bc'],'fixture2-source')
+   command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DRT_RUNTIME_VARIANT=2','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_entry_set_data=native_set_data','-Drt_entry_set_manager=native_set_manager_2','-Drt_reference_owned=native_reference_owned','-Drt_reference_owned_v2=native_reference_owned_v2','-Drt_runtime_hold=native_runtime_hold','-Drt_entry_set_license=native_set_license_2','-c',HERE/'entry_set_fixture.c','-o',work/'fixture2-native.o'],'fixture2-native');native.append(work/'fixture2-native.o')
+   command(out,['llvm-link-18',*[b for b in bitcode if b.name!='fixture.bc'],work/'fixture2.bc','-o',work/'manager2.bc'],'assemble-manager2');emit('manager2',lower('manager2',work/'manager2.bc'))
+   owner_bc=[]
+   for name in ('load','program','execution','drain','link'):
+    owner_bc.append(work/(name+'.bc'))
+   command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-emit-llvm','-c',HERE/'entry_set_runtime.c','-o',work/'runtime-owner-fixture.bc'],'runtime-owner-source');owner_bc.append(work/'runtime-owner-fixture.bc')
+   command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_runtime_owner=native_runtime_owner','-Drt_runtime_manager=native_runtime_manager','-c',HERE/'entry_set_runtime.c','-o',work/'runtime-owner-native.o'],'runtime-owner-native');native.append(work/'runtime-owner-native.o')
+   command(out,['llvm-link-18',*owner_bc,'-o',work/'runtime-owner.bc'],'assemble-runtime-owner');emit('runtime-owner',lower('runtime-owner',work/'runtime-owner.bc'))
+   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,link/'runtime_contract.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'runtime-contract'],'build-runtime-contract')
+   for v in (1,2):
+    command(out,[work/'runtime-contract',work/f'manager{v}.o','rt_entry_set_manager',work/f'runtime-contract{v}.bin',work/f'runtime-contract{v}.json',*sum((['--storage-type',n] for n in ('rt_entry_set_data','pcpu_block_md','pcpu_block_md_v2','rt_runtime_hold')),[])],f'runtime-contract{v}')
+    for extension in ('bin','json'):packed(out/f'runtime-contract{v}.{extension}.gz',(work/f'runtime-contract{v}.{extension}').read_bytes())
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_LAYOUT'] if a.layout else ['-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE']),*(['-DRT_SET_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_HANDOVER'] if a.runtime_handover else []),*(['-DRT_SET_UNSAFE_REMOVE'] if a.unsafe_remove else []),'-I',HERE,*includes,HERE/'entry_set_control.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
-  image=build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],effects=a.effects,unsafe_remove=a.unsafe_remove,layout=a.layout,arrivals=a.arrivals,scope=('Original allocator source, two entries per separately loaded 32/40-byte component object; compiled complete-entry migration with actual journal and data, cancellation/rollback/checked inverse; real held old syscalls; private object without aliases; separate unmodified native oracle; live BusyBox replacement zero.' if a.layout else 'One original accounting export, two entries per separately loaded component object; compiled complete-entry load/rollback/publication/retirement; real held old syscall; full private mm state; separate native oracle; live BusyBox replacement zero.')+(' Actual member-target entry journals; publication rollback and inverse-before-descriptor-close.' if a.effects else '')+(' Conserved accepted scalar inputs across complete-set loading, generated migration, cancellation, rollback and descriptor retirement.' if a.arrivals else '')),indent=2).encode())
+  image=build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],effects=a.effects,unsafe_remove=a.unsafe_remove,layout=a.layout,arrivals=a.arrivals,runtime_handover=a.runtime_handover,scope=('Original allocator source, two entries per separately loaded 32/40-byte component object; compiled complete-entry migration with actual journal and data, cancellation/rollback/checked inverse; real held old syscalls; private object without aliases; separate unmodified native oracle; live BusyBox replacement zero.' if a.layout else 'One original accounting export, two entries per separately loaded component object; compiled complete-entry load/rollback/publication/retirement; real held old syscall; full private mm state; separate native oracle; live BusyBox replacement zero.')+(' Actual member-target entry journals; publication rollback and inverse-before-descriptor-close.' if a.effects else '')+(' Conserved accepted scalar inputs across complete-set loading, generated migration, cancellation, rollback and descriptor retirement.' if a.arrivals else '')),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload','component1.o':work/'component1.o','component2.o':work/'component2.o'}
    if a.layout:files.update({f'contract{v}.bin':work/f'contract{v}.bin' for v in (1,2)})
    else:files['contract.bin']=work/'contract.bin'
-   if mode=='compiled':files['manager.o']=work/'manager.o'
+   if a.runtime_handover:
+    files.update({f'manager{v}.o':work/f'manager{v}.o' for v in (1,2)});files.update({f'runtime-contract{v}.bin':work/f'runtime-contract{v}.bin' for v in (1,2)})
+    if mode=='compiled':files['runtime-owner.o']=work/'runtime-owner.o'
+   elif mode=='compiled':files['manager.o']=work/'manager.o'
    launch=guest_launch(mode)
    if not a.layout:launch=launch.replace('pcpu_block_update','vm_stat_account').replace('pcpu_alloc_noprof','do_mmap')
    if a.unsafe_remove:launch=launch.replace('if [ "$control_rc" -ne 0 ]; then kill "$producer"; fi','if [ "$control_rc" -ne 0 ] && [ "$control_rc" -ne 12 ]; then kill "$producer"; fi')
@@ -84,7 +103,7 @@ def main():
     expected=b'12' if a.unsafe_remove and name=='control' else b'0'
     if gzip.decompress((out/mode/(name+'.rc.gz')).read_bytes()).strip()!=expected:raise RuntimeError(mode+' '+name+' failed')
    print(mode+' KVM complete',flush=True)
-  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ())+(('migrations.csv','migration-verdict.csv') if a.layout else ())+(('arrivals.csv','arrival-verdict.csv','operations.csv') if a.arrivals else ()):
+  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ())+(('migrations.csv','migration-verdict.csv') if a.layout else ())+(('arrivals.csv','arrival-verdict.csv','operations.csv') if a.arrivals else ())+(('runtime.csv','runtime-verdict.csv') if a.runtime_handover else ()):
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   verdict=next(csv.DictReader(io.StringIO(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode())))
   if verdict['failures']!=('2' if a.unsafe_remove else '0'):raise RuntimeError('failed verdict')

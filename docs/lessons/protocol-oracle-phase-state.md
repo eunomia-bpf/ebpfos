@@ -48,3 +48,22 @@ unchanged ownership retains the safety property instead of requiring a later
 record-specific errno before an earlier gate. Raw repaired/regression runs are
 `results/rt-entry-set-arrivals-20261013-02/` and
 `results/rt-entry-set-arrivals-regression-20261013-01/`.
+
+## Invalid transition does not advance a runtime writer, 2026-10-13
+
+The [loaded-runtime handover](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+first tries saved-return→empty with a stale token to invalidate a completed
+scan. That transition is unsupported: saved source work must resume before it
+can finish. The runtime returns `EINVAL` before claiming the inventory writer,
+so the zero scan remains fresh and publication correctly succeeds. Eight such
+assertions and their two dependent expectations produce 24 native diagnostic
+failures despite nine runtime loads/closes and 152 completed source inputs.
+Cleanup then terminates the producer; no compiled guest ran. Raw:
+`results/rt-entry-set-runtime-20261013-02/`.
+
+The corrected control uses the legal saved-return→executing transition with
+the stale token. It returns `ESTALE` under the writer, preserving the slot and
+advancing the generation, after which the expired-zero publication refuses.
+A fresh scan permits publication. This repairs a diagnostic precondition, not
+a runtime/verifier rule; an error returned before writer acquisition cannot
+be used as evidence that inventory changed.

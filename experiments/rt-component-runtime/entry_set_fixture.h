@@ -41,13 +41,16 @@ struct rt_entry_set_data {
  struct bpf_insn instructions[RT_SET_INSTRUCTIONS];
  struct bpf_func_info functions[32];
  long long result;
+#ifdef RT_REFERENCE_HANDOVER
+ unsigned runtime_before,runtime_after,runtime_continuation;
+#endif
 };
 enum rt_entry_set_operation { RT_SET_BEGIN,RT_SET_LOAD,RT_SET_FINISH,RT_SET_SELECT,
  RT_SET_PUBLISH,RT_SET_SAVE,RT_SET_CLOSE,RT_SET_CLEAR,RT_SET_GATE,RT_SET_REOPEN,
  RT_SET_SCAN,RT_SET_RETIRE,RT_SET_ENTER,RT_SET_CHANGE,
  RT_SET_LEDGER_PREPARE,RT_SET_LEDGER_DAMAGE,RT_SET_REGISTRY_DAMAGE,RT_SET_LEDGER_REPEAT,RT_SET_RETIRE_RAW,
  RT_SET_MIG_BEGIN,RT_SET_MIG_COPY,RT_SET_MIG_PUBLISH,RT_SET_MIG_ABORT,RT_SET_MIG_PREFIX,
- RT_SET_ARRIVAL_ACCEPT,RT_SET_ARRIVAL_BEGIN,RT_SET_ARRIVAL_COMPLETE };
+ RT_SET_ARRIVAL_ACCEPT,RT_SET_ARRIVAL_BEGIN,RT_SET_ARRIVAL_COMPLETE,RT_SET_RUNTIME_HOLD };
 struct rt_entry_set_request { unsigned int operation,index,active,from,to;ebpfos_u64 expected; };
 extern struct rt_entry_set_data rt_entry_set_data;
 int rt_entry_set_manager(const struct rt_entry_set_request *);

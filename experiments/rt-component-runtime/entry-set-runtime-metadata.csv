@@ -1,0 +1,6 @@
+object,run,source_run,byte_identical,scope
+v1.o,rt-entry-set-runtime-20261013-03,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider
+v2.o,rt-entry-set-runtime-20261013-03,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider
+component1.o,rt-entry-set-runtime-20261013-03,rt-entry-set-arrivals-20261013-02,True,complete two-entry source object unchanged
+component2.o,rt-entry-set-runtime-20261013-03,rt-entry-set-arrivals-20261013-02,True,complete two-entry source object unchanged
+independent handover,rt-entry-set-runtime-20261013-03,,,separate admitted closure has no replaced-runtime call or data import; replaced runtime has no call/data dependency on handover

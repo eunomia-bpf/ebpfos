@@ -19,12 +19,18 @@ static void digest(const std::string &text, ebpfos_u64 words[4])
 
 int main(int argc, char **argv)
 {
- if (argc != 5 && (argc != 7 || std::string(argv[5]) != "--btf-name")) {
-  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME]\n";
+ if (argc < 5 || (argc-5)%2) {
+  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME] [--storage-type TYPE]...\n";
   return 2;
  }
  e2::BtfModel model(argv[1]);
- const char *btfName = argc == 7 ? argv[6] : argv[2];
+ const char *btfName = argv[2];
+ std::vector<std::string> storageTypes;
+ for(int i=5;i<argc;i+=2){
+  if(std::string(argv[i])=="--btf-name")btfName=argv[i+1];
+  else if(std::string(argv[i])=="--storage-type")storageTypes.emplace_back(argv[i+1]);
+  else {llvm::errs()<<"unknown contract option: "<<argv[i]<<'\n';return 2;}
+ }
  auto found = model.functions.find(btfName);
  if (found == model.functions.end() || found->second.empty()) {
   llvm::errs() << "missing BTF function: " << btfName << '\n'; return 1;
@@ -40,7 +46,19 @@ int main(int argc, char **argv)
    if (!type.second.getAsString() || type.second.getAsString()->empty()) {
     llvm::errs() << "ambiguous interface layout: " << type.first << '\n'; return 1;
    }
-  std::string currentLayouts = e2::canonical(llvm::json::Object(*types));
+  llvm::json::Object versions(*types);
+  // Caller-supplied exported storage types are part of this entry's interface.
+  // Selection cannot discover complete alias/user membership from these names.
+  for(const auto &name:storageTypes){
+   std::set<std::string> hashes;
+   auto found=model.layouts.find(name);
+   if(found!=model.layouts.end())for(const auto &layout:found->second)hashes.insert(layout.version);
+   if(hashes.size()!=1){llvm::errs()<<"missing or ambiguous storage layout: "<<name<<'\n';return 1;}
+   const auto &version=*hashes.begin();auto previous=versions.getString(name);
+   if(previous && *previous!=version){llvm::errs()<<"incompatible storage type: "<<name<<'\n';return 1;}
+   versions[name]=version;
+  }
+  std::string currentLayouts = e2::canonical(std::move(versions));
   if (!prototype.empty() && (prototype != *current || layouts != currentLayouts)) {
    llvm::errs() << "ambiguous BTF contract\n"; return 1;
   }

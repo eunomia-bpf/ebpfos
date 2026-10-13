@@ -1,0 +1,5 @@
+run,mode,guest_executed,reason,compiled_executed,failures
+rt-entry-set-runtime-20261013-01,host,False,strict oneLayout lookup rejects equivalent repeated C declarations,,
+rt-entry-set-runtime-20261013-02,native,True,"unsupported saved-to-empty transition refuses EINVAL before writer, leaving zero fresh",False,24
+rt-entry-set-runtime-20261013-03,native+compiled,True,valid stale resume invalidates zero before publication; all held/saved work finishes in old runtime,True,0
+rt-entry-set-runtime-20261013-03/storage-contract-tests,host,False,diagnostic global license collides with license section; renamed symbol,,1

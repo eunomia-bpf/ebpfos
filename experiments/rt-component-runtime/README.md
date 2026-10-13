@@ -676,3 +676,26 @@ python3 experiments/rt-component-runtime/extract_entry_set_arrivals.py \
   --run results/NEW-RUN --failed results/rt-entry-set-arrivals-20261013-01 \
   --regression results/NEW-REGRESSION
 ```
+
+[Independently loaded runtime replacement/CSVs](entry-set-runtime-analysis.md)
+replace and close the complete loaded allocator manager graph through a separate
+compiled handover. Four actual held runtime calls and four saved migration
+continuations retain their original code until completion. Nine runtime
+loads/closes and eight replacements match separate native/eBPF KVM, alongside
+152 accepted/completed inputs, 304 original Linux calls and 34 full runtime
+control states. Source objects are byte-identical; all 11 preceding arrival
+streams match their pushed run. Actual BTF publication now includes explicitly
+supplied owned storage types. Host equal-size reordered storage changes that
+contract despite an unchanged prototype, and missing storage refuses. Equivalent
+linked declarations no longer falsely abort preparation. Unsupported-transition
+and license-symbol diagnostic failures are retained. Runtime layouts and the
+independent handover remain fixed, with general discovery and live binding open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-RUN
+python3 experiments/rt-component-runtime/test_runtime_storage_contract.py --run results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --arrivals --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_runtime.py \
+  --run results/NEW-RUN --host-failure results/rt-entry-set-runtime-20261013-01 \
+  --native-failure results/rt-entry-set-runtime-20261013-02 --regression results/NEW-REGRESSION
+```

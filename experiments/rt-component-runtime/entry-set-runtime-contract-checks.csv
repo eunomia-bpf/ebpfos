@@ -1,0 +1,4 @@
+case,prototype_equal,old_without_storage_equal,with_storage_layouts_equal,verdict,rc
+same_size_reordered_global,True,True,False,"different type version, no guest/execution",
+missing_storage_type,,,,refused,1
+real_manager_duplicate_equivalent_declarations,,,,one version per supplied storage type,

@@ -38,3 +38,22 @@ obligations. Its [source-contract report and CSV](../../experiments/sc-static-ca
 retain all four host query sites with no product rule, stock gain or execution.
 [Canonical global ambiguity](canonical-global-btf-ambiguity.md) concerns a
 different independently checked boundary.
+
+## Equivalent storage declarations in linked runtime units, 2026-10-13
+
+The [independently loaded runtime handover](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+adds explicitly supplied exported storage to the entry's BTF type-version
+contract. Its first host attempt calls the model's strict `oneLayout` for
+`pcpu_block_md`, but the real linked manager has equivalent definitions from
+its fixture and generated migration C. The command aborts before any guest;
+raw `results/rt-entry-set-runtime-20261013-01/` retains the failure.
+
+The existing function-interface collector already merges identical layout
+versions. The new storage collector now uses that same distinction: one
+unique canonical version succeeds, missing or conflicting versions refuse.
+No type authority, alias discovery or verifier fact comes from the supplied
+names. A host same-size reordered global retains its callable prototype while
+changing the storage version; a missing name refuses. Actual runtime metadata,
+allocator layouts and diagnostic hold storage enter the real replacement
+contract. This fixes record multiplicity and closes an observed preparation
+failure without treating incompatible definitions as equivalent.

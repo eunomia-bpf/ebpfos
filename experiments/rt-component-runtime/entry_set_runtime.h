@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_ENTRY_SET_RUNTIME_H
+#define RT_ENTRY_SET_RUNTIME_H
+#include "../../runtime/compiled/program.h"
+#define RT_RUNTIME_INSTRUCTIONS 8192
+struct rt_runtime_owner {
+ struct ebpfos_program_owner owner;
+ struct ebpfos_program_reference references[2];
+ struct ebpfos_execution_inventory inventory;
+ struct ebpfos_entry_binding binding;
+ struct ebpfos_execution_slot slots[2];
+ struct ebpfos_drain_scan scan;
+ struct ebpfos_link_scan selection;
+ struct ebpfos_link_contract required,contracts[2];
+ struct ebpfos_program_description description;
+ struct bpf_insn instructions[RT_RUNTIME_INSTRUCTIONS];
+ struct bpf_func_info functions[64];
+ long long result;
+};
+struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;};
+enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH,
+ RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE };
+extern struct rt_runtime_owner rt_runtime_owner;
+int rt_runtime_manager(const struct rt_runtime_request *);
+struct rt_runtime_hold {unsigned long long entered,stop,turns,timed_out;};
+extern volatile struct rt_runtime_hold rt_runtime_hold;
+#endif

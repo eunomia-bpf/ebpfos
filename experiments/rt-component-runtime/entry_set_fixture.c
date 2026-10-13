@@ -4,10 +4,41 @@
 #ifdef RT_SET_EFFECTS
 #include "../../runtime/compiled/execution_writer.h"
 #endif
+#ifdef RT_REFERENCE_HANDOVER
+#include "entry_set_runtime.h"
+#ifndef RT_RUNTIME_VARIANT
+#define RT_RUNTIME_VARIANT 1
+#endif
+#endif
+#if defined(RT_REFERENCE_HANDOVER) && defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_RUNTIME_VARIANT==2
+extern struct rt_entry_set_data rt_entry_set_data;
+extern struct pcpu_block_md rt_reference_owned;
+extern struct pcpu_block_md_v2 rt_reference_owned_v2;
+extern volatile struct rt_runtime_hold rt_runtime_hold;
+#else
 struct rt_entry_set_data rt_entry_set_data;
 #ifdef RT_REFERENCE_LAYOUT
 struct pcpu_block_md rt_reference_owned __attribute__((section(".data.layout.old")))={.first_free=128,.nr_bits=128};
 struct pcpu_block_md_v2 rt_reference_owned_v2 __attribute__((section(".data.layout.new")))={0};
+#endif
+#ifdef RT_REFERENCE_HANDOVER
+volatile struct rt_runtime_hold rt_runtime_hold __attribute__((section(".data.runtime.hold")))={0};
+#endif
+#endif
+#ifdef RT_REFERENCE_HANDOVER
+#ifdef EBPFOS_LOAD_NATIVE_ORACLE
+extern long rt_reference_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);
+#define runtime_loop rt_reference_native_loop
+#else
+static long (*runtime_loop)(unsigned,long (*)(unsigned,void *),void *,unsigned long long)=(void *)181;
+#endif
+static long runtime_released(unsigned ordinal,void *unused)
+{
+ (void)unused;__sync_val_compare_and_swap(&rt_runtime_hold.entered,0,1);
+ if(__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0))return 1;
+ for(unsigned i=0;i<128;++i)__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0);
+ rt_runtime_hold.turns=ordinal+1;return 0;
+}
 #endif
 __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct rt_entry_set_request *request)
 {
@@ -18,6 +49,9 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  struct ebpfos_entry_set_registration *registration=request->active?&data->active_registration:&data->candidate_registration;
 #endif
  struct ebpfos_entry_set_member *member=request->active?&data->active_members[request->index]:&data->members[request->index];
+#ifdef RT_REFERENCE_HANDOVER
+ data->runtime_before=RT_RUNTIME_VARIANT;
+#endif
  long long result=-EINVAL;
  switch(request->operation){
  case RT_SET_BEGIN:result=ebpfos_entry_set_begin(&data->loader,2);break;
@@ -110,9 +144,18 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  }
  case RT_SET_ARRIVAL_COMPLETE:result=ebpfos_arrival_complete(rt_set_inventory(data),&data->arrivals[request->index],request->expected);break;
 #endif
+#ifdef RT_REFERENCE_HANDOVER
+ case RT_SET_RUNTIME_HOLD:
+  runtime_loop(8388608,runtime_released,(void *)0,0);
+  if(!__sync_val_compare_and_swap(&rt_runtime_hold.stop,0,0)){rt_runtime_hold.timed_out=1;result=-110;}else result=0;break;
+#endif
  case RT_SET_ENTER:result=ebpfos_execution_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),EBPFOS_TASK_SEGMENT);break;
  case RT_SET_CHANGE:result=ebpfos_execution_change(rt_set_inventory(data),&data->slots[request->index],request->expected,request->from,request->to);break;
  }
+#ifdef RT_REFERENCE_HANDOVER
+ data->runtime_after=RT_RUNTIME_VARIANT;
+ data->runtime_continuation=data->migration.transaction.cursor.phase==EBPFOS_MIGRATION_COPYING;
+#endif
  data->result=result;return 0;
 }
 char rt_entry_set_license[] __attribute__((section("license"),used))="GPL";

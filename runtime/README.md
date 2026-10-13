@@ -370,3 +370,18 @@ Both new roots execute their queued work once, and saved tokens protect record
 reuse. The prior layout mode passes. Complete context/user/producer and alias
 discovery, source continuations and live BusyBox binding stay open; ordinary
 Linux calls and both compiled source objects remain unchanged.
+
+[Independently loaded runtime handover/CSVs](../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+now exercise actual owned descriptors for the complete allocator manager closure.
+A separately admitted C handover uses product load/program/execution/drain/link
+code without calling the runtime it replaces or reading its migration journal.
+Four actual held runtime syscalls and four saved migration continuations retain
+the old descriptor until their original calls or terminal cancellation return.
+Separate native/eBPF KVM matches nine runtime loads/closes, eight replacements,
+152 completed inputs, 304 original allocator calls and all source/control states.
+The C++ publication contract also includes supplied exported storage types;
+equivalent linked declarations share one version and incompatible layouts refuse.
+The preceding arrival mode passes with all complete streams unchanged. Runtime
+record layouts and this handover remain fixed; general task/producer/alias
+membership, source effects, physical reclamation and live BusyBox binding remain
+open. Original Linux bodies and direct source objects are unchanged.
