@@ -1470,3 +1470,26 @@ python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt
 python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-arrivals-regression-new
 python3 experiments/rt-component-runtime/extract_time_arrivals.py --run results/rt-time-arrivals-new --regression results/rt-time-arrivals-regression-new --counterexample results/rt-time-arrivals-20261013-01
 ```
+
+## Rejected replacement loads with accepted BusyBox input
+
+`run_time.py --load-failure` holds an actual old time-component call, closes
+its entries and accepts the pending BusyBox FIFO request before attempting
+a replacement load. Eight diagnostic candidates alternate an invalid opcode
+and an uninitialized register read. The existing compiled C loader receives
+the stock verifier error and retains the complete owner, old program and both
+owned layouts. Restoring the exact emitted instruction permits a valid load;
+the accepted request then survives the existing cancellation and publication
+rollback schedule and completes once in the new layout.
+
+[Analysis and CSVs](time-load-failure-analysis.md) retain separate KVM guests,
+a fresh preceding arrival regression and raw rejection logs. This exercises
+private workload requests; live Linux entry routing remains open. The default
+input is now the compressed selected IR retained in the preceding RT result,
+after WK retired its original unit. Canonical IR, BTF and images stay in place.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --load-failure --out results/rt-time-load-failure-new
+python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-load-failure-regression-new
+python3 experiments/rt-component-runtime/extract_time_load_failure.py --run results/rt-time-load-failure-new --regression results/rt-time-load-failure-regression-new --attempt results/rt-time-load-failure-arrivals-regression-20261013-01
+```

@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-load-failure-20261013-01,native,set_normalized_timespec64,3627,native kernel BusyBox activity; private component requests are separate
+rt-time-load-failure-20261013-01,compiled,set_normalized_timespec64,3957,native kernel BusyBox activity; private component requests are separate
+rt-time-load-failure-arrivals-regression-20261013-02,native,set_normalized_timespec64,3437,native kernel BusyBox activity; private component requests are separate
+rt-time-load-failure-arrivals-regression-20261013-02,compiled,set_normalized_timespec64,3687,native kernel BusyBox activity; private component requests are separate

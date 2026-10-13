@@ -184,3 +184,17 @@ options and the runner's original 128-request workload contract. Both separate
 KVM modes pass; all twenty-nine preceding allocator/runtime lifecycle streams
 remain byte-identical. Selected contracts and original providers recover this
 scoped regression without rebuilding or copying the canonical image.
+
+## Retired WK time unit, 2026-10-13
+
+The [time-component failed-load test/CSVs](../../experiments/rt-component-runtime/time-load-failure-analysis.md)
+completes its separate native/eBPF pair, then its first preceding-arrival
+regression stops before compilation because WK's `184705Z/units/6180.bc.gz`
+has disappeared. Raw `results/rt-time-load-failure-arrivals-regression-20261013-01/`
+retains the host traceback; neither guest starts. The runner now defaults to
+the preceding RT run's compressed selected `source.bc.gz`. Its decompressed
+11,404 bytes equal the captured WK input exactly; the completed regression
+retains the same source, native extracted function, executable sections and
+full histories. No new cohort or canonical copy is substituted. Raw successful
+runs are `results/rt-time-load-failure-20261013-01/` and
+`results/rt-time-load-failure-arrivals-regression-20261013-02/`.

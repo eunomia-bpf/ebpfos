@@ -1,0 +1,11 @@
+run,mode,stream,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures,accepted,deferred,completed,acknowledged,rejected_loads
+rt-time-load-failure-20261013-01,native,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,
+rt-time-load-failure-20261013-01,native,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,
+rt-time-load-failure-20261013-01,native,load-failure-verdict.csv,,,,,,,,,0,,,,,8
+rt-time-load-failure-20261013-01,compiled,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,
+rt-time-load-failure-20261013-01,compiled,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,
+rt-time-load-failure-20261013-01,compiled,load-failure-verdict.csv,,,,,,,,,0,,,,,8
+rt-time-load-failure-arrivals-regression-20261013-02,native,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,
+rt-time-load-failure-arrivals-regression-20261013-02,native,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,
+rt-time-load-failure-arrivals-regression-20261013-02,compiled,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,
+rt-time-load-failure-arrivals-regression-20261013-02,compiled,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,

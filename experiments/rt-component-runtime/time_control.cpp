@@ -97,6 +97,9 @@ int main(int argc,char **argv)
  auto before=old_value();auto after=new_value();const auto &cursor=data.migration.transaction.cursor;migrations<<trial<<','<<event<<','<<cursor.token<<','<<cursor.phase<<','<<cursor.expected<<','<<cursor.completed<<','<<cursor.retiring_version<<','<<cursor.selected_version<<','<<cursor.error<<','<<before.tv_sec<<','<<before.tv_nsec<<','<<after.reserved<<','<<after.tv_sec<<','<<after.tv_nsec<<','<<hex(&before,sizeof(before))<<','<<hex(&after,sizeof(after))<<'\n';migrations.flush();
 #endif
  };
+#ifdef RT_TIME_LOAD_FAILURE
+#include "time_load_failure_control.h"
+#endif
  auto prepare=[&](unsigned trial,unsigned next){auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
 #ifdef RT_TIME_LAYOUT
   auto *component_owned=bpf_object__find_map_by_name(objects[next],next?".data.time.new":".data.time.old");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time.hold");
@@ -105,7 +108,14 @@ int main(int argc,char **argv)
   owned_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time.hold");if(!owned_maps[next]||!hold_maps[next])std::exit(6);if(objects[current] && next!=current){if(bpf_map__reuse_fd(owned_maps[next],bpf_map__fd(owned_maps[current]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(hold_maps[current])))std::exit(6);}
 #endif
   if(bpf_object__prepare(objects[next]))std::exit(6);
-  auto *p=bpf_object__find_program_by_name(objects[next],"rt_time_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
+  auto *p=bpf_object__find_program_by_name(objects[next],"rt_time_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();
+#ifdef RT_TIME_LOAD_FAILURE
+  if(trial!=99)reject_candidate(trial,next);
+#endif
+  memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
+#ifdef RT_TIME_LOAD_FAILURE
+  if(trial!=99)rejected_record(trial,"valid_retry_loaded",0,next);
+#endif
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(6);bpf_map_info mi={};size=sizeof(mi);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&mi,&size))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<mi.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
 #ifndef RT_TIME_LAYOUT
   owned[next].locate(objects[next],owned_maps[next],".data.time","rt_time_owned",sizeof(timespec64));holds[next].locate(objects[next],hold_maps[next],".data.time.hold","rt_time_hold",sizeof(struct rt_time_hold));
@@ -159,9 +169,17 @@ int main(int argc,char **argv)
 #endif
  auto ticket=enter(route);auto call_started=std::chrono::steady_clock::now();call(request);auto call_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-call_started).count();ordinary<<iteration<<','<<trial<<','<<current+1<<','<<call_ns<<'\n';leave(ticket,route);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
   struct rt_time_hold h={};if(compiled)holds[current].write(&h,sizeof(h));else{native_time_hold.entered=0;native_time_hold.stop=0;native_time_hold.timed_out=0;}auto ticket=enter();rt_time_request request={};request.seconds=-10+(long long)trial;request.nanoseconds=trial%2?-1000000001LL:1000000001LL;request.hold=1;std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);auto hold_read=[&](){struct rt_time_hold r={};if(compiled)holds[current].read(&r,sizeof(r));else{r.entered=__sync_val_compare_and_swap(&native_time_hold.entered,0,0);r.stop=__sync_val_compare_and_swap(&native_time_hold.stop,0,0);r.timed_out=__sync_val_compare_and_swap(&native_time_hold.timed_out,0,0);}return r;};while(!hold_read().entered){if(returned || std::chrono::steady_clock::now()>deadline)std::exit(9);std::this_thread::yield();}
-  unsigned next=current^1;auto prepared_ns=prepare(trial,next);expect(invoke(RT_RUNTIME_GATE),0,"close admission");
+  unsigned next=current^1;
+#ifndef RT_TIME_LOAD_FAILURE
+  auto prepared_ns=prepare(trial,next);
+#endif
+  expect(invoke(RT_RUNTIME_GATE),0,"close admission");
 #ifdef RT_OWNER_ARRIVALS
  accept_pending(trial,pending_iteration,pending_request);
+#endif
+#ifdef RT_TIME_LOAD_FAILURE
+  auto prepared_ns=prepare(trial,next);
+  preserve_pending(trial,"load_retry_preserves_input");
 #endif
  auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held call blocks drain");
 #ifdef RT_TIME_LAYOUT
@@ -268,6 +286,10 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_OWNER_ARRIVALS
  std::ofstream("/output/arrival-verdict.csv")<<"accepted,deferred,completed,source_calls,acknowledged,failures\n"<<accepted_inputs<<','<<deferred_inputs<<','<<completed_inputs<<','<<accepted_source_calls<<','<<acknowledged_inputs<<','<<failures<<'\n';
+#endif
+#ifdef RT_TIME_LOAD_FAILURE
+ failures+=rejected_loads!=8;
+ std::ofstream("/output/load-failure-verdict.csv")<<"rejected_loads,failures\n"<<rejected_loads<<','<<failures<<'\n';
 #endif
  bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }

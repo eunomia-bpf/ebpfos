@@ -1,0 +1,2 @@
+run,stage,reason,source_calls
+rt-time-load-failure-arrivals-regression-20261013-01,host input selection; no KVM,WK selected unit retired; reuse byte-identical compressed source retained by preceding RT run,0
