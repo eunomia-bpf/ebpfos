@@ -29,34 +29,6 @@ all six requested objects/tables are unchanged. Bitmap intersection admits
 with the earlier rule, with no new-rule delta. One isolated original gain;
 annotations+0/total1, containing WK/BusyBox measurement pending.
 
-Previous compiler step: [constant-bound callers/CSV](finite-loop-calls-20261013.md).
-Actual integer constants expose finite source loops through ordinary inlining;
-small proved loops unroll, with wrapping shift guards preserved exactly.
-Twenty canonical call sites are source opportunities, not measured gains.
-2048 complete entries /12288 bitmap results match separate native Linux;
-4096 host call/effect and7086 wrap comparisons pass. One grouped six-function
-check retains _find_last_bit at505 and five rejections, all artifacts unchanged.
-Original gains0, annotations+0/total1; containing WK/BusyBox results pending.
-
-Previous compiler step: [independent scalar steps/CSV](scalar-loop-steps-20261013.md).
-The six-function group newly admits original _find_last_bit at505 processed
-with its real globals; five other loops remain rejected. Scalar-only saved
-state checks independently with original arguments kept separate; pointer
-and address-bearing state stays in caller context. Both prior delay callers
-remain admitted.1219 scalar records and148 complete calls match separate
-native Linux; host/refusal/shared-call controls pass. Annotations+0/total1,
-containing WK acceptance and BusyBox closure gain pending. Completed frozen
-WK025513Z has3202 own/2876 closed, BusyBox53/1012;88 losses assigned to V,
-no isolated U attribution. Source bounds and publication facts remain open.
-
-Previous compiler step: [long source bounds/CSV](nested-loop-callbacks-20261013.md).
-Nested synchronous stock callbacks cover proved64-bit counts, with148
-separate-native matches including8,388,608-step group boundaries. Allocator
-jump rejection becomes a nullable md_blocks access; last-bit transformed load
-has no completed verdict. Original gains0, annotations+0/total1, containing
-WK acceptance pending. Next-layer group measurement and publication facts
-remain open; wrapping bitmap/retry loops acquire no inferred cap.
-
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Original template addresses](cpu-template-addresses-20261011.md) | **0 gains**: `_cea_offset` now uses native section storage; both remote regressions still reject unbounded scalar CPU deltas. | **1,024/1,024** separate-native records on the unchanged valid GS path; 17 host binding controls pass. Rejected remote consumers never executed. Annotations +0. |
