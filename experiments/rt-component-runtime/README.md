@@ -760,3 +760,29 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --runtime-regression results/NEW-GLOBAL-REGRESSION --prefix percpu-runtime \
   --attempts results/rt-percpu-runtime-20261013-01 results/rt-percpu-runtime-20261013-02
 ```
+
+[Two producers across rollback and replacement/CSVs](racing-arrivals-analysis.md)
+exercise concurrent acceptance when migration releases its writer. Both KVM
+guests finish 168 inputs/336 original Linux calls, with distinct per-caller
+replies and complete input preservation through cancellation, journal rollback,
+layout publication and old descriptor closure. The shared-reply diagnostic
+reproduces a stale claim while retaining the waiting input. Original source
+objects are byte-identical; the composite runtime regression retains all 18
+complete streams. Live BusyBox entry binding remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-arrivals --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-response --out results/NEW-COUNTEREXAMPLE
+python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --runtime-handover --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --regression results/NEW-REGRESSION \
+  --baseline results/rt-percpu-runtime-20261013-03 \
+  --response-counterexample results/NEW-COUNTEREXAMPLE --prefix racing-arrivals
+```
+
+The published extract also supplies `--response-first
+results/rt-racing-response-20261013-01` and `--interrupted
+results/rt-racing-arrivals-20261013-01` to retain the earlier diagnostic and
+incomplete transfer. Producer tickets can be assigned in either order; the
+extract compares their identity and complete preservation within each guest
+and retains both full unprojected histories.

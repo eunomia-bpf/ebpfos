@@ -51,7 +51,7 @@ static long runtime_released(unsigned ordinal,void *unused)
  rt_runtime_hold.turns=ordinal+1;return 0;
 }
 #endif
-__attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct rt_entry_set_request *request)
+__attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST_QUALIFIER struct rt_entry_set_request *request)
 {
  if(!request || request->index>=RT_SET_ACTORS)return -EINVAL;
  if(request->index>1 && request->operation!=RT_SET_ENTER && request->operation!=RT_SET_CHANGE &&
@@ -198,6 +198,16 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  data->runtime_after=RT_RUNTIME_VARIANT;
  data->runtime_continuation=data->migration.transaction.cursor.phase==EBPFOS_MIGRATION_COPYING;
 #endif
- data->result=result;return 0;
+#ifdef RT_REFERENCE_RACING
+ request->response=result;
+#ifdef RT_UNSAFE_SHARED_RESPONSE
+ /* Diagnostic shared mailbox: atomic stores prevent a C data race, but
+  * cannot associate one reply with each completed command. */
+ __sync_lock_test_and_set(&data->result,result);
+#endif
+#else
+ data->result=result;
+#endif
+ return 0;
 }
 char rt_entry_set_license[] __attribute__((section("license"),used))="GPL";

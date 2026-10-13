@@ -408,6 +408,17 @@ Runtime policy remains compiled C, with unchanged direct source subprograms,
 stock verifier budgets and streaming inventory primitives. General Linux
 holder discovery and live BusyBox entry binding remain open.
 
+[Concurrent input replies across allocator migration/CSVs](../experiments/rt-component-runtime/racing-arrivals-analysis.md)
+now exercise two producers retrying across the migration writer's release.
+The existing compiled arrival operations return each caller's scalar ticket;
+the compiled test entry now transports it through that caller's own request
+context. Both KVM guests preserve and complete 168 inputs/336 original Linux
+calls through cancellation, journal rollback, layout publication and descriptor
+closure. A diagnostic shared reply returns another producer's ticket and the
+existing claim check refuses it without losing input. Source objects and product
+arrival policy are unchanged. General producer discovery and live BusyBox entry
+binding remain open.
+
 [Runtime handover over CPU-local allocator records/CSVs](../experiments/rt-component-runtime/percpu-runtime-analysis.md)
 combine actual manager replacement with two retained source pointers and the
 four-record layout epoch. Four saved manager continuations complete successful

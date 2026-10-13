@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-racing-arrivals-20261013-02,native,pcpu_block_update,12197,7017
+rt-racing-arrivals-20261013-02,compiled,pcpu_block_update,12089,8319
+rt-racing-runtime-regression-20261013-01,native,pcpu_block_update,11227,6062
+rt-racing-runtime-regression-20261013-01,compiled,pcpu_block_update,14671,8635

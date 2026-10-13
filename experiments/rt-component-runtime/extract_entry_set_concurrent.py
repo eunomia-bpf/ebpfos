@@ -10,6 +10,7 @@ import struct
 from pathlib import Path
 from extract_loaded_arrivals import raw, rows
 from run_minmax import HERE, ROOT, retained_blob, retained_work_members
+from racing_compare import projected_rows
 
 STREAMS = ('cases.csv', 'sets.csv', 'state.csv', 'verdict.csv', 'effects.csv',
            'effect-verdict.csv', 'migrations.csv', 'migration-verdict.csv',
@@ -26,6 +27,9 @@ def main():
     parser.add_argument('--prefix', default='entry-set-concurrent')
     parser.add_argument('--baseline', type=Path, default=ROOT / 'results/rt-entry-set-percpu-20261013-04')
     parser.add_argument('--runtime-regression', type=Path)
+    parser.add_argument('--response-counterexample', type=Path)
+    parser.add_argument('--response-first', type=Path)
+    parser.add_argument('--interrupted', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -43,12 +47,19 @@ def main():
         configuration = json.loads(raw(run, 'context.json'))
         concurrent = configuration.get('concurrent', False)
         runtime = configuration['runtime_handover']
-        count = 160 if concurrent else 152
+        racing = configuration.get('racing_arrivals', False)
+        count = 168 if racing else (160 if concurrent else 152)
         streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if concurrent else ())
+        if racing:
+            streams += ('offer-verdict.csv',)
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
-            assert raw(run / 'native', name) == raw(run / 'compiled', name), (run, name)
+            native_text, compiled_text = raw(run / 'native', name), raw(run / 'compiled', name)
+            if racing and name in ('arrivals.csv', 'operations.csv'):
+                assert projected_rows(name, native_text) == projected_rows(name, compiled_text), (run, name)
+            else:
+                assert native_text == compiled_text, (run, name)
         context.extend(dict(run=run.name, field=k, value=json.dumps(v, sort_keys=True))
                        for k, v in configuration.items())
         for mode in ('native', 'compiled'):
@@ -70,8 +81,12 @@ def main():
             if concurrent:
                 record = rows(directory, 'concurrent-verdict.csv')[0]
                 assert [int(record[k]) for k in ('joint_drains', 'remaining_call_refusals', 'accepted',
-                                                'completed', 'source_calls', 'failures')] == [8, 24, 160, 160, 320, 0]
+                                                'completed', 'source_calls', 'failures')] == [8, 24, count, count, count * 2, 0]
                 results.append(dict(run=run.name, mode=mode, stream='concurrent-verdict.csv', **record))
+            if racing:
+                record = rows(directory, 'offer-verdict.csv')[0]
+                assert [int(record[k]) for k in ('pairs', 'blocked_offers', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 16, 168, 168, 336, 0]
+                results.append(dict(run=run.name, mode=mode, stream='offer-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
                 log = gzip.decompress(path.read_bytes()).decode()
@@ -138,6 +153,8 @@ def main():
     previous = args.baseline
     regression_configuration = json.loads(raw(args.regression, 'context.json'))
     regression_streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if regression_configuration.get('concurrent', False) else ())
+    if regression_configuration['runtime_handover']:
+        regression_streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
     for mode in ('native', 'compiled'):
         for name in regression_streams:
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
@@ -186,8 +203,10 @@ def main():
 
     operations = rows(args.run / 'compiled', 'operations.csv')
     calls = rows(args.run / 'compiled', 'cpu-calls.csv')
-    assert len(operations) == len(calls) == len({r['operation'] for r in operations}) == 160
-    assert [int(r['source_calls']) for r in operations] == list(range(2, 321, 2))
+    racing = json.loads(raw(args.run, 'context.json')).get('racing_arrivals', False)
+    count = 168 if racing else 160
+    assert len(operations) == len(calls) == len({r['operation'] for r in operations}) == count
+    assert [int(r['source_calls']) for r in operations] == list(range(2, count * 2 + 1, 2))
     for operation, call in zip(operations, calls):
         cpu = int(operation['operation']) >> 32
         sequence = int(operation['operation']) & 0xffffffff
@@ -235,11 +254,12 @@ def main():
     for name in ('v1.o', 'v2.o'):
         assert restored[name] == gzip.decompress(retained_blob(provider, name + '.gz'))
         metadata.append(dict(object=name, byte_identical=True, baseline=provider.name))
-    if json.loads(raw(args.run, 'context.json'))['runtime_handover']:
+    if racing or json.loads(raw(args.run, 'context.json'))['runtime_handover']:
         previous = ROOT / 'results/rt-entry-set-concurrent-20261013-04'
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((previous / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=previous.name))
+    if json.loads(raw(args.run, 'context.json'))['runtime_handover']:
         handover = rows(args.run / 'compiled', 'handover.csv')
         assert len(handover) == 24
         for trial in range(8):
@@ -289,6 +309,72 @@ def main():
         assert gzip.decompress((args.run / 'runtime-contract1.bin.gz').read_bytes()) == gzip.decompress((args.run / 'runtime-contract2.bin.gz').read_bytes())
         write('contracts', contracts)
     attempts = []
+    if racing:
+        offers = []
+        for mode in ('native', 'compiled'):
+            directory = args.run / mode
+            accepted_offers = rows(directory, 'offers.csv')
+            assert len(accepted_offers) == 16
+            observations = rows(directory, 'arrivals.csv')
+            completed = rows(directory, 'operations.csv')
+            for trial in range(8):
+                pair = [r for r in accepted_offers if int(r['trial']) == trial]
+                tickets = [int(r['acceptance']) for r in pair]
+                assert len(pair) == 2 and abs(tickets[0] - tickets[1]) == 2
+                for offer in pair:
+                    assert offer['first_result'] == '-11' and int(offer['attempts']) >= 2
+                    assert offer['acceptance'] == offer['stored_acceptance'] and offer['state'] == '1'
+                    value = bytes.fromhex(offer['complete_record'])
+                    assert struct.unpack('<QQQQQI', value[:44]) == (int(offer['first']), int(offer['second']), int(offer['operation']), int(offer['acceptance']), 0, 1)
+                    assert len([r for r in completed if r['operation'] == offer['operation'] and r['acceptance'] == offer['acceptance']]) == 1
+                    waiting = [r for r in observations if r['operation'] == offer['operation'] and r['event'] in ('accepted', 'preserved_after_publication_rollback', 'waiting_in_published_layout', 'waiting_survives_all_old_closes')]
+                    assert len(waiting) == 4 and len({r['complete_record'] for r in waiting}) == 1
+            offers.extend(dict(mode=mode, **r) for r in accepted_offers)
+        write('offers', offers)
+        write('arrival-raw', [dict(mode=mode, **r) for mode in ('native', 'compiled') for r in rows(args.run / mode, 'arrivals.csv')])
+        write('operation-raw', [dict(mode=mode, **r) for mode in ('native', 'compiled') for r in rows(args.run / mode, 'operations.csv')])
+    if args.response_counterexample:
+        diagnostic, dispatches = [], []
+        for mode in ('native', 'compiled'):
+            directory = args.response_counterexample / mode
+            assert raw(directory, 'control.rc').strip() == '12' and raw(directory, 'workload.rc').strip() == '143'
+            record = rows(directory, 'response-verdict.csv')[0]
+            assert record['accepted'] == record['distinct_acceptances'] == '2' and int(record['lost_shared_replies']) >= 1 and record['failures'] == '0'
+            pair = rows(directory, 'offers.csv')
+            assert len(pair) == 2 and pair[0]['legacy_response'] == pair[1]['legacy_response']
+            assert pair[0]['acceptance'] != pair[1]['acceptance']
+            assert any(r['acceptance'] != r['legacy_response'] for r in pair)
+            dispatched = rows(directory, 'response-dispatch.csv')
+            assert len(dispatched) == 2 and int(record['stale_dispatches']) >= 1
+            stale = 0
+            for offer, dispatch in zip(pair, dispatched):
+                assert dispatch['actual_acceptance'] == offer['acceptance']
+                assert dispatch['shared_reply'] == offer['legacy_response']
+                if dispatch['actual_acceptance'] != dispatch['shared_reply']:
+                    assert dispatch['result'] == '-116' and dispatch['state'] == '1' and dispatch['holders'] == '0'
+                    stale += 1
+                else:
+                    assert int(dispatch['result']) > 0 and dispatch['state'] == '2' and dispatch['holders'] == '4'
+            assert stale == int(record['stale_dispatches'])
+            diagnostic.extend(dict(run=args.response_counterexample.name, mode=mode, **r) for r in pair)
+            dispatches.extend(dict(run=args.response_counterexample.name, mode=mode, **r) for r in dispatched)
+            results.append(dict(run=args.response_counterexample.name, mode=mode, stream='response-verdict.csv', **record))
+        write('response-counterexample', diagnostic)
+        write('response-dispatch', dispatches)
+    if args.interrupted:
+        directory = args.interrupted / 'native'
+        assert raw(directory, 'control.rc').strip() == raw(directory, 'workload.rc').strip() == '0'
+        assert rows(directory, 'verdict.csv')[0]['source_calls'] == '336'
+        assert not (args.interrupted / 'compiled/control.rc.gz').exists()
+        attempts.append(dict(run=args.interrupted.name, native_completed=True, compiled_completion=False,
+                             reason='compiled serial result archive is incomplete; runner no longer present; cause unobserved'))
+    if args.response_first:
+        for mode in ('native', 'compiled'):
+            directory = args.response_first / mode
+            assert raw(directory, 'control.rc').strip() == '12' and raw(directory, 'workload.rc').strip() == '143'
+            record = rows(directory, 'response-verdict.csv')[0]
+            assert record['accepted'] == record['distinct_acceptances'] == '2' and int(record['lost_shared_replies']) >= 1 and record['failures'] == '0'
+            results.append(dict(run=args.response_first.name, mode=mode, stream='response-verdict.csv', **record))
     for run in args.attempts:
         guest = (run / 'native').exists()
         if guest:
@@ -330,7 +416,7 @@ def main():
         write('attempts', attempts)
     for suffix in ('cases', 'sets', 'effects'):
         write(suffix, rows(args.run / 'compiled', suffix + '.csv'))
-    print(json.dumps(dict(accepted=160, source_calls=320, joint_drains=8, observations=len(frames),
+    print(json.dumps(dict(accepted=count, source_calls=count * 2, joint_drains=8, observations=len(frames),
                           arrival_observations=len(arrivals), verifier_records=len(verifier), measurements=measurements), indent=2))
 
 

@@ -42,6 +42,30 @@ replacement. Only the prototype changes; no product rule or kernel patch follows
 Admit the extension separately before claiming the original helper's admission
 covers it. Record the enclosing program type and exact R0 refusal.
 
+## Concurrent return-channel recurrence, 2026-10-13
+
+A singleton result field is also insufficient when two admitted command calls
+return concurrently. In the [allocator runtime differential](../../experiments/rt-component-runtime/racing-arrivals-analysis.md),
+each producer's actual compiled arrival operation returns a distinct positive
+ticket. Restoring an atomic shared result field leaves one common reply, so at
+least one caller receives a ticket belonging to another record. Atomic stores
+avoid a native C data race but do not provide per-caller reply identity.
+
+Separate native/eBPF KVM diagnostics
+`results/rt-racing-response-20261013-01/` demonstrate the ambiguous reply;
+`results/rt-racing-response-20261013-02/` also execute the corresponding stale
+claim. Both guests refuse it with `-ESTALE`, leave that input waiting and create
+no reservation for it. These intentional diagnostic exits do not establish a
+completed workload. The product ticket check already protected ownership; the
+compiled command boundary needed a reply channel for each caller.
+
+The corrected C entry writes its reply into the command's private syscall test
+context, which the existing stock interface returns to that caller. Observation
+of shared storage follows joining both producers. The complete pair finishes
+168 inputs/336 original calls with no unexpected failures. No new kernel rule
+or native dispatch mechanism is introduced; the historical shared-field repair
+above remains scoped to its single-caller prototype.
+
 ## Related lessons
 
 [Defined return register](probe-defined-return-register.md),

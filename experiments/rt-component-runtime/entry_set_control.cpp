@@ -25,7 +25,7 @@
 #include <sched.h>
 #endif
 extern "C" {
-int native_set_manager(const rt_entry_set_request *);
+int native_set_manager(RT_SET_REQUEST_QUALIFIER rt_entry_set_request *);
 extern struct rt_entry_set_data native_set_data;
 volatile struct rt_reference_hold native_reference_hold;
 int native_entry_a_1(rt_reference_call *);int native_entry_b_1(rt_reference_call *);
@@ -122,8 +122,8 @@ int main(int argc,char **argv)
   read();
  };
 #endif
- auto invoke=[&](unsigned operation,unsigned index=0,unsigned active=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){
-  rt_entry_set_request request={operation,index,active,from,to,expected};
+ auto private_command=[&](unsigned operation,unsigned index=0,unsigned active=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){
+  rt_entry_set_request request={};request.operation=operation;request.index=index;request.active=active;request.from=from;request.to=to;request.expected=expected;
 #ifdef RT_REFERENCE_HANDOVER
   runtime.enter();manager_fd=runtime.fd();
 #endif
@@ -135,13 +135,18 @@ int main(int argc,char **argv)
    if(native_set_manager(&request))std::exit(5);
 #endif
   }
+#ifdef RT_REFERENCE_RACING
+  return request.response;
+#else
   read();
 #ifdef RT_REFERENCE_HANDOVER
   failures+=data.runtime_before!=runtime.current+1 || data.runtime_after!=runtime.current+1;
   runtime.leave(data.runtime_continuation);
 #endif
   return data.result;
+#endif
  };
+ auto invoke=[&](unsigned operation,unsigned index=0,unsigned active=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){auto result=private_command(operation,index,active,expected,from,to);read();return result;};
  unsigned loads=0,closes=0,rejections=0,publications=0,outer_calls=0,refusals=0,reused=0;
  auto expect=[&](long long actual,long long required,const char *label){if(actual!=required){fprintf(stderr,"%s: %lld expected %lld\n",label,actual,required);++failures;}};
 #ifdef RT_REFERENCE_LAYOUT
@@ -387,6 +392,51 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   if(compiled){handover_maps<<trial<<','<<event<<','<<runtime.current+1;for(int fd:percpu_fds){bpf_map_info info={};unsigned size=sizeof(info);if(bpf_map_get_info_by_fd(fd,&info,&size))std::exit(3);handover_maps<<','<<info.id;}handover_maps<<'\n';handover_maps.flush();}
  };
 #endif
+#ifdef RT_REFERENCE_RACING
+ unsigned raced_pairs=0,blocked_offers=0;
+ std::ofstream offers("/output/offers.csv");offers<<"trial,index,operation,first,second,first_result,acceptance,stored_acceptance,state,attempts,legacy_response,complete_record\n";
+ auto race_offers=[&](unsigned trial,ebpfos_u64 migration_token){
+  ebpfos_u64 ids[2]={1002+trial*3,4002+trial};unsigned starts[2]={64+trial*4,(trial%8)*16},ends[2]={72+trial*4,(trial%8)*16+10};
+  for(unsigned actor=0;actor<2;++actor){unsigned index=actor+1;previous_acceptance[index]=acceptance[index];previous_claimant[index]=claimant[index];
+   unsigned cpu=actor?(trial+3)%RT_PCPU_CPUS:(trial+2)%RT_PCPU_CPUS;
+   operation[index]=ids[actor]|((ebpfos_u64)cpu<<32);first[index]=starts[actor];second[index]=ends[actor];}
+  std::atomic<unsigned> ready{0};std::atomic<bool> go{false};long long initial[2]={},answer[2]={};unsigned attempts[2]={};
+  auto producer=[&](unsigned actor){unsigned index=actor+1;cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+actor+1)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   initial[actor]=private_command(RT_SET_ARRIVAL_ACCEPT,index,0,operation[index],first[index],second[index]);++attempts[actor];ready.fetch_add(1);
+   while(!go.load())std::this_thread::yield();auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+   do{answer[actor]=private_command(RT_SET_ARRIVAL_ACCEPT,index,0,operation[index],first[index],second[index]);++attempts[actor];if(answer[actor]!=-EAGAIN)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline);
+  };
+  std::thread producers[2]={std::thread(producer,0),std::thread(producer,1)};
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);while(ready.load()!=2 && std::chrono::steady_clock::now()<deadline)std::this_thread::yield();if(ready.load()!=2)std::exit(16);
+  expect(initial[0],-EAGAIN,"first offer defers behind migration writer");expect(initial[1],-EAGAIN,"second offer defers behind migration writer");blocked_offers+=2;
+  go=true;expect(private_command(RT_SET_MIG_ABORT,0,0,migration_token),-EIO,"abort releases writer for both retained offers");
+  producers[0].join();producers[1].join();read();++raced_pairs;
+  long long legacy=0;
+#ifdef RT_UNSAFE_SHARED_RESPONSE
+  legacy=__sync_val_compare_and_swap(&data.result,0,0);
+#endif
+  for(unsigned actor=0;actor<2;++actor){unsigned index=actor+1;auto &record=data.arrivals[index];
+   failures+=answer[actor]<=0 || record.acceptance!=(ebpfos_u64)answer[actor] || record.state!=EBPFOS_ARRIVAL_WAITING || record.operation!=operation[index] || record.arguments.first!=first[index] || record.arguments.second!=second[index];
+   acceptance[index]=answer[actor];++accepted;
+   offers<<trial<<','<<index<<','<<operation[index]<<','<<first[index]<<','<<second[index]<<','<<initial[actor]<<','<<answer[actor]<<','<<record.acceptance<<','<<record.state<<','<<attempts[actor]<<','<<legacy<<',';
+   auto *bytes=(const unsigned char *)&record;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<sizeof(record);++i)offers<<digits[bytes[i]>>4]<<digits[bytes[i]&15];offers<<'\n';offers.flush();
+  }
+#ifdef RT_UNSAFE_SHARED_RESPONSE
+  unsigned lost=(legacy!=answer[0])+(legacy!=answer[1]),stale_dispatches=0;
+  expect(invoke(RT_SET_REOPEN,0,0,data.domain.binding.code_version),0,"diagnostic reopens unchanged old graph after abort");
+  std::ofstream dispatches("/output/response-dispatch.csv");dispatches<<"index,actual_acceptance,shared_reply,result,state,holders\n";
+  for(unsigned actor=0;actor<2;++actor){unsigned index=actor+1;auto result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,(ebpfos_u64)legacy);
+   if(legacy==answer[actor]){failures+=result<=0 || data.arrivals[index].state!=EBPFOS_ARRIVAL_CLAIMED;}
+   else{expect(result,-ESTALE,"shared reply cannot claim another producer's input");++stale_dispatches;failures+=data.arrivals[index].state!=EBPFOS_ARRIVAL_WAITING;}
+   dispatches<<index<<','<<answer[actor]<<','<<legacy<<','<<result<<','<<data.arrivals[index].state<<','<<data.slots[index].record.holders<<'\n';}
+  dispatches.flush();
+  std::ofstream("/output/response-verdict.csv")<<"accepted,distinct_acceptances,lost_shared_replies,stale_dispatches,failures\n"<<2<<','<<(answer[0]!=answer[1]?2:1)<<','<<lost<<','<<stale_dispatches<<','<<failures<<'\n';
+  if(!lost || !stale_dispatches || failures)std::exit(17);std::exit(12);
+#endif
+  for(unsigned index=1;index<=2;++index){auto conserved=data.arrivals[index];expect(invoke(RT_SET_ARRIVAL_ACCEPT,index,0,operation[index]+10000,first[index]+1,second[index]+1),-EBUSY,"raced accepted input refuses overwrite");++occupied_refusals;
+   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0;observe_arrival(trial,"accepted",index);}
+ };
+#endif
  for(unsigned trial=0;trial<8;++trial){
 #ifdef RT_REFERENCE_CONCURRENT
   cpu_set_t manager_affinity;CPU_ZERO(&manager_affinity);CPU_SET((trial+2)%RT_PCPU_CPUS,&manager_affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(manager_affinity),&manager_affinity))return 18;
@@ -541,7 +591,12 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,cancelled_token),-EAGAIN,"one of four CPUs cannot publish layout");++partial_copy_refusals;
 #endif
   observe_migration(trial,"copied_before_cancel");
-  expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");++cancelled;
+#ifdef RT_REFERENCE_RACING
+  race_offers(trial,cancelled_token);
+#else
+  expect(invoke(RT_SET_MIG_ABORT,0,0,cancelled_token),-EIO,"cancel complete copied candidate");
+#endif
+  ++cancelled;
 #ifdef RT_REFERENCE_HANDOVER
 #ifndef RT_REFERENCE_PERCPU
   if(trial%2){runtime.observe(trial,"saved_runtime_finished");runtime.publish(trial,next_runtime,runtime_prepare_ns);rebind_manager();}
@@ -551,7 +606,13 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   observe_migration(trial,"cancelled_complete_set");
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"preserved_after_copy_cancel",0);
-  accept_operation(trial,1,1002+trial*3,64+trial*4,72+trial*4);auto second_input=data.arrivals[1];
+#ifndef RT_REFERENCE_RACING
+  accept_operation(trial,1,1002+trial*3,64+trial*4,72+trial*4);
+#endif
+  auto second_input=data.arrivals[1];
+#ifdef RT_REFERENCE_RACING
+  auto third_input=data.arrivals[2];
+#endif
 #endif
   prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after cancellation");
   if(next==1){
@@ -607,6 +668,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
   observe_arrival(trial,"preserved_after_publication_rollback",0);observe_arrival(trial,"preserved_after_publication_rollback",1);
+#ifdef RT_REFERENCE_RACING
+  failures+=memcmp(&third_input,&data.arrivals[2],sizeof(third_input))!=0;observe_arrival(trial,"preserved_after_publication_rollback",2);
+#endif
 #endif
   observe_effects(trial,"partial_publication_reversed");
   failures+=snapshot(trial,"partial_publication_preserves_state",active_owned)!=drained_bytes;
@@ -660,6 +724,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
   observe_arrival(trial,"waiting_in_published_layout",0);observe_arrival(trial,"waiting_in_published_layout",1);
+#ifdef RT_REFERENCE_RACING
+  failures+=memcmp(&third_input,&data.arrivals[2],sizeof(third_input))!=0;observe_arrival(trial,"waiting_in_published_layout",2);
+#endif
   auto pending=begin_operation(trial,0);unsigned pending_index=0;unsigned warm_entry=0;++parked;
 #else
   auto pending=invoke(RT_SET_ENTER,1);if(pending<=0)std::exit(9);unsigned pending_index=1;unsigned warm_entry=1;
@@ -713,6 +780,12 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
    ,operation[1]>>32
 #endif
    );complete_operation(trial,1,1,next,second_call);leave_slot(1,second_segment);
+#endif
+#ifdef RT_REFERENCE_RACING
+  failures+=memcmp(&third_input,&data.arrivals[2],sizeof(third_input))!=0;observe_arrival(trial,"waiting_survives_all_old_closes",2);
+  auto third_segment=begin_operation(trial,2);expect(invoke(RT_SET_CHANGE,2,0,third_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute third parked input");
+  rt_reference_call third_call={};third_call.start=first[2];third_call.end=second[2];
+  source(next,0,active_fds[0],third_call,operation[2]>>32);complete_operation(trial,2,0,next,third_call);leave_slot(2,third_segment);
 #endif
   observe(trial,"retired_and_reentered");snapshot(trial,"new_set_state",active_owned);
   for(unsigned request=0;request<16;++request){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 11;
@@ -782,6 +855,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_CONCURRENT
  std::ofstream("/output/concurrent-verdict.csv")<<"joint_drains,remaining_call_refusals,accepted,completed,source_calls,failures\n"<<joint_drains<<','<<remaining_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_RACING
+ std::ofstream("/output/offer-verdict.csv")<<"pairs,blocked_offers,accepted,completed,source_calls,failures\n"<<raced_pairs<<','<<blocked_offers<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);
 #ifdef RT_REFERENCE_HANDOVER

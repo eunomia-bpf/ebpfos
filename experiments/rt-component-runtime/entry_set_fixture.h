@@ -56,9 +56,18 @@ enum rt_entry_set_operation { RT_SET_BEGIN,RT_SET_LOAD,RT_SET_FINISH,RT_SET_SELE
  RT_SET_LEDGER_PREPARE,RT_SET_LEDGER_DAMAGE,RT_SET_REGISTRY_DAMAGE,RT_SET_LEDGER_REPEAT,RT_SET_RETIRE_RAW,
  RT_SET_MIG_BEGIN,RT_SET_MIG_COPY,RT_SET_MIG_PUBLISH,RT_SET_MIG_ABORT,RT_SET_MIG_PREFIX,
  RT_SET_ARRIVAL_ACCEPT,RT_SET_ARRIVAL_BEGIN,RT_SET_ARRIVAL_COMPLETE,RT_SET_RUNTIME_HOLD,RT_SET_PCPU_INITIALIZE };
-struct rt_entry_set_request { unsigned int operation,index,active,from,to;ebpfos_u64 expected; };
+#ifdef RT_REFERENCE_RACING
+#define RT_SET_REQUEST_QUALIFIER
+#else
+#define RT_SET_REQUEST_QUALIFIER const
+#endif
+struct rt_entry_set_request { unsigned int operation,index,active,from,to;ebpfos_u64 expected;
+#ifdef RT_REFERENCE_RACING
+ long long response;
+#endif
+};
 extern struct rt_entry_set_data rt_entry_set_data;
-int rt_entry_set_manager(const struct rt_entry_set_request *);
+int rt_entry_set_manager(RT_SET_REQUEST_QUALIFIER struct rt_entry_set_request *);
 static inline struct ebpfos_entry_set *rt_set_candidate(struct rt_entry_set_data *data)
 {
 #ifdef RT_SET_EFFECTS
