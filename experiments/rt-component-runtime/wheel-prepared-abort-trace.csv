@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-wheel-prepared-abort-20261013-01,native,calc_wheel_index,795,native kernel BusyBox activity; private component requests are separate
+rt-wheel-prepared-abort-20261013-01,compiled,calc_wheel_index,625,native kernel BusyBox activity; private component requests are separate
+rt-wheel-prepared-abort-regression-20261013-01,native,calc_wheel_index,775,native kernel BusyBox activity; private component requests are separate
+rt-wheel-prepared-abort-regression-20261013-01,compiled,calc_wheel_index,530,native kernel BusyBox activity; private component requests are separate

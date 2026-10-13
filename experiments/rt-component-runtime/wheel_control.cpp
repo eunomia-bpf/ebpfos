@@ -102,7 +102,7 @@ int main(int argc,char **argv)
 #ifdef RT_WHEEL_LOAD_FAILURE
 #include "time_load_failure_control.h"
 #endif
- auto prepare=[&](unsigned trial,unsigned next){auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
+ auto prepare=[&](unsigned trial,unsigned next,bool inject_failure=true){(void)inject_failure;auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
 #ifdef RT_WHEEL_LAYOUT
  auto *component_owned=bpf_object__find_map_by_name(objects[next],next?".data.wheel.new":".data.wheel.old");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.wheel.hold");
  if(!component_owned||!hold_maps[next]||bpf_map__reuse_fd(component_owned,bpf_map__fd(owned_maps[next]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(shared_hold)))std::exit(6);
@@ -111,11 +111,11 @@ int main(int argc,char **argv)
 #endif
  if(bpf_object__prepare(objects[next]))std::exit(6);auto *p=bpf_object__find_program_by_name(objects[next],"rt_wheel_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();
 #ifdef RT_WHEEL_LOAD_FAILURE
- if(trial!=99)reject_candidate(trial,next);
+ if(trial!=99 && inject_failure)reject_candidate(trial,next);
 #endif
  memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
 #ifdef RT_WHEEL_LOAD_FAILURE
- if(trial!=99)rejected_record(trial,"valid_retry_loaded",0,next);
+ if(trial!=99 && inject_failure)rejected_record(trial,"valid_retry_loaded",0,next);
 #endif
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(6);bpf_map_info map={};size=sizeof(map);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&map,&size))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<map.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
 #ifndef RT_WHEEL_LAYOUT
@@ -133,6 +133,10 @@ int main(int argc,char **argv)
  auto output=[&](unsigned iteration,unsigned trial,const rt_wheel_request &request){auto state=value();++calls;failures+=request.before!=current+1 || request.after!=current+1 || request.result.index<0 || memcmp(&state,&request.result,sizeof(state));printf("%u,%u,%u,%lu,%lu,%lu,%ld,%u,%u,%lu,%ld\n",iteration,trial,current+1,request.expires,request.clock,request.result.bucket_expiry,request.result.index,request.before,request.after,state.bucket_expiry,state.index);};
 #ifdef RT_OWNER_ARRIVALS
 #include "wheel_arrival_control.h"
+#endif
+#ifdef RT_WHEEL_PREPARED_ABORT
+#define RT_PREPARED_ABORT_REQUEST rt_wheel_request
+#include "time_prepared_abort_control.h"
 #endif
  const unsigned long deltas[]={0,1,62,63,64,511,512,4095,4096,32767,32768,262143,262144,2097151,2097152,16777215,16777216,134217727,134217728,1073741823,1073741824,~0UL,1UL<<63};
  data.binding.closed=1;data.required=contracts[0];write();prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"initial absent drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial publication");++publications;observe(99,"initial");
@@ -157,6 +161,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_WHEEL_LOAD_FAILURE
  auto prepare_ns=prepare(trial,next);preserve_pending(trial,"load_retry_preserves_input");
+#endif
+#ifdef RT_WHEEL_PREPARED_ABORT
+ abort_prepared(trial,next);prepare_ns+=prepare(trial,next,false);refuse_discarded_handle(trial,next);
 #endif
  auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held entry blocks drain");
 #ifdef RT_WHEEL_LAYOUT
@@ -192,6 +199,9 @@ int main(int argc,char **argv)
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"publication_preserves_input");
 #endif
+#ifdef RT_WHEEL_PREPARED_ABORT
+ refuse_old_reopen(trial);
+#endif
  auto published=value();failures+=memcmp(&state,&published,sizeof(state));observe(trial,"published");rt_wheel_request continued={};continued.clock=request.clock;continued.expires=request.expires+1;auto new_ticket=enter(trial,1);call(continued);leave(trial,1,new_ticket);output(1000+trial,trial,continued);auto completed=value();expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"old_retirement_preserves_input");finish_pending(trial,pending_iteration);
@@ -202,6 +212,9 @@ int main(int argc,char **argv)
  inverse_refusal(8);expect(invoke(RT_RUNTIME_SCAN,0,last),0,"fresh final inverse drain");
 #endif
  expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"final remove");++closes;observe(8,"removed");for(const auto &cell:data.registry.cells)failures+=cell.owner || cell.target || cell.incarnation;for(const auto &ref:data.references)failures+=ref.handle || ref.fd || ref.state || ref.ledger.state!=EBPFOS_EFFECT_REMOVED || ref.ledger.applied;
+#ifdef RT_WHEEL_PREPARED_ABORT
+ failures+=prepared_aborts!=8 || abort_reopens!=8;
+#endif
  std::ofstream verdict("/output/verdict.csv");verdict<<"loads,closes,publications,source_calls,held_calls,refusals,rollbacks,"
 #ifdef RT_WHEEL_LAYOUT
  "inverse_refusals,"
@@ -217,6 +230,9 @@ int main(int argc,char **argv)
 #ifdef RT_WHEEL_LOAD_FAILURE
  failures+=rejected_loads!=8;
  std::ofstream("/output/load-failure-verdict.csv")<<"rejected_loads,failures\n"<<rejected_loads<<','<<failures<<'\n';
+#endif
+#ifdef RT_WHEEL_PREPARED_ABORT
+ std::ofstream("/output/prepared-abort-verdict.csv")<<"discarded,reopened,failures\n"<<prepared_aborts<<','<<abort_reopens<<','<<failures<<'\n';
 #endif
  bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }

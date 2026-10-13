@@ -1622,3 +1622,27 @@ python3 experiments/rt-component-runtime/run_time.py --wheel --load-failure --wh
 python3 experiments/rt-component-runtime/run_time.py --wheel --arrivals --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-load-failure-regression-new
 python3 experiments/rt-component-runtime/extract_wheel_load_failure.py --run results/rt-wheel-load-failure-new --regression results/rt-wheel-load-failure-regression-new
 ```
+
+## Withdraw an admitted wheel candidate before publication
+
+`run_time.py --wheel --prepared-abort` closes and withdraws eight verified,
+unpublished candidates while old source calls remain active. Old registrations,
+complete owned state and accepted BusyBox input survive. Reopening the old
+entry allows the waiting input to reserve that old code; both holders block
+retirement until the unstarted input defers. Fresh candidates load and publish
+normally. Discarded handles cannot execute or release other programs, and a
+delayed abort cannot reopen an old binding after publication. All sixteen
+observed descriptor-number reuses retain distinct handles/program IDs.
+
+[Analysis and sixteen CSVs](wheel-prepared-abort-analysis.md) retain four passing
+separate native/eBPF KVM guests and the preceding rejected-load regression.
+Product C and all five admitted executable sections remain unchanged. The shared
+C++ diagnostic takes the wheel's actual request type; its time request default
+is retained. Source calls still use the original Linux calculation directly.
+Live Linux timer routes and full caller/queue/producer closure remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-prepared-abort-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --load-failure --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-prepared-abort-regression-new
+python3 experiments/rt-component-runtime/extract_wheel_prepared_abort.py --run results/rt-wheel-prepared-abort-new --regression results/rt-wheel-prepared-abort-regression-new
+```

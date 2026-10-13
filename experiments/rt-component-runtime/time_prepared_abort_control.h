@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Prepared-candidate cancellation observations; compiled C owns every transition.
+#ifndef RT_PREPARED_ABORT_REQUEST
+#define RT_PREPARED_ABORT_REQUEST rt_time_request
+#endif
 unsigned prepared_aborts=0,abort_reopens=0;
 ebpfos_u64 discarded_handle=0,aborted_old_handle=0;
 std::ofstream abort_states("/output/prepared-aborts.csv"),abort_times("/output/prepared-abort-timings.csv");
@@ -17,7 +20,7 @@ auto abort_prepared=[&](unsigned trial,unsigned next){
  data.contracts[next].layouts[0]^=1;write();expect(invoke(RT_RUNTIME_SELECT,next),-EPROTO,"aborted layout candidate refuses typed linking");++refusals;preserved();abort_observe(trial,"candidate_layout_refused",-EPROTO,next);
  expect(invoke(RT_RUNTIME_REOPEN,0,~0ULL),-ESTALE,"abort cannot reopen a different version");++refusals;preserved();abort_observe(trial,"wrong_reopen_refused",-ESTALE,next);
  auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,next,discarded_handle),0,"discard unpublished layout candidate while old call runs");auto discard_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;++prepared_aborts;preserved();abort_observe(trial,"candidate_closed_old_call_retained",0,next);
- rt_time_request request={};bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);expect(bpf_prog_test_run_opts(candidate_fd,&run),-EBADF,"discarded code cannot execute");++refusals;
+ RT_PREPARED_ABORT_REQUEST request={};bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);expect(bpf_prog_test_run_opts(candidate_fd,&run),-EBADF,"discarded code cannot execute");++refusals;
  expect(invoke(RT_RUNTIME_RELEASE,next,discarded_handle),-ESTALE,"discarded candidate cannot close again");++refusals;
  expect(invoke(RT_RUNTIME_RELEASE,current,discarded_handle),-ESTALE,"discarded handle cannot close old code");++refusals;preserved();abort_observe(trial,"discarded_execution_and_release_refused",-ESTALE,next);
  started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_REOPEN,0,aborted_old_handle),0,"abort reopens old entries with old call active");auto reopen_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++abort_reopens;preserved();preserve_pending(trial,"prepared_abort_reopens_old_entry");abort_observe(trial,"old_entry_reopened_with_active_call",0,next);
