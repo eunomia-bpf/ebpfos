@@ -18,3 +18,9 @@ host-required-memory,generic nullability controls,0,host only,144,instructions p
 differential,generic stored-address family,0,9 globals,584,2048 pairs; 0 differences; 2048 distinct results,results/v-vma-real-callers-20261013/stored-address-diagnostics.tar.gz
 differential-baseline,generic stored-address family,-13,0,582,R1 invalid mem access 'mem_or_null',results/v-vma-real-callers-20261013/stored-address-diagnostics.tar.gz
 diagnostic,first differential invocation,1,9 globals,584,MISSING_GLOBAL_ROOT: source name supplied instead of emitted BTF name; zero BPF cases,results/v-vma-real-callers-20261013/stored-address-diagnostics.tar.gz
+host-enclosing-write-set,vma_interval_tree_augment_rotate,0,host only,2,rb_node+24 becomes vm_area_struct.shared.rb_subtree_last at offset160 size8; one field row,results/v-vma-real-callers-20261013/field-authority-scoped/diagnostics.tar.gz
+host-field-controls,generic field declarations,0,host only,36,unchanged input; deterministic; matching/layout/stale-view/negative-offset container controls pass,results/v-vma-real-callers-20261013/field-authority-scoped/diagnostics.tar.gz
+enclosing-field-authority,vma_interval_tree_augment_rotate,-13,0,3,arg#0 requires BTF object offset 136,results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
+enclosing-field-authority,__ebpfos_callback_151,-13,0,11,R2 invalid mem access 'scalar',results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
+enclosing-field-authority,__ebpfos_callback_152,-13,0,11,R8 invalid mem access 'scalar',results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
+enclosing-field-differential,not executed,,pending,,originals still reject before writes,

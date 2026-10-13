@@ -4,12 +4,13 @@
 |---|---|---|
 | Find contract fields through anonymous BTF records | 0/3 originals; emits enclosing contract; WK pending | Originals reject before execution |
 | Require bounded input memory despite stored address bits | 0/3 originals; callback 151 clears NULL stop; WK pending | 2,048 separate-native KVM pairs, zero differences |
+| Preserve enclosing coordinates in source write sets | 0/3 originals; two stores now produce the missing field row | Pending; originals still reject before writes |
 
 **Current stops:** rotate: `arg#0 requires BTF object offset 136` from its
 map diagnostic caller; callback 151: `R2 invalid mem access 'scalar'` after
 loading its parent word; callback 152: `R8 invalid mem access 'scalar'`.
 Saved WK `wk-20261013T084455Z` had rejected rotate beyond `rb_node +24`.
-All three scoped KVM checks retain actual callback/rotate bodies and admit none.
+All scoped KVM checks retain actual callback/rotate bodies and admit none.
 
 Five BTF host controls and 144 nullability controls pass. Anonymous-member
 lookup changes capability discovery, preserving nominal identity/caller checks.
@@ -28,3 +29,12 @@ objects, yielding one VMA and one 8-member verifier record; this is no isolated
 kernel/compiler gain. LLVM 18.1.3; L1 source `412d5c22e643`; selected source from
 WK `20261013T140427Z`. No kernel patch, budget/per-CPU change, new KOperation or
 whole-image run. Original execution, closure and BusyBox gains remain unproved.
+
+The collector had attributed both aggregate stores to `rb_node +24`, outside
+that type. It now consumes the validated prepared container view, yielding
+`vm_area_struct.shared.rb_subtree_last`, offset 160, size 8. Source/class/offset
+mismatches refuse; 36 existing field controls and generic container controls
+pass, including a store before the embedded member. The latest three-object
+KVM check loads this row with identical objects and retains the stops above.
+It grants no pointer, nullability or lifetime fact. Compressed source tables,
+controls and guest output are under `field-authority-scoped/` in the same raw run.

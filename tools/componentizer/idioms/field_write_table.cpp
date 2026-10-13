@@ -11,6 +11,7 @@
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
 #include "image_global_pointer_cells.h"
+#include "container_argument_contracts.h"
 #include "../plan/asm_lifter.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
@@ -327,6 +328,26 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   if (!active.insert(pointer).second) { result.reason="pointer_cycle";return result; }
   const auto &layout=function.getParent()->getDataLayout();
   Value *base=GetPointerBaseWithConstantOffset(pointer,result.offset,layout);
+  if(auto *formal=dyn_cast<Argument>(base);formal && formal->getParent()==&function)
+    if(auto view=ebpfos::containerArgument(*formal)) {
+      result.origin="argument";result.argument=formal->getArgNo();
+      // Preparation records the source's physical member address within its
+      // enclosing object. Keep that coordinate system in the write set too;
+      // the native member-only prototype cannot describe these accesses.
+      // This supplies no pointer/trust/lifetime or non-null writer fact.
+      auto source=ebpfos::sourceEnclosingWriterView(*formal,ebpfos::scalarArgumentSource(*formal));
+      if(!source || source->record!=view->record || source->memberOffset!=view->offset)
+        result.reason="changed_container_source";
+      else if(!StorageTypes || !(result.root=ebpfos::containerObject(*StorageTypes,*view)))
+        result.reason="unmatched_container_object";
+      else if(result.offset>INT64_MAX-int64_t(view->offset)) {
+        result.root=0;result.reason="container_offset_overflow";
+      } else {
+        result.offset+=int64_t(view->offset);
+        result.reason=result.offset<0?"negative_offset":"";
+      }
+      active.erase(pointer);return result;
+    }
   if (result.offset<0) result.reason="negative_offset";
   else if (auto *formal=dyn_cast<Argument>(base)) {
     result.origin="argument";result.argument=formal->getArgNo();

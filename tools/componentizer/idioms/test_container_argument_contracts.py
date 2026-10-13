@@ -12,6 +12,9 @@ __attribute__((noinline)) void rotate(struct node *a,struct node *b) {
  struct owner *x=(void *)((char *)a-8),*y=(void *)((char *)b-8);
  y->aggregate=x->aggregate;x->aggregate=x->prefix+x->member.key;
 }
+void prefix_write(struct node *a) {
+ struct owner *x=(void *)((char *)a-8);x->prefix=1;x->aggregate=2;
+}
 __attribute__((noinline)) void zero(struct node *a,struct node *b) {
  struct zero_owner *x=(void *)a,*y=(void *)b;y->aggregate=x->aggregate;x->aggregate=x->member.key;consume(x);
 }
@@ -50,6 +53,7 @@ void image(struct owner *a,struct zero_owner *b,struct bpf_subprog_arg_info *c) 
 def main():
  p=argparse.ArgumentParser(__doc__)
  for k in ('plugin','units','out'):p.add_argument('--'+k,type=Path,required=True)
+ p.add_argument('--field-tool',type=Path)
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args,env=None):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env)
@@ -62,11 +66,11 @@ def main():
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(obj.resolve()))
   bc=a.out/(name+'.bc');run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'source.bc','-o',bc],env)
   text=run(name+'-ir',['llvm-dis-18',bc,'-o','-'])
-  original=('rotate','zero','bad_offset','dynamic_offset','standalone','covered')
+  original=('rotate','prefix_write','zero','bad_offset','dynamic_offset','standalone','covered')
   readers=('read_parent','read_through_call','mixed','read_unknown','escape_parent','read_return_member','read_return_unknown')
   headers={n:next(l for l in text.splitlines() if l.startswith('define ') and '@'+n+'(' in l) for n in original+readers}
   supported=name not in ('older','named')
-  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'anonymous':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'named':set(),'older':set(),'wrong-layout':{'zero','mixed','read_unknown','read_return_unknown'}}[name]
+  wanted={'matching':{'rotate','prefix_write','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'anonymous':{'rotate','prefix_write','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'named':set(),'older':set(),'wrong-layout':{'zero','mixed','read_unknown','read_return_unknown'}}[name]
   for n,h in headers.items():assert ('"ebpfos.container.contract"' in h)==(n in wanted),(name,n,h)
   if supported:
    parameters=headers['mixed'].split('@mixed(',1)[1].split(')',1)[0].split(',')
@@ -111,6 +115,32 @@ def main():
  declaration=run('reader-declaration-ir',['llvm-dis-18',a.out/'reader-declaration.bc','-o','-'])
  header=next(l for l in declaration.splitlines() if l.startswith('declare ') and '@read_parent(' in l)
  assert 'ebpfos.read.graph' in header and 'ebpfos.container.contract' not in header,header
+ if a.field_tool:
+  import csv
+  for label,image,accepted in [('container-fields','matching.o',True),('changed-container-fields','wrong-layout.o',False)]:
+   run(label,[a.field_tool.resolve(),'--input',a.out/'prepared/linked.bc','--btf',a.out/image,
+       '--table',a.out/(label+'-scalar.tsv'),'--report',a.out/(label+'-sites.tsv'),
+       '--load-table',a.out/(label+'-load.tsv')])
+   rows=list(csv.DictReader((a.out/(label+'-sites.tsv')).open(),delimiter='\t'))
+   rotate=[r for r in rows if r['function']=='rotate']
+   if accepted:
+    assert len(rotate)==2 and all(r['type']=='owner' and r['offset']=='32' and r['status']=='field' for r in rotate),rotate
+    assert {r['argument'] for r in rotate}=={'0','1'},rotate
+    prefix=[r for r in rows if r['function']=='prefix_write']
+    assert len(prefix)==2 and {r['offset'] for r in prefix}=={'0','32'} and all(r['type']=='owner' and r['status']=='field' for r in prefix),prefix
+   else:assert rotate and all(r['status']=='unresolved' for r in rotate),rotate
+   assert all(r['status']=='unresolved' for r in rows if r['function'] in ('bad_offset','dynamic_offset')),rows
+  # A stale or forged member displacement must not name the enclosing field.
+  invalid=prepared
+  for entry in re.findall(r'^!\d+ = !\{i64 \d+, !\d+, i64 8\}$',prepared,re.M):
+   invalid=invalid.replace(entry,entry.replace('i64 8','i64 7'))
+  assert invalid!=prepared
+  (a.out/'changed-container-source.ll').write_text(invalid)
+  run('changed-container-source',[a.field_tool.resolve(),'--input',a.out/'changed-container-source.ll',
+      '--btf',a.out/'matching.o','--table',a.out/'changed-container-source-scalar.tsv',
+      '--report',a.out/'changed-container-source-sites.tsv','--load-table',a.out/'changed-container-source-load.tsv'])
+  rows=list(csv.DictReader((a.out/'changed-container-source-sites.tsv').open(),delimiter='\t'))
+  assert all(r['status']=='unresolved' for r in rows if r['function']=='rotate'),rows
  summary=dict(late_writer_region_rechecked=True,late_unknown_call_retains_contract=True,extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0','read_return_member'],retained_obligations=['mixed:arg1','read_unknown','escape_parent','read_return_unknown'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

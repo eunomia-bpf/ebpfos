@@ -26,6 +26,17 @@ raw `results/proto-list-tree-writer-phases-20261010/layout-counterexample.gz`.
 
 ## Root cause
 
+The [October 13 VMA path/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
+finds the reverse attribution loss: the prepared source records an enclosing
+VMA at member offset 136, but the collector uses the native `rb_node` prototype
+and reports both stores at offset 24 as outside that type. Consume the source
+container view only after its original record/displacement and complete native
+layout match. Both stores then name `shared.rb_subtree_last` at VMA offset 160.
+Wrong layouts/stale offsets refuse; negative member-relative stores rebase
+correctly. Thirty-six existing field controls pass. Scoped KVM with the repaired
+row still rejects all three original objects at their earlier caller/scalar
+stops; correct write coordinates supply no pointee or lifetime proof.
+
 Opaque-pointer record layout sharing preserves address computation while
 losing the original source record name. Both nodes occupy two pointer words,
 but `list_head.prev` and `hlist_node.pprev` have different BTF pointee types
