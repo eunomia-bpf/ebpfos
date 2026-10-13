@@ -1,0 +1,1505 @@
+member,line_in_preview,record,key,value
+proto-ftrace-hash-equal-20261013-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/1.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-hash-equal-20261013-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-hash-equal-20261013-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-ftrace-hash-equal-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/reduced.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/0.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,rows,3
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns.length,5
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows.length,3
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][2],native
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][3],compiled
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][0],preflight
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][1],single original leaf extracted; no execution
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][2],unrun
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][3],unrun
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][4],results/proto-ftrace-hash-equal-20261013-preflight
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][1],fresh scoped extraction and separate native/eBPF KVM complete
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][2],0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-ftrace-hash-equal-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][4],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,10,observation,text,inlined lookup. Reuse the parser's [C++ backedge cut](../integer-parser-verified-steps/shape.cpp)
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,18,observation,text,"**Result.** Uncut rejects at 8,193 jumps after 95,637 processed instructions."
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,20,observation,text,"unchanged. All **806 compiled comparisons** preserve the Boolean result,"
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,24,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,55,observation,text,returns. Record word 4 selects the saved header; word 5 remains a result
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,57,observation,text,phases 1/2/3 select these headers; phase 4 returns completed status; invalid
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,77,observation,text,python3 experiments/proto/ftrace-hash-equal-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-ftrace-hash-equal-20261013-01/published-README.md.gz,78,observation,text,python3 experiments/proto/ftrace-hash-equal-verified-steps/extract.py --raw results/<fresh-run>
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,rows,1
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns.length,7
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[0],function
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[3],cause
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,counts.cause.verifier_limit: The sequence of # jumps is too complex.,1
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,outcomes.length,1
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,outcomes[0].function,ops_equal
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,outcomes[0].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows.length,1
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][0],ops_equal
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][3],verifier_limit: The sequence of # jumps is too complex.
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-ftrace-hash-equal-20261013-01/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-ftrace-hash-equal-20261013-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-ftrace-hash-equal-20261013-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/native-ir.log.gz,147,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,rows,403
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns.length,16
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[0],id
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[2],left_bits
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[3],right_bits
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[4],left_nodes
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[5],right_nodes
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[6],alias
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[7],result
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[8],loop_prefix_reads
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[9],left_entries
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[10],right_entries
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[11],bucket_backedges
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[12],left_backedges
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[13],right_backedges
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[14],reads
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,columns[15],raw
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.0,45
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.6,45
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.7,45
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.1,54
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.4,36
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.5,36
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.2,27
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.3,27
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.8,64
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.9,18
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.10,3
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.11,3
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.result.1,199
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,counts.result.0,204
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,outcomes.length,403
+proto-ftrace-hash-equal-20261013-01/published-native-edges.csv.gz,0,json,small_rows.length,403
+proto-ftrace-hash-equal-20261013-01/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/traced.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ftrace-hash-equal-20261013-01/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-ftrace-hash-equal-20261013-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native.o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/control""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/control-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/control-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,12,observation,text,`rb_next`. Reuse the parser's [C++ backedge cut](../integer-parser-verified-steps/shape.cpp)
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,20,observation,text,**Result.** Unsplit rejects at instruction 45 after 53 processed instructions.
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,26,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,33,observation,text,invalid-control entries leave all storage unchanged. The existing full-width
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,45,observation,text,the original WK function is still rejected. The test image is Linux
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,67,observation,text,the original result path finishes both volatile task reads. Invalid phases
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,74,observation,text,under `results/proto-deadline-next-20261013-02/`; failed preparation remains
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,83,observation,text,python3 experiments/proto/deadline-next-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-ftrace-hash-equal-20261013-01/deadline-shape-readback.md.gz,84,observation,text,python3 experiments/proto/deadline-next-verified-steps/extract.py --raw results/<fresh-run>
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,9,observation,text,"image and Boolean result, zero errors. The read-history extract independently"
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,14,observation,text,"WK `084455Z` records the original as compiled but rejected at the 8,193-jump"
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,19,observation,text,The original WK body remains rejected; [priority.csv](priority.csv) gives no
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,22,observation,text,"The unsplit private form rejects after 95,637 processed instructions, 1,022"
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,34,observation,text,left chain. A failed right key comparison returns before reading that node's
+proto-ftrace-hash-equal-20261013-01/published-analysis.md.gz,40,observation,text,sentinel survives pending returns; completed and invalid-phase calls change
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,rows,807
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns.length,18
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[2],column_3
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[3],column_4
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[4],column_5
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[5],column_6
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[6],column_7
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[7],column_8
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[8],column_9
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[9],column_10
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[10],column_11
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[11],column_12
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[12],column_13
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[13],column_14
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[14],column_15
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[15],column_16
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[16],column_17
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,columns[17],column_18
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/published-cases.csv.gz,0,json,small_rows.length,807
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,rows,4
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns.length,23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][8],remaining_loops
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][9],cuts
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][10],processed
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][11],limit
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][12],total_states
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][13],peak_states
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][14],independent_step
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][15],independent_group
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][16],cases
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][17],reads
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][1],-7
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][7],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][8],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][9],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][10],95637
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][11],1000000
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][12],1022
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][13],1022
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][21],The sequence of 8193 jumps is too complex.
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][2],257
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][3],1360
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][4],21776
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][5],256
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][6],26
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][7],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][8],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][9],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][10],416
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][11],1000000
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][12],31
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][13],31
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][14],1
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][15],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][16],403
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][17],104461
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][18],51403
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][19],3968
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][2],320
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][3],1645
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][4],21776
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][5],256
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][6],26
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][7],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][8],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][9],3
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][10],479
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][11],1000000
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][12],39
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][13],39
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][15],1
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][16],403
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][17],104461
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][18],3089
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][19],248
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-ftrace-hash-equal-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,121,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,432,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,594,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,595,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,599,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,605,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""01fec9af21f3ff53deea46c5e486742d"")"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,627,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-hash-equal-20261013-01/ir-16.log.gz,640,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-hash-equal-20261013-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/1.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-ftrace-hash-equal-20261013-01/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,121,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,432,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,467,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,468,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,472,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,478,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""01fec9af21f3ff53deea46c5e486742d"")"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,500,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-hash-equal-20261013-01/ir-1.log.gz,513,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-hash-equal-20261013-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/16.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv.length,16
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[3],host
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[5],4
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/compiled-guest/initramfs.gz
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-hash-equal-20261013-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-hash-equal-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,84,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !101"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,245,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,251,observation,text,"switch i64 %93, label %invalid ["
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,278,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,279,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,283,observation,text,"!7 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e152f2f234538e68110edb80eb4d4e5b"")"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,289,observation,text,"!13 = !DIFile(filename: ""results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""01fec9af21f3ff53deea46c5e486742d"")"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,311,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-hash-equal-20261013-01/ir-0.log.gz,324,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ftrace-hash-equal-20261013-01/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/traced.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/traced-shape.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/0.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-hash-equal-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-hash-equal-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[3],578299
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native-guest/initramfs.gz
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ftrace-hash-equal-20261013-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[3],578299
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/compiled-guest/initramfs.gz
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ftrace-hash-equal-20261013-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ftrace-hash-equal-20261013-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ftrace-hash-equal-20261013-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,function,ops_equal
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-ftrace-hash-equal-20261013-01/context.json.gz,0,json,scope,"Three nested bucket/entry/right-table searches; private hash objects, no new operation or full batch"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,.length,53
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].argv.length,3
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].argv[1],branch
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].argv[2],--show-current
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].stdout,"main
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[0].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].argv.length,3
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].argv[1],rev-parse
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].argv[2],HEAD
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].stdout,"910d11f4db8c60e709b2a18bc4b6c9da5af9fed2
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[1].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].argv[1],diff
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].argv[2],--cached
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].argv[3],--name-only
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[2].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv.length,21
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[1],add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[2],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[3],experiments/proto/ftrace-hash-equal-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[5],experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/boundaries.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[7],experiments/proto/ftrace-hash-equal-verified-steps/cases.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[8],experiments/proto/ftrace-hash-equal-verified-steps/cases.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[9],experiments/proto/ftrace-hash-equal-verified-steps/control.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[10],experiments/proto/ftrace-hash-equal-verified-steps/coverage.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[11],experiments/proto/ftrace-hash-equal-verified-steps/extract.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[12],experiments/proto/ftrace-hash-equal-verified-steps/fixture.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[13],experiments/proto/ftrace-hash-equal-verified-steps/measurements.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[14],experiments/proto/ftrace-hash-equal-verified-steps/native-edges.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[15],experiments/proto/ftrace-hash-equal-verified-steps/native.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[16],experiments/proto/ftrace-hash-equal-verified-steps/priority.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[17],experiments/proto/ftrace-hash-equal-verified-steps/reader.bpf.c
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[18],experiments/proto/ftrace-hash-equal-verified-steps/run.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[19],experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].argv[20],experiments/proto/deadline-next-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[3].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv.length,6
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[1],diff
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[2],--cached
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[3],--numstat
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[4],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].argv[5],experiments/proto/deadline-next-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].stdout,"21	0	experiments/proto/deadline-next-verified-steps/README.md
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[4].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].argv.length,3
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].argv[1],show
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].argv[2],HEAD:docs/implementation.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].stdout,"Linux source into verified eBPF components, boots and runs BusyBox with no
+`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
+functions (every member of the call closure admitted, no external native
+59 to 98 of 21,462, and nothing compiled and verified the whole image. From
+instructions with a 176-byte record. Private uncut reaches 1,000,001 processed.
+is not compiled. First builds/guests pass. No state refinement, cap, new"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[5].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].argv[1],hash-object
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].argv[2],-w
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].argv[3],--stdin
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].stdout,"33085c81947f5e881fe476a63022b70d267000a8
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[6].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[5],33085c81947f5e881fe476a63022b70d267000a8
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].argv[6],docs/implementation.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[7].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].argv[1],diff
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].argv[2],--cached
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].argv[3],--name-only
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].stdout,"experiments/proto/deadline-next-verified-steps/README.md
+experiments/proto/ftrace-hash-equal-verified-steps/README.md
+experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+experiments/proto/ftrace-hash-equal-verified-steps/run.py
+experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[8].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].argv[1],diff
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].argv[2],--cached
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].argv[3],--check
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[9].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].argv.length,3
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].argv[1],rev-parse
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].argv[2],HEAD
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].stdout,"910d11f4db8c60e709b2a18bc4b6c9da5af9fed2
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[10].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].argv[1],commit
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].argv[2],-m
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].argv[3],proto: preserve nested ftrace hash comparison across loop cuts
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].stdout,"create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/README.md
+create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/boundaries.csv
+create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/run.py
+create mode 100644 experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[11].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].argv.length,3
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].argv[1],rev-parse
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].argv[2],HEAD
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].stdout,"c4aca027c79882f3434f4ef188585454984033eb
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[12].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv.length,6
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[1],diff-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[2],--no-commit-id
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[3],--name-only
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[4],-r
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].argv[5],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].stdout,"experiments/proto/deadline-next-verified-steps/README.md
+experiments/proto/ftrace-hash-equal-verified-steps/README.md
+experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+experiments/proto/ftrace-hash-equal-verified-steps/run.py
+experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[13].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].stdout,"100644 blob c246232e0d4f542c963746872dbf255595c5f475	experiments/proto/ftrace-hash-equal-verified-steps/README.md
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[14].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[5],c246232e0d4f542c963746872dbf255595c5f475
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[15].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].stdout,"100644 blob 7dfa9e1367953f6b5987a94f01dd4e2c40f1ca71	experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[16].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[5],7dfa9e1367953f6b5987a94f01dd4e2c40f1ca71
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/analysis.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[17].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].stdout,"100644 blob 1886014badd4b4b99096f3f07ff2c94daccaf5ca	experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[18].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[5],1886014badd4b4b99096f3f07ff2c94daccaf5ca
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/attempts.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[19].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/boundaries.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].stdout,"100644 blob 1c20a034b9d7d5247506116b922df923271ac346	experiments/proto/ftrace-hash-equal-verified-steps/boundaries.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[20].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[5],1c20a034b9d7d5247506116b922df923271ac346
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/boundaries.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[21].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/cases.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].stdout,"100644 blob f6690e2860b38f98b62fb1b43280efb4fe0be9e4	experiments/proto/ftrace-hash-equal-verified-steps/cases.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[22].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[5],f6690e2860b38f98b62fb1b43280efb4fe0be9e4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/cases.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[23].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/cases.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].stdout,"100644 blob 8d4bc6b2a71d7697696d7a0a854aaaa52bc9729d	experiments/proto/ftrace-hash-equal-verified-steps/cases.h
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[24].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[5],8d4bc6b2a71d7697696d7a0a854aaaa52bc9729d
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/cases.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[25].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/control.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].stdout,"100644 blob 9d46481d512aba52b315dc1970b6e35b520968e0	experiments/proto/ftrace-hash-equal-verified-steps/control.cpp
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[26].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[5],9d46481d512aba52b315dc1970b6e35b520968e0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/control.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[27].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/coverage.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].stdout,"100644 blob 03db350cffca68d31db067aa28197e46c1728c04	experiments/proto/ftrace-hash-equal-verified-steps/coverage.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[28].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[5],03db350cffca68d31db067aa28197e46c1728c04
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/coverage.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[29].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/extract.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].stdout,"100644 blob 82859f98fdb1cf4712cb53111aa91211e92b5916	experiments/proto/ftrace-hash-equal-verified-steps/extract.py
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[30].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[5],82859f98fdb1cf4712cb53111aa91211e92b5916
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/extract.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[31].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/fixture.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].stdout,"100644 blob 4b34a6f1d1ce067e4ce2ec22259c8b08792c1d88	experiments/proto/ftrace-hash-equal-verified-steps/fixture.h
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[32].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[5],4b34a6f1d1ce067e4ce2ec22259c8b08792c1d88
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/fixture.h
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[33].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/measurements.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].stdout,"100644 blob ddd80855c277fbcca69b585f1d931b50ad14cd5d	experiments/proto/ftrace-hash-equal-verified-steps/measurements.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[34].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[5],ddd80855c277fbcca69b585f1d931b50ad14cd5d
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/measurements.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[35].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/native-edges.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].stdout,"100644 blob 6e438f4e22b01eda8dbe1ade868555997547773b	experiments/proto/ftrace-hash-equal-verified-steps/native-edges.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[36].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[5],6e438f4e22b01eda8dbe1ade868555997547773b
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/native-edges.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[37].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/native.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].stdout,"100644 blob a8ee820fab32aa0f637ae53665dcc4b189537a62	experiments/proto/ftrace-hash-equal-verified-steps/native.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[38].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[5],a8ee820fab32aa0f637ae53665dcc4b189537a62
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/native.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[39].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/priority.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].stdout,"100644 blob 0dd8066642b1463183d8a3b0b814681cfd93108c	experiments/proto/ftrace-hash-equal-verified-steps/priority.csv
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[40].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[5],0dd8066642b1463183d8a3b0b814681cfd93108c
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/priority.csv
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[41].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/reader.bpf.c
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].stdout,"100644 blob c52608d530763d2dc1263b2c69c09142fcdd69fe	experiments/proto/ftrace-hash-equal-verified-steps/reader.bpf.c
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[42].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[5],c52608d530763d2dc1263b2c69c09142fcdd69fe
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/reader.bpf.c
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[43].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/run.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].stdout,"100644 blob f4bd91a20706bc8cde703b73510493cfa8ee5484	experiments/proto/ftrace-hash-equal-verified-steps/run.py
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[44].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[5],f4bd91a20706bc8cde703b73510493cfa8ee5484
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/run.py
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[45].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].argv[4],experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].stdout,"100644 blob f5b470e62d02e7137ebfd634ac3f403d426e95cd	experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[46].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[5],f5b470e62d02e7137ebfd634ac3f403d426e95cd
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].argv[6],experiments/proto/ftrace-hash-equal-verified-steps/shape.cpp
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[47].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].argv[4],experiments/proto/deadline-next-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].stdout,"100644 blob f18e3eaa9fb51be1bdd3e4f3024c850692a0df45	experiments/proto/deadline-next-verified-steps/README.md
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[48].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[5],f18e3eaa9fb51be1bdd3e4f3024c850692a0df45
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].argv[6],experiments/proto/deadline-next-verified-steps/README.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[49].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv.length,5
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv[1],ls-tree
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv[2],c4aca027c79882f3434f4ef188585454984033eb
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv[3],--
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].argv[4],docs/implementation.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].stdout,"100644 blob 33085c81947f5e881fe476a63022b70d267000a8	docs/implementation.md
+"
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[50].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv.length,7
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[1],update-index
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[2],--add
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[3],--cacheinfo
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[4],100644
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[5],33085c81947f5e881fe476a63022b70d267000a8
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].argv[6],docs/implementation.md
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[51].stderr,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].argv.length,4
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].argv[0],git
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].argv[1],diff
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].argv[2],--cached
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].argv[3],--name-only
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].rc,0
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].stdout,
+proto-ftrace-hash-equal-20261013-01/publication.json.gz,0,json,[52].stderr,
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv.length,16
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[3],host
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[4],-smp
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[5],4
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[6],-m
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[7],1024
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native-guest/initramfs.gz
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[12],-append
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-ftrace-hash-equal-20261013-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ftrace-hash-equal-20261013-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/members"", ""--entry"", ""ops_equal"", ""--out"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source-graph.tsv""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/source-ir.log.gz,147,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/shape.cpp:3:
+proto-ftrace-hash-equal-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/sources/ftrace-hash-equal-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-ftrace-hash-equal-20261013-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/16.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-ftrace-hash-equal-20261013-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-ftrace-hash-equal-20261013-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-ftrace-hash-equal-20261013-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-hash-equal-20261013-01/native-serial.log.gz,1339,observation,text,PROTO_RESULTS_END
+proto-ftrace-hash-equal-20261013-01/native-host-guest.json.gz,0,json,returncode,0
+proto-ftrace-hash-equal-20261013-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ftrace-hash-equal-20261013-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-ftrace-hash-equal-20261013-01/compiled-serial.log.gz,6168,observation,text,PROTO_RESULTS_END
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,rows,13
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns.length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[0],category
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[1],cases
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[2],reads
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[3],left_entries
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[4],right_entries
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[5],bucket_backedges
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[6],left_backedges
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[7],right_backedges
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,columns[8],raw
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.true,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.false,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.equal_unique_sets,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.missing_key,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.duplicate_left,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.duplicate_right,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.count_mismatch,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.alias,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.empty_classification,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.inconsistent_count,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.collision,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.256_left_buckets,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,counts.category.63_entries,1
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows.length,13
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][0],true
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][1],199
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][2],75223
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][3],3160
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][4],27661
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][5],11127
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][6],2361
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][7],24501
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][0],false
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][1],204
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][2],29238
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][3],1089
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][4],11698
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][5],1992
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][6],678
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][7],10744
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][0],equal_unique_sets
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][1],45
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][2],23940
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][3],918
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][4],9042
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][5],3096
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][6],564
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][7],8124
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][0],missing_key
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][1],108
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][2],27864
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][3],1053
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][4],11271
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][5],1926
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][6],678
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][7],10326
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][0],duplicate_left
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][1],36
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][2],7020
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][3],918
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][4],918
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][5],3096
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][6],882
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][7],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][0],duplicate_right
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][1],36
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][2],2072
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][3],45
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][4],436
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][5],840
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][6],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][7],418
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][0],count_mismatch
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][1],45
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][2],99
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][3],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][4],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][5],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][6],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][7],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][0],alias
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][1],45
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][2],25812
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][3],918
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][4],9978
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][5],3096
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][6],564
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][7],9060
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][0],empty_classification
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][1],64
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][2],1172
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][3],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][4],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][5],1020
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][6],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][7],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][0],inconsistent_count
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][1],18
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][2],998
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][3],195
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][4],195
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][5],45
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][6],155
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][7],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][0],collision
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][1],6
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][2],15484
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][3],202
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][4],7519
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][5],0
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][6],196
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][7],7317
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][0],256_left_buckets
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][1],169
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][2],30981
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][3],1224
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][4],6554
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][5],12936
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][6],294
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][7],5375
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12].length,9
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][0],63_entries
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][1],74
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][2],69962
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][3],2442
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][4],30300
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][5],2919
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][6],1834
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][7],27894
+proto-ftrace-hash-equal-20261013-01/published-coverage.csv.gz,0,json,small_rows[12][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/16.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.function,ops_equal
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.verifier_class,verifier_limit
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.verifier_message,The sequence of 8193 jumps is too complex.
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,blocker.callee,ops_equal
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,blocker.functions,838
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-ftrace-hash-equal-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-ftrace-hash-equal-20261013-01/status-addition.json.gz,0,json,status,"[Nested hash comparison/CSV](../experiments/proto/ftrace-hash-equal-verified-steps/README.md): ops_equal's three exact backedges retain bucket index, left entry/key and right lookup position; step/group admit at 416/479 under unchanged limits. 806 separate-native KVM comparisons preserve 208,922 ordered reads, zero errors; 838 overlapping BusyBox paths, original gains zero. U shape tables also added to the earlier deadline candidate README. "
+proto-ftrace-hash-equal-20261013-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/shape"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/native.bc""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/ftrace-hash-equal-verified-steps/extract.py"", ""--raw"", ""results/proto-ftrace-hash-equal-20261013-01""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,observation,text,"{""native_original_calls"": 403, ""comparisons"": 806, ""reads"": 208922, ""pending"": 54492, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-7"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 3, ""remaining_loops"": 3, ""cuts"": 0, ""processed"": 95637, ""limit"": 1000000, ""total_states"": 1022, ""peak_states"": 1022, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""The sequence of 8193 jumps is too complex."", ""raw"": ""results/proto-ftrace-hash-equal-20261013-01""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""257"", ""jit_bytes"": ""1360"", ""map_bytes"": ""21776"", ""record_bytes"": 256, ""spills"": 26, ""source_loops"": 3, ""remaining_loops"": 0, ""cuts"": 3, ""processed"": 416, ""limit"": 1000000, ""total_states"": 31, ""peak_states"": 31, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 403, ""reads"": 104461, ""pending"": 51403, ""maximum_pending"": 3968, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ftrace-hash-equal-20261013-01""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""320"", ""jit_bytes"": ""1645"", ""map_bytes"": ""21776"", ""record_bytes"": 256, ""spills"": 26, ""source_loops"": 3, ""remaining_loops"": 0, ""cuts"": 3, ""processed"": 479, ""limit"": 1000000, ""total_states"": 39, ""peak_states"": 39, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 403, ""reads"": 104461, ""pending"": 3089, ""maximum_pending"": 248, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ftrace-hash-equal-20261013-01""}]}"
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,json_log_field,native_original_calls,403
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,json_log_field,comparisons,806
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,json_log_field,reads,208922
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,json_log_field,pending,54492
+proto-ftrace-hash-equal-20261013-01/extract.log.gz,2,json_log_field,errors,0
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,rows,3
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns.length,9
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[2],header
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[3],loop_depth
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[4],executed_backedges
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[5],cases
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[6],saved_state
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[7],resume
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows.length,3
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][1],ops_equal.bb.18 -> ops_equal.bb.12
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][2],ops_equal.bb.12
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][3],1
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][4],13119
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][5],133
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][6],incremented bucket index; captured left bucket array and size; right hash pointer
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][7],read next left bucket
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][1],ops_equal.bb.17 -> ops_equal.bb.14
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][2],ops_equal.bb.14
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][3],2
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][4],3039
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][5],121
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][6],"already read next left entry; current bucket index; right bucket array, zero-exponent test and shift"
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][7],read next left key; form right lookup bucket
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2].length,9
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][1],ops_equal.bb.16 -> ops_equal.bb.15
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][2],ops_equal.bb.15
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][3],3
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][4],35245
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][5],122
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][6],current mismatching right entry; captured left key and entry; bucket index and both hash parameters
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][7],read current right entry next field; compare following entry key
+proto-ftrace-hash-equal-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][8],results/proto-ftrace-hash-equal-20261013-01
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,rows,403
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns.length,19
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[0],id
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[1],kind
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[2],left_bits
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[3],right_bits
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[4],left_nodes
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[5],right_nodes
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[6],left_count
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[7],right_count
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[8],left_flags
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[9],right_flags
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[10],left_null
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[11],right_null
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[12],alias
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[13],result
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[14],traced_result
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[15],expected
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[16],reads
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[17],input_errors
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,columns[18],errors
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.0,45
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.6,45
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.7,45
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.1,54
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.4,36
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.5,36
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.2,27
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.3,27
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.8,64
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.9,18
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.10,3
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.kind.11,3
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.result.1,199
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.result.0,204
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.traced_result.1,199
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,counts.traced_result.0,204
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,outcomes.length,403
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.left_count.count,403
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.left_count.min,0.0
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.left_count.max,1.8446744073709552e+19
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.left_count.sum,1.1068046444225731e+20
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.right_count.count,403
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.right_count.min,0.0
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.right_count.max,1.8446744073709552e+19
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,numeric.right_count.sum,1.1068046444225731e+20
+proto-ftrace-hash-equal-20261013-01/published-native.csv.gz,0,json,small_rows.length,403
+proto-ftrace-hash-equal-20261013-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ftrace-hash-equal-20261013-01/work/1.o""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-01/compiled/1-verifier.log.gz,1397,observation,text,stack depth 0+0+0
+proto-ftrace-hash-equal-20261013-01/compiled/1-verifier.log.gz,1398,observation,text,processed 416 insns (limit 1000000) max_states_per_insn 0 total_states 31 peak_states 31 mark_read 0
+proto-ftrace-hash-equal-20261013-01/compiled/0-verifier.log.gz,115452,observation,text,stack depth 0+72+0
+proto-ftrace-hash-equal-20261013-01/compiled/0-verifier.log.gz,115453,observation,text,processed 95637 insns (limit 1000000) max_states_per_insn 4 total_states 1022 peak_states 1022 mark_read 0
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,rows,807
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns.length,18
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/cases.csv.gz,0,json,small_rows.length,807
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,309,observation,text,[    1.393402] kwatchdog (59) used greatest stack depth: 15160 bytes left
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,351,observation,text,"[    1.828041] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,358,observation,text,[    1.843032] busybox (69) used greatest stack depth: 13848 bytes left
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,359,observation,text,[    1.847182] busybox (70) used greatest stack depth: 13808 bytes left
+proto-ftrace-hash-equal-20261013-01/compiled/kernel.log.gz,361,observation,text,[    4.478339] control (74) used greatest stack depth: 13032 bytes left
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,rows,4
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][3],257
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1360
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][5],21776
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][3],320
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1645
+proto-ftrace-hash-equal-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][5],21776
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],806
+proto-ftrace-hash-equal-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,57,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,77,observation,text,libbpf: prog 'equal_entry': BPF program load failed: -E2BIG
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,78,observation,text,libbpf: prog 'equal_entry': failed to load: -E2BIG
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,79,observation,text,libbpf: failed to load object '/0.o'
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,136,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-hash-equal-20261013-01/compiled/control.log.gz,229,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ftrace-hash-equal-20261013-01/compiled/16-verifier.log.gz,1735,observation,text,stack depth 0+0+0+0
+proto-ftrace-hash-equal-20261013-01/compiled/16-verifier.log.gz,1736,observation,text,processed 479 insns (limit 1000000) max_states_per_insn 0 total_states 39 peak_states 39 mark_read 0
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,rows,403
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns.length,19
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[0],id
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[1],kind
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[2],left_bits
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[3],right_bits
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[4],left_nodes
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[5],right_nodes
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[6],left_count
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[7],right_count
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[8],left_flags
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[9],right_flags
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[10],left_null
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[11],right_null
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[12],alias
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[13],result
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[14],traced_result
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[15],expected
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[16],reads
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[17],input_errors
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,columns[18],errors
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.0,45
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.6,45
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.7,45
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.1,54
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.4,36
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.5,36
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.2,27
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.3,27
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.8,64
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.9,18
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.10,3
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.kind.11,3
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.result.1,199
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.result.0,204
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.1,199
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.0,204
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,outcomes.length,403
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.left_count.count,403
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.left_count.min,0.0
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.left_count.max,1.8446744073709552e+19
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.left_count.sum,1.1068046444225731e+20
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.right_count.count,403
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.right_count.min,0.0
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.right_count.max,1.8446744073709552e+19
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,numeric.right_count.sum,1.1068046444225731e+20
+proto-ftrace-hash-equal-20261013-01/native/cases.csv.gz,0,json,small_rows.length,403
+proto-ftrace-hash-equal-20261013-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ftrace-hash-equal-20261013-01/native/kernel.log.gz,350,observation,text,"[    1.363110] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ftrace-hash-equal-20261013-01/native/kernel.log.gz,357,observation,text,[    1.387087] busybox (68) used greatest stack depth: 13848 bytes left
+proto-ftrace-hash-equal-20261013-01/native/kernel.log.gz,358,observation,text,[    1.402676] busybox (72) used greatest stack depth: 13808 bytes left
+proto-ftrace-hash-equal-20261013-01/native/kernel.log.gz,359,observation,text,[    1.422579] control (73) used greatest stack depth: 13688 bytes left
+proto-ftrace-hash-equal-20261013-01:artifact-counts,0,json,regular_files,99
+proto-ftrace-hash-equal-20261013-01:artifact-counts,0,json,member_bytes,3614236
+proto-ftrace-hash-equal-20261013-01:artifact-counts,0,json,extensions..gz,99

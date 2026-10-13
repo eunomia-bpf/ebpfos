@@ -1,0 +1,20 @@
+member,line_in_preview,record,key,value
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,commit,71c9acf8275eed2fa9506fd2575ae5450c4b303e
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,prior_head,61b31c3b3d1e62cfc1667a73acb8fb82af8bd2c1
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,paths.length,4
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,paths[0],docs/lessons/function-unit-ids-follow-the-input-module.md
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,paths[1],experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/target-barriers-compilation-20261013.csv
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,paths[3],tools/componentizer/indirect_calls/barrier_report.py
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/indirect_calls/barrier_report.py,009cc7c3cdd2f0370d43998af559f90482dbe5f84cf94c0b955a13bd04ac44d1
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/target-barriers-compilation-20261013.csv,b44de853d311516e217886acaa3600b87576b2428ac56b189ee3901813b27c3a
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md,c0577eed7e77d08cb71893c156746ab7c123e9cf57ebc5af7ceaf1502b06ee7c
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/function-unit-ids-follow-the-input-module.md,cd6521559ac93737344e4c0223796851071405e6e66d2a0c3e5eec739c87908f
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-target-checkpoint-20261013/parent-publication.json.gz,0,json,kernel_gitlink,0c5966e526501339ed59d82dd66e76e910d1ae50
+sc-target-checkpoint-20261013:artifact-counts,0,json,regular_files,3
+sc-target-checkpoint-20261013:artifact-counts,0,json,member_bytes,473885
+sc-target-checkpoint-20261013:artifact-counts,0,json,extensions..gz,3

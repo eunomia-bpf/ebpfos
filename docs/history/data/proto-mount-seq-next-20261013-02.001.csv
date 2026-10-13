@@ -1,0 +1,512 @@
+member,line_in_preview,record,key,value
+proto-mount-seq-next-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/1.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-mount-seq-next-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-mount-seq-next-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-mount-seq-next-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/reduced.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/0.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-mount-seq-next-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/native-ir.log.gz,78,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-seq-next-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-seq-next-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-seq-next-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/control""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-mount-seq-next-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/ir-16.log.gz,153,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-seq-next-20261013-02/ir-16.log.gz,317,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-seq-next-20261013-02/ir-16.log.gz,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,477,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,481,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,487,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""432544666496dfdf6a4e3e46ad425448"")"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,510,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-seq-next-20261013-02/ir-16.log.gz,523,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-seq-next-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-mount-seq-next-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-mount-seq-next-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/ir-1.log.gz,153,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-seq-next-20261013-02/ir-1.log.gz,317,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-seq-next-20261013-02/ir-1.log.gz,349,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,350,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,354,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,360,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""432544666496dfdf6a4e3e46ad425448"")"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,383,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-seq-next-20261013-02/ir-1.log.gz,396,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-seq-next-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/16.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/compiled-guest/initramfs.gz
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-mount-seq-next-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-seq-next-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/ir-0.log.gz,127,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !132"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,207,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,213,observation,text,"switch i64 %49, label %invalid ["
+proto-mount-seq-next-20261013-02/ir-0.log.gz,241,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,242,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,246,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c0f52d62126eac0f01c8f08ff19456a"")"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,252,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""432544666496dfdf6a4e3e46ad425448"")"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,275,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-seq-next-20261013-02/ir-0.log.gz,288,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-seq-next-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/0.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-mount-seq-next-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-mount-seq-next-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[3],603054
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native-guest/initramfs.gz
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mount-seq-next-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],603054
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/compiled-guest/initramfs.gz
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mount-seq-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mount-seq-next-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-seq-next-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,function,m_next
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-mount-seq-next-20261013-02/context.json.gz,0,json,scope,Mount successor and final position write; private source objects; no new operation or full batch
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native-guest/initramfs.gz
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-mount-seq-next-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-seq-next-20261013-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/members"", ""--entry"", ""m_next"", ""--out"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source-graph.tsv""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/source-ir.log.gz,78,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-seq-next-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-seq-next-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-seq-next-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/shape.cpp:3:
+proto-mount-seq-next-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/sources/mount-seq-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-mount-seq-next-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/16.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-mount-seq-next-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-mount-seq-next-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-mount-seq-next-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mount-seq-next-20261013-02/native-serial.log.gz,2091,observation,text,PROTO_RESULTS_END
+proto-mount-seq-next-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-mount-seq-next-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-mount-seq-next-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mount-seq-next-20261013-02/compiled-serial.log.gz,1567,observation,text,PROTO_RESULTS_END
+proto-mount-seq-next-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.function,m_next
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 31
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,blocker.callee,m_next
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,blocker.functions,838
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-mount-seq-next-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-mount-seq-next-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-seq-next-20261013-02/work/1.o""], ""rc"": 0}"
+proto-mount-seq-next-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-mount-seq-next-20261013-02/compiled/1-verifier.log.gz,946,observation,text,stack depth 0+0+0+0+0
+proto-mount-seq-next-20261013-02/compiled/1-verifier.log.gz,947,observation,text,processed 230 insns (limit 1000000) max_states_per_insn 0 total_states 17 peak_states 17 mark_read 0
+proto-mount-seq-next-20261013-02/compiled/0-verifier.log.gz,561,observation,text,infinite loop detected at insn 28
+proto-mount-seq-next-20261013-02/compiled/0-verifier.log.gz,565,observation,text,stack depth 0+8+0+0+0
+proto-mount-seq-next-20261013-02/compiled/0-verifier.log.gz,566,observation,text,processed 60 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,rows,7345
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns.length,21
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-mount-seq-next-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-mount-seq-next-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-mount-seq-next-20261013-02/compiled/kernel.log.gz,349,observation,text,"[    1.319675] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-mount-seq-next-20261013-02/compiled/kernel.log.gz,356,observation,text,[    1.334852] busybox (69) used greatest stack depth: 13848 bytes left
+proto-mount-seq-next-20261013-02/compiled/kernel.log.gz,358,observation,text,[    2.586456] control (74) used greatest stack depth: 13008 bytes left
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],191
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1068
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],35152
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],254
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1353
+proto-mount-seq-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],35152
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],7344
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-mount-seq-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,56,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,73,observation,text,libbpf: prog 'mount_next_entry': BPF program load failed: -EINVAL
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,74,observation,text,libbpf: prog 'mount_next_entry': failed to load: -EINVAL
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,75,observation,text,libbpf: failed to load object '/0.o'
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,131,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-seq-next-20261013-02/compiled/control.log.gz,220,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-seq-next-20261013-02/compiled/16-verifier.log.gz,1284,observation,text,stack depth 0+0+0+0+0+0
+proto-mount-seq-next-20261013-02/compiled/16-verifier.log.gz,1285,observation,text,processed 293 insns (limit 1000000) max_states_per_insn 0 total_states 25 peak_states 25 mark_read 0
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,rows,3672
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns.length,18
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[1],tree
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[2],kind
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[3],variant
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[4],tag
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[5],nodes
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[6],query
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[7],rank
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[8],next
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[9],detached
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[10],result
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[11],traced_result
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[12],model
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[13],position
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[14],expected_position
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[15],events
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[16],input_errors
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,columns[17],errors
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,534
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,612
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,612
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,612
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.4,642
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.5,642
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.6,18
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.0,156
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968320,96
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968960,108
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968640,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969280,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969920,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969600,108
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294970240,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294970560,84
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971520,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971200,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971840,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294970880,78
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294972480,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294972160,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294972800,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294973120,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294973440,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294974720,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294974400,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294975040,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294974080,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294975680,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294975360,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976000,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294973760,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976960,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976640,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294977280,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976320,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294977920,60
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294977600,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294978240,48
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294979840,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294979520,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294980160,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294979200,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294980800,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294980480,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294981120,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294978880,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294982080,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294981760,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294982400,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294981440,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294983040,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294982720,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294983360,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294978560,42
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294984640,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294984320,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294984960,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294984000,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294985600,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294985280,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294985920,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294983680,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294986880,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294986560,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294987200,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294986240,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294987840,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294987520,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294988160,30
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294988480,12
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294988800,6
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.0,156
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294968320,96
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294968960,108
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294968640,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969280,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969920,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969600,108
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294970240,102
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294970560,84
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294971520,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294971200,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294971840,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294970880,78
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294972480,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294972160,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294972800,72
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294973120,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294973440,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294974720,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294974400,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294975040,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294974080,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294975680,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294975360,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294976000,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294973760,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294976960,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294976640,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294977280,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294976320,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294977920,60
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294977600,66
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294978240,48
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294979840,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294979520,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294980160,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294979200,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294980800,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294980480,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294981120,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294978880,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294982080,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294981760,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294982400,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294981440,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294983040,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294982720,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294983360,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294978560,42
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294984640,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294984320,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294984960,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294984000,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294985600,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294985280,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294985920,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294983680,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294986880,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294986560,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294987200,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294986240,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294987840,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294987520,36
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294988160,30
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294988480,12
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294988800,6
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,outcomes.length,3672
+proto-mount-seq-next-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-mount-seq-next-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-mount-seq-next-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.575412] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-mount-seq-next-20261013-02/native/kernel.log.gz,356,observation,text,[    1.588923] busybox (69) used greatest stack depth: 13848 bytes left
+proto-mount-seq-next-20261013-02/native/kernel.log.gz,357,observation,text,[    1.606423] busybox (72) used greatest stack depth: 13808 bytes left
+proto-mount-seq-next-20261013-02/native/kernel.log.gz,359,observation,text,[    1.749351] control (74) used greatest stack depth: 13592 bytes left
+proto-mount-seq-next-20261013-02:artifact-counts,0,json,regular_files,83
+proto-mount-seq-next-20261013-02:artifact-counts,0,json,member_bytes,2874933
+proto-mount-seq-next-20261013-02:artifact-counts,0,json,extensions..gz,83
