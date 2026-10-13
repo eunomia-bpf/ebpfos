@@ -7,6 +7,7 @@
 #include <linux/string.h>
 #include <asm/msr.h>
 #include <asm/gsseg.h>
+#include <asm/preempt.h>
 #include <asm/alternative.h>
 #include <asm/bug.h>
 #include <asm/nospec-branch.h>
@@ -28,6 +29,8 @@ CAPTURE(write_ibpb);
 CAPTURE(clear_bhb_loop);
 CAPTURE(nop_func);
 CAPTURE(asm_load_gs_index);
+CAPTURE(preempt_schedule_thunk);
+CAPTURE(preempt_schedule_notrace_thunk);
 CAPTURE(BUG_func);
 CAPTURE(__WARN_trap);
 CAPTURE(memcpy);

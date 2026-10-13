@@ -68,6 +68,12 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox debug/preemption boundary bulk/CSV](../experiments/p-asm-files/native-core-boundaries-20261013.md):
+**207 declared / 150 registered / 57 unavailable**, image `278cb70f36ce`.
+WK `140427Z`: 841 overlapping BusyBox closures; six original boundaries added,
+`__show_regs` newly compiles, no measured admission. V/SC inline call ABI remains;
+WK containing run pending. No native-entry differentials.
+
 [BusyBox selector boundary/CSV](../experiments/p-asm-files/native-gs-boundary-20261013.md):
 201 declared / 144 registered / 57 unavailable, image `9cd3b57d8af9`;
 original selector entry blocks 839 BusyBox closures / 614 native-set callers
@@ -341,6 +347,13 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `ebpfos_native_put_user_2` | Original checked `do_put_user_call` macro for 2-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
 | `ebpfos_native_put_user_4` | Original checked `do_put_user_call` macro for 4-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
 | `ebpfos_native_put_user_8` | Original checked `do_put_user_call` macro for 8-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
+
+| `native_get_debugreg` | Original debug-register getter; __show_regs: 841 BusyBox closures | P / V |
+| `__preempt_count_add` | Original single CPU-local preemption counter update; do_arch_prctl_64: 841 BusyBox closures | P / U |
+| `__preempt_count_sub` | Original CPU-local preemption counter update; do_arch_prctl_64: 841 BusyBox closures | P / U |
+| `__preempt_count_dec_and_test` | Original CPU-local decrement-and-test; do_arch_prctl_64: 841 BusyBox closures | P / U |
+| `preempt_schedule_thunk` | Original .S entry around the scheduling call; WK 140427Z: 841 BusyBox closures | P / V / SC |
+| `preempt_schedule_notrace_thunk` | Original .S entry around the scheduling call; WK 140427Z: 841 BusyBox closures | P / V / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 

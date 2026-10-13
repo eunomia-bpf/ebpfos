@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox debug/preemption boundaries/CSV](native-core-boundaries-20261013.md): WK `140427Z`
+ranks this class at **841 overlapping BusyBox closures**; P-owned losses 0.
+Bulk **207 declared / 150 registered / 57 unavailable**, image `278cb70f36ce`.
+Two original callers gain ten checked imports; `__show_regs` newly compiles,
+**0 admissions measured**. Sixteen compiler controls and registration boot pass.
+V/SC: inline thunk register ABI and ordinary caller dependencies remain;
+WK takes the image at its next boundary. No native-entry differentials.
+
 [BusyBox status conversion/CSV](native-status-shifts-20261013.md): completed WK
 `140427Z` ranks `do_arch_prctl_64` at **841 BusyBox closures**; P-owned losses 0.
 Two original user-store sites now bind (canonical native calls 6→8);

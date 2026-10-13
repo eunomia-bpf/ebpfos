@@ -54,3 +54,14 @@ task-entry production matches 117 complete native/compiled snapshots and
 48 original Linux calls; it does not repair general separate ELF packaging.
 That packaging still needs both retained logical compatibility and an agreed
 actual verifier ABI. No signature/layout check is weakened to admit it.
+
+## Original assembly prototype versus inline-call outputs, 2026-10-13
+
+The [BusyBox boundary bulk/CSV](../../experiments/p-asm-files/native-core-boundaries-20261013.md)
+registers both original preemption thunks from configured `typeof` declarations
+as `void()`. The actual `do_arch_prctl_64` inline call still returns an RSP
+constraint result; those are different interfaces. Bulk registration and
+source-boundary retention clear ten native sites and compile `__show_regs`,
+but cannot justify a fabricated C result or altered direction-flag/context
+effect for that inline call. Its scoped first failure stays recorded in
+`results/p-native-core-boundaries-20261013/`; caller admission remains unmeasured.

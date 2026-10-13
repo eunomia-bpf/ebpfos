@@ -13,6 +13,8 @@
 #include <asm/checksum.h>
 #include <asm/cpuid/api.h>
 #include <asm/desc.h>
+#include <asm/debugreg.h>
+#include <asm/preempt.h>
 #include <asm/fsgsbase.h>
 #include <asm/gsseg.h>
 #include <asm/io.h>
@@ -26,6 +28,10 @@
 
 #define RETAIN(name) \
 	static __typeof__(&name) const __used ebpfos_body_##name = &name
+RETAIN(native_get_debugreg);
+RETAIN(__preempt_count_add);
+RETAIN(__preempt_count_sub);
+RETAIN(__preempt_count_dec_and_test);
 RETAIN(native_irq_disable);
 RETAIN(native_irq_enable);
 RETAIN(native_local_irq_save);
