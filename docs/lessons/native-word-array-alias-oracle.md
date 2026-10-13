@@ -76,3 +76,12 @@ this specific sequential parser, not a proof for arbitrary C aliasing.
 
 - [Narrow assembly inputs retain upper register bits](narrow-asm-input-upper-register-bits.md).
 - [Nested guest logs need a separate archive review](nested-guest-log-archives.md).
+
+The October 13 [returned-container control/CSV](../../experiments/v-verifier/CONTAINER-RETURNED-READERS-20261013.md)
+repeats this mistake: a `struct rb_node *` slot was loaded through `word *`.
+Its 2,048 matching pairs remain diagnostic only. The corrected control returns
+`struct rb_node **`, loads the declared pointer type, then converts its value
+to a word; 2,048 fresh separate-native pairs match, ten globals verify at 614,
+and the corrected baseline caller rejects at 81 before execution. Both earlier
+and corrected raw archives are retained; matching output did not validate the
+initial alias. Review the storage/access types before crediting a native oracle.

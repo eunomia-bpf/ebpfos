@@ -73,22 +73,22 @@ source,serio_bus_match,reader,1,returned-reads.csv; read-calls.cpp
 source,serio_bus_match,loads,1,returned-reads.csv; read-calls.cpp
 source,serio_bus_match,returned_reader,0,returned-reads.csv; read-calls.cpp
 source,serio_bus_match,returned_loads,5,returned-reads.csv; read-calls.cpp
-summary,,scoped_roots,10,summary.json
-summary,,supporting_bodies,12,summary.json
-summary,,new_returned_views,4,summary.json
-summary,,earlier_rule_readers,5,summary.json
-summary,,remaining_contracts,1,summary.json
-summary,,paired_cases,2048,summary.json
-summary,,differences,0,summary.json
-summary,,distinct_results,1240,summary.json
-summary,,processed,614,summary.json
-summary,,globals,10,summary.json
-summary,,baseline_processed,81,summary.json
-summary,,baseline_failure,arg#0 requires BTF object offset 0,summary.json
-summary,,initial_missing_abi_processed,84,summary.json
-summary,,initial_missing_abi_bpf_executions,0,summary.json
-summary,,original_admissions,pending WK,summary.json
-summary,,full_image_run,False,summary.json
+summary,,scoped_roots,10,summary-corrected.json
+summary,,supporting_bodies,12,summary-corrected.json
+summary,,new_returned_views,4,summary-corrected.json
+summary,,earlier_rule_readers,5,summary-corrected.json
+summary,,remaining_contracts,1,summary-corrected.json
+summary,,paired_cases,2048,summary-corrected.json
+summary,,differences,0,summary-corrected.json
+summary,,distinct_results,1240,summary-corrected.json
+summary,,processed,614,summary-corrected.json
+summary,,globals,10,summary-corrected.json
+summary,,baseline_processed,81,summary-corrected.json
+summary,,baseline_failure,arg#0 requires BTF object offset 0,summary-corrected.json
+summary,,initial_missing_abi_processed,84,summary-corrected.json
+summary,,initial_missing_abi_bpf_executions,0,summary-corrected.json
+summary,,original_admissions,pending WK,summary-corrected.json
+summary,,full_image_run,False,summary-corrected.json
 address_control,,positive_cases,25,address-controls-final/summary.json
 address_control,,excluded_cases,38,address-controls-final/summary.json
 address_control,,read_address_argument_type_checks,True,address-controls-final/summary.json
@@ -119,5 +119,8 @@ container_control,older,retained_contracts,,controls/summary.json
 container_control,wrong-layout,retained_contracts,mixed;read_return_unknown;read_unknown;zero,controls/summary.json
 identity,L1,sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,image read in place
 identity,native,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image read in place
-family,default,source_instructions_unchanged,True,default-comparison.log
-family,reader,source_instructions_unchanged,True,reader-comparison.log
+family,default,source_instructions_unchanged,True,default-corrected-comparison.log
+family,reader,source_instructions_unchanged,True,reader-corrected-comparison.log
+source_validity,,native_slot_access_type,struct rb_node **,summary-corrected.json; corrected-source/experiments/v-verifier/record-byte-forward-control.c
+source_validity,,initial_word_alias_pairs_diagnostic_only,2048,summary-corrected.json; corrected-source/experiments/v-verifier/record-byte-forward-control.c
+source_validity,,initial_word_alias_pairs_credited,0,summary-corrected.json; corrected-source/experiments/v-verifier/record-byte-forward-control.c
