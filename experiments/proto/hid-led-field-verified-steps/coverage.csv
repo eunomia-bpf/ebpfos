@@ -1,0 +1,12 @@
+category,cases,reads,report_backedges,field_backedges,usage_backedges,raw
+found,565,98486,251,4808,74380,results/proto-hid-led-field-20261013-01
+missing,168,43996,98,1863,35880,results/proto-hid-led-field-20261013-01
+empty_report_list,48,48,0,0,0,results/proto-hid-led-field-20261013-01
+empty_report,36,132,24,0,0,results/proto-hid-led-field-20261013-01
+empty_usage_array,36,732,24,264,0,results/proto-hid-led-field-20261013-01
+interspersed_empty_fields,6,804,4,48,592,results/proto-hid-led-field-20261013-01
+duplicate_led_fields,9,1158,6,45,888,results/proto-hid-led-field-20261013-01
+high_byte_types,213,20272,115,1555,12396,results/proto-hid-led-field-20261013-01
+65_fields_and_usages,12,33195,0,480,31200,results/proto-hid-led-field-20261013-01
+256_fields,4,2577,0,638,0,results/proto-hid-led-field-20261013-01
+257_usages,12,33195,0,120,32640,results/proto-hid-led-field-20261013-01

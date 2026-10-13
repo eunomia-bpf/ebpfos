@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,3,0,61481,1000000,828,828,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-hid-led-field-20261013-01
+1,0,230,1195,287112,184,17,3,3,336,1000000,23,23,1,0,733,142482,0,117280,4368,0,,results/proto-hid-led-field-20261013-01
+16,0,293,1480,287112,184,17,3,3,399,1000000,31,31,1,1,733,142482,0,7178,273,0,,results/proto-hid-led-field-20261013-01

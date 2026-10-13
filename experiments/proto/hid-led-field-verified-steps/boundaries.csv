@@ -1,0 +1,4 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,hidinput_get_led_field.bb.1 -> hidinput_get_led_field.bb.2,hidinput_get_led_field.bb.2,349,215,already-read next report %11; report-list sentinel %4,report PHI %13 takes next report; read maxfield,0,results/proto-hid-led-field-20261013-01
+2,hidinput_get_led_field.bb.7 -> hidinput_get_led_field.bb.3,hidinput_get_led_field.bb.3,6671,324,incremented field index %43; report %13 and maxfield %17,field-index PHI %19 takes next index; read that field and maxusage,0,results/proto-hid-led-field-20261013-01
+3,hidinput_get_led_field.bb.5 -> hidinput_get_led_field.bb.6,hidinput_get_led_field.bb.6,110260,369,incremented usage index %34; usage base %33/maxusage %28; exact current field %24; outer report/field positions,usage-index PHI %36 takes next index; read next usage type without reloading current field,0,results/proto-hid-led-field-20261013-01

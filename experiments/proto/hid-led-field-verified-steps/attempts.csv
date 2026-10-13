@@ -1,0 +1,4 @@
+attempt,stage,outcome,native_kvm,compiled_kvm,raw
+1,scoped extraction and first build,original layout validated and original body retained,0,0,results/proto-hid-led-field-20261013-01
+1,separate guests,733 native calls and 1466 compiled comparisons; zero errors,1,1,results/proto-hid-led-field-20261013-01
+1,report extraction,ordered reads and all three phase counts match; zero errors,1,1,results/proto-hid-led-field-20261013-01
