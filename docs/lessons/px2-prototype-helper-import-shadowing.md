@@ -95,3 +95,10 @@ or verifier result comes from that host failure.
 ## Sized-buffer recurrence, 2026-10-12
 
 [Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) repeats `types.so` shadowing Python’s standard `types` module before a guest launches. Moving the controller into an orchestration subdirectory fixes lookup. The failed import is retained alongside the completed guest controls.
+
+The [IRQ frame controls/CSVs](../../experiments/p-asm-files/irq-family-20261013.md)
+repeat `PyInit_types` before any guest: the freshly built `types.so` sits beside
+the controller. Naming the plugins `btf-types-candidate.so` and
+`btf-types-control.so` restores standard-library lookup. The failed import is
+retained in `results/p-irq-family-20261013/python-shadow-diagnostic.log.gz`;
+28 host controls and both later owned KVM guests complete separately.

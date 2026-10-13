@@ -32,6 +32,15 @@ a duplicate commit or resetting other lanes' staging.
 
 ## What happened
 
+The [IRQ frame repair/CSVs](../../experiments/p-asm-files/irq-family-20261013.md)
+finds P's in-progress matcher hunks included in SC's shared-file commit
+`108723b46`. P retains that committed file and SC's count changes, then verifies
+a complete snapshot and an isolated control differing only in frame restoration.
+`results/p-irq-family-20261013/source-pin.json.gz` records the implementation
+pin; the publication adds the owned tests and evidence without a rollback or
+another implementation commit. Explicit paths need a final hunk-ownership
+review because another lane can edit the same path between checks and commit.
+
 WK's [October 12 shared publication repair/CSV](../history/wk-runs/wk-publication-batching-20261012.md)
 records six selected-hub commits in one minute despite the retention publisher's
 own cooldown. Each scope committed its pending and completed records separately;

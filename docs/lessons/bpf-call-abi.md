@@ -314,3 +314,17 @@ physical declaration with its actual ELF symbol. Its first copied encoded
 debug name is retained as a real link failure. Instructions stay unchanged;
 `.ksyms` keeps the kernel prototype. Seven compiler controls and eight paired
 KVM publications pass; no new WK admission gain is claimed.
+
+## Inlined frames can share locations across caller blocks, 2026-10-13
+
+The [IRQ family repair/CSVs](../../experiments/p-asm-files/irq-family-20261013.md)
+finds LLVM's caller branch carrying the same inline location as CLI in the
+APIC calibrator, and complete CLI frames cloned into two blocks in
+`perf_lock_task_context`. Grouping solely by source location falsely joins
+those instructions. Match each block's complete retained body; leave the
+caller branch and reject split partial bodies. The same check distinguishes
+ordinary inline-asm tail hints from C transfers: changing only CLI/STI hints
+leaves all 1,546 native APIC bytes equal. Attributes, operands, clobbers,
+explicit tail constraints, source identity and ABI still matter. Raw
+`results/p-irq-family-20261013/` retains the isolated plugins, complete producer
+chain and 28 controls; five originals newly compile, with WK admission pending.

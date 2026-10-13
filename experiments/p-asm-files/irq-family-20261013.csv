@@ -1,0 +1,143 @@
+id,function,kind,without_irq_registration,existing_irq_registration,isolated_rule_control,isolated_rule_candidate,final_stage,remaining_diagnostic,native_frames,native_refusals
+118,do_syscall_64,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_syscall_64,4,0
+390,intel_pmu_snapshot_arch_branch_stack,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+391,intel_pmu_snapshot_branch_stack,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,1
+395,__intel_pmu_snapshot_branch_stack,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+762,do_error_trap,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+766,handle_bug,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+773,exc_alignment_check,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+778,cond_local_irq_enable,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+779,cond_local_irq_disable,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+785,exc_int3,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exc_int3,2,0
+786,do_int3_user,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+800,exc_debug_user,original,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exc_debug_user,4,0
+804,math_error,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in math_error,2,0
+964,oops_begin,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+965,oops_end,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in oops_end
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in oops_end at line 2149360405",1,0
+1215,pit_timer_init,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+1233,tsc_cs_tick_stable,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+1317,amd_e400_c1e_apic_setup,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+1442,set_task_blockstep,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in set_task_blockstep at line 2147910855,2,1
+1667,umwait_cpu_online,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+1861,acpi_mp_play_dead,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+1874,machine_real_restart,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m in machine_real_restart at line 3412,1,0
+1887,nmi_shootdown_cpus,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+1946,play_dead_common,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+2009,calibrate_APIC_clock,original,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,9,1
+2429,exc_page_fault,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+2433,do_user_addr_fault,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_user_addr_fault at line 2147946918,1,0
+2443,__bad_area_nosemaphore,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __bad_area_nosemaphore,1,0
+2528,flush_tlb_mm_range,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_mm_range at line 2157338617,2,0
+2537,arch_tlbbatch_flush,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in arch_tlbbatch_flush at line 2157404079,2,0
+2902,cpuhp_thread_fun,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+2922,do_exit,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_exit,2,0
+2936,make_task_dead,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in make_task_dead at line 2149227851,1,0
+3002,takeover_tasklets,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+3004,run_ktimerd,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+3007,run_ksoftirqd,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,0
+3010,irq_exit_rcu,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_exit_rcu at line 2149357733,1,0
+3011,irq_exit,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_exit at line 2149357733,1,0
+3405,__cancel_work,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+3407,enable_work,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+3408,work_grab_pending,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+3445,rcu_work_rcufn,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+3448,mod_delayed_work_on,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+3451,flush_delayed_work,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+3658,kthread_use_mm,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_use_mm at line 2149229969,2,0
+3659,kthread_unuse_mm,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_unuse_mm at line 2149229969,2,0
+4329,migration_cpu_stop,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+4386,sched_ttwu_pending,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4388,wake_up_if_idle,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4408,_raw_spin_rq_lock_irqsave,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+4421,preempt_schedule_irq,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in preempt_schedule_irq at line 2148205072,2,0
+4437,sched_cpu_activate,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4439,sched_cpu_deactivate,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4441,sched_cpu_wait_empty,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_cpu_wait_empty at line 2148205072,2,0
+4513,active_load_balance_cpu_stop,original,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,2,1
+4535,sched_balance_softirq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4557,default_idle_call,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in default_idle_call at line 2149336078,1,0
+4558,call_cpuidle,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in call_cpuidle at line 2149336078,1,0
+4559,cpu_idle_poll,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in cpu_idle_poll at line 2149336078,3,0
+4700,sched_init_dl_servers,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4748,dequeue_task_idle,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4862,sched_clock_init_late,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4868,sched_clock_init,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+4870,sched_clock_tick_stable,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5031,_raw_write_unlock_irqrestore,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5032,_raw_write_unlock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5037,_raw_write_lock_irqsave,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5038,_raw_write_lock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5041,_raw_spin_unlock_irqrestore,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5042,_raw_spin_unlock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5047,_raw_spin_lock_irqsave,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5048,_raw_spin_lock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5051,_raw_read_unlock_irqrestore,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5052,_raw_read_unlock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5056,_raw_read_lock_irqsave,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5057,_raw_read_lock_irq,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5150,vprintk_store,original,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in vprintk_store at line 2149476665,5,0
+5211,add_to_rb,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5290,prb_reserve_in_last,original,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,2,0
+5297,_prb_commit,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5303,prb_reserve,original,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,2,0
+5377,irq_forced_thread_fn,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5436,poll_spurious_irqs,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5690,call_rcu_tasks_generic,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5750,raw_spin_lock_irqsave_sdp_contention,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5753,raw_spin_lock_irqsave_ssp_contention,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5813,start_poll_synchronize_rcu_common,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5819,note_gp_changes,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5877,rcu_cpu_kthread,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+5881,rcu_gp_init,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_gp_init at line 2149226642,3,0
+5905,rcutree_report_cpu_starting,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+5907,rcutree_migrate_callbacks,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+6141,exit_to_user_mode_loop,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exit_to_user_mode_loop
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exit_to_user_mode_loop
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exit_to_user_mode_loop at line 2147935528",2,0
+6144,irqentry_exit,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irqentry_exit at line 2147935528,2,0
+7297,tracing_set_cpumask,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+7578,function_stack_trace_call,original,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in function_stack_trace_call at line 2149212316,2,0
+8955,bpf_spin_lock,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+8974,bpf_spin_unlock,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+8998,copy_map_value_locked,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+9009,bpf_list_head_free,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+9010,bpf_rb_root_free,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+9235,htab_unlock_bucket,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+9803,bpf_res_spin_lock_irqsave,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+9805,bpf_res_spin_unlock_irqrestore,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+10523,perf_lock_task_context,original,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,4,0
+10722,toggle_bp_slot,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,9,0
+10726,rht_unlock,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+11164,__folio_batch_add_and_move,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+12423,get_page_from_freelist,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+12438,__rmqueue_pcplist,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+12459,free_one_page,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+12629,___slab_alloc,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,4,0
+13033,exec_mmap,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exec_mmap at line 2149119560,2,0
+13861,rht_lock,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+13862,rht_unlock.14809,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+13863,rht_assign_unlock,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+13866,simple_xattr_add,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,0
+14347,pidfs_add_pid,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,0
+14348,rht_unlock.15334,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+16002,acpi_power_off,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,1,0
+17271,acpi_processor_get_throttling_fadt,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+17272,acpi_processor_set_throttling_fadt,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+18395,mix_interrupt_randomness,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,0
+20010,amd_pstate_update,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,2
+20099,intel_cpufreq_trace,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,3,2
+20242,poll_idle,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in poll_idle at line 2149362329,2,0
+20450,dump_stack_lvl,original,assembly-requirements,assembly-requirements,not repeated,not repeated,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in dump_stack_lvl,3,0
+20682,___ratelimit,original,assembly-requirements,compiled,not repeated,not repeated,compiled,,4,0
+21138,__ebpfos_callback_112,auxiliary,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,3,0
+21141,__ebpfos_callback_115,auxiliary,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,3,0
+21143,__ebpfos_callback_117,auxiliary,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,3,0
+21144,__ebpfos_callback_118,auxiliary,assembly-requirements,assembly-requirements,assembly-requirements,compiled,compiled,,3,0
+21160,__ebpfos_callback_134,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21161,__ebpfos_callback_135,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21168,__ebpfos_callback_142,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21169,__ebpfos_callback_143,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21170,__ebpfos_callback_144,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21171,__ebpfos_callback_145,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0
+21455,__ebpfos_callback_11,auxiliary,assembly-requirements,compiled,not repeated,not repeated,compiled,,2,0

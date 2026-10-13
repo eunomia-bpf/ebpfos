@@ -289,7 +289,7 @@ unsigned long native_frame(void) { return 0; }
         'constant': before.replace(', 17, !dbg', ', 19, !dbg'),
         'flags': before.replace(' = shl i64 ', ' = shl nsw i64 '),
         'effect': before.replace('asm sideeffect ', 'asm '),
-        'tail_kind': before.replace(assembly, assembly.replace('tail call', 'call')),
+        'explicit_notail': before.replace(assembly, assembly.replace('tail call', 'notail call')),
         'checksum': re.sub(r'checksum: "[0-9a-f]+"', 'checksum: "' + '0' * 32 + '"', before),
         'source_type': before.replace('encoding: DW_ATE_unsigned', 'encoding: DW_ATE_signed'),
         'incomplete': before.replace(scalar, re.sub(r'!dbg !\d+', '!dbg !' + caller_dbg, scalar)),
@@ -304,7 +304,8 @@ unsigned long native_frame(void) { return 0; }
         refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-negative.ll',
                       '-o', work / 'inline-refused.bc', env=env)
         assert 'refused frame' in refused.stderr, (name, refused.stderr)
-        assert '"native_inline_refusals":1' in refused.stdout, (name, refused.stdout)
+        refusals = 2 if name == 'split_frame' else 1
+        assert f'"native_inline_refusals":{refusals}' in refused.stdout, (name, refused.stdout)
         run('opt', '-passes=no-op-module', work / 'inline-negative.ll', '-o', work / 'inline-control.bc')
         refused_ir = run('llvm-dis', work / 'inline-refused.bc', '-o', '-').stdout.splitlines()[1:]
         control_ir = run('llvm-dis', work / 'inline-control.bc', '-o', '-').stdout.splitlines()[1:]
@@ -382,6 +383,15 @@ void void_caller(void) { observer(1); native_void_frame(); observer(2); }
     print('native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS')
     instructions = [line for line in before.splitlines() if ' asm ' in line]
     output = instructions[0].strip().split(' = ')[0]
+    non_tail = before
+    for instruction in instructions:
+        non_tail = non_tail.replace(instruction, instruction.replace('tail call ', 'call '))
+    assert non_tail != before
+    (work / 'void-inline-non-tail.ll').write_text(non_tail)
+    restored = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'void-inline-non-tail.ll',
+                   '-o', work / 'void-inline-non-tail.bc', env=env)
+    assert '"native_inline_frames":1' in restored.stdout and '"native_inline_refusals":0' in restored.stdout
+    print('native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS')
     changed = {
         'effect': before.replace('asm sideeffect ', 'asm ', 1),
         'memory_clobber': before.replace('~{memory},', '', 1),
@@ -390,18 +400,46 @@ void void_caller(void) { observer(1); native_void_frame(); observer(2); }
         'intermediate_escape': before.replace(instructions[1], instructions[1] + '\n  call void @observer(i64 ' + output + ')'),
         'foreign_instruction': before.replace(instructions[1], '  call void @observer(i64 3)\n' + instructions[1]),
         'split_frame': before.replace(instructions[1], '  br label %split\nsplit:\n' + instructions[1]),
+        'explicit_notail': before.replace(instructions[0], instructions[0].replace('tail call ', 'notail call ')),
     }
     for name, ir in changed.items():
         assert ir != before, name
         (work / 'void-inline-negative.ll').write_text(ir)
         refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'void-inline-negative.ll',
                       '-o', work / 'void-inline-refused.bc', env=env)
-        assert '"native_inline_refusals":1' in refused.stdout and 'refused frame' in refused.stderr, (name, refused)
+        refusals = 2 if name == 'split_frame' else 1
+        assert f'"native_inline_refusals":{refusals}' in refused.stdout and 'refused frame' in refused.stderr, (name, refused)
         run('opt', '-passes=no-op-module', work / 'void-inline-negative.ll', '-o', work / 'void-inline-control.bc')
         refused_ir = run('llvm-dis', work / 'void-inline-refused.bc', '-o', '-').stdout.splitlines()[1:]
         control_ir = run('llvm-dis', work / 'void-inline-control.bc', '-o', '-').stdout.splitlines()[1:]
         assert refused_ir == control_ir, name
         print('native_void_inline_' + name + '_refusal PASS')
+
+    source.write_text(source.read_text() + '''
+void cloned_void_caller(unsigned choose) {
+    if (choose) { observer(3); native_void_frame(); observer(4); }
+    else { observer(5); native_void_frame(); observer(6); }
+}
+''')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'void-cloned.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'void-cloned-template.bc')
+    ir = run('llvm-dis', work / 'void-cloned.bc', '-o', '-').stdout
+    helper = re.search(r'!(\d+) = distinct !DISubprogram\(name: "native_void_frame"', ir).group(1)
+    locations = list(re.finditer(r'!(\d+) = !DILocation\([^\n]*scope: !' + helper + r', inlinedAt: !(\d+)\)', ir))
+    callers = list(dict.fromkeys(m.group(2) for m in locations))
+    assert len(callers) == 3, callers
+    for location in reversed(locations):
+        if location.group(2) == callers[2]:
+            changed = location.group().rsplit('inlinedAt: !', 1)[0] + 'inlinedAt: !' + callers[1] + ')'
+            ir = ir[:location.start()] + changed + ir[location.end():]
+    (work / 'void-cloned.ll').write_text(ir)
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'void-cloned.ll',
+                 '-o', work / 'void-cloned-import.bc', env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'void-cloned-template.bc')})
+    assert '"native_inline_frames":3' in result.stdout, result.stdout
+    after = run('llvm-dis', work / 'void-cloned-import.bc', '-o', '-').stdout
+    assert ' asm ' not in after and after.count('call void @native_void_frame()') == 3
+    assert 'br i1 ' in after
+    print('native_void_cloned_complete_blocks_preserve_caller_branch PASS')
 
 
 def unsupported_inline_frame_controls(work, plugin):
@@ -446,7 +484,7 @@ unsigned long native_multiblock_frame(void) { return 0; }
     run('opt', '-passes=no-op-module', work / 'unsupported-inline.bc', '-o', baseline)
     result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'unsupported-inline.bc',
                  '-o', work / 'unsupported-import.bc', env=env)
-    assert '"native_inline_frames":0' in result.stdout and '"native_inline_refusals":2' in result.stdout
+    assert '"native_inline_frames":0' in result.stdout and '"native_inline_refusals":5' in result.stdout
     assert (work / 'unsupported-import.bc').read_bytes() == baseline.read_bytes()
     assert 'argument-bearing or multi-block boundary is not supported' in result.stderr
     print('native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS')

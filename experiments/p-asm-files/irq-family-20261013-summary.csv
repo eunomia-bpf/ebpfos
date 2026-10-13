@@ -1,0 +1,54 @@
+kind,check,key_data,verdict
+scope,original IRQ failures,128,selected from WK source checkpoint
+scope,compiler auxiliaries,11,separate
+scope,initial paired bodies,139,139 without IRQ imports fail
+scope,originals compiling with existing imports,93,host only
+scope,auxiliaries compiling with existing imports,7,host only
+rule,isolated paired bodies,12,common source snapshot; frame function only differs
+rule,new originals compiling,5,host only; WK admission pending
+rule,new auxiliaries compiling,4,host only
+scope,originals with compiled products,98,host only
+scope,auxiliaries with compiled products,11,host only
+scope,remaining CLI/STI diagnostics,0,pass
+scope,remaining CPU/context bodies,27,unresolved
+scope,remaining far jump bodies,1,unresolved
+scope,remaining C-call/DF bodies,2,unresolved
+family,native cases,1024,pass
+family,candidate cases,4096,pass
+family,IF/data mismatches,0,pass
+native codegen,APIC caller tail-hint text,1546,identical bytes; not executed
+host,focused frame controls,28,pass
+diagnostic,Python types.so shadow,1,corrected plugin name; no guest launched
+publication,matcher implementation,108723b46,included by concurrent shared-file commit
+host,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence,1,pass
+host,native_inline_opcode_refusal,1,pass
+host,native_inline_constant_refusal,1,pass
+host,native_inline_flags_refusal,1,pass
+host,native_inline_effect_refusal,1,pass
+host,native_inline_explicit_notail_refusal,1,pass
+host,native_inline_checksum_refusal,1,pass
+host,native_inline_source_type_refusal,1,pass
+host,native_inline_incomplete_refusal,1,pass
+host,native_inline_intermediate_escape_refusal,1,pass
+host,native_inline_foreign_instruction_refusal,1,pass
+host,native_inline_split_frame_refusal,1,pass
+host,native_inline_missing_result_use_refusal,1,pass
+host,native_inline_template_calling_convention_refusal,1,pass
+host,native_inline_mixed_module_restores_match_and_preserves_refused_frame,1,pass
+host,native_inline_missing_template_unequal_names_refusal,1,pass
+host,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence,1,pass
+host,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer,1,pass
+host,native_void_inline_effect_refusal,1,pass
+host,native_void_inline_memory_clobber_refusal,1,pass
+host,native_void_inline_checksum_refusal,1,pass
+host,native_void_inline_incomplete_refusal,1,pass
+host,native_void_inline_intermediate_escape_refusal,1,pass
+host,native_void_inline_foreign_instruction_refusal,1,pass
+host,native_void_inline_split_frame_refusal,1,pass
+host,native_void_inline_explicit_notail_refusal,1,pass
+host,native_void_cloned_complete_blocks_preserve_caller_branch,1,pass
+host,native_inline_unsupported_arguments_and_blocks_preserve_original_input,1,pass
+guest,oracle:elapsed_seconds,7.034767789766192,complete
+guest,oracle:host_reclaimed,True,pass
+guest,candidate:elapsed_seconds,7.035439621657133,complete
+guest,candidate:host_reclaimed,True,pass

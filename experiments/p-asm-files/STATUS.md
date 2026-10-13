@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[IRQ family repair/CSVs](irq-family-20261013.md): all 128 original CLI/STI
+blockers and 11 callbacks checked together. Five originals/four callbacks
+add compilation after the matcher fix; 98 originals/11 callbacks now have
+products, with zero IRQ refusals. Fresh 4,096 comparisons and 28 host controls
+pass; both guests reclaimed. Code landed in shared SC `108723b46`; WK gains pending.
+
 [GS register envelopes/CSVs](native-gsbase-20261013.md): three original IRQ/CPU
 feature envelopes registered. One family matches 4,096 compiled/1,024 native
 cases; eight contract controls pass and both guests are reclaimed. Writer
