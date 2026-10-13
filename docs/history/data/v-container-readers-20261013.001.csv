@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+v-container-readers-20261013/validation.json.gz,0,json,scoped_roots,24
+v-container-readers-20261013/validation.json.gz,0,json,reader_roots,14
+v-container-readers-20261013/validation.json.gz,0,json,reader_arguments,15
+v-container-readers-20261013/validation.json.gz,0,json,retained_roots,10
+v-container-readers-20261013/validation.json.gz,0,json,checked_read_calls,44
+v-container-readers-20261013/validation.json.gz,0,json,paired_cases,2048
+v-container-readers-20261013/validation.json.gz,0,json,differences,0
+v-container-readers-20261013/validation.json.gz,0,json,distinct_results,1240
+v-container-readers-20261013/validation.json.gz,0,json,processed,574
+v-container-readers-20261013/validation.json.gz,0,json,globals,8
+v-container-readers-20261013/validation.json.gz,0,json,baseline_processed,67
+v-container-readers-20261013/validation.json.gz,0,json,baseline_failure,arg#0 requires BTF object offset 0
+v-container-readers-20261013/validation.json.gz,0,json,original_admissions,pending WK
+v-container-readers-20261013/validation.json.gz,0,json,full_image_run,false
+v-container-readers-20261013/validation.json.gz,0,json,archived_files,2205
+v-container-readers-20261013/validation.json.gz,0,json,archived_bytes,76122541
+v-container-readers-20261013/validation.json.gz,0,json,owned_files.length,9
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[0],tools/componentizer/idioms/container_argument_contracts.h
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[1],tools/componentizer/idioms/test_container_argument_contracts.py
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[2],experiments/v-verifier/record-byte-forward-control.c
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[3],experiments/v-verifier/CONTAINER-READERS-20261013.md
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[4],experiments/v-verifier/CONTAINER-READERS-20261013.csv
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[5],experiments/v-verifier/STATUS.md
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[6],docs/implementation.md
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[7],docs/lessons/duplicate-native-btf-record-contracts.md
+v-container-readers-20261013/validation.json.gz,0,json,owned_files[8],docs/lessons/target-triple-before-specific-pass.md
+v-container-readers-20261013:artifact-counts,0,json,regular_files,2
+v-container-readers-20261013:artifact-counts,0,json,member_bytes,76123038
+v-container-readers-20261013:artifact-counts,0,json,extensions..gz,2
