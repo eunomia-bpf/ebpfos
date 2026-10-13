@@ -1,0 +1,2 @@
+raw,function,source_bytes,lowered_bytes,lowering_rc,kvm_execution
+/workspaces/repository/results/proto-hrtimer-jit-20261013-preflight,hrtimer_active,9213512,9212536,0,unrun; host preparation only

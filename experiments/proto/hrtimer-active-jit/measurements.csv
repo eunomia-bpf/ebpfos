@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,phase1,phase2,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,4,32,0,2,2,0,89,1000000,8,8,0,0,0,0,0,0,0,0,0,infinite loop detected,results/proto-hrtimer-active-jit-20261013-02
+1,0,261,1416,100480,14,112,10,2,0,2,438,1000000,42,42,1,0,40,1568,1352,8,1344,256,0,,results/proto-hrtimer-active-jit-20261013-02
+16,0,324,1701,100480,14,112,10,2,0,2,536,1000000,54,54,1,1,40,1568,84,0,84,16,0,,results/proto-hrtimer-active-jit-20261013-02

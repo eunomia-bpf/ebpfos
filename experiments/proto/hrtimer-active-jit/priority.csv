@@ -1,0 +1,2 @@
+function,wk_run,cause,state,busybox_events,blocked_paths,previous_measured_readmes,question,raw
+hrtimer_active,wk-20261012T212637Z,loop_bound: infinite loop detected at insn #,rejected,3,844,3,execute admitted timer steps; preserve both retry paths,results/proto-hrtimer-active-jit-20261013-02

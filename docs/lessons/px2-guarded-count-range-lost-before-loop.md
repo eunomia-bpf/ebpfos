@@ -21,6 +21,17 @@ comparisons preserve all reads and results. [Attempts CSV](../../experiments/pro
 and raw `results/proto-sched-clock-verified-steps-20261012-03/`, `-04/`
 retain the failure and repair. This supplies no typed kernel GS authority.
 
+The October 13 [timer JIT execution follow-up](../../experiments/proto/hrtimer-active-jit/analysis.md)
+repeats this trap in a private field adapter. Its first returning load rejects
+at 189 processed instructions: the guard constrains `address - base`, while
+the eventual map addition uses the original address register with an unbounded
+minimum. No timer BPF entry executes in that attempt. Selecting constant loads
+for the six actual timer/base fields repairs only the fixture. The unchanged
+cut then executes 80 comparisons and 3,136 ordered reads with zero errors;
+completed native evidence is reused after checking the unchanged native
+object, controller and image. Raw `results/proto-hrtimer-active-jit-20261013-01/`
+and `-02/` retain both attempts. This establishes no live timer memory contract.
+
 On 2026-10-10, [6b1baea1](https://github.com/eunomia-bpf/ebpfos/commit/6b1baea1)
 published the six KVM load verdicts, separate native checks and guard states.
 

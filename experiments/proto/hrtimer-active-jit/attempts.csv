@@ -1,0 +1,6 @@
+raw,scope,quantum,load_rc,processed,limit,total_states,executed_cases,reason
+results/proto-hrtimer-active-jit-20261013-01,first adapter; native completes; BPF source entries unrun,0,-22,89,1000000,8,0,infinite loop detected
+results/proto-hrtimer-active-jit-20261013-01,first adapter; native completes; BPF source entries unrun,1,-22,189,1000000,17,0,map pointer plus unbounded address register
+results/proto-hrtimer-active-jit-20261013-02,six constant field reads; native reused; actual JIT execution,0,-22,89,1000000,8,0,infinite loop detected
+results/proto-hrtimer-active-jit-20261013-02,six constant field reads; native reused; actual JIT execution,1,0,438,1000000,42,40,
+results/proto-hrtimer-active-jit-20261013-02,six constant field reads; native reused; actual JIT execution,16,0,536,1000000,54,40,
