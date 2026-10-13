@@ -944,3 +944,19 @@ registration, product change or new KOperation. Live reader/lifetime/result
 authority and compiled entry remain open; native-aware ranking is pending.
 Next distinct BusyBox candidate: `tree_contains_unbindable`, subject to WK
 re-ranking and existing measurements.
+
+The [unbindable-mount prototype/CSVs](../experiments/proto/mount-unbindable-verified-steps/README.md)
+uses `tree_contains_unbindable`, a loop-bound blocker on three completed-WK
+BusyBox paths. The unchanged two-edge cut admits at 242/305 processed
+instructions; uncut rejects at 136. All 1,200 separate-native/JIT comparisons
+preserve 268,826 ordered reads, zero errors; 600 original calls match an
+independent flag/preorder model. Positive results stop at the private flag
+before reading the matching mount's links; negative walks exclude marked
+outside parents/siblings and ignore public-field decoys. Native reads recover
+34,515 outer and 15,147 parent edges, matching every single-step phase.
+The README gives U exact cut placement, the unchanged 136-byte record and
+resumption with the captured subtree root. No failed build/guest, source cap,
+encoding refinement, registration, product change or new KOperation. Live
+mount lifetime, locking, caller authority and compiled entry remain open;
+native-aware ranking is pending. Next distinct BusyBox candidate:
+`find_deepest_state`, subject to WK re-ranking and existing measurements.

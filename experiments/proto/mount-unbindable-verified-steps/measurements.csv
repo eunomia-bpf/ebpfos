@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,2,2,0,136,1000000,12,12,1,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 50,350,results/proto-mount-unbindable-20261013-01,unrun
+1,0,164,839,366624,136,11,2,0,2,242,1000000,20,20,1,1,0,600,134413,0,51462,49662,1022,0,,47246,results/proto-mount-unbindable-20261013-02,results/proto-mount-unbindable-20261013-01
+16,0,227,1124,366624,136,11,2,0,2,305,1000000,28,28,1,1,1,600,134413,0,4643,2843,63,0,,58275,results/proto-mount-unbindable-20261013-02,results/proto-mount-unbindable-20261013-01

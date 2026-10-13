@@ -1,0 +1,8 @@
+category,cases,visits,events,outer_backedges,parent_backedges,maximum_events,raw
+null_root,40,0,0,0,0,0,results/proto-mount-unbindable-20261013-01
+found,185,7325,24163,7140,1329,2043,results/proto-mount-unbindable-20261013-01
+full_negative_walk,375,27750,110250,27375,13818,2046,results/proto-mount-unbindable-20261013-01
+match_at_root,75,75,75,0,0,1,results/proto-mount-unbindable-20261013-01
+public_flag_decoy,35,3410,13580,3380,1701,2046,results/proto-mount-unbindable-20261013-01
+all_private_flag_bits,320,21270,84202,20950,10474,510,results/proto-mount-unbindable-20261013-01
+deep_chain,8,2054,6146,2046,1022,2046,results/proto-mount-unbindable-20261013-01

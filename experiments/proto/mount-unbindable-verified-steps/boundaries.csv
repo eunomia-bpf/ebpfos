@@ -1,0 +1,3 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,raw
+1,next_mount_flags,tree_contains_unbindable.bb.1,1,34515,470,results/proto-mount-unbindable-20261013-01
+2,continue_parent_climb,tree_contains_unbindable.bb.3,2,15147,382,results/proto-mount-unbindable-20261013-01

@@ -1,0 +1,2 @@
+function,completed_run,busybox_paths,cause,owner,source,native_aware_admission,next_candidate
+tree_contains_unbindable,wk-20261012T163930Z,3,loop_bound: infinite loop detected at insn #,U,docs/history/wk-runs/wk-busybox-coverage-20261012.csv,pending,find_deepest_state
