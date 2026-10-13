@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-pending-defer-20261013-01,native,pcpu_block_update,8703,5081
+rt-pending-defer-20261013-01,compiled,pcpu_block_update,10430,6488
+rt-pending-defer-runtime-20261013-01,native,pcpu_block_update,15907,9065
+rt-pending-defer-runtime-20261013-01,compiled,pcpu_block_update,13736,7972

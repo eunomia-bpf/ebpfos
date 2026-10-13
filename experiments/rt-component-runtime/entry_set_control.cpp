@@ -382,6 +382,77 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
 #endif
   observe_arrival(trial,"claimed_in_published_set",index);return data.slots[index].incarnation;};
+#ifdef RT_REFERENCE_DEFER
+ unsigned pending_deferrals=0,defer_races=0,executing_defer_refusals=0,completed_defer_refusals=0,stale_deferred_entries=0;
+ std::ofstream defer_states("/output/defer-states.csv"),defer_attempts("/output/defer-attempts.csv");
+ defer_states<<"trial,event,claimant,result,source_calls_before,source_calls_after,record_before,record_after,slot_before,slot_after\n";
+ defer_attempts<<"trial,actor,claimant,result,attempts\n";
+ auto record_defer=[&](unsigned trial,const char *event,ebpfos_u64 token,long long result,unsigned source_before,
+  const ebpfos_arrival_record &before,const ebpfos_execution_slot &slot,unsigned index){
+  defer_states<<trial<<','<<event<<','<<token<<','<<result<<','<<source_before*2<<','<<outer_calls*2;
+  auto hex=[&](const void *pointer,unsigned size){defer_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)defer_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&before,sizeof(before));hex(&data.arrivals[index],sizeof(before));hex(&slot,sizeof(slot));hex(&data.slots[index],sizeof(slot));defer_states<<'\n';defer_states.flush();
+ };
+ auto refuse_defer=[&](unsigned trial,unsigned index,ebpfos_u64 token,int expected,const char *event){
+  auto before=data.arrivals[index];auto slot=data.slots[index];unsigned source_before=outer_calls;
+  auto result=invoke(RT_SET_ARRIVAL_DEFER,index,0,token);expect(result,expected,event);
+  failures+=memcmp(&before,&data.arrivals[index],sizeof(before)) || memcmp(&slot,&data.slots[index],sizeof(slot)) || source_before!=outer_calls;
+  record_defer(trial,event,token,result,source_before,before,slot,index);
+ };
+#ifdef RT_DEFER_CLOSED
+ std::ofstream defer_closed("/output/defer-closed.csv");defer_closed<<"trial,version,closed_before,closed_after,scan_before,scan_after,begin_closed,record_after,record_reopened\n";
+#endif
+ auto defer_pending=[&](unsigned trial,unsigned index,ebpfos_u64 token){
+#ifdef RT_DEFER_CLOSED
+  auto deferred_version=rt_set_binding(&data)->code_version;
+  expect(invoke(RT_SET_GATE),0,"close entries with a pending bound input");
+  auto scan_before=invoke(RT_SET_SCAN,0,0,deferred_version);expect(scan_before,-EBUSY,"pending reservation blocks closed drain");
+#endif
+#ifndef RT_UNSAFE_DEFER
+  refuse_defer(trial,index,token+2,-ESTALE,"wrong_claimant");
+#endif
+  auto before=data.arrivals[index];auto slot=data.slots[index];unsigned source_before=outer_calls;long long result=0;
+#ifdef RT_RACING_DEFER
+  std::atomic<unsigned> ready{0};std::atomic<bool> go{false};long long answers[2]={};unsigned attempts[2]={};
+  auto cancel=[&](unsigned actor){cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+actor)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   ready.fetch_add(1);while(!go.load())std::this_thread::yield();auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+   do{answers[actor]=private_command(RT_SET_ARRIVAL_DEFER,index,0,token);++attempts[actor];if(answers[actor]!=-EAGAIN)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline);
+  };
+  std::thread threads[2]={std::thread(cancel,0),std::thread(cancel,1)};auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while(ready.load()!=2 && std::chrono::steady_clock::now()<deadline)std::this_thread::yield();if(ready.load()!=2)std::exit(19);go=true;threads[0].join();threads[1].join();read();
+  if((answers[0]==0)+(answers[1]==0)!=1 || (answers[0]==-ESTALE)+(answers[1]==-ESTALE)!=1)std::exit(19);
+  for(unsigned actor=0;actor<2;++actor)defer_attempts<<trial<<','<<actor<<','<<token<<','<<answers[actor]<<','<<attempts[actor]<<'\n';defer_attempts.flush();++defer_races;
+#else
+  result=invoke(RT_SET_ARRIVAL_DEFER,index,0,token);expect(result,0,"defer pending entry");
+#endif
+  record_defer(trial,"pending",token,result,source_before,before,slot,index);
+#ifdef RT_UNSAFE_DEFER
+  auto stranded=data.arrivals[index];auto empty=data.slots[index];auto retry=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);
+  failures+=retry!=-EBUSY || stranded.state!=EBPFOS_ARRIVAL_CLAIMED || empty.record.holders || empty.record.code_version ||
+   memcmp(&before,&stranded,sizeof(before)) || memcmp(&stranded,&data.arrivals[index],sizeof(stranded)) || source_before!=outer_calls;
+  std::ofstream("/output/defer-counterexample.csv")<<"release,retry,claimed,holders,source_calls_before,source_calls_after,failures\n"<<result<<','<<retry<<','<<(stranded.state==EBPFOS_ARRIVAL_CLAIMED)<<','<<empty.record.holders<<','<<source_before*2<<','<<outer_calls*2<<','<<failures<<'\n';
+  std::exit(failures?11:12);
+#else
+  auto expected=before;expected.state=EBPFOS_ARRIVAL_WAITING;expected.claimant=0;
+  auto released=slot;released.record.holders=0;released.record.code_version=0;
+  failures+=memcmp(&expected,&data.arrivals[index],sizeof(expected)) || memcmp(&released,&data.slots[index],sizeof(released)) || source_before!=outer_calls;
+  ++pending_deferrals;refuse_defer(trial,index,token,-ESTALE,"duplicate_defer");
+  expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-EBUSY,"deferred reservation is no longer pending");
+  observe_arrival(trial,"deferred_input_waiting",index);
+#ifdef RT_DEFER_CLOSED
+  auto waiting=data.arrivals[index];auto freed=data.slots[index];
+  auto scan_after=invoke(RT_SET_SCAN,0,0,deferred_version);expect(scan_after,0,"deferred input retains no execution holder");
+  auto begin_closed=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);expect(begin_closed,-EAGAIN,"waiting input cannot enter closed graph");
+  failures+=memcmp(&waiting,&data.arrivals[index],sizeof(waiting)) || memcmp(&freed,&data.slots[index],sizeof(freed)) || !rt_set_binding(&data)->closed;
+  defer_closed<<trial<<','<<deferred_version<<",1,"<<rt_set_binding(&data)->closed<<','<<scan_before<<','<<scan_after<<','<<begin_closed;
+  auto hex_closed=[&](const void *pointer,unsigned size){defer_closed<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)defer_closed<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex_closed(&waiting,sizeof(waiting));expect(invoke(RT_SET_REOPEN,0,0,deferred_version),0,"reopen unchanged graph for waiting input");
+  hex_closed(&data.arrivals[index],sizeof(waiting));defer_closed<<'\n';defer_closed.flush();
+  failures+=memcmp(&waiting,&data.arrivals[index],sizeof(waiting)) || rt_set_binding(&data)->closed || rt_set_binding(&data)->code_version!=deferred_version;
+#endif
+#endif
+ };
+#endif
  unsigned raced_completions=0;
 #ifdef RT_RACING_COMPLETION
  std::ofstream completion_attempts("/output/completion-attempts.csv");completion_attempts<<"trial,actor,claimant,result,attempts\n";
@@ -400,6 +471,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  std::ofstream completion_states("/output/completion-states.csv");completion_states<<"trial,operation,claimant,raced,record_before,record_after,slot_before,slot_after\n";
  auto complete_operation=[&](unsigned trial,unsigned index,unsigned entry,unsigned variant,const rt_reference_call &call){
   auto conserved=data.arrivals[index];auto slot=data.slots[index];
+#ifdef RT_REFERENCE_DEFER
+  refuse_defer(trial,index,claimant[index],-EBUSY,"executing");++executing_defer_refusals;
+#endif
   if(previous_claimant[index]){expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,previous_claimant[index]),-ESTALE,"old completion cannot finish successor");++stale_completions;}
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
   bool raced=false;
@@ -413,6 +487,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   auto hex_complete=[&](const void *pointer,unsigned size){completion_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)completion_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
   hex_complete(&conserved,sizeof(conserved));hex_complete(&data.arrivals[index],sizeof(conserved));hex_complete(&slot,sizeof(slot));hex_complete(&data.slots[index],sizeof(slot));completion_states<<'\n';completion_states.flush();
   auto completed_record=data.arrivals[index];auto completed_slot=data.slots[index];
+#ifdef RT_REFERENCE_DEFER
+  refuse_defer(trial,index,claimant[index],-ESTALE,"completed");++completed_defer_refusals;
+#endif
   long long replay_error=rt_set_binding(&data)->closed?-EAGAIN:-EALREADY;
   if(!raced)expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,claimant[index]),-EALREADY,"duplicate completion refuses");++occupied_refusals;
   expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),replay_error,"completed operation refuses duplicate execution");++occupied_refusals;
@@ -531,7 +608,15 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   struct rt_reference_hold hold={};if(compiled)active_hold.write(&hold,sizeof(hold));else memset((void *)&native_reference_hold,0,sizeof(native_reference_hold));
 #ifdef RT_REFERENCE_ARRIVALS
   accept_operation(trial,1,1000+trial*3,(trial%8)*16,(trial%8)*16+8+trial%8);
-  auto segment=begin_operation(trial,1);expect(invoke(RT_SET_CHANGE,1,0,segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute held accepted operation");
+  auto segment=begin_operation(trial,1);
+#ifdef RT_REFERENCE_DEFER
+  auto deferred_token=segment;defer_pending(trial,1,segment);segment=begin_operation(trial,1);
+  auto reclaimed=data.arrivals[1];auto fresh_slot=data.slots[1];
+  expect(invoke(RT_SET_CHANGE,1,0,deferred_token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-ESTALE,"deferred owner cannot enter the new reservation");++stale_deferred_entries;
+  failures+=segment==deferred_token || memcmp(&reclaimed,&data.arrivals[1],sizeof(reclaimed)) || memcmp(&fresh_slot,&data.slots[1],sizeof(fresh_slot));
+  refuse_defer(trial,1,deferred_token,-ESTALE,"reclaimed_old_owner");
+#endif
+  expect(invoke(RT_SET_CHANGE,1,0,segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute held accepted operation");
 #else
   auto segment=activate_slot(0);
 #endif
@@ -997,6 +1082,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  std::ofstream("/output/slot-verdict.csv")<<"pairs,refusals,accepted,completed,source_calls,failures\n"<<ticket_pairs<<','<<ticket_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
 #ifdef RT_REFERENCE_ARRIVALS
+#ifdef RT_REFERENCE_DEFER
+ std::ofstream("/output/defer-verdict.csv")<<"deferred,raced_pairs,executing_refusals,completed_refusals,stale_entries,source_calls,failures\n"<<pending_deferrals<<','<<defer_races<<','<<executing_defer_refusals<<','<<completed_defer_refusals<<','<<stale_deferred_entries<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
  std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);

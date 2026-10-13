@@ -31,3 +31,20 @@ keeps its separate contract.
 [Design Safety](../design.md#safety) and the [switching obligations](../idioms/component-switching.md)
 own conservation and source progress. [Execution ticket namespace](execution-ticket-namespace.md)
 describes the prerequisite ticket repair. No new verifier or kernel rule follows.
+
+## Pending reservation returned without its input, 2026-10-13
+
+The [pending-input return differential](../../experiments/rt-component-runtime/pending-defer-analysis.md)
+repeats the paired-state problem before source entry. Releasing a pending
+execution reservation succeeds, but leaves its accepted input claimed. A fresh
+entry request returns `-EBUSY` even though the reservation is free; both KVM
+guests execute zero source calls in this diagnostic. Separate per-record
+transitions cannot return this work to waiting together.
+
+The compiled `ebpfos_arrival_defer_bound` validates the bound claimant, pending
+holder and live version/kind before changing either record. It retains the
+accepted operation and arguments, clears the claimant and releases the holder
+under one writer. A new dispatch uses a new ticket. Executing or saved entries
+refuse: returning their input would permit repeating source work. This is a
+pre-entry handback, not source cancellation, owner-death recovery or a saved
+continuation. The entry owner must mark execution before calling the source.

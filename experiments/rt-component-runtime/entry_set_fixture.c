@@ -56,7 +56,8 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
  if(!request || request->index>=RT_SET_ACTORS)return -EINVAL;
  if(request->index>1 && request->operation!=RT_SET_ENTER && request->operation!=RT_SET_CHANGE &&
     request->operation!=RT_SET_ARRIVAL_ACCEPT && request->operation!=RT_SET_ARRIVAL_BEGIN &&
-    request->operation!=RT_SET_ARRIVAL_COMPLETE && request->operation!=RT_SET_COMPLETION_PAIR)return -EINVAL;
+    request->operation!=RT_SET_ARRIVAL_COMPLETE && request->operation!=RT_SET_COMPLETION_PAIR &&
+    request->operation!=RT_SET_ARRIVAL_DEFER)return -EINVAL;
  struct rt_entry_set_data *data=&rt_entry_set_data;
  struct ebpfos_entry_set *set=request->active?rt_set_active(data):rt_set_candidate(data);
 #ifdef RT_SET_EFFECTS
@@ -177,6 +178,12 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
   struct ebpfos_arrival_entry entry={request->expected,EBPFOS_TASK_SEGMENT};
   result=ebpfos_arrival_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),&data->arrivals[request->index],&entry);break;
  }
+ case RT_SET_ARRIVAL_DEFER:
+#ifdef RT_UNSAFE_DEFER
+  result=ebpfos_execution_change(rt_set_inventory(data),&data->slots[request->index],request->expected,EBPFOS_PENDING_ENTRY,0);break;
+#else
+  result=ebpfos_arrival_defer_bound(rt_set_inventory(data),&data->slots[request->index],&data->arrivals[request->index],request->expected);break;
+#endif
  case RT_SET_ARRIVAL_COMPLETE:
 #ifdef RT_BOUND_COMPLETION
   result=ebpfos_arrival_complete_bound(rt_set_inventory(data),&data->slots[request->index],&data->arrivals[request->index],request->expected);break;

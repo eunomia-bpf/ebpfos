@@ -54,6 +54,7 @@ def main():
     parser.add_argument('--state-baseline', type=Path)
     parser.add_argument('--slot-counterexample', type=Path)
     parser.add_argument('--completion-counterexample', type=Path)
+    parser.add_argument('--defer-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -83,6 +84,10 @@ def main():
             streams += ('slot-tokens.csv', 'slot-verdict.csv')
         if configuration.get('bound_completion'):
             streams += ('completion-verdict.csv',)
+        if configuration.get('defer_checks'):
+            streams += ('defer-verdict.csv', 'defer-states.csv')
+        if configuration.get('defer_closed'):
+            streams += ('defer-closed.csv',)
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -128,7 +133,7 @@ def main():
                 results.append(dict(run=run.name, mode=mode, stream='slot-verdict.csv', **record))
             if configuration.get('bound_completion'):
                 record = rows(directory, 'completion-verdict.csv')[0]
-                assert [int(record[k]) for k in ('completed', 'wrong_pair_refusals', 'pending_refusals', 'raced_pairs', 'source_calls', 'failures')] == [count, 8 if configuration.get('completion_checks') else 0, count, 8 if configuration.get('racing_completions') else 0, count*2, 0]
+                assert [int(record[k]) for k in ('completed', 'wrong_pair_refusals', 'pending_refusals', 'raced_pairs', 'source_calls', 'failures')] == [count, 8 if configuration.get('completion_checks') else 0, count + (8 if configuration.get('defer_checks') else 0), 8 if configuration.get('racing_completions') else 0, count*2, 0]
                 results.append(dict(run=run.name, mode=mode, stream='completion-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
@@ -204,6 +209,8 @@ def main():
         regression_streams = DATA_STREAMS + ('runtime-verdict.csv', 'handover.csv')
     if regression_configuration.get('bound_completion'):
         regression_streams = DATA_STREAMS + ('runtime-verdict.csv',)
+    if regression_configuration.get('defer_checks'):
+        regression_streams = tuple(name for name in regression_streams if name != 'arrival-verdict.csv')
     for mode in ('native', 'compiled'):
         for name in regression_streams:
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
@@ -214,6 +221,8 @@ def main():
         assert configuration.get('racing_claims') and configuration.get('racing_arrivals')
         for mode in ('native', 'compiled'):
             baseline_streams = DATA_STREAMS + ('offer-verdict.csv',) if configuration.get('slot_tokens') else STREAMS + ('concurrent.csv', 'concurrent-verdict.csv', 'offer-verdict.csv')
+            if configuration.get('defer_checks'):
+                baseline_streams = tuple(name for name in baseline_streams if name != 'arrival-verdict.csv')
             for name in baseline_streams:
                 current_text = raw(args.run / mode, name)
                 previous_text = raw(args.state_baseline / mode, name)
@@ -327,7 +336,7 @@ def main():
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference=('bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference=('return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -430,6 +439,70 @@ def main():
         write('completion-states',completion_rows);write('completion-pairs',completion_pairs)
     if completion_attempts:
         write('completion-attempts',completion_attempts)
+    deferred_rows, deferred_attempts, deferred_closed = [], [], []
+    for run in (args.run,args.regression):
+        configuration=json.loads(raw(run,'context.json'))
+        if not configuration.get('defer_checks'):continue
+        deferred_count=168 if configuration.get('racing_arrivals') else 160
+        for mode in ('native','compiled'):
+            directory=run/mode;verdict=rows(directory,'defer-verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('deferred','raced_pairs','executing_refusals','completed_refusals','stale_entries','source_calls','failures')] == [8,8 if configuration.get('racing_deferrals') else 0,deferred_count,deferred_count,8,deferred_count*2,0]
+            results.append(dict(run=run.name,mode=mode,stream='defer-verdict.csv',**verdict))
+            states_deferred=rows(directory,'defer-states.csv')
+            assert len(states_deferred)==32+2*deferred_count
+            for state in states_deferred:
+                before=struct.unpack('<QQQQQII',bytes.fromhex(state['record_before']))
+                after=struct.unpack('<QQQQQII',bytes.fromhex(state['record_after']))
+                slot_before=struct.unpack('<QIIQ',bytes.fromhex(state['slot_before']))
+                slot_after=struct.unpack('<QIIQ',bytes.fromhex(state['slot_after']))
+                assert state['source_calls_before']==state['source_calls_after']
+                token=int(state['claimant']);event=state['event']
+                if event=='pending':
+                    assert state['result']=='0' and before[4:6]==(token,2) and slot_before[0]>0 and slot_before[1:3]==(4,2) and slot_before[3]==token
+                    assert after==before[:4]+(0,1,before[6]) and slot_after==(0,0,slot_before[2],token)
+                    later=[r for r in rows(directory,'operations.csv') if r['operation']==str(before[2])]
+                    assert len(later)==1 and int(later[0]['claimant'])>token and int(later[0]['acceptance'])==before[3]
+                else:
+                    assert after==before and slot_after==slot_before
+                    assert int(state['result'])==(-16 if event=='executing' else -116)
+                    if event=='executing':assert before[5]==2 and slot_before[1]==1
+                    elif event=='completed':assert before[5]==3 and slot_before[0]==slot_before[1]==0
+                    elif event=='duplicate_defer':assert before[4:6]==(0,1) and slot_before[0]==slot_before[1]==0
+                    elif event=='reclaimed_old_owner':assert before[4]>token and slot_before[3]==before[4] and slot_before[1]==4
+                    else:assert event=='wrong_claimant' and token!=before[4]
+            if configuration.get('racing_deferrals'):
+                calls_deferred=rows(directory,'defer-attempts.csv');assert len(calls_deferred)==16
+                for trial in range(8):
+                    group=[r for r in calls_deferred if int(r['trial'])==trial]
+                    state=next(r for r in states_deferred if int(r['trial'])==trial and r['event']=='pending')
+                    assert len(group)==2 and {r['actor'] for r in group}=={'0','1'} and sorted(int(r['result']) for r in group)==[-116,0]
+                    assert all(r['claimant']==state['claimant'] and int(r['attempts'])>=1 for r in group)
+                deferred_attempts.extend(dict(run=run.name,mode=mode,**r) for r in calls_deferred)
+            if configuration.get('defer_closed'):
+                closed_records=rows(directory,'defer-closed.csv');assert len(closed_records)==8
+                for record in closed_records:
+                    assert [int(record[k]) for k in ('closed_before','closed_after','scan_before','scan_after','begin_closed')]==[1,1,-16,0,-11]
+                    state=next(r for r in states_deferred if r['trial']==record['trial'] and r['event']=='pending')
+                    assert record['record_after']==record['record_reopened']==state['record_after']
+                deferred_closed.extend(dict(run=run.name,mode=mode,**r) for r in closed_records)
+            deferred_rows.extend(dict(run=run.name,mode=mode,**r) for r in states_deferred)
+    if deferred_rows:write('defer-states',deferred_rows)
+    if deferred_attempts:write('defer-attempts',deferred_attempts)
+    if deferred_closed:write('defer-closed',deferred_closed)
+    if args.defer_counterexample:
+        diagnostic=[]
+        for mode in ('native','compiled'):
+            directory=args.defer_counterexample/mode
+            assert raw(directory,'control.rc').strip()=='12' and raw(directory,'workload.rc').strip()=='143'
+            verdict=rows(directory,'defer-counterexample.csv')[0]
+            assert [int(verdict[k]) for k in ('release','retry','claimed','holders','failures')]==[0,-16,1,0,0]
+            assert verdict['source_calls_before']==verdict['source_calls_after']
+            state=rows(directory,'defer-states.csv')[0]
+            assert state['event']=='pending' and state['result']=='0' and state['record_before']==state['record_after']
+            before=struct.unpack('<QIIQ',bytes.fromhex(state['slot_before']));after=struct.unpack('<QIIQ',bytes.fromhex(state['slot_after']))
+            assert before[1]==4 and after==(0,0,before[2],before[3])
+            diagnostic.append(dict(run=args.defer_counterexample.name,mode=mode,**{**verdict,**state}))
+        write('defer-counterexample',diagnostic)
     if args.completion_counterexample:
         diagnostic = []
         for mode in ('native','compiled'):

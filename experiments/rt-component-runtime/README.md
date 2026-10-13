@@ -869,3 +869,33 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --completion-counterexample results/NEW-COUNTEREXAMPLE \
   --attempts results/rt-completion-pair-unsafe-20261013-01 --prefix bound-completion
 ```
+
+The [pending-input return measurement](pending-defer-analysis.md) adds a compiled
+writer operation that releases a pending bound reservation and returns its
+accepted input to waiting together. A separate release stranded the input as
+claimed in both KVM guests. Two dispatchers now produce one successful return
+and one stale reply; the later claim has a fresh ticket, while executing and
+completed inputs refuse. The manager regression returns pending inputs while
+admission is closed, then preserves them on reopening. Neither path repeats
+source work. Live BusyBox entry binding remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-defer \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-pending-defer-unsafe-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-deferrals \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-pending-defer-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover \
+  --completion-checks --defer-closed \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-pending-defer-runtime-NEW
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/rt-pending-defer-NEW --regression results/rt-pending-defer-runtime-NEW \
+  --baseline results/rt-bound-completion-runtime-20261013-01 \
+  --state-baseline results/rt-bound-completion-20261013-01 \
+  --defer-counterexample results/rt-pending-defer-unsafe-NEW --prefix pending-defer
+```

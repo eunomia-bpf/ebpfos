@@ -459,3 +459,11 @@ The same two physical map IDs survive all compiled manager handovers. Bootstrap
 now retains actual map objects before descriptor reuse instead of rediscovering
 their names. Manager and independent-handover layouts remain fixed; general
 holder discovery and live BusyBox entry binding remain open.
+
+`ebpfos_arrival_defer_bound` returns a pending bound input to waiting before
+source entry. It retains acceptance, operation and arguments, clears its claim
+and releases its pending execution reservation under one writer. A later
+dispatch takes a fresh ticket; the old owner relinquishes the input. Executing
+or saved segments refuse, so this operation cannot replay completed source
+work or replace a source continuation. Entry owners still supply the stable
+pair association and mark execution before invoking source code.

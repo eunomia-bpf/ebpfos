@@ -19,9 +19,10 @@ struct ebpfos_arrival_record {
  * changing their conserved operation. A positive acceptance/claim token is
  * unique until the writer's existing overflow refusal. No source call uses
  * these operations; the entry owner claims once, after reserving its execution
- * segment, and retains both tokens until the operation completes. A claimed
- * operation is never reset or taken over: interrupted owners must finish or
- * use an independently justified source continuation. */
+ * segment, and retains both tokens until the operation completes. Once source
+ * work starts, a claimed operation is never reset or taken over: interrupted
+ * owners must finish or use an independently justified source continuation.
+ * A pending bound claim can return to waiting through defer_bound. */
 long long ebpfos_arrival_accept(struct ebpfos_execution_inventory *, struct ebpfos_arrival_record *,
  ebpfos_u64 operation, const struct ebpfos_arrival_arguments *);
 long long ebpfos_arrival_claim(struct ebpfos_execution_inventory *, struct ebpfos_arrival_record *,
@@ -46,5 +47,14 @@ long long ebpfos_arrival_begin_bound(struct ebpfos_execution_inventory *,struct 
  * effect, after a writer refusal. A matching completed pair returns EALREADY.
  * Membership, lifetime and disjoint storage are supplied by the entry owner. */
 int ebpfos_arrival_complete_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,
+ struct ebpfos_arrival_record *,ebpfos_u64 claimant);
+/* Return an accepted input to waiting only before its source entry starts.
+ * Validate the bound claim and pending reservation under one writer; retain
+ * acceptance, operation and arguments, clear claimant and execution holder.
+ * Executing/saved segments refuse. Entry owners mark executing before calling
+ * source code and keep this pair's membership/lifetime/association stable.
+ * The deferred owner relinquishes the input; a later dispatch obtains a new
+ * claimant/reservation ticket. Failure changes neither record. */
+int ebpfos_arrival_defer_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,
  struct ebpfos_arrival_record *,ebpfos_u64 claimant);
 #endif
