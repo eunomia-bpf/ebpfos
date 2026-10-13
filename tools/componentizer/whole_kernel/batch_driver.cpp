@@ -5,6 +5,8 @@
 #include "btf_function_names.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
+#include "../idioms/container_argument_contracts.h"
+#include <linux/bpf.h>
 #include <cstdlib>
 #include "../idioms/writable_source_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -196,6 +198,27 @@ int main(int argc, char **argv) {
       }
     }
   }
+  // A byte map cannot meet a native enclosing-object contract. Use only
+  // stock typed producers whose pointee matches the validated source view.
+  // These are measurement inputs, not casts or facts added to Linux bodies.
+  DenseMap<Argument *,ebpfos::ContainerArgument> nativeInputs;
+  bool needsVma=false;
+  if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
+    ebpfos::ImageTypes image(imagePath,m->getDataLayout());
+    if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
+      for(Argument &argument:root->args()) {
+        auto view=ebpfos::containerArgument(argument);
+        auto source=ebpfos::sourceEnclosingWriterView(argument,ebpfos::scalarArgumentSource(argument));
+        if(!view || !argument.getType()->isPointerTy() ||
+            argument.getType()->getPointerAddressSpace() ||
+            !source || source->record!=view->record || source->memberOffset!=view->offset ||
+            ebpfos::writableEnclosingRecordExtent(argument,ebpfos::scalarArgumentSource(argument)) ||
+            !ebpfos::containerObject(image,*view))continue;
+        StringRef name=view->record->getName();
+        if(name!="task_struct" && name!="vm_area_struct")continue;
+        nativeInputs.insert({&argument,*view});needsVma|=name=="vm_area_struct";
+      }
+  }
   auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
       GlobalValue::ExternalLinkage, "__wk_load_test", *m);
   entry->setSection("syscall");
@@ -204,10 +227,30 @@ int main(int argc, char **argv) {
   // entry skips optimization; the compiled Linux bodies still receive O2.
   entry->addFnAttr(Attribute::NoInline); entry->addFnAttr(Attribute::OptimizeNone);
   IRBuilder<> builder(BasicBlock::Create(c, "entry", entry));
+  Function *callback=nullptr;
+  Value *nativeTask=nullptr,*nativeVma=nullptr;
+  auto taskProducer=[&]() {
+    auto *type=FunctionType::get(builder.getPtrTy(),false);
+    auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(BPF_FUNC_get_current_task_btf),builder.getPtrTy());
+    return builder.CreateCall(type,helper,{},"native.task");
+  };
+  if(needsVma) {
+    callback=Function::Create(FunctionType::get(builder.getInt32Ty(),
+        {builder.getPtrTy(),builder.getPtrTy(),builder.getPtrTy()},false),
+        GlobalValue::InternalLinkage,"__wk_native_object_call",*m);
+    callback->setSection(".text");callback->addFnAttr(Attribute::NoInline);
+    callback->addFnAttr(Attribute::OptimizeNone);
+    nativeTask=callback->getArg(0);nativeVma=callback->getArg(1);
+    builder.SetInsertPoint(BasicBlock::Create(c,"entry",callback));
+  } else if(!nativeInputs.empty())nativeTask=taskProducer();
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
-    if (type->isPointerTy() && addressInputs.contains(&arg)) {
+    if (auto found=nativeInputs.find(&arg);found!=nativeInputs.end()) {
+      Value *object=found->second.record->getName()=="vm_area_struct" ? nativeVma : nativeTask;
+      args.push_back(builder.CreateGEP(builder.getInt8Ty(),object,
+          builder.getInt64(found->second.offset),"native.member"));
+    } else if (type->isPointerTy() && addressInputs.contains(&arg)) {
       auto *word=builder.getInt64Ty();
       auto *slot=new GlobalVariable(*m,word,false,GlobalValue::InternalLinkage,
           builder.getInt64(0),"__wk_address_"+std::to_string(arg.getArgNo()));
@@ -300,7 +343,21 @@ int main(int argc, char **argv) {
   Value *result = builder.getInt32(0);
   if (root->getReturnType()->isIntegerTy()) result = builder.CreateZExtOrTrunc(call, builder.getInt32Ty());
   else if (root->getReturnType()->isPointerTy()) result = builder.CreatePtrToInt(call, builder.getInt32Ty());
-  builder.CreateRet(result);
+  builder.CreateRet(callback ? builder.getInt32(0) : result);
+  if(callback) {
+    builder.SetInsertPoint(&entry->getEntryBlock());
+    auto *task=taskProducer();
+    auto *slot=new GlobalVariable(*m,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+        builder.getInt64(0),"__wk_native_address");
+    slot->setAlignment(Align(8));
+    auto *address=builder.CreateLoad(builder.getInt64Ty(),slot);address->setVolatile(true);
+    auto *type=FunctionType::get(builder.getInt64Ty(),
+        {builder.getPtrTy(),builder.getInt64Ty(),builder.getPtrTy(),builder.getPtrTy(),builder.getInt64Ty()},false);
+    auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(BPF_FUNC_find_vma),builder.getPtrTy());
+    builder.CreateCall(type,helper,{task,address,callback,
+        ConstantPointerNull::get(builder.getPtrTy()),builder.getInt64(0)});
+    builder.CreateRet(builder.getInt32(0));
+  }
   auto *licenseType = ArrayType::get(builder.getInt8Ty(), 4);
   auto *license = new GlobalVariable(*m, licenseType, true, GlobalValue::ExternalLinkage,
       ConstantDataArray::getString(c, "GPL"), "__wk_license");
@@ -316,6 +373,15 @@ int main(int argc, char **argv) {
   scope->replaceUnit(unit); entry->setSubprogram(scope);
   debug.createParameterVariable(scope, "ctx", 1, file, 1, ptr, true);
   for (Instruction &i : instructions(entry)) i.setDebugLoc(DILocation::get(c, 1, 0, scope));
+  if(callback) {
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({i32,ptr,ptr,ptr}));
+    auto *callbackScope=debug.createFunction(file,callback->getName(),callback->getName(),file,1,
+        signature,1,DINode::FlagPrototyped,
+        DISubprogram::SPFlagDefinition|DISubprogram::SPFlagLocalToUnit);
+    callbackScope->replaceUnit(unit);callback->setSubprogram(callbackScope);
+    for(Instruction &instruction:instructions(callback))
+      instruction.setDebugLoc(DILocation::get(c,1,0,callbackScope));
+  }
   debug.finalize();
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
