@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+v-container-boundary-readback-20261013/validation.json.gz,0,json,named_rows,17
+v-container-boundary-readback-20261013/validation.json.gz,0,json,key_data_rows,38
+v-container-boundary-readback-20261013/validation.json.gz,0,json,rotate_definitions,3
+v-container-boundary-readback-20261013/validation.json.gz,0,json,VMA_candidates,3
+v-container-boundary-readback-20261013/validation.json.gz,0,json,exact_WK_compiler,true
+v-container-boundary-readback-20261013/validation.json.gz,0,json,source_instructions_unchanged,true
+v-container-boundary-readback-20261013/validation.json.gz,0,json,owned_staged_paths,6
+v-container-boundary-readback-20261013/validation.json.gz,0,json,new_KVM,0
+v-container-boundary-readback-20261013/validation.json.gz,0,json,new_whole_image_runs,0
+v-container-boundary-readback-20261013/validation.json.gz,0,json,initial_validation_note,Corrected the expected CSV row count and the ownership assertion prefix; all checks now pass.
+v-container-boundary-readback-20261013:artifact-counts,0,json,regular_files,2
+v-container-boundary-readback-20261013:artifact-counts,0,json,member_bytes,66928187
+v-container-boundary-readback-20261013:artifact-counts,0,json,extensions..gz,2

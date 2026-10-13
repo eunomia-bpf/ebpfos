@@ -1,0 +1,157 @@
+member,line_in_preview,record,key,value
+sc-target-barriers-20261013/command.json.gz,0,json,argv.length,6
+sc-target-barriers-20261013/command.json.gz,0,json,argv[0],python3
+sc-target-barriers-20261013/command.json.gz,0,json,argv[1],tools/componentizer/indirect_calls/barrier_report.py
+sc-target-barriers-20261013/command.json.gz,0,json,argv[2],--run
+sc-target-barriers-20261013/command.json.gz,0,json,argv[3],results/wk-20261013T025513Z
+sc-target-barriers-20261013/command.json.gz,0,json,argv[4],--out
+sc-target-barriers-20261013/command.json.gz,0,json,argv[5],experiments/sc-static-calls/target-barriers-20261013.csv
+sc-target-barriers-20261013/command.json.gz,0,json,scope,saved-data readback only
+sc-target-barriers-20261013/command.json.gz,0,json,returncode,0
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,commit,196741bcfbd6216b5a120319687defa86091ecb0
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,prior_head,e3bfe3ef123562ca2402b709ae534523c2b91367
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths.length,7
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/indirect-callx.md
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/EFFECT-CACHE-20261013.md
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/TARGET-BARRIERS-20261013.md
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/WINDOW-EFFECTS-20261013.md
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[5],experiments/sc-static-calls/target-barriers-20261013.csv
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,paths[6],tools/componentizer/indirect_calls/barrier_report.py
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/indirect_calls/barrier_report.py,c8be71696b1fb027440f2800b659b8b9afca53de7200f682b442e8db5c991084
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/TARGET-BARRIERS-20261013.md,c0ad257dee17557d4c8dad9ee1619de3f9ca0fab3e4f688fe5a8986dc885e4f8
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/target-barriers-20261013.csv,7f4e3aac010d9a8f7b22b26bdd999c19b7f3eb6e69c94573e8e3e3c12d98ebe4
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/WINDOW-EFFECTS-20261013.md,79c01cb2ae2c905fde667ea44fac4c5e33d1586eac6f59b9dec85d98d1df4fdf
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/EFFECT-CACHE-20261013.md,93808f8d6c5dbad05059ce0df5175d7a75852c9389f012b5fd5c412b18b5adb6
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/indirect-callx.md,bc5a21e47bac37459f470bf07f5e02cf781a3baeaea83797829b5fd0cadb395a
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,2a9e66c28b01dda8f85599fa56b32a9e50f4e87218861161d4b48454fe437f40
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-target-barriers-20261013/parent-publication.json.gz,0,json,kernel_gitlink,73b977dea2ef23d87c7fc782ab06fa659cf13d38
+sc-target-barriers-20261013/audit.json.gz,0,json,run,results/wk-20261013T025513Z
+sc-target-barriers-20261013/audit.json.gz,0,json,headline.denominator,20965
+sc-target-barriers-20261013/audit.json.gz,0,json,headline.compiled,18438
+sc-target-barriers-20261013/audit.json.gz,0,json,headline.own_body_admitted,3202
+sc-target-barriers-20261013/audit.json.gz,0,json,headline.closure_complete,2876
+sc-target-barriers-20261013/audit.json.gz,0,json,candidates,2320
+sc-target-barriers-20261013/audit.json.gz,0,json,core_members,1928
+sc-target-barriers-20261013/audit.json.gz,0,json,busybox_roots,1012
+sc-target-barriers-20261013/audit.json.gz,0,json,reverse_checks,10
+sc-target-barriers-20261013/audit.json.gz,0,json,csv_bytes,456734
+sc-target-barriers-20261013/audit.json.gz,0,json,scope,saved WK records; overlapping reach counts; no compiler or KVM invocation
+sc-target-barriers-20261013/audit.json.gz,0,json,top.length,10
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].function,__vfs_getxattr
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].busybox,845
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].image,14953
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].compiled_original,12963
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].wk_compiled_blockers,13378
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].fields,struct xattr_handler.get
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].known_targets,2
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[0].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].function,__wake_up_common
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].core,1580
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].image,14954
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].compiled_original,12964
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].wk_compiled_blockers,13379
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].fields,struct wait_queue_entry.func
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].known_targets,11
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[1].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].function,__ns_ref_active_get
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].image,14954
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].compiled_original,12964
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].wk_compiled_blockers,13379
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].fields,
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].known_targets,0
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].unknown,memory_flow;missing_btf_prototype;no_function_targets
+sc-target-barriers-20261013/audit.json.gz,0,json,top[2].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].function,__ns_ref_active_put
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].image,14954
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].compiled_original,12964
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].wk_compiled_blockers,13379
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].fields,
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].known_targets,0
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].unknown,memory_flow;missing_btf_prototype;no_function_targets
+sc-target-barriers-20261013/audit.json.gz,0,json,top[3].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].function,__d_lookup_rcu_op_compare
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].image,14952
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].compiled_original,12962
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].wk_compiled_blockers,13377
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].fields,struct dentry_operations.d_compare
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].known_targets,1
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[4].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].function,special_mapping_close
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].image,14952
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].compiled_original,12962
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].wk_compiled_blockers,13377
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].fields,struct vm_special_mapping.close
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].known_targets,0
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].unknown,no_function_targets;unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[5].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].function,special_mapping_fault
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].image,14952
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].compiled_original,12962
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].wk_compiled_blockers,13377
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].fields,struct vm_special_mapping.fault
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].known_targets,4
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[6].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].function,__follow_mount_rcu
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].image,14951
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].compiled_original,12961
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].wk_compiled_blockers,13376
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].fields,struct dentry_operations.d_manage
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].known_targets,0
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].unknown,missing_btf_prototype;no_function_targets;unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[7].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].function,d_same_name
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].image,14951
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].compiled_original,12961
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].wk_compiled_blockers,13376
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].fields,struct dentry_operations.d_compare
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].known_targets,1
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[8].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].function,irq_chip_ack_parent
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].busybox,844
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].core,1579
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].image,14951
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].compiled_original,12961
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].wk_compiled_blockers,13376
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].state,not compiled
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].fields,struct irq_chip.irq_ack
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].known_targets,5
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].unknown,unattributed_memory_writes
+sc-target-barriers-20261013/audit.json.gz,0,json,top[9].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-target-barriers-20261013:artifact-counts,0,json,regular_files,5
+sc-target-barriers-20261013:artifact-counts,0,json,member_bytes,53284
+sc-target-barriers-20261013:artifact-counts,0,json,extensions..gz,5
