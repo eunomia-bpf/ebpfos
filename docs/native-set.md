@@ -62,6 +62,11 @@ as a satisfied dependency.
 | `__mod_zone_page_state` | maybe-NULL memory access | U |
 | `_prb_read_valid` | maybe-NULL pointer arithmetic | U |
 | APIC read/write binding targets | target set not closed | SC |
+| APIC EOI binding (`__SCT__apic_call_eoi`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original selected-driver hardware dispatch | SC |
+| APIC native-EOI binding (`__SCT__apic_call_native_eoi`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original hardware dispatch without the EOI override | SC |
+| APIC ICR-read binding (`__SCT__apic_call_icr_read`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original selected-driver 64-bit register read | SC |
+| APIC ICR-write binding (`__SCT__apic_call_icr_write`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original selected-driver register write | SC |
+| APIC ICR-idle binding (`__SCT__apic_call_wait_icr_idle`) | 12,862 compiled roots blocked by missing binding in WK `212637`; original hardware completion wait | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
@@ -250,6 +255,11 @@ checks on the original native API; no driver body or trampoline is wrapped.
 The current validation configuration disables x2APIC; these MMIO bounds do
 not establish the supported MSR register set for an x2APIC configuration.
 
+The [EOI/ICR family check/CSV](../experiments/sc-static-calls/NATIVE-APIC-20261013.md)
+adds five original hardware bindings through the same list. Its twenty-five-entry
+scoped image loads `ack_lapic_irq`; thirteen permission/import controls pass.
+The original execution protocols and WK whole-image results remain pending.
+
 The [first-six implementation and key data](../experiments/sc-static-calls/NATIVE-SET-20261012.md)
 register the executable list in `kernel/include/linux/ebpfos_native_set.def`.
 Four original callers load in scoped KVM checks; the zone and ringbuffer
@@ -271,6 +281,11 @@ boundaries await their own interface and context selection.
 | `_prb_read_valid` | BPF ringbuf helpers | Register original: printk ringbuffer reader, cursor, record and line-count semantics differ. |
 | APIC read binding | Kernel-read helper | Register original dispatch: selected APIC driver semantics are not a generic memory read. |
 | APIC write binding | Stock helper/kfunc registry | Register original dispatch: no interface with the selected APIC driver's write operation. |
+| APIC EOI binding | IRQ-save/restore helpers and kfuncs | Register original trampoline: interrupt acknowledgment through the selected APIC driver differs from changing CPU interrupt flags. Keep `KF_DESTRUCTIVE` and the original IRQ/CPU protocol. |
+| APIC native-EOI binding | IRQ-save/restore helpers and kfuncs | Register original trampoline: this dispatch retains Linux's native EOI callback rather than its override. Keep `KF_DESTRUCTIVE` and the original IRQ/CPU protocol. |
+| APIC ICR-read binding | Kernel-read helper | Register original trampoline: selected-driver register ordering and 64-bit ICR composition differ from a generic memory read. |
+| APIC ICR-write binding | Stock helper/kfunc registry | Register original trampoline: no identical ICR/IPI interface; preserve both original `u32` arguments and `KF_DESTRUCTIVE`. Original CPU, IRQ and destination obligations remain. |
+| APIC ICR-idle binding | Stock helper/kfunc registry | Register original trampoline: hardware completion polling has no identical helper. Preserve the original wait and execution context. |
 | `__const_udelay` | Stock helper/kfunc registry | Register original: no calibrated CPU-delay interface with this loop-count scaling and selected delay implementation. |
 | `ktime_get_with_offset` | `bpf_ktime_get_ns`, `bpf_ktime_get_boot_ns`, `bpf_ktime_get_tai_ns`, coarse clock helper | Register original: normal seqcount-consistent REAL/BOOT/TAI snapshot differs from fast/coarse reads. Actual enum bounds restrict the offset to 0–2. |
 | `ktime_get` | `bpf_ktime_get_ns` | Register original: regular seqcount-consistent monotonic read and suspended-clock warning differ from the helper's NMI-safe fast reader. |

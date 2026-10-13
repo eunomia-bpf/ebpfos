@@ -27,6 +27,11 @@ extern _Bool _prb_read_valid(struct printk_ringbuffer *, u64 *,
 			    struct printk_record *, unsigned int *);
 extern u32 __ebpfos_bound_apic_call_read(u32);
 extern void __ebpfos_bound_apic_call_write(u32, u32);
+extern void __ebpfos_bound_apic_call_eoi(void);
+extern void __ebpfos_bound_apic_call_native_eoi(void);
+extern u64 __ebpfos_bound_apic_call_icr_read(void);
+extern void __ebpfos_bound_apic_call_icr_write(u32, u32);
+extern void __ebpfos_bound_apic_call_wait_icr_idle(void);
 extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
 extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
 
@@ -139,6 +144,16 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	ktime_get_real_ts64((struct timespec64 *)0);
 #elif CONTROL_CASE == 46
 	ktime_get_real_ts64((struct timespec64 *)&readonly_time);
+#elif CONTROL_CASE == 47
+	__ebpfos_bound_apic_call_eoi();
+#elif CONTROL_CASE == 48
+	__ebpfos_bound_apic_call_native_eoi();
+#elif CONTROL_CASE == 49
+	return (int)__ebpfos_bound_apic_call_icr_read();
+#elif CONTROL_CASE == 50
+	__ebpfos_bound_apic_call_icr_write(0, 0);
+#elif CONTROL_CASE == 51
+	__ebpfos_bound_apic_call_wait_icr_idle();
 #else
 #error unknown CONTROL_CASE
 #endif

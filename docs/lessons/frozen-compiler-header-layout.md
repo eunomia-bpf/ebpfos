@@ -2,6 +2,16 @@
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
+The [APIC hardware binding check/CSV](../../experiments/sc-static-calls/NATIVE-APIC-20261013.md)
+finds the same mismatch in incremental image linking: `resolve_btfids` embeds
+the native list at build time. Rebuilding only `native_set.o` leaves five
+assembly prototypes absent. The retained old resolver emits zero of them;
+the resolver rebuilt against the same list emits all five from `struct apic`.
+Raw `resolver-differential.json.gz` records both outputs. Its `--btf` option
+selects the input; the transformed output is `<ELF>.BTF`. The first diagnostic
+mistakenly reads the input and reports zero/zero; that failed readback remains
+in `failed-resolver-input-read.json.gz`. No native body or verifier is changed.
+
 The [IRQ native-boundary check/CSV](../../experiments/p-asm-files/native-irq-flags-20261012.md)
 reuses an older cached type plugin and fails parsing the current native list
 at `NATIVE_INLINE_FUNCTION`. Rebuilding from SC's complete frozen include tree

@@ -1,0 +1,164 @@
+section,item,variant,value,unit,evidence,detail
+identity,image_sha256,measured,80a0f82e511eeef01b5fab34ecbbdf9eb7063c15c6672e35dc265c0e2b884b04,value,identity.json.gz,
+identity,vmlinux_sha256,measured,982160681d034b82a2db1707acf362234d6a34a1677a52872f73043e1a505d03,value,identity.json.gz,
+identity,config_sha256,measured,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,value,identity.json.gz,
+identity,native_list_sha256,measured,0370a65cf58049d2832689e141bdb22504fc8e064b08e6289babc53b024add4a,value,identity.json.gz,
+identity,native_entries,measured,25,value,identity.json.gz,
+identity,source_image_base,measured,f48f3ed6b,value,identity.json.gz,
+identity,LLVM,measured,18.1.3,value,identity.json.gz,
+identity,scoped_kvm_cpus,measured,4,value,identity.json.gz,
+identity,scoped_kvm_memory_mb,measured,1024,value,identity.json.gz,
+identity,source_trampolines_changed,measured,false,value,identity.json.gz,
+identity,verifier_changed,measured,false,value,identity.json.gz,
+identity,new_KOperations,measured,0,value,identity.json.gz,
+identity,test_programs_executed,measured,false,value,identity.json.gz,
+identity,concurrent_native_irq_enable_in_frozen_image,measured,false,value,identity.json.gz,
+identity,resolver_sha256,measured,fdc9754d2a85f04119a3d460c580a8f8f0a1ac1cf694f9275c94d9ef19dc718c,value,identity.json.gz,
+identity,original_resolver_sha256,measured,2aec1790a7b6dae3bd08a28ba3bd5ebb56df9766bdf1275bb147f96272a9c49c,value,identity.json.gz,
+identity,clamp.so,compiler_plugins,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,sha256,identity.json.gz,
+identity,roundtrips.so,compiler_plugins,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,sha256,identity.json.gz,
+identity,tables.so,compiler_plugins,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,sha256,identity.json.gz,
+identity,types.so,compiler_plugins,deb4fea2a86cc74a0b22388f617a2a58db9fd47ed026fc9c1290fb0f32fa0aac,sha256,identity.json.gz,
+identity,memory.so,compiler_plugins,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6,sha256,identity.json.gz,
+identity,returns.so,compiler_plugins,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b,sha256,identity.json.gz,
+identity,scalar-switches.so,compiler_plugins,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,sha256,identity.json.gz,
+identity,fences.so,compiler_plugins,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,sha256,identity.json.gz,
+identity,kop-bindings.so,compiler_plugins,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569,sha256,identity.json.gz,
+identity,asm-files.so,compiler_plugins,8c88541e10f3ec005c933d7589c6d0a4f790016cd3f01f4380c7a57b6b293afe,sha256,identity.json.gz,
+identity,wide-integers.so,compiler_plugins,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,sha256,identity.json.gz,
+identity,loop-counts.so,compiler_plugins,dccc8bfa7ffc75148cb36b5b9cc9aff5d62161eae1f0456162e9e9bd02275947,sha256,identity.json.gz,
+identity,cttz.so,compiler_plugins,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce,sha256,identity.json.gz,
+identity,bindings.so,compiler_plugins,7714b123eb24914beab2565ada0d76dc1db783e02025b7c0fd77543f8dae8bf6,sha256,identity.json.gz,
+identity,arg-packets.so,compiler_plugins,e2e7abec795be5dd22d70dfb52ef41e72f0af68d071d3985986962cfac3329f4,sha256,identity.json.gz,
+identity,subprograms.so,compiler_plugins,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,sha256,identity.json.gz,
+identity,offsets.so,compiler_plugins,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,sha256,identity.json.gz,
+identity,abi.so,compiler_plugins,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c,sha256,identity.json.gz,
+identity,induction.so,compiler_plugins,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,sha256,identity.json.gz,
+identity,rounded.so,compiler_plugins,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,sha256,identity.json.gz,
+identity,bounds.so,compiler_plugins,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,sha256,identity.json.gz,
+identity,assembly.so,compiler_plugins,f706062809b8fd5206cef49d74ec7adc4f570f3eb4e85342a83d3e233dbe898d,sha256,identity.json.gz,
+identity,identities.so,compiler_plugins,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,sha256,identity.json.gz,
+identity,sections.so,compiler_plugins,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,sha256,identity.json.gz,
+identity,scaled.so,compiler_plugins,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,sha256,identity.json.gz,
+identity,lowering_stages,measured,"[[""idioms"", [""sections"", ""clamp"", ""fences""], ""u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify""], [""assembly"", [""kop-bindings"", ""assembly""], ""ebpfos-koperation-bindings,p-x86-lower,verify""], [""optimize"", [""memory"", ""bounds"", ""cttz"", ""returns"", ""offsets"", ""loop-counts""], ""function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>""], [""memory-lowering"", [""assembly""], ""p-x86-memory-lower""], [""refine"", [""induction"", ""loop-counts"", ""scaled"", ""rounded"", ""identities"", ""roundtrips"", ""tables"", ""scalar-switches""], ""function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify""], [""types"", [""types"", ""abi"", ""arg-packets"", ""subprograms"", ""fences"", ""wide-integers""], ""ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify""], [""assembly-requirements"", [""assembly""], ""p-x86-require-lowered,verify""]]",value,identity.json.gz,
+identity,canonical_IR_sha256,measured,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,value,identity.json.gz,
+saved WK reach,__ebpfos_bound_apic_call_eoi,core_roots,1584,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_eoi,original_roots,14967,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_eoi,busybox_roots,843,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_eoi,WK_compiled_roots_blocked,12862,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_native_eoi,core_roots,1584,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_native_eoi,original_roots,14967,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_native_eoi,busybox_roots,843,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_native_eoi,WK_compiled_roots_blocked,12862,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_read,core_roots,1584,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_read,original_roots,14967,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_read,busybox_roots,843,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_read,WK_compiled_roots_blocked,12862,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_write,core_roots,1584,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_write,original_roots,14967,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_write,busybox_roots,843,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_icr_write,WK_compiled_roots_blocked,12862,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_wait_icr_idle,core_roots,1584,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_wait_icr_idle,original_roots,14967,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_wait_icr_idle,busybox_roots,843,functions,rank.json.gz,Overlapping sets; no gain predicted
+saved WK reach,__ebpfos_bound_apic_call_wait_icr_idle,WK_compiled_roots_blocked,12862,functions,rank.json.gz,Overlapping sets; no gain predicted
+resolver,eoi,old,0,FUNC prototypes,resolver-differential.json.gz,"{""count"": 0, ""name"": ""eoi"", ""variant"": ""old""}"
+resolver,native_eoi,old,0,FUNC prototypes,resolver-differential.json.gz,"{""count"": 0, ""name"": ""native_eoi"", ""variant"": ""old""}"
+resolver,icr_read,old,0,FUNC prototypes,resolver-differential.json.gz,"{""count"": 0, ""name"": ""icr_read"", ""variant"": ""old""}"
+resolver,icr_write,old,0,FUNC prototypes,resolver-differential.json.gz,"{""count"": 0, ""name"": ""icr_write"", ""variant"": ""old""}"
+resolver,wait_icr_idle,old,0,FUNC prototypes,resolver-differential.json.gz,"{""count"": 0, ""name"": ""wait_icr_idle"", ""variant"": ""old""}"
+resolver,eoi,new,1,FUNC prototypes,resolver-differential.json.gz,"{""argument_count"": 0, ""count"": 1, ""function_id"": 21881, ""name"": ""eoi"", ""prototype_id"": 823, ""variant"": ""new""}"
+resolver,native_eoi,new,1,FUNC prototypes,resolver-differential.json.gz,"{""argument_count"": 0, ""count"": 1, ""function_id"": 21884, ""name"": ""native_eoi"", ""prototype_id"": 823, ""variant"": ""new""}"
+resolver,icr_read,new,1,FUNC prototypes,resolver-differential.json.gz,"{""argument_count"": 0, ""count"": 1, ""function_id"": 21882, ""name"": ""icr_read"", ""prototype_id"": 1159, ""variant"": ""new""}"
+resolver,icr_write,new,1,FUNC prototypes,resolver-differential.json.gz,"{""argument_count"": 2, ""count"": 1, ""function_id"": 21883, ""name"": ""icr_write"", ""prototype_id"": 4168, ""variant"": ""new""}"
+resolver,wait_icr_idle,new,1,FUNC prototypes,resolver-differential.json.gz,"{""argument_count"": 0, ""count"": 1, ""function_id"": 21886, ""name"": ""wait_icr_idle"", ""prototype_id"": 823, ""variant"": ""new""}"
+original compiler,ack_bad_irq,before,compiled,stage,callers.json.gz,
+original compiler,ack_bad_irq,after,compiled,stage,callers.json.gz,
+original compiler,arch_irq_work_raise,before,compiled,stage,callers.json.gz,
+original compiler,arch_irq_work_raise,after,compiled,stage,callers.json.gz,
+original compiler,native_kick_ap,before,types,stage,callers.json.gz,"sites=2 scratch_bytes=4
+bpf_full_fences lowered=2 functions=1 scratch_bytes=4
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in native_kick_ap: i32 (i32) struct apic.cpu_present_to_apicid unattributed_memory_writes line=1066
+unresolved indirect call in native_kick_ap: i32 (i32, i64, i32) struct apic.wakeup_secondary_cpu_64 unattributed_memory_writes line=1052
+unresolved indirect call in native_kick_ap: i32 (i32, i64, i32) struct apic.wakeup_secondary_cpu unattributed_memory_writes line=1054
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":36,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+original compiler,native_kick_ap,after,types,stage,callers.json.gz,"sites=2 scratch_bytes=4
+bpf_full_fences lowered=2 functions=1 scratch_bytes=4
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in native_kick_ap: i32 (i32) struct apic.cpu_present_to_apicid unattributed_memory_writes line=1066
+unresolved indirect call in native_kick_ap: i32 (i32, i64, i32) struct apic.wakeup_secondary_cpu_64 unattributed_memory_writes line=1052
+unresolved indirect call in native_kick_ap: i32 (i32, i64, i32) struct apic.wakeup_secondary_cpu unattributed_memory_writes line=1054
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+unresolved indirect call in native_kick_ap: i32 () struct apic.safe_wait_icr_idle unattributed_memory_writes line=465
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":36,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+original compiler,sync_Arb_IDs,before,compiled,stage,callers.json.gz,
+original compiler,sync_Arb_IDs,after,compiled,stage,callers.json.gz,
+original compiler,print_local_APIC,before,types,stage,callers.json.gz,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS print_local_APIC arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+unresolved indirect call in print_local_APIC: i32 (i32) struct apic.get_apic_id unattributed_memory_writes line=588
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":16,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+original compiler,print_local_APIC,after,types,stage,callers.json.gz,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS print_local_APIC arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+unresolved indirect call in print_local_APIC: i32 (i32) struct apic.get_apic_id unattributed_memory_writes line=588
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":16,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+original compiler,apic_ack_irq,before,compiled,stage,callers.json.gz,
+original compiler,apic_ack_irq,after,compiled,stage,callers.json.gz,
+original compiler,update_static_calls,before,compiled,stage,callers.json.gz,
+original compiler,update_static_calls,after,compiled,stage,callers.json.gz,
+original compiler,ack_lapic_irq,before,compiled,stage,callers.json.gz,
+original compiler,ack_lapic_irq,after,compiled,stage,callers.json.gz,
+KVM,apic_eoi,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,apic_eoi,contracts,3,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_eoi_no_boot,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_eoi_no_boot,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_eoi_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_eoi_ordinary_import_filtered,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_icr_read,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,apic_icr_read,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_icr_read_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_icr_read_ordinary_import_filtered,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_icr_write,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,apic_icr_write,contracts,5,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_icr_write_no_boot,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_icr_write_no_boot,contracts,3,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_icr_write_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_icr_write_ordinary_import_filtered,contracts,3,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_native_eoi,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,apic_native_eoi,contracts,3,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_native_eoi_no_boot,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_native_eoi_no_boot,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_native_eoi_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_native_eoi_ordinary_import_filtered,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_wait_icr_idle,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,apic_wait_icr_idle,contracts,3,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_wait_icr_idle_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,apic_wait_icr_idle_ordinary_import_filtered,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ack_bad_irq_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,ack_lapic_irq_after,originals-new,0,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,ack_lapic_irq_after,originals-new,7,instructions,originals-new.verifiers.tar.gz,unchanged limit 1000000
+KVM,apic_ack_irq_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,arch_irq_work_raise_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,sync_Arb_IDs_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,update_static_calls_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,ack_lapic_irq,matched-old,-22,errno,matched-old.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+KVM,ack_lapic_irq,matched-new,0,errno,matched-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,ack_lapic_irq,matched-new,7,instructions,matched-new.verifiers.tar.gz,unchanged limit 1000000

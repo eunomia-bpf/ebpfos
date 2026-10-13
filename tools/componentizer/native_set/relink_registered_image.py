@@ -43,12 +43,13 @@ def main():
         return result.stdout
 
     def saved(path):
-        return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1])
+        return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1].replace("$(pound)", "#"))
 
     def dependencies(command):
         return ["-I" + str(base / item[2:])
                 if item.startswith("-I") and not Path(item[2:]).is_absolute()
-                else item for item in command if not item.startswith("-Wp,-MMD,")]
+                else item for item in command
+                if not item.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
 
     for name in ("include", ".config", "scripts", "tools"):
         (output / name).symlink_to(base / name, target_is_directory=(base / name).is_dir())
@@ -59,6 +60,37 @@ def main():
     (output / "kernel/ebpfos").mkdir(parents=True)
     (output / "native-list/linux").mkdir(parents=True)
     (output / "native-list/linux/ebpfos_native_set.def").write_bytes(args.native_set.read_bytes())
+    # The resolver embeds this same list, including the prototypes borrowed
+    # from operations fields for assembly trampolines. A retained executable
+    # still contains its old list even after native_set.o has been rebuilt.
+    resolver_source = output / "native-resolver/source/tools/bpf/resolve_btfids"
+    resolver_source.mkdir(parents=True)
+    resolver_list = output / "native-resolver/source/include/linux"
+    resolver_list.mkdir(parents=True)
+    (resolver_list / "ebpfos_native_set.def").write_bytes(args.native_set.read_bytes())
+    for name in ("main.c", "native_set.h"):
+        (resolver_source / name).write_bytes((source / "tools/bpf/resolve_btfids" / name).read_bytes())
+    resolver = output / "native-resolver"
+    command = dependencies(saved("tools/bpf/resolve_btfids/.main.o.cmd"))
+    command.insert(1, "-I" + str(source / "tools/bpf/resolve_btfids"))
+    command[command.index("-o") + 1] = str(resolver / "main.o")
+    command[-1] = str(resolver_source / "main.c")
+    run("native-resolver-object", command)
+    command = saved("tools/bpf/resolve_btfids/.resolve_btfids-in.o.cmd")
+    pipe = command.index("|")
+    if command[0] != "printf" or command[pipe + 1] != "xargs" or command[1].count("%s") != 1:
+        raise RuntimeError("unsupported saved resolver object-link command")
+    members = [command[1].replace("%s", name).strip() for name in command[2:pipe]]
+    original_main = str(base / "tools/bpf/resolve_btfids/main.o")
+    if members.count(original_main) != 1:
+        raise RuntimeError("saved resolver link must contain one original main.o")
+    members = [str(resolver / "main.o") if name == original_main else name for name in members]
+    command = command[pipe + 2:]
+    command[command.index("-o") + 1] = str(resolver / "resolve_btfids-in.o")
+    run("native-resolver-objects", [*command, *members])
+    run("native-resolver-link", ["clang-18", resolver / "resolve_btfids-in.o", "-o", resolver / "resolve_btfids",
+        base / "tools/bpf/resolve_btfids/libbpf/libbpf.a",
+        base / "tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a", "-lelf", "-lz"])
     for name in ("native_set", "native_inline"):
         command = dependencies(saved("kernel/ebpfos/." + name + ".o.cmd"))
         command.insert(1, "-I" + str(output / "native-list"))
@@ -102,7 +134,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",
                    "OBJCOPY": "llvm-objcopy-18", "PAHOLE": str(args.pahole.resolve()),
                    "PAHOLE_FLAGS": "-j1 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --lang_exclude=rust",
-                   "RESOLVE_BTFIDS": str(base / "tools/bpf/resolve_btfids/resolve_btfids"), "KBUILD_LDS": "vmlinux.lds"}
+                   "RESOLVE_BTFIDS": str(resolver / "resolve_btfids"), "KBUILD_LDS": "vmlinux.lds"}
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)

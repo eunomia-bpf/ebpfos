@@ -65,6 +65,19 @@ CASES = [
     (45, "ktime_real_ts64_null", "reject", "Possibly NULL pointer passed"),
     (46, "ktime_real_ts64_readonly", "reject", "write into map forbidden"),
     (43, "ktime_real_ts64_ordinary_import_filtered", "reject", "calling kernel function"),
+    (47, "apic_eoi", "accept", ""),
+    (47, "apic_eoi_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (47, "apic_eoi_ordinary_import_filtered", "reject", "calling kernel function"),
+    (48, "apic_native_eoi", "accept", ""),
+    (48, "apic_native_eoi_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (48, "apic_native_eoi_ordinary_import_filtered", "reject", "calling kernel function"),
+    (49, "apic_icr_read", "accept", ""),
+    (49, "apic_icr_read_ordinary_import_filtered", "reject", "calling kernel function"),
+    (50, "apic_icr_write", "accept", ""),
+    (50, "apic_icr_write_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (50, "apic_icr_write_ordinary_import_filtered", "reject", "calling kernel function"),
+    (51, "apic_wait_icr_idle", "accept", ""),
+    (51, "apic_wait_icr_idle_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):
