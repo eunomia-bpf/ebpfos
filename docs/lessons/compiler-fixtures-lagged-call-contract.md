@@ -32,3 +32,14 @@ with five argument words and one result word. Its native guest exited 139 and
 produced no differential evidence. The corrected single-request wrapper
 compares all six observed words in 8,192 separate native/BPF KVM pairs.
 Both attempts remain in `results/v-finite-symbol-results-20261011.tar.gz`.
+
+The October 13 [returned-reader check/CSV](../../experiments/v-verifier/CONTAINER-RETURNED-READERS-20261013.md)
+first omitted the existing pointer-result ABI stage: its shared KVM control
+rejects a global's pointer return at 84 processed instructions, with zero BPF
+executions. Matching WK's type → ABI → argument-packet order verifies ten
+globals at 614 and matches 2,048 separate-native pairs. A scoped source check
+also initially let GlobalDCE remove private roots; exporting exactly the ten
+selected roots before cleanup retains them, while actual reader callees remain
+available. The corrected check avoids a duplicate early type stage. All failed
+and final artifacts remain compressed; these are diagnostic repairs, not
+additional production rules or whole-image admission gains.

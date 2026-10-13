@@ -34,3 +34,11 @@ of twenty-four roots now keep that sufficient ABI; ten roots retain their
 obligations. Reuse the existing complete read proof independently per argument;
 a mixed writer must not strengthen a reader's precondition. Eight globals verify
 and 2,048 separate-native pairs match; original recovery still needs WK.
+
+The [returned-reader follow-up/CSV](../../experiments/v-verifier/CONTAINER-RETURNED-READERS-20261013.md)
+reuses the existing returned-address proof before nominal container selection.
+Four more source interfaces then use caller-owned address words. Real callee
+bodies close five further earlier reader proofs; the refcount writer retains
+its obligation. A ten-root/twelve-callee source check and 2,048 separate-native
+pairs pass, with no original admission claim. Returned bits grant no pointer
+capability; bare escaping views and writes remain outside this selection.

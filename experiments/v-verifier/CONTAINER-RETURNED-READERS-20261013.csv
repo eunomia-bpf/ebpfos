@@ -1,0 +1,123 @@
+kind,function,metric,value,evidence
+scoped,array_map_lookup_elem,baseline_contract,True,scoped.json; check.py
+scoped,array_map_lookup_elem,candidate_contract,False,scoped.json; check.py
+scoped,array_map_lookup_elem,new_returned_view,True,scoped.json; check.py
+scoped,array_map_lookup_elem,address_word_packet,True,scoped.json; check.py
+scoped,auxiliary_match,baseline_contract,True,scoped.json; check.py
+scoped,auxiliary_match,candidate_contract,False,scoped.json; check.py
+scoped,auxiliary_match,new_returned_view,True,scoped.json; check.py
+scoped,auxiliary_match,address_word_packet,True,scoped.json; check.py
+scoped,eprobe_dyn_event_match,baseline_contract,False,scoped.json; check.py
+scoped,eprobe_dyn_event_match,candidate_contract,False,scoped.json; check.py
+scoped,eprobe_dyn_event_match,new_returned_view,False,scoped.json; check.py
+scoped,events_ht_sysfs_show,baseline_contract,False,scoped.json; check.py
+scoped,events_ht_sysfs_show,candidate_contract,False,scoped.json; check.py
+scoped,events_ht_sysfs_show,new_returned_view,False,scoped.json; check.py
+scoped,insn_array_lookup_elem,baseline_contract,True,scoped.json; check.py
+scoped,insn_array_lookup_elem,candidate_contract,False,scoped.json; check.py
+scoped,insn_array_lookup_elem,new_returned_view,True,scoped.json; check.py
+scoped,insn_array_lookup_elem,address_word_packet,True,scoped.json; check.py
+scoped,internal_container_klist_get,baseline_contract,True,scoped.json; check.py
+scoped,internal_container_klist_get,candidate_contract,True,scoped.json; check.py
+scoped,internal_container_klist_get,new_returned_view,False,scoped.json; check.py
+scoped,percpu_array_map_lookup_elem,baseline_contract,True,scoped.json; check.py
+scoped,percpu_array_map_lookup_elem,candidate_contract,False,scoped.json; check.py
+scoped,percpu_array_map_lookup_elem,new_returned_view,True,scoped.json; check.py
+scoped,percpu_array_map_lookup_elem,address_word_packet,True,scoped.json; check.py
+scoped,pnp_bus_match,baseline_contract,False,scoped.json; check.py
+scoped,pnp_bus_match,candidate_contract,False,scoped.json; check.py
+scoped,pnp_bus_match,new_returned_view,False,scoped.json; check.py
+scoped,power_supply_match_device_by_name,baseline_contract,False,scoped.json; check.py
+scoped,power_supply_match_device_by_name,candidate_contract,False,scoped.json; check.py
+scoped,power_supply_match_device_by_name,new_returned_view,False,scoped.json; check.py
+scoped,serio_bus_match,baseline_contract,False,scoped.json; check.py
+scoped,serio_bus_match,candidate_contract,False,scoped.json; check.py
+scoped,serio_bus_match,new_returned_view,False,scoped.json; check.py
+source,array_map_lookup_elem,reader,0,returned-reads.csv; read-calls.cpp
+source,array_map_lookup_elem,loads,1,returned-reads.csv; read-calls.cpp
+source,array_map_lookup_elem,returned_reader,1,returned-reads.csv; read-calls.cpp
+source,array_map_lookup_elem,returned_loads,3,returned-reads.csv; read-calls.cpp
+source,auxiliary_match,reader,0,returned-reads.csv; read-calls.cpp
+source,auxiliary_match,loads,0,returned-reads.csv; read-calls.cpp
+source,auxiliary_match,returned_reader,1,returned-reads.csv; read-calls.cpp
+source,auxiliary_match,returned_loads,4,returned-reads.csv; read-calls.cpp
+source,eprobe_dyn_event_match,reader,1,returned-reads.csv; read-calls.cpp
+source,eprobe_dyn_event_match,loads,10,returned-reads.csv; read-calls.cpp
+source,eprobe_dyn_event_match,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,eprobe_dyn_event_match,returned_loads,18,returned-reads.csv; read-calls.cpp
+source,events_ht_sysfs_show,reader,1,returned-reads.csv; read-calls.cpp
+source,events_ht_sysfs_show,loads,1,returned-reads.csv; read-calls.cpp
+source,events_ht_sysfs_show,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,events_ht_sysfs_show,returned_loads,2,returned-reads.csv; read-calls.cpp
+source,insn_array_lookup_elem,reader,0,returned-reads.csv; read-calls.cpp
+source,insn_array_lookup_elem,loads,1,returned-reads.csv; read-calls.cpp
+source,insn_array_lookup_elem,returned_reader,1,returned-reads.csv; read-calls.cpp
+source,insn_array_lookup_elem,returned_loads,1,returned-reads.csv; read-calls.cpp
+source,internal_container_klist_get,reader,0,returned-reads.csv; read-calls.cpp
+source,internal_container_klist_get,loads,0,returned-reads.csv; read-calls.cpp
+source,internal_container_klist_get,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,internal_container_klist_get,returned_loads,0,returned-reads.csv; read-calls.cpp
+source,percpu_array_map_lookup_elem,reader,0,returned-reads.csv; read-calls.cpp
+source,percpu_array_map_lookup_elem,loads,2,returned-reads.csv; read-calls.cpp
+source,percpu_array_map_lookup_elem,returned_reader,1,returned-reads.csv; read-calls.cpp
+source,percpu_array_map_lookup_elem,returned_loads,3,returned-reads.csv; read-calls.cpp
+source,pnp_bus_match,reader,1,returned-reads.csv; read-calls.cpp
+source,pnp_bus_match,loads,0,returned-reads.csv; read-calls.cpp
+source,pnp_bus_match,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,pnp_bus_match,returned_loads,5,returned-reads.csv; read-calls.cpp
+source,power_supply_match_device_by_name,reader,1,returned-reads.csv; read-calls.cpp
+source,power_supply_match_device_by_name,loads,2,returned-reads.csv; read-calls.cpp
+source,power_supply_match_device_by_name,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,power_supply_match_device_by_name,returned_loads,3,returned-reads.csv; read-calls.cpp
+source,serio_bus_match,reader,1,returned-reads.csv; read-calls.cpp
+source,serio_bus_match,loads,1,returned-reads.csv; read-calls.cpp
+source,serio_bus_match,returned_reader,0,returned-reads.csv; read-calls.cpp
+source,serio_bus_match,returned_loads,5,returned-reads.csv; read-calls.cpp
+summary,,scoped_roots,10,summary.json
+summary,,supporting_bodies,12,summary.json
+summary,,new_returned_views,4,summary.json
+summary,,earlier_rule_readers,5,summary.json
+summary,,remaining_contracts,1,summary.json
+summary,,paired_cases,2048,summary.json
+summary,,differences,0,summary.json
+summary,,distinct_results,1240,summary.json
+summary,,processed,614,summary.json
+summary,,globals,10,summary.json
+summary,,baseline_processed,81,summary.json
+summary,,baseline_failure,arg#0 requires BTF object offset 0,summary.json
+summary,,initial_missing_abi_processed,84,summary.json
+summary,,initial_missing_abi_bpf_executions,0,summary.json
+summary,,original_admissions,pending WK,summary.json
+summary,,full_image_run,False,summary.json
+address_control,,positive_cases,25,address-controls-final/summary.json
+address_control,,excluded_cases,38,address-controls-final/summary.json
+address_control,,read_address_argument_type_checks,True,address-controls-final/summary.json
+address_control,,idempotent,True,address-controls-final/summary.json
+address_control,,pointer_result_and_source_prototype_retained,True,address-controls-final/summary.json
+address_control,,prepared_reader_slot_retained_and_body_rechecked,True,address-controls-final/summary.json
+address_control,,ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies,True,address-controls-final/summary.json
+address_control,,read_forwarding_declarations_retained_and_changed_bodies_rechecked,True,address-controls-final/summary.json
+address_control,,extracted_logical_abi_preserved,True,address-controls-final/summary.json
+address_control,,linker_refuses_pointer_record_mismatch,True,address-controls-final/summary.json
+address_control,,callback_table_source_prototype_preserved,True,address-controls-final/summary.json
+address_control,,unused_argument_linker_refuses_pointer_record_mismatch,True,address-controls-final/summary.json
+address_control,,unused_call_preserves_operand_effects,True,address-controls-final/summary.json
+address_control,,returned_view_profiles,14,address-controls-final/summary.json
+address_control,,excluded_returned_view_profiles,16,address-controls-final/summary.json
+address_control,,returned_call_results_checked_for_writes,True,address-controls-final/summary.json
+address_control,,scalar_return_callers_close_returned_view_uses,True,address-controls-final/summary.json
+address_control,,explicit_narrow_address_roundtrip_excluded,True,address-controls-final/summary.json
+address_control,,pointer_promises_do_not_change_prepared_result_interface,True,address-controls-final/summary.json
+address_control,,returned_views_lower_in_either_module_order_and_after_extraction,True,address-controls-final/summary.json
+address_control,,pointer_derived_indices_use_prepared_address_words_after_extraction,True,address-controls-final/summary.json
+address_control,,narrowed_alignment_indices_and_forwarded_views_retained,True,address-controls-final/summary.json
+address_control,,null_and_reconstructed_index_bases_excluded,True,address-controls-final/summary.json
+address_control,,loaded_indices_keep_input_interface_and_packed_records_are_not_repacked,True,address-controls-final/summary.json
+address_control,,stock_admission_claim,False,address-controls-final/summary.json
+container_control,matching,retained_contracts,escape_parent;mixed;read_return_unknown;read_unknown;rotate;zero,controls/summary.json
+container_control,older,retained_contracts,,controls/summary.json
+container_control,wrong-layout,retained_contracts,mixed;read_return_unknown;read_unknown;zero,controls/summary.json
+identity,L1,sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,image read in place
+identity,native,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image read in place
+family,default,source_instructions_unchanged,True,default-comparison.log
+family,reader,source_instructions_unchanged,True,reader-comparison.log

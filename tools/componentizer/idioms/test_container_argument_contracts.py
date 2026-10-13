@@ -31,6 +31,12 @@ void mixed(struct node *a,struct node *b) {
 }
 word read_unknown(struct node *a) {struct zero_owner *x=(void *)a;consume(x);return x->aggregate;}
 struct owner *escape_parent(struct node *a) {struct owner *x=(void *)((char *)a-8);return x;}
+word *read_return_member(struct node *a) {
+ struct owner *x=(void *)((char *)a-8);return x->prefix&1 ? &x->aggregate : &x->prefix;
+}
+word *read_return_unknown(struct node *a) {
+ struct zero_owner *x=(void *)a;consume(x);return x->aggregate ? &x->aggregate : &x->member.key;
+}
 '''
 IMAGE=r'''
 typedef unsigned long word;
@@ -56,9 +62,9 @@ def main():
   bc=a.out/(name+'.bc');run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'source.bc','-o',bc],env)
   text=run(name+'-ir',['llvm-dis-18',bc,'-o','-'])
   original=('rotate','zero','bad_offset','dynamic_offset','standalone','covered')
-  readers=('read_parent','read_through_call','mixed','read_unknown','escape_parent')
+  readers=('read_parent','read_through_call','mixed','read_unknown','escape_parent','read_return_member','read_return_unknown')
   headers={n:next(l for l in text.splitlines() if l.startswith('define ') and '@'+n+'(' in l) for n in original+readers}
-  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent'},'older':set(),'wrong-layout':{'zero','mixed','read_unknown'}}[name]
+  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'older':set(),'wrong-layout':{'zero','mixed','read_unknown','read_return_unknown'}}[name]
   for n,h in headers.items():assert ('"ebpfos.container.contract"' in h)==(n in wanted),(name,n,h)
   if name!='older':
    parameters=headers['mixed'].split('@mixed(',1)[1].split(')',1)[0].split(',')
@@ -86,6 +92,6 @@ def main():
  declaration=run('reader-declaration-ir',['llvm-dis-18',a.out/'reader-declaration.bc','-o','-'])
  header=next(l for l in declaration.splitlines() if l.startswith('declare ') and '@read_parent(' in l)
  assert 'ebpfos.read.graph' in header and 'ebpfos.container.contract' not in header,header
- summary=dict(extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0'],retained_obligations=['mixed:arg1','read_unknown','escape_parent'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
+ summary=dict(extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0','read_return_member'],retained_obligations=['mixed:arg1','read_unknown','escape_parent','read_return_unknown'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

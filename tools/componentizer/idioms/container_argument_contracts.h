@@ -2,6 +2,7 @@
 #pragma once
 #include "writable_source_record_arguments.h"
 #include "checked_pointer_reads.h"
+#include "address_value_arguments.h"
 #include "../btf_object_layout.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
@@ -38,6 +39,14 @@ inline unsigned markContainerArguments(llvm::Module &module) {
       SmallVector<LoadInst *,8> reads;
       if(readGraphSourceArgument(argument) &&
           chainReads(argument,function,reads,true,true))continue;
+      // Returned input views use the existing caller-owned address words.
+      // Close that representation graph before a nominal contract blocks
+      // its later ABI lowering. Every load remains checked; returning bits
+      // gives the caller no pointer capability. Bare escaping views stay put.
+      SmallPtrSet<LoadInst *,32> returnedReads;bool returned=false;
+      if(readGraphSourceArgument(argument) &&
+          readAddressArgument(argument,returnedReads,nullptr,nullptr,&returned) &&
+          returned && !returnedReads.empty())continue;
       auto *pointer=debug.createPointerType(view->record,module.getDataLayout().getPointerSizeInBits(0));
       auto number=[&](uint64_t n) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(module.getContext()),n));};
       entries.push_back(MDNode::get(module.getContext(),{number(argument.getArgNo()),pointer,number(view->memberOffset)}));

@@ -11,6 +11,12 @@ __attribute__((noinline)) word read_cached_root(struct rb_root *root,word *outpu
  *output=first+second;
  return first^(second*257);
 }
+#ifdef RECORD_RETURNED_READ
+__attribute__((noinline)) word *read_selected_root(struct rb_root *root) {
+ struct rb_root_cached *cached=(void *)root;
+ return (word)cached->rb_leftmost&1 ? (word *)&cached->rb_root.rb_node : (word *)&cached->rb_leftmost;
+}
+#endif
 #endif
 __attribute__((noinline)) word read_link_with_output(struct list_head *head,word *output) {
  if(!head || !head->next) { *output=7; return 3; }
@@ -49,6 +55,10 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  cached.rb_leftmost=(struct rb_node *)((b&255)+1);
  word parent_output;
  result^=read_cached_root(&cached.rb_root,&parent_output)^(parent_output*65537);
+#ifdef RECORD_RETURNED_READ
+ word *selected=read_selected_root(&cached.rb_root);
+ result^=*selected*8191;
+#endif
  return result;
 #else
  return fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
