@@ -1,0 +1,2 @@
+phase,original_latch,original_header,condition,saved,resume,effects
+1,47 / bb.7,28 / bb.5,selected child tag is set and child is not retry marker 1026,root; unsigned 64-bit index; unsigned tag; tagged child in node PHI; exit values,test saved child low two bits; descend child only if internal,no repeated root tag/head/max-index checks and no source writes

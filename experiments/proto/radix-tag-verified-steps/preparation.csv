@@ -1,0 +1,5 @@
+scope,bit_test_assembly,observation_calls,target,warning
+native original,1,0,x86_64; original canonical body,
+native observation,0,6,x86_64; imported existing lowered body,LLVM reports different input module triples/layouts; checked source field offsets agree
+neighbor-slot report assertion,0,0,report only; original/BPF execution unchanged,first extract expected queried bit in tag word; repaired to selected key bit
+assembly plugin description,1,0,one existing BTQ lowered; unmapped=0,archived scope string inherited PAUSE wording; committed runner label corrected

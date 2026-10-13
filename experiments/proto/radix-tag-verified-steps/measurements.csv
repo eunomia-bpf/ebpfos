@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,1,1,0,113,1000000,9,9,0,0,0,0,0,0,0,infinite loop detected at insn 72,results/proto-radix-tag-20261013-01
+1,0,224,1167,20496,18,144,12,1,0,1,316,1000000,24,24,1,0,1716,23136,5460,11,0,,results/proto-radix-tag-20261013-01
+16,0,287,1452,20496,18,144,12,1,0,1,406,1000000,33,33,1,1,1716,23136,0,0,0,,results/proto-radix-tag-20261013-01
