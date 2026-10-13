@@ -343,6 +343,14 @@ discovery retains opaque reads and excludes callback writes. The snapshot,
 raw-bit result and conservative memory clobber stay intact. Missing or
 malformed tags, extra arguments and operand bundles remain unresolved.
 
+Declared native entries can retain a read-only addressable-memory fact from
+their complete source bodies and decoded assembly. This removes their opaque
+callback-storage write effect while retaining opaque reads, LLVM ordering and
+the original call. Stores, unknown callees/assembly, temporary-stack writes,
+indirect assembly outputs and mismatched signatures refuse the fact. Opaque
+reads still prevent encoding observed callback values; the fact grants no
+pointer permission or target and registers no additional native entry.
+
 Instruction fact readers inspect only metadata attached to the instruction.
 Absent function-ID, memory or read-only tags do not register new LLVM metadata
 kinds, even when unrelated source tags are present. Discovery preserves those

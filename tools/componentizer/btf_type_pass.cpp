@@ -1008,6 +1008,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       target->setMetadata("ebpfos.native.addressable-memory-free",
           noAddressableMemory ? MDNode::get(context,{}) : nullptr);
       nativeMemoryFree+=noAddressableMemory;
+      bool noAddressableWrites=nativeEffects.addressableMemoryReadOnly(entry.native,target->getFunctionType());
+      target->setMetadata("ebpfos.native.addressable-memory-read-only",
+          noAddressableWrites ? MDNode::get(context,{}) : nullptr);
       SmallVector<Metadata *,8> scalarAccesses;
       if(auto accesses=nativeEffects.scalarMemory(entry.native,target->getFunctionType()))
         for(auto &access:*accesses)

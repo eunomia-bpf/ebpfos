@@ -21,3 +21,17 @@ Only the test expectation was changed. [Design faithful lowering and exact write
 ## Notice it early
 
 Inspect the predicate used by the pass and its actual answer for volatile fixtures. Test ordinary loads separately, and retain the instruction-level evidence before interpreting a may_write label as a Linux store. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-inlined-native-callee-api-effect-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/18bde08e).
+
+## Recurrence: retained native bodies, 2026-10-13
+
+The native read-only source proof initially rejects the volatile-load control
+at assertion 96 (abort 134). The repaired proof recognizes load and fence
+instructions while leaving their conservative LLVM attributes unchanged and
+keeping opaque reads in callback analysis. Volatile/atomic loads and fences
+pass; stores, atomic updates, opaque calls, undecoded assembly, scratch-stack
+writes and indirect assembly outputs refuse. This is a source-storage effect
+fact, never LLVM `readonly` or write authority. The paired check removes 13
+false native write effects in ten WK bodies, preserving instructions,
+operands and attributes. [Report/CSV](../../experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md)
+cites compressed raw `results/sc-native-write-effects-20261013/`; no execution
+or admission differential is claimed.

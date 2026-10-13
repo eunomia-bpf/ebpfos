@@ -54,7 +54,7 @@ inline std::optional<std::vector<NativeScalarAccess>> nativeScalarMemory(llvm::C
 }
 // NativeSet proves this from the selected image's complete retained body.
 // It is an effect fact, not a readonly/nomemory optimization attribute.
-inline bool nativeAddressableMemoryFree(llvm::CallBase &call) {
+inline bool nativeAddressableMemoryFact(llvm::CallBase &call,llvm::StringRef fact) {
   using namespace llvm;
   auto *callee=dyn_cast<Function>(call.getCalledOperand()->stripPointerCasts());
   if(!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
@@ -65,10 +65,16 @@ inline bool nativeAddressableMemoryFree(llvm::CallBase &call) {
   MDNode *entry=nullptr,*effects=nullptr;
   for(auto [kind,node]:metadata) {
     if(names[kind]=="ebpfos.native.entry")entry=node;
-    if(names[kind]=="ebpfos.native.addressable-memory-free")effects=node;
+    if(names[kind]==fact)effects=node;
   }
   if(!effects || effects->getNumOperands() || !entry || entry->getNumOperands()!=4)return false;
   auto *native=dyn_cast<MDString>(entry->getOperand(1));
   return native && native->getString()==callee->getName();
+}
+inline bool nativeAddressableMemoryFree(llvm::CallBase &call) {
+  return nativeAddressableMemoryFact(call,"ebpfos.native.addressable-memory-free");
+}
+inline bool nativeAddressableMemoryReadOnly(llvm::CallBase &call) {
+  return nativeAddressableMemoryFact(call,"ebpfos.native.addressable-memory-read-only");
 }
 } // namespace ebpfos

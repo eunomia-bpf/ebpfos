@@ -52,6 +52,36 @@ public:
     }
     return true;
   }
+  // Reads need not be empty to prove the absence of writes. In particular,
+  // translation-state instructions retain opaque reads, which must continue
+  // to prevent callback-value encoding. This fact changes no LLVM attributes.
+  bool addressableMemoryReadOnly(llvm::StringRef name,llvm::FunctionType *signature) {
+    using namespace llvm;
+    auto *body=provider ? provider->getFunction(name) : nullptr;
+    if(!body || body->isDeclaration() || body->isVarArg() || signature->isVarArg() ||
+       body->arg_size()!=signature->getNumParams() ||
+       !sameType(body->getReturnType(),signature->getReturnType()))return false;
+    for(Argument &argument:body->args())
+      if(!sameType(argument.getType(),signature->getParamType(argument.getArgNo())))return false;
+    for(Instruction &instruction:instructions(body)) {
+      if(isa<DbgInfoIntrinsic>(instruction))continue;
+      if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        if(!call->isInlineAsm())return false;
+        // Indirect outputs may require a backend spill independently of the
+        // decoded stream. No absent machine store certifies those outputs.
+        for(auto &constraint:cast<InlineAsm>(call->getCalledOperand())->ParseConstraints())
+          if(constraint.isIndirect && constraint.Type==InlineAsm::isOutput)return false;
+        auto effects=ebpfos::assemblyMemoryEffects(*call);
+        if(!effects || effects->writes || effects->unknownWrites ||
+           effects->requiresNoRedZone)return false;
+      } else if(isa<LoadInst>(instruction) || isa<FenceInst>(instruction)) {
+        // Volatile/atomic reads and fences retain conservative LLVM ordering
+        // effects. They do not store a source value; reads stay opaque below.
+        continue;
+      } else if(instruction.mayWriteToMemory())return false;
+    }
+    return true;
+  }
   std::optional<std::vector<ebpfos::NativeScalarAccess>> scalarMemory(
       llvm::StringRef name,llvm::FunctionType *signature) {
     using namespace llvm;

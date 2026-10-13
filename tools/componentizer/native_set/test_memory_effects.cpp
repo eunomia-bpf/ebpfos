@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "memory_effects.h"
 #include "../idioms/native_memory_effects.h"
+#include "../static_calls/pass.cpp"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/raw_ostream.h"
@@ -20,7 +21,12 @@ int main(int argc,char **argv) {
   assert(!actual.addressableMemoryFree("native_irq_enable",scalar));
   assert(!actual.addressableMemoryFree("native_read_msr_safe",nothing));
   assert(!actual.addressableMemoryFree("missing",nothing));
-  outs()<<"actual retained provider: 6 controls pass\n";
+  auto *wordArgument=FunctionType::get(Type::getVoidTy(context),{Type::getInt64Ty(context)},false);
+  assert(actual.addressableMemoryReadOnly("native_write_cr3",wordArgument));
+  assert(!actual.addressableMemoryFree("native_write_cr3",wordArgument));
+  assert(!actual.addressableMemoryReadOnly("native_write_cr3",nothing));
+  assert(!actual.scalarMemory("native_write_cr3",wordArgument));
+  outs()<<"actual retained provider: 10 controls pass\n";
   std::filesystem::path folder(argv[2]);
   std::filesystem::create_directories(folder/"kernel/ebpfos");
   auto file=(folder/"kernel/ebpfos/native_inline.o").string();
@@ -34,6 +40,10 @@ define void @pure() { ret void }
 define void @cpu_state() { call void asm sideeffect "cli", "~{memory}"()
   ret void }
 define void @load() { %x = load volatile i64, ptr @cell
+  ret void }
+define void @atomic_load() { %x = load atomic i64, ptr @cell seq_cst, align 8
+  ret void }
+define void @ordering() { fence seq_cst
   ret void }
 define void @store() { store i64 1, ptr @cell
   ret void }
@@ -49,11 +59,20 @@ define void @unknown_assembly() { call void asm sideeffect ".byte 0x01", "~{memo
   ret void }
 define void @temporary_stack() { call void asm sideeffect "pushfq; popq %rax", "~{memory},~{rax}"()
   ret void }
+define void @translation(i64 %value) {
+  call void asm sideeffect "movq $0, %cr3", "r,~{memory}"(i64 %value)
+  ret void }
+define void @indirect_output(ptr %slot) {
+  call void asm sideeffect "nop", "=*m,~{memory}"(ptr elementtype(i64) %slot)
+  ret void }
 define void @fixed_io(ptr %input, ptr %output) {
   %value = load volatile i64, ptr %input
   %short = trunc i64 %value to i32
   %next = getelementptr i8, ptr %output, i64 8
   store volatile i32 %short, ptr %next
+  ret void }
+define void @single_read(ptr %input) {
+  %value = load volatile i64, ptr %input
   ret void }
 define void @escaping(ptr %input, ptr %output) {
   %value = load i64, ptr %input
@@ -82,6 +101,19 @@ define void @code_bits(ptr %input, ptr %output) {
                  "unknown_assembly","temporary_stack","external","absent"})
     assert(!synthetic.addressableMemoryFree(name,nothing));
   outs()<<"memory accesses, incomplete bodies and stack effects: 12 controls pass\n";
+  for(auto name:{"pure","cpu_state","load","atomic_load","ordering","assembly_read"})
+    assert(synthetic.addressableMemoryReadOnly(name,nothing));
+  for(auto name:{"store","atomic","opaque","assembly_write","unknown_assembly",
+                 "temporary_stack","external","absent"})
+    assert(!synthetic.addressableMemoryReadOnly(name,nothing));
+  assert(synthetic.addressableMemoryReadOnly("translation",wordArgument));
+  assert(!synthetic.addressableMemoryFree("translation",wordArgument));
+  auto *onePointer=FunctionType::get(Type::getVoidTy(context),{PointerType::get(context,0)},false);
+  assert(!synthetic.addressableMemoryReadOnly("indirect_output",onePointer));
+  assert(synthetic.addressableMemoryReadOnly("single_read",onePointer));
+  auto single=synthetic.scalarMemory("single_read",onePointer);
+  assert(single && single->size()==1 && (*single)[0].reads && !(*single)[0].writes);
+  outs()<<"Read-only source/MC effects retain unknown reads; stores, opaque calls, scratch stack, indirect outputs and wrong ABI refuse: pass\n";
   auto *pointer=PointerType::get(context,0);
   auto *pair=FunctionType::get(Type::getVoidTy(context),{pointer,pointer},false);
   auto fixed=synthetic.scalarMemory("fixed_io",pair);
@@ -117,9 +149,47 @@ define void @caller() { call void @operation()
   assert(call->mayWriteToMemory() && !call->onlyReadsMemory());
   operation->setMetadata("ebpfos.native.addressable-memory-free",nullptr);
   assert(!ebpfos::nativeAddressableMemoryFree(*call));
+  operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{}));
+  assert(ebpfos::nativeAddressableMemoryReadOnly(*call));
+  assert(call->mayWriteToMemory() && !call->onlyReadsMemory());
+  operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{
+    ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),1))}));
+  assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
+  operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{}));
   operation->setMetadata("ebpfos.native.addressable-memory-free",MDNode::get(context,{}));
   operation->setSection("");assert(!ebpfos::nativeAddressableMemoryFree(*call));
+  assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
   operation->setSection(".ksyms");call->setCallingConv(CallingConv::Fast);
   assert(!ebpfos::nativeAddressableMemoryFree(*call));
+  assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
   outs()<<"marker, declaration ABI and unchanged LLVM effects: 4 controls pass\n";
+  auto reads=parseAssemblyString(R"IR(target triple = "x86_64-unknown-linux-gnu"
+declare void @target()
+declare !ebpfos.native.entry !0 !ebpfos.native.addressable-memory-read-only !1 !ebpfos.native.scalar-memory !2 void @reader(ptr) section ".ksyms"
+define void @read_storage() {
+  %data = alloca i64
+  call void @reader(ptr %data)
+  %code = alloca ptr
+  store ptr @target, ptr %code
+  call void @reader(ptr %code)
+  ret void
+}
+!0 = !{!"source", !"reader", i32 1, i32 2}
+!1 = !{}
+!2 = !{!3}
+!3 = !{i32 0, i64 0, i32 8, i1 true, i1 false}
+)IR",diagnostic,context);
+  assert(reads);
+  reads->setDataLayout("e-m:e-p:64:64-i64:64-n8:16:32:64-S128");
+  Analysis analysis(*reads,argv[1],false);IndirectAnalysis effects(analysis);
+  unsigned inspected=0;
+  for(auto &instruction:instructions(reads->getFunction("read_storage")))
+    if(auto *read=dyn_cast<CallBase>(&instruction)) {
+      assert(ebpfos::nativeAddressableMemoryReadOnly(*read));
+      auto effect=effects.callEffects(read);
+      assert(!effect.writes && effect.reads==bool(inspected++));
+      assert(read->mayWriteToMemory());
+    }
+  assert(inspected==2);
+  outs()<<"Precise native scalar reads keep data-only effects; observed code retains reads and LLVM ordering: pass\n";
 }

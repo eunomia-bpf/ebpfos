@@ -27,16 +27,19 @@ def main():
     (out / 'source.c').write_text(source.read_text() + '''
 extern void native_irq_disable(void), native_irq_enable(void);
 extern unsigned long native_read_cr4(void);
+extern void native_write_cr3(unsigned long);
 void imported_effect(unsigned which) {
     if (which == 1) native_irq_disable();
     else if (which == 2) native_irq_enable();
     else if (which == 3) (void)native_read_cr4();
+    else if (which == 4) native_write_cr3(which);
 }
 ''')
     native_list = out / 'native.def'
     native_list.write_text(''.join('NATIVE_INLINE_FUNCTION(' + name + ', ' + name +
                                  ', KF_DESTRUCTIVE)\n' for name in
-                                 ('native_irq_disable', 'native_irq_enable', 'native_read_cr4')))
+                                 ('native_irq_disable', 'native_irq_enable', 'native_read_cr4',
+                                  'native_write_cr3')))
     flags = ['-O1', '-g', '-mllvm', '-funcspec-max-iters=0']
     run(['clang-18', *flags, '-emit-llvm', '-c', out / 'source.c', '-o', out / 'source.bc'])
     run(['clang-18', '-target', 'bpf', *flags, '-c', out / 'source.c', '-o', out / 'source.o'])
@@ -62,7 +65,7 @@ void imported_effect(unsigned which) {
         reports[arm] = json.loads((out / (arm + '.json')).read_text())
     run(['llvm-diff-18', out / 'before.bc', out / 'after.bc'])
     assert not reports['after']['unattributed_writes']
-    assert len(reports['before']['unattributed_writes']) == 3
+    assert len(reports['before']['unattributed_writes']) == 4
     before = {row['name']: row for row in reports['before']['fields']}
     after = {row['name']: row for row in reports['after']['fields']}
     closed = []
@@ -73,8 +76,17 @@ void imported_effect(unsigned which) {
             closed.append(name)
     assert closed
     assert json.loads((out / 'after-native.log').read_text().splitlines()[-1])['native_addressable_memory_free'] == 3
-    summary = {'shared_control_fields_closed': closed, 'before_unknown_writers': 3,
+    # An opaque native read still observes callback storage. Closed target
+    # sets do not authorize replacing observed source function values.
+    env['EBPFOS_FIELD_BINDINGS_OUT'] = str(out / 'after-lower.json')
+    run(['opt-18', '-load-pass-plugin=' + str(args.bindings.absolute()),
+         '-passes=ebpfos-indirect-lower,verify', out / 'after.bc',
+         '-disable-output'], env)
+    lowered = json.loads((out / 'after-lower.json').read_text())
+    assert all(not row['encoded'] for row in lowered['fields'])
+    summary = {'shared_control_fields_closed': closed, 'before_unknown_writers': 4,
                'after_unknown_writers': 0, 'native_effects': 3, 'llvm_diff_rc': 0,
+               'opaque_reads_prevent_encoding': True,
                'original_functions_newly_admitted': 0, 'executed': False}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

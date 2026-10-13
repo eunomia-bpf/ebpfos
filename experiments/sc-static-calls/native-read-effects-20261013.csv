@@ -1,0 +1,34 @@
+scope,function_or_metric,before_writes,after_writes,reads_retained,core_roots,image_roots,busybox_roots,verdict,raw_source
+selected source calls,initialize_tlbstate_and_flush,1,0,1,1579,14945,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,load_trampoline_pgtable,1,0,1,1579,14945,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,cache_disable,1,0,1,1579,14944,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,cache_enable,1,0,1,1579,14944,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,flush_tlb_func,1,0,1,1579,14944,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,switch_mm_irqs_off,2,0,2,1579,14944,841,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,init_mem_mapping,1,0,1,0,5,0,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,__early_make_pgtable,3,0,3,0,2,0,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,flush_tlb_local,1,0,1,0,1,0,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+selected source calls,x86_64_start_kernel,1,0,1,0,1,0,instructions/operands/attributes unchanged,selected-final.log;affected-reach.json
+overlapping source reach union,10 callers / 13 sites,13,0,13,1579,14948,841,reach is not admission gain,affected-reach.json
+generic shared callback control,unknown writer sites,4,0,opaque reads retained,,,,llvm-diff rc 0,shared-final-controls/summary.json
+generic shared callback control,struct five_operations.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct operations.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct copied_operations.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct relay_operations.invoke,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct object_methods.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct object_destination.invoke,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct one_operation.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct unrelated_operation.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct linked_methods.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct cpu_method_storage.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+generic shared callback control,struct other_linked_methods.run,,,,,,,target set closed; encoding refused,shared-final-controls/summary.json
+scoped host control,actual provider assertions,,,,,,,10,effects-checked.log
+scoped host control,generic read-only proof assertions,,,,,,,19,effects-checked.log
+scoped host control,precise scalar read directions,,,,,,,2,effects-checked.log
+scoped host control,LLVM unchanged attributes,,,,,,,1,effects-checked.log
+scoped host control,new KVM runs,,,,,,,0,selected-final.log
+original function admission,newly admitted,,,,,,,pending WK,no full run invoked
+original whole-image headline,own-body admitted,,,,,,,3231,WK 20261013T140427Z/summary.json.gz
+original whole-image headline,closure-complete,,,,,,,2987,WK 20261013T140427Z/summary.json.gz
+first candidate control,volatile-load assertion 96,,,,,,,failed assertion; retained raw,effect-controls.log
+existing indirect-call suite,optimized final plugin,,,,,,,pass / rc 0,indirect-final-controls-command.json;indirect-final-controls.log

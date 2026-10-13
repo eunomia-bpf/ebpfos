@@ -835,6 +835,7 @@ struct IndirectAnalysis {
       }
       return {reads,writes,{}};
     }
+    if(ebpfos::nativeAddressableMemoryReadOnly(*call))return {true,false,{}};
     // The matched stock helper reads a scalar CPU number, not callback storage.
     // Keep LLVM's readonly effects and the invocation's source position.
     if(ebpfos::stockScalarHelperRead(*call))return {false,false,{}};
