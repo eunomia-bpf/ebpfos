@@ -1,0 +1,3 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,raw
+1,advance_pair_after_equal_name,trace_probe_compare_arg_type.bb.5,1,12278,408,results/proto-trace-arg-20261013-01
+2,continue_name_after_equal_nonzero_bytes,linux_trace_strcmp.bb.1.i,2,134816,640,results/proto-trace-arg-20261013-01

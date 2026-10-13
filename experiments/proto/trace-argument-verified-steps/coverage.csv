@@ -1,0 +1,15 @@
+category,cases,visited_pairs,name_comparisons,byte_pairs,array_backedges,string_backedges,events,raw
+equal,467,6782,6782,67628,6316,60846,176882,results/proto-trace-arg-20261013-01
+type_first,96,1584,1488,15996,1488,14508,41304,results/proto-trace-arg-20261013-01
+count_first,96,1584,1488,15996,1488,14508,41496,results/proto-trace-arg-20261013-01
+name_first,361,1859,1859,32305,1498,30446,76486,results/proto-trace-arg-20261013-01
+simultaneous_differences,96,1584,1488,15996,1488,14508,41304,results/proto-trace-arg-20261013-01
+hidden_after_nul,96,3048,3048,6096,2952,3048,30672,results/proto-trace-arg-20261013-01
+unequal_lengths,42,0,0,0,0,0,84,results/proto-trace-arg-20261013-01
+raw_i32_high_bit,2,0,0,0,0,0,4,results/proto-trace-arg-20261013-01
+high_byte,285,707,707,43734,422,43027,92280,results/proto-trace-arg-20261013-01
+long_names,20,40,40,30198,20,30158,60676,results/proto-trace-arg-20261013-01
+same_object,3,137,137,4384,134,4247,9596,results/proto-trace-arg-20261013-01
+same_name_pointer,3,137,137,4384,134,4247,9596,results/proto-trace-arg-20261013-01
+null_type_identity,3,137,137,4384,134,4247,9596,results/proto-trace-arg-20261013-01
+128_arguments,75,6560,6524,64844,6485,58320,169078,results/proto-trace-arg-20261013-01

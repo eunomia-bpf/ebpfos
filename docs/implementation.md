@@ -996,3 +996,21 @@ rule, registration, new KOperation or admission gain. Source object handling,
 live lifetime/metadata authority and compiled entry remain open; native-aware
 ranking is pending. Next distinct BusyBox candidate:
 `trace_probe_compare_arg_type`, subject to re-ranking and existing measurements.
+
+The [paired trace-argument prototype/CSVs](../experiments/proto/trace-argument-verified-steps/README.md)
+uses `trace_probe_compare_arg_type`, a jump-limit blocker on 841 completed-WK
+BusyBox paths. Inlining the actual Linux string comparison exposes two nested
+loops. The unchanged cut admits at 388/451 processed instructions; uncut
+rejects at 8,193 jumps after 196,619 processed. All 2,316 separate-native/JIT
+comparisons preserve 755,112 ordered reads, zero errors; 1,158 original calls
+and observation clones match an independent first-difference model. Type
+mismatches skip counts/names; count mismatches skip names. Forty-two unequal
+lengths read only the two counts, including two i32 high-bit results.
+Native traces recover 12,278 array advances and 134,816 string continuations,
+matching every single-step phase. The README gives U both exact cuts, the
+unchanged 248-byte record and resumption at the current pair/byte cursors.
+No failed build/guest, source cap, encoding refinement, registration, product
+change or new KOperation. Live probe/name lifetime, locking, typed field/caller
+authority and compiled entry remain open; native-aware ranking is pending.
+Next distinct scheduler candidate: `pick_earliest_pushable_dl_task`, subject
+to re-ranking and existing measurements.
