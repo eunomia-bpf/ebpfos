@@ -682,6 +682,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"local_record_helpers_inlined",specialization.localRecordInlined},
         {"private_callback_helpers_inlined",specialization.privateCallbackInlined},
         {"absent_callback_helpers_inlined",specialization.absentCallbackInlined},
+        {"literal_selector_helpers_inlined",specialization.literalHelpersInlined},
         {"literal_callback_cases_removed",specialization.literalCasesRemoved},
         {"finite_callback_calls",specialization.finiteRewritten},{"finite_callback_specializations",specialization.finiteClones},
         {"callback_refusals",specialization.refusalReport()},{"unresolved_calls",std::move(unresolved)},

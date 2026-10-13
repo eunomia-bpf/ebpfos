@@ -14,6 +14,7 @@ struct CallbackSpecialize {
   unsigned localRecordInlined=0;
   unsigned privateCallbackInlined=0,absentCallbackInlined=0;
   unsigned literalCasesRemoved=0;
+  unsigned literalHelpersInlined=0;
   std::set<std::pair<Function *,Function *>> inlinedHelpers;
   bool literalInputs(Value *value,std::set<Constant *> &values,std::set<Value *> &active,const DataLayout &layout) {
     if(isa<ConstantInt>(value) || isa<ConstantPointerNull>(value)) {
@@ -51,6 +52,16 @@ struct CallbackSpecialize {
       std::set<Constant *> values;std::set<Value *> active;
       if(!literalInputs(branch->getCondition(),values,active,function.getParent()->getDataLayout()) || values.empty() ||
          llvm::any_of(values,[](auto *value){return !isa<ConstantInt>(value);}))continue;
+      bool exhaustive=llvm::all_of(values,[&](auto *value) {
+        return branch->findCaseValue(cast<ConstantInt>(value))!=branch->case_default();
+      });
+      if(exhaustive && !isa<UnreachableInst>(branch->getDefaultDest()->getTerminator())) {
+        auto *previous=branch->getDefaultDest();
+        auto *impossible=BasicBlock::Create(function.getContext(),"literal.default",&function);
+        new UnreachableInst(function.getContext(),impossible);
+        branch->setDefaultDest(impossible);previous->removePredecessor(&block);
+        changed=true;
+      }
       for(auto it=branch->case_begin();it!=branch->case_end();) {
         if(values.count(it->getCaseValue()))++it;
         else {
@@ -171,6 +182,62 @@ struct CallbackSpecialize {
     if(!InlineFunction(*call,information).isSuccess()) {call->setCalledFunction(callee);return false;}
     return true;
   }
+  std::map<unsigned,std::set<Constant *>> literalHelperInputs(CallInst *call,Function *callee) {
+    std::map<unsigned,std::set<Constant *>> inputs;
+    unsigned combinations=1;
+    for(auto &argument:callee->args()) {
+      bool copied=false;
+      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,Attribute::StructRet})
+        copied |= call->getAttributes().getParamAttrs(argument.getArgNo()).hasAttribute(kind) ||
+          callee->getAttributes().getParamAttrs(argument.getArgNo()).hasAttribute(kind);
+      if(copied || !argument.getType()->isPointerTy())continue;
+      std::set<Constant *> values;std::set<Value *> active;
+      if(!literalInputs(call->getArgOperand(argument.getArgNo()),values,active,callee->getParent()->getDataLayout()) ||
+         values.empty())continue;
+      // Optional NULL callbacks keep the existing source-signature proof.
+      // This path is for finite non-NULL selector values and their guards.
+      if(llvm::all_of(values,[](auto *value){return isa<ConstantPointerNull>(value);}))continue;
+      // A proof-work ceiling merely declines this optional transformation.
+      if(values.size()>64/combinations)return {};
+      combinations*=values.size();inputs.emplace(argument.getArgNo(),std::move(values));
+    }
+    if(inputs.empty())return {};
+    bool indirect=false;
+    for(auto &operation:instructions(callee))if(auto *invoke=dyn_cast<CallBase>(&operation))
+      indirect |= !invoke->isInlineAsm() && !function(invoke->getCalledOperand());
+    return indirect ? inputs : decltype(inputs){};
+  }
+  bool inlineLiteralHelper(CallInst *call,Function *callee) {
+    // Prove the remaining body for every literal selector combination before
+    // ordinary inlining. These values are selectors, never callable IDs.
+    auto inputs=literalHelperInputs(call,callee);if(inputs.empty())return false;
+    std::map<unsigned,Constant *> selected;
+    std::function<bool(decltype(inputs)::iterator)> prove=[&](auto next) {
+      if(next!=inputs.end()) {
+        auto following=std::next(next);
+        for(auto *value:next->second) {
+          selected[next->first]=value;
+          if(!prove(following))return false;
+        }
+        return true;
+      }
+      ValueToValueMapTy mapping;auto *copy=CloneFunction(callee,mapping);
+      copy->setLinkage(GlobalValue::InternalLinkage);copy->setComdat(nullptr);
+      auto erase=make_scope_exit([&]{copy->dropAllReferences();copy->eraseFromParent();});
+      for(auto &[index,value]:selected)
+        cast<Argument>(mapping[callee->getArg(index)])->replaceAllUsesWith(value);
+      if(!foldSpecializedControl(*copy,true))return false;
+      for(auto &operation:instructions(copy))if(auto *invoke=dyn_cast<CallBase>(&operation);invoke && invoke->isInlineAsm()) {
+        auto effects=ebpfos::assemblyMemoryEffects(*invoke);
+        if(!effects || effects->writes)return false;
+      }
+      return true;
+    };
+    if(!prove(inputs.begin()))return false;
+    InlineFunctionInfo information;
+    if(!InlineFunction(*call,information).isSuccess())return false;
+    return true;
+  }
   void inlineLocalRecords(Module &module,const char *btf) {
     PassBuilder builder;LoopAnalysisManager loops;FunctionAnalysisManager functions;
     CGSCCAnalysisManager scc;ModuleAnalysisManager modules;
@@ -179,7 +246,7 @@ struct CallbackSpecialize {
     builder.crossRegisterProxies(loops,functions,scc,modules);
     for(;;) {
       SmallVector<std::pair<CallInst *,bool>,16> calls;
-      std::set<CallInst *> absent;
+      std::set<CallInst *> absent,literals;
       {
         Analysis source(module,btf,false);
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
@@ -195,6 +262,11 @@ struct CallbackSpecialize {
              inlinedHelpers.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
           if(!source.prototype(callee) && callsAbsentParameter(call,callee,source)) {
             calls.emplace_back(call,false);absent.insert(call);continue;
+          }
+          if(!literalHelperInputs(call,callee).empty()) {
+            // The exact actual operands can close a selector helper even
+            // when the native image has no callable BTF for that helper.
+            calls.emplace_back(call,false);literals.insert(call);continue;
           }
           if(!callee->hasLocalLinkage())continue;
           // A callback record is not a reason to import machine effects
@@ -222,9 +294,12 @@ struct CallbackSpecialize {
         auto *caller=call->getFunction(),*callee=function(call->getCalledOperand());
         inlinedHelpers.emplace(caller,callee);InlineFunctionInfo information;
         bool missing=absent.count(call);
-        bool inlined=missing ? inlineAbsentHelper(call,callee) : InlineFunction(*call,information).isSuccess();
+        bool literal=literals.count(call);
+        bool inlined=missing ? inlineAbsentHelper(call,callee) : literal ?
+          inlineLiteralHelper(call,callee) : InlineFunction(*call,information).isSuccess();
         if(inlined) {
           changed.insert(caller);if(missing)++absentCallbackInlined;
+          else if(literal){++literalHelpersInlined;callbacks.insert(caller);}
           else if(record)++localRecordInlined;
           else {++privateCallbackInlined;callbacks.insert(caller);}
         }
@@ -239,6 +314,7 @@ struct CallbackSpecialize {
       cleanup.addPass(SROAPass(SROAOptions::ModifyCFG));cleanup.addPass(EarlyCSEPass());
       cleanup.addPass(InstCombinePass());cleanup.addPass(SimplifyCFGPass());
       for(auto *function:changed) {
+        if(callbacks.count(function))foldLiteralSwitches(*function);
         functions.invalidate(*function,PreservedAnalyses::none());cleanup.run(*function,functions);
         if(callbacks.count(function))foldLiteralSwitches(*function);
       }

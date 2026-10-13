@@ -17,7 +17,61 @@
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include <cassert>
 using namespace llvm;
+static void checkLiteralHelperControls() {
+  for(StringRef mode:{"select","phi","unknown","poison","freeze","default","null-call","assembly-write","assembly-read"}) {
+    LLVMContext context;Module module("literal-helper",context);
+    module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-pc-linux-gnu");
+    IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *integer=builder.getInt64Ty();
+    auto *type=FunctionType::get(integer,{pointer,integer},false);
+    auto *helper=Function::Create(type,GlobalValue::ExternalLinkage,"selector_helper",module);
+    auto *entry=BasicBlock::Create(context,"entry",helper);builder.SetInsertPoint(entry);
+    auto *fallback=BasicBlock::Create(context,"fallback",helper);
+    auto *branch=builder.CreateSwitch(builder.CreatePtrToInt(helper->getArg(0),integer),fallback,3);
+    for(unsigned index=0;index<3;++index) {
+      auto *block=BasicBlock::Create(context,"case",helper);branch->addCase(builder.getInt64(index),block);
+      builder.SetInsertPoint(block);
+      if(mode=="null-call" && index==0)
+        builder.CreateCall(FunctionType::get(integer,{integer},false),helper->getArg(0),{helper->getArg(1)});
+      if(mode=="assembly-write" || mode=="assembly-read") {
+        auto *assembly=InlineAsm::get(FunctionType::get(builder.getVoidTy(),{pointer},false),
+          mode=="assembly-write" ? "movq %rax, ($0)" : "movq ($0), %rax","r,~{rax},~{memory}",true);
+        builder.CreateCall(assembly,{helper->getArg(0)});
+      }
+      builder.CreateRet(builder.CreateAdd(helper->getArg(1),builder.getInt64(index)));
+    }
+    builder.SetInsertPoint(fallback);
+    builder.CreateRet(builder.CreateCall(FunctionType::get(integer,{integer},false),helper->getArg(0),{helper->getArg(1)}));
+    auto *caller=Function::Create(FunctionType::get(integer,{builder.getInt1Ty(),pointer,integer},false),
+      GlobalValue::ExternalLinkage,"caller",module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    auto *one=ConstantExpr::getIntToPtr(builder.getInt64(1),pointer);
+    Value *left=ConstantPointerNull::get(pointer);
+    if(mode=="unknown")left=caller->getArg(1);
+    if(mode=="poison")left=PoisonValue::get(pointer);
+    if(mode=="default")left=ConstantExpr::getIntToPtr(builder.getInt64(3),pointer);
+    Value *value=builder.CreateSelect(caller->getArg(0),left,one);
+    if(mode=="freeze")value=builder.CreateFreeze(value);
+    if(mode=="phi") {
+      auto *leftBlock=BasicBlock::Create(context,"left",caller),*rightBlock=BasicBlock::Create(context,"right",caller);
+      auto *join=BasicBlock::Create(context,"join",caller);builder.CreateCondBr(caller->getArg(0),leftBlock,rightBlock);
+      builder.SetInsertPoint(leftBlock);builder.CreateBr(join);builder.SetInsertPoint(rightBlock);builder.CreateBr(join);
+      builder.SetInsertPoint(join);auto *phi=builder.CreatePHI(pointer,2);
+      phi->addIncoming(left,leftBlock);phi->addIncoming(one,rightBlock);value=phi;
+    }
+    auto *call=builder.CreateCall(helper,{value,caller->getArg(2)});builder.CreateRet(call);
+    assert(!verifyModule(module,&errs()));CallbackSpecialize specialization;
+    bool accepted=mode=="select" || mode=="phi" || mode=="assembly-read";
+    assert(specialization.inlineLiteralHelper(call,helper)==accepted);
+    if(accepted) {
+      specialization.foldLiteralSwitches(*caller);
+      for(auto &instruction:instructions(caller))if(auto *invoke=dyn_cast<CallBase>(&instruction))
+        assert(invoke->isInlineAsm() || function(invoke->getCalledOperand()));
+    } else assert(call->getCalledFunction()==helper);
+    assert(!verifyModule(module,&errs()));
+  }
+}
 static void checkLiteralSwitchControls() {
+  checkLiteralHelperControls();
   for(StringRef mode:{"pointer","integer","phi","shared","unknown","poison","freeze","cycle"}) {
     LLVMContext context;Module module("literal-switch",context);module.setDataLayout("e-p:64:64");
     IRBuilder<> builder(context);auto *integer=builder.getInt64Ty();
@@ -210,7 +264,7 @@ static void checkPrivateSelectorControls(const char *btf) {
       dependency |= function(call->getCalledOperand())==helper;
       indirect |= !function(call->getCalledOperand());
     }
-    assert(bool(pass.privateCallbackInlined)==known && dependency==!known && !indirect);
+    assert(bool(pass.privateCallbackInlined+pass.literalHelpersInlined)==known && dependency==!known && !indirect);
     assert(!verifyModule(module,&errs()));
   }
 }
@@ -390,6 +444,7 @@ static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
       if(mode=="ordinary") {
         auto *assembly=InlineAsm::get(call->getFunctionType(),"movq %rax, (%rbx)","={rax},~{memory}",true);
         call->setCalledOperand(assembly);call->setMetadata("ebpfos.koperation.func",nullptr);
+        call->removeFnAttr("ebpfos.koperation.func");
       }
       if(mode=="bundle") {
         SmallVector<OperandBundleDef,1> bundles;

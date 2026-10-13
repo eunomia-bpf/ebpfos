@@ -1,0 +1,59 @@
+kind,subject,metric,value,scope
+rank,ktime_get_real_ts64,core,1586,overlapping completed WK reach
+rank,ktime_get_real_ts64,original,14974,overlapping completed WK reach
+rank,ktime_get_real_ts64,busybox,845,overlapping completed WK reach
+rank,ktime_get_real_ts64,compiled_original_reach,12867,overlapping completed WK reach
+rank,ktime_get_real_ts64,wk_compiled_blockers_including_auxiliaries,13271,overlapping completed WK reach
+rank,fwnode_property_read_int_array,core,1584,overlapping completed WK reach
+rank,fwnode_property_read_int_array,original,14978,overlapping completed WK reach
+rank,fwnode_property_read_int_array,busybox,843,overlapping completed WK reach
+rank,fwnode_property_read_int_array,compiled_original_reach,12871,overlapping completed WK reach
+rank,fwnode_property_read_int_array,wk_compiled_blockers_including_auxiliaries,13275,overlapping completed WK reach
+rank,fwnode_get_next_child_node,core,1584,overlapping completed WK reach
+rank,fwnode_get_next_child_node,original,14974,overlapping completed WK reach
+rank,fwnode_get_next_child_node,busybox,843,overlapping completed WK reach
+rank,fwnode_get_next_child_node,compiled_original_reach,12866,overlapping completed WK reach
+rank,fwnode_get_next_child_node,wk_compiled_blockers_including_auxiliaries,13270,overlapping completed WK reach
+rank,do_swap,core,1584,overlapping completed WK reach
+rank,do_swap,original,14973,overlapping completed WK reach
+rank,do_swap,busybox,843,overlapping completed WK reach
+rank,do_swap,compiled_original_reach,12866,overlapping completed WK reach
+rank,do_swap,wk_compiled_blockers_including_auxiliaries,13272,overlapping completed WK reach
+rank,dr_node_release,core,1584,overlapping completed WK reach
+rank,dr_node_release,original,14969,overlapping completed WK reach
+rank,dr_node_release,busybox,843,overlapping completed WK reach
+rank,dr_node_release,compiled_original_reach,12862,overlapping completed WK reach
+rank,dr_node_release,wk_compiled_blockers_including_auxiliaries,13277,overlapping completed WK reach
+scope,selector-rule,source_wk,wk-20261013T025513Z,
+scope,selector-rule,rank_wk,wk-20261012T212637Z,
+scope,selector-rule,original_admission_gain,0,
+scope,selector-rule,auxiliary_bodies_measured,2,
+scope,selector-rule,literal_helpers_inlined,8,
+scope,selector-rule,do_swap_calls_before,8,
+scope,selector-rule,do_swap_calls_after,0,
+scope,selector-rule,open_do_swap_body_preserved,True,
+scope,selector-rule,final_variant_llvm_diff_rc,0,
+scope,selector-rule,kvm_execution,False,
+scope,selector-rule,guest_image,/var/tmp/sc-global-scalar-20261013-final-image,
+kvm,21098,rc,-22,root not reached: unsized UNKNOWN arg#0
+kvm,21098,stage,load,root not reached: unsized UNKNOWN arg#0
+kvm,21098,load_instructions,379,root not reached: unsized UNKNOWN arg#0
+kvm,21098,global_functions,0,root not reached: unsized UNKNOWN arg#0
+kvm,21115,rc,-22,root not reached: unsized UNKNOWN arg#0
+kvm,21115,stage,load,root not reached: unsized UNKNOWN arg#0
+kvm,21115,load_instructions,382,root not reached: unsized UNKNOWN arg#0
+kvm,21115,global_functions,0,root not reached: unsized UNKNOWN arg#0
+host-control,select,expected_inlining,True,passing final callback regression suite; asserts enabled
+host-control,phi,expected_inlining,True,passing final callback regression suite; asserts enabled
+host-control,unknown,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,poison,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,freeze,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,default,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,null-call,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,assembly-write,expected_inlining,False,passing final callback regression suite; asserts enabled
+host-control,assembly-read,expected_inlining,True,passing final callback regression suite; asserts enabled
+pipeline,__ebpfos_callback_86,before,compiled,
+pipeline,__ebpfos_callback_103,before,compiled,
+pipeline,__ebpfos_callback_86,after,compiled,
+pipeline,__ebpfos_callback_103,after,compiled,
+host-regressions,full indirect-call suite,exit_code,0,controls-marker-corrected.log.gz

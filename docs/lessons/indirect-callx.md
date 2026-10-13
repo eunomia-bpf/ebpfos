@@ -12,6 +12,15 @@ On October 4, [complete Step 16](../history/toolchain-before-end-state/orphaned-
 
 ## Root cause
 
+The [finite-selector recurrence/CSV](../../experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
+finds the same eight sorting helper edges after the native image recovers the
+helper prototype. Restricting partial evaluation to missing prototypes leaves
+these literal inputs unresolved. Prove every actual selector variant has no
+reachable indirect call before inlining; an exhaustive switch also needs its
+default removed. Unknown, poison, freeze, default-call and reachable NULL-call
+inputs refuse. Both real variants compile; KVM stops before either body at an
+unsized argument, so neither an admission nor execution gain follows.
+
 The [private-helper continuation](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
 finds an IR helper with no recoverable BTF prototype below two already
 specialized sorting callers. Inlining exposes eight unreachable callback

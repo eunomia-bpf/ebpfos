@@ -95,3 +95,12 @@ assembly spelling or changing verifier budgets. A merged-store counterexample
 and 8,192 fresh separate-native pairs pass; WK’s `125228317280Z` retry restores all five real compilations, then reaches the stock jump limit with zero hub admissions.
 LLVM 18 CallBase accepts a constructed string Attribute rather than Function’s
 two-string addFnAttr overload; the failed and repaired host builds are retained.
+
+The [finite-selector regression check/CSV](../../experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
+also catches a stale negative control: replacing a marked call with ordinary
+assembly clears its metadata but leaves the durable identity attribute. Remove
+both encodings when constructing that unmarked control. The original assertion
+failure and corrected test remain in `results/sc-literal-selectors-20261013/`;
+the product identity/consistency checks are unchanged. Its first frozen test
+build also omits `kernel/tools/lib` and fails on `bpf/btf.h`; restoring the
+actual include layout repairs that host setup, without touching canonical inputs.
