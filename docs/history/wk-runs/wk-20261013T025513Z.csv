@@ -1,0 +1,7 @@
+scope,metric,value,unit,raw_source
+pending verification context,kernel_build,/var/tmp/sc-global-scalar-20261013-final-image,path,identity.json.gz
+pending verification context,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,image,identity.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+source assembly preparation,assembly alias,47,census functions,assembly-report.json.gz
+source assembly preparation,lifted,46,census functions,assembly-report.json.gz
+source assembly preparation,unavailable,27,census functions,assembly-report.json.gz
