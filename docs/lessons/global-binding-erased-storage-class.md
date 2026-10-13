@@ -1,5 +1,16 @@
 # Importing a global erased the section needed for per-CPU lowering
 
+The [SC CPU-instance key check/CSV](../../experiments/sc-static-calls/CPU-KEY-DESTINATIONS-20261013.md)
+finds five false key-write effects in four canonical SMP bodies: integer
+address reconstruction hid their recognized current-CPU source objects.
+Reusing that identity only for fully contained writes separates those stores;
+it must not make mutable instance values constant template projections.
+The same four WK prepared bodies already separate these five writes and retain
+six unresolved stores, so canonical precision gives no measured WK gain.
+Ten generic controls retain crossing/unknown destinations, actual key writes
+and the missing-storage refusal. Raw:
+`results/sc-key-destinations-20261013/`; no KVM or closure gain is claimed.
+
 ## Linked-source preparation recurrence, 2026-10-12
 
 [U's paired core check/CSV](../../experiments/u-imports/cpu-link-preparation-20261012.md)

@@ -72,6 +72,12 @@ the same normalized arguments. Callee body writes stay in the ledger, while
 missing bodies or malformed records keep the CALL opaque.
 
 Private key-pointer slots retain their initializer and every ordinary store.
+Key writes through a recognized CPU selector use the original template's
+object identity only when the entire write fits its native storage extent.
+This separates another object's stores from key producers; it does not fold
+mutable CPU-instance values through the template initializer. CPU-selected
+keys still retain function-cell producers, while crossing or unknown spans
+remain open.
 Module assembly or a writing inline assembly call keeps their destinations
 open: a symbolic writer need not appear in the slot's LLVM use graph. The
 registration-table analysis supplies the same cached assembly obligation

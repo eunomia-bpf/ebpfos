@@ -88,6 +88,10 @@ def main():
          '-o', out/'registry-references', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'registry-references', out/'fixture.bc', out/'fixture.o'])
     run([out/'registry-references', out/'null.bc', out/'null.o'])
+    run(['clang++', '-O1', Path(__file__).with_name('test_key_write_destinations.cpp'),
+         '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
+         '-o', out/'key-write-destinations', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'key-write-destinations', out/'fixture.bc', out/'fixture.o'])
     # A candidate may denote another binding; dictionary names must follow
     # the same replacement as the target metadata. Empty sets stay empty.
     (out/'reference-variants.c').write_text(fixture.read_text()+'''

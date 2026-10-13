@@ -2182,6 +2182,20 @@ struct Analysis {
     std::set<Function *> path;unsigned count=0;
     contexts(&owner,path,count,[&](const CallContext *frame) {
       auto destination=constantAddress(address,frame);
+      // A recognized CPU selector names an instance of the original source
+      // object, not an arbitrary integer address. Keep this write-only
+      // projection separate from constantAddress: a mutable CPU instance is
+      // neither the template's current value nor immutable storage. The full
+      // access must fit the template before it can exclude other objects.
+      if(!destination.first && bytes)if(auto cpu=currentCpuSource(directRoot)) {
+        int64_t offset;
+        if(!__builtin_add_overflow(directOffset,cpu->offset,&offset) && offset>=0) {
+          auto extent=m.getDataLayout().getTypeAllocSize(cpu->object->getValueType());
+          if(!extent.isScalable() && uint64_t(offset)<=extent.getFixedValue() &&
+             *bytes<=extent.getFixedValue()-uint64_t(offset))
+            destination={cpu->object,offset};
+        }
+      }
       bool residual=false;
       if(destination.first) {
         auto extent=m.getDataLayout().getTypeAllocSize(destination.first->getValueType());
