@@ -3,6 +3,7 @@ import fcntl
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -194,11 +195,33 @@ def prune(results, publisher=None):
         return _prune_locked(results, publisher)
 
 
+def durable_payload(path):
+    """Retained compressed experiment evidence must survive cache loss."""
+    path = Path(path)
+    if path.is_symlink():
+        temporary = path.with_name(path.name+'.durable.tmp')
+        try:
+            if path.is_dir(): shutil.copytree(path, temporary)
+            else: temporary.write_bytes(path.read_bytes())
+            path.unlink()
+            os.replace(temporary, path)
+        finally:
+            if temporary.is_dir(): shutil.rmtree(temporary)
+            else: temporary.unlink(missing_ok=True)
+    elif path.is_dir():
+        for child in path.iterdir(): durable_payload(child)
+
+
 def retire_published_payload(directory, keep=()):
     """Caller has pushed the analysis/extract; retain only consumed inputs."""
     directory = Path(directory); removed = []
     for path in list(directory.iterdir()):
-        if path.name in keep: continue
+        if path.name in keep:
+            # A cache link is a temporary build input, not durable evidence.
+            # Keep compressed retained tables/snapshots on the PVC itself;
+            # loss of host scratch must not invalidate published analysis.
+            durable_payload(path)
+            continue
         if path.name == 'kvm' and path.is_dir():
             for member in list(path.iterdir()):
                 if member.name.endswith('.serial.gz'):

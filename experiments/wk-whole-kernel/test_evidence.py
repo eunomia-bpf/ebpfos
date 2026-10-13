@@ -12,6 +12,23 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_retained_analysis_payload_survives_scratch_cache_loss(self):
+        from retention import retire_published_payload
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); raw = root/'results'; raw.mkdir()
+            scratch = root/'scratch'; scratch.mkdir()
+            table = gzip.compress(b'{"compiled":1}\n')
+            (scratch/'table.gz').write_bytes(table)
+            (raw/'summary.json.gz').symlink_to(scratch/'table.gz')
+            (raw/'compiler').symlink_to(scratch, target_is_directory=True)
+            retire_published_payload(raw, keep={'summary.json.gz', 'compiler'})
+            import shutil
+            shutil.rmtree(scratch)
+            self.assertFalse((raw/'summary.json.gz').is_symlink())
+            self.assertFalse((raw/'compiler').is_symlink())
+            self.assertEqual((raw/'summary.json.gz').read_bytes(), table)
+            self.assertEqual((raw/'compiler/table.gz').read_bytes(), table)
+
     def test_publication_refreshes_retention_imported_before_clock_helper(self):
         import retention
         helper = retention.preserve_completed_clock

@@ -405,14 +405,14 @@ class Caching(unittest.TestCase):
         self.cache.put(identity, {'kind':'verdict'}, {'verifier':b'new real result'})
         self.assertEqual(self.cache.read(identity)[1]['verifier'],b'new real result')
 
-    def test_collection_uses_completion_time_not_diagnostic_name_order(self):
+    def test_under_bound_collection_preserves_reusable_records(self):
         self.cache.close(True)
         for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:
             cache=Cache(self.root/'cache',self.root/name)
             cache.put(key(name),{'kind':'observed-output'})
             cache.close(True)
         cache.prune()
-        self.assertFalse(self.cache.path('records',key('zzz-old-diagnostic'),'.zip').exists())
+        self.assertTrue(self.cache.path('records',key('zzz-old-diagnostic'),'.zip').exists())
         self.assertTrue(self.cache.path('records',key('aaa-baseline'),'.zip').exists())
         self.assertTrue(self.cache.path('records',key('bbb-replay'),'.zip').exists())
 

@@ -216,3 +216,19 @@ files. Restore selected headers as well as previously omitted C source before
 Kbuild, merging retained edits. Both mutation inventories and actual counters
 publish in one phase; the retained 13 artifact hashes pass and disk measures
 84.78%, without attributing later shared-volume changes solely to this cleanup.
+
+## Host scratch also needs a size bound, 2026-10-13
+
+The [live bounded-cache collection/CSV](../history/wk-runs/wk-cache-gc-20261013.md)
+finds 490.97 GB of generated cache allocation on the node root filesystem;
+moving output off the PVC did not bound it. A 200 GB LRU collector protects
+every results/build blob link and active-use journal. The frozen controller
+additionally retains its manifest and newer/read receipts without restart.
+It reclaims 300,978,540,544 allocated bytes; root free space reaches 355.65 GB.
+Removed-output records miss normally, and retained analysis payloads become
+ordinary PVC files before scratch can disappear. Host controls expose another
+trap: reading a watched directory can generate its own access event. Scan new
+directories only on creation/rename, retain files published before installing
+their watch, and stop further deletion on activity-queue overflow. Failed
+controls and the real collection are compressed under
+`results/wk-cache-gc-20261013/`; eighty final controls pass.

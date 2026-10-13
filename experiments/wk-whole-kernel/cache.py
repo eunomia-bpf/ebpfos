@@ -1,5 +1,7 @@
 """Content-addressed experiment outputs, never a runtime/verifier code cache."""
 from collections import Counter, OrderedDict
+from contextlib import contextmanager
+import ctypes
 import fcntl
 import gzip
 import hashlib
@@ -13,6 +15,195 @@ import threading
 import time
 import uuid
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
+
+MAX_CACHE_BYTES = 200_000_000_000
+
+
+@contextmanager
+def gc_guard(root, exclusive=False):
+    with (Path(root)/'gc.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+        yield
+
+
+def cache_files(root, category, suffix):
+    directory = Path(root)/category
+    if not directory.exists(): return
+    for shard in os.scandir(directory):
+        if not shard.is_dir(): continue
+        for entry in os.scandir(shard.path):
+            if entry.name.endswith(suffix) and entry.is_file():
+                yield Path(entry.path)
+
+
+def linked_blobs(root, trees):
+    backing = (Path(root)/'blobs').resolve()
+    protected = set(); links = 0
+    for tree in trees:
+        if not Path(tree).exists(): continue
+        pending = [Path(tree)]
+        while pending:
+            folder = pending.pop()
+            try:
+                with os.scandir(folder) as entries:
+                    for entry in entries:
+                        if entry.is_symlink():
+                            target = Path(entry.path).resolve()
+                            if target.parent.parent == backing and target.name.endswith('.gz'):
+                                protected.add(target.stem); links += 1
+                        elif entry.is_dir(follow_symlinks=False): pending.append(Path(entry.path))
+            except FileNotFoundError: continue  # Concurrently retired private build.
+    return protected, links
+
+
+class ActivePins:
+    """Read append-only journals whose owners still hold their shared lock."""
+    def __init__(self, root):
+        self.root = Path(root); self.positions = {}; self.protected = set()
+
+    def refresh(self):
+        for path in (self.root/'active').glob('*.pins'):
+            try: stream = path.open('rb')
+            except FileNotFoundError: continue
+            with stream:
+                try: fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    stream.seek(self.positions.get(path, 0))
+                    data = stream.read()
+                    # Each pin is one append; never consume an incomplete line.
+                    complete = data.rfind(b'\n')+1
+                    self.positions[path] = stream.tell()-len(data)+complete
+                    self.protected.update(data[:complete].decode().splitlines())
+        return self.protected
+
+
+class RecordActivity:
+    """Protect legacy readers/writers which predate active-use journals."""
+    def __init__(self, root, protected):
+        self.root = Path(root); self.protected = protected; self.seen = {}
+        self.libc = ctypes.CDLL(None, use_errno=True)
+        self.fd = self.libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+        if self.fd < 0: raise OSError(ctypes.get_errno(), 'cache record activity watch')
+        self.watches = {}
+        self.watch(self.root/'records')
+        for shard in (self.root/'records').iterdir():
+            if shard.is_dir(): self.watch(shard)
+
+    def watch(self, path):
+        wd = self.libc.inotify_add_watch(self.fd, os.fsencode(path), 0x1 | 0x80 | 0x100)
+        if wd < 0: raise OSError(ctypes.get_errno(), 'cache record watch: '+str(path))
+        self.watches[wd] = path
+
+    def retain(self, path):
+        try:
+            stamp = path.stat().st_mtime_ns
+            if self.seen.get(path) == stamp: return
+            with ZipFile(path) as archive: record = json.loads(archive.read('record.json'))
+        except FileNotFoundError: return
+        self.seen[path] = stamp
+        self.protected.update(record.get('outputs', {}).values())
+        self.protected.update(record.get('units', {}).values())
+
+    def refresh(self):
+        while True:
+            try: data = os.read(self.fd, 1 << 20)
+            except BlockingIOError: break
+            if not data: break
+            offset = 0
+            while offset < len(data):
+                wd, mask, _, length = struct.unpack_from('iIII', data, offset)
+                name = os.fsdecode(data[offset+16:offset+16+length].split(b'\0', 1)[0])
+                offset += 16+length
+                if mask & 0x4000:
+                    raise RuntimeError('cache activity queue overflow; collection stopped before further deletion')
+                if wd not in self.watches or not name: continue
+                path = self.watches[wd]/name
+                if mask & 0x40000000:
+                    if mask & (0x80 | 0x100) and path.is_dir():
+                        self.watch(path)
+                        # Creation can finish before the new shard's watch is
+                        # installed. Retain its already-published receipts too.
+                        for record in path.glob('*.zip'): self.retain(record)
+                elif name.endswith('.zip'): self.retain(path)
+
+    def close(self): os.close(self.fd)
+
+
+def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
+    """Bound rebuildable outputs while preserving linked and active inputs.
+
+    Records remain readable: their existing reference check converts collected
+    outputs to ordinary misses. No guest, compiler or verifier is interrupted.
+    """
+    root = Path(root); root.mkdir(parents=True, exist_ok=True)
+    with (root/'collection.lock').open('a') as collector:
+        fcntl.flock(collector, fcntl.LOCK_EX)
+        started = time.time()
+        backing = (root/'blobs').resolve()
+        backing.mkdir(parents=True, exist_ok=True)
+        disk = os.statvfs(backing)
+        free_before = disk.f_bavail*disk.f_frsize
+        protected, links = linked_blobs(root, trees)
+        pins = ActivePins(root); protected.update(pins.refresh())
+        # The already-running frozen controller cannot acquire new journal
+        # methods. Its joined manifest covers compilation; newer receipts cover
+        # preparation, including deduplicated outputs with older blob mtimes.
+        legacy_cutoffs = []
+        for run in legacy_runs:
+            manifest = root/'manifests'/(Path(run).name+'.json.gz')
+            if not manifest.exists(): continue
+            record = json.loads(gzip.decompress(manifest.read_bytes()))
+            if record['complete']: continue
+            protected.update(record['blobs'])
+            from datetime import datetime, timezone
+            stamp = Path(run).name.removeprefix('wk-')
+            legacy_cutoffs.append(datetime.strptime(stamp, '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc).timestamp())
+        activity = RecordActivity(root, protected) if legacy_cutoffs else None
+        candidates = []; blob_bytes = record_bytes = 0; blob_count = record_count = 0
+        try:
+            for index, path in enumerate(cache_files(root, 'records', '.zip')):
+                try: stat = path.stat()
+                except FileNotFoundError: continue
+                record_bytes += stat.st_blocks*512; record_count += 1
+                if activity and stat.st_mtime >= min(legacy_cutoffs): activity.retain(path)
+                if activity and index % 128 == 0: activity.refresh()
+            for path in cache_files(root, 'blobs', '.gz'):
+                try: stat = path.stat()
+                except FileNotFoundError: continue
+                allocation = stat.st_blocks*512
+                blob_bytes += allocation; blob_count += 1
+                candidates.append((max(stat.st_atime_ns, stat.st_mtime_ns), path, allocation, stat.st_ino))
+            before = blob_bytes+record_bytes
+            remaining = before; removed = released = 0
+            protected_bytes = sum(size for _, path, size, _ in candidates if path.stem in protected)
+            # Access time orders old legacy blobs; new readers touch it on first
+            # use and their journal pin is the actual retention obligation.
+            candidates.sort(key=lambda item: item[0])
+            target_bytes = max_bytes-min(10_000_000_000, max_bytes//20)
+            for _, path, size, inode in candidates:
+                if remaining <= target_bytes: break
+                if path.stem in protected: continue
+                with gc_guard(root, exclusive=True):
+                    protected.update(pins.refresh())
+                    if activity: activity.refresh()
+                    if path.stem in protected: continue
+                    try: current = path.stat()
+                    except FileNotFoundError: continue
+                    # Never select a replacement or a concurrently produced blob.
+                    if current.st_ino != inode or current.st_mtime >= started: continue
+                    path.unlink(); removed += 1; released += size; remaining -= size
+            disk = os.statvfs(backing)
+            return dict(max_bytes=max_bytes, before_allocated_bytes=before,
+                after_allocated_bytes=remaining, blob_bytes_before=blob_bytes,
+                record_bytes=record_bytes, blobs_before=blob_count, records=record_count,
+                removed_blobs=removed, released_allocated_bytes=released,
+                symlink_count=links, protected_blobs=len(protected),
+                protected_bytes_at_inventory=protected_bytes,
+                root_free_bytes_before=free_before, root_free_bytes_after=disk.f_bavail*disk.f_frsize,
+                bounded=remaining <= max_bytes, target_bytes=target_bytes,
+                elapsed_seconds=time.time()-started)
+        finally:
+            if activity: activity.close()
 
 
 def content(data):
@@ -82,6 +273,11 @@ class Cache:
         self.started = time.monotonic()
         self.lease = (self.root/'lease').open('a')
         fcntl.flock(self.lease, fcntl.LOCK_SH)
+        active = self.root/'active'; active.mkdir(exist_ok=True)
+        self.pin_path = active/(str(os.getpid())+'-'+uuid.uuid4().hex+'.pins')
+        self.pin_stream = self.pin_path.open('ab', buffering=0)
+        fcntl.flock(self.pin_stream, fcntl.LOCK_SH)
+        self.pinned = set()
         # Generated blobs may use host scratch to spare the shared volume.
         # A container replacement can remove that backing; records remain
         # useful only when their referenced outputs are still available.
@@ -154,6 +350,7 @@ class Cache:
 
     def blob(self, data):
         identity = content(data)
+        self.pin([identity])
         path = self.path('blobs', identity, '.gz')
         if not path.exists() or identity in self.invalid_blobs:
             self.atomic(path, lambda p: p.write_bytes(gzip.compress(data, compresslevel=1, mtime=0)))
@@ -161,6 +358,23 @@ class Cache:
             self.blobs.add(identity)
             self.invalid_blobs.discard(identity)
         return identity
+
+    def pin(self, identities, guarded=False):
+        def append():
+            with self.lock:
+                added = set(identities)-self.pinned
+                if added:
+                    self.pin_stream.write(('\n'.join(sorted(added))+'\n').encode())
+                    self.pinned.update(added)
+                    for identity in added:
+                        path = self.path('blobs', identity, '.gz')
+                        try:
+                            stat = path.stat()
+                            os.utime(path, ns=(time.time_ns(), stat.st_mtime_ns))
+                        except FileNotFoundError: pass
+        if guarded: append()
+        else:
+            with gc_guard(self.root): append()
 
     def read_blob(self, identity):
         return self._read_blob(identity)[0]
@@ -172,6 +386,7 @@ class Cache:
         return self._read_blob(identity)[1]
 
     def _read_blob(self, identity):
+        self.pin([identity])
         path = self.path('blobs', identity, '.gz')
         stat = path.stat()
         stamp = (stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
@@ -227,19 +442,23 @@ class Cache:
         return self._read_record(identity, True)
 
     def _read_record(self, identity, packed):
-        path = self.path('records', identity, '.zip')
-        if not path.exists(): return None
-        data = path.read_bytes() if packed else None
-        with ZipFile(io.BytesIO(data) if packed else path) as archive:
-            result = json.loads(archive.read('record.json'))
-            payload = {name: archive.read(name) for name in archive.namelist() if name != 'record.json'}
-        references = [*result.get('outputs', {}).values(), *result.get('units', {}).values()]
-        if any(not self.path('blobs', value, '.gz').exists() for value in references):
-            return None
+        with gc_guard(self.root):
+            path = self.path('records', identity, '.zip')
+            try:
+                data = path.read_bytes() if packed else None
+                with ZipFile(io.BytesIO(data) if packed else path) as archive:
+                    result = json.loads(archive.read('record.json'))
+                    payload = {name: archive.read(name) for name in archive.namelist() if name != 'record.json'}
+            except FileNotFoundError: return None
+            references = [*result.get('outputs', {}).values(), *result.get('units', {}).values()]
+            self.pin(references, guarded=True)
+            if any(not self.path('blobs', value, '.gz').exists() for value in references):
+                return None
         with self.lock: self.used.add(identity)
         return result, payload, data
 
     def put(self, identity, record, payload=None):
+        self.pin([*record.get('outputs', {}).values(), *record.get('units', {}).values()])
         def write(path):
             with ZipFile(path, 'w', compression=ZIP_STORED) as archive:
                 archive.writestr('record.json', json.dumps(record, sort_keys=True),compress_type=ZIP_DEFLATED)
@@ -324,27 +543,15 @@ class Cache:
         if self.lease.closed: return
         self.snapshot(complete)
         self.lease.close()
+        self.pin_stream.close()
+        self.pin_path.unlink(missing_ok=True)
         with self.lock:
             self.decoded.clear()
             self.decoded_bytes = 0
 
-    def prune(self):
-        # A live compiler or benchmark holds a shared lease. Never collect
-        # outputs while another run is still constructing its manifest.
-        with (self.root/'lease').open('a') as lease:
-            try: fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError: return
-            manifests = sorted((self.root/'manifests').glob('*.json.gz'))
-            entries = [(p,json.loads(gzip.decompress(p.read_bytes()))) for p in manifests]
-            entries.sort(key=lambda item:item[1].get('observed_unix',item[0].stat().st_mtime))
-            completed = [p for p,data in entries if data['complete']][-2:]
-            keep = [data for p,data in entries if p in completed or not data['complete']]
-            for category, field, suffix in [('records','records','.zip'),('blobs','blobs','.gz')]:
-                live = {identity for data in keep for identity in data[field]}
-                for p in (self.root/category).glob('*/*'+suffix):
-                    if p.name.removesuffix(suffix) not in live: p.unlink()
-            for p,data in entries:
-                if data['complete'] and p not in completed: p.unlink()
+    def prune(self, max_bytes=MAX_CACHE_BYTES):
+        workspace = self.root.parent.parent if self.root.parent.name == 'results' else self.root.parent
+        return collect(self.root, trees=[workspace/'results', workspace/'.build'], max_bytes=max_bytes)
 
 
 def write_records(path, records):
@@ -387,3 +594,49 @@ def write_packed_records(path, records):
         ending = 2 * tarfile.BLOCKSIZE
         ending += -(size + ending) % tarfile.RECORDSIZE
         stream.write(gzip.compress(bytes(ending), compresslevel=1, mtime=0))
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description='Bound WK offline cache; never stop a live batch.')
+    parser.add_argument('--cache-root', type=Path, required=True)
+    parser.add_argument('--workspace', type=Path, required=True)
+    parser.add_argument('--max-bytes', type=int, default=MAX_CACHE_BYTES)
+    parser.add_argument('--legacy-run', type=Path, action='append', default=[])
+    parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--watch', action='store_true')
+    args = parser.parse_args()
+    if args.max_bytes <= 0: parser.error('positive size bound required')
+    # Keep the frozen controller's old unbounded collector from unlinking
+    # symlink targets at its final boundary. New bounded collectors use gc.lock.
+    with (args.cache_root/'lease').open('a') as lease:
+        fcntl.flock(lease, fcntl.LOCK_SH)
+        last = 0; completed = None; stamps = {}; finished = {}
+        while True:
+            manifests = list((args.cache_root/'manifests').glob('*.json.gz'))
+            for path in manifests:
+                stamp = path.stat().st_mtime_ns
+                if stamps.get(path.name) != stamp:
+                    record = json.loads(gzip.decompress(path.read_bytes()))
+                    stamps[path.name] = stamp
+                    if record['complete']: finished[path.name] = stamp
+            current = dict(finished)
+            if completed != current or time.time()-last >= 900:
+                result = collect(args.cache_root,
+                    trees=[args.workspace/'results', args.workspace/'.build'],
+                    max_bytes=args.max_bytes, legacy_runs=args.legacy_run)
+                args.report.parent.mkdir(parents=True, exist_ok=True)
+                temporary = args.report.with_suffix('.tmp')
+                temporary.write_bytes(gzip.compress(json.dumps(result, sort_keys=True).encode(), mtime=0))
+                temporary.replace(args.report)
+                print(json.dumps(result, sort_keys=True), flush=True)
+                completed = current; last = time.time()
+                if not args.watch:
+                    if not result['bounded']: raise SystemExit('protected cache inputs exceed size bound')
+                    if result['root_free_bytes_after'] < 150_000_000_000:
+                        raise SystemExit('root free space remains below 150 GB')
+                    return
+            time.sleep(30)
+
+
+if __name__ == '__main__': main()

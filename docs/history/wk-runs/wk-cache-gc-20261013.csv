@@ -1,0 +1,28 @@
+scope,metric,value,unit,evidence
+live cache collection,after_allocated_bytes,189993644032,bytes,collection.json.gz
+live cache collection,before_allocated_bytes,490972184576,bytes,collection.json.gz
+live cache collection,blob_bytes_before,482775322624,bytes,collection.json.gz
+live cache collection,blobs_before,902656,count or flag,collection.json.gz
+live cache collection,bounded,True,count or flag,collection.json.gz
+live cache collection,elapsed_seconds,307.0804543495178,count or flag,collection.json.gz
+live cache collection,max_bytes,200000000000,bytes,collection.json.gz
+live cache collection,protected_blobs,186842,count or flag,collection.json.gz
+live cache collection,protected_bytes_at_inventory,82230444032,bytes,collection.json.gz
+live cache collection,record_bytes,8196861952,bytes,collection.json.gz
+live cache collection,records,1726141,count or flag,collection.json.gz
+live cache collection,released_allocated_bytes,300978540544,bytes,collection.json.gz
+live cache collection,removed_blobs,557428,count or flag,collection.json.gz
+live cache collection,root_free_bytes_after,355648577536,bytes,collection.json.gz
+live cache collection,root_free_bytes_before,57155219456,bytes,collection.json.gz
+live cache collection,symlink_count,55587,count or flag,collection.json.gz
+live cache collection,target_bytes,190000000000,bytes,collection.json.gz
+independent readback,actual_du_allocated_bytes,192111165440,bytes,independent-space-readback.json.gz
+independent readback,root_free_bytes,356184281088,bytes,independent-space-readback.json.gz
+independent readback,root_reserve_met,True,flag or scope,independent-space-readback.json.gz
+independent readback,actual_cache_bound_met,True,flag or scope,independent-space-readback.json.gz
+independent readback,scope,du includes directory allocations; concurrent writes and collector activity continue,flag or scope,independent-space-readback.json.gz
+host controls,passed,80,tests,host-controls-final.log.gz
+real removed-output records,real_records_checked,10,records,evicted-record-readback.json.gz
+real removed-output records,ordinary_misses,10,records,evicted-record-readback.json.gz
+real removed-output records,packed_misses,10,records,evicted-record-readback.json.gz
+real removed-output records,errors,0,records,evicted-record-readback.json.gz
