@@ -153,3 +153,13 @@ tags also require every emitted caller's grounded proof; they survive cloning
 as checked BTF contracts, are withdrawn for a new unproved caller, and add no
 LLVM assumption. A real later NULL caller rejects in L1. Raw
 `results/u-returning-calls-20261012/` retains the failed preparation and loads.
+
+The [scalar-step group/CSV](../../experiments/u-imports/scalar-loop-steps-20261013.md)
+recurs when outlining arithmetic from a generated callback. Its function has
+BTF debug information, while its cloned arithmetic has no instruction source
+location. Copying that missing location onto the new direct calls produces
+LLVM's same `inlinable function call ... must have a !dbg location` rejection.
+The compiler now falls back to the caller's own scope when the arithmetic has
+no location. The final named last-bit admission and a location-stripped host
+control verify that repair; the failed module and compiler diagnostics remain
+compressed in raw. This changes debug metadata, no pointer or budget contract.

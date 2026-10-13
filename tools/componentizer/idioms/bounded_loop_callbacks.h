@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "returning_loop_steps.h"
+#include "returning_step_debug.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -112,11 +113,37 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     arguments.push_back(record);
     auto *call = body.CreateCall(step, arguments);
     body.CreateRet(body.CreateZExt(body.CreateICmpNE(call, body.getInt64(0)), body.getInt64Ty()));
-    InlineFunctionInfo info;
-    if (!InlineFunction(*call, info).isSuccess()) {
-      callback->eraseFromParent(); step->eraseFromParent(); return false;
+    // A scalar-only state can be checked as bounded memory in an independent
+    // global body. The original arguments remain separate, with their source
+    // types and checked contracts. Never load pointers from an untyped global
+    // memory record: pointer-containing states stay in the caller's context.
+    bool scalarState = llvm::all_of(plan.fields, [](Type *type) {
+      return type->isIntegerTy() && type->getIntegerBitWidth() <= 64;
+    });
+    // Integer spellings of addresses must not become scalar record cells at
+    // an independent entry. Keep those bodies in the caller's typed context.
+    for (Instruction &inst : instructions(source))
+      if (isa<PtrToIntInst>(inst) || isa<IntToPtrInst>(inst)) scalarState = false;
+    for (Argument &argument : source.args())
+      if (argument.getType()->isIntegerTy() &&
+          (source.getAttributes().hasParamAttr(argument.getArgNo(), "ebpfos.address.value") ||
+           source.getAttributes().hasParamAttr(argument.getArgNo(), "ebpfos.read.graph"))) scalarState = false;
+    if (scalarState) {
+      step->setLinkage(GlobalValue::ExternalLinkage);
+      step->addFnAttr(Attribute::NoInline);
+      for (unsigned i = 0; i < source.arg_size(); ++i) {
+        step->addParamAttrs(i, AttrBuilder(context, source.getAttributes().getParamAttrs(i)));
+        step->removeParamAttr(i, Attribute::NoCapture);
+      }
+      returning_steps::describe(*step, source, plan);
+      call->setDebugLoc(DILocation::get(context, 1, 0, step->getSubprogram()));
+    } else {
+      InlineFunctionInfo info;
+      if (!InlineFunction(*call, info).isSuccess()) {
+        callback->eraseFromParent(); step->eraseFromParent(); return false;
+      }
+      step->eraseFromParent();
     }
-    step->eraseFromParent();
     // A static helper callback has its own BTF prototype and is checked in
     // the caller's context. No new global argument or field contract is added.
     // A source bound can exceed one helper invocation's 2^23 limit. Each
@@ -145,6 +172,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     for (Function *fn : callbacks) if (wk::btfFunctionName(fn->getName()).size() >= 128) {
       for (Function *generated : callbacks) generated->dropAllReferences();
       for (Function *generated : callbacks) generated->eraseFromParent();
+      if (scalarState) step->eraseFromParent();
       return false;
     }
     DIBuilder debug(module, true);
@@ -213,10 +241,12 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // otherwise unused index. Install them after finalization, preserving the
     // original source annotations independently of the generated callback.
     for (auto [scope, variables] : callbackParameters) scope->replaceRetainedNodes(variables);
+    if (scalarState)
+      call->setDebugLoc(DILocation::get(context, 1, 0, callbacks.front()->getSubprogram()));
     if (old) old->replaceRetainedNodes(MDNode::get(context, retained));
     errs() << "bounded_loop_callback " << source.getName() << " backedges=" << backedges
            << " callbacks=" << backedges + 1 << " stack_bytes=" << slots * 8
-           << " levels=" << callbacks.size() << '\n';
+           << " levels=" << callbacks.size() << " independent_state=" << scalarState << '\n';
     return true;
   }
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Keep a pure scalar shift-count calculation independently verifiable.
+// Keep a pure scalar calculation independently verifiable.
 #pragma once
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
@@ -11,7 +11,8 @@
 #include <functional>
 
 namespace ebpfos {
-struct ScalarShiftCounts : llvm::PassInfoMixin<ScalarShiftCounts> {
+template <bool general>
+struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
     using namespace llvm;
     SmallVector<Function *,16> originals;
@@ -23,10 +24,15 @@ struct ScalarShiftCounts : llvm::PassInfoMixin<ScalarShiftCounts> {
       if (!parent || !parent->getUnit()) continue;
       SmallVector<WeakTrackingVH,16> shifts;
       for (auto &block:*function) for (auto &instruction:block)
-        if ((instruction.getOpcode()==Instruction::Shl ||
+        if (general ? (instruction.getType()->isIntegerTy(32) ||
+                       instruction.getType()->isIntegerTy(64)) :
+            ((instruction.getOpcode()==Instruction::Shl ||
              instruction.getOpcode()==Instruction::LShr ||
              instruction.getOpcode()==Instruction::AShr) &&
-            !isa<Constant>(instruction.getOperand(1))) shifts.push_back(&instruction);
+            !isa<Constant>(instruction.getOperand(1)))) shifts.push_back(&instruction);
+      // Try maximal expressions first. Deleted interior nodes are tracked;
+      // a remaining shared calculation may still be outlined independently.
+      if (general) std::reverse(shifts.begin(), shifts.end());
       for (auto &handle:shifts) {
         Value *value=handle;
         auto *shift=dyn_cast_or_null<Instruction>(value);
@@ -56,7 +62,7 @@ struct ScalarShiftCounts : llvm::PassInfoMixin<ScalarShiftCounts> {
               for (Value *operand:instruction->operands()) visit(operand);
           } else roots.insert(value);
         };
-        auto *count=dyn_cast<Instruction>(shift->getOperand(1));
+        auto *count=general ? shift : dyn_cast<Instruction>(shift->getOperand(1));
         if (!count) continue;
         visit(count);
         // A profitability threshold, never a source work or verifier limit.
@@ -67,7 +73,8 @@ struct ScalarShiftCounts : llvm::PassInfoMixin<ScalarShiftCounts> {
 
         auto *type=FunctionType::get(count->getType(),{input->getType()},false);
         auto *helper=Function::Create(type,GlobalValue::ExternalLinkage,
-                                      "__ebpfos_scalar_shift_count."+function->getName(),module);
+                                      (general ? "__ebpfos_scalar_computation." :
+                                                 "__ebpfos_scalar_shift_count.")+function->getName(),module);
         helper->addFnAttr(Attribute::NoInline);
         helper->addFnAttr(Attribute::NoUnwind);
         helper->addFnAttr(Attribute::WillReturn);
@@ -111,15 +118,19 @@ struct ScalarShiftCounts : llvm::PassInfoMixin<ScalarShiftCounts> {
         body.SetCurrentDebugLocation(DILocation::get(module.getContext(),parent->getLine(),0,scope));
         body.CreateRet(mapping.lookup(count));
         IRBuilder<> call(count);
-        call.SetCurrentDebugLocation(shift->getDebugLoc());
+        call.SetCurrentDebugLocation(shift->getDebugLoc() ? shift->getDebugLoc() :
+            DebugLoc(DILocation::get(module.getContext(),parent->getLine(),0,parent)));
         count->replaceAllUsesWith(call.CreateCall(helper,{input}));
         for (auto *instruction:reverse(ordered))
           if (instruction->use_empty()) instruction->eraseFromParent();
-        errs()<<"scalar_shift_count "<<function->getName()<<" nodes="<<ordered.size()<<'\n';
+        errs()<<(general ? "scalar_computation " : "scalar_shift_count ")
+              <<function->getName()<<" nodes="<<ordered.size()<<'\n';
         ++outlined;
       }
     }
     return outlined?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
+using ScalarShiftCounts = ScalarCalculations<false>;
+using ScalarComputations = ScalarCalculations<true>;
 } // namespace ebpfos

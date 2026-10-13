@@ -40,24 +40,36 @@ class ScalarShiftCounts(unittest.TestCase):
             subprocess.run(['clang-18', '-g', '-O2', '-fPIC',
                             '-emit-llvm', '-c', work/'input.c', '-o', work/'original.bc'],
                            check=True, capture_output=True)
-            result = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
-                                     '-passes=ebpfos-scalar-shift-counts,verify',
-                                     work/'original.bc', '-o', work/'lowered.bc'],
-                                    check=True, capture_output=True, text=True)
-            for name in ['wide', 'narrow', 'loaded']:
-                self.assertIn('scalar_shift_count '+name+' ', result.stderr)
-            self.assertNotIn('scalar_shift_count two_roots ', result.stderr)
-            self.assertNotIn('scalar_shift_count opaque ', result.stderr)
-            ir = subprocess.check_output(['llvm-dis-18', work/'lowered.bc', '-o', '-'], text=True)
-            for body in ir.split('define ')[1:]:
-                if body.split('{', 1)[0].find('@__ebpfos_scalar_shift_count.') < 0:
-                    continue
-                definition = body.split('\n}', 1)[0]
-                self.assertNotIn(' load ', definition)
-                self.assertNotIn(' store ', definition)
-                self.assertNotIn('@unknown', definition)
+            for arm, passname, label in [('lowered', 'ebpfos-scalar-shift-counts', 'scalar_shift_count'),
+                                         ('general', 'ebpfos-scalar-computations', 'scalar_computation')]:
+                result = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                                         '-passes='+passname+',verify',
+                                         work/'original.bc', '-o', work/(arm+'.bc')],
+                                        check=True, capture_output=True, text=True)
+                for name in ['wide', 'narrow', 'loaded']:
+                    self.assertIn(label+' '+name+' ', result.stderr)
+                self.assertNotIn(label+' two_roots ', result.stderr)
+                self.assertNotIn(label+' opaque ', result.stderr)
+                ir = subprocess.check_output(['llvm-dis-18', work/(arm+'.bc'), '-o', '-'], text=True)
+                for body in ir.split('define ')[1:]:
+                    if body.split('{', 1)[0].find('@__ebpfos_'+label+'.') < 0:
+                        continue
+                    definition = body.split('\n}', 1)[0]
+                    self.assertNotIn(' load ', definition)
+                    self.assertNotIn(' store ', definition)
+                    self.assertNotIn('@unknown', definition)
+            # Generated callback instructions can have no source location even
+            # though their function has BTF debug information. The new call
+            # must still receive a valid location in that function's scope.
+            import re
+            ir = subprocess.check_output(['llvm-dis-18', work/'original.bc', '-o', '-'], text=True)
+            (work/'no-locations.ll').write_text(re.sub(r', !dbg !\d+', '', ir))
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                            '-passes=ebpfos-scalar-computations,verify',
+                            work/'no-locations.ll', '-o', work/'no-locations.bc'],
+                           check=True, capture_output=True)
             libraries = []
-            for arm in ['original', 'lowered']:
+            for arm in ['original', 'lowered', 'general', 'no-locations']:
                 subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', work/(arm+'.bc'),
                                 '-o', work/(arm+'.so')], check=True, capture_output=True)
                 lib = ctypes.CDLL(str(work/(arm+'.so')))
@@ -78,12 +90,16 @@ class ScalarShiftCounts(unittest.TestCase):
                 for lib in libraries:
                     ctypes.c_uint64.in_dll(lib, 'observed').value = other
                 for name in ['wide', 'narrow', 'loaded', 'opaque']:
-                    self.assertEqual(*[getattr(lib, name)(value) for lib in libraries])
-                self.assertEqual(*[lib.two_roots(value, other) for lib in libraries])
+                    expected = getattr(libraries[0], name)(value)
+                    for lib in libraries[1:]:
+                        self.assertEqual(expected, getattr(lib, name)(value))
+                expected = libraries[0].two_roots(value, other)
+                for lib in libraries[1:]:
+                    self.assertEqual(expected, lib.two_roots(value, other))
                 for lib in libraries:
                     self.assertEqual(ctypes.c_uint64.in_dll(lib, 'observed').value, other)
             print(json.dumps({'cases':len(inputs), 'functions':5,
-                              'comparisons':len(inputs)*5, 'outlined':3}))
+                              'comparisons':len(inputs)*5*3, 'outlined_per_mode':3}))
 
 
 if __name__ == '__main__':

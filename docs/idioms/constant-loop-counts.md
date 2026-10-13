@@ -67,12 +67,34 @@ invokes `ebpfos-bounded-loop-callbacks` before type preparation.
 The callback is internal, has a static BTF description and retains both named
 parameters after debug-builder finalization. The wrapper keeps existing source
 parameter annotations; the rule grants no argument, field, lifetime or writer
-permission. [Scoped native-caller pairs and separate-native differential/CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
+permission. A state containing only integer cells may use an independently
+checked global step with its bounded record and original arguments passed
+separately. Its source parameter types and checked annotations survive; the
+record never supplies pointer values. Pointer-containing state, pointer/integer
+casts and integer address arguments retain the static callback treatment.
+The global step is acyclic and every caller must satisfy its actual prototype;
+source completion still follows the original proved count and return.
+
+`scalar_shift_counts.h` also outlines large single-input scalar calculations
+in the refinement stage after loop-bound selection. It requires at least ten
+pure nodes in one basic block, one32- or64-bit scalar input and a scalar
+result. Loads, stores, pointer operations and ordinary calls remain outside
+the helper. Shared nodes remain when still used. The helper keeps the exact
+calculation, has no memory effects, and drops context-only flags/metadata.
+Each generated helper is verified as an ordinary function; no property of a
+pointer or object follows from its scalar return. The existing shift-count
+mode remains available; the general mode is `ebpfos-scalar-computations`.
+
+[Scoped native-caller pairs and separate-native differential/CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
 original admissions and 560 representative matches. [Long source bounds/CSV](../../experiments/u-imports/nested-loop-callbacks-20261013.md)
 extend the helper composition with 148 separate-native matches, including
 group boundaries. The allocator now reaches its nullable field rejection;
-the last-bit scan's load has no completed verdict. Whole-image WK acceptance
-and the remaining bitmap/allocator obligations stay open.
+the earlier last-bit load had no completed verdict. [Independent scalar steps/CSV](../../experiments/u-imports/scalar-loop-steps-20261013.md)
+now admit the original last-bit scan at505 processed instructions, with all
+real global bodies checked. The six-function group leaves five other loops
+open; containing WK acceptance and remaining bitmap/allocator obligations
+stay open. The rule retains both earlier delay admissions and matches1,219
+scalar-operation records plus148 complete calls against separate native Linux.
 
 This is a scalar induction-variable transformation keyed by IR and an existing
 compiler analysis. It has no function-name cases or assembly-text matching.

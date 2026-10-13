@@ -129,6 +129,22 @@ def main():
     assert len(callbacks)==5
     assert all('DISPFlagLocalToUnit' in line and 'retainedNodes:' in line for line in callbacks)
     print('large_source_bounds=2 static_named_callbacks=5 errors=0')
+    (args.out/'address-state.c').write_text(r'''
+typedef unsigned long long word;
+__attribute__((noinline)) word address_state(volatile word *p) {
+ if(!p)return 7;word address=(word)p;
+ for(unsigned i=0;i<10000;++i)*p+=address;
+ return *p;
+}
+''')
+    run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
+         args.out/'address-state.c','-o',args.out/'address-state.bc'])
+    result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'address-state.bc',
+        '-o',args.out/'address-state-after.ll'])
+    assert 'independent_state=0' in result.stderr
+    assert '@address_state.bounded.step(' not in (args.out/'address-state-after.ll').read_text()
+    print('address_bearing_state_kept_in_caller=1 errors=0')
 
 
 if __name__=='__main__':main()

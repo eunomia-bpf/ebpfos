@@ -143,6 +143,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       if (name=="ebpfos-source-loop-progress") {
         passes.addPass(ebpfos::SourcePureProgress()); return true;
       }
+      if (name=="ebpfos-scalar-computations") {
+        passes.addPass(ebpfos::ScalarComputations()); return true;
+      }
       if (name!="ebpfos-scalar-shift-counts") return false;
       passes.addPass(ebpfos::ScalarShiftCounts()); return true;
     });

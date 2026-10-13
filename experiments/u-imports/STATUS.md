@@ -8,7 +8,18 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [long source bounds/CSV](nested-loop-callbacks-20261013.md).
+Current compiler step: [independent scalar steps/CSV](scalar-loop-steps-20261013.md).
+The six-function group newly admits original _find_last_bit at505 processed
+with its real globals; five other loops remain rejected. Scalar-only saved
+state checks independently with original arguments kept separate; pointer
+and address-bearing state stays in caller context. Both prior delay callers
+remain admitted.1219 scalar records and148 complete calls match separate
+native Linux; host/refusal/shared-call controls pass. Annotations+0/total1,
+containing WK acceptance and BusyBox closure gain pending. Completed frozen
+WK025513Z has3202 own/2876 closed, BusyBox53/1012;88 losses assigned to V,
+no isolated U attribution. Source bounds and publication facts remain open.
+
+Previous compiler step: [long source bounds/CSV](nested-loop-callbacks-20261013.md).
 Nested synchronous stock callbacks cover proved64-bit counts, with148
 separate-native matches including8,388,608-step group boundaries. Allocator
 jump rejection becomes a nullable md_blocks access; last-bit transformed load
