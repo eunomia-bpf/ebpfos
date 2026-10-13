@@ -1,0 +1,167 @@
+member,line_in_preview,record,key,value
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv.length,16
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[1],-enable-kvm
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[2],-cpu
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[3],host
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[4],-smp
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[5],4
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[6],-m
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[7],1024
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[8],-kernel
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[10],-initrd
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clock-regression/guests/clock-source-progress-initramfs.gz
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[12],-append
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[14],-nographic
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,argv[15],-no-reboot
+u-clock-regression-20261012/clock-source-progress-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clock-regression-20261012/core-before.json.gz,0,json,rc,0
+u-clock-regression-20261012/core-before.json.gz,0,json,errno,0
+u-clock-regression-20261012/core-before.json.gz,0,json,stage,load
+u-clock-regression-20261012/core-before.json.gz,0,json,load_instructions,66
+u-clock-regression-20261012/core-before.json.gz,0,json,global_functions,3
+u-clock-regression-20261012/core-before.json.gz,0,json,verifier_log_capacity,8388608
+u-clock-regression-20261012/core-before.json.gz,0,json,verifier_log_bytes,11478
+u-clock-regression-20261012/core-before.json.gz,0,json,verifier_log_full,false
+u-clock-regression-20261012/core-before.json.gz,0,json,verifier_log_level,2
+u-clock-regression-20261012/after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/after/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-clock-regression/after/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-clock-regression/after/fields"", ""--report"", ""/workspaces/repository/.build/u-clock-regression/after/sites""], ""rc"": 0}"
+u-clock-regression-20261012/after-fields.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/before-current-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-clock-regression/products/driver"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/before-current/types.bc"", ""--entry"", ""tk_xtime_add"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-clock-regression/before-current/driver.bc""], ""rc"": 0}"
+u-clock-regression-20261012/before-current-driver.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv.length,16
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[1],-enable-kvm
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[2],-cpu
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[3],host
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[4],-smp
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[5],4
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[6],-m
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[7],1024
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[8],-kernel
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[10],-initrd
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clock-regression/guests/clock-current-zero-path-initramfs.gz
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[12],-append
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[14],-nographic
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,argv[15],-no-reboot
+u-clock-regression-20261012/clock-current-zero-path-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clock-regression-20261012/clock-progress-bpf-serial.log.gz,112,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3508303 (timeout)
+u-clock-regression-20261012/source-progress.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-clock-regression/loop-counts.so"", ""-passes=ebpfos-source-loop-progress,verify"", ""/workspaces/repository/.build/u-clock-regression/extracted/6433.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/after/source.bc""], ""rc"": 0}"
+u-clock-regression-20261012/source-progress.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/source-progress.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-clock-regression/loop-counts.so"","
+u-clock-regression-20261012/source-progress.log.gz,1,field,passes,"ebpfos-source-loop-progress,verify"","
+u-clock-regression-20261012/diff-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-clock-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/differential/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-clock-regression/differential/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-clock-regression/differential/fields"", ""--report"", ""/workspaces/repository/.build/u-clock-regression/differential/sites""], ""rc"": 0}"
+u-clock-regression-20261012/diff-fields.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/core-after.json.gz,0,json,rc,0
+u-clock-regression-20261012/core-after.json.gz,0,json,errno,0
+u-clock-regression-20261012/core-after.json.gz,0,json,stage,load
+u-clock-regression-20261012/core-after.json.gz,0,json,load_instructions,66
+u-clock-regression-20261012/core-after.json.gz,0,json,global_functions,3
+u-clock-regression-20261012/core-after.json.gz,0,json,verifier_log_capacity,8388608
+u-clock-regression-20261012/core-after.json.gz,0,json,verifier_log_bytes,11478
+u-clock-regression-20261012/core-after.json.gz,0,json,verifier_log_full,false
+u-clock-regression-20261012/core-after.json.gz,0,json,verifier_log_level,2
+u-clock-regression-20261012/after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-clock-regression/after/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/after/driver.o""], ""rc"": 0}"
+u-clock-regression-20261012/after-object.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/after-object.log.gz,1,field,mtriple,"bpf"","
+u-clock-regression-20261012/after-object.log.gz,1,field,mcpu,"v3"","
+u-clock-regression-20261012/after-object.log.gz,1,field,filetype,"obj"","
+u-clock-regression-20261012/current-load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-clock-regression-20261012/current-load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-clock-regression-20261012/current-load.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-clock-regression-20261012/after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/driver"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/after/types.bc"", ""--entry"", ""tk_xtime_add"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-clock-regression/after/driver.bc""], ""rc"": 0}"
+u-clock-regression-20261012/after-driver.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv.length,16
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[2],-cpu
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[3],host
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[4],-smp
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[5],4
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[6],-m
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[7],1024
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[8],-kernel
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[10],-initrd
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clock-regression/diff-guests/clock-progress-bpf-initramfs.gz
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[12],-append
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[14],-nographic
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-clock-regression-20261012/clock-progress-bpf-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clock-regression-20261012/before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-clock-regression/before/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/before/driver.o""], ""rc"": 0}"
+u-clock-regression-20261012/before-object.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/before-object.log.gz,1,field,mtriple,"bpf"","
+u-clock-regression-20261012/before-object.log.gz,1,field,mcpu,"v3"","
+u-clock-regression-20261012/before-object.log.gz,1,field,filetype,"obj"","
+u-clock-regression-20261012/differential.json.gz,0,json,records,256
+u-clock-regression-20261012/differential.json.gz,0,json,state_bytes,640
+u-clock-regression-20261012/differential.json.gz,0,json,differences,0
+u-clock-regression-20261012/differential.json.gz,0,json,separate_native,true
+u-clock-regression-20261012/integrated-object-equality.json.gz,0,json,same_object,true
+u-clock-regression-20261012/integrated-object-equality.json.gz,0,json,new_early_recipe,true
+u-clock-regression-20261012/clock-progress-native-serial.log.gz,108,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3508039 (timeout)
+u-clock-regression-20261012/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/.build/u-clock-regression/snapshot/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/loop-counts.so""], ""rc"": 0}"
+u-clock-regression-20261012/build.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/build.log.gz,1,field,std,"c++17"","
+u-clock-regression-20261012/build.log.gz,1,field,std,"c++17"","
+u-clock-regression-20261012/current-before.json.gz,0,json,rc,-22
+u-clock-regression-20261012/current-before.json.gz,0,json,errno,22
+u-clock-regression-20261012/current-before.json.gz,0,json,stage,load
+u-clock-regression-20261012/current-before.json.gz,0,json,load_instructions,68
+u-clock-regression-20261012/current-before.json.gz,0,json,global_functions,0
+u-clock-regression-20261012/current-before.json.gz,0,json,verifier_log_capacity,8388608
+u-clock-regression-20261012/current-before.json.gz,0,json,verifier_log_bytes,9004
+u-clock-regression-20261012/current-before.json.gz,0,json,verifier_log_full,false
+u-clock-regression-20261012/current-before.json.gz,0,json,verifier_log_level,2
+u-clock-regression-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-clock-regression/differential"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""tests/subtraction-loops/control.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/differential/bpf""], ""rc"": 0}"
+u-clock-regression-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/driver"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/before/types.bc"", ""--entry"", ""tk_xtime_add"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-clock-regression/before/driver.bc""], ""rc"": 0}"
+u-clock-regression-20261012/before-driver.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/before-current-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-clock-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/before-current/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-clock-regression/before-current/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-clock-regression/before-current/fields"", ""--report"", ""/workspaces/repository/.build/u-clock-regression/before-current/sites""], ""rc"": 0}"
+u-clock-regression-20261012/before-current-fields.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/identities.json.gz,0,json,source,9539b1e5383b7fc312f17360ffbfbe7e5270ec2b34de645e796c2cca8b39acc3
+u-clock-regression-20261012/identities.json.gz,0,json,loop_plugin,e4406edb8273899b72a88eef2a2a5161f56afa77dc91b0bad1775fe379eb6ba3
+u-clock-regression-20261012/identities.json.gz,0,json,l1_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-clock-regression-20261012/identities.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv.length,16
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[2],-cpu
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[3],host
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[4],-smp
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[5],4
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[6],-m
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[7],1024
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[8],-kernel
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[10],-initrd
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-clock-regression/diff-guests/clock-progress-native-initramfs.gz
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[12],-append
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[14],-nographic
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,argv[15],-no-reboot
+u-clock-regression-20261012/clock-progress-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-clock-regression-20261012/before-current-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-clock-regression/before-current/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/before-current/driver.o""], ""rc"": 0}"
+u-clock-regression-20261012/before-current-object.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/before-current-object.log.gz,1,field,mtriple,"bpf"","
+u-clock-regression-20261012/before-current-object.log.gz,1,field,mcpu,"v3"","
+u-clock-regression-20261012/before-current-object.log.gz,1,field,filetype,"obj"","
+u-clock-regression-20261012/before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-clock-regression/before/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-clock-regression/before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-clock-regression/before/fields"", ""--report"", ""/workspaces/repository/.build/u-clock-regression/before/sites""], ""rc"": 0}"
+u-clock-regression-20261012/before-fields.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/diff-source-mark.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-clock-regression/loop-counts.so"", ""-passes=ebpfos-source-loop-progress,verify"", ""/workspaces/repository/.build/u-clock-regression/differential/source.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/differential/marked.bc""], ""rc"": 0}"
+u-clock-regression-20261012/diff-source-mark.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/diff-source-mark.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-clock-regression/loop-counts.so"","
+u-clock-regression-20261012/diff-source-mark.log.gz,1,field,passes,"ebpfos-source-loop-progress,verify"","
+u-clock-regression-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-clock-regression/differential/source.bc"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/differential/native.o""], ""rc"": 0}"
+u-clock-regression-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012/diff-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-clock-regression-20261012/diff-native-object.log.gz,1,field,filetype,"obj"","
+u-clock-regression-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""-I"", ""/workspaces/repository/.build/u-clock-regression/differential"", ""tests/subtraction-loops/control.cpp"", ""/workspaces/repository/.build/u-clock-regression/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-clock-regression/differential/native""], ""rc"": 0}"
+u-clock-regression-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-clock-regression-20261012.tar.gz:artifact-counts,0,json,regular_files,85
+u-clock-regression-20261012.tar.gz:artifact-counts,0,json,member_bytes,7573897
+u-clock-regression-20261012.tar.gz:artifact-counts,0,json,extensions..gz,85

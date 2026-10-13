@@ -1,0 +1,978 @@
+member,line_in_preview,record,key,value
+v-container-20261012/differential-final/comparison.json.gz,0,json,entry,read_task_offset
+v-container-20261012/differential-final/comparison.json.gz,0,json,paired_cases,2048
+v-container-20261012/differential-final/comparison.json.gz,0,json,differences,0
+v-container-20261012/differential-final/comparison.json.gz,0,json,writer_address_input_mask,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,scalar_input_limit,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-container-20261012/differential-final/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-container-20261012/differential-final/comparison.json.gz,0,json,observation_start,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,observation_selector,false
+v-container-20261012/differential-final/comparison.json.gz,0,json,writer_view,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,verifier_entry,__wk_btf_726561645f7461736b5f6f6666736574
+v-container-20261012/differential-final/comparison.json.gz,0,json,distinct_results.length,1648
+v-container-20261012/differential-final/comparison.json.gz,0,json,first_argument_range.length,2
+v-container-20261012/differential-final/comparison.json.gz,0,json,first_argument_range[0],0
+v-container-20261012/differential-final/comparison.json.gz,0,json,first_argument_range[1],64
+v-container-20261012/differential-final/comparison.json.gz,0,json,vcpus,4
+v-container-20261012/differential-final/comparison.json.gz,0,json,input_seed_stride,1
+v-container-20261012/differential-final/comparison.json.gz,0,json,scalar_global_words.length,0
+v-container-20261012/differential-final/comparison.json.gz,0,json,linker_map,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,linker_map_sha256,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/offset-task-control.c
+v-container-20261012/differential-final/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-container-20261012/native-control-syscall.bc
+v-container-20261012/differential-final/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-container-20261012/differential-final/comparison.json.gz,0,json,bpf_unit,null
+v-container-20261012/differential-final/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-container-20261012/bpf-control-syscall.bc
+v-container-20261012/differential-final/comparison.json.gz,0,json,image,/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/differential-final/comparison.json.gz,0,json,image_sha256,a32886856955a2eb453fc6f70f33399e9cd8da7dd4eeaafcabffc4183b3a14f6
+v-container-20261012/differential-final/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/differential-final/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-container-20261012/differential-final/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-container-20261012/differential-final/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-container-20261012/differential-final/commands.json.gz,0,json,.length,8
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/differential-final/native.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/differential-final/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/differential-final/bpf.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/differential-final/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/differential-final/bpf.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/differential-final/fixed.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/differential-final/fixed.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/differential-final/program.o
+v-container-20261012/differential-final/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/differential-final/native.bc
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/differential-final/native
+v-container-20261012/differential-final/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/differential-final/bpf
+v-container-20261012/differential-final/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/differential-final/native-initramfs.gz
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/differential-final/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/differential-final/bpf-initramfs.gz
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/differential-final/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/differential-final/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3525086 (timeout)
+v-container-20261012/differential-final/stock-verifier.log.gz,145,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-container-20261012/differential-final/bpf-kvm.log.gz,11,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=28
+v-container-20261012/differential-final/bpf-kvm.log.gz,11,field,btf,13
+v-container-20261012/differential-final/bpf-kvm.log.gz,11,field,functions,2
+v-container-20261012/differential-final/bpf-kvm.log.gz,11,field,globals,2
+v-container-20261012/differential-final/bpf-kvm.log.gz,11,field,instructions,28
+v-container-20261012/differential-syscall/commands.json.gz,0,json,.length,8
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/differential-syscall/native.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/differential-syscall/bpf.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/differential-syscall/bpf.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/differential-syscall/fixed.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/differential-syscall/fixed.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/differential-syscall/program.o
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/differential-syscall/native.bc
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/differential-syscall/native
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/differential-syscall/bpf
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/differential-syscall/native-initramfs.gz
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/differential-syscall/bpf-initramfs.gz
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/differential-syscall/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/differential-syscall/stock-verifier.log.gz,93,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-20261012/differential-syscall/bpf-kvm.log.gz,10,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-container-20261012/differential-syscall/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-container-20261012/differential-syscall/bpf-kvm.log.gz,12,observation,text,libbpf: failed to load object '/program.o'
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,.length,8
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/native.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/bpf.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/bpf.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/fixed.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/fixed.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/program.o
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/native.bc
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/native
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/bpf
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/native-initramfs.gz
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/negative-wrong_parent/bpf-initramfs.gz
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/negative-wrong_parent/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/negative-wrong_parent/stock-verifier.log.gz,96,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f7461736b5f6f6666736574')
+v-container-20261012/negative-wrong_parent/stock-verifier.log.gz,97,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-20261012/negative-wrong_parent/bpf-kvm.log.gz,10,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-20261012/negative-wrong_parent/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-20261012/negative-wrong_parent/bpf-kvm.log.gz,12,observation,text,libbpf: failed to load object '/program.o'
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,.length,8
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/native.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/bpf.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/bpf.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/fixed.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/fixed.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/program.o
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/native.bc
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/native
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/bpf
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/native-initramfs.gz
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/negative-scalar_receiver/bpf-initramfs.gz
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/negative-scalar_receiver/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/negative-scalar_receiver/native-kvm.log.gz,29,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3530155 (timeout)
+v-container-20261012/negative-scalar_receiver/stock-verifier.log.gz,95,observation,text,R1 invalid mem access 'scalar'
+v-container-20261012/negative-scalar_receiver/stock-verifier.log.gz,96,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-20261012/negative-scalar_receiver/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-20261012/negative-scalar_receiver/bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-20261012/negative-scalar_receiver/bpf-kvm.log.gz,13,observation,text,libbpf: failed to load object '/program.o'
+v-container-20261012/negative-scalar_receiver/bpf-kvm.log.gz,38,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3530276 (timeout)
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,.length,8
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/native.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/bpf.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/bpf.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/fixed.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/fixed.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/program.o
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/native.bc
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/native
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/bpf
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/native-initramfs.gz
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/negative-wrong-offset/bpf-initramfs.gz
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/negative-wrong-offset/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/negative-wrong-offset/stock-verifier.log.gz,96,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f7461736b5f6f6666736574')
+v-container-20261012/negative-wrong-offset/stock-verifier.log.gz,97,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-20261012/negative-wrong-offset/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-20261012/negative-wrong-offset/bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-20261012/negative-wrong-offset/bpf-kvm.log.gz,13,observation,text,libbpf: failed to load object '/program.o'
+v-container-20261012/negative-wrong-offset/bpf-kvm.log.gz,38,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3528243 (timeout)
+v-container-20261012/differential-ready/commands.json.gz,0,json,.length,5
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/differential-ready/native.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/differential-ready/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/differential-ready/bpf.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/differential-ready/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/differential-ready/bpf.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/differential-ready/fixed.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/differential-ready/fixed.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/differential-ready/program.o
+v-container-20261012/differential-ready/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/differential-ready/native.bc
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/differential-ready/native
+v-container-20261012/differential-ready/commands.json.gz,0,json,[4].returncode,1
+v-container-20261012/differential-ready/native-runner.log.gz,8,observation,text,/usr/bin/ld: final link failed: bad value
+v-container-20261012/differential-ready/native-runner.log.gz,9,observation,text,clang-18: error: linker command failed with exit code 1 (use -v to see invocation)
+v-container-20261012/publication-identity.json.gz,0,json,kernel_commit,f014c2159be5fcdeb797450f626ec42f2892221c
+v-container-20261012/publication-identity.json.gz,0,json,executed_kernel_base,4de928bd5
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.base,b6e3c547e321434900fd2a1389d46c792be640f5
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.owned_patch,owned-btf.patch
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.overlays.length,3
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.overlays[0],tools/componentizer/idioms/container_argument_contracts.h
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.overlays[1],tools/componentizer/idioms/test_container_argument_contracts.py
+v-container-20261012/publication-identity.json.gz,0,json,compiler_freeze.overlays[2],tools/componentizer/whole_kernel/batch_units.cpp
+v-container-20261012/publication-identity.json.gz,0,json,files.kernel/include/linux/bpf_verifier.h,93c6034f0aec894a8e92968c1611409b715ab5552d24cc7024004cfc51e0d412
+v-container-20261012/publication-identity.json.gz,0,json,files.kernel/kernel/bpf/btf.c,60848a3a9c3d4f74cb8514d6d12d19b4bf232e94d8cdbbf74cd7410949f78ece
+v-container-20261012/publication-identity.json.gz,0,json,files.kernel/kernel/bpf/verifier.c,8e929db66982c72f09ddc7081b3d7ae2e2afc68b11484eb228b190a2ce4b6240
+v-container-20261012/publication-identity.json.gz,0,json,files.experiments/v-verifier/offset-task-control.c,b9c2873fe87287f287528c3c4f7bd671688b841f3ba9152dbf48200cd5e222bc
+v-container-20261012/publication-identity.json.gz,0,json,files.tools/componentizer/idioms/container_argument_contracts.h,0b81236a40e0f2b7cdd3ed49197ba48073ad4b9929d90b2bcf211f9338ad674d
+v-container-20261012/publication-identity.json.gz,0,json,files.tools/componentizer/whole_kernel/batch_units.cpp,9cfe8339474880cb6d7042b709f01b509725812fde9f6d1e105ee4c1f0bea801
+v-container-20261012/publication-identity.json.gz,0,json,files.tools/componentizer/btf_type_pass.cpp,03d83928cc3488e2aeeb0b8f7a2d679a7fa30800e305aa9ee9d09015b91bb110
+v-container-20261012/publication-identity.json.gz,0,json,files..build/v-container-kernel-check-20261012/arch/x86/boot/bzImage,a32886856955a2eb453fc6f70f33399e9cd8da7dd4eeaafcabffc4183b3a14f6
+v-container-20261012/publication-identity.json.gz,0,json,files..build/v-container-kernel-check-20261012/vmlinux,000408d17359ad6c4c5533752a6f881f774b39aea9c5a8c5d0e45b2fd1318d3f
+v-container-20261012/publication-identity.json.gz,0,json,files..build/v-container-kernel-check-20261012/.config,b4443ef57542ef491f73e8f4f262887388f24f180977e8b07990074f6fb8c485
+v-container-20261012/differential-licensed/commands.json.gz,0,json,.length,8
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/differential-licensed/native.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/differential-licensed/bpf.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/differential-licensed/bpf.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/differential-licensed/fixed.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/differential-licensed/fixed.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/differential-licensed/program.o
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/differential-licensed/native.bc
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/differential-licensed/native
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/differential-licensed/bpf
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/differential-licensed/native-initramfs.gz
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/differential-licensed/bpf-initramfs.gz
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/differential-licensed/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/differential-licensed/stock-verifier.log.gz,145,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-container-20261012/differential-licensed/bpf-kvm.log.gz,11,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=28
+v-container-20261012/differential-licensed/bpf-kvm.log.gz,11,field,btf,13
+v-container-20261012/differential-licensed/bpf-kvm.log.gz,11,field,functions,2
+v-container-20261012/differential-licensed/bpf-kvm.log.gz,11,field,globals,2
+v-container-20261012/differential-licensed/bpf-kvm.log.gz,11,field,instructions,28
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,.length,8
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].label,native-source
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].argv.length,4
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].argv[0],opt-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/native.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[0].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].label,bpf-source
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].argv.length,4
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].argv[0],opt-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/bpf.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[1].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv.length,8
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[0],opt-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/bpf.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[6],-o
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/fixed.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[2].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].label,bpf-object
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv.length,7
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[0],llc-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/fixed.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[5],-o
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/program.o
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[3].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].label,native-runner
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv.length,8
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[0],clang-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[1],-O2
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[2],-static
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/native.bc
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[6],-o
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/native
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[4].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].label,bpf-runner
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv.length,14
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[0],clang-18
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[1],-O2
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[2],-static
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[4],-I
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[6],-I
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[9],-lelf
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[10],-lz
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[12],-o
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/bpf
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[5].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].label,native-kvm
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv.length,16
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[2],-cpu
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[3],host
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[4],-smp
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[5],4
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[6],-m
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[7],1024
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[8],-kernel
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[10],-initrd
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/native-initramfs.gz
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[12],-append
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[14],-nographic
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[6].host_reclaimed,true
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].label,bpf-kvm
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv.length,16
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[2],-cpu
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[3],host
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[4],-smp
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[5],4
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[6],-m
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[7],1024
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[8],-kernel
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bzImage
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[10],-initrd
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-container-20261012/negative-context_receiver/bpf-initramfs.gz
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[12],-append
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[14],-nographic
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].returncode,0
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-container-20261012/negative-context_receiver/commands.json.gz,0,json,[7].host_reclaimed,true
+v-container-20261012/negative-context_receiver/stock-verifier.log.gz,88,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f7461736b5f6f6666736574')
+v-container-20261012/negative-context_receiver/stock-verifier.log.gz,89,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-20261012/negative-context_receiver/bpf-kvm.log.gz,10,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-container-20261012/negative-context_receiver/bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-container-20261012/negative-context_receiver/bpf-kvm.log.gz,12,observation,text,libbpf: failed to load object '/program.o'
+v-container-20261012/negative-context_receiver/bpf-kvm.log.gz,36,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3530350 (timeout)
+v-container-20261012/source-recheck.json.gz,0,json,.length,4
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv.length,12
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[0],clang-18
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[1],-target
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[2],bpf
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[3],-O2
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[4],-g
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[5],-DTGID_OFFSET=1108
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[6],-fno-delete-null-pointer-checks
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[7],-emit-llvm
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[8],-c
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[9],experiments/v-verifier/offset-task-control.c
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[10],-o
+v-container-20261012/source-recheck.json.gz,0,json,[0].argv[11],.build/v-container-20261012/bpf-control-final-source.bc
+v-container-20261012/source-recheck.json.gz,0,json,[0].rc,0
+v-container-20261012/source-recheck.json.gz,0,json,[1].argv.length,3
+v-container-20261012/source-recheck.json.gz,0,json,[1].argv[0],llvm-diff-18
+v-container-20261012/source-recheck.json.gz,0,json,[1].argv[1],.build/v-container-20261012/bpf-control-syscall.bc
+v-container-20261012/source-recheck.json.gz,0,json,[1].argv[2],.build/v-container-20261012/bpf-control-final-source.bc
+v-container-20261012/source-recheck.json.gz,0,json,[1].rc,0
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv.length,12
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[0],clang-18
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[1],-target
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[2],x86_64-pc-linux-gnu
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[3],-O2
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[4],-g
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[5],-DTGID_OFFSET=1108
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[6],-fno-delete-null-pointer-checks
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[7],-emit-llvm
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[8],-c
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[9],experiments/v-verifier/offset-task-control.c
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[10],-o
+v-container-20261012/source-recheck.json.gz,0,json,[2].argv[11],.build/v-container-20261012/native-control-final-source.bc
+v-container-20261012/source-recheck.json.gz,0,json,[2].rc,0
+v-container-20261012/source-recheck.json.gz,0,json,[3].argv.length,3
+v-container-20261012/source-recheck.json.gz,0,json,[3].argv[0],llvm-diff-18
+v-container-20261012/source-recheck.json.gz,0,json,[3].argv[1],.build/v-container-20261012/native-control-syscall.bc
+v-container-20261012/source-recheck.json.gz,0,json,[3].argv[2],.build/v-container-20261012/native-control-final-source.bc
+v-container-20261012/source-recheck.json.gz,0,json,[3].rc,0
+v-container-20261012/image-task-layout.json.gz,0,json,image_btf_id,45071
+v-container-20261012/image-task-layout.json.gz,0,json,tgid_offset,1108
+v-container-20261012/image-task-layout.json.gz,0,json,task_size,2368
+v-container-20261012.tar.gz:artifact-counts,0,json,regular_files,81
+v-container-20261012.tar.gz:artifact-counts,0,json,member_bytes,31468746
+v-container-20261012.tar.gz:artifact-counts,0,json,extensions..gz,81

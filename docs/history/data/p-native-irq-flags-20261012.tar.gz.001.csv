@@ -1,0 +1,180 @@
+member,line_in_preview,record,key,value
+p-native-irq-flags-20261012/commands.json.gz,0,json,.length,7
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].name,original-prototype
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv.length,5
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv[0],/workspaces/repository/.build/p-native-prototypes-20261012/boundary-census
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv[1],/workspaces/repository/.build/sc-native-inline-cr4/image/vmlinux
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv[2],--elf
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/image/vmlinux
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].argv[4],native_save_fl
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].cwd,/workspaces/repository
+p-native-irq-flags-20261012/commands.json.gz,0,json,[0].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].name,original-body
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].argv.length,4
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].argv[0],llvm-objdump-18
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].argv[1],-d
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].argv[2],--disassemble-symbols=native_save_fl
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/image/vmlinux
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-irq-flags-20261012/commands.json.gz,0,json,[1].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[2].name,registration-compile
+p-native-irq-flags-20261012/commands.json.gz,0,json,[2].argv.length,120
+p-native-irq-flags-20261012/commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-irq-flags-20261012/commands.json.gz,0,json,[2].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].name,registration-readback
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].argv.length,4
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].argv[1],/tmp/p-native-irq-flags-20261012/native_set.bc
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].argv[2],-o
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].argv[3],-
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].cwd,/workspaces/repository
+p-native-irq-flags-20261012/commands.json.gz,0,json,[3].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[4].name,original-header-caller
+p-native-irq-flags-20261012/commands.json.gz,0,json,[4].argv.length,122
+p-native-irq-flags-20261012/commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-irq-flags-20261012/commands.json.gz,0,json,[4].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].name,caller-extract
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv.length,6
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[0],llvm-extract-18
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[1],--func=p_irq_flags_read
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[2],--recursive
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[3],/tmp/p-native-irq-flags-20261012/caller.bc
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[4],-o
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].argv[5],/tmp/p-native-irq-flags-20261012/scope.bc
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-native-irq-flags-20261012/commands.json.gz,0,json,[5].rc,0
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].name,caller-import
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv.length,6
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[0],opt-18
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-types.so
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[3],/tmp/p-native-irq-flags-20261012/scope.bc
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[4],-o
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].argv[5],/tmp/p-native-irq-flags-20261012/import.bc
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].cwd,/workspaces/repository
+p-native-irq-flags-20261012/commands.json.gz,0,json,[6].rc,-6
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,.length,25
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[0],clang++-18
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[1],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[2],-O1
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[3],-fPIC
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[4],-shared
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[5],-I/usr/lib/llvm-18/include
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[6],-std=c++17
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[7],-fno-exceptions
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[8],-funwind-tables
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[9],-D_GNU_SOURCE
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[10],-D__STDC_CONSTANT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[11],-D__STDC_FORMAT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[12],-D__STDC_LIMIT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[13],-L/usr/lib/llvm-18/lib
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[14],-lLLVM-18
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[15],-std=c++17
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[16],-I/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/kernel/tools/lib
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[17],-I/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/kernel/tools/include
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[18],/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/tools/componentizer/btf_type_pass.cpp
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[19],/workspaces/repository/.build/libbpf-syscall-probe/build/libbpf.so
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[20],-lelf
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[21],-lz
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[22],-lzstd
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[23],-o
+p-native-irq-flags-20261012/frozen-plugin-corrected-command.json.gz,0,json,[24],/tmp/p-native-irq-flags-20261012/btf-types.so
+p-native-irq-flags-20261012/frozen-plugin-shared-build.log.gz,2,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,.length,24
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[0],clang++-18
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[1],-O1
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[2],-fPIC
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[3],-shared
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[4],-I/usr/lib/llvm-18/include
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[5],-std=c++17
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[6],-fno-exceptions
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[7],-funwind-tables
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[8],-D_GNU_SOURCE
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[9],-D__STDC_CONSTANT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[10],-D__STDC_FORMAT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[11],-D__STDC_LIMIT_MACROS
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[12],-L/usr/lib/llvm-18/lib
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[13],-lLLVM-18
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[14],-std=c++17
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[15],-I/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/kernel/tools/lib
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[16],-I/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/kernel/tools/include
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[17],/workspaces/repository/.build/sc-native-inline-cr4/compiler-final/tools/componentizer/btf_type_pass.cpp
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[18],/workspaces/repository/.build/sc-native-inline-cr4/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[19],-lelf
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[20],-lz
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[21],-lzstd
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[22],-o
+p-native-irq-flags-20261012/frozen-plugin-command.json.gz,0,json,[23],/tmp/p-native-irq-flags-20261012/btf-types.so
+p-native-irq-flags-20261012/caller-import.log.gz,1,observation,text,LLVM ERROR: invalid native set at byte 2328 in /tmp/p-native-irq-flags-20261012/include/linux/ebpfos_native_set.def
+p-native-irq-flags-20261012/caller-import.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-types.so -passes=ebpfos-native-set,verify /tmp/p-native-irq-flags-20261012/scope.bc -o /tmp/p-native-irq-flags-20261012/import.bc"
+p-native-irq-flags-20261012/caller-import.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-types.so
+p-native-irq-flags-20261012/caller-import.log.gz,4,field,passes,"ebpfos-native-set,verify"
+p-native-irq-flags-20261012/caller-import.log.gz,14,observation,text,"#9 0x0000729af05c3c6c (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-irq-flags-20261012/caller-import.log.gz,15,observation,text,"#10 0x0000729af05c3b8c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-irq-flags-20261012/kernel-git.log.gz,1,observation,text,Kernel checkout already tracks ebpfos/v7.1.8. Commit 6c3903a85 changes only include/linux/ebpfos_native_set.def. Initial push to main failed: src refspec main does not match any. Corrected target is HEAD:refs/heads/ebpfos/v7.1.8; parent remains main.
+p-native-irq-flags-20261012/registration-readback.log.gz,261,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !900, globals: !901, splitDebugInlining: false, nameTableKind: None)"
+p-native-irq-flags-20261012/registration-readback.log.gz,1799,observation,text,"!1540 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1537, file: !1448, line: 625, baseType: !111, size: 64, offset: 128)"
+p-native-irq-flags-20261012/registration-readback.log.gz,3541,observation,text,"!3282 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1348, file: !56, line: 100, baseType: !3283, size: 64, offset: 128)"
+p-native-irq-flags-20261012/registration-readback.log.gz,5605,observation,text,"!5346 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !5343, file: !502, line: 1813, baseType: !94, size: 64, offset: 64)"
+p-native-irq-flags-20261012/registration-readback.log.gz,5750,observation,text,"!5491 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !5482, file: !6, line: 1722, baseType: !1102, size: 32, offset: 288)"
+p-native-irq-flags-20261012/registration-readback.log.gz,6658,observation,text,"!6399 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !6386, file: !502, line: 1334, baseType: !1271, size: 8, offset: 392)"
+p-native-irq-flags-20261012/registration-readback.log.gz,6675,observation,text,"!6416 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !6411, file: !502, line: 1803, baseType: !1271, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+p-native-irq-flags-20261012/registration-readback.log.gz,6795,observation,text,"!6536 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-irq-flags-20261012/frozen-plugin-build.log.gz,2,observation,text,/usr/bin/ld: failed to set dynamic section sizes: bad value
+p-native-irq-flags-20261012/frozen-plugin-build.log.gz,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+p-native-irq-flags-20261012/corrected-readback.log.gz,23,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+p-native-irq-flags-20261012/corrected-readback.log.gz,32,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,.length,6
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[0].name,corrected-source
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[0].argv.length,119
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/sc-native-inline-cr4/image
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[0].rc,0
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].name,corrected-scope
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv.length,6
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[0],llvm-extract-18
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[1],--func=p_irq_flags_read
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[2],--recursive
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-irq-flags-20261012/caller.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[4],-o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-irq-flags-20261012/scope.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[1].rc,0
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].name,corrected-import
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv.length,6
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-native-irq-flags-20261012/btf-types.so
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[3],/tmp/p-native-irq-flags-20261012/scope.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[4],-o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].argv[5],/tmp/p-native-irq-flags-20261012/import.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].cwd,/workspaces/repository
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[2].rc,0
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].name,corrected-readback
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].argv.length,4
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].argv[1],/tmp/p-native-irq-flags-20261012/import.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].argv[2],-o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].argv[3],-
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].cwd,/workspaces/repository
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[3].rc,0
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].name,bpf-codegen
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv.length,7
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[0],llc-18
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[2],-mcpu=v3
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[3],-filetype=obj
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[4],/tmp/p-native-irq-flags-20261012/import.bc
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[5],-o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].argv[6],/tmp/p-native-irq-flags-20261012/caller.o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[4].rc,0
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].name,bpf-relocations
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].argv.length,3
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].argv[0],llvm-readelf-18
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].argv[1],-r
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].argv[2],/tmp/p-native-irq-flags-20261012/caller.o
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-native-irq-flags-20261012/corrected-commands.json.gz,0,json,[5].rc,0
+p-native-irq-flags-20261012.tar.gz:artifact-counts,0,json,regular_files,27
+p-native-irq-flags-20261012.tar.gz:artifact-counts,0,json,member_bytes,225147
+p-native-irq-flags-20261012.tar.gz:artifact-counts,0,json,extensions..gz,27

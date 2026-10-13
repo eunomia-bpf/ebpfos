@@ -1,0 +1,1660 @@
+member,line_in_preview,record,key,value
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command.length,46
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[0],python3
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[1],/workspaces/repository/tools/componentizer/native_set/run_protocol_controls.py
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[2],--work
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[3],/workspaces/repository/.build/sc-global-scalar-20261013/protocol-final
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[4],--vmlinux
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[5],/var/tmp/sc-global-scalar-20261013-image/vmlinux
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[6],--plugin
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[7],/workspaces/repository/.build/sc-global-scalar-20261013/types.so
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[8],--native-list
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[9],/workspaces/repository/.build/sc-global-scalar-20261013/native-set.def
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[10],--kernel-types
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[11],/workspaces/repository/.build/sc-global-scalar-20261013/protocol/vmlinux.h
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[12],--libbpf-build
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[13],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[14],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[15],global_scalar_zero
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[16],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[17],global_scalar_last
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[18],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[19],global_scalar_outside
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[20],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[21],global_scalar_negative
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[22],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[23],global_scalar_unknown
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[24],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[25],global_scalar_guarded
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[26],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[27],global_scalar_upper_bits
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[28],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[29],global_scalar_pointer_bits
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[30],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[31],global_scalar_guard_off_by_one
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[32],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[33],global_scalar_guard_exact
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[34],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[35],global_scalar_pointer_tag
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[36],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[37],global_scalar_negative_tag
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[38],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[39],global_scalar_overflow_tag
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[40],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[41],global_scalar_duplicate_tag
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[42],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[43],global_scalar_callback
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[44],--case
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,command[45],global_scalar_exception_callback
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,cwd,/workspaces/repository
+sc-global-scalar-20261013/controls-final-build.command.json.gz,0,json,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,13,repeated_observation,occurrences,5
+sc-global-scalar-20261013/contracts.serial.log.gz,13,repeated_observation,last_source_line,34
+sc-global-scalar-20261013/contracts.serial.log.gz,14,repeated_observation,occurrences,5
+sc-global-scalar-20261013/contracts.serial.log.gz,14,repeated_observation,last_source_line,35
+sc-global-scalar-20261013/contracts.serial.log.gz,30,repeated_observation,occurrences,3
+sc-global-scalar-20261013/contracts.serial.log.gz,30,repeated_observation,last_source_line,46
+sc-global-scalar-20261013/contracts.serial.log.gz,31,repeated_observation,occurrences,3
+sc-global-scalar-20261013/contracts.serial.log.gz,31,repeated_observation,last_source_line,47
+sc-global-scalar-20261013/contracts.serial.log.gz,11,observation,text,/global_scalar_zero.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,11,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,11,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,11,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,12,observation,text,/global_scalar_last.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,12,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,12,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,12,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,13,observation,text,libbpf: prog 'native_control': BPF program load failed: -EACCES
+sc-global-scalar-20261013/contracts.serial.log.gz,14,observation,text,libbpf: prog 'native_control': failed to load: -EACCES
+sc-global-scalar-20261013/contracts.serial.log.gz,15,observation,text,libbpf: failed to load object '/global_scalar_outside.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,16,observation,text,/global_scalar_outside.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,16,field,rc,-13
+sc-global-scalar-20261013/contracts.serial.log.gz,16,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,16,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,19,observation,text,libbpf: failed to load object '/global_scalar_negative.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,20,observation,text,/global_scalar_negative.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,20,field,rc,-13
+sc-global-scalar-20261013/contracts.serial.log.gz,20,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,20,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,23,observation,text,libbpf: failed to load object '/global_scalar_unknown.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,24,observation,text,/global_scalar_unknown.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,24,field,rc,-13
+sc-global-scalar-20261013/contracts.serial.log.gz,24,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,24,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,25,observation,text,/global_scalar_guarded.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,25,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,25,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,25,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,28,observation,text,libbpf: failed to load object '/global_scalar_upper_bits.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,29,observation,text,/global_scalar_upper_bits.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,29,field,rc,-13
+sc-global-scalar-20261013/contracts.serial.log.gz,29,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,29,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,30,observation,text,libbpf: prog 'native_control': BPF program load failed: -EINVAL
+sc-global-scalar-20261013/contracts.serial.log.gz,31,observation,text,libbpf: prog 'native_control': failed to load: -EINVAL
+sc-global-scalar-20261013/contracts.serial.log.gz,32,observation,text,libbpf: failed to load object '/global_scalar_pointer_bits.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,33,observation,text,/global_scalar_pointer_bits.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,33,field,rc,-22
+sc-global-scalar-20261013/contracts.serial.log.gz,33,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,33,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,36,observation,text,libbpf: failed to load object '/global_scalar_guard_off_by_one.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,37,observation,text,/global_scalar_guard_off_by_one.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,37,field,rc,-13
+sc-global-scalar-20261013/contracts.serial.log.gz,37,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,37,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,38,observation,text,/global_scalar_guard_exact.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,38,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,38,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,38,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,41,observation,text,libbpf: failed to load object '/global_scalar_pointer_tag.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,42,observation,text,/global_scalar_pointer_tag.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,42,field,rc,-22
+sc-global-scalar-20261013/contracts.serial.log.gz,42,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,42,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,43,observation,text,/global_scalar_negative_tag.o FAIL rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,43,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,43,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,43,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,44,observation,text,/global_scalar_overflow_tag.o FAIL rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,44,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,44,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,44,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,45,observation,text,/global_scalar_duplicate_tag.o FAIL rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,45,field,rc,0
+sc-global-scalar-20261013/contracts.serial.log.gz,45,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,45,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,48,observation,text,libbpf: failed to load object '/global_scalar_callback.o'
+sc-global-scalar-20261013/contracts.serial.log.gz,49,observation,text,/global_scalar_callback.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts.serial.log.gz,49,field,rc,-22
+sc-global-scalar-20261013/contracts.serial.log.gz,49,field,stage,load
+sc-global-scalar-20261013/contracts.serial.log.gz,49,field,executed,false
+sc-global-scalar-20261013/contracts.serial.log.gz,50,observation,text,NATIVE_CONTROL_FAILURES=3
+sc-global-scalar-20261013/contracts.serial.log.gz,50,field,NATIVE_CONTROL_FAILURES,3
+sc-global-scalar-20261013/verifier-final-build.command.json.gz,0,json,command.length,118
+sc-global-scalar-20261013/verifier-final-build.command.json.gz,0,json,cwd,/workspaces/repository/.build/v-container-kernel-check-20261012
+sc-global-scalar-20261013/verifier-final-build.command.json.gz,0,json,rc,0
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,commit,607840eabbbb3b2a5b1e9b29bdb4c3eed25a9b73
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,branch,ebpfos/v7.1.8
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,paths.length,3
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,paths[0],include/linux/bpf_verifier.h
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,paths[1],kernel/bpf/btf.c
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,paths[2],kernel/bpf/verifier.c
+sc-global-scalar-20261013/kernel-publication.json.gz,0,json,push_rc,0
+sc-global-scalar-20261013/drivers.json.gz,0,json,.length,2
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].function,apic_send_IPI_allbutself
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].variant,after
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].driver_rc,0
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].driver_summary,
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].codegen_rc,0
+sc-global-scalar-20261013/drivers.json.gz,0,json,[0].codegen_summary,
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].function,native_send_call_func_ipi
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].variant,after
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].driver_rc,0
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].driver_summary,
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].codegen_rc,0
+sc-global-scalar-20261013/drivers.json.gz,0,json,[1].codegen_summary,
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,command.length,4
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,command[0],python3
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,command[1],/workspaces/repository/tools/componentizer/native_set/test_native_set.py
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,command[2],--plugin
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,command[3],/workspaces/repository/.build/sc-global-scalar-20261013/types.so
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,cwd,/workspaces/repository
+sc-global-scalar-20261013/native-final-host-tests.command.json.gz,0,json,rc,0
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,.length,2
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[0].object,btf
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[0].command.length,118
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/v-container-kernel-check-20261012
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[0].rc,0
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[1].object,verifier
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[1].command.length,118
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/v-container-kernel-check-20261012
+sc-global-scalar-20261013/kernel-object-commands.json.gz,0,json,[1].rc,0
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/original-final/originals-final.initramfs.gz
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,objects.apic_send_IPI_allbutself_before,2252b97291116e140e039f7eb1f76de2cfabec430b32db722d5fb3baea4c05cc
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,objects.apic_send_IPI_allbutself_after,435e7c635415db67a02a3e8dabc1c616092bd41af401ad384ecfa0266687d39f
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,objects.native_send_call_func_ipi_after,e94c3d5f35ea0af5cdab76d60cd2262371c88b9ead92c5e34e9fdb3ca4db912a
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,elapsed_seconds,8.073920065537095
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/originals-final.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/protocol/contracts.initramfs.gz
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,image_sha256,ebdb6a21ce2ad87f2335a86bbf85111c0346d350222c87d21ed98502696569cd
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_zero,4911bf06fea9d803480c2d1883ee85928fecfc776e3ed49a8ddb81984e6c167b
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_last,67850314fc014a1614145f41a6230fe9ae74460412d0edc21a8263c9cd100cf5
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_outside,7ca6dce226a79ec89ca8fd3479bec7d0d5ebc43f24c2db1864228dda40bb9ded
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_negative,d3150251574c192abca2bcae107b9410a0dac72e1e8f67b7d43239bf5a99313e
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_unknown,26bf8935828f63be7b707bbc1dd234899b12d3148638896d12f815d3ca987928
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_guarded,01e04e28c56b646a39d11e06a82b345b5d7740e7cda7291c742098e99138ed53
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_upper_bits,6c5544d1a577c58ddcf451f5ea0d11e13e68a3da04306c362639a3f38a2630c9
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_pointer_bits,84f632452589076c84c3a0d2af9d789516240b2d27153ac49e7ee1d48cdf2948
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_guard_off_by_one,07a57bd7095168edfcd7280fcaf18bcfbc8d047eb00432deb25bcad09a0257de
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_guard_exact,3cac4cee12e5b08d22d56c30207cd2e979cefe335403572270ef305badc3b9b8
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_pointer_tag,3af45973911d717161b54297ee7c3a4a7f6685cae5d2ada5663280c608b9a693
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_negative_tag,28324d52fc2e341ef5689c25896734f433168a0ee8969c027f330bb82c8d9888
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_overflow_tag,0f4432473b87e00dfd9ee3ab03ceccf954964a8fafaa3272ee4f0eadf508e9d5
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_duplicate_tag,c352936ec97a2ad4ad4743eef95f13d24c7ae33865ccfc7ffd7e341046dccff9
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,objects.global_scalar_callback,50e5a18b3798c121c5d241d2431438dfb6024e274a04016284d955428b66c81e
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,elapsed_seconds,8.073462443426251
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/contracts.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command.length,22
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[0],clang++-18
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[1],-O2
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[2],-I/usr/lib/llvm-18/include
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[3],-std=c++17
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[4],-fno-exceptions
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[5],-funwind-tables
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[6],-D_GNU_SOURCE
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[7],-D__STDC_CONSTANT_MACROS
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[8],-D__STDC_FORMAT_MACROS
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[9],-D__STDC_LIMIT_MACROS
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[10],-L/usr/lib/llvm-18/lib
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[11],-lLLVM-18
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[12],-std=c++17
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[13],-I/workspaces/repository/kernel/tools/lib
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[14],-I/workspaces/repository/kernel/tools/include
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[15],/workspaces/repository/.build/sc-global-scalar-20261013/compiler/tools/componentizer/whole_kernel/batch_driver.cpp
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[16],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[17],-lelf
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[18],-lz
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[19],-lzstd
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[20],-o
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,command[21],/workspaces/repository/.build/sc-global-scalar-20261013/driver
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,cwd,/workspaces/repository
+sc-global-scalar-20261013/driver-final-build.command.json.gz,0,json,rc,0
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,.length,2
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[0].function,apic_send_IPI_allbutself
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[0].source_text_equal,true
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[0].text_size,128
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[1].function,native_send_call_func_ipi
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[1].source_text_equal,true
+sc-global-scalar-20261013/source-text-comparison.json.gz,0,json,[1].text_size,552
+sc-global-scalar-20261013/clang-18-version.log.gz,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+sc-global-scalar-20261013/clang-18-version.log.gz,2,observation,text,Target: x86_64-pc-linux-gnu
+sc-global-scalar-20261013/clang-18-version.log.gz,3,observation,text,Thread model: posix
+sc-global-scalar-20261013/clang-18-version.log.gz,4,observation,text,InstalledDir: /usr/bin
+sc-global-scalar-20261013/originals-final.serial.log.gz,13,repeated_observation,occurrences,2
+sc-global-scalar-20261013/originals-final.serial.log.gz,13,repeated_observation,last_source_line,22
+sc-global-scalar-20261013/originals-final.serial.log.gz,14,repeated_observation,occurrences,2
+sc-global-scalar-20261013/originals-final.serial.log.gz,14,repeated_observation,last_source_line,23
+sc-global-scalar-20261013/originals-final.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-global-scalar-20261013/originals-final.serial.log.gz,14,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-global-scalar-20261013/originals-final.serial.log.gz,15,observation,text,libbpf: failed to load object '/apic_send_IPI_allbutself_before.o'
+sc-global-scalar-20261013/originals-final.serial.log.gz,16,observation,text,/apic_send_IPI_allbutself_before.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/originals-final.serial.log.gz,16,field,rc,-13
+sc-global-scalar-20261013/originals-final.serial.log.gz,16,field,stage,load
+sc-global-scalar-20261013/originals-final.serial.log.gz,16,field,executed,false
+sc-global-scalar-20261013/originals-final.serial.log.gz,19,observation,text,/apic_send_IPI_allbutself_after.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/originals-final.serial.log.gz,19,field,rc,0
+sc-global-scalar-20261013/originals-final.serial.log.gz,19,field,stage,load
+sc-global-scalar-20261013/originals-final.serial.log.gz,19,field,executed,false
+sc-global-scalar-20261013/originals-final.serial.log.gz,24,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_after.o'
+sc-global-scalar-20261013/originals-final.serial.log.gz,25,observation,text,/native_send_call_func_ipi_after.o FAIL rc=-13 stage=load executed=false
+sc-global-scalar-20261013/originals-final.serial.log.gz,25,field,rc,-13
+sc-global-scalar-20261013/originals-final.serial.log.gz,25,field,stage,load
+sc-global-scalar-20261013/originals-final.serial.log.gz,25,field,executed,false
+sc-global-scalar-20261013/originals-final.serial.log.gz,26,observation,text,NATIVE_CONTROL_FAILURES=1
+sc-global-scalar-20261013/originals-final.serial.log.gz,26,field,NATIVE_CONTROL_FAILURES,1
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/protocol-final/contracts-final.initramfs.gz
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_zero,ae8b9138590729711ef5da6c2f538d447b4d68e9f3e0ad091e2d647c6a89d80d
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_last,8179054011ca64710254d66ccd298edba9628d09c9624a98400095c122221ffb
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_outside,6353bfcad336f83d859fb409be4fd5102e0b885915400005bb0a617908cbc35c
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_negative,b2673694c774d9f10936beae931d833ec13afff4052e2f66e7c5f49afcbc83d6
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_unknown,45e220df7fba2f65d39515e286aad5f895f322ef787c35a933ba93bf8ca0cdb5
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_guarded,e999ab7b420203ba1da86e43319edc56deab2191b8b1a2f0940b58db4a64b6cf
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_upper_bits,bc10ffa4f113f29f27d589bf893401c119c2258db5b12754ff0199a8366a36f9
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_pointer_bits,831ddb2698e9e826c0b4410fc2d38056140f7f93b16794cf8662ca194f55846f
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_guard_off_by_one,1476fa4900b7bfacf591b5d3a564bde64268eb4c1dd21dc3431de64ea4fa98da
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_guard_exact,c5a3a431cf1a8a42732d58d30e5d2dc15ad8fbe9237c1e4813c8b090fbb5a3cd
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_pointer_tag,984cbc8fbafdce553ccd4dbfda784c01b370e5b7ea9977126a458ad6752e0cd2
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_negative_tag,9090c11f38dcc5b0a20b166aeb864d687cd0eda3b1bbc197359c45080a3c1fa5
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_overflow_tag,0200fd61490245344f59a8633afe8b7cca996c76cfe5bfedf249ab5a88712d80
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_duplicate_tag,292d83dac1f55a499a2d66b19e01983256df01650fce970d273d91cacde8f8b0
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_callback,28050a8d6897aaf7653b084473d941435fbcaca73fc13e12d6f02f1cd84ab81e
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,objects.global_scalar_exception_callback,5ad4dc5fdb175820d4544a8e8a90d1d5d29f5574155708662ceba13c90a3c84e
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,elapsed_seconds,8.073095197789371
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/contracts-final.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/llvm-config-18-version.log.gz,1,observation,text,18.1.3
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,.length,27
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[0],clang++-18
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[1],-O2
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[2],-std=c++17
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[3],-fPIC
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[4],-shared
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[5],/workspaces/repository/.build/sc-global-scalar-20261013/compiler/tools/componentizer/btf_type_pass.cpp
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[6],-I/workspaces/repository/kernel/tools/lib
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[7],-I/workspaces/repository/kernel/tools/include
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[8],-L/workspaces/repository/.build/libbpf-syscall-probe/build
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[9],"-Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build"
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[10],-lbpf
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[11],-lelf
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[12],-lz
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[13],-lzstd
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[14],-I/usr/lib/llvm-18/include
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[15],-std=c++17
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[16],-fno-exceptions
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[17],-funwind-tables
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[18],-D_GNU_SOURCE
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[19],-D__STDC_CONSTANT_MACROS
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[20],-D__STDC_FORMAT_MACROS
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[21],-D__STDC_LIMIT_MACROS
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[22],-L/usr/lib/llvm-18/lib
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[23],-lLLVM-18
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[24],-std=c++17
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[25],-o
+sc-global-scalar-20261013/compiler-build-command.json.gz,0,json,[26],/workspaces/repository/.build/sc-global-scalar-20261013/types.so
+sc-global-scalar-20261013/contracts-final.serial.log.gz,13,repeated_observation,occurrences,5
+sc-global-scalar-20261013/contracts-final.serial.log.gz,13,repeated_observation,last_source_line,34
+sc-global-scalar-20261013/contracts-final.serial.log.gz,14,repeated_observation,occurrences,5
+sc-global-scalar-20261013/contracts-final.serial.log.gz,14,repeated_observation,last_source_line,35
+sc-global-scalar-20261013/contracts-final.serial.log.gz,30,repeated_observation,occurrences,6
+sc-global-scalar-20261013/contracts-final.serial.log.gz,30,repeated_observation,last_source_line,55
+sc-global-scalar-20261013/contracts-final.serial.log.gz,31,repeated_observation,occurrences,6
+sc-global-scalar-20261013/contracts-final.serial.log.gz,31,repeated_observation,last_source_line,56
+sc-global-scalar-20261013/contracts-final.serial.log.gz,11,observation,text,/global_scalar_zero.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,11,field,rc,0
+sc-global-scalar-20261013/contracts-final.serial.log.gz,11,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,11,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,12,observation,text,/global_scalar_last.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,12,field,rc,0
+sc-global-scalar-20261013/contracts-final.serial.log.gz,12,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,12,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,13,observation,text,libbpf: prog 'native_control': BPF program load failed: -EACCES
+sc-global-scalar-20261013/contracts-final.serial.log.gz,14,observation,text,libbpf: prog 'native_control': failed to load: -EACCES
+sc-global-scalar-20261013/contracts-final.serial.log.gz,15,observation,text,libbpf: failed to load object '/global_scalar_outside.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,16,observation,text,/global_scalar_outside.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,16,field,rc,-13
+sc-global-scalar-20261013/contracts-final.serial.log.gz,16,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,16,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,19,observation,text,libbpf: failed to load object '/global_scalar_negative.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,20,observation,text,/global_scalar_negative.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,20,field,rc,-13
+sc-global-scalar-20261013/contracts-final.serial.log.gz,20,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,20,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,23,observation,text,libbpf: failed to load object '/global_scalar_unknown.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,24,observation,text,/global_scalar_unknown.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,24,field,rc,-13
+sc-global-scalar-20261013/contracts-final.serial.log.gz,24,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,24,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,25,observation,text,/global_scalar_guarded.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,25,field,rc,0
+sc-global-scalar-20261013/contracts-final.serial.log.gz,25,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,25,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,28,observation,text,libbpf: failed to load object '/global_scalar_upper_bits.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,29,observation,text,/global_scalar_upper_bits.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,29,field,rc,-13
+sc-global-scalar-20261013/contracts-final.serial.log.gz,29,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,29,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,30,observation,text,libbpf: prog 'native_control': BPF program load failed: -EINVAL
+sc-global-scalar-20261013/contracts-final.serial.log.gz,31,observation,text,libbpf: prog 'native_control': failed to load: -EINVAL
+sc-global-scalar-20261013/contracts-final.serial.log.gz,32,observation,text,libbpf: failed to load object '/global_scalar_pointer_bits.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,33,observation,text,/global_scalar_pointer_bits.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,33,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,33,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,33,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,36,observation,text,libbpf: failed to load object '/global_scalar_guard_off_by_one.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,37,observation,text,/global_scalar_guard_off_by_one.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,37,field,rc,-13
+sc-global-scalar-20261013/contracts-final.serial.log.gz,37,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,37,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,38,observation,text,/global_scalar_guard_exact.o PASS rc=0 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,38,field,rc,0
+sc-global-scalar-20261013/contracts-final.serial.log.gz,38,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,38,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,41,observation,text,libbpf: failed to load object '/global_scalar_pointer_tag.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,42,observation,text,/global_scalar_pointer_tag.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,42,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,42,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,42,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,45,observation,text,libbpf: failed to load object '/global_scalar_negative_tag.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,46,observation,text,/global_scalar_negative_tag.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,46,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,46,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,46,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,49,observation,text,libbpf: failed to load object '/global_scalar_overflow_tag.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,50,observation,text,/global_scalar_overflow_tag.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,50,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,50,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,50,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,53,observation,text,libbpf: failed to load object '/global_scalar_duplicate_tag.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,54,observation,text,/global_scalar_duplicate_tag.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,54,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,54,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,54,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,57,observation,text,libbpf: failed to load object '/global_scalar_callback.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,58,observation,text,/global_scalar_callback.o PASS rc=-22 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,58,field,rc,-22
+sc-global-scalar-20261013/contracts-final.serial.log.gz,58,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,58,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,59,observation,text,libbpf: prog 'native_control': BPF program load failed: -ENOTSUPP
+sc-global-scalar-20261013/contracts-final.serial.log.gz,60,observation,text,libbpf: prog 'native_control': failed to load: -ENOTSUPP
+sc-global-scalar-20261013/contracts-final.serial.log.gz,61,observation,text,libbpf: failed to load object '/global_scalar_exception_callback.o'
+sc-global-scalar-20261013/contracts-final.serial.log.gz,62,observation,text,/global_scalar_exception_callback.o FAIL rc=-524 stage=load executed=false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,62,field,rc,-524
+sc-global-scalar-20261013/contracts-final.serial.log.gz,62,field,stage,load
+sc-global-scalar-20261013/contracts-final.serial.log.gz,62,field,executed,false
+sc-global-scalar-20261013/contracts-final.serial.log.gz,63,observation,text,NATIVE_CONTROL_FAILURES=1
+sc-global-scalar-20261013/contracts-final.serial.log.gz,63,field,NATIVE_CONTROL_FAILURES,1
+sc-global-scalar-20261013/contracts-final.serial.log.gz,139,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3669292 (timeout)
+sc-global-scalar-20261013/sibling-final.serial.log.gz,12,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-global-scalar-20261013/sibling-final.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-global-scalar-20261013/sibling-final.serial.log.gz,14,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_after.o'
+sc-global-scalar-20261013/sibling-final.serial.log.gz,15,observation,text,/native_send_call_func_ipi_after.o PASS rc=-13 stage=load executed=false
+sc-global-scalar-20261013/sibling-final.serial.log.gz,15,field,rc,-13
+sc-global-scalar-20261013/sibling-final.serial.log.gz,15,field,stage,load
+sc-global-scalar-20261013/sibling-final.serial.log.gz,15,field,executed,false
+sc-global-scalar-20261013/sibling-final.serial.log.gz,16,observation,text,NATIVE_CONTROL_FAILURES=0
+sc-global-scalar-20261013/sibling-final.serial.log.gz,16,field,NATIVE_CONTROL_FAILURES,0
+sc-global-scalar-20261013/sibling-final.serial.log.gz,65,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3669780 (timeout)
+sc-global-scalar-20261013/linux-zoffset-symbols.log.gz,53,observation,text,00000000002bf6f0 t error
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,.length,22
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command.length,14
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[3],-g
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[4],-I/workspaces/repository/kernel/tools/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[5],-I/workspaces/repository/kernel/tools/include/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[6],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[7],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[10],-c
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[11],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[12],/var/tmp/sc-global-scalar-20261013-image/native-resolver/main.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].command[13],/var/tmp/sc-global-scalar-20261013-image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[0].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command.length,11
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[0],ld.lld
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[1],-r
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[2],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[3],/var/tmp/sc-global-scalar-20261013-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[4],/var/tmp/sc-global-scalar-20261013-image/native-resolver/main.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/percpu_layout.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[6],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/rbtree.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[7],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/zalloc.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[8],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/string.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[9],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/ctype.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].command[10],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/str_error_r.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[1].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command.length,8
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[1],/var/tmp/sc-global-scalar-20261013-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[2],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[3],/var/tmp/sc-global-scalar-20261013-image/native-resolver/resolve_btfids
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[4],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].command[7],-lz
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[2].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[3].label,native_set-object
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[3].command.length,119
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[3].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[3].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[4].command.length,119
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[4].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[4].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[5].label,thin-archive
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[5].command.length,1049
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[5].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[5].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].label,initcall-order
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].command.length,3
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].command[0],perl
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[6].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].label,lto-link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command.length,18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[2],-m
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[6],-z
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[8],-r
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[9],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[11],-T
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[7].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].label,objtool
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command.length,10
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[0],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/objtool/objtool
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[8],--link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[8].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].label,linux-final-link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command.length,5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command[0],/workspaces/repository/kernel/scripts/link-vmlinux.sh
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command[1],ld.lld-18 --threads=1
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].command[4],vmlinux.unstripped
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[9].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].label,linux-vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command.length,5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command[1],--set-section-flags
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command[2],.modinfo=noload
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command[3],vmlinux.unstripped
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].command[4],vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[10].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].label,linux-strip-modinfo
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command.length,5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command[1],--remove-section=.modinfo
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command[2],-w
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command[3],--strip-unneeded-symbol=__mod_device_table__*
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].command[4],vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[11].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].label,compression-input
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command.length,6
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[1],-R
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[2],.comment
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[3],-S
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[4],/var/tmp/sc-global-scalar-20261013-image/vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].command[5],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/compressed/vmlinux.bin
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[12].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].label,linux-xz
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].command.length,2
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].command[0],sh
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].command[1],/workspaces/repository/kernel/scripts/xz_wrap.sh
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[13].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].label,linux-mkpiggy
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].command.length,2
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].command[0],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/mkpiggy
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].command[1],arch/x86/boot/compressed/vmlinux.bin.xz
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[14].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].label,linux-piggy-object
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command.length,63
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[0],clang-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[1],-nostdinc
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[2],-I/workspaces/repository/kernel/arch/x86/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[3],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[4],-I/workspaces/repository/kernel/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[5],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[6],-I/workspaces/repository/kernel/arch/x86/include/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[7],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[8],-I/workspaces/repository/kernel/include/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[9],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include/generated/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[10],-include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[11],/workspaces/repository/kernel/include/linux/compiler-version.h
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[12],-include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[13],/workspaces/repository/kernel/include/linux/kconfig.h
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[14],-D__KERNEL__
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[15],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[16],-fintegrated-as
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[17],-Werror=unknown-warning-option
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[18],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[19],-Werror=option-ignored
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[20],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[21],-fmacro-prefix-map=/workspaces/repository/kernel/=
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[22],-m64
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[23],-O2
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[24],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[25],-fintegrated-as
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[26],-Werror=unknown-warning-option
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[27],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[28],-Werror=option-ignored
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[29],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[30],-std=gnu11
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[31],-fms-extensions
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[32],-Wno-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[33],-Wno-microsoft-anon-tag
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[34],-fno-strict-aliasing
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[35],-fPIE
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[36],-fno-jump-tables
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[37],-Wundef
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[38],-DDISABLE_BRANCH_PROFILING
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[39],-mcmodel=small
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[40],-mno-red-zone
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[41],-mno-mmx
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[42],-mno-sse
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[43],-ffreestanding
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[44],-fshort-wchar
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[45],-fno-stack-protector
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[46],-Wno-address-of-packed-member
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[47],-Wno-pointer-sign
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[48],-fno-asynchronous-unwind-tables
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[49],-D__DISABLE_EXPORTS
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[50],"-Wa,-mrelax-relocations=no"
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[51],-include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[52],/workspaces/repository/kernel/include/linux/hidden.h
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[53],-D__ASSEMBLY__
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[54],-I/workspaces/repository/kernel/arch/x86/boot/compressed
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[55],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[56],"-DKBUILD_MODFILE=""arch/x86/boot/compressed/piggy"""
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[57],"-DKBUILD_MODNAME=""piggy"""
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[58],-D__KBUILD_MODNAME=piggy
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[59],-c
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[60],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[61],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/compressed/piggy.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].command[62],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/compressed/piggy.S
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[15].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].label,linux-boot-link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command.length,26
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[0],ld.lld-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[1],-m
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[2],elf_x86_64
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[3],-pie
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[4],--no-dynamic-linker
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[5],--orphan-handling=warn
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[6],-z
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[7],noexecstack
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[8],-T
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/vmlinux.lds
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[10],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/kernel_info.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[11],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/head_64.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[12],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/misc.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[13],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/string.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[14],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/cmdline.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[15],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/error.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[16],arch/x86/boot/compressed/piggy.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[17],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/cpuflags.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[18],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/ident_map_64.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[19],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/idt_64.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[20],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/idt_handlers_64.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[21],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/pgtable_64.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[22],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/acpi.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[23],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/startup/lib.a
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[24],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].command[25],arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[16].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].label,linux-zoffset-symbols
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].command.length,2
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].command[0],llvm-nm-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].command[1],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[17].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].label,linux-header-object
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command.length,65
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[0],clang-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[1],-I/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[2],-nostdinc
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[3],-I/workspaces/repository/kernel/arch/x86/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[4],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[5],-I/workspaces/repository/kernel/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[6],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[7],-I/workspaces/repository/kernel/arch/x86/include/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[8],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[9],-I/workspaces/repository/kernel/include/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[10],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include/generated/uapi
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[11],-include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[12],/workspaces/repository/kernel/include/linux/compiler-version.h
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[13],-include
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[14],/workspaces/repository/kernel/include/linux/kconfig.h
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[15],-D__KERNEL__
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[16],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[17],-fintegrated-as
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[18],-Werror=unknown-warning-option
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[19],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[20],-Werror=option-ignored
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[21],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[22],-fmacro-prefix-map=/workspaces/repository/kernel/=
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[23],-std=gnu11
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[24],-fms-extensions
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[25],-Wno-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[26],-Wno-microsoft-anon-tag
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[27],-m16
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[28],-g
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[29],-Os
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[30],-DDISABLE_BRANCH_PROFILING
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[31],-D__DISABLE_EXPORTS
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[32],-Wall
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[33],-Wstrict-prototypes
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[34],-march=i386
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[35],-mregparm=3
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[36],-fno-strict-aliasing
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[37],-fomit-frame-pointer
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[38],-fno-pic
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[39],-mno-mmx
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[40],-mno-sse
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[41],-fcf-protection=none
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[42],-ffreestanding
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[43],-fno-stack-protector
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[44],-Wno-address-of-packed-member
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[45],-mstack-alignment=4
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[46],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[47],-fintegrated-as
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[48],-Werror=unknown-warning-option
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[49],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[50],-Werror=option-ignored
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[51],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[52],-D_SETUP
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[53],-D__ASSEMBLY__
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[54],-DSVGA_MODE=NORMAL_VGA
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[55],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[56],-I/workspaces/repository/kernel/arch/x86/boot
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[57],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[58],"-DKBUILD_MODFILE=""arch/x86/boot/header"""
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[59],"-DKBUILD_MODNAME=""header"""
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[60],-D__KBUILD_MODNAME=header
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[61],-c
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[62],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[63],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/header.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].command[64],/workspaces/repository/kernel/arch/x86/boot/header.S
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[18].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].label,linux-setup-link
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command.length,39
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[0],ld.lld-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[1],-m
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[2],elf_x86_64
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[3],-mllvm
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[4],-import-instr-limit=5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[5],-z
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[6],noexecstack
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[7],-m
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[8],elf_i386
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[9],-z
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[10],noexecstack
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[11],-T
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[12],/workspaces/repository/kernel/arch/x86/boot/setup.ld
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[13],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/a20.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[14],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bioscall.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[15],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cmdline.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[16],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/copy.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[17],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpu.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[18],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpuflags.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[19],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpucheck.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[20],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/early_serial_console.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[21],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/edd.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[22],arch/x86/boot/header.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[23],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/main.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[24],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/memory.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[25],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/pm.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[26],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/pmjump.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[27],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/printf.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[28],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/regs.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[29],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/string.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[30],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/tty.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[31],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[32],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-mode.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[33],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/version.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[34],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-vga.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[35],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-vesa.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[36],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-bios.o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[37],-o
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].command[38],arch/x86/boot/setup.elf
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[19].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].label,linux-boot-binary
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command.length,10
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[1],-O
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[2],binary
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[3],-R
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[4],.note
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[5],-R
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[6],.comment
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[7],-S
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[8],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].command[9],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/vmlinux.bin
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[20].rc,0
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].label,linux-setup-binary
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command.length,5
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command[1],-O
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command[2],binary
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command[3],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/setup.elf
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].command[4],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/setup.bin
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].cwd,/var/tmp/sc-global-scalar-20261013-image
+sc-global-scalar-20261013/native-link-commands.json.gz,0,json,[21].rc,0
+sc-global-scalar-20261013/native-final-host-tests.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,6,observation,text,native_inline_tail_kind_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,18,observation,text,native_void_inline_effect_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,19,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,20,observation,text,native_void_inline_checksum_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,21,observation,text,native_void_inline_incomplete_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,22,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,23,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,24,observation,text,native_void_inline_split_frame_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,25,observation,text,native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,26,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,27,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,28,observation,text,disabled_noop PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,29,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,29,field,positives,3
+sc-global-scalar-20261013/native-final-host-tests.log.gz,29,field,excluded,15
+sc-global-scalar-20261013/native-final-host-tests.log.gz,30,observation,text,static_call_schema PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,31,observation,text,renamed_mapping_existing_native_definition PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,32,observation,text,no_debug_input_extern_btf PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,33,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,34,observation,text,width_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,35,observation,text,space_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,36,observation,text,aggregate_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,37,observation,text,variadic_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,38,observation,text,callsite_abi_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,39,observation,text,native_initializer_pointer_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,40,observation,text,native_initializer_aggregate_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,41,observation,text,native_initializer_integer_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,42,observation,text,native_initializer_llvm.used_retention PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,43,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,44,observation,text,fastcc_width_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,45,observation,text,target_convention_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,46,observation,text,fastcc_byval_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,47,observation,text,fastcc_inreg_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,48,observation,text,fastcc_address_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,49,observation,text,fastcc_musttail_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,50,observation,text,fastcc_call_convention_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,51,observation,text,missing_tag_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,52,observation,text,missing_user_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,53,observation,text,sentinel_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,54,observation,text,missing_function_refusal PASS
+sc-global-scalar-20261013/native-final-host-tests.log.gz,55,observation,text,grammar_refusal PASS
+sc-global-scalar-20261013/exception-final.serial.log.gz,11,observation,text,libbpf: prog 'native_control': BPF program load failed: -EOPNOTSUPP
+sc-global-scalar-20261013/exception-final.serial.log.gz,12,observation,text,libbpf: prog 'native_control': failed to load: -EOPNOTSUPP
+sc-global-scalar-20261013/exception-final.serial.log.gz,13,observation,text,libbpf: failed to load object '/global_scalar_exception_callback.o'
+sc-global-scalar-20261013/exception-final.serial.log.gz,14,observation,text,/global_scalar_exception_callback.o PASS rc=-95 stage=load executed=false
+sc-global-scalar-20261013/exception-final.serial.log.gz,14,field,rc,-95
+sc-global-scalar-20261013/exception-final.serial.log.gz,14,field,stage,load
+sc-global-scalar-20261013/exception-final.serial.log.gz,14,field,executed,false
+sc-global-scalar-20261013/exception-final.serial.log.gz,15,observation,text,NATIVE_CONTROL_FAILURES=0
+sc-global-scalar-20261013/exception-final.serial.log.gz,15,field,NATIVE_CONTROL_FAILURES,0
+sc-global-scalar-20261013/native-host-tests.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,6,observation,text,native_inline_tail_kind_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,18,observation,text,native_void_inline_effect_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,19,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,20,observation,text,native_void_inline_checksum_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,21,observation,text,native_void_inline_incomplete_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,22,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,23,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,24,observation,text,native_void_inline_split_frame_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,25,observation,text,native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,26,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,27,observation,text,disabled_noop PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,28,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,28,field,positives,3
+sc-global-scalar-20261013/native-host-tests.log.gz,28,field,excluded,15
+sc-global-scalar-20261013/native-host-tests.log.gz,29,observation,text,static_call_schema PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,30,observation,text,renamed_mapping_existing_native_definition PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,31,observation,text,no_debug_input_extern_btf PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,32,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,33,observation,text,width_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,34,observation,text,space_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,35,observation,text,aggregate_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,36,observation,text,variadic_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,37,observation,text,callsite_abi_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,38,observation,text,native_initializer_pointer_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,39,observation,text,native_initializer_aggregate_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,40,observation,text,native_initializer_integer_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,41,observation,text,native_initializer_llvm.used_retention PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,42,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,43,observation,text,fastcc_width_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,44,observation,text,target_convention_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,45,observation,text,fastcc_byval_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,46,observation,text,fastcc_inreg_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,47,observation,text,fastcc_address_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,48,observation,text,fastcc_musttail_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,49,observation,text,fastcc_call_convention_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,50,observation,text,missing_tag_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,51,observation,text,missing_user_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,52,observation,text,sentinel_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,53,observation,text,missing_function_refusal PASS
+sc-global-scalar-20261013/native-host-tests.log.gz,54,observation,text,grammar_refusal PASS
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/exception-final/exception-final.initramfs.gz
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,objects.global_scalar_exception_callback,a6327838e89fc24239fb0329b3e891d7838d98444084c49017cce313846ca23f
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,elapsed_seconds,8.573177697136998
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/exception-final.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/originals-new.serial.log.gz,13,repeated_observation,occurrences,2
+sc-global-scalar-20261013/originals-new.serial.log.gz,13,repeated_observation,last_source_line,19
+sc-global-scalar-20261013/originals-new.serial.log.gz,14,repeated_observation,occurrences,2
+sc-global-scalar-20261013/originals-new.serial.log.gz,14,repeated_observation,last_source_line,20
+sc-global-scalar-20261013/originals-new.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-global-scalar-20261013/originals-new.serial.log.gz,14,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-global-scalar-20261013/originals-new.serial.log.gz,15,observation,text,libbpf: failed to load object '/apic_send_IPI_allbutself_after.o'
+sc-global-scalar-20261013/originals-new.serial.log.gz,16,observation,text,/apic_send_IPI_allbutself_after.o FAIL rc=-13 stage=load executed=false
+sc-global-scalar-20261013/originals-new.serial.log.gz,16,field,rc,-13
+sc-global-scalar-20261013/originals-new.serial.log.gz,16,field,stage,load
+sc-global-scalar-20261013/originals-new.serial.log.gz,16,field,executed,false
+sc-global-scalar-20261013/originals-new.serial.log.gz,21,observation,text,libbpf: failed to load object '/native_send_call_func_ipi_after.o'
+sc-global-scalar-20261013/originals-new.serial.log.gz,22,observation,text,/native_send_call_func_ipi_after.o FAIL rc=-13 stage=load executed=false
+sc-global-scalar-20261013/originals-new.serial.log.gz,22,field,rc,-13
+sc-global-scalar-20261013/originals-new.serial.log.gz,22,field,stage,load
+sc-global-scalar-20261013/originals-new.serial.log.gz,22,field,executed,false
+sc-global-scalar-20261013/originals-new.serial.log.gz,23,observation,text,NATIVE_CONTROL_FAILURES=2
+sc-global-scalar-20261013/originals-new.serial.log.gz,23,field,NATIVE_CONTROL_FAILURES,2
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/sibling-final/sibling-final.initramfs.gz
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,image_sha256,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,objects.native_send_call_func_ipi_after,e94c3d5f35ea0af5cdab76d60cd2262371c88b9ead92c5e34e9fdb3ca4db912a
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,elapsed_seconds,8.57393067330122
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/sibling-final.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/layout.log.gz,1954,repeated_observation,occurrences,2
+sc-global-scalar-20261013/layout.log.gz,1954,repeated_observation,last_source_line,7072
+sc-global-scalar-20261013/layout.log.gz,815,observation,text,3:7-7 |   u32 invalid
+sc-global-scalar-20261013/layout.log.gz,1954,observation,text,16 |   unsigned long timeout
+sc-global-scalar-20261013/layout.log.gz,2390,observation,text,400 |     unsigned long timeout
+sc-global-scalar-20261013/layout.log.gz,4984,observation,text,3928 |   atomic_t kswapd_failures
+sc-global-scalar-20261013/layout.log.gz,7930,observation,text,84 |   unsigned int nr_balance_failed
+sc-global-scalar-20261013/layout.log.gz,8848,observation,text,129 |   bool track_failcnt
+sc-global-scalar-20261013/layout.log.gz,11904,observation,text,72 |   void (*)(struct sk_buff *) link_failure
+sc-global-scalar-20261013/layout.log.gz,12101,observation,text,8 |   __u32 integrity_failed
+sc-global-scalar-20261013/layout.log.gz,12169,observation,text,200 |     __u32 integrity_failed
+sc-global-scalar-20261013/layout.log.gz,12256,observation,text,22 |   u8 sysctl_bypass_prot_mem
+sc-global-scalar-20261013/layout.log.gz,12817,observation,text,702 |     u8 sysctl_bypass_prot_mem
+sc-global-scalar-20261013/layout.log.gz,14611,observation,text,24 |   __u32 link_failure_count
+sc-global-scalar-20261013/layout.log.gz,15341,observation,text,0 | struct tcf_result::(anonymous at /workspaces/repository/kernel/include/net/sch_generic.h:347:3)
+sc-global-scalar-20261013/layout.log.gz,15347,observation,text,0 | union tcf_result::(anonymous at /workspaces/repository/kernel/include/net/sch_generic.h:346:2)
+sc-global-scalar-20261013/layout.log.gz,15348,observation,text,0 |   struct tcf_result::(anonymous at /workspaces/repository/kernel/include/net/sch_generic.h:347:3)
+sc-global-scalar-20261013/callers.json.gz,0,json,.length,4
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].function,apic_send_IPI_allbutself
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].variant,before
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].native_rc,0
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].status,compiled
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].diagnostic,
+sc-global-scalar-20261013/callers.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-global-scalar-20261013/apic_send_IPI_allbutself/before/program.o
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].function,apic_send_IPI_allbutself
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].variant,after
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].native_rc,0
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].status,compiled
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].diagnostic,
+sc-global-scalar-20261013/callers.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-global-scalar-20261013/apic_send_IPI_allbutself/after/program.o
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].function,native_send_call_func_ipi
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].variant,before
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].native_rc,0
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].status,compiled
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].diagnostic,
+sc-global-scalar-20261013/callers.json.gz,0,json,[2].object,/workspaces/repository/.build/sc-global-scalar-20261013/native_send_call_func_ipi/before/program.o
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].function,native_send_call_func_ipi
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].variant,after
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].native_rc,0
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].status,compiled
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].diagnostic,
+sc-global-scalar-20261013/callers.json.gz,0,json,[3].object,/workspaces/repository/.build/sc-global-scalar-20261013/native_send_call_func_ipi/after/program.o
+sc-global-scalar-20261013/llc-18-version.log.gz,1,observation,text,Ubuntu LLVM version 18.1.3
+sc-global-scalar-20261013/llc-18-version.log.gz,2,observation,text,Optimized build.
+sc-global-scalar-20261013/llc-18-version.log.gz,3,observation,text,Default target: x86_64-pc-linux-gnu
+sc-global-scalar-20261013/llc-18-version.log.gz,4,observation,text,Host CPU: znver2
+sc-global-scalar-20261013/llc-18-version.log.gz,6,observation,text,Registered Targets:
+sc-global-scalar-20261013/llc-18-version.log.gz,7,observation,text,aarch64     - AArch64 (little endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,8,observation,text,aarch64_32  - AArch64 (little endian ILP32)
+sc-global-scalar-20261013/llc-18-version.log.gz,9,observation,text,aarch64_be  - AArch64 (big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,10,observation,text,amdgcn      - AMD GCN GPUs
+sc-global-scalar-20261013/llc-18-version.log.gz,11,observation,text,arm         - ARM
+sc-global-scalar-20261013/llc-18-version.log.gz,12,observation,text,arm64       - ARM64 (little endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,13,observation,text,arm64_32    - ARM64 (little endian ILP32)
+sc-global-scalar-20261013/llc-18-version.log.gz,14,observation,text,armeb       - ARM (big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,15,observation,text,avr         - Atmel AVR Microcontroller
+sc-global-scalar-20261013/llc-18-version.log.gz,16,observation,text,bpf         - BPF (host endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,17,observation,text,bpfeb       - BPF (big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,18,observation,text,bpfel       - BPF (little endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,19,observation,text,hexagon     - Hexagon
+sc-global-scalar-20261013/llc-18-version.log.gz,20,observation,text,lanai       - Lanai
+sc-global-scalar-20261013/llc-18-version.log.gz,21,observation,text,loongarch32 - 32-bit LoongArch
+sc-global-scalar-20261013/llc-18-version.log.gz,22,observation,text,loongarch64 - 64-bit LoongArch
+sc-global-scalar-20261013/llc-18-version.log.gz,23,observation,text,m68k        - Motorola 68000 family
+sc-global-scalar-20261013/llc-18-version.log.gz,24,observation,text,mips        - MIPS (32-bit big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,25,observation,text,mips64      - MIPS (64-bit big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,26,observation,text,mips64el    - MIPS (64-bit little endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,27,observation,text,mipsel      - MIPS (32-bit little endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,28,observation,text,msp430      - MSP430 [experimental]
+sc-global-scalar-20261013/llc-18-version.log.gz,29,observation,text,nvptx       - NVIDIA PTX 32-bit
+sc-global-scalar-20261013/llc-18-version.log.gz,30,observation,text,nvptx64     - NVIDIA PTX 64-bit
+sc-global-scalar-20261013/llc-18-version.log.gz,31,observation,text,ppc32       - PowerPC 32
+sc-global-scalar-20261013/llc-18-version.log.gz,32,observation,text,ppc32le     - PowerPC 32 LE
+sc-global-scalar-20261013/llc-18-version.log.gz,33,observation,text,ppc64       - PowerPC 64
+sc-global-scalar-20261013/llc-18-version.log.gz,34,observation,text,ppc64le     - PowerPC 64 LE
+sc-global-scalar-20261013/llc-18-version.log.gz,35,observation,text,r600        - AMD GPUs HD2XXX-HD6XXX
+sc-global-scalar-20261013/llc-18-version.log.gz,36,observation,text,riscv32     - 32-bit RISC-V
+sc-global-scalar-20261013/llc-18-version.log.gz,37,observation,text,riscv64     - 64-bit RISC-V
+sc-global-scalar-20261013/llc-18-version.log.gz,38,observation,text,sparc       - Sparc
+sc-global-scalar-20261013/llc-18-version.log.gz,39,observation,text,sparcel     - Sparc LE
+sc-global-scalar-20261013/llc-18-version.log.gz,40,observation,text,sparcv9     - Sparc V9
+sc-global-scalar-20261013/llc-18-version.log.gz,41,observation,text,systemz     - SystemZ
+sc-global-scalar-20261013/llc-18-version.log.gz,42,observation,text,thumb       - Thumb
+sc-global-scalar-20261013/llc-18-version.log.gz,43,observation,text,thumbeb     - Thumb (big endian)
+sc-global-scalar-20261013/llc-18-version.log.gz,44,observation,text,ve          - VE
+sc-global-scalar-20261013/llc-18-version.log.gz,45,observation,text,wasm32      - WebAssembly 32-bit
+sc-global-scalar-20261013/llc-18-version.log.gz,46,observation,text,wasm64      - WebAssembly 64-bit
+sc-global-scalar-20261013/llc-18-version.log.gz,47,observation,text,x86         - 32-bit X86: Pentium-Pro and above
+sc-global-scalar-20261013/llc-18-version.log.gz,48,observation,text,x86-64      - 64-bit X86: EM64T and AMD64
+sc-global-scalar-20261013/llc-18-version.log.gz,49,observation,text,xcore       - XCore
+sc-global-scalar-20261013/llc-18-version.log.gz,50,observation,text,xtensa      - Xtensa 32
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv.length,16
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[2],-cpu
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[3],host
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[4],-smp
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[5],4
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[6],-m
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[7],1024
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[8],-kernel
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[9],/var/tmp/sc-global-scalar-20261013-image/arch/x86/boot/bzImage
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[10],-initrd
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-global-scalar-20261013/original-load/originals-new.initramfs.gz
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[12],-append
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[14],-nographic
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,argv[15],-no-reboot
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,image_sha256,ebdb6a21ce2ad87f2335a86bbf85111c0346d350222c87d21ed98502696569cd
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,loader_sha256,dc093d8bf0f4356393d7b6a1fda5d58bd6c16ae7333a09550aa1993012e2d175
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,objects.apic_send_IPI_allbutself_after,3b55693d1eb994e4792f81aeeba8f8b33de730776cddaa17b2795965d9f1add3
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,objects.native_send_call_func_ipi_after,e94c3d5f35ea0af5cdab76d60cd2262371c88b9ead92c5e34e9fdb3ca4db912a
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,elapsed_seconds,8.54074792843312
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,complete,true
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,guest_rc,0
+sc-global-scalar-20261013/originals-new.identity.json.gz,0,json,executed,false
+sc-global-scalar-20261013/fixed-image/linux-final-link.log.gz,6,observation,text,Failed to generate BTF for vmlinux
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,.length,10
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command.length,14
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[3],-g
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[4],-I/workspaces/repository/kernel/tools/include
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[5],-I/workspaces/repository/kernel/tools/include/uapi
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[6],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/include
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[7],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/include
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[10],-c
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[11],-o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[12],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/main.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].command[13],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[0].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command.length,11
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[0],ld.lld
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[1],-r
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[2],-o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[3],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[4],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/main.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/percpu_layout.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[6],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/rbtree.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[7],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/zalloc.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[8],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/string.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[9],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/ctype.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].command[10],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/str_error_r.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[1].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command.length,8
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[1],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[2],-o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[3],/var/tmp/sc-global-scalar-20261013-fixed-image/native-resolver/resolve_btfids
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[4],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].command[7],-lz
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[2].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[3].label,native_set-object
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[3].command.length,119
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[3].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[3].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[4].command.length,119
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[4].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[4].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[5].label,thin-archive
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[5].command.length,1049
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[5].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[5].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].label,initcall-order
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].command.length,3
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].command[0],perl
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[6].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].label,lto-link
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command.length,18
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[2],-m
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[6],-z
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[8],-r
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[9],-o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[11],-T
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[7].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].label,objtool
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command.length,10
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[0],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/objtool/objtool
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[8],--link
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[8].rc,0
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].label,linux-final-link
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command.length,5
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command[0],/workspaces/repository/kernel/scripts/link-vmlinux.sh
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command[1],ld.lld-18 --threads=1
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].command[4],vmlinux.unstripped
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].cwd,/var/tmp/sc-global-scalar-20261013-fixed-image
+sc-global-scalar-20261013/fixed-image/native-link-commands.json.gz,0,json,[9].rc,1
+sc-global-scalar-20261013/final-image/linux-zoffset-symbols.log.gz,53,observation,text,00000000002bf2e0 t error
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,.length,22
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command.length,14
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[3],-g
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[4],-I/workspaces/repository/kernel/tools/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[5],-I/workspaces/repository/kernel/tools/include/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[6],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[7],-I/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[10],-c
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[11],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[12],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/main.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].command[13],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[0].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command.length,11
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[0],ld.lld
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[1],-r
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[2],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[3],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[4],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/main.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/percpu_layout.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[6],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/rbtree.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[7],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/zalloc.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[8],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/string.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[9],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/ctype.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].command[10],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/str_error_r.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[1].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command.length,8
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[1],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/resolve_btfids-in.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[2],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[3],/var/tmp/sc-global-scalar-20261013-final-image/native-resolver/resolve_btfids
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[4],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[5],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].command[7],-lz
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[2].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[3].label,native_set-object
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[3].command.length,119
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[3].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[3].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[4].command.length,119
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[4].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[4].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[5].label,thin-archive
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[5].command.length,1049
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[5].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[5].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].label,initcall-order
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].command.length,3
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].command[0],perl
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[6].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].label,lto-link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command.length,18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[2],-m
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[6],-z
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[8],-r
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[9],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[11],-T
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[7].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].label,objtool
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command.length,10
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[0],/workspaces/repository/.build/v-container-kernel-check-20261012/tools/objtool/objtool
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[8],--link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[8].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].label,linux-final-link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command.length,5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command[0],/workspaces/repository/kernel/scripts/link-vmlinux.sh
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command[1],ld.lld-18 --threads=1
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].command[4],vmlinux.unstripped
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[9].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].label,linux-vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command.length,5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command[1],--set-section-flags
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command[2],.modinfo=noload
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command[3],vmlinux.unstripped
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].command[4],vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[10].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].label,linux-strip-modinfo
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command.length,5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command[1],--remove-section=.modinfo
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command[2],-w
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command[3],--strip-unneeded-symbol=__mod_device_table__*
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].command[4],vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[11].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].label,compression-input
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command.length,6
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[1],-R
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[2],.comment
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[3],-S
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[4],/var/tmp/sc-global-scalar-20261013-final-image/vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].command[5],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/compressed/vmlinux.bin
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[12].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].label,linux-xz
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].command.length,2
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].command[0],sh
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].command[1],/workspaces/repository/kernel/scripts/xz_wrap.sh
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[13].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].label,linux-mkpiggy
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].command.length,2
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].command[0],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/mkpiggy
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].command[1],arch/x86/boot/compressed/vmlinux.bin.xz
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[14].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].label,linux-piggy-object
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command.length,63
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[0],clang-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[1],-nostdinc
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[2],-I/workspaces/repository/kernel/arch/x86/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[3],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[4],-I/workspaces/repository/kernel/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[5],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[6],-I/workspaces/repository/kernel/arch/x86/include/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[7],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[8],-I/workspaces/repository/kernel/include/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[9],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include/generated/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[10],-include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[11],/workspaces/repository/kernel/include/linux/compiler-version.h
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[12],-include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[13],/workspaces/repository/kernel/include/linux/kconfig.h
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[14],-D__KERNEL__
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[15],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[16],-fintegrated-as
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[17],-Werror=unknown-warning-option
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[18],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[19],-Werror=option-ignored
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[20],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[21],-fmacro-prefix-map=/workspaces/repository/kernel/=
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[22],-m64
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[23],-O2
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[24],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[25],-fintegrated-as
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[26],-Werror=unknown-warning-option
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[27],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[28],-Werror=option-ignored
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[29],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[30],-std=gnu11
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[31],-fms-extensions
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[32],-Wno-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[33],-Wno-microsoft-anon-tag
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[34],-fno-strict-aliasing
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[35],-fPIE
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[36],-fno-jump-tables
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[37],-Wundef
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[38],-DDISABLE_BRANCH_PROFILING
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[39],-mcmodel=small
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[40],-mno-red-zone
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[41],-mno-mmx
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[42],-mno-sse
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[43],-ffreestanding
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[44],-fshort-wchar
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[45],-fno-stack-protector
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[46],-Wno-address-of-packed-member
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[47],-Wno-pointer-sign
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[48],-fno-asynchronous-unwind-tables
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[49],-D__DISABLE_EXPORTS
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[50],"-Wa,-mrelax-relocations=no"
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[51],-include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[52],/workspaces/repository/kernel/include/linux/hidden.h
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[53],-D__ASSEMBLY__
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[54],-I/workspaces/repository/kernel/arch/x86/boot/compressed
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[55],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[56],"-DKBUILD_MODFILE=""arch/x86/boot/compressed/piggy"""
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[57],"-DKBUILD_MODNAME=""piggy"""
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[58],-D__KBUILD_MODNAME=piggy
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[59],-c
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[60],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[61],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/compressed/piggy.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].command[62],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/compressed/piggy.S
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[15].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].label,linux-boot-link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command.length,26
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[0],ld.lld-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[1],-m
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[2],elf_x86_64
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[3],-pie
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[4],--no-dynamic-linker
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[5],--orphan-handling=warn
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[6],-z
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[7],noexecstack
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[8],-T
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[9],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/vmlinux.lds
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[10],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/kernel_info.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[11],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/head_64.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[12],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/misc.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[13],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/string.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[14],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/cmdline.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[15],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/error.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[16],arch/x86/boot/compressed/piggy.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[17],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/cpuflags.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[18],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/ident_map_64.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[19],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/idt_64.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[20],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/idt_handlers_64.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[21],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/pgtable_64.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[22],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/compressed/acpi.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[23],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/startup/lib.a
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[24],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].command[25],arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[16].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].label,linux-zoffset-symbols
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].command.length,2
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].command[0],llvm-nm-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].command[1],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[17].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].label,linux-header-object
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command.length,65
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[0],clang-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[1],-I/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[2],-nostdinc
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[3],-I/workspaces/repository/kernel/arch/x86/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[4],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[5],-I/workspaces/repository/kernel/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[6],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[7],-I/workspaces/repository/kernel/arch/x86/include/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[8],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/include/generated/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[9],-I/workspaces/repository/kernel/include/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[10],-I/workspaces/repository/.build/v-container-kernel-check-20261012/include/generated/uapi
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[11],-include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[12],/workspaces/repository/kernel/include/linux/compiler-version.h
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[13],-include
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[14],/workspaces/repository/kernel/include/linux/kconfig.h
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[15],-D__KERNEL__
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[16],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[17],-fintegrated-as
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[18],-Werror=unknown-warning-option
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[19],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[20],-Werror=option-ignored
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[21],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[22],-fmacro-prefix-map=/workspaces/repository/kernel/=
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[23],-std=gnu11
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[24],-fms-extensions
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[25],-Wno-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[26],-Wno-microsoft-anon-tag
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[27],-m16
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[28],-g
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[29],-Os
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[30],-DDISABLE_BRANCH_PROFILING
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[31],-D__DISABLE_EXPORTS
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[32],-Wall
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[33],-Wstrict-prototypes
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[34],-march=i386
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[35],-mregparm=3
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[36],-fno-strict-aliasing
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[37],-fomit-frame-pointer
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[38],-fno-pic
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[39],-mno-mmx
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[40],-mno-sse
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[41],-fcf-protection=none
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[42],-ffreestanding
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[43],-fno-stack-protector
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[44],-Wno-address-of-packed-member
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[45],-mstack-alignment=4
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[46],--target=x86_64-linux-gnu
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[47],-fintegrated-as
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[48],-Werror=unknown-warning-option
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[49],-Werror=ignored-optimization-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[50],-Werror=option-ignored
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[51],-Werror=unused-command-line-argument
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[52],-D_SETUP
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[53],-D__ASSEMBLY__
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[54],-DSVGA_MODE=NORMAL_VGA
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[55],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[56],-I/workspaces/repository/kernel/arch/x86/boot
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[57],-I/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[58],"-DKBUILD_MODFILE=""arch/x86/boot/header"""
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[59],"-DKBUILD_MODNAME=""header"""
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[60],-D__KBUILD_MODNAME=header
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[61],-c
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[62],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[63],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/header.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].command[64],/workspaces/repository/kernel/arch/x86/boot/header.S
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[18].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].label,linux-setup-link
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command.length,39
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[0],ld.lld-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[1],-m
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[2],elf_x86_64
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[3],-mllvm
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[4],-import-instr-limit=5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[5],-z
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[6],noexecstack
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[7],-m
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[8],elf_i386
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[9],-z
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[10],noexecstack
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[11],-T
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[12],/workspaces/repository/kernel/arch/x86/boot/setup.ld
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[13],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/a20.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[14],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/bioscall.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[15],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cmdline.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[16],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/copy.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[17],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpu.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[18],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpuflags.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[19],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/cpucheck.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[20],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/early_serial_console.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[21],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/edd.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[22],arch/x86/boot/header.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[23],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/main.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[24],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/memory.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[25],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/pm.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[26],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/pmjump.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[27],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/printf.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[28],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/regs.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[29],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/string.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[30],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/tty.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[31],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[32],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-mode.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[33],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/version.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[34],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-vga.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[35],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-vesa.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[36],/workspaces/repository/.build/v-container-kernel-check-20261012/arch/x86/boot/video-bios.o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[37],-o
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].command[38],arch/x86/boot/setup.elf
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[19].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].label,linux-boot-binary
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command.length,10
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[1],-O
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[2],binary
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[3],-R
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[4],.note
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[5],-R
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[6],.comment
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[7],-S
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[8],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/compressed/vmlinux
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].command[9],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/vmlinux.bin
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[20].rc,0
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].label,linux-setup-binary
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command.length,5
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command[0],llvm-objcopy-18
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command[1],-O
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command[2],binary
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command[3],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/setup.elf
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].command[4],/var/tmp/sc-global-scalar-20261013-final-image/arch/x86/boot/setup.bin
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].cwd,/var/tmp/sc-global-scalar-20261013-final-image
+sc-global-scalar-20261013/final-image/native-link-commands.json.gz,0,json,[21].rc,0
+sc-global-scalar-20261013:artifact-counts,0,json,regular_files,147
+sc-global-scalar-20261013:artifact-counts,0,json,member_bytes,16183785
+sc-global-scalar-20261013:artifact-counts,0,json,extensions..gz,147

@@ -1,0 +1,1508 @@
+member,line_in_preview,record,key,value
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/use_tpause_delay/types.bc
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[4],use_tpause_delay
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/after-use_tpause_delay/driver.bc
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_tpause_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/after-use_tpause_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_tpause_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_tpause_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,git_head,c64850018d63034cca7419008ca98a0c45b45ac0
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,kernel_head,6c3903a85613ff0ad3c057ce9dc32f10688b5176
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/btf_image_types.h,f91bb30dcb2cecf89af75afd2c98e81ec1601093236c2cb841904a7803ad9895
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/btf_image.h,def6d09f564d65de134bff72b518b6e529f62f43be3824445a48aa0eaaf6f873
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/btf.h,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_common.h,d58d7044c3e30f322614da76e3832c5b31e61469d31c29c53ee8abf736664414
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_version.h,789b020145ae794421f9273520fcb754983794c3ab6f2a1ab7006a8a9be3b920
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf.h,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_legacy.h,7c728386dee398a1f520c1c7d03eb2d0fa6b8c0a09900127a651d43d385f4522
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/whole_kernel/btf_function_names.h,6ba3ee9121496bf422b59db83d0d901c75b18ca01288e24105057a13d69b2027
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/btf_object_layout.h,9727d640a3bc9e87b8992acba28f051731b8cf67be72a51f8329b23832e6f7cb
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/source_initializer_witnesses.h,5b66bb497503ebeab98685c22004c74f2d54ed600bab38c6317bad89030274f2
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/plan/koperation_result.h,727ff8fc9fe88bdee7c71b929b7bc99531f5dbcc93b93ede64fc3c4a75f8bc69
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/readonly_source_types.h,fc9409d10f86c66285d5fec4f340ed6728be5e2d2525a6919546b0968cf964c1
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/readonly_record_views.h,c18821916e722532b46dc0e4218ec0e316ac9b0741dda9622ab2e38918d41bbd
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_address_uses.h,3bd63522e905232ef2f0036ad2097bff9bd635d2d3ad864d1c374c909bbcd530
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_scalar_arguments.h,f35db57dea346b22d30c9e9bf14aebd43214e183551ad937e026a51acfe36ace
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/required_writer_declarations.h,2b49ca7e564e2502ae1c71fdf5c89bb74e2fc09e804112819eb78522f9038752
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/checked_pointer_reads.h,eb06a00087a0ae7985665abc4f85465761f412572fe09ce8eedb8e73d3c8f6c0
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_pointer_reads.h,75b162a303c741b9cf8bc7953f3b97503467e526afab78bf41277d5c510da55e
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/pointer_representation_stores.h,552dde2482a639a22c57b0369a5cf2ac40deb9e76e333e09e5d088e08ecc53d0
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/source_pointer_storage.h,cfc7dffa611eea326d138fe104bcccd9cf5ab02714d50d6a6a1b869ffec1ba7d
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/joined_writer_offsets.h,2bc79d9fde5f0d448c932756948842b189ee7ed890513b9b1560d07908900694
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/bounded_writer_offsets.h,e888cfc8c8f6a5e4ce10404427c75a06750a807f93ab1ff8bc77f9d06616fd49
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writer_pointer_slots.h,d6690b9e00620679afc01bb36c4a8bcab52d4b570a1348f7c927c9a4ae070d31
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/read_loads.h,9510c7b16b54e742a49fd0170807f2408a054036cb2a2302777b185fa2ce6c19
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/global_read_address_cells.h,993988316aaf5ce08cbcb669ebbaa33b9f6bd1cef045381b3be4157d0993d599
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/indexed_global_scalar_reads.h,92108efc6bf0d6d478f2911ab7caac9df48e6ccabc7f1424b9020c050879d54b
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/loaded_word_reads.h,328202b5f46e983a1f6be8f3759d4b4de7cc2ecefa1d1688f9fd59946eefd77f
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_record_arguments.h,61b4a8bc7821aefffe5fcf0d057b166d768f04c21cdc42adc0677483f85b499e
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/joined_writer_arguments.h,336c40d143cda1f2935de0d436c2061116b33ad35434e167981033e9e13c7a18
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/strided_writer_offsets.h,15f08906a25cbaec91036fbdab4474eff3a86d40c702504f89b4a5cdbbc27847
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/literal_pointer_storage.h,22e13672cb02c4f63b790f690056a6ac47dd1a5b4f159ffefe16e9f4e81170d7
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/record_representation_transfers.h,e20f0aa1d6531f6c4f41199d38c291044570512e7f8981435b1a3fa62744d556
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/user_address_values.h,d429aa4cf53e97bf156a41c5f805fbf78c954e90ffd64359d6a1f5a12c8a4747
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/incoming_address_copies.h,5f8a47c42ec5bfd6fa4cbc92a2c58a0eab10eaf2698c856fe35642be6424fbf4
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/checked_read_body.h,2bbba4f32788b4715564c3a6b0dd24a8baabb90fcb0b2f6b367b856b8ea93125
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/mutable_address_copies.h,0d96f2a4745e8eb6432c6002f78596f0e606c6677436246b685a204b9a53845e
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_source_record_arguments.h,4a08362d038e96490cf4f3263a85b38f16f209b04f59dd65fb1c820af3b31ef0
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_union_storage.h,22c56ef50b5ae41878e99c456fe550875195a487353732d22108d33e3ce63fb2
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_byte_arguments.h,70be1dca7d965c477eec7842b741013c4eda30854c55365a93793236cbade347
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/same_object_pointer_differences.h,cc39212dad3ac4d90b85ec2bef56786f105b41766951ddb63d731ec13e2b56a7
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/component_link/unit_types.h,e8c397188be7434e181429b684bfe9bf8ff12ff543240daf38738c67448f6d0c
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/optional_record_writers.h,0c7a8f8fb263c96e871d4f91f8cf79eed02c71be101f572b0eb4aa08d805d098
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/inlined_scalar_outputs.h,112a7ff66b129ee0c9606ed59cd38ee5af7d40fd79556446420a03a2b8b83c6f
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/buffer_size_arguments.h,26afaefbfee18a96baa7f1f2222ea4bc66cebf24e7d4f282fa24a2f3384090af
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/image_nonnull_contracts.h,9b7be9322facbbb4d91780842d90afb998ac548987d0c2327378394411931746
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/image_nonnull_arguments.h,ba2d934b5e2227ca73b5ec6910d5579e512b64014ee1d6e87a6f52f476677f22
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/fixed_memory_equality.h,130adba7e011c43fd015ea30c08fa356c248fd1192aef073d7730ec903909c5e
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/pointer_exchange_values.h,8dc161777cf7fb819652434e5e5efaa7532a8013cb4fd517154b8397619c782f
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/declarations.h,2688be8aca6e75e73566f141aeaf993c3e6b901ff52da6030efbdd5ef49170b5
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/forwarded_addresses.h,70344feab47e6d5bce08b3649a097bbe2b14c9c29b0156fd6167ebd4881e1df4
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/btf_storage_types.h,9cf19198169368f336bf31b77e63c3e245348a56641c34a3f50f1668a2ab89ac
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/btf_type_pass.cpp,05d993f08787ff4f4f162211c8d4ebf364cb05f4f1905596af8f2bb201fa5703
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/initializer_references.h,d0a7b6c31a4da5b16760c24ba7a4a725a883c7295213fcd78a73d1e527280445
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/test_native_set.py,790fef0a12870a39d26c3c5ce36c5af00eb4324108e5392dd2425b6db845f1b3
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,canonical_copied,false
+sc-native-delay-identities-20261012/early-source-identities.json.gz,0,json,programs_executed,false
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,tools/componentizer/btf_type_pass.cpp,05d993f08787ff4f4f162211c8d4ebf364cb05f4f1905596af8f2bb201fa5703
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,tools/componentizer/native_set/initializer_references.h,d0a7b6c31a4da5b16760c24ba7a4a725a883c7295213fcd78a73d1e527280445
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,tools/componentizer/native_set/test_native_set.py,790fef0a12870a39d26c3c5ce36c5af00eb4324108e5392dd2425b6db845f1b3
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,docs/lessons/linker-address-versus-storage.md,69e30080a533df1d45a22ba7101532d03d9298ff6bab6d28a4294d71f9b35a21
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,docs/native-set.md,e42d96ea9dd7205dfaed9db2a10907098721e6be304d9e1fea2b3a47201b444a
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,docs/implementation.md,ff3499e0305061e3e4e3e6c5010eb0fdd41468f2de28dc1bb214fae21c3cd2f9
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,experiments/sc-static-calls/PRIORITY.md,68596c4e97f216018ce6ba34fb86524ab1b6f20de5588009333890e21e3e104e
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md,2ac3d5e7c37e9992baa797763b9bfcbd0c5ed3263f3789d09ee0b84f54310f64
+sc-native-delay-identities-20261012/early-publication-expected.json.gz,0,json,experiments/sc-static-calls/native-delay-identities-20261012.csv,4eb6ffcaf82142c593cac8d2defd801229ce1b336b6612710f2c8ff3dd52407d
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,parent,7c1514aed8fe0232def86f17c217b9be4a851251
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths.length,9
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[0],docs/implementation.md
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[1],docs/lessons/linker-address-versus-storage.md
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[2],docs/native-set.md
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[3],experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[4],experiments/sc-static-calls/PRIORITY.md
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[5],experiments/sc-static-calls/native-delay-identities-20261012.csv
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[6],tools/componentizer/btf_type_pass.cpp
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[7],tools/componentizer/native_set/initializer_references.h
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,tested_paths[8],tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/publication-committed.json.gz,0,json,contents_match,true
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,argv.length,4
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,argv[0],python3
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,argv[2],--plugin
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,argv[3],/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,rc,1
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,stdout,"native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+native_inline_opcode_refusal PASS
+native_inline_constant_refusal PASS
+native_inline_flags_refusal PASS
+variadic_refusal PASS
+callsite_abi_refusal PASS"
+sc-native-delay-identities-20261012/before-guard-new-controls.json.gz,0,json,stderr,"Traceback (most recent call last):
+  File ""/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py"", line 531, in <module>
+    main()
+  File ""/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py"", line 486, in main
+    failed = run('opt', plugin, '-passes=ebpfos-native-set', path,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py"", line 20, in run
+    assert (result.returncode == 0) == good, result.stdout + result.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+
+"
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/before-read_current_timer/types.bc
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[4],read_current_timer
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/before-read_current_timer/driver.bc
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-read_current_timer/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/before-read_current_timer/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-read_current_timer/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-read_current_timer/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv.length,24
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[0],clang++-18
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[1],-O1
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[2],-shared
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[3],-fPIC
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[4],-I/usr/lib/llvm-18/include
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[5],-std=c++17
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[6],-fno-exceptions
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[7],-funwind-tables
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[8],-D_GNU_SOURCE
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[10],-D__STDC_FORMAT_MACROS
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[11],-D__STDC_LIMIT_MACROS
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[12],-L/usr/lib/llvm-18/lib
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[13],-lLLVM-18
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[14],-std=c++17
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[15],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/lib
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[16],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/include
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[17],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/btf_type_pass.cpp
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[18],-o
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[19],/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[20],-l:libbpf.so.1
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[21],-lelf
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[22],-lz
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,argv[23],"-Wl,-z,defs"
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/early-guard-build.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[0],python3
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[2],--plugin
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[4],--static-plugin
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,argv[5],/tmp/native-set-compiler/static-calls.so
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,stdout,"native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+native_inline_opcode_refusal PASS
+native_inline_constant_refusal PASS
+native_inline_flags_refusal PASS
+missing_function_refusal PASS
+grammar_refusal PASS"
+sc-native-delay-identities-20261012/early-guard-host-controls-corrected.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[0],opt-18
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20890.bc
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[4],-o
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-function-identities-20261012/use_tsc_delay-native.bc
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/use_tsc_delay-native.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,.length,5
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].function,__native_tlb_flush_global
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].sha256,999a4818b04b828bd80cdb7a70043fc79f377ff6bfc4e9aefbf1c99d23e53d10
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs.length,2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__native_tlb_flush_global-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__native_tlb_flush_global-before.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__native_tlb_flush_global-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__native_tlb_flush_global-after.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[0].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].function,__flush_tlb_all
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].sha256,d30d6c05f2943c7c514338584683bcd91ee80f4c98bf3851438af2a4e81458b2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs.length,2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__flush_tlb_all-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__flush_tlb_all-before.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__flush_tlb_all-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__flush_tlb_all-after.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[1].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].function,cr4_init
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].sha256,b3110472293b68d9ebc66b7f85cdbb19b92f3e860acd8d24623e99bcd04878f9
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs.length,2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cr4_init-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cr4_init-before.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cr4_init-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cr4_init-after.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[2].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].function,cache_disable
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].sha256,6d604f1034726c414b004de956c4577b0fbe858ee29d5dcc3d7d4f965b903230
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs.length,2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_disable-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_disable-before.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_disable-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_disable-after.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[3].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].function,cache_enable
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].sha256,da596e016d867fbd79365d3116856d6a472a1df107d652c7a3cc76110404b89f
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs.length,2
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_enable-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_enable-before.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_enable-native.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_enable-after.bc
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/existing-native-compatibility.json.gz,0,json,[4].logs[1].stderr,
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,source_run,wk-20261012T163930Z
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,core_frozen,1928
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,core_join,1924
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows.length,10
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].barrier,__const_udelay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].core_roots,1593
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].image_roots,15010
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].compiled_literal_roots,12892
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].wk_final_blocked,13269
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[0].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].barrier,__ebpfos_bound_apic_call_read
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].image_roots,14994
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].wk_final_blocked,13258
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[1].state,unavailable body or binding
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].barrier,__ebpfos_bound_apic_call_write
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].image_roots,14994
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].wk_final_blocked,13258
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[2].state,unavailable body or binding
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].barrier,fwnode_property_read_int_array
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].image_roots,15005
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].compiled_literal_roots,12890
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].wk_final_blocked,13267
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[3].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].barrier,dr_node_release
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].image_roots,14996
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].wk_final_blocked,13269
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[4].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].barrier,do_swap
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].image_roots,15000
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].compiled_literal_roots,12885
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].wk_final_blocked,13264
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[5].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].barrier,ktime_get_with_offset
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].core_roots,1593
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].image_roots,15005
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].compiled_literal_roots,12891
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].wk_final_blocked,13268
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[6].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].barrier,delay_loop
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].core_roots,1594
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].image_roots,15015
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].compiled_literal_roots,12895
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].wk_final_blocked,null
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[7].state,source identity reference
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].barrier,delay_tsc
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].image_roots,14994
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].wk_final_blocked,null
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[8].state,source identity reference
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].barrier,delay_halt
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].core_roots,1
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].image_roots,10
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].compiled_literal_roots,6
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].wk_final_blocked,6
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,rows[9].state,not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures.length,4
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].root,read_current_timer
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].literal_dependencies.length,8275
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.function,read_current_timer
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.compiled,true
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.admitted,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_tsc' [11] section: -2
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[0].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].root,use_tsc_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].literal_dependencies.length,8275
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.function,use_tsc_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.compiled,true
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.admitted,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_loop' [7] section: -2
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[1].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].root,use_tpause_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].literal_dependencies.length,4
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].literal_dependencies[0],delay_halt
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].literal_dependencies[1],delay_halt_tpause
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].literal_dependencies[2],delay_loop
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].literal_dependencies[3],use_tpause_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.function,use_tpause_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.compiled,true
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.admitted,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[2].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].root,use_mwaitx_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].literal_dependencies.length,4
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].literal_dependencies[0],delay_halt
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].literal_dependencies[1],delay_halt_mwaitx
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].literal_dependencies[2],delay_loop
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].literal_dependencies[3],use_mwaitx_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.function,use_mwaitx_delay
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.compiled,true
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.admitted,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,selected_forward_closures[3].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,denominator,20965
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,method,literal saved callee reverse reach; exact frozen image_function=1 CORE membership; no prediction of final closure gains
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families.length,7
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].field_family,struct fwnode_operations.get_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers.length,13
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[0],acpi_fwnode_get_name
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[1],acpi_fwnode_get_name_prefix
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[2],acpi_fwnode_graph_parse_endpoint
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[3],acpi_graph_get_next_endpoint
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[4],fw_devlink_create_devlink
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[5],fwnode_count_parents
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[6],fwnode_get_next_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[7],fwnode_get_next_parent_dev
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[8],fwnode_get_nth_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[9],fwnode_get_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[10],fwnode_graph_get_port_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[11],fwnode_is_ancestor_of
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].callers[12],software_node_get_name_prefix
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].core_roots,1596
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].image_roots,15014
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[0].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].field_family,struct fwnode_operations.put
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers.length,13
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[0],acpi_fwnode_get_name_prefix
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[1],fw_devlink_refresh_fwnode
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[2],fwnode_full_name_string
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[3],fwnode_get_next_parent
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[4],fwnode_graph_devcon_matches
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[5],fwnode_graph_remote_available
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[6],fwnode_is_ancestor_of
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[7],irq_domain_free
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[8],serial_base_ctrl_release
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[9],serial_base_port_release
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[10],software_node_get_next_child
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[11],software_node_graph_get_next_endpoint
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].callers[12],touch_overlay_map
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].core_roots,1596
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].image_roots,15007
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[1].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].field_family,struct pmu.pmu_enable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers.length,15
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[0],__perf_event_disable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[1],__perf_event_period
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[2],__pmu_ctx_sched_out
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[3],ctx_resched
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[4],event_sched_in
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[5],event_sched_out
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[6],perf_adjust_freq_unthr_context
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[7],perf_ctx_enable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[8],perf_mux_hrtimer_handler
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[9],perf_pmu_cancel_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[10],perf_pmu_commit_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[11],perf_pmu_enable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[12],perf_pmu_sched_task
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[13],x86_pmu_cancel_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].callers[14],x86_pmu_commit_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].core_roots,1595
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].image_roots,15002
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[2].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].field_family,struct pmu.pmu_disable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers.length,13
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[0],__perf_event_disable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[1],__perf_event_period
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[2],__pmu_ctx_sched_out
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[3],ctx_resched
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[4],event_sched_in
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[5],event_sched_out
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[6],perf_adjust_freq_unthr_context
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[7],perf_ctx_disable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[8],perf_mux_hrtimer_handler
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[9],perf_pmu_disable
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[10],perf_pmu_sched_task
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[11],perf_pmu_start_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].callers[12],x86_pmu_start_txn
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].core_roots,1595
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].image_roots,15001
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[3].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].field_family,struct wait_queue_entry.func
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].callers.length,1
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].callers[0],__wake_up_common
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].core_roots,1592
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].image_roots,14998
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[4].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].field_family,struct fwnode_operations.property_read_int_array
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].callers.length,1
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].callers[0],fwnode_property_read_int_array
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].image_roots,15005
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[5].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].field_family,struct devres.release
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].callers.length,1
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].callers[0],dr_node_release
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].core_roots,1591
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].image_roots,14996
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,field_families[6].method,"union of actual saved unresolved-call sites by field label, then literal reverse reach; no field ABI or admission assertion"
+sc-native-delay-identities-20261012/latest-ranking.json.gz,0,json,forward_reverse_membership_checks,49
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[0],opt-18
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20892.bc
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[4],-o
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-function-identities-20261012/use_mwaitx_delay-native.bc
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/use_mwaitx_delay-native.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,.length,5
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].function,__native_tlb_flush_global
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs.length,2
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__native_tlb_flush_global-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__native_tlb_flush_global-type-before.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__native_tlb_flush_global-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__native_tlb_flush_global-type-after.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[0].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].function,__flush_tlb_all
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs.length,2
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__flush_tlb_all-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__flush_tlb_all-type-before.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/__flush_tlb_all-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/__flush_tlb_all-type-after.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[1].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].function,cr4_init
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs.length,2
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cr4_init-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cr4_init-type-before.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cr4_init-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cr4_init-type-after.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[2].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].function,cache_disable
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs.length,2
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_disable-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_disable-type-before.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_disable-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_disable-type-after.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[3].logs[1].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].function,cache_enable
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].byte_identical,true
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs.length,2
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_enable-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_enable-type-before.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[0].stderr,
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv.length,6
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[0],opt-18
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[3],/workspaces/repository/.build/sc-native-inline-cr4/cache_enable-native.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[4],-o
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].argv[5],/workspaces/repository/.build/sc-function-identities-20261012/compat/cache_enable-type-after.bc
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].rc,0
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].stdout,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-delay-identities-20261012/existing-native-type-compatibility.json.gz,0,json,[4].logs[1].stderr,
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,.length,4
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].function,use_tsc_delay
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv.length,5
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv[0],opt-18
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/use_tsc_delay/types.bc
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].argv[4],-disable-output
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].rc,-6
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].stdout,
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].stderr,"LLVM ERROR: native function delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-btf-object-types,verify /workspaces/repository/.build/sc-function-identities-20261012/use_tsc_delay/types.bc -disable-output
+#8 0x000071e9e8b0dea0 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000071e9e8b0614d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].stage,types
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[0].emitted,false
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].function,use_tpause_delay
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv.length,5
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv[0],opt-18
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/use_tpause_delay/types.bc
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].argv[4],-disable-output
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].rc,-6
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].stdout,
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].stderr,"LLVM ERROR: native function delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-btf-object-types,verify /workspaces/repository/.build/sc-function-identities-20261012/use_tpause_delay/types.bc -disable-output
+#8 0x000077f272e9bea0 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000077f272e9414d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].stage,types
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[1].emitted,false
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].function,use_mwaitx_delay
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv.length,5
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv[0],opt-18
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/use_mwaitx_delay/types.bc
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].argv[4],-disable-output
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].rc,-6
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].stdout,
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].stderr,"LLVM ERROR: native function delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-btf-object-types,verify /workspaces/repository/.build/sc-function-identities-20261012/use_mwaitx_delay/types.bc -disable-output
+#8 0x00007b52731ecea0 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x00007b52731e514d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].stage,types
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[2].emitted,false
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].function,read_current_timer
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv.length,5
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv[0],opt-18
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-object-types,verify"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/read_current_timer/types.bc
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].argv[4],-disable-output
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].rc,-6
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].stdout,
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].stderr,"LLVM ERROR: native function delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-btf-object-types,verify /workspaces/repository/.build/sc-function-identities-20261012/read_current_timer/types.bc -disable-output
+#8 0x000075f86ecd5ea0 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000075f86ecce14d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].stage,types
+sc-native-delay-identities-20261012/guard-original-refusals.json.gz,0,json,[3].emitted,false
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,git_head,5a99a9f57352d9524fed233febfdb1aa887585fd
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/btf_image_types.h,f91bb30dcb2cecf89af75afd2c98e81ec1601093236c2cb841904a7803ad9895
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/btf_image.h,def6d09f564d65de134bff72b518b6e529f62f43be3824445a48aa0eaaf6f873
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/btf.h,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_common.h,d58d7044c3e30f322614da76e3832c5b31e61469d31c29c53ee8abf736664414
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_version.h,789b020145ae794421f9273520fcb754983794c3ab6f2a1ab7006a8a9be3b920
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf.h,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.kernel/tools/lib/bpf/libbpf_legacy.h,7c728386dee398a1f520c1c7d03eb2d0fa6b8c0a09900127a651d43d385f4522
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/whole_kernel/btf_function_names.h,6ba3ee9121496bf422b59db83d0d901c75b18ca01288e24105057a13d69b2027
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/btf_object_layout.h,9727d640a3bc9e87b8992acba28f051731b8cf67be72a51f8329b23832e6f7cb
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/source_initializer_witnesses.h,5b66bb497503ebeab98685c22004c74f2d54ed600bab38c6317bad89030274f2
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/plan/koperation_result.h,727ff8fc9fe88bdee7c71b929b7bc99531f5dbcc93b93ede64fc3c4a75f8bc69
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/readonly_source_types.h,fc9409d10f86c66285d5fec4f340ed6728be5e2d2525a6919546b0968cf964c1
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/readonly_record_views.h,c18821916e722532b46dc0e4218ec0e316ac9b0741dda9622ab2e38918d41bbd
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_address_uses.h,3bd63522e905232ef2f0036ad2097bff9bd635d2d3ad864d1c374c909bbcd530
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_scalar_arguments.h,f35db57dea346b22d30c9e9bf14aebd43214e183551ad937e026a51acfe36ace
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/required_writer_declarations.h,2b49ca7e564e2502ae1c71fdf5c89bb74e2fc09e804112819eb78522f9038752
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/checked_pointer_reads.h,eb06a00087a0ae7985665abc4f85465761f412572fe09ce8eedb8e73d3c8f6c0
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_pointer_reads.h,75b162a303c741b9cf8bc7953f3b97503467e526afab78bf41277d5c510da55e
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/pointer_representation_stores.h,552dde2482a639a22c57b0369a5cf2ac40deb9e76e333e09e5d088e08ecc53d0
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/source_pointer_storage.h,cfc7dffa611eea326d138fe104bcccd9cf5ab02714d50d6a6a1b869ffec1ba7d
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/joined_writer_offsets.h,2bc79d9fde5f0d448c932756948842b189ee7ed890513b9b1560d07908900694
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/bounded_writer_offsets.h,e888cfc8c8f6a5e4ce10404427c75a06750a807f93ab1ff8bc77f9d06616fd49
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writer_pointer_slots.h,d6690b9e00620679afc01bb36c4a8bcab52d4b570a1348f7c927c9a4ae070d31
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/read_loads.h,9510c7b16b54e742a49fd0170807f2408a054036cb2a2302777b185fa2ce6c19
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/global_read_address_cells.h,993988316aaf5ce08cbcb669ebbaa33b9f6bd1cef045381b3be4157d0993d599
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/indexed_global_scalar_reads.h,92108efc6bf0d6d478f2911ab7caac9df48e6ccabc7f1424b9020c050879d54b
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/loaded_word_reads.h,328202b5f46e983a1f6be8f3759d4b4de7cc2ecefa1d1688f9fd59946eefd77f
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_record_arguments.h,61b4a8bc7821aefffe5fcf0d057b166d768f04c21cdc42adc0677483f85b499e
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/joined_writer_arguments.h,336c40d143cda1f2935de0d436c2061116b33ad35434e167981033e9e13c7a18
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/strided_writer_offsets.h,15f08906a25cbaec91036fbdab4474eff3a86d40c702504f89b4a5cdbbc27847
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/literal_pointer_storage.h,22e13672cb02c4f63b790f690056a6ac47dd1a5b4f159ffefe16e9f4e81170d7
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/record_representation_transfers.h,e20f0aa1d6531f6c4f41199d38c291044570512e7f8981435b1a3fa62744d556
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/user_address_values.h,d429aa4cf53e97bf156a41c5f805fbf78c954e90ffd64359d6a1f5a12c8a4747
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/incoming_address_copies.h,5f8a47c42ec5bfd6fa4cbc92a2c58a0eab10eaf2698c856fe35642be6424fbf4
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/checked_read_body.h,2bbba4f32788b4715564c3a6b0dd24a8baabb90fcb0b2f6b367b856b8ea93125
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/mutable_address_copies.h,0d96f2a4745e8eb6432c6002f78596f0e606c6677436246b685a204b9a53845e
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_source_record_arguments.h,4a08362d038e96490cf4f3263a85b38f16f209b04f59dd65fb1c820af3b31ef0
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/numeric_union_storage.h,22c56ef50b5ae41878e99c456fe550875195a487353732d22108d33e3ce63fb2
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/writable_byte_arguments.h,70be1dca7d965c477eec7842b741013c4eda30854c55365a93793236cbade347
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/same_object_pointer_differences.h,cc39212dad3ac4d90b85ec2bef56786f105b41766951ddb63d731ec13e2b56a7
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/component_link/unit_types.h,e8c397188be7434e181429b684bfe9bf8ff12ff543240daf38738c67448f6d0c
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/optional_record_writers.h,0c7a8f8fb263c96e871d4f91f8cf79eed02c71be101f572b0eb4aa08d805d098
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/inlined_scalar_outputs.h,112a7ff66b129ee0c9606ed59cd38ee5af7d40fd79556446420a03a2b8b83c6f
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/buffer_size_arguments.h,26afaefbfee18a96baa7f1f2222ea4bc66cebf24e7d4f282fa24a2f3384090af
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/image_nonnull_contracts.h,9b7be9322facbbb4d91780842d90afb998ac548987d0c2327378394411931746
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/image_nonnull_arguments.h,ba2d934b5e2227ca73b5ec6910d5579e512b64014ee1d6e87a6f52f476677f22
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/fixed_memory_equality.h,130adba7e011c43fd015ea30c08fa356c248fd1192aef073d7730ec903909c5e
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/idioms/pointer_exchange_values.h,8dc161777cf7fb819652434e5e5efaa7532a8013cb4fd517154b8397619c782f
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/declarations.h,2688be8aca6e75e73566f141aeaf993c3e6b901ff52da6030efbdd5ef49170b5
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/forwarded_addresses.h,70344feab47e6d5bce08b3649a097bbe2b14c9c29b0156fd6167ebd4881e1df4
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/btf_storage_types.h,9cf19198169368f336bf31b77e63c3e245348a56641c34a3f50f1668a2ab89ac
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/btf_type_pass.cpp,0440dbd0dfad0511555c80c2684778ebee616818e225f459626791a324f8218f
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/initializer_references.h,d0a7b6c31a4da5b16760c24ba7a4a725a883c7295213fcd78a73d1e527280445
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_files.tools/componentizer/native_set/test_native_set.py,3f47b7bcf549c4de5f8f30bb817c31db7e922a9b88c8c16f8df7b224ede23114
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,source_phase,"after callback lowering, at final BTF type recovery"
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,canonical_copied,false
+sc-native-delay-identities-20261012/source-identities.json.gz,0,json,executed,false
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv.length,16
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[2],-cpu
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[3],host
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[4],-smp
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[5],4
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[6],-m
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[7],1024
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[8],-kernel
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bzImage
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[10],-initrd
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-function-identities-20261012/load-after/provisional-after.initramfs.gz
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[12],-append
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[14],-nographic
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,argv[15],-no-reboot
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,image_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,loader_sha256,f5974bcba8ab4fac6857dfafb7900243099c8acf6bb38af54be3f55d2665d254
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,objects.use_tsc_delay,d7491a6eadb13890046e715287038bc4e9ff82d7b3489b159993345ff85d8fa4
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,objects.use_tpause_delay,255e9831f2e6b292837aaa6e89dd938b32409b884f6bac9fbaa43be55e354280
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,objects.use_mwaitx_delay,a07065026e49305b4de5aa50bbd6ed9fb98bcdb818c01d66ca6317eb0c8c77b7
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,objects.read_current_timer,b035fa901f50bdb3e2044e6f52283d6cbb71fe16bc17507eede31ae983cd6c45
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,elapsed_seconds,7.540655512362719
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,complete,true
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,guest_rc,0
+sc-native-delay-identities-20261012/provisional-after.identity.json.gz,0,json,executed,false
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/before-use_tsc_delay/types.bc
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[4],use_tsc_delay
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/before-use_tsc_delay/driver.bc
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_tsc_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/before-use_tsc_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_tsc_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_tsc_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/before-use_tpause_delay/types.bc
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[4],use_tpause_delay
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/before-use_tpause_delay/driver.bc
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_tpause_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/before-use_tpause_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_tpause_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_tpause_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths.length,9
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[0],docs/implementation.md
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[1],docs/lessons/linker-address-versus-storage.md
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[2],docs/native-set.md
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[3],experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[4],experiments/sc-static-calls/PRIORITY.md
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[5],experiments/sc-static-calls/native-delay-identities-20261012.csv
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[6],tools/componentizer/btf_type_pass.cpp
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[7],tools/componentizer/native_set/initializer_references.h
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,paths[8],tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.tools/componentizer/btf_type_pass.cpp,0440dbd0dfad0511555c80c2684778ebee616818e225f459626791a324f8218f
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.tools/componentizer/native_set/initializer_references.h,d0a7b6c31a4da5b16760c24ba7a4a725a883c7295213fcd78a73d1e527280445
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.tools/componentizer/native_set/test_native_set.py,3f47b7bcf549c4de5f8f30bb817c31db7e922a9b88c8c16f8df7b224ede23114
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.docs/lessons/linker-address-versus-storage.md,0ca2a2403263030965230ebfb04b721eee2cbefe0e46f07bf81aac49033fe795
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.docs/native-set.md,35cce07174ac410ef24c97d202c285a36a9807d811250855814dfc085a01530b
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.docs/implementation.md,082642ebe6e895d45d71243f843e039aab89e7a2bf7f8768fc2eba14774bc85f
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.experiments/sc-static-calls/PRIORITY.md,68596c4e97f216018ce6ba34fb86524ab1b6f20de5588009333890e21e3e104e
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md,400b19e1caa5a1bc8f1b65e896292128bcf8cbdf97d631ede89196dfb0e5c385
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,source_hashes.experiments/sc-static-calls/native-delay-identities-20261012.csv,0726ad1f7eb5b292c6145cc5fc0c31c146fe3b4e6fe603955b329f5a7d938cb0
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,frozen_cpp_blob,894b7205ca360a77aa404892389523db640163db
+sc-native-delay-identities-20261012/publication-staged.json.gz,0,json,foreign_cpp_preserved,true
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[0],python3
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[2],--plugin
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[4],--static-plugin
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,argv[5],/tmp/native-set-compiler/static-calls.so
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,rc,1
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,stdout,"native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+native_inline_opcode_refusal PASS
+native_inline_constant_refusal PASS
+native_inline_flags_refusal PASS
+native_inline_effect_refusal PASS
+native_inline_tail_kind_refusal PASS
+native_inline_checksum_refusal PASS
+native_inline_source_type_refusal PASS
+native_inline_incomplete_refusal PASS
+native_inline_intermediate_escape_refusal PASS
+native_inline_foreign_instruction_refusal PASS
+native_inline_split_frame_refusal PASS
+native_inline_missing_result_use_refusal PASS
+native_inline_template_calling_convention_refusal PASS
+native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+native_inline_missing_template_unequal_names_refusal PASS
+"
+sc-native-delay-identities-20261012/guard-host-controls.json.gz,0,json,stderr,"assert (result.returncode == 0) == good, result.stdout + result.stderr
+AssertionError: LLVM ERROR: native-set __SCT__sample: unmaterialized native function address in global initializer sample_reference
+0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-native-set,verify /tmp/native-set-controls-dwq1dp9q/static-source.bc -o /tmp/native-set-controls-dwq1dp9q/static-native.bc
+#8 0x000070d84d35e0ad (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000070d84d35addc llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,source_run,wk-20261012T163930Z
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,core_frozen,2051
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,core_join,1924
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows.length,10
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].barrier,__const_udelay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].core_roots,1608
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].image_roots,15010
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].compiled_literal_roots,12892
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].wk_final_blocked,13269
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[0].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].barrier,__ebpfos_bound_apic_call_read
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].core_roots,1607
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].image_roots,14994
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].wk_final_blocked,13258
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[1].state,unavailable body or binding
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].barrier,__ebpfos_bound_apic_call_write
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].core_roots,1606
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].image_roots,14994
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].wk_final_blocked,13258
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[2].state,unavailable body or binding
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].barrier,fwnode_property_read_int_array
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].core_roots,1606
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].image_roots,15005
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].compiled_literal_roots,12890
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].wk_final_blocked,13267
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[3].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].barrier,dr_node_release
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].core_roots,1606
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].image_roots,14996
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].wk_final_blocked,13269
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[4].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].barrier,do_swap
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].core_roots,1607
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].image_roots,15000
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].compiled_literal_roots,12885
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].wk_final_blocked,13264
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[5].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].barrier,ktime_get_with_offset
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].core_roots,1608
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].image_roots,15005
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].compiled_literal_roots,12891
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].wk_final_blocked,13268
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[6].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].barrier,delay_loop
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].core_roots,1609
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].image_roots,15015
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].compiled_literal_roots,12895
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].wk_final_blocked,null
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[7].state,source identity reference
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].barrier,delay_tsc
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].core_roots,1606
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].image_roots,14994
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].compiled_literal_roots,12881
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].wk_final_blocked,null
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[8].state,source identity reference
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].barrier,delay_halt
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].core_roots,1
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].image_roots,10
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].compiled_literal_roots,6
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].wk_final_blocked,6
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,rows[9].state,not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures.length,4
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].root,read_current_timer
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].literal_dependencies.length,8275
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.function,read_current_timer
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.compiled,true
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.admitted,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_tsc' [11] section: -2
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[0].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].root,use_tsc_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].literal_dependencies.length,8275
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.function,use_tsc_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.compiled,true
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.admitted,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_loop' [7] section: -2
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[1].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].root,use_tpause_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].literal_dependencies.length,4
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].literal_dependencies[0],delay_halt
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].literal_dependencies[1],delay_halt_tpause
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].literal_dependencies[2],delay_loop
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].literal_dependencies[3],use_tpause_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.function,use_tpause_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.compiled,true
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.admitted,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[2].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].root,use_mwaitx_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].literal_dependencies.length,4
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].literal_dependencies[0],delay_halt
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].literal_dependencies[1],delay_halt_mwaitx
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].literal_dependencies[2],delay_loop
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].literal_dependencies[3],use_mwaitx_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.function,use_mwaitx_delay
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.compiled,true
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.admitted,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.closure_complete,false
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.own_body_verdict,not_checked
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.dependency_status,dependency not compiled
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.verification,libbpf_failure
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.verifier_class,unresolved_symbol
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.verifier_message,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/initial-ranking-included-auxiliary-core.json.gz,0,json,selected_forward_closures[3].old_verdict.compiler_stage,compiled
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261012T212637Z/units
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[2],.build/wk-whole-kernel/20261012T212637Z/prepared/linked.bc
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[3],--out
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[4],.build/sc-function-identities-20261012/source
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,argv[5],"--select-function=use_tsc_delay,use_tpause_delay,use_mwaitx_delay,read_current_timer"
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,scope,four named originals only
+sc-native-delay-identities-20261012/extract-command.json.gz,0,json,already_completed,true
+sc-native-delay-identities-20261012/publication-pushed.json.gz,0,json,parent,7c1514aed8fe0232def86f17c217b9be4a851251
+sc-native-delay-identities-20261012/publication-pushed.json.gz,0,json,remote_descendant,af5f4fc9c6f89542d6cffd9095894d535210b2a6
+sc-native-delay-identities-20261012/publication-pushed.json.gz,0,json,ancestor_verified,true
+sc-native-delay-identities-20261012/publication-pushed.json.gz,0,json,foreign_cpp_preserved,true
+sc-native-delay-identities-20261012/publication-pushed.json.gz,0,json,raw_retained,true
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv.length,24
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[0],clang++-18
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[1],-O1
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[2],-shared
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[3],-fPIC
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[4],-I/usr/lib/llvm-18/include
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[5],-std=c++17
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[6],-fno-exceptions
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[7],-funwind-tables
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[8],-D_GNU_SOURCE
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[10],-D__STDC_FORMAT_MACROS
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[11],-D__STDC_LIMIT_MACROS
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[12],-L/usr/lib/llvm-18/lib
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[13],-lLLVM-18
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[14],-std=c++17
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[15],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/lib
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[16],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/include
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[17],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/btf_type_pass.cpp
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[18],-o
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[19],/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[20],-l:libbpf.so.1
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[21],-lelf
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[22],-lz
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,argv[23],"-Wl,-z,defs"
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/guard-build.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,21,repeated_observation,occurrences,2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,21,repeated_observation,last_source_line,26
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,14,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EBUSY
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,15,observation,text,libbpf: prog '__wk_load_test': failed to load: -EBUSY
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,16,observation,text,libbpf: failed to load object '/use_tsc_delay.o'
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,17,observation,text,/use_tsc_delay.o FAIL rc=-16 stage=load executed=false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,17,field,rc,-16
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,17,field,stage,load
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,17,field,executed,false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,21,observation,text,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,22,observation,text,/use_tpause_delay.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,22,field,rc,-2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,22,field,stage,open
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,22,field,executed,false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,27,observation,text,/use_mwaitx_delay.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,27,field,rc,-2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,27,field,stage,open
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,27,field,executed,false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,31,observation,text,libbpf: failed to find BTF for extern 'delay_loop': -2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,32,observation,text,/read_current_timer.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,32,field,rc,-2
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,32,field,stage,open
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,32,field,executed,false
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,33,observation,text,NATIVE_CONTROL_FAILURES=4
+sc-native-delay-identities-20261012/provisional-after.serial.log.gz,33,field,NATIVE_CONTROL_FAILURES,4
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[0],python3
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[1],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/native_set/test_native_set.py
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[2],--plugin
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[4],--static-plugin
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,argv[5],/tmp/native-set-compiler/static-calls.so
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,stdout,"native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+native_inline_opcode_refusal PASS
+native_inline_constant_refusal PASS
+native_inline_flags_refusal PASS
+missing_function_refusal PASS
+grammar_refusal PASS"
+sc-native-delay-identities-20261012/guard-host-controls-corrected.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[0],opt-18
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20891.bc
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[4],-o
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-function-identities-20261012/use_tpause_delay-native.bc
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/use_tpause_delay-native.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,.length,4
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].function,use_tsc_delay
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv.length,5
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv[0],opt-18
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20890.bc
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].argv[4],-disable-output
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].rc,-6
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].stdout,
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].stderr,"LLVM ERROR: native-set delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-function-identities-20261012/source/20890.bc -disable-output
+#8 0x00007025677520ad (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x000070256774eddc llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[0].emitted,false
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].function,use_tpause_delay
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv.length,5
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv[0],opt-18
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20891.bc
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].argv[4],-disable-output
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].rc,-6
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].stdout,
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].stderr,"LLVM ERROR: native-set delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-function-identities-20261012/source/20891.bc -disable-output
+#8 0x00007d98d4ff50ad (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x00007d98d4ff1ddc llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[1].emitted,false
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].function,use_mwaitx_delay
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv.length,5
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv[0],opt-18
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20892.bc
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].argv[4],-disable-output
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].rc,-6
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].stdout,
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].stderr,"LLVM ERROR: native-set delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-function-identities-20261012/source/20892.bc -disable-output
+#8 0x00007ee51167d0ad (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x00007ee511679ddc llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[2].emitted,false
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].function,read_current_timer
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv.length,5
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv[0],opt-18
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20893.bc
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].argv[4],-disable-output
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].rc,-6
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].stdout,
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].stderr,"LLVM ERROR: native-set delay_loop: unmaterialized native function address in global initializer delay_fn
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-function-identities-20261012/compiler/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-function-identities-20261012/source/20893.bc -disable-output
+#8 0x0000783f1c8660ad (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#9 0x0000783f1c862ddc llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-delay-identities-20261012/early-guard-original-refusals.json.gz,0,json,[3].emitted,false
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv.length,16
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[2],-cpu
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[3],host
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[4],-smp
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[5],4
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[6],-m
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[7],1024
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[8],-kernel
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bzImage
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[10],-initrd
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-function-identities-20261012/load-before/original-before.initramfs.gz
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[12],-append
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[14],-nographic
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,argv[15],-no-reboot
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,image_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,loader_sha256,f5974bcba8ab4fac6857dfafb7900243099c8acf6bb38af54be3f55d2665d254
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,objects.use_tsc_delay,6dc6ffa7a5c3448d023f4a91df707b883e7cae7b37c6aafb43cf79784ef4a934
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,objects.use_tpause_delay,255e9831f2e6b292837aaa6e89dd938b32409b884f6bac9fbaa43be55e354280
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,objects.use_mwaitx_delay,a07065026e49305b4de5aa50bbd6ed9fb98bcdb818c01d66ca6317eb0c8c77b7
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,objects.read_current_timer,c12128319cc14f58e2c3d7f43f5481cc945c19a7385c5d16a119d2382b1323de
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,elapsed_seconds,7.540819369256496
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,complete,true
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,guest_rc,0
+sc-native-delay-identities-20261012/original-before.identity.json.gz,0,json,executed,false
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/before-use_mwaitx_delay/types.bc
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[4],use_mwaitx_delay
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/before-use_mwaitx_delay/driver.bc
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/before-use_mwaitx_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv.length,14
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[0],clang++-18
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[1],-I/usr/lib/llvm-18/include
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[2],-std=c++17
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[3],-fno-exceptions
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[4],-funwind-tables
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[5],-D_GNU_SOURCE
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[6],-D__STDC_CONSTANT_MACROS
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[7],-D__STDC_FORMAT_MACROS
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[8],-D__STDC_LIMIT_MACROS
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[9],-std=c++17
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[10],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/lib
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[11],-I/workspaces/repository/.build/sc-function-identities-20261012/compiler/kernel/tools/include
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[12],-MM
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,argv[13],/workspaces/repository/.build/sc-function-identities-20261012/compiler/tools/componentizer/btf_type_pass.cpp
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks.length,57
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[0].path,tools/componentizer/btf_image_types.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[0].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[1].path,tools/componentizer/btf_image.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[1].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[2].path,kernel/tools/lib/bpf/btf.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[2].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[3].path,kernel/tools/lib/bpf/libbpf_common.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[3].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[4].path,kernel/tools/lib/bpf/libbpf_version.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[4].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[5].path,kernel/tools/lib/bpf/libbpf.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[5].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[6].path,kernel/tools/lib/bpf/libbpf_legacy.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[6].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[7].path,tools/componentizer/whole_kernel/btf_function_names.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[7].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[8].path,tools/componentizer/debug_linkage.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[8].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[9].path,tools/componentizer/btf_object_layout.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[9].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[10].path,tools/componentizer/idioms/source_initializer_witnesses.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[10].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[11].path,tools/componentizer/plan/koperation_result.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[11].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[12].path,tools/componentizer/debug_linkage.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[12].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[13].path,tools/componentizer/idioms/readonly_source_types.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[13].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[14].path,tools/componentizer/idioms/readonly_record_views.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[14].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[15].path,tools/componentizer/idioms/numeric_address_uses.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[15].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[16].path,tools/componentizer/idioms/writable_scalar_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[16].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[17].path,tools/componentizer/idioms/required_writer_declarations.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[17].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[18].path,tools/componentizer/idioms/checked_pointer_reads.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[18].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[19].path,tools/componentizer/idioms/numeric_pointer_reads.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[19].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[20].path,tools/componentizer/idioms/pointer_representation_stores.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[20].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[21].path,tools/componentizer/idioms/source_pointer_storage.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[21].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[22].path,tools/componentizer/idioms/joined_writer_offsets.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[22].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[23].path,tools/componentizer/idioms/bounded_writer_offsets.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[23].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[24].path,tools/componentizer/idioms/writer_pointer_slots.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[24].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[25].path,tools/componentizer/idioms/read_loads.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[25].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[26].path,tools/componentizer/idioms/global_read_address_cells.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[26].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[27].path,tools/componentizer/idioms/indexed_global_scalar_reads.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[27].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[28].path,tools/componentizer/idioms/loaded_word_reads.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[28].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[29].path,tools/componentizer/idioms/writable_record_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[29].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[30].path,tools/componentizer/btf_image_types.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[30].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[31].path,tools/componentizer/idioms/joined_writer_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[31].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[32].path,tools/componentizer/idioms/strided_writer_offsets.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[32].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[33].path,tools/componentizer/idioms/literal_pointer_storage.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[33].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[34].path,tools/componentizer/idioms/record_representation_transfers.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[34].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[35].path,tools/componentizer/idioms/user_address_values.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[35].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[36].path,tools/componentizer/idioms/incoming_address_copies.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[36].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[37].path,tools/componentizer/idioms/checked_read_body.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[37].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[38].path,tools/componentizer/idioms/mutable_address_copies.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[38].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[39].path,tools/componentizer/idioms/writable_source_record_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[39].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[40].path,tools/componentizer/idioms/numeric_union_storage.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[40].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[41].path,tools/componentizer/idioms/writable_byte_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[41].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[42].path,tools/componentizer/idioms/same_object_pointer_differences.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[42].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[43].path,tools/componentizer/component_link/unit_types.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[43].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[44].path,tools/componentizer/idioms/optional_record_writers.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[44].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[45].path,tools/componentizer/idioms/inlined_scalar_outputs.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[45].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[46].path,tools/componentizer/idioms/buffer_size_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[46].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[47].path,tools/componentizer/btf_image.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[47].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[48].path,tools/componentizer/idioms/image_nonnull_contracts.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[48].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[49].path,tools/componentizer/idioms/image_nonnull_arguments.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[49].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[50].path,tools/componentizer/idioms/fixed_memory_equality.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[50].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[51].path,tools/componentizer/idioms/pointer_exchange_values.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[51].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[52].path,tools/componentizer/plan/koperation_result.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[52].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[53].path,tools/componentizer/native_set/declarations.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[53].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[54].path,tools/componentizer/native_set/forwarded_addresses.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[54].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[55].path,tools/componentizer/idioms/user_address_values.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[55].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[56].path,tools/componentizer/btf_storage_types.h
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,checks[56].matches_head,true
+sc-native-delay-identities-20261012/compiler-dependencies.json.gz,0,json,changed.length,0
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv.length,6
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[0],opt-18
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[1],-load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[3],/workspaces/repository/.build/sc-function-identities-20261012/source/20893.bc
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[4],-o
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,argv[5],/workspaces/repository/.build/sc-function-identities-20261012/read_current_timer-native.bc
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,stdout,"{""native_entries"":2,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sc-native-delay-identities-20261012/read_current_timer-native.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,.length,8
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[0].function,use_tsc_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[0].label,before
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[0].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-function-identities-20261012/before-use_tsc_delay/use_tsc_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[0].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[1].function,use_tsc_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[1].label,after
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[1].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-function-identities-20261012/after-use_tsc_delay/use_tsc_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[1].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[2].function,use_tpause_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[2].label,before
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[2].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[2].object,/workspaces/repository/.build/sc-function-identities-20261012/before-use_tpause_delay/use_tpause_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[2].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[3].function,use_tpause_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[3].label,after
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[3].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[3].object,/workspaces/repository/.build/sc-function-identities-20261012/after-use_tpause_delay/use_tpause_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[3].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[4].function,use_mwaitx_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[4].label,before
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[4].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[4].object,/workspaces/repository/.build/sc-function-identities-20261012/before-use_mwaitx_delay/use_mwaitx_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[4].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[5].function,use_mwaitx_delay
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[5].label,after
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[5].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[5].object,/workspaces/repository/.build/sc-function-identities-20261012/after-use_mwaitx_delay/use_mwaitx_delay.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[5].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[6].function,read_current_timer
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[6].label,before
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[6].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[6].object,/workspaces/repository/.build/sc-function-identities-20261012/before-read_current_timer/read_current_timer.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[6].driver_rc,0
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[7].function,read_current_timer
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[7].label,after
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[7].stage,compiled
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[7].object,/workspaces/repository/.build/sc-function-identities-20261012/after-read_current_timer/read_current_timer.o
+sc-native-delay-identities-20261012/source-driver-builds.json.gz,0,json,[7].driver_rc,0
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/read_current_timer/types.bc
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[4],read_current_timer
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/after-read_current_timer/driver.bc
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-read_current_timer/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/after-read_current_timer/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-read_current_timer/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-read_current_timer/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/original-before.serial.log.gz,19,repeated_observation,occurrences,2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,19,repeated_observation,last_source_line,24
+sc-native-delay-identities-20261012/original-before.serial.log.gz,14,observation,text,libbpf: failed to find BTF for extern 'delay_loop' [7] section: -2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,15,observation,text,/use_tsc_delay.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,15,field,rc,-2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,15,field,stage,open
+sc-native-delay-identities-20261012/original-before.serial.log.gz,15,field,executed,false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,19,observation,text,libbpf: failed to find BTF for extern 'delay_halt' [7] section: -2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,20,observation,text,/use_tpause_delay.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,20,field,rc,-2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,20,field,stage,open
+sc-native-delay-identities-20261012/original-before.serial.log.gz,20,field,executed,false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,25,observation,text,/use_mwaitx_delay.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,25,field,rc,-2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,25,field,stage,open
+sc-native-delay-identities-20261012/original-before.serial.log.gz,25,field,executed,false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,29,observation,text,libbpf: failed to find BTF for extern 'delay_tsc' [11] section: -2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,30,observation,text,/read_current_timer.o FAIL rc=-2 stage=open executed=false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,30,field,rc,-2
+sc-native-delay-identities-20261012/original-before.serial.log.gz,30,field,stage,open
+sc-native-delay-identities-20261012/original-before.serial.log.gz,30,field,executed,false
+sc-native-delay-identities-20261012/original-before.serial.log.gz,31,observation,text,NATIVE_CONTROL_FAILURES=4
+sc-native-delay-identities-20261012/original-before.serial.log.gz,31,field,NATIVE_CONTROL_FAILURES,4
+sc-native-delay-identities-20261012/original-before.serial.log.gz,42,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3419968 (timeout)
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/use_tsc_delay/types.bc
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[4],use_tsc_delay
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/after-use_tsc_delay/driver.bc
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_tsc_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/after-use_tsc_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_tsc_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_tsc_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,tools/componentizer/btf_type_pass.cpp,0440dbd0dfad0511555c80c2684778ebee616818e225f459626791a324f8218f
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,tools/componentizer/native_set/initializer_references.h,d0a7b6c31a4da5b16760c24ba7a4a725a883c7295213fcd78a73d1e527280445
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,tools/componentizer/native_set/test_native_set.py,3f47b7bcf549c4de5f8f30bb817c31db7e922a9b88c8c16f8df7b224ede23114
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,docs/lessons/linker-address-versus-storage.md,0ca2a2403263030965230ebfb04b721eee2cbefe0e46f07bf81aac49033fe795
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,docs/native-set.md,35cce07174ac410ef24c97d202c285a36a9807d811250855814dfc085a01530b
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,docs/implementation.md,082642ebe6e895d45d71243f843e039aab89e7a2bf7f8768fc2eba14774bc85f
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,experiments/sc-static-calls/PRIORITY.md,68596c4e97f216018ce6ba34fb86524ab1b6f20de5588009333890e21e3e104e
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md,400b19e1caa5a1bc8f1b65e896292128bcf8cbdf97d631ede89196dfb0e5c385
+sc-native-delay-identities-20261012/publication-expected.json.gz,0,json,experiments/sc-static-calls/native-delay-identities-20261012.csv,0726ad1f7eb5b292c6145cc5fc0c31c146fe3b4e6fe603955b329f5a7d938cb0
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,.length,4
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[0].function,use_tsc_delay
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[0].stage,compiled
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[0].message,
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-function-identities-20261012/use_tsc_delay/program.o
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[0].import,"{""native_entries"":2,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}"
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[1].function,use_tpause_delay
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[1].stage,compiled
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[1].message,
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-function-identities-20261012/use_tpause_delay/program.o
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[1].import,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}"
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[2].function,use_mwaitx_delay
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[2].stage,compiled
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[2].message,
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[2].object,/workspaces/repository/.build/sc-function-identities-20261012/use_mwaitx_delay/program.o
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[2].import,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}"
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[3].function,read_current_timer
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[3].stage,compiled
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[3].message,
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[3].object,/workspaces/repository/.build/sc-function-identities-20261012/read_current_timer/program.o
+sc-native-delay-identities-20261012/scoped-compilation.json.gz,0,json,[3].import,"{""native_entries"":2,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""native_inline_frames"":0,""native_inline_refusals"":0}"
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv.length,9
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/driver
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[1],--input
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-function-identities-20261012/use_mwaitx_delay/types.bc
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[3],--entry
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[4],use_mwaitx_delay
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[5],--btf
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[7],--out
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-function-identities-20261012/after-use_mwaitx_delay/driver.bc
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/driver.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/codegen.json.gz,0,json,rc,0
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/codegen.json.gz,0,json,stdout,
+sc-native-delay-identities-20261012/after-use_mwaitx_delay/codegen.json.gz,0,json,stderr,
+sc-native-delay-identities-20261012.tar.gz:artifact-counts,0,json,regular_files,119
+sc-native-delay-identities-20261012.tar.gz:artifact-counts,0,json,member_bytes,2124070
+sc-native-delay-identities-20261012.tar.gz:artifact-counts,0,json,extensions..gz,119
