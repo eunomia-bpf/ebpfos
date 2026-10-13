@@ -6,11 +6,17 @@
 | Require bounded input memory despite stored address bits | 0/3 originals; callback 151 clears NULL stop; WK pending | 2,048 separate-native KVM pairs, zero differences |
 | Preserve enclosing coordinates in source write sets | 0/3 originals; two stores now produce the missing field row | Pending; originals still reject before writes |
 
-**Current stops:** rotate: `arg#0 requires BTF object offset 136` from its
-map diagnostic caller; callback 151: `R2 invalid mem access 'scalar'` after
-loading its parent word; callback 152: `R8 invalid mem access 'scalar'`.
+**Current stops:** real callback 151: `R2 invalid mem access 'scalar'` at
+instruction 12, after its parent-word load at 9; real callback 152:
+`R8 invalid mem access 'scalar'` at 12, after its child load at 10.
+Neither reaches rotate. Rotate's separate map diagnostic caller rejects
+`arg#0 requires BTF object offset 136`; this is not a real-caller body verdict.
 Saved WK `wk-20261013T084455Z` had rejected rotate beyond `rb_node +24`.
 All scoped KVM checks retain actual callback/rotate bodies and admit none.
+Both callbacks enter with `mem(sz=24)`: its loads supply scalars. The parent
+field is also declared `unsigned long`, not a BTF pointer. The existing
+pointer/tag KOperation preserves a supplied pointer; it cannot decode that
+field into one. A nonzero test proves neither pointee nor enclosing allocation.
 
 Five BTF host controls and 144 nullability controls pass. Anonymous-member
 lookup changes capability discovery, preserving nominal identity/caller checks.

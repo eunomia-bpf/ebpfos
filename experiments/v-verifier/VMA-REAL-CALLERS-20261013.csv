@@ -24,3 +24,6 @@ enclosing-field-authority,vma_interval_tree_augment_rotate,-13,0,3,arg#0 require
 enclosing-field-authority,__ebpfos_callback_151,-13,0,11,R2 invalid mem access 'scalar',results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
 enclosing-field-authority,__ebpfos_callback_152,-13,0,11,R8 invalid mem access 'scalar',results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
 enclosing-field-differential,not executed,,pending,,originals still reject before writes,
+saved-stop-readback,__ebpfos_callback_151,-13,0,11,insn9 loads parent word from mem(sz24) as scalar; insn10 tests nonzero; insn12 dereferences scalar R2; rotate not reached,results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
+saved-stop-readback,__ebpfos_callback_152,-13,0,11,insn10 loads child from mem(sz24) as scalar; insn11 tests nonzero; insn12 dereferences scalar R8; rotate not reached,results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz
+saved-stop-readback,vma_interval_tree_augment_rotate,-13,0,3,insn4 diagnostic map caller lacks native enclosing object at offset136; body not reached,results/v-vma-real-callers-20261013/field-authority-scoped/kvm/0.tar.gz

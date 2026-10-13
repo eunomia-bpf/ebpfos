@@ -39,4 +39,13 @@ with zero differences; baseline rejects. Its first runner invocation used the
 source name instead of the emitted BTF name, so admission alone executed no
 BPF cases. Original VMA admissions remain zero.
 
+The same saved three-object check distinguishes the callers from the diagnostic
+entry: callback 151 fails at instruction 12 after loading the integer parent
+word at 9; callback 152 fails at 12 after loading its child from `PTR_TO_MEM`
+at 10. Neither reaches rotate. The existing pointer/tag KOperation returns its
+supplied pointer unchanged; its scalar mask cannot establish a pointer from
+either reload. A nonzero branch is insufficient. The adjacent VMA CSV records
+these exact instructions from the retained KVM log; no new execution or
+admission is claimed.
+
 [Narrowed numeric displacement](narrowed-alignment-displacement.md), [numeric storage refusal](numeric-code-storage-origin.md), [mixed-plugin helpers](mixed-plugin-inline-helper-interposition.md), [typedef widths](debug-typedef-width-follows-base.md), [global execution attribution](global-verification-attribution.md).
