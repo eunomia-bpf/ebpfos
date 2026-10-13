@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox CR4 dependency bulk/CSV](native-cr4-update-20261013.md): **841 overlapping
+BusyBox closures**, P-owned losses 0 in WK `184705Z`. All **214 / 157 / 57**,
+image `4c2f896b38d4`; original `cr4_update_irqsoff` added through bulk BTF selection.
+Fixed-input source imports 6→7; both source/canonical arms emit, **0 admissions**.
+Paired actual source loads clear the ordinary CR4 dependency and expose missing
+caller BTF for `__tracepoint_write_msr` (V/P); canonical control retains its real
+trace callee. No entry differential or Linux entry execution. WK image and
+`.build/p-native-cr4-update-20261013/source-units/xstate.native.bc` are ready.
+
 [BusyBox debug-register/XCR bulk/CSV](native-xcr-debug-20261013.md): **841 overlapping
 BusyBox closures each**, P-owned losses 0 in WK `184705Z`. All **213 / 156 / 57**,
 image `c7a04cb694ad`; three unchanged scalar header boundaries added in one bulk.

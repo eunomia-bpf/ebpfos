@@ -140,3 +140,13 @@ fails an ordinary `cr4_update_irqsoff` extern whose image FUNC exists (39816);
 its real compiled body or declared native registration is still required.
 Raw BTF queries, registration and caller logs:
 `results/p-native-xcr-debug-20261013/`.
+
+The [CR4 dependency bulk/CSV](../../experiments/p-asm-files/native-cr4-update-20261013.md)
+registers that original dependency and the paired source load moves past it.
+The next `__tracepoint_write_msr` extern failure has a different layer:
+image VAR 30394 exists, but the caller object has no corresponding VAR BTF.
+Registering more functions cannot restore missing caller object metadata.
+The canonical control also retains its real `__do_trace_write_msr` dependency;
+its image FUNC alone does not satisfy the ordinary caller. The unchanged
+verifier sees neither body yet. Actual image/object readback and both source
+arms are in `results/p-native-cr4-update-20261013/`.

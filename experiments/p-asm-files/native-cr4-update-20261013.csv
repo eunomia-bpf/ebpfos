@@ -1,0 +1,138 @@
+group,item,value,evidence
+priority,fpu__init_cpu_xstate BusyBox closures,841,results/wk-history/wk-20261013T184705Z.tar.gz: summary.json.gz
+regressions,P-owned admission losses,0,results/wk-history/wk-20261013T184705Z.tar.gz: admission_losses.functions
+bulk,declared,214,readback.json.gz
+bulk,registered,157,readback.json.gz
+bulk,unavailable,57,readback.json.gz
+bulk,image_sha256,4c2f896b38d48839456a7421b06ac340bcaac4110f0b44d186f7935b358495fb,readback.json.gz
+bulk,additional,1,selection.json.gz
+unavailable,__clear_user,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__mb,missing unique original FUNC prototype,selection.json.gz
+unavailable,__monitor,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__monitorx,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__next_mem_range,more than five physical BPF arguments,selection.json.gz
+unavailable,__next_mem_range_rev,more than five physical BPF arguments,selection.json.gz
+unavailable,__perf_event_stop,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__rmb,missing unique original FUNC prototype,selection.json.gz
+unavailable,__vfs_getxattr,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,__vfs_removexattr,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,__wake_up_common,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,__wmb,missing unique original FUNC prototype,selection.json.gz
+unavailable,arch___change_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch___clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch___set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_get_random_longs,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_get_random_seed_longs,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_test_and_clear_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,arch_test_and_set_bit,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,blake2s_compress,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,clflush,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,clflushopt,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,clwb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,copy_mc_enhanced_fast_string,missing unique original FUNC prototype,selection.json.gz
+unavailable,copy_page,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,copy_to_nontemporal,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,csum_partial_copy_generic,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,event_triggers_call,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,filter_match_preds,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,fwnode_property_present,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,fwnode_property_read_int_array,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,insb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,insl,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,insw,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,kallsyms_lookup_names,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memcpy,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memmove,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memset,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,memset16,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memset32,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,memset64,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,native_flush_tlb_global,missing unique original FUNC prototype,selection.json.gz
+unavailable,native_set_ldt,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsb,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsl,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,outsw,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,raw_copy_from_user,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,rdmsr_safe_regs,assembly pointer extent has no source contract,selection.json.gz
+unavailable,sha256_blocks_avx,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_avx2,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_ni,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_blocks_ssse3,variable buffer/string extent has no BTF contract,selection.json.gz
+unavailable,sha256_finup_2x_arch,missing unique original FUNC prototype,selection.json.gz
+unavailable,text_poke,void-pointer extent has no BTF contract,selection.json.gz
+unavailable,wrmsr_safe_regs,assembly pointer extent has no source contract,selection.json.gz
+BTF,cr4_update_irqsoff func_id,39817,readback.json.gz
+BTF,cr4_update_irqsoff prototype_id,19460,readback.json.gz
+BTF,cr4_update_irqsoff result,"{""id"": 0, ""name"": ""void"", ""size"": 0}",readback.json.gz
+BTF,cr4_update_irqsoff arguments,"[{""argument_name"": ""set"", ""id"": 61382, ""name"": ""unsigned long"", ""size"": 8}, {""argument_name"": ""clear"", ""id"": 61382, ""name"": ""unsigned long"", ""size"": 8}]",readback.json.gz
+identity,original_boundary,arch/x86/kernel/cpu/common.c,inputs.json.gz
+identity,boundary_source_sha256,8cccdf3fbb2fc446b0a437137046abb92c7370452fdfc8e7fd546327ca903a7a,inputs.json.gz
+identity,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,inputs.json.gz
+identity,compiler_source_commit,95ae44c81d49f9d71fdd5e90e78667180b37e70b,inputs.json.gz
+identity,types_plugin_sha256,81218801b73a7be3a5b54e59ae1b16ec076c085639f5065df6f3593510092644,inputs.json.gz
+identity,assembly_plugin_sha256,5e3ce9259111839d8bf15a5e467040d5c829cfd36eab80345f4a90bc7388d938,inputs.json.gz
+identity,source_input,/tmp/p-native-xcr-debug-20261013/after-xstate.bc,inputs.json.gz
+identity,source_input_sha256,1e7865d0a5767e50a32c7f575486a5fdf2af636fe3e3566e3d54ad9c71670d8a,inputs.json.gz
+identity,canonical_scoped_input_sha256,db296b71361956785069eabda39a81a7bdbc07abd0687798b62d0821431f6ffc,inputs.json.gz
+identity,registration_entry_tests,0,inputs.json.gz
+identity,linux_caller_invoked,False,inputs.json.gz
+identity,canonical_inputs_copied,False,inputs.json.gz
+identity,boundary_source_matches_committed_linux,True,inputs.json.gz
+identity,boundary_source_git_blob,a4268c47f2bc3576ac1f3f84e6b91466cc991e5d,inputs.json.gz
+source compile,before fpu__init_cpu_xstate,compiled rc=0,compile-results.json.gz
+source compile,after fpu__init_cpu_xstate,compiled rc=0,compile-results.json.gz
+canonical compile,before fpu__init_cpu_xstate,compiled rc=0,canonical-results.json.gz
+canonical compile,after fpu__init_cpu_xstate,compiled rc=0,canonical-results.json.gz
+source imports,before fpu__init_cpu_xstate,6,imports.json.gz
+source imports,after fpu__init_cpu_xstate,7,imports.json.gz
+canonical imports,before fpu__init_cpu_xstate,5,canonical-imports.json.gz
+canonical imports,after fpu__init_cpu_xstate,5,canonical-imports.json.gz
+actual caller,source before fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,source before fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,source before fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,source before fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,source before fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,source before fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,source after fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate rc,-2,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate errno,2,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate stage,open,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate load_instructions,0,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate global_functions,0,load-results.json.gz
+actual caller,canonical before fpu__init_cpu_xstate verifier_log_bytes,0,load-results.json.gz
+actual caller,source-before stop,cr4_update_irqsoff ordinary extern,callers/source-before-xstate.libbpf.gz
+actual caller,source-after stop,__tracepoint_write_msr missing caller extern BTF,callers/source-after-xstate.libbpf.gz
+actual caller,canonical-before stop,__do_trace_write_msr ordinary extern,callers/canonical-before-xstate.libbpf.gz
+extern readback,image __do_trace_write_msr,"{""btf_id"": 27305, ""function"": ""__do_trace_write_msr"", ""kind"": 12, ""profile"": ""image"", ""type"": 15727}",remaining-externs.json.gz
+extern readback,image __tracepoint_write_msr,"{""btf_id"": 30394, ""function"": ""__tracepoint_write_msr"", ""kind"": 14, ""profile"": ""image"", ""type"": 60459}",remaining-externs.json.gz
+extern readback,image cr4_update_irqsoff,"{""btf_id"": 39817, ""function"": ""cr4_update_irqsoff"", ""kind"": 12, ""profile"": ""image"", ""type"": 19460}",remaining-externs.json.gz
+extern readback,source-before cr4_update_irqsoff,"{""btf_id"": 11, ""function"": ""cr4_update_irqsoff"", ""kind"": 12, ""profile"": ""source-before"", ""type"": 10}",remaining-externs.json.gz
+extern readback,source-after cr4_update_irqsoff,"{""btf_id"": 11, ""function"": ""cr4_update_irqsoff"", ""kind"": 12, ""profile"": ""source-after"", ""type"": 10}",remaining-externs.json.gz
+extern readback,canonical-before __do_trace_write_msr,"{""btf_id"": 24, ""function"": ""__do_trace_write_msr"", ""kind"": 12, ""profile"": ""canonical-before"", ""type"": 22}",remaining-externs.json.gz
+extern readback,canonical-before __tracepoint_write_msr,"{""btf_id"": 44, ""function"": ""__tracepoint_write_msr"", ""kind"": 14, ""profile"": ""canonical-before"", ""type"": 33}",remaining-externs.json.gz
+guest,registration complete,True,registration.guest.json.gz
+guest,registration returncode,0,registration.guest.json.gz
+guest,registration elapsed_seconds,8.567850664258003,registration.guest.json.gz
+guest,registration host_reclaimed,True,registration.guest.json.gz
+guest,registration source_admission_claim,False,registration.guest.json.gz
+guest,registration wall timeout seconds,240,registration.command.json.gz; tools/kvm_guest.py
+guest,callers complete,True,callers.guest.json.gz
+guest,callers returncode,0,callers.guest.json.gz
+guest,callers elapsed_seconds,8.067461271770298,callers.guest.json.gz
+guest,callers host_reclaimed,True,callers.guest.json.gz
+guest,callers source_admission_claim,False,callers.guest.json.gz
+guest,callers wall timeout seconds,240,callers.command.json.gz; tools/kvm_guest.py
+registration,native set initcall rc,0,registration/execution.log.gz
+scope,new admissions,0,load-results.json.gz
+scope,native-entry differential tests,0,docs/native-set.md: stage decision
+scope,canonical after load,False,canonical-check.py completed after load selection; no verdict claimed
+diagnostic,canonical setup syntax error corrected before execution,1,canonical-setup-error.log.gz
+scope,Linux caller invoked,False,load.py.gz: admission only
+publication,kernel commit,3b808610395be8ae6710b933608fde841bcc32a8,kernel-publication.json.gz

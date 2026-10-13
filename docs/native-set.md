@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox CR4 dependency bulk/CSV](../experiments/p-asm-files/native-cr4-update-20261013.md):
+**214 declared / 157 registered / 57 unavailable**, image `4c2f896b38d4`.
+The original out-of-line CR4 update covers the 841-path xstate caller class in
+WK `184705Z`. Registration succeeds; paired source loads clear its native
+boundary and expose the `__tracepoint_write_msr` caller-BTF gap (P/V).
+No new admission, hardware lifting, KOperation or native-entry differential.
+WK handoff includes the complete bound source xstate unit before source linking.
+
 [BusyBox debug-register/XCR bulk/CSV](../experiments/p-asm-files/native-xcr-debug-20261013.md):
 **213 declared / 156 registered / 57 unavailable**, image `c7a04cb694ad`.
 Three original scalar header functions cover the 841-path caller class in
@@ -390,6 +398,8 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `native_set_debugreg` | Original debug-register setter: `hw_breakpoint_restore` and `use_temporary_mm`, each 841 BusyBox closures in WK 184705Z | P / V / SC |
 | `xgetbv` | Original XCR getter: `copy_fpstate_to_sigframe`, 841 BusyBox closures in WK 184705Z | P / V / SC |
 | `xsetbv` | Original XCR setter: `fpu__init_cpu_xstate`, 841 BusyBox closures in WK 184705Z | P / V / SC |
+
+| `cr4_update_irqsoff` | Original IRQ-disabled CR4 shadow/hardware update; `fpu__init_cpu_xstate` blocks 841 BusyBox closures in WK 184705Z; original caller CPU/IRQ obligations retained | P / V / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 
