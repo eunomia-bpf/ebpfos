@@ -1,0 +1,2 @@
+function,completed_run,busybox_paths,cause,owner,source,native_aware_admission,next_candidate
+find_deepest_state,wk-20261012T163930Z,841,verifier_limit: The sequence of # jumps is too complex.,U,docs/history/wk-runs/wk-busybox-coverage-20261012.csv,pending,acpi_ps_get_arg

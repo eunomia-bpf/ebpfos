@@ -1,0 +1,10 @@
+category,cases,visits,events,backedges,disabled_skips,latency_skips,timer_skips,updates,raw
+selection_grid,2816,11520,25636,9216,2752,6236,647,1885,results/proto-idle-deepest-20261013-01
+all_flag_bits,576,5184,16128,4608,0,0,18,5166,results/proto-idle-deepest-20261013-01
+disable_word_width,162,1458,3874,1296,135,392,0,931,results/proto-idle-deepest-20261013-01
+nonpositive_count_diagnostic,9,0,9,0,0,0,0,0,results/proto-idle-deepest-20261013-01
+fallback_zero,1751,5781,11846,4551,1526,4196,59,0,results/proto-idle-deepest-20261013-01
+earliest_maximum_tie,179,1125,2461,946,229,635,39,222,results/proto-idle-deepest-20261013-01
+unsigned_high_latency,76,465,1109,389,83,196,40,146,results/proto-idle-deepest-20261013-01
+exact_latency_limit,193,1308,3047,1115,92,886,42,288,results/proto-idle-deepest-20261013-01
+ten_slot_scan,994,8946,24791,7952,647,1747,128,6424,results/proto-idle-deepest-20261013-01

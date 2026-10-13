@@ -960,3 +960,21 @@ encoding refinement, registration, product change or new KOperation. Live
 mount lifetime, locking, caller authority and compiled entry remain open;
 native-aware ranking is pending. Next distinct BusyBox candidate:
 `find_deepest_state`, subject to WK re-ranking and existing measurements.
+
+The [deepest-idle-state prototype/CSVs](../experiments/proto/idle-deepest-verified-steps/README.md)
+uses the actual three-argument `find_deepest_state` specialization, a jump-limit
+blocker on 841 completed-WK BusyBox paths. Forbidden flags are fixed to timer
+stop, s2idle false. The unchanged one-edge cut admits at 320/389 processed
+instructions; uncut exceeds 8,193 jumps. All 7,126 separate-native/JIT
+comparisons preserve 91,294 ordered reads, zero errors; 3,563 original calls
+match independent candidate ranking. Strict unsigned latency improvement keeps
+the first equal tie and the winning latency/index pair through resumption.
+Native reads recover 15,120 backedges, matching every single-step phase.
+The README gives U exact cut placement, the unchanged 192-byte record and
+resumption without rereading count. Counts stay within ten slots; nine negative
+counts are explicit no-loop diagnostics, with no bound assumption added.
+Other logical variants, callbacks and actual CPU-idle transitions are untested.
+No failed build/guest, encoding refinement, registration, product change or
+new KOperation. Live field/lifetime contracts, caller admission and compiled
+entry remain open; native-aware ranking is pending. Next distinct BusyBox
+candidate: `acpi_ps_get_arg`, subject to WK re-ranking and existing measurements.

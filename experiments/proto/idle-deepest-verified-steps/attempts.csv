@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+1,0,0,actual three-argument original/clone/ranked candidate model and both returning forms execute,results/proto-idle-deepest-20261013-01
+2,unrun,0,same exact objects/image; named global loads only,results/proto-idle-deepest-20261013-02

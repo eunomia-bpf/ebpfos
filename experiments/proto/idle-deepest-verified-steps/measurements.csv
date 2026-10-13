@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-7,0,0,0,48,0,1,1,0,69667,1000000,1038,1038,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,201,results/proto-idle-deepest-20261013-01,unrun
+1,0,191,1030,9248,192,18,1,0,1,320,1000000,21,21,1,1,0,3563,45647,0,25809,15120,8,0,,57328,results/proto-idle-deepest-20261013-02,results/proto-idle-deepest-20261013-01
+16,0,254,1315,9248,192,18,1,0,1,389,1000000,28,28,1,1,1,3563,45647,0,10689,0,0,0,,68217,results/proto-idle-deepest-20261013-02,results/proto-idle-deepest-20261013-01
