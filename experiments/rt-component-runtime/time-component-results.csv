@@ -1,0 +1,7 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,failures,accepted,completed,deferred,input_refusals,registered_calls
+rt-time-component-20261013-03,native,9,9,9,144,8,41,0,,,,,
+rt-time-component-20261013-03,compiled,9,9,9,144,8,41,0,,,,,
+rt-time-component-20261013-04,native,9,9,9,144,8,41,0,,,,,
+rt-time-component-20261013-04,compiled,9,9,9,144,8,41,0,,,,,
+rt-time-component-accounting-regression-20261013-01,native,,,,354,,,0,153,153,8,47,8
+rt-time-component-accounting-regression-20261013-01,compiled,,,,354,,,0,153,153,8,47,8

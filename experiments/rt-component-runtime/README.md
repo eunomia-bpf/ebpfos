@@ -1359,3 +1359,40 @@ Both new raw roots retain compressed output and work archives. The invalid
 inverse is a diagnostic cold journal input; no executable binding or source
 object is corrupted. This step adds no product algorithm, gate, KOperation,
 kernel change, original admission or live BusyBox replacement.
+
+## Exported Linux time normalization under switching, 2026-10-13
+
+[Analysis and 13 CSVs](time-component-analysis.md) add the BusyBox-path export
+`set_normalized_timespec64`. WK records its body and dependency closure admitted.
+It owns updates to the two fields of a 16-byte `timespec64`, has no ordinary
+callees or source registrations, and has real Linux clock/timer callers. The
+native oracle is the exact original function selected from canonical native IR;
+the compiled body uses WK's already-prepared unit. No source body is handwritten
+or replaced by a native implementation in the compiled guest.
+
+One object per compiled version contains the entry and source subprogram.
+Symbol, BTF prototype and all owned layouts bind before publication. Independent
+compiled C loads, selects, closes admission, drains, publishes and retires each
+version. A held old call blocks switching and close. New-version normalization
+runs before old retirement; its completed state survives that close. Both
+versions share the actual retained state map. All six guests pass: two complete
+time pairs and a fresh preceding accounting pair. All 56 comparisons pass.
+Each time guest executes 144 calls, nine loads/closes/publications and eight
+held switches. Final state is seconds -4, nanoseconds 999999999. The final
+compiled publication median is 6.470 us; ordinary entry-call median is 1.495 us,
+including test-run transport. This adds one privately exercised BusyBox-path
+function; live BusyBox replacement remains zero. No layout migration is claimed.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --out results/rt-time-component-20261013-04
+python3 experiments/rt-component-runtime/extract_time.py \
+  --run results/rt-time-component-20261013-04 \
+  --first results/rt-time-component-20261013-03 \
+  --regression results/rt-time-component-accounting-regression-20261013-01 \
+  --attempts results/rt-time-component-20261013-01 results/rt-time-component-20261013-02
+```
+
+The first two host attempts retain the full-translation-unit build failure and
+BTF ambiguity caused by a fixture omitting source typedefs. The repaired fixture
+uses Linux's actual `time64_t`/`__s64` chain; no linker check is weakened. All raw
+output is compressed, and the canonical IR, BTF and image are reused in place.

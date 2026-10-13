@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-component-20261013-03,native,set_normalized_timespec64,3451,"separate native kernel trace, not component replacement"
+rt-time-component-20261013-03,compiled,set_normalized_timespec64,3335,"separate native kernel trace, not component replacement"
+rt-time-component-20261013-04,native,set_normalized_timespec64,3355,"separate native kernel trace, not component replacement"
+rt-time-component-20261013-04,compiled,set_normalized_timespec64,3511,"separate native kernel trace, not component replacement"

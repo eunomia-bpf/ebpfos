@@ -1,0 +1,3 @@
+run,scope,diagnostic
+rt-time-component-20261013-01,host preparation; no KVM guest,RuntimeError: linux-native: ents.h:10:
+rt-time-component-20261013-02,host preparation; no KVM guest,RuntimeError: link-component1: ambiguous interface layout: v1_set_normalized_timespec64:timespec64

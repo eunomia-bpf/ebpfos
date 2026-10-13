@@ -1,0 +1,57 @@
+run,stream,rows,comparison,verdict
+rt-time-component-20261013-03,cases.csv,144,complete native/eBPF stream,pass
+rt-time-component-20261013-03,ownership.csv,26,complete native/eBPF stream,pass
+rt-time-component-20261013-03,held.csv,8,complete native/eBPF stream,pass
+rt-time-component-20261013-03,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-component-20261013-04,cases.csv,144,complete native/eBPF stream,pass
+rt-time-component-20261013-04,ownership.csv,26,complete native/eBPF stream,pass
+rt-time-component-20261013-04,held.csv,8,complete native/eBPF stream,pass
+rt-time-component-20261013-04,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-component-20261013-04,cases.csv,144,complete first/final time workflow unchanged,pass
+rt-time-component-20261013-04,ownership.csv,26,complete first/final time workflow unchanged,pass
+rt-time-component-20261013-04,held.csv,8,complete first/final time workflow unchanged,pass
+rt-time-component-20261013-04,verdict.csv,1,complete first/final time workflow unchanged,pass
+rt-time-component-20261013-04,manager.o,2,unchanged executable sections with timing and CPU placement,pass
+rt-time-component-20261013-04,v1.o,1,unchanged executable sections with timing and CPU placement,pass
+rt-time-component-20261013-04,v2.o,1,unchanged executable sections with timing and CPU placement,pass
+rt-time-component-20261013-04,component1.o,2,unchanged executable sections with timing and CPU placement,pass
+rt-time-component-20261013-04,component2.o,2,unchanged executable sections with timing and CPU placement,pass
+rt-time-component-accounting-regression-20261013-01,verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,cases.csv,177,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,policy.csv,73,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,inflight.csv,24,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,effects.csv,66,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,effect-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered.csv,103,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered-inputs.csv,127,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered-input-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,held-state.csv,32,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,ordinary-registered.csv,128,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,ordinary-registered-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,storage.csv,51,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,storage-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered-storage.csv,87,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,registered-storage-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,storage-rotation.csv,104,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,storage-rotation-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,runtime.csv,34,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,runtime-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,reference-handover.csv,32,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,reference-handover-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,runtime-parking.csv,105,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,runtime-parking-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,parking-owner.csv,59,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,parking-owner-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,parking-owner-frames.csv,17,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-replies.csv,80,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-reply-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-handover.csv,35,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-handover-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-handover-frames.csv,266,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-handover-child.csv,16,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-effects.csv,59,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-effect-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-effect-removal.csv,68,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-effect-removal-verdict.csv,1,fresh full preceding accounting native/eBPF and retained stream,pass
+rt-time-component-accounting-regression-20261013-01,owner-effect-removal-child.csv,64,fresh full preceding accounting native/eBPF and retained stream,pass

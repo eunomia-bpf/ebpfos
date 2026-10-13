@@ -290,3 +290,25 @@ The old `accept_ns` timing now includes preparation plus a deliberately held
 acceptance in replacement mode; its larger value is not ordinary acceptance
 overhead. Private markers distinguish versions without changing the source
 operation or proving real Linux caller/producer closure. No new rule is added.
+
+## A same-size fixture record omitted source typedefs, October 13
+
+The [time-component runtime differential](../../experiments/rt-component-runtime/time-component-analysis.md)
+initially declared `timespec64.tv_sec` as plain `long long`. The selected original
+source retained Linux's `time64_t` and `__s64` chain. The source-type import check
+accepted matching physical fields, but emitted BTF contained two versions of
+`timespec64`; the ordinary ELF linker correctly refused the ambiguous interface.
+The fixture now retains those actual source typedefs, and both separately loaded
+versions bind without weakening any check. Their private 16-byte state survives
+eight held switches and completed new-version work before old-code close.
+
+An earlier attempt to compile the entire current Linux time translation unit
+with retained generated headers also stopped on namespace fields and fentry
+configuration, before KVM. The precise namespace-header inconsistency was not
+isolated. Selecting this one original function from canonical native IR supplies
+the separate native oracle without patching unrelated source/header contracts.
+The compiled side uses WK's admitted prepared unit; all six actual guests pass.
+Matching member widths alone does not reproduce an existing published BTF
+contract. Keep source types and their retained aliases when building a fixture;
+the fixture still supplies its own caller/object inventory and proves no live
+Linux alias closure or layout migration. No new rule or product gate is added.
