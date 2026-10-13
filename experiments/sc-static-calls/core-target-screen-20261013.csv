@@ -1,0 +1,21 @@
+kind,caller,callee,argument,objects,core_member,busybox_blocked,image_blocked,closed
+candidate,unpack_to_rootfs,bcmp,1,compressed_formats,False,0,4,False
+candidate,pid_open,seq_open,1,ftrace_no_pid_sops;ftrace_pid_sops,False,,,False
+candidate,bpf_link_get_fd_by_id,__anon_inode_getfd,1,bpf_link_fops_poll;bpf_link_fops,False,,,False
+candidate,bpf_link_prime,__anon_inode_getfile,1,bpf_link_fops_poll;bpf_link_fops,False,,,False
+candidate,bpf_link_new_fd,__anon_inode_getfd,1,bpf_link_fops_poll;bpf_link_fops,False,,,False
+candidate,bpf_mkmap,bpf_mkobj_ops,4,bpffs_map_fops;bpffs_obj_fops,False,,,False
+candidate,bpf_mklink,bpf_mkobj_ops,4,bpffs_obj_fops;bpf_iter_fops,False,,,False
+candidate,bpf_obj_get_user,__anon_inode_getfd,1,bpf_link_fops_poll;bpf_link_fops,False,,,False
+candidate,smap_gather_stats,walk_page_vma,1,smaps_walk_ops;smaps_shmem_walk_ops,False,,,False
+candidate,proc_tid_base_lookup,proc_pident_lookup,3,tid_base_stuff,False,,,False
+candidate,proc_tgid_base_lookup,proc_pident_lookup,3,tgid_base_stuff,False,,,False
+candidate,decompress_method,bcmp,1,compressed_formats,False,,,False
+selected original,__ns_ref_active_put,,,,False,844,14954,False
+selected original,__ns_ref_active_get,,,,False,844,14954,False
+selected original,__wake_up_common,,,,True,844,14954,False
+selected original,__d_lookup_rcu_op_compare,,,,False,844,14952,False
+selected original,xattr_resolve_name,,,,False,,,False
+selected original,__vfs_getxattr,,,,False,845,14953,False
+selected original,__rb_insert_augmented,,,,False,,,False
+selected original,__rb_erase_color,,,,False,,,False

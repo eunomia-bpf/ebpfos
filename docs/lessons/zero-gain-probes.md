@@ -417,3 +417,11 @@ The October 12 [nofault checkpoint/CSV](../../experiments/v-verifier/NOFAULT-HUB
 V's October 12 [opaque-reader follow-up/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md) checks 113 unsized-prototype bodies and 22 local record views. The one compatible read-use graph is `task_storage_ptr`, which returns `&task->bpf_storage`; recovering its input view still leaves an independently checked interior-pointer export. As in the earlier formatter screen, a source-view match is not an expected admission gain. The rule is withheld before product edits, preparation or KVM. Raw: the cited compressed opaque-reader query and corrected IR dump.
 
 V's [completed 115821 readback/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md) separates 124 unchecked unsized bodies from two rejected bodies. Five saved callback units contain pointer stores or loads, so their local record bindings cannot qualify for scalar-only opaque recovery. Keep these source exclusions separate from WK's 26 admission losses and pending repair measurements; no new load or rule follows.
+
+The [core target screen/CSV](../../experiments/sc-static-calls/CORE-TARGET-SCREEN-20261013.md)
+finds twelve underlying-constant-object candidates, including byte comparisons
+and escaped file-ops values. Such a candidate is not a closed callable value
+or a compatible method prototype. None closes the leading xattr/wait source
+interfaces, so the immutable-alternative rule is withheld. Eight selected
+original bodies and the read-only census remain compressed in
+`results/sc-core-targets-20261013/`; no new admission or KVM result.
