@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
 #include "../static_calls/binding.h"
+#include "../native_set/extracted_declarations.h"
 #include "../component_link/code_dependencies.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
@@ -116,7 +117,9 @@ int main(int argc, char **argv) {
       for (Function &function : *module) {
         if (function.isDeclaration()) {
           function.setLinkage(GlobalValue::ExternalLinkage);
-          function.setSection("");
+          if (!ebpfos::native_set::preserveExtractedDeclaration(
+                  *source->getFunction(function.getName()), function))
+            function.setSection("");
         } else {
           function.setLinkage(function.getName() == root.getName()
               ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage);

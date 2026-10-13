@@ -1,0 +1,23 @@
+rule,item,value,result
+guest,oracle,8.035704521462321,complete; reclaimed; 4 CPUs/1GiB; 240-second owned timeout
+guest,candidate,8.536280009895563,complete; reclaimed; 4 CPUs/1GiB; 240-second owned timeout
+guest,negative,8.035675247199833,complete; reclaimed; 4 CPUs/1GiB; 240-second owned timeout
+guest,negative-checked,8.067055452615023,complete; reclaimed; 4 CPUs/1GiB; 240-second owned timeout
+broken control,same instruction body; missing ksym declaration,-2,object open refuses; no verifier admission or execution
+counts,affected callers,179,WK admission/closure pending
+counts,restored declarations,215,WK admission/closure pending
+counts,instruction changes,0,WK admission/closure pending
+counts,host boundary controls,2,WK admission/closure pending
+counts,matched cases,4096,WK admission/closure pending
+counts,mismatches,0,WK admission/closure pending
+counts,native cases,1024,WK admission/closure pending
+counts,original admissions claimed,0,WK admission/closure pending
+retained setup failure,host source syntax,1,real failure retained; production objects unchanged for matcher correction
+retained setup failure,host CLI spelling,1,real failure retained; production objects unchanged for matcher correction
+retained setup failure,negative harness load-stage guard,2,real failure retained; production objects unchanged for matcher correction
+identity,units,c2a3e9951740641c88eb455f83d89c676a42f755b7cd81728b2c0394b1124eac,SHA256
+identity,units-control,b9273709f5260fb476b7cf6caa537a37238c2628143091574af075f685b04b67,SHA256
+identity,split,ab48671426cdc314f24ad73b23e558c960e6ceb67e0db408f24b651181ddf9d2,SHA256
+identity,split-control,2e24df69f008c784ef04d8689a582a71ca51f4b8ff0c387d11f5434e6690031d,SHA256
+identity,family-candidate.o,ece14480d7a87e272cf6331a8137e0b4bee70954cc6d14b8edc4a735ee012d33,SHA256
+identity,family-control.o,a7730d153528791433cf8d92985693800d1ad815ab6b1eb41dd4b6804dc9b80f,SHA256

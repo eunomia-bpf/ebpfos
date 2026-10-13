@@ -106,3 +106,12 @@ can still lack void, variable-buffer, string or flexible-tail extent contracts;
 from the type. Seventeen lack a unique original FUNC and two exceed the physical
 argument ABI. These are preparation failures; the other 116 entries register
 successfully in one KVM image. Registration and caller admission remain separate.
+
+The [declaration extraction repair/CSVs](../../experiments/p-asm-files/native-declarations-20261013.md)
+finds all 179 native-caller extern failures before verifier entry: their local
+BTF lost the imported declaration section/prototype during extraction. Keep
+already declared `.ksyms` boundaries and metadata while cut eBPF definitions
+stay unresolved. The protocol loader intentionally accepts negative results
+only after program loading; check an observed object-open counterexample
+separately, retaining that loader result rather than relabelling it admission.
+All 179 body comparisons agree; 4,096 native/eBPF IRQ comparisons match.

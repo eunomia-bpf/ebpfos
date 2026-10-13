@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Native declaration repair/CSVs](native-declarations-20261013.md): the largest
+caller class loses its local BTF import during extraction. Both extractors now
+retain 215 declarations across all 179 affected originals; LLVM instruction
+bodies agree. Two boundary controls and 4,096 separate-native comparisons
+pass; four guests reclaimed. Original WK admission/closure gains pending.
+
 [Bulk native handoff/CSVs](native-bulk-20261013.md): all 182 declarations
 processed in one step; 116 register (79 additional), 66 preparation failures
 listed. One image boots and registration returns zero; guest reclaimed. WK

@@ -27,6 +27,7 @@
 #include "../idioms/finite_symbol_results.h"
 #include "../plan/asm_direction_abi.h"
 #include "assembly_declarations.h"
+#include "../native_set/extracted_declarations.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
@@ -106,6 +107,8 @@ public:
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
+      if (ebpfos::native_set::preserveExtractedDeclaration(*f, *copy))
+        return copy;
       // The declaration may have no debug scope below. Transport the source
       // C DF contract before discarding that evidence; fastcc alone is not it.
       if (f->getCallingConv()==CallingConv::Fast && asm_lifter::ordinaryDirectionABI(f))
