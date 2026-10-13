@@ -1,0 +1,64 @@
+scope,function,arm,metric,value,evidence
+scoped KVM,is_free_buddy_page,baseline,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,baseline,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,baseline,processed_instructions,34,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,baseline,ELF_sha256,d8aa375bdab1e2a40906575ad81c12622a76ce330c83342d2628e9bf111c2c21,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,is_free_buddy_page,baseline,exact_stop,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,early,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,early,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,early,processed_instructions,35,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,early,ELF_sha256,a0f6d8b29e320e49f487a1d7829ce480401f7e69ba166e3dff5eedcf98e0de0e,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,is_free_buddy_page,early,exact_stop,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,baseline,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,baseline,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,baseline,processed_instructions,7,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,baseline,ELF_sha256,49c2f3cac7983179b9660cacb7d996d28b2d62196ccbf3fd19c07768d4b1a15d,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,set_ps_flags,baseline,exact_stop,R2 invalid mem access 'mem_or_null',results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,early,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,early,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,early,processed_instructions,9,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,set_ps_flags,early,ELF_sha256,81c1fa3389b7b422720a5dd6de6ea39fc258a787c6535170069519a30f49e3df,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,set_ps_flags,early,exact_stop,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,baseline,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,baseline,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,baseline,processed_instructions,36,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,baseline,ELF_sha256,7d12bb700edb046476de12dabf6bce358a4b9b0bae6a32b2e310de403fe3c2b2,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,parse_header,baseline,exact_stop,"R5 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,early,load_rc,-13,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,early,named_body_admitted,0,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,early,processed_instructions,41,results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,parse_header,early,ELF_sha256,53c109c2b9e7e593b8a7bb50a3bc73c934a8d45b7f1180f16dd1a235f59810a9,results/v-read-before-loop-20261013/objects.json.gz
+scoped KVM,parse_header,early,exact_stop,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-read-before-loop-20261013/records.json.gz
+scoped KVM,is_free_buddy_page,packed,load_rc,0,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,is_free_buddy_page,packed,named_body_admitted,1,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,is_free_buddy_page,packed,processed_instructions,310,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,is_free_buddy_page,packed,ELF_sha256,0a405989decfdccd25b6eca3b5455cb96bd011b7061fd72685026e4131fbd6a6,results/v-read-before-loop-20261013/packed-objects.json.gz
+scoped KVM,set_ps_flags,packed,load_rc,0,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,set_ps_flags,packed,named_body_admitted,1,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,set_ps_flags,packed,processed_instructions,372,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,set_ps_flags,packed,ELF_sha256,23f43e446a1f4d512a69df9f30f485e35d7d5e0e9c911e0b436ef3feae8bea61,results/v-read-before-loop-20261013/packed-objects.json.gz
+scoped KVM,parse_header,packed,load_rc,0,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,parse_header,packed,named_body_admitted,1,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,parse_header,packed,processed_instructions,762,results/v-read-before-loop-20261013/packed-records.json.gz
+scoped KVM,parse_header,packed,ELF_sha256,b78e08c3e1618e7d77a68200f7dd0a457c37adc1a0644abe6a2a6d19ce35a673,results/v-read-before-loop-20261013/packed-objects.json.gz
+separate-native KVM,existing length reader,differential,paired_cases,2048,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,differences,0,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,distinct_results,1902,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,accepted_reader_observation,1,results/v-read-before-loop-20261013/differential/comparison.json.gz
+separate-native KVM,existing length reader,differential,processed_instructions,2795,results/v-read-before-loop-20261013/differential/stock-verifier.log.gz
+separate-native KVM,existing length reader,length-only-diagnostic,paired_cases,2048,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,differences,0,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,distinct_results,32,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,accepted_reader_observation,0,results/v-read-before-loop-20261013/length-only-diagnostic/comparison.json.gz
+separate-native KVM,existing length reader,length-only-diagnostic,processed_instructions,2777,results/v-read-before-loop-20261013/length-only-diagnostic/stock-verifier.log.gz
+host controls,scalar argument packets,final,result,"pass: guards, widths, roles, idempotence, unsupported shapes",results/v-read-before-loop-20261013/diagnostics.tar.gz
+host controls,read address graphs,final,loads_outlined,78,results/v-read-before-loop-20261013/diagnostics.tar.gz
+host controls,read address graphs,final,result,pass: writes/atomics/qualifiers refused; numeric stores/calls retained; missing globals refused,results/v-read-before-loop-20261013/diagnostics.tar.gz
+host controls,reader expectations,earlier,failure,"75 expected,78 observed; stale integer_escape exclusion; 67 expected,65 observed after source descriptions removed",results/v-read-before-loop-20261013/diagnostics.tar.gz
+final recipe,is_free_buddy_page,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz
+final recipe,set_ps_flags,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz
+final recipe,parse_header,final,ELF_matches_scoped,1,results/v-read-before-loop-20261013/identities.json.gz

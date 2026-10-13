@@ -14,6 +14,15 @@ contract. The governing model remains [memory-model.md](../idioms/memory-model.m
 
 ## What happened
 
+The [October 13 read-address ordering check/CSV](../../experiments/v-verifier/READ-ABI-BEFORE-LOOPS-20261013.md)
+finds three formerly admitted bodies whose closed source read graphs become
+unprovable after their arguments enter loop callback storage. Outlining reads
+earlier alone recovers none. Applying the existing checked address-value ABI
+before that storage recovers all three in scoped KVM, including a real caller
+and callee. This preserves read-only address bits; it supplies no writable
+pointer, field lifetime or rbtree parent provenance. Raw:
+`results/v-read-before-loop-20261013/`; containing WK delta remains pending.
+
 Current at fixed source `e155f9f0`, 2026-10-10: the generic checked rule has
 landed in kernel `094d11884`, published with the parent in
 [ffb7a7a9](https://github.com/eunomia-bpf/ebpfos/commit/ffb7a7a95956c2b2d099098e4bd4a0d3d73ab6e5).

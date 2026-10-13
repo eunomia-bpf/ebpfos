@@ -487,3 +487,15 @@ earlier observations remain diagnostics under
 or evidence of the buffer precondition. The first receipt display also indexes
 live integer keys as JSON string keys after the guest completes; correcting
 the reader preserves all eight measured records without repeating the guest.
+
+The [October 13 loop-reader differential/CSV](../../experiments/v-verifier/READ-ABI-BEFORE-LOOPS-20261013.md)
+initially compares only the fixture's final length word: earlier fields hold
+the byte read, comparison and selected view but are not exported by the scalar
+runner. Those 2,048 matches do not validate the reader. Combining all four
+observations into the result word and repeating separate Linux/BPF boots gives
+2,048 matches with 1,902 distinct results. The length-only trace remains a
+diagnostic under `results/v-read-before-loop-20261013/length-only-diagnostic/`.
+The generic reader test also had stale exclusions: three decoded integer reads
+already outline while their original numeric stores/calls remain. Corrected
+controls inspect those effects and refuse two global decoders without source
+descriptions; the product reader rule is unchanged.

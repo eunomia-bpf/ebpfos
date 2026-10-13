@@ -211,7 +211,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 75, first
+    assert first['read_chain_loads'] == 78, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -235,15 +235,25 @@ def main():
             assert not re.search(r'\bload\b', bodies[name]), name
     for name in ('store_bits', 'unknown_bits_call',
                  'assembly_bits', 'offset_write', 'narrowed_intermediate',
-                 'integer_write', 'integer_escape',
+                 'integer_write',
                  'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
-                 'indirect_write', 'global_integer_write', 'global_integer_escape',
-                 'global_integer_unknown', 'global_integer_atomic', 'global_narrow_integer',
+                 'indirect_write', 'global_integer_write',
+                 'global_integer_atomic', 'global_narrow_integer',
                  'global_narrow_intermediate', 'global_annotated_integer'):
         assert '@__ebpfos_read_' not in bodies[name], name
+    # Loaded integer bits may have independent numeric consumers. Only their
+    # closed decoded read is outlined; the original cell read, escape store
+    # and unknown call remain observable and supply no pointer authority.
+    for name in ('integer_escape', 'global_integer_escape', 'global_integer_unknown'):
+        assert bodies[name].count('call i64 @__ebpfos_read_') == 1, name
+        assert len(re.findall(r'\bload i64\b', bodies[name])) == 1, name
+        if name == 'global_integer_unknown':
+            assert '@unknown_bits(' in bodies[name], name
+        else:
+            assert 'store i64' in bodies[name] and '@saved_bits' in bodies[name], name
     # The pointer field supplies only a numeric Boolean observation. Its
     # separately reconstructed Boolean address keeps the original raw read.
     assert bodies['boolean_address'].count('call i64 @__ebpfos_read_') == 1
@@ -286,7 +296,12 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 64, untyped
+    assert untyped['read_chain_loads'] == 65, untyped
+    untyped_ir = run('untyped-ir', ['llvm-dis-18', a.out / 'untyped.bc', '-o', '-'])
+    untyped_bodies = {m[0]: m[1] for m in re.findall(
+        r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', untyped_ir, re.M | re.S)}
+    for name in ('global_integer_escape', 'global_integer_unknown'):
+        assert '@__ebpfos_read_' not in untyped_bodies[name], name
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -460,7 +475,9 @@ word escaping_mixed_input(word address,unsigned offset) {
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
         global_integer_address_words=True, signed_words_and_volatile_observations_preserved=True,
-        global_integer_writes_escapes_unknowns_atomics_narrow_and_annotated_words_excluded=True,
+        global_integer_writes_atomics_narrow_and_annotated_words_excluded=True,
+        decoded_integer_reads_preserve_numeric_stores_and_unknown_calls=True,
+        decoded_global_integer_reads_require_source_descriptions=True,
         void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
         numeric_pointer_field_conversions=True, integer_casts_masks_and_intrinsics=True,
         full_width_read_only_address_offsets_and_joins=True,

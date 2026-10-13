@@ -355,7 +355,9 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     input[2]=v_read_span_byte(view);
     input[3]=v_read_length_compare(span_bytes,comparison_bytes,length);
     input[4]=view==span_bytes;
-    input[5]=length;
+    // The scalar differential runner records only this result word. Include
+    // the byte read, comparison and chosen view as well as the loop length.
+    input[5]=length ^ (input[2]<<8) ^ (input[3]<<16) ^ (input[4]<<60);
 #elif defined(INTEGER_INPUT_READ_CONTROL)
     for (word i=0;i<8;++i)integer_words[i]=input[1]^(input[2]+i*0x1020304050607UL);
     integer_input_bits=(word)&integer_words[0];
