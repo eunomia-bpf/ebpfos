@@ -7,6 +7,32 @@ import json
 
 
 class NativeCallers(unittest.TestCase):
+    def test_dependency_ranking_counts_callers_once_and_joins_same_run_paths(self):
+        roots = [dict(function=name, compiled=True, admitted=False,
+                      verification='dependency_not_compiled',
+                      dependency_status='dependency not compiled',
+                      blocking_dependencies=dependencies, idiom_candidates=[])
+                 for name, dependencies in [('a', ['x', 'x', 'z']), ('b', ['x', 'y'])]]
+        ordinary = dict(roots[0], function='ordinary', blocking_dependencies=['y'])
+        admitted = dict(roots[0], function='admitted', admitted=True)
+        leaves = [dict(function=name, compiled=False, admitted=False,
+                       verification='compile_failure', compiler_stage='types',
+                       compiler_message='LLVM ERROR: unresolved indirect call target set before BPF code generation',
+                       idiom_candidates=[]) for name in ['x', 'y']]
+        rows = [*roots, ordinary, admitted, *leaves]
+        graph = {r['function']: dict(native_callees='native' if r in roots or r is admitted else '')
+                 for r in rows}
+        paths = dict(blocking_callees=[dict(callee='x', functions=8), dict(callee='z', functions=5)])
+        result = failures(rows, graph, busybox=paths)
+        self.assertEqual(result['dependency_waiting_callers'], 2)
+        self.assertEqual([(r['callee'], r['functions'], r['busybox_paths'])
+                          for r in result['dependency_blockers']],
+                         [('x', 2, 8), ('z', 1, 5), ('y', 1, 0)])
+        self.assertEqual(result['dependency_blockers'][1]['cause'], 'unavailable body or binding')
+        self.assertEqual(result['dependency_blockers'][0]['owner'], 'SC')
+        self.assertTrue(all(r['busybox_paths'] is None for r in
+                            failures(rows, graph)['dependency_blockers']))
+
     def test_own_body_failures_group_causes_across_idiom_sets(self):
         rows = [dict(function=name, compiled=True, admitted=False,
                      verification='verifier_failure', verifier_class='pointer_provenance',

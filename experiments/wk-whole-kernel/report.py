@@ -650,7 +650,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                          for r in inventory),
         accounting='compiler-marked kfunc calls satisfy dependencies; native bodies are not eBPF admissions')
     from native_callers import failures as native_failures, line as native_failure_line
-    summary['native_dependencies'].update(native_failures(rows, graph, auxiliary))
+    summary['native_dependencies'].update(native_failures(rows, graph, auxiliary,
+                                                        summary.get('busybox')))
     cache_identity={}
     if (run/'identity.json.gz').exists():
         with gzip.open(run/'identity.json.gz','rt') as stream: cache_identity=json.load(stream)

@@ -151,6 +151,13 @@ def render(name, data):
             for cluster in value:
                 row('native caller normalized cause', cluster['cause'], cluster['functions'])
             continue
+        if metric == 'dependency_blockers':
+            for blocker in value[:20]:
+                row('native caller dependency (overlapping sets)', blocker['callee'], blocker['functions'])
+                if blocker['busybox_paths'] is not None:
+                    row('native caller dependency BusyBox paths (overlapping sets)',
+                        blocker['callee'], blocker['busybox_paths'])
+            continue
         if metric == 'entries': row('recorded native kfunc boundaries','registered_entries',len(value))
         elif isinstance(value,int): row('recorded native kfunc boundaries',metric,value)
     for metric,value in summary.get('idiom_annotation_coverage',{}).items():

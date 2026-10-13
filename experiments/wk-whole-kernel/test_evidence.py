@@ -12,6 +12,20 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_native_dependency_extract_keeps_caller_and_same_run_path_counts(self):
+        data = {'summary.json.gz': dict(diagnostic=False, denominator=2,
+            compiled=2, admitted=0, closure_complete=0,
+            native_dependencies=dict(dependency_waiting_callers=2,
+                dependency_blockers=[dict(callee='callback_reader', functions=2, busybox_paths=8),
+                                     dict(callee='missing_metadata', functions=1, busybox_paths=None)]))}
+        _, table = render('wk-host-control', data)
+        rows = list(csv.DictReader(io.StringIO(table)))
+        caller = [r for r in rows if r['scope'] == 'native caller dependency (overlapping sets)']
+        paths = [r for r in rows if r['scope'] == 'native caller dependency BusyBox paths (overlapping sets)']
+        self.assertEqual([(r['metric'], r['value']) for r in caller],
+                         [('callback_reader', '2'), ('missing_metadata', '1')])
+        self.assertEqual([(r['metric'], r['value']) for r in paths], [('callback_reader', '8')])
+
     def test_retained_analysis_payload_survives_scratch_cache_loss(self):
         from retention import retire_published_payload
         with tempfile.TemporaryDirectory() as tmp:

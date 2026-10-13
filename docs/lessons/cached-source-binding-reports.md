@@ -4,6 +4,16 @@ Reusing prepared IR is insufficient for explaining call-target barriers if the s
 
 ## What happened
 
+The October 13 [native-caller dependency ranking/CSV](../../experiments/p-asm-files/native-caller-dependencies-20261013.md)
+finds a retirement recurrence: WK `212637`'s full archive and prepared-inventory
+CAS blob are absent. Preserved caller lists and 1,376 matching-run compiler
+receipts recover its 179 callers' 1,663 dependencies, but cannot reconstruct
+that run's complete BusyBox graph. The readback labels later `025513` path
+counts separately. WK now calculates native-caller dependency ranks while
+the graph is available and exports the leading twenty caller/path counts in
+its committed CSV. Twenty-seven host reporting controls pass; no compiler or KVM
+measurement changes. Raw: `results/p-native-dependencies-20261013/`.
+
 On 2026-10-10 [aab7fbff](https://github.com/eunomia-bpf/ebpfos/commit/aab7fbff) records WK 001808 retaining aggregate call-lowering diagnostics but not requesting static/field binding reports. SC had to consult older target-set reports for its leading hubs. Normal preparation now requests both C++ reports, saves them as cache outputs and retains compressed copies beside run evidence. The report environment settings participate in the normalized cache recipe, so an old IR-only record cannot silently satisfy the new request.
 
 A host control seeds that older recipe, requires one recomputation, then restores byte-identical reports at a different build path without another invocation. The [eight-check CSV](../../experiments/sc-static-calls/wk-binding-report-controls-20261010.csv), [SC analysis](../../experiments/sc-static-calls/STATUS.md) and `results/sc-wk-binding-reports-20261010.tar.gz` retain the control. Preparation was mocked; no compiler or KVM execution or admission gain was measured.

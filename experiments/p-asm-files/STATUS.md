@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Native caller dependencies/CSV](native-caller-dependencies-20261013.md):
+1,663 missing dependencies reach the 179 waiting callers. Unresolved indirect
+targets lead: 1,144 dependencies / 178 callers; xattr blocks 176 callers and
+845 BusyBox paths in separately labelled later WK context. The repair remains
+SC's source writer/effect closure. WK now retains automatic caller/path ranks;
+27 host reporting controls pass, no new admission or KVM. Per-entry native
+tests stopped; further registration is bulk only.
+
 [Caller scalar output slots/CSVs](pointer-native-frames-20261013.md): 110
 imports restored across 57 of 60 scoped Linux callers; 22 frames unchanged.
 The completed 4,096 observations match separate native Linux. No new entry,
