@@ -321,3 +321,15 @@ calls across eight code removals/reactivations. A claimed client completion also
 retains data after source code and frames are gone. Stale scans, stale ownership
 and post-destruction input refuse. Both preceding modes pass. Data inspection is
 management work; ordinary Linux calls remain unchanged, with live integration open.
+
+`compiled/entry_set.c` owns all programs of a component's supplied entry list.
+Failed or incomplete preparation cannot publish; earlier successful loads stay
+owned for rollback. One typed, drained publication binds the complete ready
+version, and fresh inspection makes an old version unreachable before its
+entries close in reverse order. Saved handles protect descriptor reuse; failed
+close retains ownership for retry. There is no fixed product entry capacity.
+[Multi-entry loading analysis/CSVs](../experiments/rt-component-runtime/entry-set-analysis.md)
+compare two actual roots per accounting object in separate native/eBPF KVM,
+including real second-entry rejection and actual held old calls. Source calls
+remain direct. Complete entry/caller discovery, effect/layout integration and
+live BusyBox binding remain open; the preceding data-lifetime mode passes.

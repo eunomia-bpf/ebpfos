@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Bootstrap relocation and observations; compiled C owns complete entry sets.
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <atomic>
+#include <cerrno>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <thread>
+#include <vector>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/syscall.h>
+#include "entry_set_fixture.h"
+#include "reference_call.h"
+extern "C" {
+int native_set_manager(const rt_entry_set_request *);
+extern struct rt_entry_set_data native_set_data;
+volatile struct rt_reference_hold native_reference_hold;
+int native_entry_a_1(rt_reference_call *);int native_entry_b_1(rt_reference_call *);
+int native_entry_a_2(rt_reference_call *);int native_entry_b_2(rt_reference_call *);
+unsigned rt_vm_reference_extent(void);void rt_vm_reference_snapshot(void *);
+long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size)
+{int result=syscall(__NR_bpf,cmd,attr,size);return result<0?-errno:result;}
+long ebpfos_test_sys_close(unsigned fd){return close(fd)?-errno:0;}
+long rt_reference_native_loop(unsigned count,long (*callback)(unsigned,void *),void *context,unsigned long long)
+{for(unsigned i=0;i<count;++i){if(callback(i,context))return i+1;if(!(i%4096))std::this_thread::yield();}return count;}
+}
+struct Blob {
+ int fd=-1;unsigned size=0,offset=0;std::vector<unsigned char> bytes;
+ void locate(bpf_object *object,bpf_map *map,const char *section,const char *variable,unsigned extent){
+  if(!map)std::exit(3);fd=bpf_map__fd(map);size=bpf_map__value_size(map);bool found=false;
+  auto *btf=bpf_object__btf(object);int id=btf__find_by_name_kind(btf,section,BTF_KIND_DATASEC);if(id<0)std::exit(3);
+  auto *type=btf__type_by_id(btf,id);for(unsigned i=0;i<btf_vlen(type);++i){auto &info=btf_var_secinfos(type)[i];auto *var=btf__type_by_id(btf,info.type);
+   if(!strcmp(btf__name_by_offset(btf,var->name_off),variable)){if(info.size!=extent)std::exit(3);offset=info.offset;found=true;}}
+  if(fd<0 || !found || offset+extent>size)std::exit(3);bytes.resize(size);
+ }
+ void read(void *target,unsigned extent){unsigned key=0;if(bpf_map_lookup_elem(fd,&key,bytes.data()))std::exit(3);memcpy(target,bytes.data()+offset,extent);}
+ void write(const void *source,unsigned extent){unsigned key=0;if(bpf_map_lookup_elem(fd,&key,bytes.data()))std::exit(3);memcpy(bytes.data()+offset,source,extent);if(bpf_map_update_elem(fd,&key,bytes.data(),BPF_ANY))std::exit(3);}
+};
+int main(int argc,char **argv)
+{
+ if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
+ struct rt_entry_set_data data={};bpf_object *manager=nullptr;int manager_fd=-1;Blob manager_memory;
+ if(compiled){
+  manager=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager))return 3;
+  auto *program=bpf_object__find_program_by_name(manager,"rt_entry_set_manager");if(!program)return 3;
+  std::vector<char> log(32<<20);bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());
+  int error=bpf_object__load(manager);std::ofstream("/output/manager-admission.csv")<<"error\n"<<error<<'\n';std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)return 4;
+  manager_fd=bpf_program__fd(program);bpf_map *map=bpf_object__find_map_by_name(manager,".bss");manager_memory.locate(manager,map,".bss","rt_entry_set_data",sizeof(data));
+ }
+ auto read=[&](){if(compiled)manager_memory.read(&data,sizeof(data));else data=native_set_data;};
+ auto write=[&](){if(compiled)manager_memory.write(&data,sizeof(data));else native_set_data=data;};
+ auto invoke=[&](unsigned operation,unsigned index=0,unsigned active=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){
+  rt_entry_set_request request={operation,index,active,from,to,expected};
+  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&run) || run.retval)std::exit(5);}
+  else if(native_set_manager(&request))std::exit(5);read();return data.result;
+ };
+ std::atomic<unsigned> failures{0};unsigned loads=0,closes=0,rejections=0,publications=0,outer_calls=0,refusals=0,reused=0;
+ auto expect=[&](long long actual,long long required,const char *label){if(actual!=required){fprintf(stderr,"%s: %lld expected %lld\n",label,actual,required);++failures;}};
+ std::ifstream contract("/contract.bin",std::ios::binary);contract.read((char *)&data.contract,sizeof(data.contract));if(!contract)return 6;data.binding.closed=1;write();
+ std::ofstream sets("/output/sets.csv"),states("/output/state.csv"),programs("/output/programs.csv"),times("/output/timings.csv");
+ sets<<"trial,event,generation,binding,closed,incarnation,owner,candidate,expected,loaded,state,error,active,active_expected,active_loaded,active_state,member0,ordinal0,member1,ordinal1,active0,active1,slot0,holder0,slot1,holder1\n";
+ states<<"trial,event,complete_mm_storage\n";programs<<"trial,event,entry,variant,fd,program_id,btf_id,instructions,jit_bytes,functions,submitted_instructions,submitted_functions\n";
+ times<<"trial,failed_preparation_ns,complete_preparation_ns,publication_ns,closed_to_publication_ns,retirement_ns,ordinary_entry_ns\n";
+ auto observe=[&](unsigned trial,const char *event){read();auto &s=data.loader.set;sets<<trial<<','<<event<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.binding.incarnation<<','<<data.loader.owner.next_handle<<','<<s.handle<<','<<s.expected<<','<<s.loaded<<','<<s.state<<','<<s.error<<','<<data.active.handle<<','<<data.active.expected<<','<<data.active.loaded<<','<<data.active.state;
+  for(auto &m:data.members)sets<<','<<m.program.handle<<','<<m.ordinal;for(auto &m:data.active_members)sets<<','<<m.program.handle;
+  for(auto &slot:data.slots)sets<<','<<slot.record.code_version<<','<<slot.record.holders;sets<<'\n';sets.flush();};
+ bpf_object *active_object=nullptr,*candidate=nullptr;Blob active_owned,active_hold,candidate_owned,candidate_hold;
+ unsigned extent=rt_vm_reference_extent(),active_variant=0;int active_fds[2]={-1,-1};ebpfos_u64 discarded_handle=0;int discarded_fd=-1;
+ auto snapshot=[&](unsigned trial,const char *event,Blob &owned){std::vector<unsigned char> bytes(extent);if(compiled)owned.read(bytes.data(),extent);else rt_vm_reference_snapshot(bytes.data());states<<trial<<','<<event<<',';static const char digits[]="0123456789abcdef";for(auto byte:bytes)states<<digits[byte>>4]<<digits[byte&15];states<<'\n';states.flush();return bytes;};
+ auto prepare=[&](unsigned variant){candidate=bpf_object__open_file(variant==1?"/component1.o":"/component2.o",nullptr);if(libbpf_get_error(candidate))std::exit(7);
+  auto *map=bpf_object__find_map_by_name(candidate,".data.vmowned");auto *hold=bpf_object__find_map_by_name(candidate,".data.reference");if(!map || !hold)std::exit(7);
+  if(active_object && (bpf_map__reuse_fd(map,active_owned.fd) || bpf_map__reuse_fd(hold,active_hold.fd)))std::exit(7);
+  if(bpf_object__prepare(candidate))std::exit(7);
+  candidate_owned.locate(candidate,map,".data.vmowned","rt_vm_reference_owned",extent);candidate_hold.locate(candidate,hold,".data.reference","rt_reference_hold",sizeof(rt_reference_hold));
+  unsigned entries=0;bpf_program *program;bpf_object__for_each_program(program,candidate)++entries;if(entries!=2){fprintf(stderr,"entries %u\n",entries);std::exit(7);}
+  expect(invoke(RT_SET_BEGIN),0,"begin complete entry list");
+ };
+ std::vector<char> child_log(4<<20);
+ auto load=[&](unsigned trial,unsigned entry,unsigned variant,bool corrupt){
+  auto *program=bpf_object__find_program_by_name(candidate,entry?"rt_entry_b":"rt_entry_a");if(!program)std::exit(7);read();
+  data.description={(unsigned)bpf_program__type(program),bpf_program__flags(program)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(candidate)),bpf_program__func_info_cnt(program),(unsigned)child_log.size(),2,(unsigned long long)child_log.data()};
+  if(data.description.instructions>RT_SET_INSTRUCTIONS || data.description.functions>32)std::exit(7);
+  memcpy(data.instructions,bpf_program__insns(program),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(program),data.description.functions*sizeof(bpf_func_info));
+  if(corrupt)data.instructions[0].code=0xff;memset(child_log.data(),0,child_log.size());write();
+  auto result=invoke(RT_SET_LOAD,entry);std::ofstream("/output/entry-"+std::to_string(trial)+"-"+std::to_string(entry)+(corrupt?"-rejected":"-loaded-"+std::to_string(loads))+".log")<<child_log.data();
+  if(corrupt){expect(result,-EINVAL,"second entry verifier rejection");++rejections;return;}
+  expect(result,0,"entry stock load");if(result)std::exit(8);++loads;auto &m=data.members[entry];bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(m.program.fd,&info,&size))std::exit(8);
+  programs<<trial<<",loaded,"<<entry<<','<<variant<<','<<m.program.fd<<','<<info.id<<','<<info.btf_id<<','<<info.xlated_prog_len/8<<','<<info.jited_prog_len<<','<<info.nr_func_info<<','<<data.description.instructions<<','<<data.description.functions<<'\n';
+ };
+ auto close_member=[&](unsigned entry,unsigned active,ebpfos_u64 handle){int fd=active?data.active_members[entry].program.fd:data.members[entry].program.fd;expect(invoke(RT_SET_CLOSE,entry,active,handle),0,"close owned entry");++closes;errno=0;failures+=fcntl(fd,F_GETFD)>=0 || errno!=EBADF;};
+ auto source=[&](unsigned variant,unsigned entry,int fd,rt_reference_call &request){int error;
+  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);error=bpf_prog_test_run_opts(fd,&run);if(!error)error=(int)run.retval;}
+  else error=variant==1?(entry?native_entry_b_1(&request):native_entry_a_1(&request)):(entry?native_entry_b_2(&request):native_entry_a_2(&request));
+  if(error){fprintf(stderr,"source error %d\n",error);++failures;}failures+=request.before!=variant || request.after!=variant;++outer_calls;
+ };
+ auto activate_slot=[&](unsigned index){auto token=invoke(RT_SET_ENTER,index);if(token<=0)std::exit(9);expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"enter executable segment");return token;};
+ auto leave_slot=[&](unsigned index,ebpfos_u64 token){expect(invoke(RT_SET_CHANGE,index,0,token,EBPFOS_EXECUTING,0),0,"complete executable segment");};
+ auto saved=[&](unsigned variant){expect(invoke(RT_SET_SAVE),0,"retain complete published set");active_object=candidate;candidate=nullptr;active_owned=candidate_owned;active_hold=candidate_hold;active_variant=variant;for(unsigned i=0;i<2;++i)active_fds[i]=data.active_members[i].program.fd;};
+ prepare(1);load(99,0,1,false);load(99,1,1,false);auto initial=data.loader.set.handle;
+ expect(invoke(RT_SET_FINISH,0,0,initial),0,"seal initial entries");expect(invoke(RT_SET_SELECT),0,"typed original export");expect(invoke(RT_SET_SCAN),0,"absent zero scan");expect(invoke(RT_SET_PUBLISH),0,"initial set publication");++publications;saved(1);observe(99,"initial_published");snapshot(99,"initial",active_owned);
+ printf("iteration,trial,entry,variant,total,exec,stack,data\n");
+ for(unsigned trial=0;trial<8;++trial){
+  unsigned next=active_variant^3,held_entry=trial%2;ebpfos_u64 old=data.active.handle;
+  struct rt_reference_hold hold={};if(compiled)active_hold.write(&hold,sizeof(hold));else memset((void *)&native_reference_hold,0,sizeof(native_reference_hold));
+  auto segment=activate_slot(0);rt_reference_call held={};held.flags=2;held.pages=trial+1;held.retain=1;held.hold=1;
+  std::atomic<bool> returned{false};std::thread worker([&](){source(active_variant,held_entry,active_fds[held_entry],held);returned=true;});
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  do{if(compiled)active_hold.read(&hold,sizeof(hold));else memcpy(&hold,(const void *)&native_reference_hold,sizeof(hold));if(hold.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
+  if(!hold.entered || returned)std::exit(10);auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
+  auto bad_start=std::chrono::steady_clock::now();prepare(next);load(trial,0,next,false);discarded_handle=data.loader.set.handle;discarded_fd=data.members[0].program.fd;
+  expect(invoke(RT_SET_FINISH,0,0,discarded_handle),-EAGAIN,"missing entry refuses readiness");++refusals;
+  expect(invoke(RT_SET_SELECT),0,"selected incomplete candidate");expect(invoke(RT_SET_PUBLISH),-EAGAIN,"missing entry refuses publication");++refusals;
+  load(trial,1,next,true);expect(invoke(RT_SET_FINISH,0,0,discarded_handle),-EINVAL,"failed entry refuses readiness");++refusals;
+  expect(invoke(RT_SET_PUBLISH),-EINVAL,"failed candidate refuses publication");++refusals;
+  observe(trial,"second_entry_rejected");failures+=data.binding.code_version!=old || data.loader.set.loaded!=1;
+  failures+=snapshot(trial,"failed_candidate_preserves_state",active_owned)!=held_bytes;
+  close_member(0,0,discarded_handle);expect(invoke(RT_SET_CLEAR,0,0,discarded_handle),0,"discard partial preparation");bpf_object__close(candidate);candidate=nullptr;
+  auto bad_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-bad_start).count();
+  auto prep_start=std::chrono::steady_clock::now();prepare(next);load(trial,0,next,false);if((int)data.members[0].program.fd==discarded_fd)++reused;
+  expect(invoke(RT_SET_CLOSE,0,0,discarded_handle),-ESTALE,"delayed failed-set close refuses reused fd");++refusals;
+  load(trial,1,next,false);auto selected=data.loader.set.handle;
+  expect(invoke(RT_SET_CLOSE,0,0,selected),-EBUSY,"reverse close order");++refusals;
+  expect(invoke(RT_SET_FINISH,0,0,selected),0,"seal all admitted entries");expect(invoke(RT_SET_SELECT),0,"typed original export selected");
+  auto prep_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-prep_start).count();
+  auto closed_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_GATE),0,"close complete old set");expect(invoke(RT_SET_SCAN,0,0,old),-EBUSY,"actual held old entry");
+  expect(invoke(RT_SET_PUBLISH),-EBUSY,"held entry refuses all-entry publication");++refusals;
+  expect(invoke(RT_SET_CLOSE,1,1,old),-EBUSY,"published entry refuses raw close");++refusals;
+  expect(invoke(RT_SET_RETIRE,0,1,old),-EBUSY,"held set refuses retirement");++refusals;observe(trial,"held_refusals");failures+=returned.load();
+  hold.stop=1;if(compiled)active_hold.write(&hold,sizeof(hold));else __sync_lock_test_and_set(&native_reference_hold.stop,1);
+  worker.join();failures+=held.after!=active_variant;leave_slot(0,segment);failures+=snapshot(trial,"drained_state",active_owned)!=held_bytes;
+  expect(invoke(RT_SET_SCAN,0,0,old),0,"complete old drain");auto pub_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_PUBLISH),0,"all-entry publication");++publications;
+  auto pub_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-pub_start).count();
+  auto closed_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-closed_start).count();
+  auto pending=invoke(RT_SET_ENTER,1);if(pending<=0)std::exit(9);observe(trial,"new_entry_pending");
+  expect(invoke(RT_SET_RETIRE,0,1,old),-ESTALE,"stale old zero after new entry");++refusals;
+  expect(invoke(RT_SET_SCAN,0,0,old),0,"new pending entry does not pin old set");auto retire_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_RETIRE,0,1,old),0,"detach drained old set");
+  close_member(1,1,old);close_member(0,1,old);expect(invoke(RT_SET_CLEAR,0,1,old),0,"clear completely retired set");bpf_object__close(active_object);active_object=nullptr;
+  auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-retire_start).count();saved(next);
+  expect(invoke(RT_SET_CLOSE,1,1,old),-ESTALE,"delayed retired-set close refuses replacement");++refusals;
+  expect(invoke(RT_SET_CHANGE,1,0,pending,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"new entry executes after old retirement");
+  rt_reference_call warm={};warm.flags=2;warm.pages=1;warm.retain=1;source(next,1,active_fds[1],warm);leave_slot(1,pending);observe(trial,"retired_and_reentered");snapshot(trial,"new_set_state",active_owned);
+  for(unsigned request=0;request<16;++request){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 11;
+   auto start=std::chrono::steady_clock::now();auto token=activate_slot(0);rt_reference_call call={};call.flags=request%2?4:2;call.pages=seed;call.retain=1;unsigned entry=request%2;
+   source(next,entry,active_fds[entry],call);leave_slot(0,token);auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+   printf("%u,%u,%u,%u,%llu,%llu,%llu,%llu\n",iteration,trial,entry,next,call.block.total,call.block.exec,call.block.stack,call.block.data);std::ofstream("/ack")<<iteration;
+   times<<trial<<",0,0,0,0,0,"<<ns<<'\n';
+  }
+  snapshot(trial,"ordinary_complete_state",active_owned);times<<trial<<','<<bad_ns<<','<<prep_ns<<','<<pub_ns<<','<<closed_ns<<','<<retire_ns<<",0\n";
+ }
+ auto last=data.active.handle;expect(invoke(RT_SET_GATE),0,"close final set");expect(invoke(RT_SET_SCAN,0,0,last),0,"final complete drain");expect(invoke(RT_SET_RETIRE,0,1,last),0,"unbind final set");
+ close_member(1,1,last);close_member(0,1,last);expect(invoke(RT_SET_CLEAR,0,1,last),0,"clear final set");observe(8,"all_entries_removed");snapshot(8,"final_source_state",active_owned);
+ bpf_object__close(active_object);if(manager)bpf_object__close(manager);
+ std::ofstream("/output/verdict.csv")<<"loaded_entries,closed_entries,rejected_second_entries,publications,source_calls,outer_calls,refusals,reused_failed_entry_fds,failures\n"<<loads<<','<<closes<<','<<rejections<<','<<publications<<','<<outer_calls*2<<','<<outer_calls<<','<<refusals<<','<<reused<<','<<failures<<'\n';
+ return failures?12:0;
+}

@@ -593,3 +593,23 @@ The unsafe command intentionally reports the compiled source mismatch. See
 `extract_data_arrivals.py` and the analysis for its failed setup, counterexample,
 repaired run and two regressions. Private execution does not increase the live
 BusyBox replacement share.
+
+[Every entry of one loaded component](entry-set-analysis.md) extends the
+compiled loader to complete entry sets. Both roots of one accounting object
+must admit before publication; a real second-entry verifier rejection leaves
+the old version live and its first candidate descriptor owned for rollback.
+Separate native/eBPF KVM matches 26 successful loads/closes, eight failed
+preparations, nine publications and 288 original Linux calls. Actual held old
+syscalls block publication, while a new pending entry permits fresh old-version
+retirement. Eight numeric descriptor reuses refuse delayed closes. The full
+data-lifetime regression passes and its twelve complete streams match the
+preceding pushed run. Complete entry/caller discovery and live BusyBox binding
+remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --out results/rt-entry-set-NEW
+python3 experiments/rt-component-runtime/run_load.py --data-arrivals --out results/rt-entry-set-regression-NEW
+```
+
+`extract_entry_set.py` retains full state, program shapes, verifier failures,
+timings, regression comparisons and all five failed setup/diagnostic attempts.

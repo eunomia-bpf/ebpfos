@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls,lost
+rt-entry-set-20261013-06,native,vm_stat_account,9461,9398,False
+rt-entry-set-20261013-06,compiled,vm_stat_account,9765,9698,False
+rt-entry-set-data-regression-20261013-01,native,vm_stat_account,9188,9118,False
+rt-entry-set-data-regression-20261013-01,compiled,vm_stat_account,9652,9578,False

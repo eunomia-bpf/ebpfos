@@ -1,0 +1,13 @@
+run,mode,measure,samples,minimum,median,maximum,unit
+rt-entry-set-20261013-06,native,failed_preparation_ns,8,3899470,4521252.0,5556351,ns
+rt-entry-set-20261013-06,native,complete_preparation_ns,8,5681531,6393383.5,6783041,ns
+rt-entry-set-20261013-06,native,publication_ns,8,731,765.0,791,ns
+rt-entry-set-20261013-06,native,closed_to_publication_ns,8,59254,140953.0,178312,ns
+rt-entry-set-20261013-06,native,retirement_ns,8,20685,33087.5,45750,ns
+rt-entry-set-20261013-06,native,ordinary_entry_ns,128,2150,3261.0,25986,ns
+rt-entry-set-20261013-06,compiled,failed_preparation_ns,8,3556960,4502403.0,4753753,ns
+rt-entry-set-20261013-06,compiled,complete_preparation_ns,8,5745235,6239291.0,7104052,ns
+rt-entry-set-20261013-06,compiled,publication_ns,8,3561,3611.0,4520,ns
+rt-entry-set-20261013-06,compiled,closed_to_publication_ns,8,157257,193836.5,221215,ns
+rt-entry-set-20261013-06,compiled,retirement_ns,8,33140,45313.5,59981,ns
+rt-entry-set-20261013-06,compiled,ordinary_entry_ns,128,11003,24369.0,122056,ns

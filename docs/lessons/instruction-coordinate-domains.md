@@ -71,3 +71,15 @@ sorts before OPEN, while source-position descriptor arrays do not reorder.
 Singleton service/descriptor sets bind each window operation unambiguously.
 The initial image's BTF and source records remain under
 `results/p-user-window-20261011/`; other multirow registrations were not repaired.
+
+The [compiled multi-entry runtime differential](../../experiments/rt-component-runtime/entry-set-analysis.md)
+reproduces another artifact mismatch in an execution diagnostic. Its third
+native run completes 26 loads and eight replacement schedules, but exact
+submitted/final instruction-count equality reports 26 false failures. The
+stock verifier expands each existing `bpf_loop` hold call by 18 slots: the
+unpadded inputs are 93/96 slots and loaded programs 111/114. With diagnostic
+pacing, inputs are 349/352 and loaded programs 367/370; function counts stay
+three. Record submitted and kernel-reported code separately, and keep genuine
+load errors and body checks as admission evidence. The final separate KVM pair
+matches 288 original Linux calls and all component state. No instructions are
+rewritten to hide structure and no verifier check or budget changes.

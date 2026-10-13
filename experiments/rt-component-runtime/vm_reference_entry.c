@@ -21,6 +21,11 @@ static long wait_for_release(unsigned int ordinal,void *unused)
 {
  (void)unused;__sync_val_compare_and_swap(&rt_reference_hold.entered,0,1);
  if(__sync_val_compare_and_swap(&rt_reference_hold.stop,0,0))return 1;
+#ifdef RT_REFERENCE_HOLD_DELAY
+ /* Diagnostic pacing only: allow the controller to finish preparing every
+  * entry under host contention before this finite held-call test expires. */
+ for(unsigned int i=0;i<128;++i)__sync_val_compare_and_swap(&rt_reference_hold.stop,0,0);
+#endif
  rt_reference_hold.turns=ordinal+1;return 0;
 }
 __attribute__((section("syscall"),used)) int rt_vm_reference(struct rt_reference_call *request)

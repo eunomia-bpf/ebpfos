@@ -1,0 +1,6 @@
+run,reason,control_rc,workload_rc,compiled_guest,failures
+rt-entry-set-20261013-01,"C++ hidden struct names; host build, no KVM",not run,not run,not run,setup/build
+rt-entry-set-20261013-02,"empty bootstrap binding was open; native setup failed, no compiled guest",9,143,not run,setup/build
+rt-entry-set-20261013-03,"submitted and kernel program sizes incorrectly required equal; native schedule completed, no compiled guest",12,0,not run,26
+rt-entry-set-20261013-04,"one diagnostic held source syscall expired during host contention; native failure, no compiled guest",12,143,not run,4
+rt-entry-set-20261013-05,"64 KiB diagnostic log buffer returned ENOSPC on bounded hold callback; native setup failed, no compiled guest",8,143,not run,setup/build

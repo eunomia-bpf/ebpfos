@@ -1,0 +1,13 @@
+run,stream,rows,native_compiled_equal,previous_run,complete_stream_equal
+rt-entry-set-data-regression-20261013-01,cases.csv,169,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,policy.csv,73,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,inflight.csv,24,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,effects.csv,66,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,effect-verdict.csv,1,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,held-state.csv,32,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,arrivals.csv,765,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,arrival-verdict.csv,1,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,storage.csv,59,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,storage-verdict.csv,1,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,data-scan.csv,12,True,rt-data-arrivals-20261013-03,True
+rt-entry-set-data-regression-20261013-01,data-verdict.csv,1,True,rt-data-arrivals-20261013-03,True
