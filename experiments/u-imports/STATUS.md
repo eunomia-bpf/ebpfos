@@ -36,33 +36,6 @@ on both images; linked PCI reaches loop157/165 processed, xstate still cannot
 open unresolved __raw_xsave_addr. Core allocator nullable md_blocks and caller
 restart remain. Image de9f4517e75f is available for WK; containing credit pending.
 
-[Source-call effects/CSV](source-field-effects-20261013.md): actual allocator
-helpers preserve the md_blocks slot; loaded-child aliases keep constructors
-unresolved.36 new controls and existing suites pass;2048 helper-writing
-constructor records match separate native Linux. One four-original KVM group
-retains bitmap430/caller433; allocator nullable arithmetic60 and caller restart53
-remain. Zero gains, annotations+0/total1. WK140427 now reports allocator846/845
-BusyBox blockers and three U registration losses; regression checking follows.
-
-[Returned-field summary/CSV](returned-field-progress-20261013.md): source
-root/NULL returns are separated in the existing constructor analysis.
-Seven/six allocator field results remain unresolved across later calls;
-writer and nullable tables stay exact.26 new,25 existing postcondition and
-10 writer and55 call controls pass;2048 full constructor records match separate Linux.
-One four-original KVM group retains bitmap430/caller433 admission;
-pcpu_next_md_free_region still rejects nullable md_blocks arithmetic60,
-and pcpu_chunk_refresh_hint still rejects the outer restart53. Zero gains,
-annotations+0/total1. These two paths remain U's only priority; WK pending.
-
-[Callback buffer regression/CSV](callback-buffer-regression-20261013.md):
-tnum_sbin's source65-byte writer contract survives outlining, and exact
-private6-bit counter encodings preserve both source intervals. Original
-admits at166;2048 full calls match separate native Linux. Seven emitter
-controls and four core/caller originals checked together; bitmap430/433
-retain admission, allocator nullable md_blocks60 and outer restart53 remain.
-NULL/undersized callers reject;768 host indexed calls and existing suites
-pass. One scoped recovery, annotations+0/total1; WK closure credit pending.
-
 Current work follows the [declared native stage](../../docs/native-set.md#assembly-in-this-stage):
 U owns source nullability, every-writer/phase facts and valid arguments in the
 eBPF logic above the declared functions. Remaining CPU assembly boundaries
