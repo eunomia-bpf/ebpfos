@@ -168,7 +168,7 @@ def cleanup(streamed_only=False):
         name = row["run"]
         if row["lane"] == "WK" or name.startswith(".wk") or not row["analysis"] or not row["extract"]:
             continue
-        if row["raw_status"].startswith(("deleted", "missing")) or "further review" in row["raw_status"]:
+        if row["raw_status"].startswith(("deleted", "missing")):
             continue
         if streamed_only and "Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text():
             continue

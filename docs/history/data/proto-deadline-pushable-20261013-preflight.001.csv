@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+proto-deadline-pushable-20261013-preflight/layout-reading-first-error.log.gz,1,observation,text,"Host layout diagnostic selected the first rq DICompositeType, a DIFlagFwdDecl without elements; re.search(elements)[1] raised TypeError: 'NoneType' object is not subscriptable. No build, compiler transform, or guest ran in that diagnostic. Corrected read selects complete definitions with elements."
+proto-deadline-pushable-20261013-preflight/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=pick_earliest_pushable_dl_task"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-deadline-pushable-20261013-preflight/source.bc""], ""rc"": 0}"
+proto-deadline-pushable-20261013-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-deadline-pushable-20261013-preflight/extract.log.gz,1,field,func,"pick_earliest_pushable_dl_task"","
+proto-deadline-pushable-20261013-preflight:artifact-counts,0,json,regular_files,5
+proto-deadline-pushable-20261013-preflight:artifact-counts,0,json,member_bytes,10924604
+proto-deadline-pushable-20261013-preflight:artifact-counts,0,json,extensions..gz,5

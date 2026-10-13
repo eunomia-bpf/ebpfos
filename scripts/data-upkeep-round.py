@@ -63,10 +63,12 @@ def main():
     # Include any data paths a throttled earlier round left staged, so a
     # carried-over record is committed together with its index row.
     data_paths = set(batches.inventory_paths()) | {
-        p for p in collected if p.startswith("docs/history/data/")}
+        p for p in collected if p.startswith("docs/history/data/")} | {
+        "scripts/result-record-batches.py", "docs/history/data/REVIEW.md",
+        "scripts/data-upkeep-round.py"}
     batches.git(["add", "--", *sorted(data_paths)])
     changed = batches.git(["diff", "--cached", "--name-only", "--",
-                           "docs/history/data/"]).splitlines()
+                           *sorted(data_paths)]).splitlines()
     if not changed:
         print("No data changes this round; no commit", flush=True)
         return

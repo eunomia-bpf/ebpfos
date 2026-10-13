@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+u-prefix-locals-20261013/tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/tools/componentizer/whole_kernel/returning_steps.cpp"", ""-o"", ""/workspaces/repository/.build/u-prefix-locals/returning-steps""], ""rc"": 0}"
+u-prefix-locals-20261013/tool-build.log.gz,1,json_log_field,rc,0
+u-prefix-locals-20261013/tool-build.log.gz,1,field,std,"c++17"","
+u-prefix-locals-20261013/tool-build.log.gz,1,field,std,"c++17"","
+u-prefix-locals-20261013/before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-relative-cursors/returning-steps"", ""--input"", ""/workspaces/repository/.build/u-prefix-locals/source.bc"", ""--function"", ""acpi_argument_source"", ""--quantum"", ""16"", ""--out"", ""/workspaces/repository/.build/u-prefix-locals/before.bc""], ""rc"": -6}"
+u-prefix-locals-20261013/before.log.gz,1,json_log_field,rc,-6
+u-prefix-locals-20261013/before.log.gz,2,observation,text,LLVM ERROR: escaping_local_storage
+u-prefix-locals-20261013/source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-prefix-locals/fixture"", ""/workspaces/repository/.build/u-prefix-locals/transport.bc"", ""source"", ""/workspaces/repository/.build/u-prefix-locals/source.bc""], ""rc"": 0}"
+u-prefix-locals-20261013/source.log.gz,1,json_log_field,rc,0
+u-prefix-locals-20261013/fixture-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/tests/typed-kernel-memory/prefix_local_fixture.cpp"", ""-o"", ""/workspaces/repository/.build/u-prefix-locals/fixture""], ""rc"": 0}"
+u-prefix-locals-20261013/fixture-build.log.gz,1,json_log_field,rc,0
+u-prefix-locals-20261013/fixture-build.log.gz,1,field,std,"c++17"","
+u-prefix-locals-20261013/fixture-build.log.gz,1,field,std,"c++17"","
+u-prefix-locals-20261013/fixture-build.log.gz,3,observation,text,/workspaces/repository/tests/typed-kernel-memory/../../experiments/proto/integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+u-prefix-locals-20261013:artifact-counts,0,json,regular_files,4
+u-prefix-locals-20261013:artifact-counts,0,json,member_bytes,1020
+u-prefix-locals-20261013:artifact-counts,0,json,extensions..gz,4
