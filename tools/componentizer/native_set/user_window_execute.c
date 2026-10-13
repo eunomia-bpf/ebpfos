@@ -94,7 +94,8 @@ int main(int argc, char **argv)
 	int reads = argc == 4 && !strcmp(argv[3], "reads");
 	int blocks = argc == 4 && !strcmp(argv[3], "blocks");
 	int msr = argc == 4 && !strcmp(argv[3], "msr");
-	if ((!reads && !blocks && !msr && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
+	int cpuid = argc == 4 && !strcmp(argv[3], "cpuid");
+	if ((!reads && !blocks && !msr && !cpuid && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
 	struct engine engine = { .native = !strcmp(argv[1], "native"), .fd = -1, .map = -1 };
 	int error = initialize(&engine, argv[2]);
 	if (error) { fprintf(stderr, "setup failed: %d\n", error); return 3; }
@@ -105,6 +106,22 @@ int main(int argc, char **argv)
 	printf("case,operation,count,offset,returned,guard_before,guard_after,destination");
 	printf(blocks ? ",user_destination\n" : "\n");
 	unsigned calls = 0;
+	if (cpuid) {
+		static const unsigned long leaves[] = {0, 0x100000000UL, 0x80000000UL, 0x80000002UL,
+			0x80000003UL, 0x80000004UL, 2, 0xdeadbeefUL};
+		for (unsigned seed = 0; seed < 4096; seed++) {
+			struct user_window_ioctl data = { .request = { USER_WINDOW_CPUID, leaves[seed % 8], seed % 3 } };
+			error = execute(&engine, &data);
+			if (error) { fprintf(stderr, "seed=%u execution_rc=%d\n", seed, error); return 8; }
+			printf("cpuid_%u,%u,%ld,0,%ld,%016lx,%016lx,", seed, USER_WINDOW_CPUID,
+			       data.request.count, data.observation.returned, data.observation.guard_before, data.observation.guard_after);
+			for (unsigned i = 0; i < USER_WINDOW_BYTES; i++) printf("%02x", data.observation.destination[i]);
+			putchar('\n');
+			if (data.observation.guard_before != USER_WINDOW_GUARD || data.observation.guard_after != USER_WINDOW_GUARD) return 9;
+			calls++;
+		}
+		goto done;
+	}
 	if (msr) {
 		static const unsigned long indexes[] = {0xc0000080UL, 0x1c0000080UL, 0xc0000082UL, 0xdeadbeefUL};
 		for (unsigned seed = 0; seed < 4096; seed++) {

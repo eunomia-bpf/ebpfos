@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Caller scalar output slots/CSVs](pointer-native-frames-20261013.md): 110
+imports restored across 57 of 60 scoped Linux callers; 22 frames unchanged.
+The completed 4,096 observations match separate native Linux. No new entry,
+image or KOperation; original admission remains WK. Next: rank and repair the
+179 native callers' uncompiled dependencies; bulk-only further registration.
+
 [Constant native-frame arguments/CSVs](constant-native-frames-20261013.md):
 the same 344-caller cohort gains 94 imports across 58 callers, with no prior
 native-call-count loss. Restored frames total 796; 254 refusals remain.

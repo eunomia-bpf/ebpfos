@@ -12,6 +12,7 @@
 #define USER_WINDOW_BLOCK_TO 8
 #define USER_WINDOW_BLOCK_FROM 9
 #define USER_WINDOW_MSR 10
+#define USER_WINDOW_CPUID 11
 #define USER_WINDOW_BYTES 64
 #define USER_WINDOW_GUARD 0x0123456789abcdefULL
 struct user_window_request {

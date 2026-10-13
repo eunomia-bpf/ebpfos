@@ -334,6 +334,32 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()==0)return nullptr;
     return basic(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0]));
   };
+  std::function<bool(DIType *,DIType *,unsigned)> sameArgumentType;
+  sameArgumentType=[&](DIType *a,DIType *b,unsigned depth) {
+    if(!a || !b || depth>32)return false;
+    auto typedefBase=[](DIType *type) {
+      for(unsigned n=0;n<32;++n) {
+        auto *derived=dyn_cast<DIDerivedType>(type);
+        if(!derived || derived->getTag()!=dwarf::DW_TAG_typedef)return type;
+        type=derived->getBaseType();if(!type)return (DIType *)nullptr;
+      }
+      return (DIType *)nullptr;
+    };
+    a=typedefBase(a);b=typedefBase(b);if(!a || !b)return false;
+    if(auto *sa=dyn_cast<DIBasicType>(a)) {
+      auto *sb=dyn_cast<DIBasicType>(b);
+      return sb && sa->getSizeInBits()==sb->getSizeInBits() && sa->getEncoding()==sb->getEncoding();
+    }
+    auto *pa=dyn_cast<DIDerivedType>(a),*pb=dyn_cast<DIDerivedType>(b);
+    if(!pa || !pb || pa->getTag()!=pb->getTag())return false;
+    if(pa->getTag()==dwarf::DW_TAG_pointer_type)
+      return pa->getSizeInBits()==pb->getSizeInBits() &&
+          pa->getDWARFAddressSpace()==pb->getDWARFAddressSpace() &&
+          sameArgumentType(pa->getBaseType(),pb->getBaseType(),depth+1);
+    if(pa->getTag()==dwarf::DW_TAG_const_type || pa->getTag()==dwarf::DW_TAG_volatile_type)
+      return sameArgumentType(pa->getBaseType(),pb->getBaseType(),depth+1);
+    return false;
+  };
   auto sourceIdentity=[&](DISubprogram *source,DISubprogram *reference) {
     auto *a=source->getFile(),*b=reference->getFile();
     auto *at=resultType(source),*bt=resultType(reference);
@@ -350,8 +376,10 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     for(unsigned n=1;n<sourceArgs.size();++n) {
       auto *sa=basic(dyn_cast_or_null<DIType>(sourceArgs[n]));
       auto *ra=basic(dyn_cast_or_null<DIType>(referenceArgs[n]));
-      if(!sa || !ra || sa->getSizeInBits()!=ra->getSizeInBits() ||
-          sa->getEncoding()!=ra->getEncoding())return false;
+      if(sa && ra) {
+        if(sa->getSizeInBits()!=ra->getSizeInBits() || sa->getEncoding()!=ra->getEncoding())return false;
+      } else if(!sameArgumentType(dyn_cast_or_null<DIType>(sourceArgs[n]),
+                                  dyn_cast_or_null<DIType>(referenceArgs[n]),0))return false;
     }
     return a && b && a->getChecksum() && b->getChecksum() &&
         *a->getChecksum()==*b->getChecksum() && source->getName()==reference->getName() &&
@@ -365,8 +393,10 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     for(auto &item:all)if(item.first!=sourceLocationKind)result.push_back(item);
     return result;
   };
+  struct Slot {Type *type; WeakTrackingVH input; unsigned field;};
   struct Plan {Frame *frame; Function *reference; Instruction *result;
-               SmallVector<Instruction *,8> executable; SmallVector<WeakTrackingVH,5> arguments;};
+               SmallVector<Instruction *,8> executable; SmallVector<WeakTrackingVH,5> arguments;
+               CallInst *assembly=nullptr; SmallVector<Slot,5> slots;};
   SmallVector<Plan,8> plans;
   for(auto &frame:frames) {
     StringRef name=frame.key.first->getName();
@@ -379,10 +409,19 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     // Registration/source-call support does not imply inline-frame support.
     // Preserve unsupported frames for the existing compiler path; importing
     // direct calls below still checks their complete matching-image ABI.
+    auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
+    auto *proto=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
     bool scalarArguments=reference && reference->arg_size()<=5 &&
-        llvm::all_of(reference->args(),[](Argument &argument) {
-          return argument.getType()->isIntegerTy() &&
-              argument.getType()->getIntegerBitWidth()<=64;
+        llvm::all_of(reference->args(),[&](Argument &argument) {
+          auto *type=argument.getType();
+          if(type->isIntegerTy())return type->getIntegerBitWidth()<=64;
+          // Fixed scalar pointees use the existing kfunc memory contract.
+          // Records, void, function pointers and other spaces stay unchanged.
+          if(!type->isPointerTy() || type->getPointerAddressSpace()!=0 || !proto ||
+              !btf_is_func_proto(proto) || argument.getArgNo()>=btf_vlen(proto))return false;
+          auto *pointer=types.image.type(types.image.strip(btf_params(proto)[argument.getArgNo()].type));
+          auto *leaf=pointer && btf_is_ptr(pointer) ? types.image.type(types.image.strip(pointer->type)) : nullptr;
+          return leaf && btf_is_int(leaf) && (leaf->size==1 || leaf->size==2 || leaf->size==4 || leaf->size==8);
         });
     // Computational assembly already has its existing lowering, including
     // useful scalar bounds. This extension restores complete effect frames.
@@ -402,7 +441,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
          (!reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64)) ||
         reference->getAddressSpace()!=0 ||
         (reference->getCallingConv()!=CallingConv::C && reference->getCallingConv()!=CallingConv::Fast))
-      fail("original body is not a single scalar-argument scalar or void boundary");
+      fail("original body is not a single fixed-argument scalar or void boundary");
     bool isVoid=reference->getReturnType()->isVoidTy();
     auto *debugResult=resultType(reference->getSubprogram());
     if(!reference->getSubprogram()->getType())fail("original body is missing its source signature");
@@ -414,8 +453,6 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
         (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
          debugResult->getEncoding()!=dwarf::DW_ATE_signed_char && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned_char &&
          debugResult->getEncoding()!=dwarf::DW_ATE_boolean)))fail("unsupported source scalar result");
-    auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
-    auto *proto=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
     if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto))
       fail("retained body ABI differs from matching-image FUNC_PROTO");
     auto *nativeResult=types.image.type(types.image.strip(proto->type));
@@ -555,9 +592,9 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     SmallVector<WeakTrackingVH,5> arguments;
     for(Argument &argument:reference->args()) {
       Value *actual=values.lookup(&argument);
-      if(!actual)return refuse("original scalar argument cannot be recovered from the graph");
+      if(!actual)return refuse("original argument cannot be recovered from the graph");
       if(auto *instruction=dyn_cast<Instruction>(actual);instruction && members.count(instruction))
-        return refuse("recovered scalar argument is produced inside the removed frame");
+        return refuse("recovered argument is produced inside the removed frame");
       arguments.push_back(actual);
     }
     bool escaped=false;
@@ -572,7 +609,99 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     if(!isVoid && !escaped && !effectFrame)return refuse("inline scalar boundary has no external result use");
     return Plan{&frame,reference,result,executable,arguments};
     };
-    if(auto plan=inspect())plans.push_back(*plan);
+    // Inlining can promote private scalar output slots completely to SSA.
+    // Recover that original pointer ABI only for a single exact assembly call
+    // with direct, fixed scalar loads/stores and every returned field covered.
+    auto promotedSlots=[&]() -> std::optional<Plan> {
+      if(!isVoid || !sourceIdentity(frame.key.first,reference->getSubprogram()) ||
+          !llvm::all_of(reference->args(),[](Argument &a){return a.getType()->isPointerTy();}))return std::nullopt;
+      auto plainMemory=[&](Instruction *instruction) {
+        return llvm::all_of(semanticMetadata(instruction),[](const auto &item) {
+          return item.first==LLVMContext::MD_tbaa;
+        });
+      };
+      DenseMap<Argument *,LoadInst *> loads;
+      DenseMap<Argument *,ExtractValueInst *> stores;
+      CallInst *expected=nullptr;
+      for(auto *instruction:body) {
+        if(auto *load=dyn_cast<LoadInst>(instruction)) {
+          auto *argument=dyn_cast<Argument>(load->getPointerOperand());
+          if(!argument || argument->getParent()!=reference || load->isVolatile() || load->isAtomic() ||
+              !load->getType()->isIntegerTy() || loads.count(argument) || expected || !plainMemory(load))return std::nullopt;
+          loads[argument]=load;
+        } else if(auto *store=dyn_cast<StoreInst>(instruction)) {
+          auto *argument=dyn_cast<Argument>(store->getPointerOperand());
+          auto *value=dyn_cast<ExtractValueInst>(store->getValueOperand());
+          if(!argument || argument->getParent()!=reference || !value || !expected ||
+              value->getAggregateOperand()!=expected || value->getNumIndices()!=1 ||
+              store->isVolatile() || store->isAtomic() || stores.count(argument) || !plainMemory(store))return std::nullopt;
+          stores[argument]=value;
+        } else if(auto *extract=dyn_cast<ExtractValueInst>(instruction)) {
+          if(!expected || extract->getAggregateOperand()!=expected || extract->getNumIndices()!=1 ||
+              !extract->getType()->isIntegerTy() || !semanticMetadata(extract).empty())return std::nullopt;
+        } else if(auto *call=dyn_cast<CallInst>(instruction)) {
+          if(expected || !call->isInlineAsm() || !cast<InlineAsm>(call->getCalledOperand())->hasSideEffects())return std::nullopt;
+          expected=call;
+        } else return std::nullopt;
+      }
+      auto *tuple=expected ? dyn_cast<StructType>(expected->getType()) : nullptr;
+      if(!tuple || tuple->getNumElements()!=reference->arg_size() || stores.size()!=reference->arg_size())return std::nullopt;
+      CallInst *actual=nullptr;
+      SmallVector<Instruction *,8> executable;
+      for(auto *instruction:frame.instructions)if(!isa<DbgInfoIntrinsic>(instruction)) {
+        executable.push_back(instruction);
+        if(auto *call=dyn_cast<CallInst>(instruction)) {
+          if(actual || !call->isInlineAsm())return std::nullopt;
+          actual=call;
+        } else if(auto *extract=dyn_cast<ExtractValueInst>(instruction)) {
+          if(!actual || extract->getAggregateOperand()!=actual || !semanticMetadata(extract).empty())return std::nullopt;
+        } else return std::nullopt;
+      }
+      if(!actual || actual->getType()!=tuple || actual->getNumOperands()!=expected->getNumOperands())return std::nullopt;
+      auto *block=actual->getParent();unsigned position=0;
+      for(auto it=executable.front()->getIterator();; ++it) {
+        if(!isa<DbgInfoIntrinsic>(*it)) {
+          if(position==executable.size() || &*it!=executable[position++])return std::nullopt;
+        }
+        if(&*it==executable.back())break;
+      }
+      for(auto *instruction:executable)if(instruction->getParent()!=block)return std::nullopt;
+      DenseMap<Argument *,Value *> inputs;
+      auto *comparison=cast<CallInst>(expected->clone());bool operands=true;
+      for(unsigned n=0;n<expected->arg_size();++n) {
+        auto *load=dyn_cast<LoadInst>(expected->getArgOperand(n));
+        auto *argument=load ? dyn_cast<Argument>(load->getPointerOperand()) : nullptr;
+        auto *value=actual->getArgOperand(n);
+        if(!argument || loads.lookup(argument)!=load || value->getType()!=load->getType() ||
+            isa<UndefValue>(value) || isa<PoisonValue>(value) ||
+            (isa<Instruction>(value) && is_contained(executable,cast<Instruction>(value)))) {operands=false;break;}
+        auto inserted=inputs.try_emplace(argument,value);
+        if(!inserted.second && inserted.first->second!=value) {operands=false;break;}
+        comparison->setArgOperand(n,value);
+      }
+      auto ordinary=[](CallInst *call){return call->getTailCallKind()==CallInst::TCK_None || call->getTailCallKind()==CallInst::TCK_Tail;};
+      if(ordinary(actual) && ordinary(comparison))comparison->setTailCallKind(actual->getTailCallKind());
+      bool same=operands && actual->isIdenticalTo(comparison) && semanticMetadata(actual)==semanticMetadata(expected);
+      comparison->deleteValue();if(!same)return std::nullopt;
+      for(auto &load:loads)if(!inputs.count(load.first))return std::nullopt;
+      SmallVector<Slot,5> slots;
+      std::set<unsigned> indexes;
+      for(Argument &argument:reference->args()) {
+        auto *extract=stores.lookup(&argument);if(!extract)return std::nullopt;
+        auto field=extract->getIndices()[0];auto *type=extract->getType();
+        auto *pointer=types.image.type(types.image.strip(btf_params(proto)[argument.getArgNo()].type));
+        auto *leaf=pointer && btf_is_ptr(pointer) ? types.image.type(types.image.strip(pointer->type)) : nullptr;
+        if(!leaf || !btf_is_int(leaf) || !type->isIntegerTy() ||
+            type->getIntegerBitWidth()!=leaf->size*8 || field>=tuple->getNumElements() ||
+            tuple->getElementType(field)!=type || !indexes.insert(field).second)return std::nullopt;
+        if(auto *load=loads.lookup(&argument);load && load->getType()!=type)return std::nullopt;
+        Value *input=inputs.lookup(&argument);if(!input)input=ConstantInt::get(type,0);
+        slots.push_back({type,input,field});
+      }
+      return Plan{&frame,reference,nullptr,{}, {},actual,slots};
+    };
+    if(auto plan=promotedSlots())plans.push_back(*plan);
+    else if(auto plan=inspect())plans.push_back(*plan);
   }
   // All selected boundaries have been checked before mutating caller code.
   for(auto &plan:plans) {
@@ -581,8 +710,18 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       callee=Function::Create(plan.reference->getFunctionType(),GlobalValue::ExternalLinkage,scope->getName(),module);
       callee->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
     }
-    IRBuilder<> builder(plan.executable.front());
+    IRBuilder<> builder(plan.assembly ? plan.assembly : plan.executable.front());
     SmallVector<Value *,5> arguments;
+    if(plan.assembly) {
+      IRBuilder<> allocations(&*plan.frame->caller->getEntryBlock().getFirstInsertionPt());
+      for(auto &slot:plan.slots) {
+        auto *local=allocations.CreateAlloca(slot.type,nullptr,"native.scalar.slot");
+        local->setAlignment(module.getDataLayout().getABITypeAlign(slot.type));
+        builder.CreateLifetimeStart(local);
+        if(!slot.input)report_fatal_error("native slot input disappeared while restoring another frame");
+        builder.CreateStore(slot.input,local);arguments.push_back(local);
+      }
+    }
     for(auto &argument:plan.arguments) {
       if(!argument)report_fatal_error("native inline argument disappeared while restoring another frame");
       arguments.push_back(argument);
@@ -590,6 +729,15 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     auto *call=builder.CreateCall(callee,arguments);call->setCallingConv(callee->getCallingConv());
     call->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
     call->setDebugLoc(plan.frame->key.second);
+    if(plan.assembly) {
+      Value *tuple=PoisonValue::get(plan.assembly->getType());
+      for(unsigned n=0;n<plan.slots.size();++n) {
+        auto &slot=plan.slots[n];auto *value=builder.CreateLoad(slot.type,arguments[n]);
+        tuple=builder.CreateInsertValue(tuple,value,{slot.field});
+        builder.CreateLifetimeEnd(arguments[n]);
+      }
+      plan.assembly->replaceAllUsesWith(tuple);plan.assembly->eraseFromParent();continue;
+    }
     if(plan.result)plan.result->replaceAllUsesWith(call);
     for(auto *instruction:plan.frame->instructions)if(isa<DbgInfoIntrinsic>(instruction))instruction->eraseFromParent();
     for(auto *instruction:reverse(plan.executable)) {

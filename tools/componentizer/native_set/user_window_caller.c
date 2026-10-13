@@ -6,6 +6,11 @@
 #else
 extern unsigned long long __rdmsr(unsigned int);
 #endif
+#ifdef USER_WINDOW_NATIVE_CPUID
+#include <asm/cpuid/api.h>
+#else
+extern void native_cpuid(unsigned int *, unsigned int *, unsigned int *, unsigned int *);
+#endif
 extern long strncpy_from_user(char *, const char *, long);
 extern long strnlen_user(const char *, long);
 extern int check_zeroed_user(const void *, unsigned long);
@@ -65,6 +70,16 @@ __attribute__((section("syscall"))) int user_window_entry(struct user_window_req
 		unsigned long long value = __rdmsr(index);
 		/* Kernel entry addresses vary across the two native images. */
 		user_window_observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);
+	}
+	else if (operation == USER_WINDOW_CPUID) {
+		unsigned int eax = (unsigned int)request->address, ebx = 0;
+		unsigned int ecx = (unsigned int)count, edx = 0;
+		native_cpuid(&eax, &ebx, &ecx, &edx);
+		((unsigned int *)user_window_observation.destination)[0] = eax;
+		((unsigned int *)user_window_observation.destination)[1] = ebx;
+		((unsigned int *)user_window_observation.destination)[2] = ecx;
+		((unsigned int *)user_window_observation.destination)[3] = edx;
+		user_window_observation.returned = 0;
 	}
 	else
 		user_window_observation.returned = -22;

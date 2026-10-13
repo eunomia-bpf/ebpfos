@@ -410,3 +410,15 @@ that debug repair. The kernel's precise EINVAL branch was not instrumented;
 no larger context, new verifier contract or admission claim follows from it.
 Raw keeps every failure and the final separate-native comparisons. The fixture
 now includes that actual ABI stage rather than testing only the loop pass.
+
+
+The [caller scalar-slot repair/CSVs](../../experiments/p-asm-files/pointer-native-frames-20261013.md)
+finds that pointer-argument matching alone restores zero of 132 CPUID frames:
+LLVM has promoted their private slots to register values. Match the original
+single assembly call, direct scalar loads/stores and every output field before
+recovering owned, initialized locals and their lifetimes. Additional effects,
+changed pointee encoding and memory facts refuse; 80 chained calls compile
+within the existing stack limit. The pointer-only attempt and old diagnostic
+expectation remain in `results/p-native-pointer-frames-20261013/`. Its 110
+imports are caller transformations, with original admission still for WK.
+Native entries themselves need no further per-entry study or differential.

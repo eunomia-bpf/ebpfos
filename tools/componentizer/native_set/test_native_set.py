@@ -326,7 +326,7 @@ unsigned long native_frame(void) { return 0; }
     (work / 'inline-template-incompatible.ll').write_text(incompatible)
     failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-disable-output',
                  env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'inline-template-incompatible.ll')}, good=False)
-    assert 'single scalar-argument scalar or void boundary' in failed.stderr
+    assert 'single fixed-argument scalar or void boundary' in failed.stderr
     print('native_inline_template_calling_convention_refusal PASS')
     source.write_text(source.read_text() + '\nunsigned long other_caller(unsigned long extra) { return native_frame() + extra; }\n')
     run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'inline-source.bc')
@@ -622,6 +622,81 @@ void discarded_caller(unsigned input) { (void)native_discarded_frame(input); }
         print('native_inline_constant_' + name + '_refusal PASS')
 
 
+
+def promoted_pointer_frame_controls(work, plugin):
+    source = work / 'promoted-pointer.c'
+    source.write_text(r"""
+static __attribute__((always_inline)) inline void native_promoted_frame(unsigned *low, unsigned *high) {
+    unsigned a, b;
+    asm volatile("" : "=r"(a), "=r"(b) : "r"(*low), "r"(*high) : "memory");
+    *low = a;
+    *high = b;
+}
+#ifdef RETAIN_ORIGINAL
+static __typeof__(&native_promoted_frame) const __attribute__((used)) retained = &native_promoted_frame;
+#endif
+unsigned long promoted_caller(unsigned low, unsigned high) {
+    native_promoted_frame(&low, &high);
+    return ((unsigned long)high << 32) | low;
+}
+void pointer_caller(unsigned *low, unsigned *high) { native_promoted_frame(low, high); }
+unsigned long many_caller(unsigned low, unsigned high) {
+__MANY_NATIVE_CALLS__
+    return ((unsigned long)high << 32) | low;
+}
+""".replace('__MANY_NATIVE_CALLS__', '\n'.join('    native_promoted_frame(&low, &high);' for _ in range(80))))
+    (work / 'promoted-image.c').write_text('void native_promoted_frame(unsigned *low, unsigned *high) {}\n')
+    selection = work / 'promoted-pointer.def'
+    selection.write_text('NATIVE_INLINE_FUNCTION(native_promoted_frame, native_promoted_frame, 0)\n')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'promoted-pointer.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'promoted-template.bc')
+    run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'promoted-image.c', '-o', work / 'promoted-image.o')
+    env = {**os.environ, 'EBPFOS_NATIVE_SET': str(selection),
+           'EBPFOS_TYPE_BTF': str(work / 'promoted-image.o'),
+           'EBPFOS_NATIVE_INLINE_IR': str(work / 'promoted-template.bc')}
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'promoted-pointer.bc',
+                 '-o', work / 'promoted-import.bc', env=env)
+    assert '"native_inline_frames":82' in result.stdout and '"native_inline_refusals":0' in result.stdout, result
+    after = run('llvm-dis', work / 'promoted-import.bc', '-o', '-').stdout
+    assert ' asm ' not in after and after.count('call void @native_promoted_frame(') == 82
+    assert '@llvm.lifetime.start' in after and '@llvm.lifetime.end' in after
+    run('opt', '-passes=default<O2>,verify', work / 'promoted-import.bc', '-o', work / 'promoted-optimized.bc')
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'promoted-optimized.bc', '-o', work / 'promoted.o')
+    print('native_inline_promoted_scalar_slots_direct_pointers_chains_and_stack_reuse PASS')
+    before = run('llvm-dis', work / 'promoted-pointer.bc', '-o', '-').stdout
+    negatives = {
+        'asm_clobber': before.replace('~{memory},', ''),
+        'pointee_encoding': before.replace('encoding: DW_ATE_unsigned)', 'encoding: DW_ATE_signed)'),
+    }
+    for name, ir in negatives.items():
+        assert ir != before, name
+        (work / 'promoted-negative.ll').write_text(ir)
+        refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'promoted-negative.ll',
+                      '-o', work / 'promoted-refused.bc', env=env)
+        assert '"native_inline_frames":0' in refused.stdout and 'refused frame' in refused.stderr, (name, refused)
+        surviving = run('llvm-dis', work / 'promoted-refused.bc', '-o', '-').stdout
+        assert ' asm ' in surviving
+        print('native_inline_promoted_' + name + '_refusal PASS')
+    retained = run('llvm-dis', work / 'promoted-template.bc', '-o', '-').stdout
+    original = re.search(r'^define internal void @native_promoted_frame\([^\n]*\).*?^}', retained, re.M | re.S)[0]
+    store = next(line for line in original.splitlines() if 'store i32' in line)
+    missing = retained.replace(store + '\n', '')
+    (work / 'promoted-missing-store.ll').write_text(missing)
+    refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'promoted-pointer.bc',
+                  '-o', work / 'promoted-missing-store.bc',
+                  env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'promoted-missing-store.ll')})
+    assert '"native_inline_frames":0' in refused.stdout, refused
+    print('native_inline_promoted_all_output_fields_must_be_stored PASS')
+    load = next(line for line in original.splitlines() if ' = load i32' in line)
+    ranged = retained.replace(load, load + ', !range !999999') + '\n!999999 = !{i32 0, i32 16}\n'
+    (work / 'promoted-range.ll').write_text(ranged)
+    refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'promoted-pointer.bc',
+                  '-o', work / 'promoted-range.bc',
+                  env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'promoted-range.ll')})
+    assert '"native_inline_frames":0' in refused.stdout, refused
+    print('native_inline_promoted_memory_facts_are_not_erased PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -634,6 +709,7 @@ def main():
         void_inline_frame_controls(work, plugin)
         unsupported_inline_frame_controls(work, plugin)
         constant_inline_frame_controls(work, plugin)
+        promoted_pointer_frame_controls(work, plugin)
         if args.static_plugin:
             static_call_controls(work, plugin, args.static_plugin)
         (work / 'native.c').write_text(NATIVE)

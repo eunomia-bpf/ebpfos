@@ -5,6 +5,7 @@
 #include <linux/module.h>
 #include <linux/uaccess.h>
 #include <asm/msr.h>
+#include <asm/cpuid/api.h>
 #include "user_window_api.h"
 
 static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
@@ -69,6 +70,18 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 #endif
 		u64 value = __rdmsr(index);
 		data.observation.returned = (long)(index == 0xc0000082U ? value >> 32 : value);
+		break;
+	}
+	case USER_WINDOW_CPUID:
+	{
+		u32 eax = (u32)data.request.address, ebx = 0;
+		u32 ecx = (u32)count, edx = 0;
+		native_cpuid(&eax, &ebx, &ecx, &edx);
+		((u32 *)data.observation.destination)[0] = eax;
+		((u32 *)data.observation.destination)[1] = ebx;
+		((u32 *)data.observation.destination)[2] = ecx;
+		((u32 *)data.observation.destination)[3] = edx;
+		data.observation.returned = 0;
 		break;
 	}
 	default:
