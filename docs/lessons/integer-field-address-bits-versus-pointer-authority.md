@@ -26,4 +26,17 @@ Follow every executable use of the address value, then inspect the declared dest
 
 ## Related lessons
 
+The [October 13 VMA path check/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
+finds a related nullability refusal: the required-memory proof rejected all
+pointer-to-integer uses, including parent/color address stores after a mandatory
+input access. Accept only stored bits and constant bit operations in this use
+walk; retain refusals for numeric comparisons, returned bits and reconstructed
+addresses. This changes an input requirement, not the separate stored-value
+proof or whole-image non-null inference. Callback 151 clears `mem_or_null` but
+then rejects the scalar parent reload; callback 152 and the enclosing-object
+caller still fail. The generic family compares 2,048 separate-native pairs
+with zero differences; baseline rejects. Its first runner invocation used the
+source name instead of the emitted BTF name, so admission alone executed no
+BPF cases. Original VMA admissions remain zero.
+
 [Narrowed numeric displacement](narrowed-alignment-displacement.md), [numeric storage refusal](numeric-code-storage-origin.md), [mixed-plugin helpers](mixed-plugin-inline-helper-interposition.md), [typedef widths](debug-typedef-width-follows-base.md), [global execution attribution](global-verification-attribution.md).

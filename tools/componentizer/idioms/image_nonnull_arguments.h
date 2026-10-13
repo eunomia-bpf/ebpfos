@@ -80,6 +80,31 @@ inline bool checkedNonnullArgument(const llvm::Argument &argument) {
 // retain their source branches and their nullable ABI. A store establishes only
 // this entry requirement; its permissions, value type and lifetime remain
 // independent verifier obligations under the existing memory contract.
+inline bool storedAddressBitsOnly(llvm::PtrToIntInst &cast) {
+  using namespace llvm;
+  SmallVector<Value *,8> pending{&cast};SmallPtrSet<Value *,16> seen;
+  bool stored=false;
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->getValueOperand()!=value)return false;
+        stored=true;continue;
+      }
+      // Preserve Linux's parent/color representation. This does not prove
+      // the stored pointer's type or lifetime, or permit reloading its bits
+      // as a dereferenceable pointer. Those remain separate obligations.
+      auto *binary=dyn_cast<BinaryOperator>(user);
+      if(!binary || (binary->getOpcode()!=Instruction::And &&
+          binary->getOpcode()!=Instruction::Or && binary->getOpcode()!=Instruction::Xor))return false;
+      Value *other=binary->getOperand(0)==value ? binary->getOperand(1) : binary->getOperand(0);
+      if(!isa<ConstantInt>(other))return false;
+      pending.push_back(binary);
+    }
+  }
+  return stored;
+}
 inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
   using namespace llvm;
   if(!bytes || !argument.getType()->isPointerTy() ||
@@ -91,7 +116,8 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
     Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for(User *user:value->users()) {
       if(isa<DbgInfoIntrinsic>(user))continue;
-      if(isa<PtrToIntInst>(user))return false;
+      if(auto *cast=dyn_cast<PtrToIntInst>(user))
+        if(!storedAddressBitsOnly(*cast))return false;
       if(auto *comparison=dyn_cast<ICmpInst>(user))
         if(isa<ConstantPointerNull>(comparison->getOperand(0)) ||
             isa<ConstantPointerNull>(comparison->getOperand(1)))return false;

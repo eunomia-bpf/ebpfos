@@ -87,6 +87,26 @@ int main() {
   done: ret i64 0)",8,false);
   required("late NULL observation","%v=load i64,ptr %p\n%n=icmp eq ptr %p,null\n%x=zext i1 %n to i64\nret i64 %x",8,false);
   required("numeric address observation","%v=load i64,ptr %p\n%x=ptrtoint ptr %p to i64\nret i64 %x",8,false);
+  required("stored address bits need the incoming object",R"(
+    %v=load i64,ptr %p
+    %x=ptrtoint ptr %p to i64
+    %tag=or i64 %x,1
+    store i64 %tag,ptr %p
+    ret i64 %v)",8,true);
+  required("numeric NULL observation remains nullable",R"(
+    %v=load i64,ptr %p
+    %x=ptrtoint ptr %p to i64
+    %n=icmp eq i64 %x,0
+    %r=zext i1 %n to i64
+    store i64 %x,ptr %p
+    ret i64 %r)",8,false);
+  required("stored bits grant no dereferenceable address",R"(
+    %v=load i64,ptr %p
+    %x=ptrtoint ptr %p to i64
+    %q=inttoptr i64 %x to ptr
+    store i64 %x,ptr %p
+    %r=load i64,ptr %q
+    ret i64 %r)",8,false);
   required("unbounded index","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,false);
   required("both returning branches access",R"(
     br i1 %c,label %left,label %right

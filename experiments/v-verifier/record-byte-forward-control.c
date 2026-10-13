@@ -1,6 +1,15 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_STORED_ADDRESS
+struct address_word { word value,address; };
+__attribute__((noinline)) word store_address_bits(struct address_word *object) {
+ asm volatile("" : : "r"(object) : "memory");
+ word value=object->value;
+ object->address=(word)object;
+ return value;
+}
+#endif
 #ifdef RECORD_PATH_ACCESS
 __attribute__((noinline)) word read_selected_bytes(const struct bytes *bytes,word choice) {
  /* Preserve the source compiler escape barrier; it has no machine instruction. */
@@ -65,7 +74,7 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
-#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS)
+#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS) || defined(RECORD_STORED_ADDRESS)
  word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
 #ifdef RECORD_CONTAINER_READ
  struct rb_root_cached cached;
@@ -85,6 +94,11 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
 #endif
 #ifdef RECORD_PATH_ACCESS
  result^=read_selected_bytes(&bytes[0],a)^(read_selected_bytes(&bytes[1],b)*8191);
+#endif
+#ifdef RECORD_STORED_ADDRESS
+ struct address_word object={a,0};
+ word saved=store_address_bits(&object);
+ result^=(saved*65537)^((object.address==(word)&object)*8191);
 #endif
  return result;
 #else
