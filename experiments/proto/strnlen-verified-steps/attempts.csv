@@ -1,0 +1,3 @@
+stage,native_verdict,compiled_verdict,source_changed,scope
+initial host orchestration,0,not exported,0,native completed; compiled orchestration stopped; partial serial retained
+saved-object compiled resume,reuse completed original run,0,0,same saved control/BPF objects and image; actual compiled entries; zero errors

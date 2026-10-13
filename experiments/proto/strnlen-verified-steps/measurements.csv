@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,6,48,0,1,1,0,106504,1000000,1234,1234,0,0,0,0,0,0,0,8193 jumps too complex,results/proto-strnlen-20261013-01
+1,0,93,496,148496,16,128,10,1,0,1,138,1000000,9,9,1,0,753,324532,323793,8191,0,,results/proto-strnlen-20261013-01
+16,0,156,781,148496,16,128,10,1,0,1,180,1000000,15,15,1,1,753,324532,20049,511,0,,results/proto-strnlen-20261013-01

@@ -31,6 +31,16 @@ locates that same completed table inside `results/wk-history.tar.gz`, member
 The previous path was retired; the numeric records were compacted rather
 than lost. Both guests pass with the same selected cohort and durable pins.
 
+The [bounded-length prototype](../../experiments/proto/strnlen-verified-steps/analysis.md)
+also encounters a compacted table schema in WK `025513Z`: the archived
+per-function row retains `failure_cause` and `own_body_verdict`, rather than
+the live row's `verifier_class`. Its first report stops with a missing field;
+reading the retained normalized cause repairs the report without changing
+the cohort or any execution. Compact archives preserve the relevant facts,
+but consumers must use their recorded fields rather than assume the live
+table's schema. Saved selected objects also allow an interrupted compiled
+guest to resume after native completion, without rebuilding the source.
+
 
 The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-closure-cut.md) says `677feac1` stopped after 800 compiler cases and before KVM when `/tmp` inputs vanished; two rebuilds differed from the manifest. [The 999-cohort archive](../history/m2-busybox-set-999-cohort.md) preserves the surviving exact image and missing original linked IR. [Two-pipeline recipes](../history/m2-busybox-two-pipeline-recipes.md) separately record an earlier raw trace lost on restart. Later pins live under `/workspaces/canonical/`.
 

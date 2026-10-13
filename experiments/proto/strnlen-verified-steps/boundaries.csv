@@ -1,0 +1,2 @@
+phase,original_latch,original_header,condition,saved,resume,effects
+1,11 / bb.3,6 / bb.2,read byte is nonzero and decremented remaining count is nonzero,original pointer; computed original end; next byte pointer; positive remaining count; exit PHI,load the next byte at the original header without repeating the initial count test,last counted nonzero byte completes in same entry; no extra byte read

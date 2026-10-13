@@ -1,0 +1,2 @@
+original_calls,observed_native_calls,compiled_comparisons,nul_exit_cases,count_exit_cases,zero_count_cases,counts_over_u32,maximum_count,nonzero_byte_values,maximum_reads,ordered_reads,pending_returns,errors
+753,753,1506,553,200,14,40,18446744073709551615,255,8192,649064,343842,0

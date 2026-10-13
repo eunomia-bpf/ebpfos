@@ -1,0 +1,2 @@
+function,wk_run,cause,state,trace_root,busybox_root_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,question,raw
+strnlen,wk-20261013T025513Z,verifier_limit: The sequence of # jumps is too complex.,rejected,copy_string_kernel,7,copy_string_kernel -> strnlen,843,0,preserve NUL/count exits and full-width scalar length across resumption,results/proto-strnlen-20261013-01
