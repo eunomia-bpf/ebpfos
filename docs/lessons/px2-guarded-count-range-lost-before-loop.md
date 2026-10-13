@@ -177,3 +177,21 @@ budget-stopped.
 [changing direction and proof work](px2-changing-direction-hits-verifier-budget.md),
 [loop scalar range](loop-scalar-range.md),
 [source-width index flow](truncated-index-check-copy.md).
+
+## UTF16 output-writer recurrence, 2026-10-13
+
+The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+repeats the checked-operand loss in its private byte writer. Attempt `-02/`
+rejects after 751 processed instructions: the guard narrows the offset relative
+to the output start while the map addition uses an offset relative to the input
+base, whose minimum remains unbounded. Rewriting the relative expression in
+`-03/` preserves the same refusal after Clang arithmetic folding. Outlining
+the byte store behind its relative-index argument makes the checked scalar the
+actual store index, with all original extent/width checks retained. After the
+separate function-info repair, `-05/` admits the unchanged four-cut source forms
+and matches 3,952 separate-native KVM comparisons, 255,416 reads and 122,008 byte
+writes. Raw `results/proto-utf16-conversion-20261013-02/` through `-05/` and the
+[attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+retain both writer refusals and the final result. This changes only private
+fixture proof correspondence, not Linux conversion, saved-state encoding or
+live buffer authority.

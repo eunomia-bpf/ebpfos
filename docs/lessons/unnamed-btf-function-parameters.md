@@ -108,3 +108,18 @@ BTF-metadata and metadata-code CSVs retain the failed mode, exact correction
 and unchanged executable bodies. Naming metadata restored the intended
 verification mode; it did not add pointer authority or make the unrestricted
 loop admissible.
+
+## Outlined fixture-store recurrence, 2026-10-13
+
+The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+adds an ordinary C outlined byte store to keep a checked relative index in its
+map address. Its debug cleanup preserved readers and writers but omitted the
+new `write_byte` function, stripping its existing C function description. In
+`results/proto-utf16-conversion-20261013-04/`, native passes; libbpf returns
+`-ENOENT` while relocating both objects with `missing .BTF.ext function info`.
+Verifier logs are empty and no BPF entry executes. Preserving that C helper's
+original description in `-05/` completes both loads and all 3,952 comparisons
+against separate native KVM. No BTF is dropped or fabricated, and source loop
+cuts/encoding remain unchanged. The [attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+keeps the relocation failure distinct from the preceding private-writer
+verifier refusals and the final named global checks.

@@ -1,0 +1,7 @@
+attempt,stage,result,raw
+inspection,scoped source/layout inspection,success; no KVM,results/proto-utf16-conversion-inspect-20261013
+01,C++ shape build,truncated layout lambda; no KVM,results/proto-utf16-conversion-20261013-01
+02,separate native and compiled KVM,native passes; finite writer rejects unbounded map index at751 processed; no BPF execution,results/proto-utf16-conversion-20261013-02
+03,separate native and compiled KVM,native passes; relative expression retains same writer refusal; no BPF execution,results/proto-utf16-conversion-20261013-03
+04,separate native and compiled KVM,native passes; libbpf missing outlined store function info -ENOENT before verifier; no BPF execution,results/proto-utf16-conversion-20261013-04
+05,separate native and compiled KVM,unsplit complexity rejection; both finite forms admit and all3952 comparisons match,results/proto-utf16-conversion-20261013-05

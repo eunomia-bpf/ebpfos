@@ -1,0 +1,15 @@
+category,cases,reads,writes,backedges,raw
+guard,448,0,0,0,results/proto-utf16-conversion-20261013-05
+nul,192,612,184,320,results/proto-utf16-conversion-20261013-05
+output_overflow,288,2544,860,1232,results/proto-utf16-conversion-20261013-05
+incomplete_pair,152,16908,7436,12356,results/proto-utf16-conversion-20261013-05
+ignored_low,248,9492,2332,6952,results/proto-utf16-conversion-20261013-05
+invalid_high,328,10064,2464,7176,results/proto-utf16-conversion-20261013-05
+valid_pair,344,46732,23168,32304,results/proto-utf16-conversion-20261013-05
+continuation_cut,452,81124,40428,55156,results/proto-utf16-conversion-20261013-05
+big_endian,494,31927,15251,20040,results/proto-utf16-conversion-20261013-05
+default_endian,494,31927,15251,20040,results/proto-utf16-conversion-20261013-05
+null_argument,48,0,0,0,results/proto-utf16-conversion-20261013-05
+257_units,192,89640,43304,57016,results/proto-utf16-conversion-20261013-05
+large_input_count,416,1232,364,580,results/proto-utf16-conversion-20261013-05
+large_output_count,224,58576,28360,37148,results/proto-utf16-conversion-20261013-05
