@@ -30,6 +30,13 @@ load; only the root was rejected in WK's completed table. The other four
 callees get no additional credit. Raw:
 `results/v-read-forwarding-regression-20261013/`, cited by the same analysis/CSV.
 
+That follow-up also recovers the battery-table caller and retains its real
+callee: the baseline incorrectly presents an untrusted read-only input to a
+writable generated-step interface and rejects write-authority erasure. The
+existing address-value conversion before context creation keeps it read-only;
+the scoped load admits at4,343 instructions. The callee was already admitted
+in WK and receives no additional credit. No write-authority check is removed.
+
 Current at fixed source `e155f9f0`, 2026-10-10: the generic checked rule has
 landed in kernel `094d11884`, published with the parent in
 [ffb7a7a9](https://github.com/eunomia-bpf/ebpfos/commit/ffb7a7a95956c2b2d099098e4bd4a0d3d73ab6e5).

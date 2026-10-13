@@ -92,3 +92,16 @@ delta,other four originals,scope,new_admission_credit,0,results/v-read-forwardin
 delta,array_map_meta_equal,full image,containing_run,pending,experiments/wk-whole-kernel/STATUS.md
 representative differential,existing loop-reader family,separate native,paired_cases,2048,results/v-read-before-loop-20261013/differential/comparison.json.gz
 representative differential,existing loop-reader family,separate native,differences,0,results/v-read-before-loop-20261013/differential/comparison.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,baseline,load_rc,-22,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,baseline,processed_instructions,29,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_ocv2cap_simple,baseline,named_body_admitted,0,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,baseline,exact_stop,arg#0 fixed memory cannot erase typed write authority,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,early-abi,load_rc,0,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,early-abi,processed_instructions,4343,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_ocv2cap_simple,early-abi,named_body_admitted,1,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,WK 140427Z,prior_admitted,0,results/v-read-forwarding-regression-20261013/battery-wk-selected.json.gz
+scoped KVM follow-up,power_supply_ocv2cap_simple,WK 140427Z,prior_admitted,1,results/v-read-forwarding-regression-20261013/battery-wk-selected.json.gz
+scoped KVM follow-up,power_supply_batinfo_ocv2cap,delta,new_scoped_recovery,1,results/v-read-forwarding-regression-20261013/battery-records.json.gz
+scoped KVM follow-up,power_supply_ocv2cap_simple,delta,additional_credit,0,results/v-read-forwarding-regression-20261013/battery-wk-selected.json.gz
