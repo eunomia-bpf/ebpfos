@@ -113,6 +113,22 @@ CASES = [
     (74, "apic_ipi_mask_allbutself_outside_vector", "reject", "scalar exceeds declared maximum"),
     (75, "apic_ipi_mask_unreleased", "reject", "Unreleased reference"),
     (76, "apic_ipi_mask_allbutself_unreleased", "reject", "Unreleased reference"),
+    (77, "global_scalar_zero", "accept", ""),
+    (78, "global_scalar_last", "accept", ""),
+    (79, "global_scalar_outside", "reject", "scalar exceeds declared global maximum"),
+    (80, "global_scalar_negative", "reject", "scalar exceeds declared global maximum"),
+    (81, "global_scalar_unknown", "reject", "scalar exceeds declared global maximum"),
+    (82, "global_scalar_guarded", "accept", ""),
+    (83, "global_scalar_upper_bits", "reject", "scalar exceeds declared global maximum"),
+    (84, "global_scalar_pointer_bits", "reject", "not a scalar"),
+    (85, "global_scalar_guard_off_by_one", "reject", "scalar exceeds declared global maximum"),
+    (86, "global_scalar_guard_exact", "accept", ""),
+    (87, "global_scalar_pointer_tag", "reject", "scalar maximum requires an integer"),
+    (88, "global_scalar_negative_tag", "reject", "invalid scalar maximum"),
+    (89, "global_scalar_overflow_tag", "reject", "invalid scalar maximum"),
+    (90, "global_scalar_duplicate_tag", "reject", "invalid scalar maximum"),
+    (91, "global_scalar_callback", "reject", "callback function not static"),
+    (92, "global_scalar_exception_callback", "reject", "scalar maximum contracts are unsupported for callbacks"),
 ]
 
 def command(argv, **kwargs):

@@ -486,6 +486,11 @@ def main():
         for name in ('native_read', 'native_bool', 'native_user'):
             assert re.search(r'R_BPF_64_32\s+[^\n]*\b' + name + r'\b', relocs), relocs
         emitted = btf_types(work / 'imported.o')
+        caller_id = next(i for i, t in emitted.items() if t['kind'] == 12 and t['name'] == 'caller')
+        caller_tags = {(t['name'], struct.unpack('<i', t['payload'])[0])
+                       for t in emitted.values() if t['kind'] == 17 and t['target'] == caller_id}
+        assert ('arg:max:1', 1) in caller_tags, caller_tags
+        print('unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS')
         for name in ('native_read', 'native_bool', 'native_user'):
             ident, function = next((i, t) for i, t in emitted.items() if t['kind'] == 12 and t['name'] == name)
             assert function['count'] == 2, function  # BTF_FUNC_EXTERN

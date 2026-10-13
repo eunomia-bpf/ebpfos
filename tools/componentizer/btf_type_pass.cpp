@@ -28,6 +28,7 @@
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
 #include "native_set/forwarded_addresses.h"
+#include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/initializer_references.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -609,6 +610,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
     unsigned bodies=0,calls=0;
     ebpfos::native_set::NativeAddressParameters addressParameters;
+    ebpfos::native_set::ScalarBounds scalarBounds;
     for(auto &entry:imports) {
       auto *source=entry.source;
       auto *record=MDTuple::get(context,{MDString::get(context,source->getName()),
@@ -689,12 +691,20 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       // would make it distinct, which LLVM forbids on function declarations.
       if(!parameters.empty())scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
       target->setSubprogram(cast<DISubprogram>(scopeReference.get()));
+      if(tags!=types.image.storageDeclTags.end())for(auto &tag:tags->second) {
+        auto spelling=StringRef(std::get<2>(tag));
+        int32_t index=std::get<1>(tag);uint32_t maximum;
+        if(!std::get<0>(tag) && index>=0 && spelling.consume_front("arg:max:") &&
+            !spelling.getAsInteger(10,maximum))scalarBounds[target][index]=maximum;
+      }
     }
     unsigned forwardedAddresses=ebpfos::native_set::describeForwardedUserAddresses(module,addressParameters);
+    unsigned forwardedScalars=ebpfos::native_set::describeForwardedScalarBounds(module,std::move(scalarBounds));
     debug.finalize();
     if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
+          <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
           <<",\"native_inline_frames\":"<<inlineFrames<<",\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
     return PreservedAnalyses::none();
   }

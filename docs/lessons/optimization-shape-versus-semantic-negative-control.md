@@ -31,3 +31,5 @@ output requirement is valid even though the other address remains unproved.
 The corrected negative retains a volatile pointer reload from the union.
 Both source/IR variants and the failed assertion remain in
 `results/v-union-root-20261012/raw.tar.gz`; no unsafe program was executed.
+
+The [October 13 global scalar-contract check/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md) initially loads three malformed-tag controls successfully: LLVM eliminates calls to their pure identity helpers, so the verifier never visits the tagged globals. Retaining a volatile observation in those shared controls makes the actual calls survive. Both variants and their KVM verdicts remain in `results/sc-global-scalar-20261013/`; an unvisited bad declaration supplies no contract-check verdict. The ordinary callback control also rejects at the existing static-callback gate; a separate exception-callback control exercises the new maximum-contract exclusion.

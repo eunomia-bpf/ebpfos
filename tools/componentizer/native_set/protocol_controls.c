@@ -49,6 +49,52 @@ extern void __ebpfos_bound_apic_call_send_IPI_mask_allbutself(const struct cpuma
 extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
 extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
 
+#if CONTROL_CASE >= 77 && CONTROL_CASE <= 86
+static const unsigned char scalar_table[256] = {7, 11};
+__attribute__((noinline)) u64 bounded_scalar(
+	u64 index __attribute__((btf_decl_tag("arg:max:255"))))
+{
+	return scalar_table[index];
+}
+#elif CONTROL_CASE == 87
+__attribute__((noinline)) u64 bad_pointer_max(
+	u64 *pointer __attribute__((btf_decl_tag("arg:max:255"))))
+{
+	return *pointer;
+}
+#elif CONTROL_CASE == 88 || CONTROL_CASE == 89 || CONTROL_CASE == 90
+static volatile u64 scalar_observation;
+#if CONTROL_CASE == 88
+#define BAD_SCALAR_TAG __attribute__((btf_decl_tag("arg:max:-1")))
+#elif CONTROL_CASE == 89
+#define BAD_SCALAR_TAG __attribute__((btf_decl_tag("arg:max:4294967296")))
+#else
+#define BAD_SCALAR_TAG __attribute__((btf_decl_tag("arg:max:255"), btf_decl_tag("arg:max:254")))
+#endif
+__attribute__((noinline)) u64 bad_scalar_max(u64 index BAD_SCALAR_TAG)
+{
+	return index + scalar_observation;
+}
+#elif CONTROL_CASE == 91
+struct scalar_callback_context { u64 value; };
+int bounded_callback(unsigned int index __attribute__((btf_decl_tag("arg:max:255"))),
+		     struct scalar_callback_context *context)
+{
+	(void)context;
+	return index == 255;
+}
+static long (*scalar_bpf_loop)(unsigned int, void *, void *, u64) = (void *)181;
+#elif CONTROL_CASE == 92
+__attribute__((noinline)) u64 bounded_exception(
+	u64 cookie __attribute__((btf_decl_tag("arg:max:255"))))
+{
+	return cookie;
+}
+#endif
+
+#if CONTROL_CASE == 92
+__attribute__((btf_decl_tag("exception_callback:bounded_exception")))
+#endif
 __attribute__((section("syscall"))) int native_control(void *ctx)
 {
 	unsigned char destination[16] = {};
@@ -231,6 +277,47 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	__ebpfos_bound_apic_call_send_IPI_mask((struct cpumask *)destination, 256);
 #elif CONTROL_CASE == 74
 	__ebpfos_bound_apic_call_send_IPI_mask_allbutself((struct cpumask *)destination, 256);
+#elif CONTROL_CASE == 77
+	return (int)bounded_scalar(0);
+#elif CONTROL_CASE == 78
+	return (int)bounded_scalar(255);
+#elif CONTROL_CASE == 79
+	return (int)bounded_scalar(256);
+#elif CONTROL_CASE == 80
+	return (int)bounded_scalar((u64)-1);
+#elif CONTROL_CASE == 81
+	return (int)bounded_scalar(*(u64 *)ctx);
+#elif CONTROL_CASE == 82
+	u64 index = *(u64 *)ctx;
+	if (index > 255)
+		return 0;
+	return (int)bounded_scalar(index);
+#elif CONTROL_CASE == 83
+	return (int)bounded_scalar(0x100000001UL);
+#elif CONTROL_CASE == 84
+	return (int)bounded_scalar((u64)destination);
+#elif CONTROL_CASE == 85
+	u64 index = *(u64 *)ctx;
+	if (index >= 256)
+		return 0;
+	return (int)bounded_scalar(index + 1);
+#elif CONTROL_CASE == 86
+	u64 index = *(u64 *)ctx;
+	if (index >= 255)
+		return 0;
+	return (int)bounded_scalar(index + 1);
+#elif CONTROL_CASE == 87
+	return (int)bad_pointer_max((u64 *)destination);
+#elif CONTROL_CASE == 88 || CONTROL_CASE == 89 || CONTROL_CASE == 90
+	return (int)bad_scalar_max(0);
+#elif CONTROL_CASE == 91
+	struct scalar_callback_context context = {};
+	return (int)scalar_bpf_loop(2, (void *)bounded_callback, &context, 0);
+#elif CONTROL_CASE == 92
+	/* The callback is checked from its entry tag even without throwing.
+	 * This also works on images whose stock JIT excludes exceptions.
+	 */
+	return 0;
 #else
 #error unknown CONTROL_CASE
 #endif

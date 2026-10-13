@@ -262,6 +262,16 @@ registered as real kfuncs. The bulk copy in `_copy_from_user` and
 with a `dst, src, len__sz` contract. Like the typed-store rule, it only adds
 checks, is generic and upstreamable, and changes no verifier budget.
 
+[Global scalar maxima/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
+extend this same paired contract with `arg:max:N` on 32/64-bit integers:
+every ordinary caller proves the complete physical register lies in `0..N`,
+and the independently verified callee receives that range. Unsupported
+callback/freplace entries reject. The compiler transports an imported native
+maximum only through unchanged formal operands; source bodies and budgets
+stay unchanged. This can strengthen a global's precondition, so actual callers
+still require their own checks. The measurement entry checks its volatile
+input rather than substituting a constant.
+
 [Initial implementation and CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md): shared size checks validate every global caller; opaque callee buffers forward only the original base and unchanged count to a checked REP consumer. Direct body accesses gain no dynamic extent, user-address inputs remain values, and unsupported callback/freplace preconditions reject. Twenty-nine load controls and 8,192 separate-native REP pairs pass. Original copy-hub fault stores, width tails and user-address instruction contracts still require source-faithful lowering; [WK’s candidate two-hub check/CSV](../history/wk-runs/wk-hubs-20261012T084209029686Z.md) checks both bodies with +0 admissions: nofault stops at current-task field authority, user copy at suffix arithmetic on its opaque nullable destination. The next containing full run remains pending.
 
 [Checked suffix consumer/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md): one REP STOSB accepts the original buffer/count plus a scalar offset/count window, checks both bounds without overflow and fences before forming its address. It returns no pointer alias and adds no verifier relation or budget. The compiler chooses it only after proving an unsigned suffix. [Unsigned count-result facts/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) check every return of the real translated callee, including guarded decrements and fault residue, and follow the unchanged count through the actual protected target and both result arms. A parameter attribute transports that numeric fact; it adds no verifier range or pointer authority. Unsupported results remain unmatched. Forty-five KVM loads, seven initialized windows and 8,192 separate-native pairs pass; copy-hub/full-run acceptance remains pending.

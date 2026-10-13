@@ -106,3 +106,5 @@ wrong-offset/wrong-parent refusals. Both KVM archives remain in
 contexts; retain the original fixture mode and never credit that ordinary
 load as admission of a WK component body. Native permission controls and
 the original APIC caller continue to use the component context unchanged.
+
+The [October 13 scalar-contract check/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md) first rejects the original APIC caller at its diagnostic entry: a zero-initialized mutable map input still has an unknown verifier range. The generic entry now checks its volatile scalar against the actual emitted maximum and returns before an out-of-domain call. It changes no Linux body bytes and is never executed. Independent body verification uses the declared full domain; every real caller must independently satisfy that precondition. Raw initial and final caller checks remain in `results/sc-global-scalar-20261013/`.

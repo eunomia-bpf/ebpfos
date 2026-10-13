@@ -87,6 +87,34 @@ int main(int argc, char **argv) {
   // Describe them using the same image-gated source rule before choosing
   // inputs. This never grants a body extent or specializes a global body.
   SmallPtrSet<Argument *,4> sizeInputs, addressInputs;
+  DenseMap<Argument *,uint32_t> scalarMaxima;
+  // A global maximum is a checked precondition. Keep the volatile input and
+  // return before calling when it falls outside the callee's declared domain.
+  auto inspectMaximum=[&](DILocalVariable *variable) {
+    if(variable->getScope()!=root->getSubprogram() || !variable->getArg() ||
+        variable->getArg()>root->arg_size() || variable->getAnnotations().empty())return;
+    auto *argument=root->getArg(variable->getArg()-1);
+    if(!argument->getType()->isIntegerTy(32) && !argument->getType()->isIntegerTy(64))return;
+    for(Metadata *metadata:variable->getAnnotations()->operands()) {
+      auto *tuple=dyn_cast_or_null<MDTuple>(metadata);
+      if(!tuple || tuple->getNumOperands()!=2)continue;
+      auto *kind=dyn_cast_or_null<MDString>(tuple->getOperand(0));
+      auto *value=dyn_cast_or_null<MDString>(tuple->getOperand(1));
+      if(!kind || kind->getString()!="btf_decl_tag" || !value)continue;
+      StringRef tag=value->getString();uint32_t maximum;
+      if(tag.consume_front("arg:max:") && !tag.getAsInteger(10,maximum)) {
+        auto found=scalarMaxima.find(argument);
+        if(found==scalarMaxima.end() || maximum<found->second)scalarMaxima[argument]=maximum;
+      }
+    }
+  };
+  if(auto *scope=root->getSubprogram())
+    for(DINode *node:scope->getRetainedNodes())
+      if(auto *variable=dyn_cast<DILocalVariable>(node))inspectMaximum(variable);
+  for(Instruction &instruction:instructions(root)) {
+    if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))inspectMaximum(debug->getVariable());
+    for(DPValue &debug:instruction.getDbgValueRange())inspectMaximum(debug.getVariable());
+  }
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::BTF image(imagePath);
     if(image.data && ebpfos::hasBufferSizeArguments(image)) {
@@ -199,8 +227,16 @@ int main(int argc, char **argv) {
       // Keep the count variable (0 or 1), with an extent every paired buffer
       // actually covers. Independent global verification restores the whole
       // contract range; no Linux body receives a loop cap or constant input.
-      args.push_back(sizeInputs.contains(&arg) ?
-          builder.CreateAnd(value,ConstantInt::get(type,1)) : value);
+      Value *input=sizeInputs.contains(&arg) ?
+          builder.CreateAnd(value,ConstantInt::get(type,1)) : value;
+      if(auto found=scalarMaxima.find(&arg);found!=scalarMaxima.end()) {
+        auto *allowed=BasicBlock::Create(c,"scalar_allowed",entry);
+        auto *outside=BasicBlock::Create(c,"scalar_outside",entry);
+        builder.CreateCondBr(builder.CreateICmpULE(input,ConstantInt::get(type,found->second)),allowed,outside);
+        builder.SetInsertPoint(outside);builder.CreateRet(builder.getInt32(0));
+        builder.SetInsertPoint(allowed);
+      }
+      args.push_back(input);
     }
     else { errs() << "load test cannot construct aggregate/vector argument\n"; return 1; }
   }
@@ -226,7 +262,7 @@ int main(int argc, char **argv) {
       1, DINode::FlagPrototyped, DISubprogram::SPFlagDefinition);
   scope->replaceUnit(unit); entry->setSubprogram(scope);
   debug.createParameterVariable(scope, "ctx", 1, file, 1, ptr, true);
-  for (Instruction &i : entry->getEntryBlock()) i.setDebugLoc(DILocation::get(c, 1, 0, scope));
+  for (Instruction &i : instructions(entry)) i.setDebugLoc(DILocation::get(c, 1, 0, scope));
   debug.finalize();
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
