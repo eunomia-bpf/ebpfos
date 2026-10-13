@@ -1,0 +1,61 @@
+# rt-entry-set-runtime-20261013-03
+
+Recorded 2026-10-10 from `results/rt-entry-set-runtime-20261013-03`. Run date 2026-10-13 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/rt-component-runtime/entry-set-runtime-analysis.md](../../../experiments/rt-component-runtime/entry-set-runtime-analysis.md):
+
+> Successful raw: `results/rt-entry-set-runtime-20261013-03/`. Both controllers and
+> BusyBox producers exit zero. Native and compiled streams match 152 unique
+> operations, 304 source calls, 696 arrival records, 58 complete objects,
+> 44 migration transactions, 36 journals, 34 source set/inventory states and
+> 34 runtime control states.
+
+Recorded command/input/tool observations:
+
+- `rt-entry-set-runtime-20261013-03/entry2-ir.log.gz`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !56, splitDebugInlining: false, nameTableKind: None)
+- `rt-entry-set-runtime-20261013-03/entry2-ir.log.gz`: !83 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
+- `rt-entry-set-runtime-20261013-03/runtime-owner-ir.log.gz`: !9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !10, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !11, retainedTypes: !842, globals: !2095, splitDebugInlining: false, nameTableKind: None)
+
+Observed results (source statements, including failed attempts):
+
+- `rt-entry-set-runtime-20261013-03/storage-contract-tests/compile1.log.gz`: error: symbol 'license' is already defined
+- `rt-entry-set-runtime-20261013-03/storage-contract-tests/compile1.log.gz`: error: license changed binding to STB_GLOBAL
+- `rt-entry-set-runtime-20261013-03/manager2-assembly.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/kop-bindings.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/assembly.so", "-passes=ebpfos-koperation-bindings,p-x86-lower,verify", "/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/manager2-idioms.bc", "-o", "/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/manager2-assembly.bc"], "rc": 0}
+- `rt-entry-set-runtime-20261013-03/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/entry1-assembly-requirements.bc"], "rc": 0}
+- `rt-entry-set-runtime-20261013-03/runtime-owner-optimize.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/memory.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/bounds.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/cttz.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/returns.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-20261013-03/work/compiler/offsets.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-runtime-2026
+- `rt-entry-set-runtime-20261013-03/native/entry-0-0-loaded-3.log.gz`: processed 1013 insns (limit 1000000) max_states_per_insn 5 total_states 72 peak_states 57 mark_read 0
+- `rt-entry-set-runtime-20261013-03/native/entry-7-0-loaded-23.log.gz`: processed 901 insns (limit 1000000) max_states_per_insn 3 total_states 61 peak_states 61 mark_read 0
+- `rt-entry-set-runtime-20261013-03/native/entry-2-1-rejected.log.gz`: processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 350 regular files and read 260 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- rt-entry-set-runtime-20261013-03/compiled/runtime-timings.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/effects.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/sets.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/migrations.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/arrival-verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/timings.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-entry-set-runtime-20261013-03/compiled/runtime-verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+
+36 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [rt-entry-set-runtime-20261013-03.001.csv](rt-entry-set-runtime-20261013-03.001.csv), [rt-entry-set-runtime-20261013-03.002.csv](rt-entry-set-runtime-20261013-03.002.csv).

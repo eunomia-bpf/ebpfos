@@ -1,0 +1,547 @@
+member,line_in_preview,record,key,value
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,rc,-13
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,errno,13
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,load_instructions,138
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,verifier_log_bytes,32792
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/__bpf_lru_list_rotate.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,.length,8
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].label,native-source
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv.length,8
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[0],clang-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[1],-O2
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[2],-g
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[3],-emit-llvm
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[4],-c
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-type-priority-20261013/typed-input.c
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[6],-o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].argv[7],/workspaces/repository/.build/v-type-priority-20261013/typed-control/native.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[0].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].label,bpf-source
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].argv.length,4
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].argv[0],opt-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-type-priority-20261013/typed-control/bpf.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].argv[3],-disable-output
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[1].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv.length,8
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[0],opt-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-forward-20261013/subprograms.so
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-type-priority-20261013/typed-control/bpf.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[6],-o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-type-priority-20261013/typed-control/fixed.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[2].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].label,bpf-object
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv.length,7
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[0],llc-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-type-priority-20261013/typed-control/fixed.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[5],-o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-type-priority-20261013/typed-control/program.o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[3].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].label,native-runner
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv.length,8
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[0],clang-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[1],-O2
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[2],-static
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-type-priority-20261013/typed-control/native.bc
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[6],-o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-type-priority-20261013/typed-control/native
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[4].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].label,bpf-runner
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv.length,14
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[0],clang-18
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[1],-O2
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[2],-static
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[4],-I
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[6],-I
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[9],-lelf
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[10],-lz
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[11],-lzstd
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[12],-o
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-type-priority-20261013/typed-control/bpf
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[5].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].label,native-kvm
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv.length,16
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[2],-cpu
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[3],host
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[4],-smp
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[5],4
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[6],-m
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[7],1024
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[8],-kernel
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[10],-initrd
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-type-priority-20261013/typed-control/native-initramfs.gz
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[12],-append
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[14],-nographic
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].stopped_after_marker,true
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[6].host_reclaimed,true
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].label,bpf-kvm
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv.length,16
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[2],-cpu
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[3],host
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[4],-smp
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[5],4
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[6],-m
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[7],1024
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[8],-kernel
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[9],/var/tmp/wk-native-merged-20261013/image/arch/x86/boot/bzImage
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[10],-initrd
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-type-priority-20261013/typed-control/bpf-initramfs.gz
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[12],-append
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[14],-nographic
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].returncode,0
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].stopped_after_marker,true
+v-type-regression-causes-20261013/typed-commands.json.gz,0,json,[7].host_reclaimed,true
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,rc,-13
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,errno,13
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,load_instructions,52
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,verifier_log_bytes,6586
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/__device_links_queue_sync_state.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,load_instructions,1899
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,verifier_log_bytes,174276
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/decode_branch_type.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/address_val.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/address_val.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/address_val.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/address_val.json.gz,0,json,load_instructions,1721
+v-type-regression-causes-20261013/address_val.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/address_val.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/address_val.json.gz,0,json,verifier_log_bytes,384454
+v-type-regression-causes-20261013/address_val.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/address_val.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/typed-native-kvm.log.gz,270,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3771910 (timeout)
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.inputs.unit,ba162025dbe5920c583d39c40fdef19476c50b53e160af42e903aa611649a5a1
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-vt_ioctl.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.inputs.unit,4b079db38413a25507e5133df11c614a4b79c8fab84d02b0c81b8c85caa050e5
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-__x64_sys_settimeofday.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13054/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13054/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/copy_strings.codegen.log.gz,2,observation,text,"error: kernel-src/fs/exec.c:317:6: in function copy_strings i32 (i32, ptr, ptr): only small returns supported"
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.inputs.unit,f8b06f3818bb6345e5ea803a35c67e6509632dbf48055bd4fa8aca4be7b86603
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-__x64_sys_mount.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,rc,-13
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,errno,13
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,load_instructions,12
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,verifier_log_bytes,2515
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/__mnt_is_readonly.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,load_instructions,41
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,verifier_log_bytes,4575
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/shmem_match.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/typed-bpf-kvm.log.gz,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-type-regression-causes-20261013/typed-bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-type-regression-causes-20261013/typed-bpf-kvm.log.gz,13,observation,text,libbpf: failed to load object '/program.o'
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,load_instructions,145
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,verifier_log_bytes,13624
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/BIT_initDStream.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,load_instructions,1178
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,verifier_log_bytes,724011
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/find_mergeable_anon_vma.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.inputs.unit,f2faeb01395ddc8bd375c03821dfa19c8cd4cc93801eace39a2521bdd36e318d
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-copy_strings.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.inputs.unit,e50d5f5363c8f61804334abf3bdb52dfcff5a2a08d54622780a90b57c0131789
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-copy_mnt_id_req.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/3124/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/3124/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/__x64_sys_capset.codegen.log.gz,2,observation,text,error: kernel-src/kernel/capability.c:229:6: in function __x64_sys_capset i64 (ptr): only small returns supported
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.inputs.unit,b0d07d6baf1a8ebd753dfaf59f8f33929dee90659db39b9244bdb6e10db72edb
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-is_prefetch.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,rc,0
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,errno,0
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,load_instructions,428
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,global_functions,6
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,verifier_log_bytes,215
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/get_xsave_addr.json.gz,0,json,verifier_log_level,1
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,rc,-13
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,errno,13
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,load_instructions,288
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,verifier_log_bytes,153115
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/__x64_sys_sysinfo.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/4733/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/4733/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/__x64_sys_sched_setattr.codegen.log.gz,2,observation,text,error: kernel-src/kernel/sched/syscalls.c:880:8: in function __x64_sys_sched_setattr i64 (ptr): only small returns supported
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13738/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13738/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/copy_mnt_id_req.codegen.log.gz,2,observation,text,"error: kernel-src/fs/namespace.c:5891:8: in function copy_mnt_id_req i32 (ptr, ptr, i32): only small returns supported"
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13722/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/13722/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/__x64_sys_mount.codegen.log.gz,2,observation,text,error: kernel-src/fs/namespace.c:4048:7: in function __x64_sys_mount i64 (ptr): only small returns supported
+v-type-regression-causes-20261013/typed-stock-verifier.log.gz,101,observation,text,Caller passes invalid args into func#1 ('__wk_btf_726561645f6e6f6465')
+v-type-regression-causes-20261013/typed-stock-verifier.log.gz,102,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/10610/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/10610/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/perf_copy_attr.codegen.log.gz,2,observation,text,"error: kernel-src/kernel/events/core.c:13555:8: in function perf_copy_attr i32 (ptr, ptr): only small returns supported"
+v-type-regression-causes-20261013/typed-control-run.log.gz,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,rc,0
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,errno,0
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,load_instructions,390
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,global_functions,4
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,verifier_log_bytes,215
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/__raw_xsave_addr.json.gz,0,json,verifier_log_level,1
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/6224/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/6224/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,2,observation,text,error: kernel-src/kernel/time/time.c:206:7: in function __x64_sys_settimeofday i64 (ptr): only small returns supported
+v-type-regression-causes-20261013/__x64_sys_settimeofday.codegen.log.gz,4,observation,text,error: kernel-src/kernel/time/time.c:207:7: in function __x64_sys_settimeofday i64 (ptr): only small returns supported
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.inputs.unit,a98e32fbc51d47a1f0928d4bb6a7f41a4b23642e90cdeae6ebd9c35c4e6ebb5d
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-perf_copy_attr.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/readback.log.gz,12,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,12,repeated_observation,last_source_line,34
+v-type-regression-causes-20261013/readback.log.gz,61,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,61,repeated_observation,last_source_line,66
+v-type-regression-causes-20261013/readback.log.gz,62,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,62,repeated_observation,last_source_line,67
+v-type-regression-causes-20261013/readback.log.gz,63,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,63,repeated_observation,last_source_line,68
+v-type-regression-causes-20261013/readback.log.gz,74,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,74,repeated_observation,last_source_line,79
+v-type-regression-causes-20261013/readback.log.gz,75,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,75,repeated_observation,last_source_line,80
+v-type-regression-causes-20261013/readback.log.gz,76,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,76,repeated_observation,last_source_line,81
+v-type-regression-causes-20261013/readback.log.gz,92,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,92,repeated_observation,last_source_line,97
+v-type-regression-causes-20261013/readback.log.gz,93,repeated_observation,occurrences,2
+v-type-regression-causes-20261013/readback.log.gz,93,repeated_observation,last_source_line,98
+v-type-regression-causes-20261013/readback.log.gz,11,observation,text,Caller passes invalid args into func#1 ('__wk_btf_73686d656d5f6d61746368')
+v-type-regression-causes-20261013/readback.log.gz,12,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,22,observation,text,R3 invalid mem access 'scalar'
+v-type-regression-causes-20261013/readback.log.gz,23,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,33,observation,text,Caller passes invalid args into func#1 ('__wk_btf_636f6e746578745f6571756976')
+v-type-regression-causes-20261013/readback.log.gz,38,observation,text,R9 invalid mem access 'untrusted_ptr_or_null_'
+v-type-regression-causes-20261013/readback.log.gz,39,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,43,observation,text,Caller passes invalid args into func#1 ('__wk_btf_6465636f64655f6272616e63685f74797065')
+v-type-regression-causes-20261013/readback.log.gz,44,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,46,observation,text,processed 848732 insns (limit 1000000) max_states_per_insn 103 total_states 66768 peak_states 688 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,56,observation,text,R1 invalid mem access 'untrusted_ptr_or_null_'
+v-type-regression-causes-20261013/readback.log.gz,57,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,61,observation,text,R2 type=scalar expected=fp
+v-type-regression-causes-20261013/readback.log.gz,61,field,type,scalar
+v-type-regression-causes-20261013/readback.log.gz,61,field,expected,fp
+v-type-regression-causes-20261013/readback.log.gz,62,observation,text,Caller passes invalid args into func#2 ('__wk_btf_7265705f6d6f76735f616c7465726e6174697665')
+v-type-regression-causes-20261013/readback.log.gz,63,observation,text,processed 182 insns (limit 1000000) max_states_per_insn 2 total_states 11 peak_states 11 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,70,observation,text,processed 848690 insns (limit 1000000) max_states_per_insn 103 total_states 66764 peak_states 684 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,74,observation,text,R1 type=scalar expected=fp
+v-type-regression-causes-20261013/readback.log.gz,74,field,type,scalar
+v-type-regression-causes-20261013/readback.log.gz,74,field,expected,fp
+v-type-regression-causes-20261013/readback.log.gz,75,observation,text,Caller passes invalid args into func#7 ('__wk_btf_7370656369616c5f6865785f6e756d626572')
+v-type-regression-causes-20261013/readback.log.gz,76,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,92,observation,text,Caller passes invalid args into func#1 ('__wk_btf_4249545f696e69744453747265616d')
+v-type-regression-causes-20261013/readback.log.gz,93,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,102,observation,text,Caller passes invalid args into func#6 ('__wk_btf_7265757361626c655f616e6f6e5f766d61')
+v-type-regression-causes-20261013/readback.log.gz,103,observation,text,processed 49 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-type-regression-causes-20261013/readback.log.gz,104,observation,text,read-only saved verdict lookup complete
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.inputs.unit,7b5563d9fd412c086ea0ca2168170dd27a13b5525b027b5aee4d5b2d8c1e287c
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-__x64_sys_sched_setattr.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,rc,-22
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,errno,22
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,stage,load
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,load_instructions,31
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,global_functions,0
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,verifier_log_capacity,8388608
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,verifier_log_bytes,3891
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,verifier_log_full,false
+v-type-regression-causes-20261013/context_equiv.json.gz,0,json,verifier_log_level,2
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/2441/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/2441/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/is_prefetch.codegen.log.gz,2,observation,text,"error: kernel-src/arch/x86/mm/fault.c:154:8: in function is_prefetch i32 (ptr, i64): only small returns supported"
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/17848/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261012T212637Z/source-units/17848/program.o""], ""rc"": 1}"
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,1,json_log_field,rc,1
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,1,field,mtriple,"bpf"","
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,1,field,mcpu,"v3"","
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,1,field,filetype,"obj"","
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,2,observation,text,"error: kernel-src/drivers/tty/vt/vt_ioctl.c:901:7: in function vt_ioctl i32 (ptr, i32, i64): only small returns supported"
+v-type-regression-causes-20261013/vt_ioctl.codegen.log.gz,4,observation,text,"error: kernel-src/drivers/tty/vt/vt_ioctl.c:902:7: in function vt_ioctl i32 (ptr, i32, i64): only small returns supported"
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,origin,/workspaces/repository/results/wk-20261012T212637Z
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,rc,1
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv.length,7
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[1],-mtriple=bpf
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[2],-mcpu=v3
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[3],-filetype=obj
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[4],$INPUT:unit
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[5],-o
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.argv[6],$OUTPUT:object
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.binaries.length,1
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.binaries[0].length,2
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.binaries[0][0],llc-18
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.native_set,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.inputs.unit,7ace94e2a5ee4fa37f253dc8df5f8e36dbb9321955996927a22c5af7503a614b
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.kind,lower/codegen
+v-type-regression-causes-20261013/small-return-__x64_sys_capset.json.gz,0,json,recipe.stdin,null
+v-type-regression-causes-20261013:artifact-counts,0,json,regular_files,78
+v-type-regression-causes-20261013:artifact-counts,0,json,member_bytes,4602006
+v-type-regression-causes-20261013:artifact-counts,0,json,extensions..gz,78
