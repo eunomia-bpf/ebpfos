@@ -467,3 +467,11 @@ dispatch takes a fresh ticket; the old owner relinquishes the input. Executing
 or saved segments refuse, so this operation cannot replay completed source
 work or replace a source continuation. Entry owners still supply the stable
 pair association and mark execution before invoking source code.
+
+The allocator's [pending-input layout handoff](../experiments/rt-component-runtime/pending-handoff-analysis.md)
+uses that compiled operation after actual old calls finish. A pending input alone
+still pins the old version; returning it to waiting permits joint layout
+migration. It remains accepted through aborts and publication, then a new claim
+runs it in the new graph after old entries close. Complete input/slot records
+and separate-native KVM output check this combined protocol, including actual
+manager replacement. General entry ownership and live BusyBox binding remain open.

@@ -1,0 +1,2 @@
+run,guest_executed,source_executed,reason
+rt-pending-handoff-runtime-20261013-01,False,False,host serial configuration had an unused claim-race flag; guard it with the claim mode; no guest

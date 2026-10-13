@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-pending-handoff-20261013-01,native,pcpu_block_update,8281,4930
+rt-pending-handoff-20261013-01,compiled,pcpu_block_update,9983,6273
+rt-pending-handoff-runtime-20261013-02,native,pcpu_block_update,15393,8601
+rt-pending-handoff-runtime-20261013-02,compiled,pcpu_block_update,17266,10325

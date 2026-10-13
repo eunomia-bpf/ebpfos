@@ -20,4 +20,14 @@ def projected_rows(name, text):
                     assert len(value) == 48
                     value[24:32] = bytes(8)
                     record['complete_record'] = value.hex()
+    if name == 'defer-states.csv':
+        for record in records:
+            for field in ('record_before', 'record_after'):
+                value = bytearray.fromhex(record[field])
+                assert len(value) == 48
+                operation = int.from_bytes(value[16:24], 'little')
+                if raced_operation(operation):
+                    assert int.from_bytes(value[24:32], 'little') > 0
+                    value[24:32] = bytes(8)
+                    record[field] = value.hex()
     return records

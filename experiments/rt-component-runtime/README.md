@@ -899,3 +899,28 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --state-baseline results/rt-bound-completion-20261013-01 \
   --defer-counterexample results/rt-pending-defer-unsafe-NEW --prefix pending-defer
 ```
+
+The [pending-input layout handoff](pending-handoff-analysis.md) keeps an old
+pending reservation after two actual old calls finish. It alone blocks copying,
+publication and retirement. The compiled handback returns its input to waiting;
+that complete input survives copy cancellation, registration rollback and joint
+layout publication. Only a fresh ticket enters the replacement, and the input
+executes once after all old descriptors close. The same protocol runs while the
+actual compiled manager is replaced. Runtime and source code remain unchanged;
+this integrates the previously verified operations across a layout change.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-deferrals \
+  --pending-handoff --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-pending-handoff-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover \
+  --completion-checks --defer-closed --pending-handoff \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-pending-handoff-runtime-NEW
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/rt-pending-handoff-NEW --regression results/rt-pending-handoff-runtime-NEW \
+  --state-baseline results/rt-pending-defer-20261013-01 \
+  --baseline results/rt-pending-defer-runtime-20261013-01 --prefix pending-handoff
+```

@@ -366,10 +366,29 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
  };
 #endif
  unsigned pending_completion_refusals=0,completion_pair_checks=0;
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+#ifdef RT_REFERENCE_CLAIMS
+ bool handoff_claim=false;
+#endif
+ unsigned pending_handoffs=0,pending_only_refusals=0,handoff_stale_refusals=0;
+ ebpfos_u64 handoff_old_token=0,handoff_old_version=0;
+ std::ofstream pending_handoff("/output/pending-handoff.csv");
+ pending_handoff<<"trial,event,old_version,binding,closed,old_claimant,source_calls,scan_blockers,phase,record,slot,all_slots,old_storage,new_storage\n";
+ auto observe_handoff=[&](unsigned trial,const char *event){read();
+  pending_handoff<<trial<<','<<event<<','<<handoff_old_version<<','<<rt_set_binding(&data)->code_version<<','<<rt_set_binding(&data)->closed<<','<<handoff_old_token<<','<<outer_calls*2<<','<<data.scan.blockers<<','<<data.migration.transaction.cursor.phase;
+  auto hex=[&](const void *pointer,unsigned size){pending_handoff<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)pending_handoff<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&data.arrivals[0],sizeof(data.arrivals[0]));hex(&data.slots[0],sizeof(data.slots[0]));hex(data.slots,sizeof(data.slots));
+  for(unsigned v=1;v<=2;++v){auto bytes=storage(v);hex(bytes.data(),bytes.size());}
+  pending_handoff<<'\n';pending_handoff.flush();
+ };
+#endif
  auto begin_operation=[&](unsigned trial,unsigned index){stale_operation(trial,index);long long result=0;bool contended=false;
 #ifdef RT_REFERENCE_CLAIMS
   unsigned sequence=operation[index]&0xffffffff;
   contended=index==0 && sequence==1001+trial*3;
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  contended=contended && handoff_claim;
+#endif
   if(contended)result=race_claim(trial,index);
 #endif
   if(!contended)result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);
@@ -686,6 +705,19 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   auto held_bytes=snapshot(trial,"held_before_preparation",active_owned);
 #ifdef RT_REFERENCE_ARRIVALS
   accept_operation(trial,0,1001+trial*3,(trial%8)*16,(trial%8)*16+8);auto conserved_input=data.arrivals[0];
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  auto waiting_handoff=conserved_input;handoff_old_version=old;
+#ifdef RT_REFERENCE_CLAIMS
+  handoff_claim=true;
+#endif
+  handoff_old_token=begin_operation(trial,0);
+#ifdef RT_REFERENCE_CLAIMS
+  handoff_claim=false;
+#endif
+  conserved_input=data.arrivals[0];
+  failures+=data.slots[0].record.code_version!=old || data.slots[0].record.holders!=EBPFOS_PENDING_ENTRY;
+  observe_handoff(trial,"reserved_old_entry");
+#endif
 #endif
 #ifdef RT_REFERENCE_HANDOVER
   unsigned next_runtime=runtime.current^1;auto runtime_start=std::chrono::steady_clock::now();runtime.prepare(trial,next_runtime);
@@ -723,6 +755,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
   auto prep_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-prep_start).count();
   auto closed_start=std::chrono::steady_clock::now();expect(invoke(RT_SET_GATE),0,"close complete old set");expect(invoke(RT_SET_SCAN,0,0,old),-EBUSY,"actual held old entry");
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  failures+=data.scan.blockers!=3;observe_handoff(trial,"closed_old_entry");
+#endif
   expect(invoke(RT_SET_PUBLISH),-EBUSY,"held entry refuses all-entry publication");++refusals;
   expect(invoke(RT_SET_CLOSE,1,1,old),-EBUSY,"published entry refuses raw close");++refusals;
   expect(invoke(RT_SET_RETIRE,0,1,old),-EBUSY,"held set refuses retirement");++refusals;observe(trial,"held_refusals");failures+=returned.load();
@@ -775,6 +810,25 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   other_worker.join();failures+=other.after!=active_variant;
   complete_operation(trial,2,other_entry,active_variant,other);leave_slot(2,other_segment);++joint_drains;
 #endif
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  expect(invoke(RT_SET_SCAN,0,0,old),-EBUSY,"only pending input still blocks old version");
+  failures+=data.scan.blockers!=1 || data.slots[1].record.holders || data.slots[2].record.holders;
+  observe_handoff(trial,"only_pending_blocks");
+  expect(invoke(RT_SET_MIG_BEGIN),-EBUSY,"pending input alone refuses layout migration");++pending_only_refusals;
+  expect(invoke(RT_SET_PUBLISH),-EBUSY,"pending input alone refuses publication");++pending_only_refusals;
+  expect(invoke(RT_SET_RETIRE,0,1,old),-EBUSY,"pending input alone refuses retirement");++pending_only_refusals;
+  auto pending_before=data.arrivals[0];auto pending_slot=data.slots[0];auto old_bytes=storage(1),new_bytes=storage(2);
+  expect(invoke(RT_SET_ARRIVAL_DEFER,0,0,handoff_old_token),0,"return pending input before layout migration");
+  conserved_input=data.arrivals[0];
+  auto freed=pending_slot;freed.record.holders=0;freed.record.code_version=0;
+  failures+=memcmp(&waiting_handoff,&conserved_input,sizeof(conserved_input)) || memcmp(&freed,&data.slots[0],sizeof(freed)) ||
+   pending_before.claimant!=handoff_old_token || storage(1)!=old_bytes || storage(2)!=new_bytes;
+  expect(invoke(RT_SET_CHANGE,0,0,handoff_old_token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-EBUSY,"returned old reservation cannot enter");++handoff_stale_refusals;
+  expect(invoke(RT_SET_ARRIVAL_BEGIN,0,0,acceptance[0]),-EAGAIN,"returned input remains waiting behind closed graph");
+  expect(invoke(RT_SET_SCAN,0,0,old),0,"old version drains after pending handback");
+  failures+=data.scan.blockers || memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input));
+  ++pending_handoffs;observe_handoff(trial,"returned_to_waiting");
+#endif
   auto drained_bytes=snapshot(trial,"drained_state",active_owned);
 #ifndef RT_REFERENCE_LAYOUT
   failures+=drained_bytes!=held_bytes;
@@ -820,6 +874,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
   failures+=snapshot(trial,"cancel_preserves_post_drain_state",active_owned)!=drained_bytes || data.candidate_registration.set.state!=EBPFOS_SET_READY || data.migration.transaction.cursor.error!=-EIO;
   observe_migration(trial,"cancelled_complete_set");
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  observe_handoff(trial,"copy_cancelled");
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"preserved_after_copy_cancel",0);
 #ifndef RT_REFERENCE_RACING
@@ -889,6 +946,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #endif
   observe_effects(trial,"partial_publication_reversed");
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  observe_handoff(trial,"publication_rolled_back");
+#endif
   failures+=snapshot(trial,"partial_publication_preserves_state",active_owned)!=drained_bytes;
   prepare_ledger();expect(invoke(RT_SET_SCAN,0,0,old),0,"fresh scan after rollback");
 #endif
@@ -926,6 +986,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_LAYOUT
   copy_times<<trial<<','<<begin_ns<<','<<copy_ns<<','<<pub_ns<<'\n';
   observe_migration(trial,"published_complete_layout_set");
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  observe_handoff(trial,"new_layout_published");
+#endif
 #endif
   auto closed_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-closed_start).count();
 #if defined(RT_REFERENCE_HANDOVER) && defined(RT_REFERENCE_PERCPU)
@@ -944,6 +1007,14 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   failures+=memcmp(&third_input,&data.arrivals[2],sizeof(third_input))!=0;observe_arrival(trial,"waiting_in_published_layout",2);
 #endif
   auto pending=begin_operation(trial,0);unsigned pending_index=0;unsigned warm_entry=0;++parked;
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  auto handoff_fresh_input=data.arrivals[0];auto handoff_fresh_slot=data.slots[0];
+  expect(invoke(RT_SET_CHANGE,0,0,handoff_old_token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),-ESTALE,"old owner cannot enter replacement reservation");++handoff_stale_refusals;
+  expect(invoke(RT_SET_ARRIVAL_DEFER,0,0,handoff_old_token),-ESTALE,"old owner cannot return replacement input");++handoff_stale_refusals;
+  expect(invoke(RT_SET_ARRIVAL_COMPLETE,0,0,handoff_old_token),-ESTALE,"old owner cannot complete replacement input");++handoff_stale_refusals;
+  failures+=pending<=handoff_old_token || handoff_fresh_slot.record.code_version==old || memcmp(&handoff_fresh_input,&data.arrivals[0],sizeof(handoff_fresh_input)) || memcmp(&handoff_fresh_slot,&data.slots[0],sizeof(handoff_fresh_slot));
+  observe_handoff(trial,"reclaimed_new_entry");
+#endif
 #else
   auto pending=invoke(RT_SET_ENTER,1);if(pending<=0)std::exit(9);unsigned pending_index=1;unsigned warm_entry=1;
 #endif
@@ -964,6 +1035,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   expect(invoke(RT_SET_CLOSE,1,1,old),-ESTALE,"delayed retired-set close refuses replacement");++refusals;
 #ifdef RT_REFERENCE_ARRIVALS
   failures+=memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;observe_arrival(trial,"new_pending_survives_all_old_closes",0);observe_arrival(trial,"waiting_survives_all_old_closes",1);
+#endif
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  observe_handoff(trial,"old_set_closed");
 #endif
   expect(invoke(RT_SET_CHANGE,pending_index,0,pending,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"new entry executes after old retirement");
   rt_reference_call warm={};
@@ -988,6 +1062,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   complete_operation(trial,0,warm_entry,next,warm);
 #endif
   leave_slot(pending_index,pending);
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+  observe_handoff(trial,"completed_new_entry");
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
   auto second_segment=begin_operation(trial,1);expect(invoke(RT_SET_CHANGE,1,0,second_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute second parked input");
   rt_reference_call second_call={};second_call.start=data.arrivals[1].arguments.first;second_call.end=data.arrivals[1].arguments.second;
@@ -1084,6 +1161,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #ifdef RT_REFERENCE_ARRIVALS
 #ifdef RT_REFERENCE_DEFER
  std::ofstream("/output/defer-verdict.csv")<<"deferred,raced_pairs,executing_refusals,completed_refusals,stale_entries,source_calls,failures\n"<<pending_deferrals<<','<<defer_races<<','<<executing_defer_refusals<<','<<completed_defer_refusals<<','<<stale_deferred_entries<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_PENDING_HANDOFF
+ std::ofstream("/output/pending-handoff-verdict.csv")<<"handoffs,pending_only_refusals,stale_refusals,accepted,completed,source_calls,failures\n"<<pending_handoffs<<','<<pending_only_refusals<<','<<handoff_stale_refusals<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif

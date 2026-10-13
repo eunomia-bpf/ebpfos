@@ -1,0 +1,11 @@
+object,byte_identical,baseline,executable_sections_and_relocations_equal,difference
+v1.o,True,rt-busybox-pcpu-20261012-03,,
+v2.o,True,rt-busybox-pcpu-20261012-03,,
+manager.o.gz,False,rt-pending-defer-20261013-01,True,generated migration debug source directory
+component1.o.gz,True,rt-pending-defer-20261013-01,,
+component2.o.gz,True,rt-pending-defer-20261013-01,,
+component1.o.gz,True,rt-entry-set-concurrent-20261013-04,,
+component2.o.gz,True,rt-entry-set-concurrent-20261013-04,,
+manager1.o.gz,False,rt-pending-defer-runtime-20261013-01,True,
+manager2.o.gz,False,rt-pending-defer-runtime-20261013-01,True,
+runtime-owner.o.gz,True,rt-pending-defer-runtime-20261013-01,True,

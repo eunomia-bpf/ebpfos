@@ -88,11 +88,13 @@ def main():
             streams += ('defer-verdict.csv', 'defer-states.csv')
         if configuration.get('defer_closed'):
             streams += ('defer-closed.csv',)
+        if configuration.get('pending_handoff'):
+            streams += ('pending-handoff.csv', 'pending-handoff-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
             native_text, compiled_text = raw(run / 'native', name), raw(run / 'compiled', name)
-            if racing and name in ('arrivals.csv', 'operations.csv'):
+            if racing and name in ('arrivals.csv', 'operations.csv', 'defer-states.csv'):
                 assert projected_rows(name, native_text) == projected_rows(name, compiled_text), (run, name)
             else:
                 assert native_text == compiled_text, (run, name)
@@ -133,7 +135,7 @@ def main():
                 results.append(dict(run=run.name, mode=mode, stream='slot-verdict.csv', **record))
             if configuration.get('bound_completion'):
                 record = rows(directory, 'completion-verdict.csv')[0]
-                assert [int(record[k]) for k in ('completed', 'wrong_pair_refusals', 'pending_refusals', 'raced_pairs', 'source_calls', 'failures')] == [count, 8 if configuration.get('completion_checks') else 0, count + (8 if configuration.get('defer_checks') else 0), 8 if configuration.get('racing_completions') else 0, count*2, 0]
+                assert [int(record[k]) for k in ('completed', 'wrong_pair_refusals', 'pending_refusals', 'raced_pairs', 'source_calls', 'failures')] == [count, 8 if configuration.get('completion_checks') else 0, count + (8 if configuration.get('defer_checks') else 0) + (8 if configuration.get('pending_handoff') else 0), 8 if configuration.get('racing_completions') else 0, count*2, 0]
                 results.append(dict(run=run.name, mode=mode, stream='completion-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
@@ -258,7 +260,7 @@ def main():
         drained = observations['both_finished_complete_drain']
         assert both['holder1'] == both['holder2'] == '1' and both['closed'] == '0'
         assert both['slot1'] == both['slot2'] == both['binding']
-        assert closed['closed'] == '1' and closed['arrival0'] == '1'
+        assert closed['closed'] == '1' and closed['arrival0'] == ('2' if json.loads(raw(args.run, 'context.json')).get('pending_handoff') else '1')
         assert closed['first_returned'] == closed['second_returned'] == '0'
         assert one['holder1'] == '0' and one['holder2'] == '1' and one['slot2'] == one['binding']
         assert one['first_returned'] == '1' and one['second_returned'] == '0'
@@ -272,7 +274,9 @@ def main():
             assert len(bytes.fromhex(r['complete_slots'])) == 72
             assert len(bytes.fromhex(r['complete_arrivals'])) == 144
         # Input zero is accepted only after the initial two-holder observation.
-        assert bytes.fromhex(closed['complete_arrivals'])[:48] == bytes.fromhex(one['complete_arrivals'])[:48] == bytes.fromhex(drained['complete_arrivals'])[:48]
+        assert bytes.fromhex(closed['complete_arrivals'])[:48] == bytes.fromhex(one['complete_arrivals'])[:48]
+        if not json.loads(raw(args.run, 'context.json')).get('pending_handoff'):
+            assert bytes.fromhex(one['complete_arrivals'])[:48] == bytes.fromhex(drained['complete_arrivals'])[:48]
 
     operations = rows(args.run / 'compiled', 'operations.csv')
     calls = rows(args.run / 'compiled', 'cpu-calls.csv')
@@ -332,7 +336,7 @@ def main():
         current = gzip.decompress((args.run / name).read_bytes())
         previous = gzip.decompress((args.state_baseline / name).read_bytes())
         same_code = executable_sections(current) == executable_sections(previous)
-        if not json.loads(raw(args.run, 'context.json')).get('slot_tokens'):
+        if not json.loads(raw(args.run, 'context.json')).get('slot_tokens') or json.loads(raw(args.run, 'context.json')).get('pending_handoff'):
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
@@ -345,6 +349,12 @@ def main():
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((previous / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=previous.name))
+    if regression_configuration.get('pending_handoff'):
+        for name in ('manager1.o.gz','manager2.o.gz','runtime-owner.o.gz'):
+            current=gzip.decompress((args.regression/name).read_bytes())
+            previous=gzip.decompress((args.baseline/name).read_bytes())
+            assert executable_sections(current)==executable_sections(previous)
+            metadata.append(dict(object=name,byte_identical=current==previous,executable_sections_and_relocations_equal=True,baseline=args.baseline.name))
     if json.loads(raw(args.run, 'context.json'))['runtime_handover']:
         handover = rows(args.run / 'compiled', 'handover.csv')
         assert len(handover) == 24
@@ -410,6 +420,8 @@ def main():
                 token = int(state['claimant'])
                 before, after = bytes.fromhex(state['record_before']), bytes.fromhex(state['record_after'])
                 old = struct.unpack('<QQQQQII', before);new = struct.unpack('<QQQQQII', after)
+                actual_operation=next(r for r in operations_done if r['operation']==str(old[2]))
+                assert int(actual_operation['acceptance'])==old[3] and int(actual_operation['claimant'])==old[4]
                 assert old[2] == int(state['operation']) and old[4:6] == (token, 2)
                 assert new == old[:5] + (3, old[6])
                 slot_before = struct.unpack('<QIIQ', bytes.fromhex(state['slot_before']))
@@ -457,6 +469,12 @@ def main():
                 slot_after=struct.unpack('<QIIQ',bytes.fromhex(state['slot_after']))
                 assert state['source_calls_before']==state['source_calls_after']
                 token=int(state['claimant']);event=state['event']
+                completed_operation=next(r for r in rows(directory,'operations.csv') if r['operation']==str(before[2]))
+                assert int(completed_operation['acceptance'])==before[3]
+                if configuration.get('racing_arrivals'):
+                    offers_matching=[r for r in rows(directory,'offers.csv') if r['operation']==str(before[2])]
+                    if offers_matching:
+                        assert len(offers_matching)==1 and int(offers_matching[0]['acceptance'])==int(offers_matching[0]['stored_acceptance'])==before[3]
                 if event=='pending':
                     assert state['result']=='0' and before[4:6]==(token,2) and slot_before[0]>0 and slot_before[1:3]==(4,2) and slot_before[3]==token
                     assert after==before[:4]+(0,1,before[6]) and slot_after==(0,0,slot_before[2],token)
@@ -489,6 +507,56 @@ def main():
     if deferred_rows:write('defer-states',deferred_rows)
     if deferred_attempts:write('defer-attempts',deferred_attempts)
     if deferred_closed:write('defer-closed',deferred_closed)
+    handoff_rows = []
+    for run in (args.run,args.regression):
+        configuration=json.loads(raw(run,'context.json'))
+        if not configuration.get('pending_handoff'):continue
+        handoff_count=168 if configuration.get('racing_arrivals') else 160
+        for mode in ('native','compiled'):
+            directory=run/mode;verdict=rows(directory,'pending-handoff-verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('handoffs','pending_only_refusals','stale_refusals','accepted','completed','source_calls','failures')]==[8,24,32,handoff_count,handoff_count,handoff_count*2,0]
+            results.append(dict(run=run.name,mode=mode,stream='pending-handoff-verdict.csv',**verdict))
+            states_handoff=rows(directory,'pending-handoff.csv');assert len(states_handoff)==80
+            for trial in range(8):
+                group={r['event']:r for r in states_handoff if int(r['trial'])==trial}
+                assert set(group)=={'reserved_old_entry','closed_old_entry','only_pending_blocks','returned_to_waiting','copy_cancelled','publication_rolled_back','new_layout_published','reclaimed_new_entry','old_set_closed','completed_new_entry'}
+                parse=lambda event:struct.unpack('<QQQQQII',bytes.fromhex(group[event]['record']))
+                slot=lambda event:struct.unpack('<QIIQ',bytes.fromhex(group[event]['slot']))
+                old_token=int(group['reserved_old_entry']['old_claimant']);old_version=int(group['reserved_old_entry']['old_version'])
+                old_record=parse('reserved_old_entry');old_slot=slot('reserved_old_entry')
+                assert old_record[4:6]==(old_token,2) and old_slot==(old_version,4,2,old_token)
+                assert group['reserved_old_entry']['closed']=='0'
+                for event in ('closed_old_entry','only_pending_blocks'):
+                    assert parse(event)==old_record and slot(event)==old_slot and group[event]['binding']==str(old_version) and group[event]['closed']=='1'
+                assert group['closed_old_entry']['scan_blockers']=='3' and group['only_pending_blocks']['scan_blockers']=='1'
+                waiting=old_record[:4]+(0,1,old_record[6]);free_slot=(0,0,2,old_token)
+                for event in ('returned_to_waiting','copy_cancelled','publication_rolled_back','new_layout_published'):
+                    assert parse(event)==waiting and slot(event)==free_slot
+                for event in ('returned_to_waiting','copy_cancelled','publication_rolled_back'):
+                    assert group[event]['binding']==str(old_version) and group[event]['closed']=='1'
+                    active_storage='old_storage' if not trial%2 else 'new_storage'
+                    assert group[event][active_storage]==group['only_pending_blocks'][active_storage]
+                assert group['returned_to_waiting']['scan_blockers']=='0'
+                assert group['returned_to_waiting']['old_storage']==group['only_pending_blocks']['old_storage'] and group['returned_to_waiting']['new_storage']==group['only_pending_blocks']['new_storage']
+                all_before=bytes.fromhex(group['only_pending_blocks']['all_slots']);all_after=bytes.fromhex(group['returned_to_waiting']['all_slots'])
+                assert len(all_before)==len(all_after)==72 and all_before[24:]==all_after[24:]
+                assert all(struct.unpack('<QIIQ',all_before[i*24:(i+1)*24])[1]==0 for i in (1,2))
+                new_version=int(group['new_layout_published']['binding']);assert new_version!=old_version
+                assert group['new_layout_published']['closed']=='0' and group['new_layout_published']['phase']=='3'
+                for event in ('reclaimed_new_entry','old_set_closed'):
+                    assert group[event]['binding']==str(new_version) and group[event]['closed']=='0'
+                    assert group[event]['old_storage']==group['new_layout_published']['old_storage'] and group[event]['new_storage']==group['new_layout_published']['new_storage']
+                fresh=parse('reclaimed_new_entry');new_slot=slot('reclaimed_new_entry')
+                assert fresh[:4]==waiting[:4] and fresh[4]>old_token and fresh[5:]==(2,old_record[6])
+                assert new_slot==(new_version,4,2,fresh[4]) and parse('old_set_closed')==fresh and slot('old_set_closed')==new_slot
+                assert parse('completed_new_entry')==fresh[:5]+(3,fresh[6]) and slot('completed_new_entry')==(0,0,2,fresh[4])
+                complete=[r for r in rows(directory,'operations.csv') if int(r['operation'])==old_record[2]]
+                assert len(complete)==1 and int(complete[0]['claimant'])==fresh[4] and int(complete[0]['acceptance'])==old_record[3] and int(complete[0]['variant'])==2-trial%2
+                assert int(group['only_pending_blocks']['source_calls'])==int(group['reserved_old_entry']['source_calls'])+4
+                assert all(group[e]['source_calls']==group['only_pending_blocks']['source_calls'] for e in ('returned_to_waiting','copy_cancelled','publication_rolled_back','new_layout_published','reclaimed_new_entry','old_set_closed'))
+                assert int(group['completed_new_entry']['source_calls'])==int(group['old_set_closed']['source_calls'])+2
+            handoff_rows.extend(dict(run=run.name,mode=mode,**r) for r in states_handoff)
+    if handoff_rows:write('pending-handoff',handoff_rows)
     if args.defer_counterexample:
         diagnostic=[]
         for mode in ('native','compiled'):
@@ -552,11 +620,18 @@ def main():
                 observations = [r for r in rows(directory, 'arrivals.csv') if r['operation'] == state['operation']]
                 published = next(r for r in observations if r['event'] == 'claimed_in_published_set')
                 retained = next(r for r in observations if r['event'] == 'new_pending_survives_all_old_closes')
-                assert published['complete_record'] == retained['complete_record'] == after.hex()
-                assert published['holders'] == retained['holders'] == '4' and published['slot_version'] == retained['slot_version'] == state['binding']
                 completed = [r for r in rows(directory, 'operations.csv') if r['operation'] == state['operation']]
-                assert len(completed) == 1 and completed[0]['claimant'] == str(winner)
-                assert int(completed[0]['source_calls']) == int(state['source_calls_before']) + 2
+                assert len(completed) == 1 and published['complete_record'] == after.hex() and published['slot_version'] == state['binding']
+                if json.loads(raw(args.run, 'context.json')).get('pending_handoff'):
+                    reclaimed = [r for r in observations if r['event'] == 'claimed_in_published_set'][-1]
+                    assert reclaimed['complete_record'] == retained['complete_record'] and reclaimed['slot_version'] == retained['slot_version'] != state['binding']
+                    assert reclaimed['holders'] == retained['holders'] == '4' and int(reclaimed['claimant']) > winner
+                    assert completed[0]['claimant'] == reclaimed['claimant'] and completed[0]['acceptance'] == state['acceptance']
+                    assert int(completed[0]['source_calls']) == int(state['source_calls_before']) + 6
+                else:
+                    assert published['complete_record'] == retained['complete_record'] == after.hex()
+                    assert published['holders'] == retained['holders'] == '4' and published['slot_version'] == retained['slot_version'] == state['binding']
+                    assert completed[0]['claimant'] == str(winner) and int(completed[0]['source_calls']) == int(state['source_calls_before']) + 2
             all_attempts.extend(dict(mode=mode, **r) for r in claim_attempts)
             all_claims.extend(dict(mode=mode, **r) for r in claim_states)
         write('claim-attempts', all_attempts)
@@ -702,6 +777,8 @@ def main():
             log = raw(run, 'failure.log')
             if 'libbpf.a' in log and 'no such file or directory' in log:
                 reason = 'retired RT build tree removed the libbpf archive; no guest'
+            elif 'unused-but-set-variable' in log:
+                reason = 'host serial configuration had an unused claim-race flag; guard it with the claim mode; no guest'
             else:
                 assert 'misleading indentation' in log
                 reason = 'host indentation diagnostic; no guest'

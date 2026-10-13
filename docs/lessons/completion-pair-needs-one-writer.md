@@ -48,3 +48,15 @@ under one writer. A new dispatch uses a new ticket. Executing or saved entries
 refuse: returning their input would permit repeating source work. This is a
 pre-entry handback, not source cancellation, owner-death recovery or a saved
 continuation. The entry owner must mark execution before calling the source.
+
+## Pending work crossed a layout publication, 2026-10-13
+
+The [combined allocator measurement](../../experiments/rt-component-runtime/pending-handoff-analysis.md)
+retains an old pending input after both actual old calls return. That last holder
+refuses copying, publication and retirement. The compiled handback makes its
+unchanged acceptance/arguments waiting, with no source effect. They survive
+copy cancellation and registration rollback, then complete once under a fresh
+claim in the newly published layout. The old claim cannot enter, return or
+complete the new reservation. The existing compiled operations suffice; no
+new check or rule follows. Inactive candidate copies may retain copied bytes
+on abort; the active post-drain state and accepted input remain preserved.
