@@ -157,6 +157,49 @@ int main(void){
     run(['clang-18','-O2',args.out/'nested-control.c',args.out/'nested-before.o',
          args.out/'nested-host.o','-o',args.out/'nested-control'])
     run([args.out/'nested-control'])
+    (args.out/'branching.c').write_text(r'''
+typedef unsigned long long word;
+__attribute__((noinline)) word branching_short(volatile word *p) {
+ word sum=13;
+ for(unsigned i=0;i<65;++i){
+  word x=*p;*p=x+1;
+  sum=(x&31)?sum+i:sum^(i*37);
+  sum=(sum&1024)?sum^7:sum*33+19;
+ }
+ return sum;
+}
+''')
+    run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
+         args.out/'branching.c','-o',args.out/'branching.bc'])
+    result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'branching.bc',
+        '-o',args.out/'branching-after.ll'])
+    assert 'branching_short backedges=64 callbacks=65' in result.stderr
+    text=(args.out/'branching-after.ll').read_text().replace('inttoptr (i64 181 to ptr)','@host_bpf_loop')
+    text+='\ndeclare i64 @host_bpf_loop(i32,ptr,ptr,i64)\n'
+    (args.out/'branching-host.ll').write_text(text)
+    run(['clang-18','-O2','-c',args.out/'branching.bc','-o',args.out/'branching-before.o'])
+    run(['llvm-objcopy-18','--redefine-sym','branching_short=branching_before',args.out/'branching-before.o'])
+    run(['clang-18','-O2','-c',args.out/'branching-host.ll','-o',args.out/'branching-after.o'])
+    (args.out/'branching-control.c').write_text(r'''
+#include <stdint.h>
+#include <stdio.h>
+extern uint64_t branching_short(volatile uint64_t *),branching_before(volatile uint64_t *);
+uint64_t host_bpf_loop(unsigned n,uint64_t (*cb)(unsigned,void*),void *ctx,uint64_t flags){
+ if(flags || n>8388608)return -7;
+ for(unsigned i=0;i<n;++i)if(cb(i,ctx))return i+1;return n;
+}
+int main(void){
+ for(unsigned i=0;i<256;++i){
+  volatile uint64_t a=i<128?i:~0ULL-i,b=a;
+  uint64_t x=branching_before(&a),y=branching_short(&b);if(x!=y || a!=b)return 3;
+ }
+ puts("branching_complete_calls=256 volatile_effects_match=256 errors=0");return 0;
+}
+''')
+    run(['clang-18','-O2',args.out/'branching-control.c',args.out/'branching-before.o',
+         args.out/'branching-after.o','-o',args.out/'branching-control'])
+    run([args.out/'branching-control'])
     result=run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
         root/'tests/typed-kernel-memory/nested_loop_source.c','-o',args.out/'nested.bc'])
     result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),

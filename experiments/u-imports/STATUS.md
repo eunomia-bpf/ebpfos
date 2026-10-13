@@ -8,7 +8,18 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [multiple proved loops/CSV](multiple-loop-callbacks-20261013.md).
+Current compiler step: [short proved loops/CSV](short-loop-callbacks-20261013.md).
+Original inactive_is_low now admits at407 processed versus the before
+1,000,001 work stop; all2048 complete calls match separate native Linux.
+Generic selection accepts short finite loops with several source choices;
+ordinary completion and the proved source maximum remain unchanged.
+The actual ten-load group retains int_sqrt and last-bit admission plus five
+requested rejections. All six requested objects/tables remain identical.
+Initial missing argument descriptions and a fixture call-convention mismatch
+are retained and repaired. One isolated gain, annotations+0/total1;
+containing WK/BusyBox measurement pending.
+
+Previous compiler step: [multiple proved loops/CSV](multiple-loop-callbacks-20261013.md).
 Original memcmp now admits at375 processed, with its source and real globals
 checked; all2048 complete calls match separate native Linux. Checked compiler
 counts cover every proved source loop; same-root pointer joins retain scalar

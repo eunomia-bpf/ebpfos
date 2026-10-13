@@ -64,8 +64,13 @@ remain ordinary helper counts. Three levels cover at most 2^69 visits,
 including aggregates larger than 64 bits, without increasing a helper limit
 or truncating an operation.
 
-Selection currently requires at least 8,192 maximum backedges, a representable
-three-level B+1, no source stack allocation, void or integer returns,
+Selection requires either at least 8,192 aggregate maximum backedges or a
+proved loop with at least eight backedges and three conditional branches,
+nonconstant selects or switch alternatives. The latter can multiply verifier
+paths even with a short source count; independent step verification checks
+its choices once. These are compiler profitability thresholds, never source
+work limits. Selection also requires a representable three-level B+1,
+no source stack allocation, void or integer returns,
 integer or pointer arguments, and a record of at most 256 bytes. These are compiler selection
 limits: unsupported functions retain their original bodies. The helper count
 must cover the proved source maximum; it never supplies an early source exit.

@@ -15,6 +15,20 @@ namespace ebpfos {
 // A synchronous helper invocation completes the ordinary source call. The
 // count is a proved source bound, never a compiler allowance for partial work.
 struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
+  static bool branching(llvm::Loop &loop) {
+    unsigned choices = 0;
+    for (llvm::BasicBlock *block : loop.blocks())
+      for (llvm::Instruction &instruction : *block) {
+        if (auto *branch = llvm::dyn_cast<llvm::BranchInst>(&instruction))
+          choices += branch->isConditional();
+        else if (auto *select = llvm::dyn_cast<llvm::SelectInst>(&instruction))
+          choices += !llvm::isa<llvm::Constant>(select->getCondition());
+        else if (auto *branch = llvm::dyn_cast<llvm::SwitchInst>(&instruction))
+          choices += branch->getNumCases();
+        if (choices >= 3) return true;
+      }
+    return false;
+  }
   static std::optional<uint64_t> chunkedCountdown(llvm::Loop &loop) {
     using namespace llvm;
     auto *latch = loop.getLoopLatch();
@@ -264,6 +278,7 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       DenseMap<Loop *, APInt> entries;
       APInt maximum(128, 0);
       bool proved = true;
+      bool branchingLoop = false;
       // Preorder visits containing loops first. Each loop enters at most once
       // per containing traversal. Its own maximum B is per entry. Sum each
       // B times the containing entry counts: every cut consumes one callback.
@@ -274,6 +289,10 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
           bound = count->getAPInt().getZExtValue();
         else bound = chunkedCountdown(*loop);
         if (!bound) { proved = false; break; }
+        // Even a short finite loop can multiply verifier paths when it makes
+        // several choices per traversal. This is an outlining selection
+        // heuristic; the helper count still covers the entire source bound.
+        branchingLoop |= *bound >= 8 && branching(*loop);
         APInt activations(128, 1);
         if (Loop *parent = loop->getParentLoop()) activations = entries.lookup(parent);
         bool overflow = false;
@@ -287,7 +306,8 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       // Retain three helper levels and the existing call-depth policy. This
       // selects functions; it never caps an operation's source work.
       APInt helperCapacity = APInt(128, 1).shl(69);
-      if (!proved || maximum.ult(8192) || maximum.uge(helperCapacity)) continue;
+      if (!proved || (maximum.ult(8192) && !branchingLoop) ||
+          maximum.uge(helperCapacity)) continue;
       plans.emplace_back(&function, maximum);
     }
     bool changed = false;
