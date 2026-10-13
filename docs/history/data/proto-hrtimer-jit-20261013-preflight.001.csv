@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+proto-hrtimer-jit-20261013-preflight/assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-hrtimer-jit-20261013-preflight/assembly.so"", ""-passes=p-x86-lower,verify"", ""results/proto-hrtimer-jit-20261013-preflight/source.bc"", ""-o"", ""results/proto-hrtimer-jit-20261013-preflight/lowered.bc""], ""rc"": 0}"
+proto-hrtimer-jit-20261013-preflight/assembly.log.gz,1,json_log_field,rc,0
+proto-hrtimer-jit-20261013-preflight/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-hrtimer-jit-20261013-preflight/assembly.so"","
+proto-hrtimer-jit-20261013-preflight/assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-hrtimer-jit-20261013-preflight:artifact-counts,0,json,regular_files,3
+proto-hrtimer-jit-20261013-preflight:artifact-counts,0,json,member_bytes,9118439
+proto-hrtimer-jit-20261013-preflight:artifact-counts,0,json,extensions..gz,3

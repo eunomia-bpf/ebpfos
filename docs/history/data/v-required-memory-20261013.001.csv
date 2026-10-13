@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+v-required-memory-20261013/archive-plan.json,0,json,build,.build/v-mem-null-20261013
+v-required-memory-20261013/archive-plan.json,0,json,excluded.length,6
+v-required-memory-20261013/archive-plan.json,0,json,excluded[0],frozen/*.o
+v-required-memory-20261013/archive-plan.json,0,json,excluded[1],rootfs-*
+v-required-memory-20261013/archive-plan.json,0,json,excluded[2],*-initramfs.gz
+v-required-memory-20261013/archive-plan.json,0,json,excluded[3],query
+v-required-memory-20261013/archive-plan.json,0,json,excluded[4],inspect
+v-required-memory-20261013/archive-plan.json,0,json,excluded[5],nonnull-test
+v-required-memory-20261013/archive-plan.json,0,json,canonical_copied,false
+v-required-memory-20261013:artifact-counts,0,json,regular_files,2
+v-required-memory-20261013:artifact-counts,0,json,member_bytes,193919658
+v-required-memory-20261013:artifact-counts,0,json,extensions..gz,1
+v-required-memory-20261013:artifact-counts,0,json,extensions..json,1
