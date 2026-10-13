@@ -1,0 +1,2 @@
+function,wk_run,cause,state,trace_root,busybox_root_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,question,raw
+rb_prev,wk-20261013T025513Z,loop_bound: infinite loop detected at insn #,rejected,attach_recursive_mnt,1,attach_recursive_mnt -> rb_prev,843,0,preserve predecessor right descent and masked parent ascent across resumption,results/proto-rb-prev-20261013-01

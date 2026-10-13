@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,phase1,phase2,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,2,2,0,34,1000000,3,3,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 26,results/proto-rb-prev-20261013-01
+1,0,137,735,66576,14,112,8,2,0,2,160,1000000,11,11,1,0,5092,24432,4140,1626,2514,254,0,,results/proto-rb-prev-20261013-01
+16,0,200,1020,66576,14,112,8,2,0,2,223,1000000,19,19,1,1,5092,24432,138,46,92,15,0,,results/proto-rb-prev-20261013-01

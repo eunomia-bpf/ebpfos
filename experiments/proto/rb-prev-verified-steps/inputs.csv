@@ -1,0 +1,3 @@
+raw,role,executed
+results/proto-rb-prev-20261013-preflight,single canonical leaf extraction and configured source IR,0
+results/proto-rb-prev-20261013-01,uncut rejection; unchanged cut; original/observed native and compiled KVM entries,10184

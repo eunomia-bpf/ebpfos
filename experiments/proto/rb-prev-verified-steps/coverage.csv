@@ -1,0 +1,2 @@
+original_calls,observed_native_calls,compiled_comparisons,nonnull_predecessors,null_predecessors,empty_marker_cases,parent_colors,maximum_nodes,maximum_reads,maximum_backedges,ordered_reads,pending_returns,errors
+5092,5092,10184,5028,64,6,2,257,512,254,48864,4278,0
