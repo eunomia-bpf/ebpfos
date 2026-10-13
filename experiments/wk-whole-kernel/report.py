@@ -689,6 +689,12 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                 gradient_delta=gradient_delta(rows, ROOT/old['raw']),
                 previous_image=old['comparison_inputs']['image.bzImage'],
                 current_image=summary['comparison_inputs']['image.bzImage'])
+    loss_baseline = summary.get('previous') or summary.get('input_transition', {}).get('previous')
+    if loss_baseline:
+        from admission_losses import measure as measure_losses
+        summary['admission_losses'] = measure_losses(rows,
+            previous_gradients(ROOT/loss_baseline), loss_baseline,
+            trace_names(trace) if trace.exists() else ())
     if prior_report and prior_report.get('measurement') != 'per-subprogram':
         summary['attribution_delta'] = {key:summary[key]-prior_report[key]
                                        for key in ['admitted','closure_complete']}
@@ -726,6 +732,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
             for key,value in transition['gradient_delta'].items())+'. Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.\n\n'
     elif not limit:
         header += 'First full run on this IR/BTF/guest image; no comparable prior delta.\n\n'
+    if summary.get('admission_losses'):
+        from admission_losses import line as loss_line
+        text = loss_line(summary['admission_losses'])
+        if text:
+            header += text+'\n\n'
     if 'measurement_repair' in summary:
         header += 'This run also repairs measurement: '+summary['measurement_repair']+'. Admission changes include this repair, not just compiler rules.\n\n'
     if 'attribution_delta' in summary:

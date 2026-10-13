@@ -1,0 +1,16 @@
+metric,value,scope,raw_source
+busybox_closure_lost,2,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+closure_lost,63,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+closure_only_lost,0,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+current,results/wk-20261013T025513Z,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+diagnostics_and_owners_match_manual,True,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+host_tests_passed,26,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+loss_csv_bytes,21636,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+loss_csv_parts,1,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+named_set_matches_manual,True,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+new_KVM_loads,0,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+new_compiler_calls,0,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+original_functions,20965,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+own_body_lost,88,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+previous,results/wk-20261012T212637Z,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz
+utc,2026-10-13T09:23:17Z,host saved-row reporting control,results/wk-20261013T081005Z/automatic-loss-feedback/readback.json.gz

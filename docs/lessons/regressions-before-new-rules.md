@@ -11,6 +11,14 @@ are named separately. A different verifier image makes the prior 17,222
 content-keyed verdicts ineligible; zero expected reuse does not mean the
 offline cache is disabled. Preserve the added checks when fixing the causes.
 
+The [automatic loss-feedback control/CSV](../history/wk-runs/wk-automatic-loss-feedback-20261013.md)
+reproduces those same 88/63 named sets and both BusyBox closure losses from
+retained tables. Full reports now carry current diagnostics and triage owners
+through their archived summary into committed CSV parts, each below 1 MB.
+Twenty-six host controls preserve pre-body stops and closure-only losses as
+separate states. Reporting a net delta must not replace named regression
+triage; these readbacks add no compilation, KVM verdict or causal commit.
+
 SC's [completed `032234` readback/CSVs](../../experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
 finds four delay-path admission/closure losses even though the earlier fourteen
 compilation losses had zero prior admissions. These four stop at missing

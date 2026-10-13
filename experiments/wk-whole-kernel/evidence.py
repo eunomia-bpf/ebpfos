@@ -190,6 +190,12 @@ def render(name, data):
             for direction, value in change.items():row(section, metric+' '+direction, value)
         for arm in ('previous','current'):
             row('compiler/image-context comparison', arm+'_image', transition[arm+'_image'], 'image')
+    losses = summary.get('admission_losses')
+    if losses:
+        for metric in ('own_body_lost', 'closure_lost', 'closure_only_lost', 'busybox_closure_lost'):
+            row('named admission losses versus '+losses['previous'], metric, losses[metric])
+        for cluster in losses['causes']:
+            row('loss cause / triage owner '+cluster['owner'], cluster['cause'], cluster['functions'])
     if comparison:
         for arm in ('stock','l1'):
             for metric,value in comparison[arm+'_counts'].items():
@@ -257,6 +263,15 @@ def render(name, data):
     if busybox:
         from busybox_coverage import line as busybox_line
         text += busybox_line(busybox)+'\n\n'
+    if losses and losses['functions']:
+        from admission_losses import csv_parts
+        links = ', '.join(f'[part {index}]({path})' for index, path in
+                          enumerate(csv_parts(losses, name), 1))
+        text += (f'Named losses versus `{losses["previous"]}`: {links}. '
+                 'Each row retains the current cause, diagnostic, own-body state, '
+                 'closure and BusyBox loss flags, and cause-based triage owner. '
+                 'A closure-only loss keeps its own-body admission. '
+                 'No causal commit is assigned from a changed compiler/image context.\n\n')
     native = summary.get('native_dependencies',{})
     if native.get('caller_edges'):
         text += (f'The compiler records {native["caller_edges"]} native kfunc dependency edges '
@@ -355,12 +370,19 @@ def publish(results, sources, extra_paths=()):
     paths = []
     for source in sources:
         source = Path(source);name=source.name.removesuffix('.tar.gz')
-        text, table = render(name,metadata(results,source))
+        data = metadata(results, source)
+        text, table = render(name, data)
         if len(table.encode()) > 1_000_000:
             raise RuntimeError('WK evidence CSV exceeds 1 MB; retain raw until extract is reduced')
         directory=ROOT/'docs/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)
+            paths.append(str(path.relative_to(ROOT)))
+        from admission_losses import csv_parts
+        losses = data.get('summary.json.gz', {}).get('admission_losses', {})
+        for filename, body in csv_parts(losses, name).items():
+            path = directory/filename
+            path.write_text(body)
             paths.append(str(path.relative_to(ROOT)))
     paths.extend(extra_paths)
     if not paths:return

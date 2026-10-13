@@ -76,6 +76,12 @@ class InputTransitions(unittest.TestCase):
             'compiled':dict(net=1, gained=1, lost=0),
             'admitted':dict(net=0, gained=1, lost=1),
             'closure_complete':dict(net=0, gained=1, lost=1)})
+        losses=summary['admission_losses']
+        self.assertEqual(losses['previous'], transition['previous'])
+        self.assertEqual([row['function'] for row in losses['functions']], ['loss'])
+        self.assertEqual(losses['own_body_lost'], 1)
+        self.assertEqual(losses['closure_lost'], 1)
+        self.assertEqual(losses['functions'][0]['responsible_commit'], '')
         self.assertIn('verifier context changed', page)
         self.assertIn('No isolated compiler-rule or kernel-effect attribution', page)
         self.assertNotIn('on the same IR/BTF/guest image:', page)
@@ -94,6 +100,7 @@ class InputTransitions(unittest.TestCase):
         summary, page=self.publish(self.identity)
         self.assertEqual(summary['delta'],dict(compiled=1, admitted=0, closure_complete=0))
         self.assertNotIn('input_transition', summary)
+        self.assertEqual(summary['admission_losses']['own_body_lost'], 1)
         self.assertIn('on the same IR/BTF/guest image:', page)
 
     def test_unknown_or_changed_canonical_source_is_excluded_after_archival(self):
@@ -119,6 +126,7 @@ class InputTransitions(unittest.TestCase):
         identity=dict(self.identity, input=dict(self.identity['input'], **{'image.bzImage':'new'}))
         summary, page=self.publish(identity, limit=3)
         self.assertNotIn('input_transition', summary)
+        self.assertNotIn('admission_losses', summary)
         self.assertIn('Diagnostic prefix only', page)
 
     def test_known_image_limitation_survives_publication_and_compact_history(self):
