@@ -64,7 +64,7 @@ as a satisfied dependency.
 | APIC read/write binding targets | target set not closed | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
-| `native_irq_enable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_local_irq_restore` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_safe_halt` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
