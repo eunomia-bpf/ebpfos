@@ -115,3 +115,11 @@ stay unresolved. The protocol loader intentionally accepts negative results
 only after program loading; check an observed object-open counterexample
 separately, retaining that loader result rather than relabelling it admission.
 All 179 body comparisons agree; 4,096 native/eBPF IRQ comparisons match.
+
+The October 13 [WK caller readback](../history/wk-runs/wk-native-callers-20261013.md)
+joins source dependencies before ranking body failures. Its primary 179-caller
+barrier is missing compiled dependencies, while P's retained object-opening
+receipts expose a later declaration-metadata defect in the same cohort. Both
+observations remain; repairing the latter does not establish compilation or
+closure of the former. The [P reports](../../experiments/p-asm-files/native-bulk-20261013.md)
+now state this distinction explicitly.

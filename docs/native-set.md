@@ -73,6 +73,10 @@ all 182 declarations processed; 116 registered in image `55dc6d5a6721`,
 including 79 additional entries; 66 preparation failures listed. Its registration
 returns zero in KVM. WK's active 32-import run remains unchanged.
 
+Latest [private GS writer handoff/CSV](../experiments/p-asm-files/native-gs-writer-20261013.md):
+all 183 declarations processed; 117 register in image `e1949e02a1e8`,
+with the same 66 preparation failures. WK consumes it at the next boundary.
+
 | Function | Blocking cause when added | Owner of the eBPF form |
 |---|---|---|
 | `_copy_from_user` | nullable pointer arithmetic after the access window | V / P |
@@ -149,7 +153,7 @@ returns zero in KVM. WK's active 32-import run remains unchanged.
 | `native_load_gs_index` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_read_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `x86_fsbase_write_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `__wrgsbase_inactive` | 13,376 compiled functions blocked (12,961 originals) in `wk-20261013T025513Z`: SWAPGS remains unlowered; smallest existing out-of-line GS writer, retaining both swaps and FRED/XenPV selection; original CPU-owned, IRQ-disabled context and scalar contract required; registration pending | P (SC prototype/context) |
+| `__wrgsbase_inactive` | 13,376 compiled functions blocked (12,961 originals) in `wk-20261013T025513Z`: SWAPGS remains unlowered; smallest existing out-of-line GS writer, retaining both swaps and FRED/XenPV selection; original CPU-owned, IRQ-disabled context remains required; registered with low-canonical scalar contract in `e1949e02a1e8`, WK admission pending | P (SC prototype/context) |
 | `x86_gsbase_read_cpu_inactive` | Original IRQ/CPU-feature envelope registered; GS family matches; WK admission pending | P (SC prototype/dispatch) |
 | `x86_gsbase_write_cpu_inactive` | Original IRQ/CPU-feature envelope registered with low-canonical scalar bound; GS family matches; WK admission pending | P (SC prototype/dispatch) |
 | `current_save_fsgs` | Original IRQ-guarded FS/GS snapshot envelope registered; `copy_thread` dependency, WK admission pending | P (SC prototype/dispatch) |

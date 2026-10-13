@@ -8,8 +8,11 @@ Raw: `results/p-native-declarations-20261013/` (compressed).
 |---|---:|---|
 | Preserve existing `.ksyms` declaration section, debug prototype and contracts in both extractors | WK pending; 215 declarations repaired across all 179 affected callers | 4,096 compiled / 1,024 separate native IRQ cases match; broken object refuses at open; two boundary controls pass |
 
-The largest native-caller class in completed WK `212637` is an object-opening
-failure, not a verifier rejection. Per-function extraction cleared declaration
+The retained load diagnostics expose an object-opening failure in 179 native
+callers. [WK's dependency-aware ranking](../../docs/history/wk-runs/wk-native-callers-20261013.md)
+records their earlier missing compiled dependencies as the primary barrier.
+This repair addresses the observed later failure and claims no closure gain.
+Per-function extraction cleared declaration
 sections and discarded their debug/contract metadata. The generic repair keeps
 already declared ksym boundaries; cut ordinary eBPF definitions remain unresolved.
 It creates no native import, prototype, KOperation or verifier exception.

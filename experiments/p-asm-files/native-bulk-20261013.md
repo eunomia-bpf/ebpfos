@@ -27,9 +27,11 @@ with its original configuration and verifier objects. One four-CPU/1-GiB guest
 has an independent 240-second timeout, requests power-off and is reclaimed.
 WK owns the next full run; this handoff does not replace its active image.
 
-Among 297 callers without own-body admission, unresolved extern metadata leads
-with 179, followed by 43 indirect-call failures. Seven provenance-erasing buffer
-contracts, six unsized prototypes and six nullable accesses follow. The source
-records cite the original WK archives; a first report-only decoder wrongly
-passed strings instead of the runner's byte triplets and is retained separately.
-The next generic repair preserves imported declaration metadata through extraction.
+The retained object-opening diagnostics show 179 unresolved extern metadata
+failures and 43 indirect-call failures. These are later-stage observations:
+[WK's complete dependency-aware ranking](../../docs/history/wk-runs/wk-native-callers-20261013.md)
+puts missing compiled dependencies first (179), followed by unresolved indirect
+targets (44), small-return ABI (9) and byte-buffer authority (7). The extraction
+repair fixes the observed metadata loss without discharging those dependencies.
+The original diagnostic CSV remains unchanged. A first report-only decoder
+passed strings instead of byte triplets; its failure remains retained.

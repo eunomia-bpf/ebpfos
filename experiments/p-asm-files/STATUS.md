@@ -4,8 +4,16 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
-[Native declaration repair/CSVs](native-declarations-20261013.md): the largest
-caller class loses its local BTF import during extraction. Both extractors now
+[Private GS writer/CSVs](native-gs-writer-20261013.md): all 183 declarations
+processed; 117 register, one additional, and the same 66 preparation failures
+remain. Original 12-byte body and both swaps are unchanged; low-canonical
+scalar/destructive contracts retained, caller IRQ/CPU context still required.
+One registration boot returns zero and is reclaimed. WK next-boundary image
+is `e1949e02a1e8`; admission and BusyBox deltas remain pending.
+
+[Native declaration repair/CSVs](native-declarations-20261013.md): 179 callers
+lose their local BTF import during extraction; their earlier missing compiled
+dependencies remain the primary WK barrier. Both extractors now
 retain 215 declarations across all 179 affected originals; LLVM instruction
 bodies agree. Two boundary controls and 4,096 separate-native comparisons
 pass; four guests reclaimed. Original WK admission/closure gains pending.
@@ -13,8 +21,9 @@ pass; four guests reclaimed. Original WK admission/closure gains pending.
 [Bulk native handoff/CSVs](native-bulk-20261013.md): all 182 declarations
 processed in one step; 116 register (79 additional), 66 preparation failures
 listed. One image boots and registration returns zero; guest reclaimed. WK
-next-boundary image is `55dc6d5a6721`. Existing caller failures rank unresolved
-extern metadata first (179/297); declaration extraction repair follows.
+next-boundary image is `55dc6d5a6721`. WK's primary caller ranking is missing compiled dependencies (179/297), then
+unresolved indirect targets (44); the extraction repair addresses the later
+object-opening metadata loss.
 
 [Original I/O delay/CSVs](native-io-delay-20261013.md): declared `native_io_delay`
 registered with its original zero-argument interface and boot-selected strategy.
