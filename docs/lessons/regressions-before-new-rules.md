@@ -2,6 +2,15 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [October 13 loss attribution/CSVs](../history/wk-runs/wk-admission-losses-20261013.md)
+reproduces all 88 admission losses and 63 closure losses in the changed
+compiler/image context. Sixty-four bodies now stop before checking at an
+entry argument contract; 24 have named nullable-pointer rejections. V owns
+cause-based triage, not a proven causal commit. The two BusyBox closure losses
+are named separately. A different verifier image makes the prior 17,222
+content-keyed verdicts ineligible; zero expected reuse does not mean the
+offline cache is disabled. Preserve the added checks when fixing the causes.
+
 SC's [completed `032234` readback/CSVs](../../experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
 finds four delay-path admission/closure losses even though the earlier fourteen
 compilation losses had zero prior admissions. These four stop at missing

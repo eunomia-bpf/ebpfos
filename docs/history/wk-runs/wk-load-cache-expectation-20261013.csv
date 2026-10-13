@@ -1,0 +1,14 @@
+metric,value,scope,raw_source
+active,True,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+completed_loads,17222,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+expected_prior_cohort_reuse,0,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+previous_image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+next_image,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+reason,image identity differs; next preparation has not reached load objects,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+production_key_image_control,True,next-image verdict cache,results/wk-20261013T081005Z/loss-attribution/readback.json.gz
+key,003db5bf17477078afd3a7b3d22dae36ddaff928abf1e3cf6d0dc8ae4dc592f6,actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
+origin,"{""archive"": ""1.tar.gz"", ""load_id"": 294, ""run"": ""/workspaces/repository/results/wk-20261013T025513Z""}",actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
+complete_triplet,True,actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
+successful_saved_load,True,actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
+records_examined,280,actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
+new_KVM_invocations,0,actual saved receipt read,results/wk-20261013T081005Z/loss-attribution/cache-readback.json.gz
