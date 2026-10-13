@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,events,reads,writes,pending,phase1,phase2,phase3,maximum_pending,errors,raw
+0,-22,infinite loop detected at insn 358,0,0,48,0,0,220,1000000,20,20,0,0,0,0,0,0,0,0,0,0,0,0,results/proto-xas-find-20261013-02
+1,0,,653,3541,544,62,3,997,1000000,68,68,1,0,486,103734,53544,50190,24156,192,23407,557,323,0,results/proto-xas-find-20261013-02
+16,0,,716,3826,544,62,3,1060,1000000,76,76,1,1,486,103734,53544,50190,1420,0,1388,32,20,0,results/proto-xas-find-20261013-02

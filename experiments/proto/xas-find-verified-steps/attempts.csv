@@ -1,0 +1,4 @@
+attempt,native_rc,compiled_rc,model_mismatches,scope,raw
+preflight,unrun,unrun,0,single recursive canonical extraction,results/proto-xas-find-20261013-preflight
+01,3,unrun,128,range-iterator xa_shift reused; original and clone agree; point model refuses; compiled unlaunched,results/proto-xas-find-20261013-01
+02,0,0,0,initialize ordinary point lookup with xa_shift zero; split and source unchanged; both guests pass,results/proto-xas-find-20261013-02

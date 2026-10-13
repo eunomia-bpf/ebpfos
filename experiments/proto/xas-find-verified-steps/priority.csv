@@ -1,0 +1,2 @@
+function,wk_archive,busybox_paths,cause,new_operations
+xas_find,/workspaces/repository/results/wk-history/wk-20261013T084455Z.tar.gz,838,loop_bound: infinite loop detected at insn #,0

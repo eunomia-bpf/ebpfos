@@ -1,0 +1,15 @@
+object,section,bytes,same,sha256,before,after
+0.o,.text,4296,1,1a770cae3c2880016588993f5db850e7c04249009fe151e2cd0f5f8f49cf03a5,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+0.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+0.o,.rel.text,848,1,66a9030650407b5e4996e49cf83f21ce420c6822cd6f4c492d30f0e81db614b6,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+0.o,.reltc,32,1,b588a30b99ec4cdcd966ed8cc759842f615ff95ce8861ff656f02ad25add5c13,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+1.o,.text,5200,1,f3925d41f7a56499966b98d73644451db1bb5df9a0c39da605409965ae764021,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+1.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+1.o,.rel.text,864,1,e52dc4da26136458ab16f0fd9fd6dc03c70a98eeffce73c3be204d1b8f45f42f,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+1.o,.reltc,32,1,f0d423012f6f086d29a013ba5088f5b63b5e4e441866f51bd2447afd54d68995,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+16.o,.text,5704,1,5b48a35307664fe55c1b946ad2921869cdd588852e01152949a41eea95119536,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+16.o,tc,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+16.o,.rel.text,1120,1,adb2ec0f9f7d119ffc17c5598ab252198a49d4c475af61866b63968308144c1c,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+16.o,.reltc,32,1,df60ac895ccbcb4ba418157ba7b72e345ba371f247bb43fd56f00fe32e627aac,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+native.o,.text,2088,1,2d3ce0d057c80071b9887ca564c7a7218880adea8959a4a1929856402ec008ba,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02
+native.o,.rela.text,1008,1,dc6abd9c5b54442d7dcce1d302a7398219bc4fb05ab9e0422102e9b9e5828a0f,results/proto-xas-find-20261013-01,results/proto-xas-find-20261013-02

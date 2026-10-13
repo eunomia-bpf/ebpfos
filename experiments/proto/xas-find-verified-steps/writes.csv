@@ -1,0 +1,4 @@
+field,cursor_offset,width,native_stores,compiled_stores
+xa_index,8,8,23878,47756
+xa_offset,18,1,24905,49810
+xa_node,24,8,1407,2814

@@ -1160,5 +1160,20 @@ saved state and resumption, including the next name read before the array
 backedge and NULL-name termination. First builds/guests pass. No state
 refinement, cap, new KOperation, product edit, full run or admission gain;
 live authority/lifetime and compiled re-entry remain open. The mutable
-`xas_find` prototype is in progress; its first native fixture reused a range
-shift and is retained while the normal point-lookup initialization is repaired.
+`xas_find` result follows.
+
+PX2's [next-present XArray prototype](../experiments/proto/xas-find-verified-steps/README.md)
+uses canonical `xas_find`, an unmeasured 838-path loop blocker in completed
+WK `084455Z`. Real `xas_load`/`xas_start` inline; the unchanged three-edge
+split admits at 997/1,060 processed instructions with a 544-byte record.
+All 972 separate-native/JIT comparisons preserve 207,468 ordered accesses,
+including 100,380 writes, exact results and partial/final input images, zero
+errors. All 486 corrected originals match the model; all three phases return
+and resume (192/23,407/557 single-step pending returns). Initial range-shift
+reuse causes 128 native point-model mismatches with original/clone agreement;
+compiled is unlaunched. Fresh point-shift-zero guests pass, with identical
+source executable sections. The README gives U exact cuts, state-cell mapping
+and resumption without replaying index/node/slot effects. No state refinement,
+cap, new KOperation, product edit, full run or admission gain; live authority,
+lifetime, locking and compiled re-entry remain open. Next distinct candidates:
+`xas_next_entry` and `acpi_map_vaddr_lookup`, subject to WK ranking and READMEs.

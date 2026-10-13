@@ -177,3 +177,21 @@ acceptance/slot/kind fields from selected-target outputs while retaining complet
 unprojected stream comparisons. Both object and invocation authorities are still
 explicitly associated fixture contracts; real Linux aliases, producers and live
 entry integration remain unmeasured.
+
+## XArray point and range state, 2026-10-13
+
+The [next-present XArray prototype](../../experiments/proto/xas-find-verified-steps/README.md)
+copies a conflict-iterator fixture with `xa_shift` set to root height. Its
+first native run returns internal nodes in 128 restart cases rather than the
+point model's leaf results. Original and observed source agree in all 486
+cases; native exits 3 and compiled execution is unlaunched. The input's
+requested granularity explains the mismatch. Initializing the new point
+fixture with shift zero yields 972 separate-native/JIT comparisons, zero
+errors, without changing source executable sections or the generic split.
+[Attempts](../../experiments/proto/xas-find-verified-steps/attempts.csv) and
+[initial records](../../experiments/proto/xas-find-verified-steps/initial-native.csv)
+keep the failure; raw is compressed in `results/proto-xas-find-20261013-01/`
+and `-02/`. A memory extent is not the complete input contract: retain the
+operation's existing mode fields and state the fixture's initial mode.
+No source field is reset during compiled execution, no state encoding is
+refined, and no new all-caller product assumption follows from these fixtures.
