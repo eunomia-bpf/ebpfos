@@ -30,3 +30,5 @@ caller_native_sites,fpu_clone,0,2,before.bc.gz;after.bc.gz
 caller_native_sites,fpu_reset_from_exception_fixup,0,1,before.bc.gz;after.bc.gz
 caller_native_sites,fpu_sync_fpstate,0,1,before.bc.gz;after.bc.gz
 caller_native_sites,switch_fpu_return,0,1,before.bc.gz;after.bc.gz
+metric,caller_plugin_sha256,,cac8b1d479c5675c1b165b8d6502727f630be0b8fb9f53a75f5cc729377f549e,identity.json.gz;results/p-native-scalar-effects-20261013/
+metric,caller_plugin_source_base,,a6a36fd30310c53920a8b1fc1a1722a967fca71f,identity.json.gz;owned source step 5adc74b80
