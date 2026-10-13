@@ -9,7 +9,7 @@ supporting bodies. The allocator's two calls now select a 32-byte record; all
 other function instructions remain unchanged. Thirteen rule controls and twenty
 existing object-contract controls pass. Repeated typing is idempotent.
 
-Public/escaped/recursive interfaces, NULL observations, conditional accesses,
+Public/escaped/directly recursive interfaces, NULL observations, absent entry accesses,
 earlier effects and incompatible alignment refuse. Source addresses, scalar
 index uses and access order remain; no allocation bound, pointer cast, trust,
 kernel change, per-CPU lowering or KOperation is added.

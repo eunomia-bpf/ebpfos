@@ -10,7 +10,7 @@ assuming the record's size bounds an array index. The callee receives one
 source-sized record; the actual caller still proves that selected extent.
 A one-past 24-byte stack object rejects at ten instructions with
 `invalid read from stack R1 off=0 size=24`; the 2,048 valid native pairs match.
-Conditional accesses and earlier effects refuse to preserve entry/fault order.
+An interface with only conditional access or earlier effects refuses to preserve entry/fault order.
 Prepared allocator IR uses `%struct.real_mode_header` for this 32-byte layout,
 while the source argument describes the allocator record. LLVM type spelling
 is not object identity; preserve the actual GEP layout and source descriptor.
