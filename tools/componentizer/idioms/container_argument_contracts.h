@@ -9,15 +9,14 @@
 
 namespace ebpfos {
 inline bool hasContainerArgumentContracts(const BTF &image) {
-  for(unsigned id:image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info")) {
-    auto *type=image.type(id);bool present=false,offset=false;
-    for(unsigned i=0;i<btf_vlen(type);++i) {
-      StringRef name=btf__name_by_offset(image.data,btf_members(type)[i].name_off);
-      present|=name=="has_btf_offset";offset|=name=="btf_offset";
-    }
-    if(present && offset)return true;
-  }
-  return false;
+  auto ids=image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
+  if(ids.empty())return false;
+  // The offset lives in an anonymous union in the verifier's actual layout.
+  // This tests vocabulary support, not nominal object identity. Every retained
+  // layout must support it; selecting the enclosing object remains separate.
+  for(unsigned id:ids)
+    if(!image.hasMember(id,"has_btf_offset") || !image.hasMember(id,"btf_offset"))return false;
+  return true;
 }
 // A source view describes an argument's required enclosing object. It supplies
 // no allocation or trust: the emitted global contract checks both at every call.

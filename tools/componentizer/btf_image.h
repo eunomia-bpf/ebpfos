@@ -54,6 +54,24 @@ struct BTF {
     }
     return id;
   }
+  // Anonymous record members expose their fields in the containing C record.
+  // Named nested records and pointer targets do not expose such members.
+  bool hasMember(unsigned id, llvm::StringRef spelling) const {
+    std::vector<unsigned> pending{id};std::set<unsigned> seen;
+    while(!pending.empty()) {
+      unsigned next=strip(pending.back());pending.pop_back();
+      if(!next || !seen.insert(next).second)continue;
+      auto *record=type(next);
+      if(!record || (!btf_is_struct(record) && !btf_is_union(record)))continue;
+      for(unsigned i=0;i<btf_vlen(record);++i) {
+        const auto &member=btf_members(record)[i];
+        llvm::StringRef name=btf__name_by_offset(data,member.name_off);
+        if(name==spelling)return true;
+        if(name.empty())pending.push_back(member.type);
+      }
+    }
+    return false;
+  }
   // Exact duplicate native graphs preserve nominal names and every layout,
   // qualifier and declaration annotation; IDs and parameter names may differ.
   bool sameGraph(unsigned a,unsigned b,

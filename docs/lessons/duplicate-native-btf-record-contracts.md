@@ -54,3 +54,15 @@ match native `unsigned long`, so its first matching differential did not exercis
 baseline nominal selection. Corrected source selects the old contract only on
 baseline; 2,048 separate-native pairs match and the 40-byte map caller rejects.
 Raw retains both source versions, initial comparison and final verdicts.
+
+The [VMA real-caller check/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
+finds two further causes on that same path. Mixing old header-dependent objects
+with only newer `btf.o`/`verifier.o` retained incompatible verifier layouts;
+rebuilding the 19 actual Kbuild header dependents leaves one native VMA identity.
+Even then, top-level capability lookup missed `btf_offset` in an anonymous union
+and emitted no enclosing contract. Follow anonymous records for member visibility,
+require support in every retained layout, and keep nominal identity separate.
+The corrected contract emits, but the map caller lacks its required enclosing
+object at offset 136. Both real callbacks still stop earlier on nullable memory
+and scalar child-pointer loads. Two focused KVM checks admit zero originals;
+feature discovery is not caller provenance or admission.

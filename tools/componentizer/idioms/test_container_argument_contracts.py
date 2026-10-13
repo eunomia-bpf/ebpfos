@@ -57,7 +57,7 @@ def main():
  (a.out/'source.c').write_text(SOURCE)
  run('source',['clang-18','-target','bpf','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
  states={}
- for name,image in [('matching',IMAGE),('older',IMAGE.replace('int has_btf_offset;unsigned btf_offset;','int other;')),('wrong-layout',IMAGE.replace('word prefix;struct node member;word aggregate;','word prefix[2];struct node member;word aggregate;'))]:
+ for name,image in [('matching',IMAGE),('anonymous',IMAGE.replace('unsigned btf_offset;','union {unsigned btf_offset;unsigned scalar_max;};')),('named',IMAGE.replace('unsigned btf_offset;','union {unsigned btf_offset;unsigned scalar_max;} hidden;')),('older',IMAGE.replace('int has_btf_offset;unsigned btf_offset;','int other;')),('wrong-layout',IMAGE.replace('word prefix;struct node member;word aggregate;','word prefix[2];struct node member;word aggregate;'))]:
   f=a.out/(name+'.c');f.write_text(image);obj=f.with_suffix('.o');run(name+'-image',['clang-18','-target','bpf','-O1','-g','-c',f,'-o',obj])
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(obj.resolve()))
   bc=a.out/(name+'.bc');run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'source.bc','-o',bc],env)
@@ -65,13 +65,14 @@ def main():
   original=('rotate','zero','bad_offset','dynamic_offset','standalone','covered')
   readers=('read_parent','read_through_call','mixed','read_unknown','escape_parent','read_return_member','read_return_unknown')
   headers={n:next(l for l in text.splitlines() if l.startswith('define ') and '@'+n+'(' in l) for n in original+readers}
-  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'older':set(),'wrong-layout':{'zero','mixed','read_unknown','read_return_unknown'}}[name]
+  supported=name not in ('older','named')
+  wanted={'matching':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'anonymous':{'rotate','zero','mixed','read_unknown','escape_parent','read_return_unknown'},'named':set(),'older':set(),'wrong-layout':{'zero','mixed','read_unknown','read_return_unknown'}}[name]
   for n,h in headers.items():assert ('"ebpfos.container.contract"' in h)==(n in wanted),(name,n,h)
-  if name!='older':
+  if supported:
    parameters=headers['mixed'].split('@mixed(',1)[1].split(')',1)[0].split(',')
    assert 'ebpfos.container.contract' not in parameters[0] and 'ebpfos.container.contract' in parameters[1]
-  assert ('!"arg:offset:8"' in text)==(name=='matching')
-  assert ('!"arg:offset:0"' in text)==(name!='older')
+  assert ('!"arg:offset:8"' in text)==(name in ('matching','anonymous'))
+  assert ('!"arg:offset:0"' in text)==supported
   # This rule changes descriptions and call obligations, never source addresses.
   run(name+'-instructions',['llvm-diff-18',a.out/'source.bc',bc,*original])
   if name=='matching':

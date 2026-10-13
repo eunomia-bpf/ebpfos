@@ -1,0 +1,14 @@
+arm,function,rc,admitted,processed_instructions,stop,raw
+baseline,vma_interval_tree_augment_rotate,-13,0,6,access beyond struct rb_node at off 24 size 8,results/v-vma-real-callers-20261013/baseline/kvm/0.tar.gz
+baseline,__ebpfos_callback_151,-13,0,8,R6 invalid mem access 'mem_or_null',results/v-vma-real-callers-20261013/baseline/kvm/0.tar.gz
+baseline,__ebpfos_callback_152,-13,0,11,R8 invalid mem access 'scalar',results/v-vma-real-callers-20261013/baseline/kvm/0.tar.gz
+anonymous-members,vma_interval_tree_augment_rotate,-13,0,3,arg#0 requires BTF object offset 136,results/v-vma-real-callers-20261013/kvm/0.tar.gz
+anonymous-members,__ebpfos_callback_151,-13,0,8,R6 invalid mem access 'mem_or_null',results/v-vma-real-callers-20261013/kvm/0.tar.gz
+anonymous-members,__ebpfos_callback_152,-13,0,11,R8 invalid mem access 'scalar',results/v-vma-real-callers-20261013/kvm/0.tar.gz
+host-matching,generic enclosing-object contracts,0,host only,,"escape_parent,mixed,read_return_unknown,read_unknown,rotate,zero",results/v-vma-real-callers-20261013/diagnostics.tar.gz
+host-anonymous,generic enclosing-object contracts,0,host only,,"escape_parent,mixed,read_return_unknown,read_unknown,rotate,zero",results/v-vma-real-callers-20261013/diagnostics.tar.gz
+host-named,generic enclosing-object contracts,0,host only,,,results/v-vma-real-callers-20261013/diagnostics.tar.gz
+host-older,generic enclosing-object contracts,0,host only,,,results/v-vma-real-callers-20261013/diagnostics.tar.gz
+host-wrong-layout,generic enclosing-object contracts,0,host only,,"mixed,read_return_unknown,read_unknown,zero",results/v-vma-real-callers-20261013/diagnostics.tar.gz
+image,coherent native BTF,0,host only,19 rebuilt objects,one vm_area_struct; one 8-member bpf_subprog_arg_info,results/v-vma-real-callers-20261013/diagnostics.tar.gz
+differential,not executed,,pending,,originals reject before execution,
