@@ -68,3 +68,16 @@ Keep object emission and image registration separate: no verifier ran, and
 removing a live extern or inventing its source layout cannot close it.
 Raw load log, both VAR queries and the real source body remain compressed in
 `results/p-native-cpu-getters-20261013/`.
+
+The [extern metadata repair/CSV](../../experiments/p-asm-files/native-extern-debug-20261013.md)
+shows that Clang's default elimination also removed the complete source
+`cpuinfo_x86` description. `-fno-eliminate-unused-debug-types` retains it,
+while the extern VAR record still needs emission. The generic C++ pass runs
+before extraction, checks the complete retained source graph and physical
+storage against the unique persistent image VAR, and adds metadata only.
+Existing scalar-read checks decide imports afterward; conflicting declarations,
+writes, escapes and unsupported reads receive no new authority. Paired actual
+FS-reader KVM loads move from open `-2` to named-body admission at 105 processed
+instructions, with unchanged source instructions and no entry execution.
+Raw commands, source objects, 33 host controls and both logs:
+`results/p-native-extern-debug-20261013/`.

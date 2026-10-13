@@ -44,3 +44,11 @@ Embedding the same producer BTF with `pahole -J` in its actual 64-bit ELF
 repairs the diagnostic input. The product layout check is unchanged;
 `results/p-native-call-declarations-20261013/boolean-before.log.gz` retains
 the failure, with final source objects and five controls beside it.
+
+The [extern declaration controls/CSV](../../experiments/p-asm-files/native-extern-debug-20261013.md)
+repeat the same scalar-only detached-BTF trap. The final fixture uses `pahole
+-J` to embed its metadata in its actual ELF64, rather than guessing a host
+width; product layout checks remain unchanged. Failed first evidence and all
+13 passing declaration controls are compressed in
+`results/p-native-extern-debug-20261013/controls-first.log.gz` and
+`controls.log.gz`.

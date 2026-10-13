@@ -1,0 +1,9 @@
+# BusyBox source extern declarations
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Retain complete source types; emit matching external VAR descriptions before extraction | 1 source-profile original `x86_fsbase_read_task` | Unchanged LLVM body; paired actual-caller KVM loads; 13 declaration + 20 existing read controls |
+
+WK `140427Z` ranks this caller at **841 overlapping BusyBox closures**; P-owned admission losses **0** before selection. Same **210 declared / 153 registered / 57 unavailable** image `de7f6a7f825d`; no native-entry differential or new registration. The [key CSV](native-extern-debug-20261013.csv) records before open `-2` / missing object VAR, after object VAR 304 / named global func#1 safe / 105 processed instructions. Kernel VAR 34760 is unchanged. The entry was not invoked; full WK admission and canonical inlined-body barriers remain pending.
+The generic preparation tool retains original source types with Clang's `-fno-eliminate-unused-debug-types`, then emits only unique persistent VAR descriptions whose complete source graph and physical LLVM storage match actual image BTF. It changes metadata only; the existing read binder still refuses writers, escapes, dynamic offsets and unsupported cells. V: `boot_cpu_data` now resolves; the source FS-reader named body admits without a new pointer contract.
+Compressed raw `results/p-native-extern-debug-20261013/` retains the paired actual source objects, exact commands, compiler snapshot, BTF readback, controls and one owned 240-second KVM guest (power-off/reclaimed). WK handoff: same image `.build/p-native-cpu-getters-20261013/image`, same-config original process source unit `.build/p-native-extern-debug-20261013/source-unit/native.bc` before source linking. No separate whole-image batch.

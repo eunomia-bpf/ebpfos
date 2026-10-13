@@ -1,0 +1,71 @@
+group,item,value,evidence
+priority,x86_fsbase_read_task BusyBox closures,841,results/wk-history/wk-20261013T140427Z.tar.gz: summary.json.gz
+regressions,P-owned admission losses,0,experiments/p-asm-files/native-cpu-getters-20261013.csv
+identity,compiler_source_commit,2f2df220c2b86cd8defdef87cbbc22a610b91ac6,identity.json.gz
+identity,image,/workspaces/repository/.build/p-native-cpu-getters-20261013/image,identity.json.gz
+identity,image_sha256,de7f6a7f825d467115bcc224abbb8a61cec2c9e6d07b4c3bf400b5483f3f95d5,identity.json.gz
+identity,plugin_sha256,41125f319dd701c619f165bf3ea235baba4e5772053b8f85d4e50bba2e244df5,identity.json.gz
+guest,complete,True,callers.guest.json.gz
+guest,returncode,0,callers.guest.json.gz
+guest,elapsed_seconds,9.068319719284773,callers.guest.json.gz
+guest,host_reclaimed,True,callers.guest.json.gz
+guest,wall_timeout_seconds,240,callers.command.json.gz; tools/kvm_guest.py
+scope,actual roots checked,x86_fsbase_read_task,load-selection.json.gz
+scope,native callees,"get_current,x86_fsbase_read_cpu",load-selection.json.gz
+rule,materialized full-unit source declarations,3,source-unit/import-source-calls.log.gz
+rule,source unit checked native calls,63,source-unit/import-source-calls.log.gz
+rule,instructions changed,0,unchanged-source-body.log.gz: llvm-diff-18
+BTF,image boot_cpu_data VAR,34760,var-query.json.gz
+BTF,before boot_cpu_data VAR,-2,var-query.json.gz
+BTF,after boot_cpu_data VAR,304,var-query.json.gz
+load,before rc,-2,load-results.json.gz
+load,before errno,2,load-results.json.gz
+load,before stage,open,load-results.json.gz
+load,before load_instructions,0,load-results.json.gz
+load,before global_functions,0,load-results.json.gz
+load,before verifier_log_bytes,0,load-results.json.gz
+load,after rc,0,load-results.json.gz
+load,after errno,0,load-results.json.gz
+load,after stage,load,load-results.json.gz
+load,after load_instructions,93,load-results.json.gz
+load,after global_functions,6,load-results.json.gz
+load,after verifier_log_bytes,22251,load-results.json.gz
+admission,named source FS-reader global,1,callers/after.verifier.gz: func#1 safe for matching prototype
+admission,processed instructions,105,callers/after.verifier.gz
+admission,full WK delta,pending,experiments/wk-whole-kernel/STATUS.md
+execution,entry invoked,False,"load.py.gz: loader only, no test-run"
+control,scalar,PASS,controls.log.gz
+control,unread_bitfield,PASS,controls.log.gz
+control,bitfield_read,PASS,controls.log.gz
+control,writer,PASS,controls.log.gz
+control,escape,PASS,controls.log.gz
+control,dynamic,PASS,controls.log.gz
+control,wrong_member,PASS,controls.log.gz
+control,wrong_bitfield,PASS,controls.log.gz
+control,wrong_storage,PASS,controls.log.gz
+control,missing_source_type,PASS,controls.log.gz
+control,freed_init,PASS,controls.log.gz
+control,missing_image_var,PASS,controls.log.gz
+control,conflicting_source_records,PASS,controls.log.gz
+existing_read_control,scalar_field,PASS,read-controls.log.gz
+existing_read_control,fixed_array,PASS,read-controls.log.gz
+existing_read_control,complete_array_pair,PASS,read-controls.log.gz
+existing_read_control,enum,PASS,read-controls.log.gz
+existing_read_control,volatile,PASS,read-controls.log.gz
+existing_read_control,unread_callback_prototype,PASS,read-controls.log.gz
+existing_read_control,partial_integer,PASS,read-controls.log.gz
+existing_read_control,pointer_cell,PASS,read-controls.log.gz
+existing_read_control,writer,PASS,read-controls.log.gz
+existing_read_control,escape,PASS,read-controls.log.gz
+existing_read_control,dynamic_array,PASS,read-controls.log.gz
+existing_read_control,atomic,PASS,read-controls.log.gz
+existing_read_control,member_name_mismatch,PASS,read-controls.log.gz
+existing_read_control,member_width_mismatch,PASS,read-controls.log.gz
+existing_read_control,missing_var,PASS,read-controls.log.gz
+existing_read_control,freed_init_storage,PASS,read-controls.log.gz
+existing_read_control,numeric_union_views,PASS,read-controls.log.gz
+existing_read_control,pointer_union_view,PASS,read-controls.log.gz
+existing_read_control,bitfield_cell,PASS,read-controls.log.gz
+existing_read_control,real_definition,PASS,read-controls.log.gz
+fixture,initial detached BTF pointer width,unknown; refused,controls-first.log.gz
+fixture,final ABI source,pahole -J actual ELF64; unchanged product layout check,test_global_declarations.py.gz

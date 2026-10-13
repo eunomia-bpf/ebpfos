@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox source extern declarations/CSV](native-extern-debug-20261013.md): **841 overlapping
+BusyBox closures**, P-owned losses 0. **1 source-profile original FS-reader named body admits**
+in paired KVM loads (open -2 → load 0, 105 processed); entry uninvoked.
+Complete source types and matching VAR metadata are retained before extraction;
+33 host controls pass, pointer/write authority unchanged. V: `boot_cpu_data` resolves.
+WK same 153-entry image and `.build/p-native-extern-debug-20261013/source-unit/native.bc`
+are ready before source linking; whole-run/canonical admission remains pending.
+
 [BusyBox CPU-context boundaries/CSV](native-cpu-getters-20261013.md): **841 overlapping BusyBox
 closures**, P-owned losses 0. Bulk **210 / 153 / 57**, image `de7f6a7f825d`.
 Source `x86_fsbase_read_task` newly compiles; **0 admits**: KVM open stops on

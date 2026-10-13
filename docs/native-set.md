@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox source extern declarations/CSV](../experiments/p-asm-files/native-extern-debug-20261013.md)
+retains complete original source types and matching extern VAR metadata before
+source-unit extraction. With the same 153-entry image, the original source
+FS-reader named body admits in paired KVM loads; no native entry is tested or
+added. WK's next source join can use
+`.build/p-native-extern-debug-20261013/source-unit/native.bc`; whole-run impact
+remains pending. V: `boot_cpu_data` caller-object BTF now resolves.
+
 [BusyBox CPU-context bulk/CSV](../experiments/p-asm-files/native-cpu-getters-20261013.md):
 **210 declared / 153 registered / 57 unavailable**, image `de7f6a7f825d`.
 Original current-task/FS-base boundaries cover the 841-path class; one source

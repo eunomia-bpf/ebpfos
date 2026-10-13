@@ -39,6 +39,7 @@
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
 #include "native_set/read_globals.h"
+#include "native_set/global_declarations.h"
 #include "native_set/object_arguments.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -280,6 +281,17 @@ static const btf_type *prototype(ImageTypes &types, Function &function) {
   return result && btf_is_func_proto(result) ? result : nullptr;
 }
 #include "btf_storage_types.h"
+struct NativeGlobalDeclarations : PassInfoMixin<NativeGlobalDeclarations> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("native global declarations require EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned count=ebpfos::native_set::materializeGlobalDeclarations(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+    outs()<<json::Value(json::Object{{"native_global_declarations",count}})<<'\n';
+    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -2668,6 +2680,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
         if (name=="ebpfos-native-set")passes.addPass(NativeSet());
+        else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));

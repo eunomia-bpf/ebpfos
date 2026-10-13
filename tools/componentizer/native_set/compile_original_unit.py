@@ -57,12 +57,12 @@ def main():
     command[command.index("-o") + 1] = str(output / "source.bc")
     if args.source:
         command[-1] = str(args.source.resolve())
-    command += ["-fno-lto", "-emit-llvm",
+    command += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
                 "-fpass-plugin=" + str(args.source_plugin.resolve())]
     run("preserve-source-calls", command)
     run("import-source-calls", [
         "opt-18", "-load-pass-plugin=" + str(args.native_plugin.resolve()),
-        "-passes=ebpfos-native-set,default<O2>,ebpfos-native-set,verify",
+        "-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify",
         output / "source.bc", "-o", output / "native.bc"])
     for name in ("source.bc", "native.bc"):
         (evidence / (name + ".gz")).write_bytes(
