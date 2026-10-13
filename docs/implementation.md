@@ -1055,3 +1055,25 @@ range and alignment contracts, typed authority and compiled entry remain open;
 no full-run gain or BusyBox execution. Next current scheduler candidate:
 `__dequeue_entity`, a loop-bound blocker on 844 paths, subject to re-ranking
 and existing measurements.
+
+The [scheduler tree-removal prototype/CSVs](../experiments/proto/fair-dequeue-verified-steps/README.md)
+uses `__dequeue_entity`, a loop-bound blocker on 844 completed-WK BusyBox paths.
+Closing the actual rotation callback and repair helper exposes six loops;
+seven real calls inline. The unchanged six-edge cut admits at 3,826/3,889
+processed instructions; uncut rejects at instruction 39 after 71. All 1,734
+separate-native/JIT comparisons preserve 135,840 ordered accesses and 35,704
+writes, zero errors; 867 original removals and observation calls match the
+independent final-tree and weighted-sum model. All 1,985 pending returns retain
+the exact partial write image and sentinel; no partial-tree balance invariant
+is assumed. Four cuts execute, with 96/57/359/1,473 pending returns; the two
+cached-successor back edges are unexercised in this valid-tree cohort. No
+independent native-edge counts are claimed. The README gives U exact latches,
+288 full-width spills in the unchanged 2,352-byte record and direct resumption
+without replaying writes. Equal slices isolate removal and repair; varying
+slice aggregates remain outside scope. The failed preflight wchar link and
+matching-ABI repair are retained separately from both completed KVM runs.
+No carried-state refinement, source cap, product rule, registration, new
+KOperation or whole-run gain. Live runqueue locking/context, entity lifetime,
+typed field/write authority and compiled caller admission remain open. Next
+distinct BusyBox candidate: `chacha_permute`'s program-size failure on 845 paths,
+subject to the next completed WK ranking and existing measurements.

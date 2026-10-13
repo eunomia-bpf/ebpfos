@@ -1,0 +1,7 @@
+phase,source_loop,header,latch,original_loop_depth,executed_pending_returns,cases,native_edge_recovery,raw
+1,cached_successor_left,__dequeue_entity.bb.3,__dequeue_entity.bb.3,1,0,0,not separately instrumented,results/proto-fair-dequeue-20261013
+2,cached_successor_parent,__dequeue_entity.bb.4,__dequeue_entity.bb.5,1,0,0,not separately instrumented,results/proto-fair-dequeue-20261013
+3,removal_successor_left,__dequeue_entity.bb.19,__dequeue_entity.bb.19,1,96,72,not separately instrumented,results/proto-fair-dequeue-20261013
+4,propagate_to_successor,__dequeue_entity.bb.21,__dequeue_entity.bb.40,1,57,44,not separately instrumented,results/proto-fair-dequeue-20261013
+5,propagate_to_root,__dequeue_entity.bb.48,__dequeue_entity.bb.67,1,359,217,not separately instrumented,results/proto-fair-dequeue-20261013
+6,repair_black_height,__rb_erase_color.bb.1.i,__rb_erase_color.bb.13.i,1,1473,573,not separately instrumented,results/proto-fair-dequeue-20261013

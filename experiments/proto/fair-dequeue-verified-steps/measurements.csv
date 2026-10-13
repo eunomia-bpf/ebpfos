@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,6,6,0,71,1000000,6,6,1,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 39,179929,results/proto-fair-dequeue-20261013,unrun
+1,0,2622,13948,119840,2352,288,6,0,6,3826,1000000,312,312,1,1,0,867,67920,17852,4586,1985,10,0,,550479,results/proto-fair-dequeue-20261013,results/proto-fair-dequeue-20261013
+16,0,2685,14233,119840,2352,288,6,0,6,3889,1000000,320,320,1,1,1,867,67920,17852,2601,0,0,0,,561571,results/proto-fair-dequeue-20261013,results/proto-fair-dequeue-20261013

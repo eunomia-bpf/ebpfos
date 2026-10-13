@@ -1,0 +1,6 @@
+stage,raw,outcome,execution
+selected closure extraction,results/proto-fair-dequeue-20261013-preflight/complete-extract.log.gz,three actual definitions; rotation callback explicitly included,unrun
+first preflight link,results/proto-fair-dequeue-20261013-preflight/reader-preflight-link.log.gz,rc 1; wchar_size mismatch,unrun
+corrected preflight,results/proto-fair-dequeue-20261013-preflight/construction-preflight.log.gz,rc 0; matching -fshort-wchar; 2352-byte record,unrun
+native KVM,results/proto-fair-dequeue-20261013/native/control.rc.gz,rc 0; 867 originals and 867 observations,completed
+compiled KVM,results/proto-fair-dequeue-20261013/compiled/control.rc.gz,rc 0; 1734 admitted-form comparisons,completed

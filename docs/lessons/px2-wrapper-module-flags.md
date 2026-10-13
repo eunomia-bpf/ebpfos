@@ -52,3 +52,15 @@ source emission with `-fPIC` fixes the same fixture. Raw:
 `pair-proof-host-test.log.gz`. Preserve the source module's actual flags;
 linker arguments do not retroactively rebuild its IR. This is a host
 linking diagnostic; the separate KVM differential remains separately recorded.
+
+## Scheduler tree-removal preflight recurrence, 2026-10-13
+
+The [scheduler removal prototype](../../experiments/proto/fair-dequeue-verified-steps/analysis.md)
+first links its diagnostic reader without `-fshort-wchar` and gets the same
+`wchar_size` conflict. Raw failure:
+`results/proto-fair-dequeue-20261013-preflight/reader-preflight-link.log.gz`.
+Matching the source ABI repairs the link; source module flags remain intact.
+`construction-preflight.log.gz` in that directory records the corrected
+six-edge construction. No guest runs on the failed attempt. The regular
+runner includes the matching flag, and its two successful KVM executions are
+recorded separately under `results/proto-fair-dequeue-20261013/`.

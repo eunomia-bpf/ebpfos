@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,events,writes,pending,errors,raw
+complete_all_black,315,630,25776,5211,1262,0,results/proto-fair-dequeue-20261013
+ascending_insertions,138,276,10551,3128,198,0,results/proto-fair-dequeue-20261013
+descending_insertions,138,276,10630,3126,198,0,results/proto-fair-dequeue-20261013
+alternating_insertions,138,276,12529,3950,208,0,results/proto-fair-dequeue-20261013
+balanced_insertions,138,276,8434,2437,119,0,results/proto-fair-dequeue-20261013
+weight_unshifted,289,578,22776,5891,674,0,results/proto-fair-dequeue-20261013
+weight_shift_10,289,578,22168,5763,644,0,results/proto-fair-dequeue-20261013
+weight_shift_63,289,578,22976,6198,667,0,results/proto-fair-dequeue-20261013
+single_node,3,6,51,12,0,0,results/proto-fair-dequeue-20261013
+63_nodes,189,378,16763,3307,894,0,results/proto-fair-dequeue-20261013
+cached_first,51,102,4017,1069,105,0,results/proto-fair-dequeue-20261013
