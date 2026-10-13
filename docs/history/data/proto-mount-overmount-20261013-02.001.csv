@@ -1,0 +1,837 @@
+member,line_in_preview,record,key,value
+proto-mount-overmount-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/1.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/reduced.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/0.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,rows,5
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns.length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,columns[5],column_6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows.length,5
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0].length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][2],outcome
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][3],native_kvm
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][4],compiled_kvm
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][5],raw
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1].length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][0],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][1],controller build
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][2],extra closing brace before main body ended
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][4],0
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][5],results/proto-mount-overmount-20261013-01
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2].length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][0],2
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][1],scoped extraction and separate guests
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][2],1246 native calls and 2492 compiled comparisons; zero errors
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][3],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][4],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3].length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][0],2
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][1],initial report extraction
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][2],expected field-print lines absent after actual C++ layout validation; no guest failure
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][3],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][4],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4].length,6
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][0],2
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][1],corrected report extraction
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][2],ordered histories and saved-phase counts match; zero errors
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][3],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][4],1
+proto-mount-overmount-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-README.md.gz,11,observation,text,inlined `peers` comparison. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
+proto-mount-overmount-20261013-02/published-README.md.gz,16,observation,text,and observed calls match an independent result model. Native ordered histories
+proto-mount-overmount-20261013-02/published-README.md.gz,19,observation,text,**Result.** Unsplit rejects its loop at instruction 45 after 117 processed
+proto-mount-overmount-20261013-02/published-README.md.gz,23,observation,text,"bytes, zero errors. Pending prefixes match native and leave the result sentinel"
+proto-mount-overmount-20261013-02/published-README.md.gz,24,observation,text,unpublished. Done and invalid-phase calls change no state.
+proto-mount-overmount-20261013-02/published-README.md.gz,26,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-mount-overmount-20261013-02/published-README.md.gz,49,observation,text,`bb.1` reads `to->mnt.mnt_root` and `mp->m_dentry`; mismatch returns false.
+proto-mount-overmount-20261013-02/published-README.md.gz,71,observation,text,at `bb.5`. Pending returns status 0; completion 1; invalid phase/null record 2.
+proto-mount-overmount-20261013-02/published-README.md.gz,81,observation,text,`-01/` failed before either guest ran.
+proto-mount-overmount-20261013-02/published-README.md.gz,92,observation,text,python3 experiments/proto/mount-overmount-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-mount-overmount-20261013-02/published-README.md.gz,93,observation,text,python3 experiments/proto/mount-overmount-verified-steps/extract.py --raw results/<fresh-run>
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,rows,1
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns.length,7
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[0],function
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[3],cause
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,outcomes.length,1
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,outcomes[0].function,propagation_would_overmount
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows.length,1
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][0],propagation_would_overmount
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][3],loop_bound: infinite loop detected at insn #
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-mount-overmount-20261013-02/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-mount-overmount-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-mount-overmount-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/native-ir.log.gz,67,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,rows,1246
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns.length,17
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[0],id
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[2],length
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[3],flags
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[4],group
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[5],match
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[6],root_match
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[7],duplicate
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[8],alias
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[9],gated_null
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[10],result
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[11],reads
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[12],visited
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[13],backedges
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[14],first_match
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[15],reason
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,columns[16],raw
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.0,1200
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.1,16
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.2,24
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.3,6
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.result.0,1006
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.result.1,240
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.not_shared,486
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.root_mismatch,372
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.chain_end,148
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,counts.reason.peer,240
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,outcomes.length,1246
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.not_shared,486
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.root_mismatch,372
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.chain_end,148
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,outcomes.counts.reason.peer,240
+proto-mount-overmount-20261013-02/published-native-edges.csv.gz,0,json,small_rows.length,0
+proto-mount-overmount-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-overmount-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/control""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-02/published-analysis.md.gz,8,observation,text,results and complete source bytes. Pending prefixes match native with no result
+proto-mount-overmount-20261013-02/published-analysis.md.gz,9,observation,text,published; done and invalid-phase calls leave all storage unchanged.
+proto-mount-overmount-20261013-02/published-analysis.md.gz,13,observation,text,The private unsplit form likewise rejects at instruction 45 after 117 processed
+proto-mount-overmount-20261013-02/published-analysis.md.gz,27,observation,text,for 486 nonshared and 372 root-mismatch cases. [Boundaries](boundaries.csv).
+proto-mount-overmount-20261013-02/published-analysis.md.gz,30,observation,text,"zero-group walks retain 9,340 reads and 4,442 backedges without a true result."
+proto-mount-overmount-20261013-02/published-analysis.md.gz,38,observation,text,failed on an extra brace before either guest ran. The successful runner checks
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,rows,2493
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns.length,16
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[3],column_4
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[4],column_5
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[5],column_6
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[6],column_7
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[7],column_8
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[8],column_9
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[9],column_10
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[10],column_11
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[11],column_12
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[12],column_13
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[13],column_14
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[14],column_15
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,columns[15],column_16
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/published-cases.csv.gz,0,json,small_rows.length,0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,rows,4
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns.length,23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][7],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][9],117
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][11],11
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][12],11
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 45
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][2],182
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][3],942
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][4],133456
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][5],128
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][6],10
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][7],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][8],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][9],250
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][11],17
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][12],17
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][15],1246
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][16],33850
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][17],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][18],15080
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][19],256
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][2],245
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][3],1227
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][4],133456
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][5],128
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][6],10
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][7],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][8],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][9],322
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][11],27
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][12],27
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][15],1246
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][16],33850
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][17],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][18],916
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][19],16
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-mount-overmount-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/ir-16.log.gz,128,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-overmount-20261013-02/ir-16.log.gz,268,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-overmount-20261013-02/ir-16.log.gz,422,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-02/ir-16.log.gz,423,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-16.log.gz,427,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-16.log.gz,433,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-02/ir-16.log.gz,456,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-02/ir-16.log.gz,469,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-mount-overmount-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-mount-overmount-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/ir-1.log.gz,128,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-overmount-20261013-02/ir-1.log.gz,268,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-overmount-20261013-02/ir-1.log.gz,295,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-02/ir-1.log.gz,296,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-1.log.gz,300,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-1.log.gz,306,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-02/ir-1.log.gz,329,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-02/ir-1.log.gz,342,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/16.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mount-overmount-20261013-02/work/compiled-guest/initramfs.gz
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-mount-overmount-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-overmount-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/ir-0.log.gz,107,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !116"
+proto-mount-overmount-20261013-02/ir-0.log.gz,179,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-mount-overmount-20261013-02/ir-0.log.gz,185,observation,text,"switch i64 %49, label %invalid ["
+proto-mount-overmount-20261013-02/ir-0.log.gz,212,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-02/ir-0.log.gz,213,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-0.log.gz,217,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-02/ir-0.log.gz,223,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-02/ir-0.log.gz,246,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-02/ir-0.log.gz,259,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/publication.log.gz,0,limitation,unread_bytes,oversized single log line
+proto-mount-overmount-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/0.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[3],619809
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native-guest/initramfs.gz
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mount-overmount-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],619809
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-mount-overmount-20261013-02/work/compiled-guest/initramfs.gz
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-mount-overmount-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-mount-overmount-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-overmount-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-overmount-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-overmount-20261013-02/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-mount-overmount-20261013-02/context.json.gz,0,json,function,propagation_would_overmount
+proto-mount-overmount-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-mount-overmount-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-mount-overmount-20261013-02/context.json.gz,0,json,scope,Shared/root gates and nonzero peer group through master chain; private source objects; no new operation or full batch
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native-guest/initramfs.gz
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-mount-overmount-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-mount-overmount-20261013-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/members"", ""--entry"", ""propagation_would_overmount"", ""--out"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source-graph.tsv""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/source-ir.log.gz,67,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/shape.cpp:3:
+proto-mount-overmount-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-02/work/sources/mount-overmount-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-mount-overmount-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/16.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mount-overmount-20261013-02/native-serial.log.gz,580,observation,text,PROTO_RESULTS_END
+proto-mount-overmount-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-mount-overmount-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-mount-overmount-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-mount-overmount-20261013-02/compiled-serial.log.gz,653,observation,text,PROTO_RESULTS_END
+proto-mount-overmount-20261013-02/extract-first.log.gz,1,observation,text,"First report extraction reached line 90 after native histories, phase counts, admission stats and coverage. AssertionError: source-layout-reduction.log expected field,mnt_flags,264 / field,mnt_master,224 / field,mnt_group_id,280. The shape checks these fields (actual flags name mnt_t_flags) but prints only layout rows. Report assertion corrected to emitted layout rows; no guest rerun."
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,rows,11
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns.length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[0],category
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[1],cases
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[2],reads
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[3],backedges
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[4],positive
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,columns[5],raw
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.not_shared,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.root_mismatch,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.peer,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.chain_end,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.zero_group_walk,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.negative_group,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.first_peer_shortcut,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.duplicate_peer,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.same_from_and_to,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.gated_null,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,counts.category.257_mounts,1
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows.length,11
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][0],not_shared
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][1],486
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][2],486
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][3],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][4],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][0],root_mismatch
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][1],372
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][2],1116
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][4],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][0],peer
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][1],240
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][2],14244
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][3],6522
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][4],240
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][0],chain_end
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][1],148
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][2],18004
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][3],8558
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][4],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][0],zero_group_walk
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][1],76
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][2],9340
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][3],4442
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][4],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][0],negative_group
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][1],498
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][2],12092
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][3],5319
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][4],120
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][0],first_peer_shortcut
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][1],112
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][2],560
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][3],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][4],112
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][0],duplicate_peer
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][1],16
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][2],764
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][3],342
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][4],16
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][0],same_from_and_to
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][1],24
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][2],752
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][3],326
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][4],8
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][0],gated_null
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][1],6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][2],6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][3],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][4],0
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10].length,6
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][0],257_mounts
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][1],210
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][2],23157
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][3],11264
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][4],42
+proto-mount-overmount-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][5],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.function,propagation_would_overmount
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 45
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,blocker.callee,propagation_would_overmount
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,blocker.functions,838
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-mount-overmount-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-mount-overmount-20261013-02/status-addition.json.gz,0,json,addition,"[Mount peer walk/CSV](../experiments/proto/mount-overmount-verified-steps/README.md): propagation_would_overmount cuts the non-NULL master edge, retaining the cached group and gates. Step/group admit at 250/322; 2,492 separate-native KVM comparisons preserve 67,700 ordered reads, zero errors. Exact edge and saved cells recorded for U; 838 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation. "
+proto-mount-overmount-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/extract.log.gz,1,observation,text,"{""original_native_calls"": 1246, ""compiled_comparisons"": 2492, ""reads"": 67700, ""backedges"": 15080, ""pending"": 15996, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-22"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 1, ""cuts"": 0, ""processed"": 117, ""limit"": 1000000, ""total_states"": 11, ""peak_states"": 11, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""writes"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""infinite loop detected at insn 45"", ""raw"": ""results/proto-mount-overmount-20261013-02""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""182"", ""jit_bytes"": ""942"", ""map_bytes"": ""133456"", ""record_bytes"": 128, ""spills"": 10, ""source_loops"": 1, ""cuts"": 1, ""processed"": 250, ""limit"": 1000000, ""total_states"": 17, ""peak_states"": 17, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 1246, ""reads"": 33850, ""writes"": 0, ""pending"": 15080, ""maximum_pending"": 256, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-mount-overmount-20261013-02""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""245"", ""jit_bytes"": ""1227"", ""map_bytes"": ""133456"", ""record_bytes"": 128, ""spills"": 10, ""source_loops"": 1, ""cuts"": 1, ""processed"": 322, ""limit"": 1000000, ""total_states"": 27, ""peak_states"": 27, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 1246, ""reads"": 33850, ""writes"": 0, ""pending"": 916, ""maximum_pending"": 16, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-mount-overmount-20261013-02""}]}"
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,original_native_calls,1246
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,compiled_comparisons,2492
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,reads,67700
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,backedges,15080
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,pending,15996
+proto-mount-overmount-20261013-02/extract.log.gz,1,json_log_field,errors,0
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,rows,1
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns.length,9
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[2],header
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[7],source_writes
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows.length,1
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][1],propagation_would_overmount.bb.4 -> propagation_would_overmount.bb.3
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][2],propagation_would_overmount.bb.3
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][3],15080
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][4],251
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][5],already-read non-NULL master pointer; cached from group and nonzero comparison; other cross-block values
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][6],make saved master current and read its group; do not repeat sharing/root gates or cached from group read
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-mount-overmount-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-mount-overmount-20261013-02
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,rows,1246
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns.length,16
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[0],id
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[1],kind
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[2],length
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[3],flags
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[4],group
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[5],match
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[6],root_match
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[7],duplicate
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[8],alias
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[9],gated_null
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[10],result
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[11],traced_result
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[12],expected
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[13],events
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[14],input_errors
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,columns[15],errors
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.kind.0,1200
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.kind.1,16
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.kind.2,24
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.kind.3,6
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.result.0,1006
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.result.1,240
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.traced_result.0,1006
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,counts.traced_result.1,240
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,outcomes.length,1246
+proto-mount-overmount-20261013-02/published-native.csv.gz,0,json,small_rows.length,0
+proto-mount-overmount-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-02/work/1.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-02/compiled/1-verifier.log.gz,932,observation,text,stack depth 0+0+0
+proto-mount-overmount-20261013-02/compiled/1-verifier.log.gz,933,observation,text,processed 250 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
+proto-mount-overmount-20261013-02/compiled/0-verifier.log.gz,747,observation,text,infinite loop detected at insn 45
+proto-mount-overmount-20261013-02/compiled/0-verifier.log.gz,751,observation,text,stack depth 0+16+0
+proto-mount-overmount-20261013-02/compiled/0-verifier.log.gz,752,observation,text,processed 117 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,rows,2493
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns.length,16
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,269,observation,text,[    2.165263] kwatchdog (53) used greatest stack depth: 15496 bytes left
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,351,observation,text,"[    3.420456] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,358,observation,text,[    3.461236] busybox (70) used greatest stack depth: 13848 bytes left
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,359,observation,text,[    3.479038] busybox (72) used greatest stack depth: 13808 bytes left
+proto-mount-overmount-20261013-02/compiled/kernel.log.gz,363,observation,text,[    9.878097] control (75) used greatest stack depth: 13032 bytes left
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],182
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],942
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],133456
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],245
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1227
+proto-mount-overmount-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],133456
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],2492
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-mount-overmount-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-mount-overmount-20261013-02/compiled/control.log.gz,52,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-overmount-20261013-02/compiled/control.log.gz,63,observation,text,libbpf: prog 'overmount_entry': BPF program load failed: -EINVAL
+proto-mount-overmount-20261013-02/compiled/control.log.gz,64,observation,text,libbpf: prog 'overmount_entry': failed to load: -EINVAL
+proto-mount-overmount-20261013-02/compiled/control.log.gz,65,observation,text,libbpf: failed to load object '/0.o'
+proto-mount-overmount-20261013-02/compiled/control.log.gz,117,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-overmount-20261013-02/compiled/control.log.gz,196,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-mount-overmount-20261013-02/compiled/16-verifier.log.gz,1289,observation,text,stack depth 0+0+0+0
+proto-mount-overmount-20261013-02/compiled/16-verifier.log.gz,1290,observation,text,processed 322 insns (limit 1000000) max_states_per_insn 1 total_states 27 peak_states 27 mark_read 0
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,rows,1246
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns.length,16
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[1],kind
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[2],length
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[3],flags
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[4],group
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[5],match
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[6],root_match
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[7],duplicate
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[8],alias
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[9],gated_null
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[10],result
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[11],traced_result
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[12],expected
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[13],events
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[14],input_errors
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,columns[15],errors
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,1200
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,16
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,24
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,6
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.result.0,1006
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.result.1,240
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.0,1006
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.1,240
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,outcomes.length,1246
+proto-mount-overmount-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-mount-overmount-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-mount-overmount-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.788936] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-mount-overmount-20261013-02/native/kernel.log.gz,356,observation,text,[    1.806887] busybox (69) used greatest stack depth: 13848 bytes left
+proto-mount-overmount-20261013-02/native/kernel.log.gz,358,observation,text,[    1.822285] busybox (71) used greatest stack depth: 13800 bytes left
+proto-mount-overmount-20261013-02:artifact-counts,0,json,regular_files,104
+proto-mount-overmount-20261013-02:artifact-counts,0,json,member_bytes,2577972
+proto-mount-overmount-20261013-02:artifact-counts,0,json,extensions..gz,104

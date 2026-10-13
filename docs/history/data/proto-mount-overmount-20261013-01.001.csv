@@ -1,0 +1,158 @@
+member,line_in_preview,record,key,value
+proto-mount-overmount-20261013-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/1.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/reduced.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/0.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-mount-overmount-20261013-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/native-ir.log.gz,67,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-01/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/traced.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-overmount-20261013-01/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-01/control-build.log.gz,3,repeated_observation,occurrences,2
+proto-mount-overmount-20261013-01/control-build.log.gz,3,repeated_observation,last_source_line,6
+proto-mount-overmount-20261013-01/control-build.log.gz,27,repeated_observation,occurrences,3
+proto-mount-overmount-20261013-01/control-build.log.gz,27,repeated_observation,last_source_line,34
+proto-mount-overmount-20261013-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/native.o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/control""], ""rc"": 1}"
+proto-mount-overmount-20261013-01/control-build.log.gz,1,json_log_field,rc,1
+proto-mount-overmount-20261013-01/control-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-01/control-build.log.gz,2,observation,text,"/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:58:39: error: unused variable 'executed' [-Werror,-Wunused-variable]"
+proto-mount-overmount-20261013-01/control-build.log.gz,3,observation,text,"58 |  auto cases=plans();unsigned errors=0,executed=0,admitted=0;libbpf_set_print(diagnostic);alignas(64) static Store s;"
+proto-mount-overmount-20261013-01/control-build.log.gz,3,field,cases,plans();unsigned
+proto-mount-overmount-20261013-01/control-build.log.gz,3,field,errors,"0,executed=0,admitted=0;libbpf_set_print(diagnostic);alignas(64)"
+proto-mount-overmount-20261013-01/control-build.log.gz,5,observation,text,"/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:58:50: error: unused variable 'admitted' [-Werror,-Wunused-variable]"
+proto-mount-overmount-20261013-01/control-build.log.gz,8,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:72:2: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,11,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:75:13: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,14,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:76:2: error: a type specifier is required for all declarations
+proto-mount-overmount-20261013-01/control-build.log.gz,15,observation,text,"76 |  puts(""quantum,id,result,oracle,events,calls,pending,trace_errors,input_errors,result_errors,access_errors,done_errors,invalid_errors,test_run_errors,pending_result_errors,phase1"");"
+proto-mount-overmount-20261013-01/control-build.log.gz,17,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:77:51: error: unknown type name 'admission'
+proto-mount-overmount-20261013-01/control-build.log.gz,20,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:77:60: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,23,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:78:2: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,26,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:16: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,27,observation,text,"113 |  std::ofstream(""/output/verdict.csv"")<<""cases,admitted,errors\n""<<executed<<','<<admitted<<','<<errors<<'\n';return errors?6:admitted?0:5;"
+proto-mount-overmount-20261013-01/control-build.log.gz,29,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:16: error: expected ')'
+proto-mount-overmount-20261013-01/control-build.log.gz,30,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:15: note: to match this '('
+proto-mount-overmount-20261013-01/control-build.log.gz,33,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:110: error: expected unqualified-id
+proto-mount-overmount-20261013-01/control-build.log.gz,36,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:114:1: error: extraneous closing brace ('}')
+proto-mount-overmount-20261013-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/ir-16.log.gz,128,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-overmount-20261013-01/ir-16.log.gz,268,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-overmount-20261013-01/ir-16.log.gz,422,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-01/ir-16.log.gz,423,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-16.log.gz,427,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-16.log.gz,433,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-01/ir-16.log.gz,456,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-01/ir-16.log.gz,469,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/1.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/ir-1.log.gz,128,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-mount-overmount-20261013-01/ir-1.log.gz,268,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-mount-overmount-20261013-01/ir-1.log.gz,295,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-01/ir-1.log.gz,296,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-1.log.gz,300,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-1.log.gz,306,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-01/ir-1.log.gz,329,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-01/ir-1.log.gz,342,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/16.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-mount-overmount-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/ir-0.log.gz,107,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !116"
+proto-mount-overmount-20261013-01/ir-0.log.gz,179,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-mount-overmount-20261013-01/ir-0.log.gz,185,observation,text,"switch i64 %49, label %invalid ["
+proto-mount-overmount-20261013-01/ir-0.log.gz,212,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-mount-overmount-20261013-01/ir-0.log.gz,213,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-0.log.gz,217,observation,text,"!7 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f1ad30e93cba0d04eb683f9bb32f3631"")"
+proto-mount-overmount-20261013-01/ir-0.log.gz,223,observation,text,"!13 = !DIFile(filename: ""results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""95ba7bde2e309d8331eae0940a7d0e58"")"
+proto-mount-overmount-20261013-01/ir-0.log.gz,246,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-01/ir-0.log.gz,259,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-mount-overmount-20261013-01/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/traced.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/traced-shape.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/0.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/native.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-mount-overmount-20261013-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/members"", ""--entry"", ""propagation_would_overmount"", ""--out"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source-graph.tsv""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/source-ir.log.gz,67,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-mount-overmount-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-mount-overmount-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/shape.cpp:3:
+proto-mount-overmount-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-mount-overmount-20261013-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/16.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-mount-overmount-20261013-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-mount-overmount-20261013-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-mount-overmount-20261013-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/16.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.function,propagation_would_overmount
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 45
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,blocker.callee,propagation_would_overmount
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,blocker.functions,838
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-mount-overmount-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-mount-overmount-20261013-01/failure.log.gz,19,repeated_observation,occurrences,3
+proto-mount-overmount-20261013-01/failure.log.gz,19,repeated_observation,last_source_line,26
+proto-mount-overmount-20261013-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/mount-overmount-verified-steps/run.py"", line 50, in main"
+proto-mount-overmount-20261013-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/mount-overmount-verified-steps/run.py"", line 10, in command"
+proto-mount-overmount-20261013-01/failure.log.gz,7,observation,text,"RuntimeError: control-build: lls,pending,trace_errors,input_errors,result_errors,access_errors,done_errors,invalid_errors,test_run_errors,pending_result_errors,phase1"");"
+proto-mount-overmount-20261013-01/failure.log.gz,9,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:77:51: error: unknown type name 'admission'
+proto-mount-overmount-20261013-01/failure.log.gz,12,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:77:60: error: expected unqualified-id
+proto-mount-overmount-20261013-01/failure.log.gz,15,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:78:2: error: expected unqualified-id
+proto-mount-overmount-20261013-01/failure.log.gz,18,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:16: error: expected unqualified-id
+proto-mount-overmount-20261013-01/failure.log.gz,19,observation,text,"113 |  std::ofstream(""/output/verdict.csv"")<<""cases,admitted,errors\n""<<executed<<','<<admitted<<','<<errors<<'\n';return errors?6:admitted?0:5;"
+proto-mount-overmount-20261013-01/failure.log.gz,21,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:16: error: expected ')'
+proto-mount-overmount-20261013-01/failure.log.gz,22,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:15: note: to match this '('
+proto-mount-overmount-20261013-01/failure.log.gz,25,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:113:110: error: expected unqualified-id
+proto-mount-overmount-20261013-01/failure.log.gz,28,observation,text,/workspaces/repository/results/proto-mount-overmount-20261013-01/work/sources/mount-overmount-verified-steps/control.cpp:114:1: error: extraneous closing brace ('}')
+proto-mount-overmount-20261013-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/shape"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/native.bc""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-mount-overmount-20261013-01/work/1.o""], ""rc"": 0}"
+proto-mount-overmount-20261013-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-mount-overmount-20261013-01:artifact-counts,0,json,regular_files,51
+proto-mount-overmount-20261013-01:artifact-counts,0,json,member_bytes,99500
+proto-mount-overmount-20261013-01:artifact-counts,0,json,extensions..gz,51
