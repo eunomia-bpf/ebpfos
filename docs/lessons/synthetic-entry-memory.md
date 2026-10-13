@@ -141,3 +141,21 @@ calls in separate native and eBPF KVM boots. Both candidates remain under
 `results/u-wide-loop-callbacks-20261013/`; the captured-map specialization
 remains a refused case, and live zone objects and empty linked lists remain
 outside the execution claim.
+
+## Production boundary compilation retains its entry scope, October 13
+
+The [registered accounting differential](../../experiments/rt-component-runtime/registered-direct-analysis.md)
+removes the registered-entry diagnostic function/map from the actual admitted
+runtime manager. All 128 BusyBox-generated page counts now enter its compiled
+accepted-input/registered-target protocol; another eight inputs exercise code
+switching and pending deferral. Separate native/eBPF KVM preserves every byte of
+the private 1,216-byte `mm_struct`, completes 136 inputs once and matches 288
+original source calls per guest. Allocator layout and journal controls also pass
+without that entry hook.
+
+Removing a diagnostic hook establishes execution of the production boundary
+body in this context. The private source-layout object and syscall test-run
+entry still differ from a live Linux caller's object, task context and holders.
+The filtered native BusyBox trace is separate from submitted eBPF source calls.
+Full live entry/holder integration remains open; this supplies no live BusyBox
+replacement credit.

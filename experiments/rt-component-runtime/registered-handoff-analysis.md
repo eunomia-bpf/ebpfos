@@ -110,7 +110,7 @@ The fixed L1 image is read in place at
 `.build/p-native-source-prototypes-20261013/image`: Linux 7.1.8 #6 SMP PREEMPT,
 clang/LLD 18.1.3, four CPUs and 1 GiB, SHA256
 `533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784`.
-The frozen project compiler record supplies all 23 lowering stages.
+The frozen project compiler record supplies seven lowering stages and 23 plugins.
 [Context](registered-handoff-context.csv),
 [actual admission](registered-handoff-verifier.csv) and
 [provider comparison](registered-handoff-providers.csv) retain identities and

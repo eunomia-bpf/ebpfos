@@ -19,7 +19,7 @@
 extern "C" {
 int native_reference_manager(rt_reference_request *);
 extern struct rt_reference_data native_reference_data;
-#ifdef RT_REGISTERED_ENTRY
+#if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
 extern volatile struct rt_program_hold native_registered_hold;
 #endif
 #ifdef RT_PROGRAM_RETENTION
@@ -61,11 +61,11 @@ int main(int argc,char **argv)
 {
  if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  bpf_object *manager_object=nullptr;int manager_fd=-1;Blob manager_memory;struct rt_reference_data data={};
-#ifdef RT_REFERENCE_LAYOUT
- Blob layout_memory[2];
-#ifdef RT_REGISTERED_ENTRY
+#if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
  Blob registered_memory;
 #endif
+#ifdef RT_REFERENCE_LAYOUT
+ Blob layout_memory[2];
 #ifdef RT_PROGRAM_RETENTION
  Blob retention_memory;
 #endif
@@ -76,12 +76,12 @@ int main(int argc,char **argv)
   auto *map=source_bss(manager_object);
   int error=bpf_object__load(manager_object);std::ofstream("/output/manager-admission.csv")<<"error\n"<<error<<'\n';std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)return 4;
   manager_fd=bpf_program__fd(program);manager_memory.locate(manager_object,map,".bss","rt_reference_data",sizeof(data));
+#if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
+  registered_memory.locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.registered.hold"),".data.registered.hold","rt_registered_hold",sizeof(struct rt_program_hold));
+#endif
 #ifdef RT_REFERENCE_LAYOUT
 #ifdef RT_PROGRAM_RETENTION
   retention_memory.locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.mig.result"),".data.mig.result","rt_program_hold",sizeof(rt_program_hold));
-#endif
-#ifdef RT_REGISTERED_ENTRY
-  registered_memory.locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.registered.hold"),".data.registered.hold","rt_registered_hold",sizeof(struct rt_program_hold));
 #endif
   layout_memory[0].locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.layout.old"),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
   layout_memory[1].locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.layout.new"),".data.layout.new","rt_reference_owned_v2",sizeof(pcpu_block_md_v2));
@@ -162,6 +162,9 @@ int main(int argc,char **argv)
 #ifdef RT_REFERENCE_VM
  const unsigned owned_extent=rt_vm_reference_extent();
  auto owned_snapshot=[&](unsigned index){std::vector<unsigned char> bytes(owned_extent);if(compiled)owned[index].read(bytes.data(),owned_extent);else rt_vm_reference_snapshot(bytes.data());return bytes;};
+#ifdef RT_REGISTERED_ENTRY
+ auto storage=[&](unsigned variant){for(unsigned index=0;index<2;++index)if(objects[index] && variants[index]==variant)return owned_snapshot(index);for(unsigned index=0;index<2;++index)if(objects[index])return owned_snapshot(index);std::exit(3);};
+#endif
  std::ofstream held_state("/output/held-state.csv");held_state<<"trial,event,flags,pages,complete_mm_storage\n";
  auto observe_owned=[&](unsigned trial,const char *event,unsigned index,const rt_reference_call &request){auto bytes=owned_snapshot(index);held_state<<trial<<','<<event<<','<<request.flags<<','<<request.pages<<',';static const char digits[]="0123456789abcdef";for(auto byte:bytes)held_state<<digits[byte>>4]<<digits[byte&15];held_state<<'\n';held_state.flush();};
 #endif
@@ -251,6 +254,11 @@ int main(int argc,char **argv)
  ebpfos_u64 old_queued_acceptance=0;
 #endif
  unsigned registered_accepted=0,registered_completed=0,registered_input_refusals=0,registered_deferred=0;
+#if defined(RT_REGISTERED_DIRECT) && defined(RT_REFERENCE_VM)
+ unsigned registered_workload_calls=0;
+ std::ofstream ordinary_registered("/output/ordinary-registered.csv");
+ ordinary_registered<<"iteration,flags,pages,acceptance,ticket,target,registration,before,after,source_calls,input_accepted,input_claimed,input_completed,execution_claimed,execution_completed,dispatch,complete_mm_storage\n";
+#endif
  struct ebpfos_arrival_record queued_initial_input={};
  std::ofstream registered_inputs("/output/registered-inputs.csv");
  registered_inputs<<"trial,event,acceptance,claimant,state,ticket,holder,target,registration,result,source_calls,input_storage,execution_storage,selection_storage,old_storage,new_storage\n";
@@ -284,10 +292,12 @@ int main(int argc,char **argv)
   hex(&input,sizeof(input));hex(&slot,sizeof(slot));hex(&queued_dispatch,sizeof(queued_dispatch));for(unsigned variant=1;variant<=2;++variant){auto bytes=storage(variant);hex(bytes.data(),bytes.size());}registered_inputs<<'\n';registered_inputs.flush();
  };
 #endif
+#ifndef RT_REGISTERED_DIRECT
  auto registered_hold_read=[&](){struct rt_program_hold value={};if(compiled)registered_memory.read(&value,sizeof(value));else{
   value.armed=__sync_val_compare_and_swap(&native_registered_hold.armed,0,0);value.entered=__sync_val_compare_and_swap(&native_registered_hold.entered,0,0);
   value.stop=__sync_val_compare_and_swap(&native_registered_hold.stop,0,0);value.timed_out=__sync_val_compare_and_swap(&native_registered_hold.timed_out,0,0);}return value;};
  auto release_registered=[&](){if(compiled){auto value=registered_hold_read();value.stop=1;registered_memory.write(&value,sizeof(value));}else __sync_val_compare_and_swap(&native_registered_hold.stop,0,1);};
+#endif
 #endif
 #ifdef RT_PROGRAM_RETENTION
  unsigned retained_aborts=0,retained_publications=0,command_refusals=0;
@@ -442,15 +452,22 @@ int main(int argc,char **argv)
 #ifndef RT_UNSAFE_REGISTERED_ARRIVALS
   old_queued_acceptance=queued_acceptance;
 #endif
-  queued_acceptance=invoke(RT_REF_ARRIVAL_ACCEPT,1,9000+trial,32+trial,96+trial);if((long long)queued_acceptance<=0)std::exit(23);++registered_accepted;
+#ifdef RT_REFERENCE_VM
+  const ebpfos_u64 queued_flags[4]={4,256,2,0};auto queued_first=queued_flags[trial%4],queued_second=(ebpfos_u64)trial+1;
+#else
+  auto queued_first=(ebpfos_u64)32+trial,queued_second=(ebpfos_u64)96+trial;
+#endif
+  queued_acceptance=invoke(RT_REF_ARRIVAL_ACCEPT,1,9000+trial,queued_first,queued_second);if((long long)queued_acceptance<=0)std::exit(23);++registered_accepted;
   queued_initial_input=data.arrivals[1];observe_registered_input(trial,"accepted_before_switch",queued_acceptance);
 #else
   read();data.registered_entries[1]={};write();
 #endif
+  long long registered_ticket=0;auto registered_start=std::chrono::steady_clock::now();
+#ifndef RT_REGISTERED_DIRECT
   struct rt_program_hold registered_hold={1,0,0,0};
   if(compiled)registered_memory.write(&registered_hold,sizeof(registered_hold));else{
    native_registered_hold.entered=0;native_registered_hold.stop=0;native_registered_hold.timed_out=0;__sync_lock_test_and_set(&native_registered_hold.armed,1);}
-  long long registered_ticket=0;std::atomic<bool> registered_done{false};auto registered_start=std::chrono::steady_clock::now();
+  std::atomic<bool> registered_done{false};
   std::thread registered_worker([&](){registered_ticket=invoke_raw(RT_REF_REGISTERED_BEGIN,1,
 #ifdef RT_REGISTERED_ARRIVALS
     queued_acceptance,
@@ -467,6 +484,9 @@ int main(int argc,char **argv)
   observe_registered(trial,"entry_waits_before_switch",0);
 #ifdef RT_REGISTERED_ARRIVALS
   observe_registered_input(trial,"held_before_registered_reservation",0);
+#endif
+#else
+  observe_registered(trial,"input_waiting_outside_target",0);observe_registered_input(trial,"input_waiting_outside_target",0);
 #endif
 #endif
   rt_reference_call request={};
@@ -616,6 +636,9 @@ int main(int argc,char **argv)
   failures+=memcmp(&completed,&after_rollback,sizeof(completed))!=0;
 #endif
   observe_effects(trial,"rolled_back_with_loaded_candidate");
+#ifdef RT_REGISTERED_ARRIVALS
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_registration_rollback",0);
+#endif
   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"reprepare effects");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh scan after rollback");
 #endif
   auto started=std::chrono::steady_clock::now();
@@ -640,14 +663,24 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_REGISTERED_ENTRY
 #ifdef RT_REGISTERED_ARRIVALS
-  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,"input_survives_layout_publication",0);
+  failures+=memcmp(&queued_initial_input,&data.arrivals[1],sizeof(queued_initial_input));observe_registered_input(trial,
+#ifdef RT_REFERENCE_VM
+   "input_survives_code_publication",
+#else
+   "input_survives_layout_publication",
+#endif
+   0);
 #ifndef RT_UNSAFE_REGISTERED_ARRIVALS
   if(old_queued_acceptance){auto current_input=data.arrivals[1];auto current_slot=data.slots[1];expect(invoke(RT_REF_REGISTERED_BEGIN,1,old_queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT),-116,"stale acceptance cannot claim current registered input");++registered_input_refusals;failures+=memcmp(&current_input,&data.arrivals[1],sizeof(current_input)) || memcmp(&current_slot,&data.slots[1],sizeof(current_slot));observe_registered_input(trial,"old_acceptance_refused",-116);}
 #endif
 #endif
   observe_registered(trial,"replacement_published_before_reservation",0);auto old_before=storage(variants[current]),new_before=storage(variants[candidate]);
+#ifdef RT_REGISTERED_DIRECT
+  registered_ticket=invoke(RT_REF_REGISTERED_BEGIN,1,queued_acceptance,trial%2,EBPFOS_TASK_SEGMENT,&queued_dispatch);if(registered_ticket<=0)std::exit(21);
+#else
   release_registered();registered_worker.join();read();auto h=registered_hold_read();
   if(registered_ticket<=0 || h.timed_out || !h.entered || !h.stop)std::exit(21);
+#endif
   observe_registered(trial,"registered_pending",registered_ticket);
 #ifdef RT_REGISTERED_ARRIVALS
   observe_registered_input(trial,"registered_input_pending",registered_ticket);
@@ -656,8 +689,12 @@ int main(int argc,char **argv)
   registered_times<<trial<<','<<admitted_ns<<',';
   rt_reference_call queued={};
 #ifdef RT_REGISTERED_ARRIVALS
+#ifdef RT_REFERENCE_VM
+  queued.flags=data.arrivals[1].arguments.first;queued.pages=data.arrivals[1].arguments.second;
+#else
   queued.start=data.arrivals[1].arguments.first;queued.end=data.arrivals[1].arguments.second;
-  failures+=data.arrivals[1].acceptance!=queued_acceptance || data.arrivals[1].operation!=9000+trial || queued.start!=32+trial || queued.end!=96+trial;
+#endif
+  failures+=data.arrivals[1].acceptance!=queued_acceptance || data.arrivals[1].operation!=9000+trial || data.arrivals[1].arguments.first!=queued_first || data.arrivals[1].arguments.second!=queued_second;
 #else
   queued.start=32+trial;queued.end=96+trial;
 #endif
@@ -860,7 +897,18 @@ int main(int argc,char **argv)
 #endif
   for(unsigned i=0;i<16;++i){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+i+1)return 12;
    started=std::chrono::steady_clock::now();
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REGISTERED_DIRECT) && defined(RT_REFERENCE_VM)
+   const auto flags=classes[iteration%4];auto accepted_ticket=invoke(RT_REF_ARRIVAL_ACCEPT,0,20000+iteration,flags,seed);if(accepted_ticket<=0)return 27;++registered_accepted;auto accepted_input=data.arrivals[0];
+   struct ebpfos_registered_arrival_entry dispatch={};auto token=invoke(RT_REF_REGISTERED_BEGIN,0,accepted_ticket,iteration%2,EBPFOS_TASK_SEGMENT,&dispatch);if(token<=0)return 27;auto claimed_input=data.arrivals[0];auto claimed_execution=data.slots[0];
+   failures+=claimed_input.claimant!=(ebpfos_u64)token || claimed_execution.incarnation!=(ebpfos_u64)token || dispatch.selection.target!=rt_reference_program(&data,current)->handle || dispatch.selection.registration!=data.domain.binding.incarnation;
+   expect(invoke(RT_REF_CHANGE,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute accepted BusyBox accounting request");
+   rt_reference_call input={};input.flags=data.arrivals[0].arguments.first;input.pages=data.arrivals[0].arguments.second;failures+=input.flags!=flags || input.pages!=seed;
+   expect(call(current,input),0,"original accounting source for accepted BusyBox request");
+   expect(invoke(RT_REF_REGISTERED_COMPLETE,0,token),0,"complete accounting input after actual source return");++registered_completed;++registered_workload_calls;
+   ordinary_registered<<iteration<<','<<flags<<','<<seed<<','<<accepted_ticket<<','<<token<<','<<dispatch.selection.target<<','<<dispatch.selection.registration<<','<<input.before<<','<<input.after<<','<<calls+(input.before!=0)+(input.after!=0);
+   auto workload_hex=[&](const void *pointer,unsigned count){ordinary_registered<<',';static const char digits[]="0123456789abcdef";auto *bytes=(const unsigned char *)pointer;for(unsigned j=0;j<count;++j)ordinary_registered<<digits[bytes[j]>>4]<<digits[bytes[j]&15];};
+   workload_hex(&accepted_input,sizeof(accepted_input));workload_hex(&claimed_input,sizeof(claimed_input));workload_hex(&data.arrivals[0],sizeof(data.arrivals[0]));workload_hex(&claimed_execution,sizeof(claimed_execution));workload_hex(&data.slots[0],sizeof(data.slots[0]));workload_hex(&dispatch,sizeof(dispatch));auto mm=owned_snapshot(current);workload_hex(mm.data(),mm.size());ordinary_registered<<'\n';ordinary_registered.flush();
+#elif defined(RT_REFERENCE_ARRIVALS)
 #ifdef RT_REFERENCE_DATA_ARRIVALS
    accept_operation(trial,0,iteration,2,seed);auto token=begin_operation(trial,0);finish_operation(trial,0,current,token,std::to_string(iteration));
 #else
@@ -963,6 +1011,9 @@ int main(int argc,char **argv)
  std::ofstream("/output/registered-verdict.csv")<<"registered_calls,closed_refusals,occupied_refusals,current_drain_refusals,stale_ticket_refusals,removal_refusals,source_calls,failures\n"<<registered_calls<<','<<registered_closed<<','<<registered_busy<<','<<registered_blockers<<','<<registered_stale<<','<<registered_removals<<','<<calls<<','<<failures<<'\n';
 #endif
 #ifdef RT_REGISTERED_ARRIVALS
+#if defined(RT_REGISTERED_DIRECT) && defined(RT_REFERENCE_VM)
+ std::ofstream("/output/ordinary-registered-verdict.csv")<<"accepted_busybox_requests,source_calls,failures\n"<<registered_workload_calls<<','<<calls<<','<<failures<<'\n';
+#endif
  std::ofstream("/output/registered-input-verdict.csv")<<"accepted,completed,deferred,input_refusals,registered_calls,source_calls,failures\n"<<registered_accepted<<','<<registered_completed<<','<<registered_deferred<<','<<registered_input_refusals<<','<<registered_calls<<','<<calls<<','<<failures<<'\n';
 #endif
  if(manager_object)bpf_object__close(manager_object);

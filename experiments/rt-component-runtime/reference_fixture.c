@@ -31,7 +31,7 @@ void ebpfos_test_migration_retention_hold(ebpfos_u64 token)
  if(!__sync_val_compare_and_swap(&rt_program_hold.stop,0,0))rt_program_hold.timed_out=1;
 }
 #endif
-#ifdef RT_REGISTERED_ENTRY
+#ifdef EBPFOS_TEST_REGISTERED_ENTRY_HOLD
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
 #define registered_loop rt_reference_native_loop

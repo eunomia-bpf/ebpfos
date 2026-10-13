@@ -1100,3 +1100,23 @@ python3 experiments/rt-component-runtime/run_load.py --registered-handoff --libb
 python3 experiments/rt-component-runtime/run_load.py --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-LAYOUT-HANDOFF-JOURNAL
 python3 experiments/rt-component-runtime/extract_registered_handoff.py --run results/RT-LAYOUT-HANDOFF --regression results/RT-LAYOUT-HANDOFF-JOURNAL
 ```
+
+## Registered accounting requests without the diagnostic entry hold
+
+`--vm --registered-direct` submits all 128 BusyBox-generated page counts through
+compiled acceptance, registered selection and bound completion. Eight additional
+inputs exercise switching, pending deferral and fresh selection. The actual
+admitted manager has no registered-entry test hook or hold map; source calls
+remain direct. Separate native/eBPF KVM passes 136 accepted/completed inputs and
+288 Linux calls per guest. The allocator's layout handoff and held journal also
+pass with the registered-entry hook absent.
+[Analysis and 24 CSVs](registered-direct-analysis.md) preserve complete input and
+source storage, timing, original providers and earlier controls. Private objects
+and test-run contexts remain distinct from live BusyBox entry binding, whose
+measured replaceable share is zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --vm --registered-direct --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-VM-REGISTERED
+python3 experiments/rt-component-runtime/run_load.py --registered-direct --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-DIRECT-LAYOUT
+python3 experiments/rt-component-runtime/extract_registered_direct.py --run results/RT-VM-REGISTERED --regression results/RT-DIRECT-LAYOUT --prior results/rt-vm-registered-direct-20261013-01
+```

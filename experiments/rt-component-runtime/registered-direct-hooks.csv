@@ -1,0 +1,5 @@
+run,registered_entry_hook_present,registered_hold_map_present,compound_boundary_present,source_hold_remains,journal_hold
+rt-vm-registered-direct-20261013-02,False,False,True,True,False
+rt-pcpu-registered-direct-20261013-01,False,False,True,True,True
+rt-vm-registered-direct-20261013-01,False,False,True,True,False
+rt-registered-layout-handoff-retention-20261013-02,True,True,True,True,True

@@ -80,7 +80,7 @@ struct rt_program_hold { ebpfos_u64 armed,entered,stop,timed_out; };
 #ifdef RT_PROGRAM_RETENTION
 extern volatile struct rt_program_hold rt_program_hold;
 #endif
-#ifdef RT_REGISTERED_ENTRY
+#if defined(RT_REGISTERED_ENTRY) && !defined(RT_REGISTERED_DIRECT)
 extern volatile struct rt_program_hold rt_registered_hold;
 #endif
 #endif
