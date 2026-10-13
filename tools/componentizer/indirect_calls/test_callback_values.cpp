@@ -350,6 +350,60 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
     assert(!verifyModule(*module,&errs()));
   }
 }
+static void checkImmutableLoadControls(const char *path,const char *btf) {
+  for(StringRef mode:{"direct","getter-context","mutable","external-init","volatile","atomic",
+      "offset","partial","partition","partition-parent","wrong-target"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);assert(module);
+    auto *object=module->getNamedGlobal("add_operations");auto *ops=module->getFunction("ops_caller");
+    assert(object && ops);
+    if(mode=="mutable")object->setConstant(false);
+    if(mode=="external-init")object->setExternallyInitialized(true);
+    if(mode=="wrong-target")object->setInitializer(ConstantStruct::get(
+      cast<StructType>(object->getValueType()),{ops}));
+    auto *control=Function::Create(FunctionType::get(Type::getInt64Ty(context),{Type::getInt64Ty(context)},false),
+      GlobalValue::ExternalLinkage,"immutable_load_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",control));
+    auto *actual=builder.CreateCall(ops,{object,control->getArg(0)});
+    Analysis::CallContext frame{actual,nullptr},outer{actual,nullptr};
+    if(mode=="partition") {frame.sourceRoot=ops->getArg(0);frame.sourceObject=object;}
+    if(mode=="partition-parent") {outer.sourceObject=object;frame.parent=&outer;}
+    bool contextual=mode=="getter-context" || mode.starts_with("partition");
+    Value *address=object;
+    if(mode=="offset")address=builder.CreateGEP(builder.getInt8Ty(),address,builder.getInt64(4));
+    LoadInst *load=nullptr;
+    if(contextual) {
+      for(auto &operation:instructions(ops))if(auto *candidate=dyn_cast<LoadInst>(&operation)) {
+        if(candidate->getType()->isPointerTy()){load=candidate;break;}
+      }
+      assert(load);
+    } else load=builder.CreateLoad(mode=="partial" ? static_cast<Type *>(builder.getInt32Ty()) : builder.getPtrTy(),address);
+    if(mode=="volatile")load->setVolatile(true);
+    if(mode=="atomic") {load->setAtomic(AtomicOrdering::Acquire);load->setAlignment(Align(8));}
+    CallInst *invoke=nullptr;
+    if(mode!="partial" && !contextual)invoke=builder.CreateCall(module->getFunction("target_add")->getFunctionType(),load,{control->getArg(0)});
+    Value *result=contextual ? actual : invoke;
+    builder.CreateRet(result ? result : builder.getInt64(0));
+    auto *writer=Function::Create(FunctionType::get(builder.getVoidTy(),false),GlobalValue::ExternalLinkage,
+                                  "unavailable_writer",*module);
+    builder.SetInsertPoint(&*control->getEntryBlock().begin());builder.CreateCall(writer);
+    assert(!verifyModule(*module,&errs()));
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    auto *callContext=mode=="getter-context" || mode.starts_with("partition") ? &frame : nullptr;
+    bool accepted=mode=="direct" || mode=="getter-context" || mode=="wrong-target";
+    assert(effects.opaqueWrites && effects.immutableLoad(load,callContext)==accepted);
+    if(accepted) {
+      auto values=effects.sourceFlow(load,nullptr,callContext);
+      if(mode=="wrong-target")assert(values.unknown.count("btf_prototype_mismatch"));
+      else assert(values.unknown.empty() && !values.null && values.targets==std::set<Function *>{module->getFunction("target_add")});
+    }
+    if(mode=="direct") {
+      auto found=llvm::find_if(effects.sites,[&](const auto &site){return site.call==invoke;});
+      assert(found!=effects.sites.end() && found->closed && found->values.targets.size()==1);
+      for(auto field:found->fields)assert(effects.fields.at(field).unknown.count("unattributed_memory_writes"));
+    }
+    outs()<<json::Value(json::Object{{"kind","immutable_load_control"},{"mode",mode},{"accepted",accepted},{"pass",true}})<<'\n';
+  }
+}
 static void checkLoweredMemoryControls(const char *path,const char *btf) {
   for(StringRef mode:{"data-write","data-read","callback-write","callback-read",
       "partial","overrun","unknown","missing","malformed","extra-pointer",
@@ -780,6 +834,7 @@ int main(int argc,char **argv) {
   checkAbsentCallbackControls(argv[3]);
   checkLiteralSwitchControls();
   checkLoweredMemoryControls(argv[6],argv[7]);
+  checkImmutableLoadControls(argv[6],argv[7]);
   checkReadOnlyKoperationControls(argv[6],argv[7]);
   checkKoperationLookupControls();
   checkCpuSelectionControls(argv[6],argv[7]);

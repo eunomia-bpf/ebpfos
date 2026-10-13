@@ -105,6 +105,13 @@ __attribute__((noinline)) long object_copy_caller(long x) {
 struct one_operation { long (*run)(long); };
 const struct one_operation one = {target_add};
 long singleton_caller(const struct one_operation *ops,long x) { return ops->run(x); }
+/* Preserve a real getter in source IR to exercise immutable object flow. */
+__attribute__((noinline,optnone)) const struct operations *get_fixed_operations(void) {
+    return &add_operations;
+}
+__attribute__((noinline)) long immutable_ops_caller(long x) {
+    return get_fixed_operations()->run(x)*3;
+}
 /* Equal source prototypes do not merge distinct fields. */
 struct unrelated_operation { long (*run)(long); };
 long unrelated_target(long x) { return x - 19; }

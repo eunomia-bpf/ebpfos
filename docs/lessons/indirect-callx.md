@@ -234,3 +234,25 @@ corrected before acceptance. Six scoped leading Linux bodies have no freezes,
 so this safety repair predicts no gain there and supplies no KVM result.
 Raw `results/sc-pointer-freeze-20261011.tar.gz` retains failures, frozen sources
 and corrected compiler checks; WK alone owns full-run acceptance.
+
+
+## Definite immutable receivers, 2026-10-13
+
+[The immutable-callback check/CSVs](../../experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
+finds an actual immutable getter's target replaced by the broader nominal
+field union. A complete constant object's exact initializer can supply its
+value independently of other objects' unresolved writers, but the original
+BTF storage prototype still constrains that target. Actual argument frames
+can establish the receiver; discovery-only object partitions cannot. Eleven
+host controls preserve those distinctions, including the incompatible target
+refusal. Separate native/eBPF KVM matches all 9,216 observations in each arm;
+canonical stock verification changes from 509 to 503 instructions. This
+proves the shared control, not original hub admission or public input closure.
+
+The frontend initially resolved the getter's callback before the product
+pass: `noinline` and `optnone` on that getter did not stop the caller's
+constant-return propagation. The control now captures frontend IR and uses
+ordinary function cleanup before both compiler arms, so its retained source
+call is genuinely indirect. Source/native behavior and loops are unchanged.
+Raw frontend IR, both actual call forms and KVM logs remain under
+`results/sc-immutable-callbacks-20261013/`.

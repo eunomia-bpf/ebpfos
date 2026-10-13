@@ -2572,9 +2572,37 @@ struct IndirectAnalysis {
     }
     return nullptr;
   }
+  bool immutableLoad(LoadInst *load,const Analysis::CallContext *frame=nullptr) {
+    if(load->isAtomic() || load->isVolatile())return false;
+    // Object partitions enumerate possible residences; they do not establish
+    // an actual caller value. Only real argument contexts prove this load.
+    for(auto *context=frame;context;context=context->parent)
+      if(context->sourceObject)return false;
+    auto address=a.constantAddress(load->getPointerOperand(),frame);
+    if(!address.first || !a.constantStorage(address.first))return false;
+    auto *initial=a.initialAt(address.first,address.second);
+    return initial && initial->getType()==load->getType();
+  }
   bool loadFlow(LoadInst *load,Flow &flow,const Analysis::CallContext *frame,
                 std::set<Residence> *dependencies,bool scoped) {
     auto fields=readResidences(load->getPointerOperand(),load);if(fields.empty())return false;
+    // A definite immutable source object has its own initializer, even in a
+    // getter's actual-argument context. Keep the original storage prototypes;
+    // different mutable objects/writers do not change this source value.
+    if(immutableLoad(load,frame)) {
+      auto address=a.constantAddress(load->getPointerOperand(),frame);
+      auto values=a.effectFlow(a.initialAt(address.first,address.second),frame);
+      for(auto field:fields)for(auto *target:values.targets) {
+        std::set<std::pair<unsigned,unsigned>> checked;
+        if(!sameType(a.btf,info(field).prototype,a.prototype(target),checked))
+          values.unknown.insert("btf_prototype_mismatch");
+      }
+      flow.targets.insert(values.targets.begin(),values.targets.end());
+      flow.unknown.insert(values.unknown.begin(),values.unknown.end());flow.null|=values.null;
+      if(a.recordFlows)flow.origins.push_back(json::Object{{"kind","immutable_field_initializer"},
+        {"object",address.first->getName()},{"byte_offset",address.second}});
+      return true;
+    }
     Analysis::ObjectAddresses addresses;
     bool partitioned=false;
     for(auto *context=frame;context;context=context->parent)partitioned |= bool(context->sourceObject);
@@ -2953,7 +2981,7 @@ struct IndirectAnalysis {
       auto values=sourceFlow(s.call->getCalledOperand(),nullptr,nullptr,false);
       auto unknown=values.unknown;
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
-      if(load && s.fields.size()==1) {
+      if(load && s.fields.size()==1 && !immutableLoad(load)) {
         auto &r=info(*s.fields.begin());values.targets=r.targets;unknown=r.unknown;
       }
       bool opaque=!unknown.empty() || values.targets.empty();
@@ -2977,11 +3005,12 @@ struct IndirectAnalysis {
       // A single direct field load uses the nominal field's whole target
       // set. Mixed PHI/select/value flows retain their own unresolved paths.
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
-      if(load && s.fields.size()==1) {
+      if(load && s.fields.size()==1 && !immutableLoad(load)) {
         auto &r=info(*s.fields.begin());s.values.targets=r.targets;s.prototype=r.prototype;
         s.unknown=r.unknown;s.values.null=r.nullable;
       } else {
         s.unknown=s.values.unknown;
+        if(load && s.fields.size()==1 && immutableLoad(load))s.prototype=info(*s.fields.begin()).prototype;
         for(auto *target:s.values.targets) {
           unsigned p=a.prototype(target);
           if(!s.prototype)s.prototype=p;

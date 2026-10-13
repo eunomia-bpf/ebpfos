@@ -42,7 +42,12 @@ def main():
     fixture = ROOT/'tools/componentizer/indirect_calls/fixture.c'
     plugin = args.plugin.resolve() if args.plugin else build/'indirect.so'
     if not args.plugin: command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
-    command('source-ir',['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',build/'source.bc'])
+    # Keep interprocedural immutable-object resolution for the product pass.
+    # Ordinary function cleanup retains the source loops and memory effects.
+    command('source-ir',['clang','-O1','-g','-Xclang','-disable-llvm-passes',
+                         '-emit-llvm','-c',fixture,'-o',build/'source-initial.bc'])
+    command('source-cleanup',['opt','-passes=function(sroa,early-cse,instcombine,simplifycfg),verify',
+                              build/'source-initial.bc','-o',build/'source.bc'])
     command('source-btf',['clang','-target','bpf','-O1','-g','-c',fixture,'-o',build/'types.o'])
     env = {**os.environ,'EBPFOS_STATIC_CALL_BTF':str(build/'types.o'),
            'EBPFOS_FIELD_BINDINGS_OUT':str(run/'bindings.json')}
@@ -126,12 +131,14 @@ echo OPS_RC=$status
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
     native = guest('native',images['execution'])
     bpf = guest('bpf',images['execution'])
-    if len(native)!=8704 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
+    if len(native)!=9216 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
     for line in bpf:
         _,function,seed,x,result,add,xor = line.split()
         function,seed,x,result,add,xor = map(int,(function,seed,x,result,add,xor))
         assert x==seed-256 and add==x+7 and xor==x^85
-        if function>=14:
+        if function==17:
+            assert result==3*add
+        elif function>=14:
             weighted=[x,3*(x+1),5*(x+2),7*(x+3),11*(x+4)]
             expected=sum(weighted) if function==14 else weighted[0]^weighted[1]^weighted[2]^weighted[3]^weighted[4]
             assert result==(-99 if function==16 else expected+500000)
@@ -145,7 +152,8 @@ echo OPS_RC=$status
                           'callback argument add','callback argument xor','callback argument NULL guard',
                           'copied field add','copied field xor','copied field NULL guard',
                           'copy from known add object','five arguments add with effects',
-                          'five arguments xor with effects','five arguments NULL guard'],
+                          'five arguments xor with effects','five arguments NULL guard',
+                          'immutable callback through a real getter'],
                'canonical_stock_admission':True,'configured_source_credit_added':0,
                'live_component_republication_tested':False}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')

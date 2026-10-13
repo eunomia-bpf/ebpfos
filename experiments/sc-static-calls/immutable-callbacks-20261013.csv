@@ -1,0 +1,29 @@
+kind,item,before,after,result,note
+admission,before-final/bpf,509,1000000,pass,functions=28; JIT bytes=1766
+admission,before-final/canonical,509,1000000,pass,functions=28; JIT bytes=1766
+admission,after-final/bpf,503,1000000,pass,functions=27; JIT bytes=1722
+admission,after-final/canonical,503,1000000,pass,functions=27; JIT bytes=1722
+host control,direct,,1,pass,immutable span proof accepted
+host control,getter-context,,1,pass,immutable span proof accepted
+host control,mutable,,0,pass,immutable span proof refused
+host control,external-init,,0,pass,immutable span proof refused
+host control,volatile,,0,pass,immutable span proof refused
+host control,atomic,,0,pass,immutable span proof refused
+host control,offset,,0,pass,immutable span proof refused
+host control,partial,,0,pass,immutable span proof refused
+host control,partition,,0,pass,immutable span proof refused
+host control,partition-parent,,0,pass,immutable span proof refused
+host control,wrong-target,,1,pass,immutable span; BTF target refused
+priority,dr_node_release,13277,1584,open,WK 212637 overlapping compiled blockers/CORE; BusyBox 843
+priority,fwnode_property_read_int_array,13275,1584,open,WK 212637 overlapping compiled blockers/CORE; BusyBox 843
+priority,do_swap,13272,1584,open,WK 212637 overlapping compiled blockers/CORE; BusyBox 843
+priority,ktime_get_real_ts64,13271,1586,open,WK 212637 overlapping compiled blockers/CORE; BusyBox 845
+priority,fwnode_get_next_child_node,13270,1584,open,WK 212637 overlapping compiled blockers/CORE; BusyBox 843
+differential,before native/eBPF,9216,0,pass,paired observations/differences
+differential,after native/eBPF,9216,0,pass,paired observations/differences
+whole-image,original admission gain,,,WK pending,no original admission gain measured
+calls,immutable_ops_caller,two-target dispatcher,target_add,pass,source getter/load and native callback prototype retained
+host suite,all existing callback controls,,,pass,controls-stable.log
+retained setup failure,control build 1,,,repaired,three C++ type errors and missing method under mutable snapshot
+retained setup failure,control build 2,,,repaired,null-character warnings/compiler crash; final source contains no NUL; separate trees pass
+retained setup failure,runner 1,,,repaired,missing component plugin path; before-final builds plugin from source

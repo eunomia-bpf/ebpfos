@@ -528,3 +528,18 @@ configured kernel include order; runtime/controller compilation keeps the
 project UAPI. Complete preprocessed entry declarations are retained, and
 `rt-vm-loaded-20261013-02` plus the allocator layout regression pass separate
 KVM. No type annotation or verifier behavior changes to cover the mismatch.
+
+
+## Parallel baseline and control snapshots, 2026-10-13
+
+[The immutable-callback check/CSVs](../../experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
+initially reused a source tree while replacing its modified header with the
+baseline. The concurrent control build saw a missing `immutableLoad` method
+alongside three C++ type errors. A later attempt emitted null-character
+warnings and crashed, although the retained final source contains no NUL;
+that crash's precise mechanism is unestablished. Separate baseline/modified
+trees and an untouched final snapshot pass the complete host suite and paired
+KVM checks. Keep each source snapshot immutable for the entire build and
+check, rather than restoring one header around a concurrent compiler. Raw
+attempts and stable source trees are retained in
+`results/sc-immutable-callbacks-20261013/host-checks.tar.gz`.
