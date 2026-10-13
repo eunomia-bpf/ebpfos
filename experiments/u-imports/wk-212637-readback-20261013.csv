@@ -1,0 +1,75 @@
+scope,metric,before,after,detail
+tk_xtime_add,compiled,1,1,saved original flags; changed compiler/image context
+tk_xtime_add,admitted,0,0,saved original flags; changed compiler/image context
+tk_xtime_add,closure_complete,0,0,saved original flags; changed compiler/image context
+gcd,compiled,1,1,saved original flags; changed compiler/image context
+gcd,admitted,1,1,saved original flags; changed compiler/image context
+gcd,closure_complete,1,1,saved original flags; changed compiler/image context
+int_sqrt,compiled,1,1,saved original flags; changed compiler/image context
+int_sqrt,admitted,1,1,saved original flags; changed compiler/image context
+int_sqrt,closure_complete,1,1,saved original flags; changed compiler/image context
+account_system_time,compiled,1,1,saved original flags; changed compiler/image context
+account_system_time,admitted,1,1,saved original flags; changed compiler/image context
+account_system_time,closure_complete,1,1,saved original flags; changed compiler/image context
+llc_count_cores,compiled,1,1,saved original flags; changed compiler/image context
+llc_count_cores,admitted,1,1,saved original flags; changed compiler/image context
+llc_count_cores,closure_complete,1,1,saved original flags; changed compiler/image context
+hrtimer_bases_first,compiled,1,1,saved original flags; changed compiler/image context
+hrtimer_bases_first,admitted,0,1,saved original flags; changed compiler/image context
+hrtimer_bases_first,closure_complete,0,1,saved original flags; changed compiler/image context
+iter_div_u64_rem,compiled,1,1,saved original flags; changed compiler/image context
+iter_div_u64_rem,admitted,0,0,saved original flags; changed compiler/image context
+iter_div_u64_rem,closure_complete,0,0,saved original flags; changed compiler/image context
+_find_next_bit,compiled,1,1,saved original flags; changed compiler/image context
+_find_next_bit,admitted,0,0,saved original flags; changed compiler/image context
+_find_next_bit,closure_complete,0,0,saved original flags; changed compiler/image context
+pcpu_next_md_free_region,compiled,1,1,saved original flags; changed compiler/image context
+pcpu_next_md_free_region,admitted,0,0,saved original flags; changed compiler/image context
+pcpu_next_md_free_region,closure_complete,0,0,saved original flags; changed compiler/image context
+strnlen,compiled,1,1,saved original flags; changed compiler/image context
+strnlen,admitted,0,0,saved original flags; changed compiler/image context
+strnlen,closure_complete,0,0,saved original flags; changed compiler/image context
+strcmp,compiled,1,1,saved original flags; changed compiler/image context
+strcmp,admitted,0,0,saved original flags; changed compiler/image context
+strcmp,closure_complete,0,0,saved original flags; changed compiler/image context
+__raw_xsave_addr,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+_copy_from_user,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+bpf_cpumask_clear_cpu,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+context_equiv,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+copy_bootdata,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+decode_branch_type,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+early_memblock,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+filter_assign_type,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+find_mergeable_anon_vma,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+get_eff_addr_modrm,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+get_eff_addr_reg,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+get_eff_addr_sib,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+get_xsave_addr,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+ioperm_get,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+is_bound_to_driver,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+is_string_insn,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+load_ucode_intel_ap,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+nbcon_seq_force,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+perf_output_sample_regs,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+power_supply_match_device_fwnode,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+prb_first_valid_seq,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+prb_read_valid,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+prb_read_valid_info,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+reload_ucode_intel,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+serial_match_port,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+shmem_match,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+strict_iomem,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+super_s_dev_test,admitted loss,1,0,compact flags omit causes; lane attribution unavailable
+WK causes,loop_bound: infinite loop detected at insn #,,197,U
+WK causes,verifier_limit: The sequence of # jumps is too complex.,,184,U
+WK causes,verifier_limit: BPF program is too large. Processed # insn,,67,U
+WK causes,codegen: BPF stack limit exceeded,,44,U
+WK causes,assembly: typed CPU/context storage binding required,,27,U
+WK causes,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,17,U
+WK causes,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,,6,U
+WK causes,ownership: # must be referenced or trusted,,5,U
+WK causes,codegen: unsupported LLVM opcode,,4,U
+WK causes,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,,2,U
+WK causes,stack: invalid write to stack # off=# size=#,,2,U
+WK causes,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,,1,U
+WK causes,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,1,U

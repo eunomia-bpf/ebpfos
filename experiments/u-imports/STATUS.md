@@ -22,9 +22,10 @@ before/after string comparisons and their measured record/work trade-off.
 
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original
-hrtimer_bases_first now admits on the same L1 image: before rejects at186,
-after named body and real read helpers pass at81269 processed; one focused
-original gain, next WK acceptance pending.22 word controls,21 cursor controls
+hrtimer_bases_first admits on the same scoped L1 image: before rejects at186,
+after named body and real read helpers pass at81269 processed. Completed
+WK212637 now admits and closes it, with changed compiler/image context;
+no isolated full-run attribution.22 word controls,21 cursor controls
 and2048 separate-native ordered results/five packet guards pass. Source
 arithmetic and authority stay unchanged; no pointer, array or phase permission
 follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
@@ -39,8 +40,11 @@ fixture before/after both admit at94 processed; no original admission gain or
 new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
 pending, real callees and publication/lifetime remain open.
 
-The latest completed WK163930 cohort has192 loop bounds and178 verifier
-complexity failures; the post-native-set ranking is unmeasured. Original-source producers,
+The latest completed [WK212637 readback/CSV](wk-212637-readback-20261013.md)
+has197 loop bounds and184 jump-limit failures; BusyBox closure55/1,012.
+hrtimer_bases_first now admits and closes in changed compiler/image context.
+The two priority roots each block848 overlapping paths. Compact saved flags
+omit loss causes, so the28 admission losses have no new lane attribution here. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.
 Historical `235356Z` and earlier results retain their original contexts in
 their linked reports; the scoped CPU-mask pair remains a separate same-image
