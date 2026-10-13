@@ -1014,3 +1014,24 @@ change or new KOperation. Live probe/name lifetime, locking, typed field/caller
 authority and compiled entry remain open; native-aware ranking is pending.
 Next distinct scheduler candidate: `pick_earliest_pushable_dl_task`, subject
 to re-ranking and existing measurements.
+
+The [deadline pushable-task prototype/CSVs](../experiments/proto/deadline-pushable-verified-steps/README.md)
+uses `pick_earliest_pushable_dl_task`, a loop-bound blocker on 841 completed-WK
+BusyBox paths. Existing bit-test lowering retains the original native `btq`;
+no new machine rule. The unchanged three-edge cut admits at 343/406 processed
+instructions; uncut rejects its loop at 94. All 1,464 separate-native/JIT
+comparisons preserve 121,256 ordered reads, zero errors; 732 original calls
+and observation calls match independent inorder eligibility selection.
+Running tasks skip affinity reads; positive selection skips successor fields.
+Native traces recover 9,136 outer, 2,021 left and 3,538 parent continuations,
+matching every single-step phase. The README gives U all exact cuts, the
+unchanged 176-byte record and resumption without repeating prefix/filter reads.
+Complete all-black trees and chain/packed-tag/inconsistent-cache diagnostics
+keep their scopes separate. The first host layout read selects an incomplete
+forward declaration and fails; corrected complete-definition and C++ layout
+checks pass, with actual builds/guests complete. No source cap, encoding
+refinement, registration, product change or new KOperation. Live task/runqueue
+lifetime and locking, CPU contracts, typed field/result authority and compiled
+entry remain open; native-aware ranking is pending. Next allocator-path
+candidate: `bitmap_find_next_zero_area_off`, subject to re-ranking and existing
+measurements.

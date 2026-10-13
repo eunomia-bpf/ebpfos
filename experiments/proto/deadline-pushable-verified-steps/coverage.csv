@@ -1,0 +1,16 @@
+category,cases,visited,mask_reads,on_cpu_skips,affinity_skips,outer_backedges,left_backedges,parent_backedges,events,raw
+found,415,3560,3400,160,2985,3145,755,550,20555,results/proto-deadline-pushable-20261013-01
+absent,317,6264,4184,2080,4184,5991,1266,2988,40073,results/proto-deadline-pushable-20261013-01
+complete_balanced,200,2490,1915,575,1800,2290,835,1055,16050,results/proto-deadline-pushable-20261013-01
+left_chain,160,2430,1875,555,1775,2270,0,0,13885,results/proto-deadline-pushable-20261013-01
+right_chain,160,2430,1875,555,1775,2270,0,1485,14585,results/proto-deadline-pushable-20261013-01
+alternating_chain,160,2430,1875,555,1775,2270,1180,980,15770,results/proto-deadline-pushable-20261013-01
+last_eligible,90,2070,2070,0,1985,1985,420,435,12555,results/proto-deadline-pushable-20261013-01
+running_skips,90,2070,0,2070,0,1985,420,990,11850,results/proto-deadline-pushable-20261013-01
+other_cpu_bits_only,90,2070,2070,0,2070,1985,420,990,13920,results/proto-deadline-pushable-20261013-01
+empty_root_with_cache,2,0,0,0,0,0,0,0,2,results/proto-deadline-pushable-20261013-01
+null_cached_first,2,0,0,0,0,0,0,0,4,results/proto-deadline-pushable-20261013-01
+marked_empty_node,2,2,2,0,2,0,0,0,10,results/proto-deadline-pushable-20261013-01
+packed_parent_tags,6,42,42,0,42,36,6,18,282,results/proto-deadline-pushable-20261013-01
+cpu63,150,1978,1530,448,1447,1838,406,713,12215,results/proto-deadline-pushable-20261013-01
+63_tasks,160,5780,4480,1300,4380,5620,1335,2220,36130,results/proto-deadline-pushable-20261013-01

@@ -1,0 +1,4 @@
+attempt,scope,rc,native_cases,compiled_comparisons,diagnostic,raw
+1,host layout read,1,0,0,first matching rq description was a forward declaration without elements; TypeError; no build or guest,results/proto-deadline-pushable-20261013-preflight
+2,corrected host layout read,0,0,0,complete definitions inspected; C++ subsequently checks exact sizes and field offsets,results/proto-deadline-pushable-20261013-preflight
+3,focused compiler and KVM,0,732,1464,original btq retained; existing lowering and unchanged cut; both forms admit and match; uncut infinite-loop refusal retained,results/proto-deadline-pushable-20261013-01

@@ -128,3 +128,16 @@ production stages. Both initial logs remain in
 `results/v-record-byte-forward-20261012/raw.tar.gz`.
 
 The October 12 [register output ABI/CSV](../../experiments/v-verifier/REGISTER-OUTPUT-ABI-20261012.md) recovers a complete scalar pointer parameter behind an integer-register adapter only from an exact whole-value cast binding in an inlined source parameter. Debug bindings refer through metadata, so scanning `Value::users()` alone missed all twelve candidate views; scanning instruction debug records found four bounded output functions. The existing scalar writer walk supplies a required caller object, not pointer trust or an LLVM nonnull inference. Executable bytes and register signatures stay identical; the original integer source prototype remains in `source.value-abi`. KVM accepts the valid eight-byte output and rejects NULL/scalar callers; 8,192 separate-native records match. Original-function gains await WK. Raw: `results/v-register-output-20261012/raw.tar.gz`.
+
+## Complete definitions in layout diagnostics, 2026-10-13
+
+The [deadline-task prototype/CSVs](../../experiments/proto/deadline-pushable-verified-steps/analysis.md)
+first selects the earliest `rq` debug description, a forward declaration
+without members; its host layout reader raises `TypeError`. Corrected inspection
+selects complete definitions, and C++ checks sizes and exact field offsets.
+`results/proto-deadline-pushable-20261013-preflight/layout-reading-first-error.log.gz`
+retains the failure beside the corrected layout reading. No compiler or guest
+runs in that failed diagnostic. Later scoped admission and 1,464 separate-native
+comparisons belong to the prototype, not to this metadata selection repair.
+A matching name alone supplies neither a complete layout nor pointer authority;
+forward declarations must remain distinct from available complete descriptions.
