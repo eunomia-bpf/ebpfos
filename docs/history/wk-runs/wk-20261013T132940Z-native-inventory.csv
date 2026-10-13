@@ -1,0 +1,10 @@
+scope,metric,value,unit
+preparation,bindings command,0,exit code
+preparation,prepare command,0,exit code
+preparation,prepared inventory command,1,exit code
+saved definition,native section,.ksyms,section
+saved definition,native entry record,"!{!""nop_func"", !""nop_func"", i32 43451, i32 823}",metadata
+saved definition,pending initializer,nop_func,symbol
+saved definition,body retained,True,boolean
+aborted run,per-function compilation started,False,boolean
+aborted run,KVM loads,0,loads

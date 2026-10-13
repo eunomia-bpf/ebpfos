@@ -15,6 +15,16 @@ declarations and real definitions retain their existing behavior. No native
 entry, function-value representation, KVM verdict or original admission is
 added; the containing WK rerun remains pending.
 
+The [October 13 WK native-inventory readback/CSV](../history/wk-runs/wk-20261013T132940Z-native-inventory.md)
+finds a conflicting prepared state: MC-lifted `nop_func` remains a definition
+in `.ksyms`, with both native-entry metadata and a pending-initializer
+attribute. Successful binding/module commands therefore do not imply a valid
+declaration-only native inventory; its reader refuses before any per-function
+compilation or KVM load. Focused saved-IR extraction locates the conflict,
+not its causal commit. SC import ordering and P lifting are triage owners;
+preserve that refusal and distinguish call imports from retained code values
+and actual compiled bodies. The successor run stays on its selected image.
+
 The [October 13 callback import repair/CSV](../../experiments/sc-static-calls/NATIVE-INITIALIZER-REGRESSIONS-20261013.md)
 reproduces five new SC compilation losses after import deleted callbacks still
 referenced by `special_mapping_vmops`. A kfunc call declaration cannot
