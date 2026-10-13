@@ -80,3 +80,14 @@ repeats the `license` section/global collision before either guest. Renaming
 only the variable to `control_license` preserves GPL metadata. The failed
 `differential/bpf-object.log` remains in
 `results/v-record-byte-forward-20261012/raw.tar.gz`; it is not an admission failure.
+
+## Runtime storage-contract fixture recurrence, 2026-10-13
+
+The [loaded-runtime contract diagnostic](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+first declares its global symbol as `license` in the `license` section and
+receives the same three Clang BPF symbol/binding errors. No guest runs for this
+host fixture. The failed source and compile log remain under
+`results/rt-entry-set-runtime-20261013-03/storage-contract-tests/`. Renaming the
+symbol to `storage_contract_license` gives three passing contract checks under
+`storage-contract-tests-02/`. Runtime/source objects and already completed KVM
+execution are unchanged; this extends the existing symbol-name trap.
