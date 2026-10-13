@@ -328,3 +328,11 @@ leaves all 1,546 native APIC bytes equal. Attributes, operands, clobbers,
 explicit tail constraints, source identity and ABI still matter. Raw
 `results/p-irq-family-20261013/` retains the isolated plugins, complete producer
 chain and 28 controls; five originals newly compile, with WK admission pending.
+
+The [original I/O-delay boundary/CSVs](../../experiments/p-asm-files/native-io-delay-20261013.md)
+retains Linux's `void(void)` interface despite the port instruction reading AL.
+The original boot-selected native body supplies that state; an invented C input
+would change its interface. All 14 callers import against the actual BTF, and
+four strategies complete separate native/eBPF KVM. The first host readback
+assertion wrongly expected contiguous declaration text without retained debug
+and native-entry metadata; its failed output remains before the corrected check.

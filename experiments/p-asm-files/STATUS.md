@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Original I/O delay/CSVs](native-io-delay-20261013.md): declared `native_io_delay`
+registered with its original zero-argument interface and boot-selected strategy.
+All 14 callers import; twelve compile and two retain indirect-call stops. Four
+strategies match 16,384 compiled/4,096 separate native cases; three permission
+controls pass and eight guests are reclaimed. WK dependency/admission gains pending.
+
 [IRQ family repair/CSVs](irq-family-20261013.md): all 128 original CLI/STI
 blockers and 11 callbacks checked together. Five originals/four callbacks
 add compilation after the matcher fix; 98 originals/11 callbacks now have

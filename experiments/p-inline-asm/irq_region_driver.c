@@ -32,6 +32,15 @@ volatile unsigned long irq_region_word SEC(".bss.irq_word");
 #else
 #define IDLE() do { } while (0)
 #endif
+#ifdef IRQ_IO_DELAY_CONTROL
+#ifndef IRQ_NATIVE_HEADERS
+#error "I/O delay control requires the original Linux declarations"
+#endif
+#include <asm/io.h>
+#define IO_DELAY() native_io_delay()
+#else
+#define IO_DELAY() do { } while (0)
+#endif
 #ifdef IRQ_EXPORT_DRIVER
 #if defined(IRQ_EXPORT_MISSING_RESTORE) && defined(NATIVE_KERNEL_BUILTIN)
 #error "Missing-restore control is compile/load only; never execute it natively"
@@ -57,7 +66,7 @@ static __attribute__((__noinline__)) void restoreflags(unsigned long *flags)
 #endif
 #define REGION() do { \
  unsigned long saved; \
- READ_FLAGS(before);saveflags(&saved);IDLE();READ_FLAGS(during); \
+ READ_FLAGS(before);saveflags(&saved);IDLE();IO_DELAY();READ_FLAGS(during); \
  irq_region_word=irq_region_word^delta; \
  RESTORE_EXPORT(&saved); \
  READ_FLAGS(after); \
@@ -65,7 +74,7 @@ static __attribute__((__noinline__)) void restoreflags(unsigned long *flags)
 #else
 #define REGION() do { \
  unsigned long saved; \
- READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); IDLE(); READ_FLAGS(during); \
+ READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); IDLE(); IO_DELAY(); READ_FLAGS(during); \
  irq_region_word=irq_region_word^delta; \
  if(saved&512UL) ENABLE(); \
  READ_FLAGS(after); \
@@ -110,6 +119,9 @@ __setup("p_irq_region_native",enable_oracle);
 static int __init irq_region_oracle(void)
 {
  if(!enabled)return 0;
+#ifdef IRQ_IO_DELAY_CONTROL
+ pr_err("IO_DELAY_CONTEXT type=%d\n",io_delay_type);
+#endif
  for(unsigned function=0;function<2;++function)for(unsigned seed=0;seed<512;++seed) {
   struct request request={function,seed};write_closure_driver(&request);
   pr_err("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,

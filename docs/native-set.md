@@ -226,7 +226,7 @@ boundaries remain the candidates for registration; no new KOperation is added.
 | `filter_match_preds` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `folio_mark_dirty` | 13,198 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `kallsyms_lookup_names` | 13,198 compiled roots blocked: codegen: BPF stack limit exceeded | U |
-| `native_io_delay` | 13,198 compiled roots blocked: assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0 | V |
+| `native_io_delay` | 13,198 compiled roots blocked when added: OUT8ir / unbound incoming AL; original boot-selected void boundary registered; four-strategy differential passes; WK caller gains pending | V (P native boundary; SC prototype/dispatch) |
 | `__d_lookup_rcu_op_compare` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `__perf_event_stop` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `__rdgsbase_inactive` | 13,197 compiled roots blocked: assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS | P |

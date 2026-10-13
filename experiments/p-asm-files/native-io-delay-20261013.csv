@@ -1,0 +1,48 @@
+rule,function,verdict,value,detail
+guest,0x80-oracle,complete/reclaimed,8.568206,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+guest,0x80-candidate,complete/reclaimed,8.56743,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+family,0x80,match,4096,"1024 separate native cases; IF vector, guard and 64-bit data; port/bus effects and exact delay duration not observed"
+guest,0xed-oracle,complete/reclaimed,8.067412,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+guest,0xed-candidate,complete/reclaimed,8.067548,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+family,0xed,match,4096,"1024 separate native cases; IF vector, guard and 64-bit data; port/bus effects and exact delay duration not observed"
+guest,udelay-oracle,complete/reclaimed,8.067612,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+guest,udelay-candidate,complete/reclaimed,8.568084,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+family,udelay,match,4096,"1024 separate native cases; IF vector, guard and 64-bit data; port/bus effects and exact delay duration not observed"
+guest,none-oracle,complete/reclaimed,7.568183,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+guest,none-candidate,complete/reclaimed,8.067398,4 CPUs; 1024 MiB; independent 240-second timeout; power-off then owned cleanup
+family,none,match,4096,"1024 separate native cases; IF vector, guard and 64-bit data; port/bus effects and exact delay duration not observed"
+permission,authorized,accept,1,same native_io_delay-only object; component/CAP_SYS_BOOT restrictions unchanged
+permission,without_boot,reject,1,same native_io_delay-only object; component/CAP_SYS_BOOT restrictions unchanged
+permission,ordinary,reject,1,same native_io_delay-only object; component/CAP_SYS_BOOT restrictions unchanged
+original caller,vgacon_startup,compiled,8,
+original caller,vgacon_blank,compiled,58,
+original caller,vga_set_palette,compiled,5,
+original caller,vgacon_doresize,compiled,20,
+original caller,vgacon_do_font_op,compiled,6,
+original caller,vgacon_adjust_height,compiled,10,
+original caller,vgacon_set_cursor_size,compiled,8,
+original caller,acpi_idle_bm_check,compiled,2,
+original caller,serial8250_config_port,types,4,"_products"":0,""wide_shifts"":0} {""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":182,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":11,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":200,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+original caller,serial8250_do_startup,types,2,"_products"":0,""wide_shifts"":0} {""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":133,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":10,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":161,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+original caller,clockevent_i8253_disable,compiled,4,
+original caller,pit_set_oneshot,compiled,1,
+original caller,pit_next_event,compiled,2,
+original caller,pit_set_periodic,compiled,3,
+counts,registered imports,measured,31,WK full-wave gains pending
+counts,new native boundaries,measured,1,WK full-wave gains pending
+counts,typed call sites,measured,133,WK full-wave gains pending
+counts,direct original callers,measured,14,WK full-wave gains pending
+counts,compiled callers,measured,12,WK full-wave gains pending
+counts,original admissions claimed,measured,0,WK full-wave gains pending
+counts,formerly admitted selected originals,measured,0,WK full-wave gains pending
+counts,matches,measured,16384,WK full-wave gains pending
+counts,mismatches,measured,0,WK full-wave gains pending
+counts,native cases,measured,4096,WK full-wave gains pending
+counts,host setup failures,measured,1,WK full-wave gains pending
+identity,image,SHA256,46fbe6d334cda74b7f39f73cd6b87a6309d11dad43faaf529cc1874ee6eca340,/workspaces/repository/.build/p-native-io-delay-20261013/image/arch/x86/boot/bzImage
+identity,BTF/ELF,SHA256,b301e6196d3aac43e1d3189f44ff2657aa9a15406beec1eb6e066e0565439764,/workspaces/repository/.build/p-native-io-delay-20261013/image/vmlinux
+identity,native list,SHA256,c2fccde0de5e314491923f82792f5af659c4afa12d5eb2f4ba32971d45141430,/tmp/p-native-io-delay-20261013/native.def
+identity,native source,SHA256,7e4d5c414993d355026f516d6eda1382244a95d74ca38fdb071b7b7fa959958a,/workspaces/repository/kernel/arch/x86/kernel/io_delay.c
+identity,family source,SHA256,baaa9ab1944ebffd66dabcb206634819746f00ef116eccca17a1975042130c24,/workspaces/repository/experiments/p-inline-asm/irq_region_driver.c
+identity,native I/O original object,SHA256,36f993a91929643fee60489e9b25faf84e17a1b8aae41c7efe383e73715a3290,/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/io_delay.o
+identity,family object,SHA256,5d5f44f6042d0c7b83300176f454b240087edb733312277468deda7c3980a4cb,/tmp/p-native-io-delay-20261013/family.o
