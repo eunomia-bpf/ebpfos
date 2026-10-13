@@ -143,11 +143,11 @@ inline unsigned liftUserWindows(Function &function,const MachineFeatures *featur
   for (auto &region:regions) {
     auto *open=region.open;
     IRBuilder<> begin(open);begin.SetCurrentDebugLocation(open->getDebugLoc());
-    Value *word=koperation_data::emitKoperation(begin,openId,openId,{},64,true);
+    Value *word=koperation_data::emitSourceMemoryFreeKoperation(begin,openId,openId,{},64,true);
     Value *token=begin.CreateIntToPtr(word,begin.getPtrTy(),"user.window.owed");
     for (auto *close:region.closes) {
       IRBuilder<> end(close);end.SetCurrentDebugLocation(close->getDebugLoc());
-      koperation_data::emitKoperation(end,closeId,closeId,{token},64,true);
+      koperation_data::emitSourceMemoryFreeKoperation(end,closeId,closeId,{token},64,true);
       close->eraseFromParent();++pairs;
     }
     open->eraseFromParent();

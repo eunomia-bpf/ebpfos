@@ -94,6 +94,24 @@ inline llvm::Function *protectedCallTarget(llvm::CallBase &call) {
 inline void describeReadOnlyKoperation(llvm::CallInst &call) {
   call.setMetadata("ebpfos.koperation.readonly", llvm::MDNode::get(call.getContext(), {}));
 }
+// A decoded source instruction can change machine state without accessing
+// source storage, even when its proof consumes an opaque token. This changes
+// no call attributes and grants no token, pointer or memory authority.
+inline void describeSourceMemoryFreeKoperation(llvm::CallInst &call) {
+  call.setMetadata("ebpfos.koperation.source-memory-free", llvm::MDNode::get(call.getContext(), {}));
+  // SimplifyCFG can merge equal closes and discard unknown metadata. Keep
+  // the same effect fact on the call, without changing memory attributes.
+  call.addFnAttr(llvm::Attribute::get(call.getContext(),"ebpfos.koperation.source-memory-free","1"));
+}
+inline bool sourceMemoryFreeKoperation(llvm::CallBase &call) {
+  auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
+  if (!instruction || call.hasOperandBundles()) return false;
+  auto *source = existingKoperationMetadata(call, "ebpfos.koperation.source-memory-free");
+  auto durable = call.getFnAttr("ebpfos.koperation.source-memory-free");
+  if (source && source->getNumOperands()) return false;
+  if (durable.isValid() && (!durable.isStringAttribute() || durable.getValueAsString()!="1")) return false;
+  return (source || durable.isValid()) && koperationFunction(*instruction);
+}
 inline bool readOnlyKoperation(llvm::CallBase &call) {
   auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
   if (!instruction || !call.arg_empty() || call.hasOperandBundles() ||

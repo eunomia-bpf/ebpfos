@@ -73,6 +73,17 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
+// Used only after the source instruction's complete memory footprint is
+// known to be empty. The proof call and its memory clobber remain intact.
+inline Value *emitSourceMemoryFreeKoperation(IRBuilder<> &builder, unsigned btfId,
+    uint64_t payload, ArrayRef<Value *> arguments, unsigned bits,
+    bool preservesSourceDirection=false) {
+  Value *result=emitKoperation(builder,btfId,payload,arguments,bits,preservesSourceDirection);
+  auto *call=arguments.empty() ? cast<CallInst>(result) :
+      cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+  ebpfos::describeSourceMemoryFreeKoperation(*call);
+  return result;
+}
 
 // The registered atomic32/64 ABI uses (BTF ID << 8) | recipe. Recipe 3
 // is fetch-add: its native operation is LOCK XADD, returning the old word.

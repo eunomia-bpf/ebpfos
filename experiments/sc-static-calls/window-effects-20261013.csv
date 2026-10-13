@@ -1,0 +1,107 @@
+kind,function_or_control,before_unknown_writes,after_unknown_writes,removed,instructions_equal,pass
+actual body,copy_fpstate_to_sigframe,30,22,8,True,True
+actual body,fpu__restore_sig,29,25,4,True,True
+actual body,__x64_sys_wait4,4,2,2,True,True
+actual body,__x64_sys_rt_sigaction,5,3,2,True,True
+actual body,__x64_sys_newuname,10,6,4,True,True
+actual body,override_release,5,3,2,True,True
+actual body,__x64_sys_prlimit64,29,27,2,True,True
+actual body,__x64_sys_prctl,37,35,2,True,True
+actual body,cp_new_stat,3,1,2,True,True
+actual body,do_pipe2,11,9,2,True,True
+actual body,vfs_readlink,11,7,4,True,True
+actual body,__x64_sys_fcntl,51,47,4,True,True
+actual body,simple_read_from_buffer,4,2,2,True,True
+actual body,elf_load,11,9,2,True,True
+actual body,create_elf_tables,30,24,6,True,True
+actual body,proc_pid_readlink,8,6,2,True,True
+actual body,copy_from_user_nmi,7,5,2,True,True
+lowered_memory_control,data-write,,False,,,True
+lowered_memory_control,data-read,,False,,,True
+lowered_memory_control,callback-write,,False,,,True
+lowered_memory_control,callback-read,,False,,,True
+lowered_memory_control,partial,,False,,,True
+lowered_memory_control,overrun,,True,,,True
+lowered_memory_control,unknown,,True,,,True
+lowered_memory_control,missing,,True,,,True
+lowered_memory_control,malformed,,True,,,True
+lowered_memory_control,extra-pointer,,True,,,True
+lowered_memory_control,erased-data,,True,,,True
+lowered_memory_control,bundle,,True,,,True
+lowered_memory_control,unknown-index,,True,,,True
+immutable_load_control,direct,,,,,True
+immutable_load_control,getter-context,,,,,True
+immutable_load_control,mutable,,,,,True
+immutable_load_control,external-init,,,,,True
+immutable_load_control,volatile,,,,,True
+immutable_load_control,atomic,,,,,True
+immutable_load_control,offset,,,,,True
+immutable_load_control,partial,,,,,True
+immutable_load_control,partition,,,,,True
+immutable_load_control,partition-parent,,,,,True
+immutable_load_control,wrong-target,,,,,True
+readonly_koperation_control,return,,False,0,,True
+readonly_koperation_control,frame,,False,0,,True
+readonly_koperation_control,missing,,True,0,,True
+readonly_koperation_control,malformed,,True,0,,True
+readonly_koperation_control,extra-pointer,,True,0,,True
+readonly_koperation_control,bundle,,True,0,,True
+readonly_koperation_control,ordinary,,True,0,,True
+readonly_koperation_control,invalid-id,,True,0,,True
+readonly_koperation_control,source-token,,False,0,,True
+readonly_koperation_control,source-missing,,True,0,,True
+readonly_koperation_control,source-malformed,,True,0,,True
+readonly_koperation_control,source-neighbor,,True,0,,True
+readonly_koperation_control,source-durable,,False,0,,True
+readonly_koperation_control,source-bad-attribute,,True,0,,True
+koperation_lookup_control,none,,,,,True
+koperation_lookup_control,unrelated,,,,,True
+koperation_lookup_control,missing-memory,,,,,True
+koperation_lookup_control,malformed-function,,,,,True
+koperation_lookup_control,memory-read,,,,,True
+koperation_lookup_control,memory-write,,,,,True
+koperation_lookup_control,readonly,,,,,True
+koperation_lookup_control,extract,,,,,True
+cpu_source_lifetime_control,,,,,,True
+cpu_selection_control,record,,,,,True
+cpu_selection_control,scalar,,,,,True
+cpu_selection_control,data-store,,,,,True
+cpu_selection_control,callback-store,,,,,True
+cpu_selection_control,callback-load,,,,,True
+cpu_selection_control,wrong-layout,,,,,True
+cpu_selection_control,missing-tag,,,,,True
+cpu_selection_control,malformed-tag,,,,,True
+cpu_selection_control,wrong-helper,,,,,True
+cpu_selection_control,bundle,,,,,True
+cpu_selection_control,argument,,,,,True
+cpu_selection_control,wrong-section,,,,,True
+cpu_selection_control,extra-input,,,,,True
+cpu_initializer_control,retained,,,,,True
+cpu_initializer_control,stored,,,,,True
+cpu_initializer_control,mixed,,,,,True
+cpu_initializer_control,erased,,,,,True
+cpu_initializer_control,missing,,,,,True
+cpu_initializer_control,wrong-type,,,,,True
+cpu_initializer_control,extra-operand,,,,,True
+cpu_initializer_control,external,,,,,True
+cpu_initializer_control,metadata-only,,,,,True
+cpu_initializer_control,liveness,,,,,True
+cpu_assembly_domain_control,original,,,,,True
+cpu_assembly_domain_control,data,,,,,True
+cpu_assembly_domain_control,scalar,,,,,True
+cpu_assembly_domain_control,callback,,,,,True
+cpu_assembly_domain_control,overlap,,,,,True
+cpu_assembly_domain_control,overrun,,,,,True
+cpu_assembly_domain_control,load,,,,,True
+cpu_assembly_domain_control,scalar-load,,,,,True
+cpu_assembly_domain_control,narrow-load,,,,,True
+cpu_assembly_domain_control,no-source-init,,,,,True
+cpu_assembly_domain_control,erased,,,,,True
+cpu_assembly_domain_control,wrong-layout,,,,,True
+cpu_assembly_domain_control,missing-tag,,,,,True
+cpu_assembly_domain_control,not-percpu,,,,,True
+cpu_assembly_domain_control,metadata-only,,,,,True
+cpu_assembly_domain_control,unknown-address,,,,,True
+cpu_assembly_domain_control,mixed-domain,,,,,True
+cpu_assembly_domain_control,wrong-segment,,,,,True
+callback summary,,,,,,True

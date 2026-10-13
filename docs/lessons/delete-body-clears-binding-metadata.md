@@ -104,3 +104,16 @@ failure and corrected test remain in `results/sc-literal-selectors-20261013/`;
 the product identity/consistency checks are unchanged. Its first frozen test
 build also omits `kernel/tools/lib` and fails on `bpf/btf.h`; restoring the
 actual include layout repairs that host setup, without touching canonical inputs.
+
+## Optimizer metadata loss, 2026-10-13
+
+The [user-access effect check/CSV](../../experiments/sc-static-calls/WINDOW-EFFECTS-20261013.md)
+finds LLVM 18 SimplifyCFG merging equal closes and dropping their unknown
+instruction metadata. The same source effect is now a call-site string
+attribute, retained by that merge without changing memory attributes or
+instructions. Fourteen callback-effect boundaries include missing/malformed
+facts and neighboring real stores; seventeen actual bodies remove 52 false
+writes with equal LLVM instructions. An expired ValueAsMetadata operand is
+NULL after its source global is erased; dyn_cast_or_null preserves the actual
+footprint instead of crashing. Failed and repaired controls remain compressed
+in `results/sc-window-effects-20261013/`. No new operation or admission credit.

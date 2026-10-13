@@ -468,7 +468,8 @@ static void checkLoweredMemoryControls(const char *path,const char *btf) {
 }
 static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
   for(StringRef mode:{"return","frame","missing","malformed","extra-pointer",
-      "bundle","ordinary","invalid-id"}) {
+      "bundle","ordinary","invalid-id","source-token","source-missing",
+      "source-malformed","source-neighbor","source-durable","source-bad-attribute"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *control=Function::Create(FunctionType::get(Type::getVoidTy(context),false),
       GlobalValue::ExternalLinkage,"snapshot_control",*module);
@@ -487,11 +488,23 @@ static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
         if(ebpfos::koperationFunction(*candidate))call=candidate;
     } else {
       SmallVector<Value *,1> arguments;
-      if(mode=="extra-pointer")arguments.push_back(module->getNamedGlobal("mutable_operations"));
+      if(mode=="extra-pointer" || mode.starts_with("source-"))
+        arguments.push_back(module->getNamedGlobal("mutable_operations"));
       auto *value=koperation_data::emitKoperation(builder,mode=="invalid-id" ? 0 : 1234,0,arguments,64);
       call=arguments.empty() ? cast<CallInst>(value) :
         cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand());
-      ebpfos::describeReadOnlyKoperation(*call);
+      if(mode.starts_with("source-"))ebpfos::describeSourceMemoryFreeKoperation(*call);
+      else ebpfos::describeReadOnlyKoperation(*call);
+      if(mode=="source-missing" || mode=="source-durable") {
+        call->setMetadata("ebpfos.koperation.source-memory-free",nullptr);
+        if(mode=="source-missing")call->removeFnAttr("ebpfos.koperation.source-memory-free");
+      }
+      if(mode=="source-bad-attribute")call->addFnAttr(
+        Attribute::get(context,"ebpfos.koperation.source-memory-free","2"));
+      if(mode=="source-malformed")call->setMetadata("ebpfos.koperation.source-memory-free",
+        MDNode::get(context,ConstantAsMetadata::get(builder.getInt32(0))));
+      if(mode=="source-neighbor")builder.CreateStore(module->getFunction("target_add"),
+        ConstantExpr::getIntToPtr(builder.getInt64(4096),builder.getPtrTy()));
       if(mode=="missing")call->setMetadata("ebpfos.koperation.readonly",nullptr);
       if(mode=="malformed")call->setMetadata("ebpfos.koperation.readonly",
         MDNode::get(context,ConstantAsMetadata::get(builder.getInt32(0))));
@@ -509,20 +522,40 @@ static void checkReadOnlyKoperationControls(const char *path,const char *btf) {
       builder.CreateRetVoid();
     }
     assert(call && !verifyModule(*module,&errs()));
+    bool memoryFree=mode=="source-token" || mode=="source-neighbor" || mode=="source-durable";
     bool readonly=mode=="return" || mode=="frame";
+    assert(ebpfos::sourceMemoryFreeKoperation(*call)==memoryFree);
     assert(ebpfos::readOnlyKoperation(*call)==readonly);
     auto attributes=call->getAttributes();auto memory=call->getMemoryEffects();auto *instruction=call->getCalledOperand();
     Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
     bool ownUnknown=false;
     for(auto &row:effects.unattributedWrites)if(auto *object=row.getAsObject())
       ownUnknown |= object->getString("function")=="snapshot_control";
-    assert(ownUnknown==!readonly);
+    assert(ownUnknown==((!readonly && !memoryFree) || mode=="source-neighbor"));
+    if(memoryFree)assert(!effects.callEffects(call).reads && !effects.callEffects(call).writes);
+    unsigned newlyClosed=0;
+    if(mode=="source-token") {
+      auto *fact=call->getMetadata("ebpfos.koperation.source-memory-free");
+      call->setMetadata("ebpfos.koperation.source-memory-free",nullptr);
+      call->removeFnAttr("ebpfos.koperation.source-memory-free");
+      Analysis baseline(*module,btf,false);IndirectAnalysis prior(baseline);prior.discover();
+      bool priorOwn=false;
+      for(auto &row:prior.unattributedWrites)if(auto *object=row.getAsObject())
+        priorOwn |= object->getString("function")=="snapshot_control";
+      assert(priorOwn);
+      for(auto &[field,row]:effects.fields)if(row.unknown.empty() && !row.targets.empty()) {
+        assert(prior.fields.at(field).unknown.count("unattributed_memory_writes"));
+        ++newlyClosed;
+      }
+      call->setMetadata("ebpfos.koperation.source-memory-free",fact);
+      call->addFnAttr(Attribute::get(context,"ebpfos.koperation.source-memory-free","1"));
+    }
     if(readonly)assert(effects.callEffects(call).reads && !effects.callEffects(call).writes);
     assert(call->getAttributes()==attributes && call->getMemoryEffects()==memory &&
       call->getCalledOperand()==instruction && call->mayReadFromMemory() && call->mayWriteToMemory());
     assert(!verifyModule(*module,&errs()));
     outs()<<json::Value(json::Object{{"kind","readonly_koperation_control"},{"mode",mode},
-      {"unknown_writes",ownUnknown},{"pass",true}})<<'\n';
+      {"unknown_writes",ownUnknown},{"newly_closed_fields",newlyClosed},{"pass",true}})<<'\n';
   }
 }
 static void checkKoperationLookupControls() {
@@ -573,6 +606,29 @@ static void checkKoperationLookupControls() {
   }
 }
 static void checkCpuSelectionControls(const char *path,const char *btf) {
+  {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);IRBuilder<> builder(context);
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"expired_cpu_source_control",*module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",owner));
+    auto *destination=module->getNamedGlobal("mutable_operations");assert(destination);
+    auto *value=koperation_data::emitKoperation(builder,1234,0,{destination},64);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand());
+    auto *source=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::PrivateLinkage,
+      builder.getInt64(0),"expired_cpu_source");
+    call->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
+      ValueAsMetadata::get(source),ConstantAsMetadata::get(builder.getInt64(0))}));
+    builder.CreateRetVoid();source->eraseFromParent();
+    assert(!call->getMetadata("ebpfos.koperation.percpu-source")->getOperand(0));
+    Analysis analysis(*module,btf,false);IndirectAnalysis effects(analysis,&analysis.btf);
+    ebpfos::PerCpuStoreFootprint span{destination,nullptr,8,{}};
+    effects.recoverCpuSource(*call,span);
+    assert(span.first==destination && !span.second && span.bytes==8 && !span.address);
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","cpu_source_lifetime_control"},
+      {"expired",true},{"actual_footprint_retained",true},{"pass",true}})<<'\n';
+  }
   for(StringRef mode:{"record","scalar","data-store","callback-store","callback-load","wrong-layout",
       "missing-tag","malformed-tag","wrong-helper","bundle","argument","wrong-section","extra-input"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
@@ -936,6 +992,6 @@ int main(int argc,char **argv) {
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
     {"local_record_controls",10},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8},
-    {"lowered_memory_controls",13},{"readonly_koperation_controls",8},{"koperation_lookup_controls",8}})<<'\n';
+    {"lowered_memory_controls",13},{"readonly_koperation_controls",14},{"koperation_lookup_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

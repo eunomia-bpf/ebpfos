@@ -771,7 +771,7 @@ struct IndirectAnalysis {
   void recoverCpuSource(CallInst &call,ebpfos::PerCpuStoreFootprint &memory) {
     auto *node=ebpfos::existingKoperationMetadata(call,"ebpfos.koperation.percpu-source");
     if(!node || node->getNumOperands()!=2)return;
-    auto *value=dyn_cast<ValueAsMetadata>(node->getOperand(0));
+    auto *value=dyn_cast_or_null<ValueAsMetadata>(node->getOperand(0));
     auto *source=value ? dyn_cast<GlobalVariable>(value->getValue()):nullptr;
     auto *local=mdconst::dyn_extract<ConstantInt>(node->getOperand(1));
     auto view=ebpfos::cpuAreaView(*operationImage);
@@ -819,6 +819,9 @@ struct IndirectAnalysis {
     // relative to other state changes. Retain those attributes and the call;
     // this effect summary grants no register/stack/continuation authority.
     if(registerEffect(call)>=0)return {false,false,{}};
+    // The decoded source register operation has no addressable footprint.
+    // Its opaque proof token and LLVM ordering clobber stay unchanged.
+    if(ebpfos::sourceMemoryFreeKoperation(*call))return {false,false,{}};
     // Source read-only snapshots retain opaque reads and their ordering
     // clobber, but cannot introduce a callback value. Their proof bytes do
     // not encode an x86 memory-effect summary.

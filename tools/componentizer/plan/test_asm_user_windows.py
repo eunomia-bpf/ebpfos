@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -55,12 +56,25 @@ for name,(body,pairs) in cases.items():
     text=result.read_text()
     found=text.count('!ebpfos.koperation.func')
     assert found==(sum(pairs) if isinstance(pairs,tuple) else 2*pairs),(name,found,pairs)
+    assert text.count('!ebpfos.koperation.source-memory-free')==found,(name,text)
+    optimized=args.out/(name+'.optimized.ll')
+    cleanup=subprocess.run(['opt-18','-passes=default<O2>,verify','-S',str(result),'-o',str(optimized)],
+                           stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    with gzip.open(args.out/(name+'.optimized.log.gz'),'wb') as f:f.write(cleanup.stdout)
+    assert cleanup.returncode==0,(name,cleanup.stdout.decode())
+    optimized_text=optimized.read_text()
+    attributes={number:body for number,body in re.findall(r'^attributes #(\d+) = \{(.*)\}$',optimized_text,re.M)}
+    optimized_calls=[line for line in optimized_text.splitlines() if 'call ' in line and '.byte 0x85,0x40' in line]
+    for line in optimized_calls:
+        group=re.search(r' #(\d+)',line)
+        assert group and '"ebpfos.koperation.source-memory-free"="1"' in attributes[group[1]],(name,line)
     check=['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
            '-passes=p-x86-require-lowered,verify',str(result),'-disable-output']
     refusal=subprocess.run(check,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     with gzip.open(args.out/(name+'.requirements.log.gz'),'wb') as f:f.write(refusal.stdout)
     assert (refusal.returncode==0)==bool(pairs),(name,refusal.stdout.decode())
     rows.append(dict(control=name,pairs=pairs,proof_calls=found,
+                     optimized_proof_calls=len(optimized_calls),optimized_facts_retained=True,
                      lower_rc=r.returncode,requirements_rc=refusal.returncode,
                      argv=cmd,requirements_argv=check))
 with gzip.open(args.out/'controls.json.gz','wt') as f:json.dump(rows,f,indent=2)

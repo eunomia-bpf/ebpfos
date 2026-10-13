@@ -155,6 +155,8 @@ def main():
     report = json.loads((out / "report.json").read_text())
     rows = {row["function"]: row for row in report["functions"]}
     output = (out / "output.ll").read_text()
+    attributes = {number: body for number, body in re.findall(
+        r'^attributes #(\d+) = \{(.*)\}$', output, re.M)}
     metadata = {int(number): int(value) for number, value in re.findall(
         r"^!(\d+) = !\{i32 (\d+)\}$", output, re.M)}
     controls = []
@@ -178,6 +180,9 @@ def main():
             else:
                 assert opens and closes, (name, body)
             assert all("!ebpfos.asm.preserves-df !" in line for line in opens + closes), name
+            for line in opens + closes:
+                group = re.search(r" #(\d+)", line)
+                assert group and '"ebpfos.koperation.source-memory-free"="1"' in attributes[group[1]], (name, line)
             assert all(re.search(r"\(ptr %[-\w.]+\)", line) for line in closes), (name, closes)
             if name.startswith("fault_"):
                 assert any(identifier == 103 for _, identifier in calls), (name, calls)

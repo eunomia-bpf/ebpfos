@@ -1058,13 +1058,13 @@ public:
           continue;
         }
         if (opcode=="STAC") {
-          Value *word=koperation_data::emitKoperation(builder,userOpenId,userOpenId,{},64,true);
+          Value *word=koperation_data::emitSourceMemoryFreeKoperation(builder,userOpenId,userOpenId,{},64,true);
           builder.CreateStore(builder.CreateIntToPtr(word,builder.getPtrTy()),userWindow);
           continue;
         }
         if (opcode=="CLAC") {
           Value *token=builder.CreateLoad(builder.getPtrTy(),userWindow);
-          koperation_data::emitKoperation(builder,userCloseId,userCloseId,{token},64,true);
+          koperation_data::emitSourceMemoryFreeKoperation(builder,userCloseId,userCloseId,{token},64,true);
           builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),userWindow);
           continue;
         }
