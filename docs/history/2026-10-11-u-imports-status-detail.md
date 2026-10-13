@@ -365,3 +365,47 @@ real primitives and sixteen-call groups load with unchanged limits: bitmap
 1200 host controls pass; source entries never execute. Original/BusyBox gains0:
 compiled caller continuation and context-preserving completion remain open.
 Annotations+0/total1, new KOperations0; next WK acceptance pending.
+
+## Archived narrative (before the 2026-10-13 ninth condense)
+
+Previous scoped step: [source stack objects/CSV](prefix-locals-20261013.md).
+The cut preserves fixed original objects whose address effects end before all
+resumptions; ACPI's diagnostic step/group each match 7,960 separate-native KVM
+results. All six priority implementations retain named admission; bitmap caller
+state shrinks 8 bytes, allocator child 8/caller 24. Three host object variants
+complete 3,600 cases and six refusals pass. Annotations+0/total1, new contracts,
+KOperations and kernel changes0; original/BusyBox gains0. Original-entry
+completion, typed records and next WK acceptance remain open.
+
+[Relative cursors/CSV](relative-cursors-20261013.md) retain the prior 4,096
+before/after string comparisons and their measured record/work trade-off.
+
+[Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
+initial/backedge word/index pair and exposes32/64 finite visits. Original
+hrtimer_bases_first admits on the same scoped L1 image: before rejects at186,
+after named body and real read helpers pass at81269 processed. Completed
+WK212637 now admits and closes it, with changed compiler/image context;
+no isolated full-run attribution.22 word controls,21 cursor controls
+and2048 separate-native ordered results/five packet guards pass. Source
+arithmetic and authority stay unchanged; no pointer, array or phase permission
+follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
+
+[Selected source pointers/CSV](selected-pointer-20261012.md) uses the source
+selector's NULL implication for its exact value arm; every alternative still
+needs proof. Caller candidates1206 to1213, no losses; one additional store
+address candidate, all1643 fields remain nullable and zone/ring facts unchanged.
+110 argument/51 field controls and compatibility checks pass;33 actual KVM
+contracts pass and2048 stored results match separate native Linux. Primitive
+fixture before/after both admit at94 processed; no original admission gain or
+new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
+pending, real callees and publication/lifetime remain open.
+
+The latest completed [WK212637 readback/CSV](wk-212637-readback-20261013.md)
+has197 loop bounds and184 jump-limit failures; BusyBox closure55/1,012.
+hrtimer_bases_first now admits and closes in changed compiler/image context.
+The two priority roots each block848 overlapping paths. Compact saved flags
+omit loss causes, so the28 admission losses have no new lane attribution here. Original-source producers,
+field construction/publication and the priority zone/ring states remain open.
+Historical `235356Z` and earlier results retain their original contexts in
+their linked reports; the scoped CPU-mask pair remains a separate same-image
+comparison, not isolated attribution for this full run.
