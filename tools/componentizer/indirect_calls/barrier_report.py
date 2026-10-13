@@ -36,6 +36,15 @@ def rank(run, core, trace, output):
     candidates = {row['callee']: row for row in summary['blocking_callees']
                   if row['owner'] == 'SC'}
     bindings = read_json(run / 'field-bindings.json.gz')
+    static = read_json(run / 'static-bindings.json.gz')
+    static_names = {}
+    for binding in static['bindings']:
+        static_names[binding['entry']] = binding
+        # Linux's declared static-call symbol family, as emitted by its
+        # headers. This joins reports; it neither decodes nor lowers code.
+        key = binding['key']
+        if key.startswith('__SCK__'):
+            static_names['__SCT__' + key[len('__SCK__'):]] = binding
     fields, reasons, targets = defaultdict(set), defaultdict(set), defaultdict(set)
     for row in bindings['unresolved_calls']:
         name = row['function']
@@ -55,12 +64,20 @@ def rank(run, core, trace, output):
                 counts[group].update(blocked)
     ranked = []
     for name, row in candidates.items():
+        binding = static_names.get(name)
+        source_targets = set(targets[name])
+        source_unknown = set(reasons[name])
+        if binding:
+            source_targets.update(binding['targets'])
+            source_unknown.update(binding['unknown'])
         ranked.append(dict(function=name,
+            kind='static' if binding else 'indirect' if name in reasons else 'other SC dependency',
+            binding_key=binding['key'] if binding else '',
             busybox=counts['busybox'][name], core=counts['core'][name],
             image=counts['image'][name], compiled_original=counts['compiled_original'][name],
             wk_compiled_blockers=row['functions'], state=row['state'],
-            fields=';'.join(sorted(fields[name])), known_targets=len(targets[name]),
-            unknown=';'.join(sorted(reasons[name])), cause=row.get('compiler_cause') or row['state']))
+            fields=';'.join(sorted(fields[name])), known_targets=len(source_targets),
+            unknown=';'.join(sorted(source_unknown)), cause=row.get('compiler_cause') or row['state']))
     ranked.sort(key=lambda row: (-row['busybox'], -row['core'], -row['image'], row['function']))
     # An independent reverse traversal checks the leading source counts.
     reverse = defaultdict(set)
@@ -85,6 +102,7 @@ def rank(run, core, trace, output):
     audit = dict(run=str(run), headline={key: summary[key] for key in
         ('denominator', 'compiled', 'own_body_admitted', 'closure_complete')},
         candidates=len(ranked), core_members=len(core_names), busybox_roots=len(busybox),
+        kinds=dict(Counter(row['kind'] for row in ranked)),
         reverse_checks=min(10, len(ranked)), csv_bytes=output.stat().st_size,
         scope='saved WK records; overlapping reach counts; no compiler or KVM invocation',
         top=ranked[:10])
