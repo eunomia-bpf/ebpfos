@@ -399,6 +399,18 @@ struct IndirectAnalysis {
     if(unsigned type=wrappedRecordType(address)) {erasedCodeRecords.insert(type);return;}
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(auto *indexed=dyn_cast<GEPOperator>(base);indexed &&
+       isa<StructType>(indexed->getSourceElementType()) &&
+       !isa<ConstantInt>(indexed->idx_begin()->get())) {
+      // A source declaration can prove data effects without choosing a
+      // nominal type. Code transport through that same indexed seed must
+      // protect every retained record/container, including other members.
+      for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+        auto found=views->find(indexed->getPointerOperand());if(found==views->end())continue;
+        for(auto &view:found->second)if(spanViewApplies(view,use))
+          erasedCodeRecords.insert(a.btf.strip(view.record));
+      }
+    }
     if(use) {
       Type *value=nullptr;
       if(auto *load=dyn_cast<LoadInst>(use))value=load->getType();
@@ -1841,10 +1853,31 @@ struct IndirectAnalysis {
     auto residue=(constant+APInt(64,offset)+APInt(64,displacement)).getZExtValue() & (cell-1);
     if(!bytes || bytes>cell-residue)return false;
     auto *seed=gep->getPointerOperand();unsigned type=a.objectType(seed);
+    if(!type) {
+      // Coincident source declarations can describe both a record and its
+      // container without selecting a nominal pointer type. A dominating
+      // record declaration can still establish the actual indexing stride.
+      // This is an effect query only: retain every containing domain below.
+      if(!a.sourceTypes)a.sourceTypes=std::make_unique<ImageTypes>(a.btfPath.c_str(),layout);
+      for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+        auto found=views->find(seed);if(found==views->end())continue;
+        for(auto &view:found->second)if(!view.offset && spanViewApplies(view,use)) {
+          auto *record=a.btf.type(view.record);
+          if(!record || !btf_is_struct(record) || record->size!=extent.getFixedValue() ||
+             !matchesStorage(*a.sourceTypes,gep->getSourceElementType(),view.record))continue;
+          if(type && type!=view.record) {
+            std::set<std::pair<unsigned,unsigned>> checked;
+            if(!a.sourceTypes->sameStorage(type,view.record,checked))return false;
+          }
+          type=view.record;
+        }
+      }
+    }
     auto *native=a.btf.type(type);
     if(!native || !btf_is_struct(native) || native->size!=extent.getFixedValue() ||
        !dataSpan(type,0,extent.getFixedValue()))return false;
-    if(wrappedRecordType(address)!=type)return false;
+    if(!a.sourceTypes)a.sourceTypes=std::make_unique<ImageTypes>(a.btfPath.c_str(),layout);
+    if(!matchesStorage(*a.sourceTypes,gep->getSourceElementType(),type))return false;
     // A cast/parent view on the derived pointer cannot select a different
     // domain. The complete seed span below retains all enclosing overlays,
     // source input alternatives and actual erased-code storage marks.
@@ -2087,7 +2120,11 @@ struct IndirectAnalysis {
     if(effectView)return *effectView;
     if(auto instance=recordInstanceSpan(base,bytes,offset,use ? use : dyn_cast<Instruction>(address),
         [&](unsigned type,int64_t at,uint64_t width){return at>=0 && dataSpan(type,at,width);}))return *instance;
-    return boundedDataSpan(address,bytes,displacement,use);
+    // A no-wrap index can also lack a nominal record identity because its
+    // seed retains coincident native views. Keep the same complete-domain
+    // proof used for modular indices; a failed explicit view never gets here.
+    return boundedDataSpan(address,bytes,displacement,use) ||
+      wrappedRecordDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);

@@ -42,6 +42,20 @@ assembly displacements and actual function values. No address, instruction,
 allocation bound or generated pointer permission changes. Scoped discovery
 counts are compiler diagnostics; closed bindings and WK admission stay pending.
 
+The [October 13 record-view continuation/CSV](../../experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md)
+finds coincident record/container declarations on the indexed writer's seed.
+The pointer remains nominally unresolved, but all complete source domains are
+data. Using those domains for the existing stride proof, including non-wrapping
+indices, gains 288 data-write classifications across three selected bodies.
+All 718 stores retain instructions and type identities; callback parents,
+overlays, erased code, late declarations and crossing spans still refuse.
+The old compiler fails the new control. This is partial source-effect evidence;
+whole-image sets, admission and execution await WK.
+The precision-only candidate also fails an indexed function-address-store
+control: the old erasure path requires the very nominal type that is missing.
+Retaining every record/container from the indexed seed repairs that omission;
+both bounded and modular accesses then refuse data classification.
+
 ## Notice it early
 
 Test a padded or mixed record with a non-power-of-two stride, then choose a large non-inbounds index that wraps to a different valid field. Compare byte addresses and loaded values through updates. A dimension-by-dimension range check misses the counterexample retained in `dbee6e03`.

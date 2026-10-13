@@ -122,6 +122,18 @@ storage when its source object carries an unmapped code address. Such writes
 retain an unresolved effect; neither a data span nor a complete callback-field
 domain is inferred from the derived pointer's native type.
 
+Coincident source declarations may describe both a record and its containing
+object without selecting a nominal pointer type. For indexed data effects,
+a dominating record declaration can establish the physical stride only when
+its complete native layout matches. Every retained containing domain must be
+entirely data, and the full access must fit a gcd(stride, 2^64) alignment cell.
+The same proof applies to non-wrapping indices lacking nominal identity.
+An explicit view refusal, callback anywhere in a parent, erased code value or
+unavailable input remains a refusal. This selects no field, callee, allocation
+bound or generated pointer permission.
+Code transport through such an indexed seed protects every retained source
+record/container, including when the seed's nominal type is unresolved.
+
 Projecting a write onto a native array member requires source facts placing
 every variable subscript within that member, after GEP's signed extension to
 the pointer index width. An `inbounds` GEP bounds the allocated object, not

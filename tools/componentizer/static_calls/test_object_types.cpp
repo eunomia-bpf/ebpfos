@@ -3088,6 +3088,61 @@ int main(int argc,char **argv) {
     errs()<<"wrapped index discarded a callback outside its initial child span\n";return 1;
   }
   recovered.sourceViews[dataStrideObject].pop_back();
+  // Coincident source record/container declarations constrain effects even
+  // when they cannot choose one nominal type for the address.
+  auto *viewedSource=Function::Create(FunctionType::get(add->getType(),false),
+    GlobalValue::ExternalLinkage,"viewed_record_source",module.get());
+  auto *viewedSeed=instanceBuilder.CreateCall(viewedSource);
+  auto *viewedStride=instanceBuilder.CreateGEP(dataStrideLayout,viewedSeed,
+    {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *viewedBounded=instanceBuilder.CreateGEP(dataStrideLayout,viewedSeed,
+    {instanceBuilder.CreateAnd(identityFunction->getArg(3),builder.getInt64(3)),builder.getInt32(0)});
+  auto *viewedWrong=instanceBuilder.CreateGEP(StructType::get(builder.getInt64Ty(),builder.getInt64Ty()),
+    viewedSeed,{identityFunction->getArg(3),builder.getInt32(0)});
+  auto &viewedViews=recovered.effectSourceViews[viewedSeed];
+  viewedViews={{viewedSeed,0,unsigned(dataStride),{viewedSeed}},
+               {viewedSeed,0,unsigned(dataStrideParent),{viewedSeed}}};
+  if(recovered.objectType(viewedSeed) || recovered.objectType(viewedStride) ||
+     !identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite) ||
+     !identityEffects.nonCodeSpan(viewedBounded,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(viewedStride,9,0,identityWrite) ||
+     identityEffects.nonCodeSpan(viewedWrong,8,0,identityWrite) ||
+     recovered.addressField(viewedStride,0,identityWrite).first) {
+    errs()<<"complete coincident record views lost data effects or invented field identity\n";return 1;
+  }
+  viewedViews[1].record=dataStrideCodeParent;
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(viewedBounded,8,0,identityWrite))return 1;
+  viewedViews[1].record=dataStrideOverlay;
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  viewedViews.pop_back();
+  viewedViews[0].offset=1;
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  viewedViews[0].offset=0;viewedViews[0].definitions={identityWrite};
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  viewedViews[0].definitions={viewedSeed};
+  identityEffects.erasedCodeObjects.insert(viewedSeed);
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  identityEffects.erasedCodeObjects.erase(viewedSeed);
+  recovered.sourceViews[viewedStride]={{viewedStride,0,unsigned(dataStrideCodeParent),{cast<Instruction>(viewedStride)}}};
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  recovered.sourceViews.erase(viewedStride);viewedViews.clear();
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite))return 1;
+  viewedViews={{viewedSeed,0,unsigned(dataStride),{viewedSeed}},
+               {viewedSeed,0,unsigned(dataStrideParent),{viewedSeed}}};
+  auto *viewedCodeStore=instanceBuilder.CreateStore(module->getFunction("target_add"),viewedBounded);
+  if(!identityEffects.sourceCodeValue(viewedCodeStore->getValueOperand()))return 1;
+  identityEffects.markErasedCode(viewedBounded,viewedCodeStore);
+  if(identityEffects.nonCodeSpan(viewedStride,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(viewedBounded,8,0,identityWrite) ||
+     !identityEffects.erasedCodeRecords.count(dataStride) ||
+     !identityEffects.erasedCodeRecords.count(dataStrideParent)) {
+    errs()<<"indexed code transport lost coincident native domains\n";return 1;
+  }
+  identityEffects.erasedCodeRecords.erase(dataStride);
+  identityEffects.erasedCodeRecords.erase(dataStrideParent);viewedViews.clear();
+  viewedCodeStore->eraseFromParent();
+  outs()<<"Coincident record/container views prove only complete data effects; callback parents, overlays, changed strides, offsets, widths, late declarations and erased storage refuse without pointer/field identity: pass\n";
   identityEffects.erasedCodeObjects.insert(dataStrideObject);
   if(identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite))return 1;
   identityEffects.erasedCodeObjects.erase(dataStrideObject);

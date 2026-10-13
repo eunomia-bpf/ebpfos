@@ -1,0 +1,11 @@
+check,function,sites,data_before,data_after,unresolved_before,unresolved_after,ir_identical,scope
+source_store_effects,adjust_scalar_min_max_vals,255,14,250,241,5,True,partial available source bodies; native identities unchanged
+source_store_effects,adjust_reg_min_max_vals,35,22,29,13,6,True,partial available source bodies; native identities unchanged
+source_store_effects,do_check,428,252,297,173,128,True,partial available source bodies; native identities unchanged
+source_store_effects,total,718,288,576,427,139,True,288 data classifications gained; three scoped writes remain
+saved_writer_priority,bpf_reg_state,460,,,,,,largest typed unresolved store domain in saved WK 140427 census
+positive_control,before_compiler,1,refused,accepted,,,,new native-view control fails prior header
+code_transport_control,precision_only_candidate,1,data,refused,,,,candidate without erasure repair fails
+admission,original_functions,0,unmeasured,unmeasured,,,,WK acceptance pending
+execution,KVM,0,0,0,,,,no guest or full image run
+generic_controls,object_type_control_groups,83,,,,,,83 object-type pass groups; complete indirect suite passes; indexed function store refuses data
