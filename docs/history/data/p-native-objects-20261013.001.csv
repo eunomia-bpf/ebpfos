@@ -1,0 +1,562 @@
+member,line_in_preview,record,key,value
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection.length,9
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[0],/tmp/p-native-objects-20261013/register-declared
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[1],/workspaces/repository/docs/native-set.md
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[2],/workspaces/repository/kernel/include/linux/ebpfos_native_set.def
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[3],/workspaces/repository/tools/componentizer/native_set/inline_body_capture.c
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[4],/workspaces/repository/.build/p-native-user-copy-20261013/image/vmlinux
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[5],/workspaces/repository/.build/p-native-user-copy-20261013/image/vmlinux
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[6],/tmp/p-native-bulk-20261013/inline.o
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[7],/tmp/p-native-objects-20261013/native.def
+p-native-objects-20261013/prepare-commands.json.gz,0,json,selection[8],/tmp/p-native-source-prototypes-20261013/capture.o
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build.length,20
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[0],clang++-18
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[1],/workspaces/repository/tools/componentizer/native_set/register_declared.cpp
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[2],-o
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[3],/tmp/p-native-objects-20261013/register-declared
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[4],-I/usr/lib/llvm-18/include
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[5],-std=c++17
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[6],-fno-exceptions
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[7],-funwind-tables
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[8],-D_GNU_SOURCE
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[9],-D__STDC_CONSTANT_MACROS
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[10],-D__STDC_FORMAT_MACROS
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[11],-D__STDC_LIMIT_MACROS
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[12],-L/usr/lib/llvm-18/lib
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[13],-lLLVM-18
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[14],-std=c++17
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[15],-O2
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[16],-I/tmp/p-native-objects-20261013/include
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[17],-l:libbpf.so.1
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[18],-lelf
+p-native-objects-20261013/prepare-commands.json.gz,0,json,build[19],-lz
+p-native-objects-20261013/native-link-commands.json.gz,0,json,.length,7
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command.length,14
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[3],-g
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[10],-c
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[11],-o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/main.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[0].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command.length,11
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[1],-r
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[2],-o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/resolve_btfids-in.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/main.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[1].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command.length,8
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/resolve_btfids-in.o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[2],-o
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/p-native-objects-20261013/image/native-resolver/resolve_btfids
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].command[7],-lz
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[2].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[3].label,native_set-object
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[3].command.length,119
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[3].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[4].command.length,119
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[4].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[5].label,thin-archive
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[5].command.length,1049
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[5].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[5].rc,0
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].label,initcall-order
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].command.length,3
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].command[0],perl
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/p-native-objects-20261013/image
+p-native-objects-20261013/native-link-commands.json.gz,0,json,[6].rc,0
+p-native-objects-20261013/selector-build.log.gz,2,observation,text,/workspaces/repository/tools/componentizer/native_set/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+p-native-objects-20261013/selector-build.log.gz,5,observation,text,1 error generated.
+p-native-objects-20261013/selection.json.gz,0,json,additional,5
+p-native-objects-20261013/selection.json.gz,0,json,declared,187
+p-native-objects-20261013/selection.json.gz,0,json,entries.length,187
+p-native-objects-20261013/selection.json.gz,0,json,entries[0].function,__SCT__apic_call_eoi
+p-native-objects-20261013/selection.json.gz,0,json,entries[0].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[1].function,__SCT__apic_call_icr_read
+p-native-objects-20261013/selection.json.gz,0,json,entries[1].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[2].function,__SCT__apic_call_icr_write
+p-native-objects-20261013/selection.json.gz,0,json,entries[2].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[3].function,__SCT__apic_call_native_eoi
+p-native-objects-20261013/selection.json.gz,0,json,entries[3].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[4].function,__SCT__apic_call_read
+p-native-objects-20261013/selection.json.gz,0,json,entries[4].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[5].function,__SCT__apic_call_send_IPI
+p-native-objects-20261013/selection.json.gz,0,json,entries[5].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[6].function,__SCT__apic_call_send_IPI_all
+p-native-objects-20261013/selection.json.gz,0,json,entries[6].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[7].function,__SCT__apic_call_send_IPI_allbutself
+p-native-objects-20261013/selection.json.gz,0,json,entries[7].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[8].function,__SCT__apic_call_send_IPI_mask
+p-native-objects-20261013/selection.json.gz,0,json,entries[8].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[9].function,__SCT__apic_call_send_IPI_mask_allbutself
+p-native-objects-20261013/selection.json.gz,0,json,entries[9].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[10].function,__SCT__apic_call_send_IPI_self
+p-native-objects-20261013/selection.json.gz,0,json,entries[10].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[11].function,__SCT__apic_call_wait_icr_idle
+p-native-objects-20261013/selection.json.gz,0,json,entries[11].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[12].function,__SCT__apic_call_write
+p-native-objects-20261013/selection.json.gz,0,json,entries[12].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[13].function,__arch_hweight32
+p-native-objects-20261013/selection.json.gz,0,json,entries[13].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[14].function,__arch_hweight64
+p-native-objects-20261013/selection.json.gz,0,json,entries[14].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[15].function,__clear_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[15].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[15].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[16].function,__const_udelay
+p-native-objects-20261013/selection.json.gz,0,json,entries[16].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[17].function,__d_lookup_rcu_op_compare
+p-native-objects-20261013/selection.json.gz,0,json,entries[17].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[18].function,__fls
+p-native-objects-20261013/selection.json.gz,0,json,entries[18].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[19].function,__inb
+p-native-objects-20261013/selection.json.gz,0,json,entries[19].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[20].function,__inl
+p-native-objects-20261013/selection.json.gz,0,json,entries[20].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[21].function,__inw
+p-native-objects-20261013/selection.json.gz,0,json,entries[21].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[22].function,__irq_disable
+p-native-objects-20261013/selection.json.gz,0,json,entries[22].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[23].function,__irq_domain_activate_irq
+p-native-objects-20261013/selection.json.gz,0,json,entries[23].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[24].function,__loadsegment_fs
+p-native-objects-20261013/selection.json.gz,0,json,entries[24].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[25].function,__mb
+p-native-objects-20261013/selection.json.gz,0,json,entries[25].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[25].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[26].function,__mod_zone_page_state
+p-native-objects-20261013/selection.json.gz,0,json,entries[26].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[27].function,__monitor
+p-native-objects-20261013/selection.json.gz,0,json,entries[27].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[27].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[28].function,__monitorx
+p-native-objects-20261013/selection.json.gz,0,json,entries[28].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[28].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[29].function,__mwait
+p-native-objects-20261013/selection.json.gz,0,json,entries[29].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[30].function,__mwaitx
+p-native-objects-20261013/selection.json.gz,0,json,entries[30].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[31].function,__native_read_cr3
+p-native-objects-20261013/selection.json.gz,0,json,entries[31].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[32].function,__next_mem_range
+p-native-objects-20261013/selection.json.gz,0,json,entries[32].reason,more than five physical BPF arguments
+p-native-objects-20261013/selection.json.gz,0,json,entries[32].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[33].function,__next_mem_range_rev
+p-native-objects-20261013/selection.json.gz,0,json,entries[33].reason,more than five physical BPF arguments
+p-native-objects-20261013/selection.json.gz,0,json,entries[33].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[34].function,__ns_ref_active_get
+p-native-objects-20261013/selection.json.gz,0,json,entries[34].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[35].function,__ns_ref_active_put
+p-native-objects-20261013/selection.json.gz,0,json,entries[35].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[36].function,__outb
+p-native-objects-20261013/selection.json.gz,0,json,entries[36].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[37].function,__outl
+p-native-objects-20261013/selection.json.gz,0,json,entries[37].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[38].function,__outw
+p-native-objects-20261013/selection.json.gz,0,json,entries[38].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[39].function,__perf_event_stop
+p-native-objects-20261013/selection.json.gz,0,json,entries[39].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[39].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[40].function,__rdgsbase_inactive
+p-native-objects-20261013/selection.json.gz,0,json,entries[40].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[41].function,__rdmsr
+p-native-objects-20261013/selection.json.gz,0,json,entries[41].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[42].function,__rmb
+p-native-objects-20261013/selection.json.gz,0,json,entries[42].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[42].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[43].function,__sti_mwait
+p-native-objects-20261013/selection.json.gz,0,json,entries[43].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[44].function,__vfs_getxattr
+p-native-objects-20261013/selection.json.gz,0,json,entries[44].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[44].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[45].function,__vfs_removexattr
+p-native-objects-20261013/selection.json.gz,0,json,entries[45].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[45].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[46].function,__wake_up_common
+p-native-objects-20261013/selection.json.gz,0,json,entries[46].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[46].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[47].function,__wmb
+p-native-objects-20261013/selection.json.gz,0,json,entries[47].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[47].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[48].function,__wrgsbase_inactive
+p-native-objects-20261013/selection.json.gz,0,json,entries[48].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[49].function,__wrmsrq
+p-native-objects-20261013/selection.json.gz,0,json,entries[49].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[50].function,_copy_from_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[50].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[51].function,_copy_to_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[51].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[52].function,_prb_commit
+p-native-objects-20261013/selection.json.gz,0,json,entries[52].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[53].function,_prb_read_valid
+p-native-objects-20261013/selection.json.gz,0,json,entries[53].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[54].function,arch___change_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[54].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[54].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[55].function,arch___clear_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[55].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[55].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[56].function,arch___set_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[56].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[56].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[57].function,arch_atomic_add
+p-native-objects-20261013/selection.json.gz,0,json,entries[57].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[58].function,arch_atomic_cmpxchg
+p-native-objects-20261013/selection.json.gz,0,json,entries[58].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[59].function,arch_atomic_dec
+p-native-objects-20261013/selection.json.gz,0,json,entries[59].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[60].function,arch_atomic_fetch_add
+p-native-objects-20261013/selection.json.gz,0,json,entries[60].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[61].function,arch_atomic_inc
+p-native-objects-20261013/selection.json.gz,0,json,entries[61].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[62].function,arch_atomic_sub
+p-native-objects-20261013/selection.json.gz,0,json,entries[62].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[63].function,arch_atomic_xchg
+p-native-objects-20261013/selection.json.gz,0,json,entries[63].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[64].function,arch_clear_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[64].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[64].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[65].function,arch_get_random_longs
+p-native-objects-20261013/selection.json.gz,0,json,entries[65].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[65].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[66].function,arch_get_random_seed_longs
+p-native-objects-20261013/selection.json.gz,0,json,entries[66].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[66].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[67].function,arch_set_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[67].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[67].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[68].function,arch_test_and_clear_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[68].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[68].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[69].function,arch_test_and_set_bit
+p-native-objects-20261013/selection.json.gz,0,json,entries[69].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[69].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[70].function,blake2s_compress
+p-native-objects-20261013/selection.json.gz,0,json,entries[70].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[70].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].function,bpf_selem_unlink_storage_nolock_misc
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].inline,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].prototype_id,18639
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].source_prototype,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].status,selected
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].typed_object_arguments.length,1
+p-native-objects-20261013/selection.json.gz,0,json,entries[71].typed_object_arguments[0],0
+p-native-objects-20261013/selection.json.gz,0,json,entries[72].function,check_zeroed_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[72].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[73].function,clear_bhb_loop
+p-native-objects-20261013/selection.json.gz,0,json,entries[73].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[74].function,clflush
+p-native-objects-20261013/selection.json.gz,0,json,entries[74].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[74].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[75].function,clflushopt
+p-native-objects-20261013/selection.json.gz,0,json,entries[75].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[75].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[76].function,clockevents_exchange_device
+p-native-objects-20261013/selection.json.gz,0,json,entries[76].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[77].function,clockevents_shutdown
+p-native-objects-20261013/selection.json.gz,0,json,entries[77].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[78].function,clwb
+p-native-objects-20261013/selection.json.gz,0,json,entries[78].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[78].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[79].function,copy_from_kernel_nofault
+p-native-objects-20261013/selection.json.gz,0,json,entries[79].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[80].function,copy_mc_enhanced_fast_string
+p-native-objects-20261013/selection.json.gz,0,json,entries[80].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[80].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[81].function,copy_page
+p-native-objects-20261013/selection.json.gz,0,json,entries[81].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[81].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[82].function,copy_to_nontemporal
+p-native-objects-20261013/selection.json.gz,0,json,entries[82].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[82].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[83].function,cpuidle_play_dead
+p-native-objects-20261013/selection.json.gz,0,json,entries[83].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[84].function,csum_fold
+p-native-objects-20261013/selection.json.gz,0,json,entries[84].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[85].function,csum_partial_copy_generic
+p-native-objects-20261013/selection.json.gz,0,json,entries[85].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[85].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[86].function,current_save_fsgs
+p-native-objects-20261013/selection.json.gz,0,json,entries[86].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[87].function,default_idle
+p-native-objects-20261013/selection.json.gz,0,json,entries[87].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[88].function,ebpfos_native_get_user_1
+p-native-objects-20261013/selection.json.gz,0,json,entries[88].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[89].function,ebpfos_native_get_user_2
+p-native-objects-20261013/selection.json.gz,0,json,entries[89].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[90].function,ebpfos_native_get_user_4
+p-native-objects-20261013/selection.json.gz,0,json,entries[90].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[91].function,ebpfos_native_get_user_8
+p-native-objects-20261013/selection.json.gz,0,json,entries[91].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[92].function,event_sched_out
+p-native-objects-20261013/selection.json.gz,0,json,entries[92].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[93].function,event_triggers_call
+p-native-objects-20261013/selection.json.gz,0,json,entries[93].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[93].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[94].function,filter_match_preds
+p-native-objects-20261013/selection.json.gz,0,json,entries[94].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[94].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[95].function,fls
+p-native-objects-20261013/selection.json.gz,0,json,entries[95].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[96].function,fls64
+p-native-objects-20261013/selection.json.gz,0,json,entries[96].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[97].function,folio_mark_dirty
+p-native-objects-20261013/selection.json.gz,0,json,entries[97].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[98].function,fwnode_get_next_child_node
+p-native-objects-20261013/selection.json.gz,0,json,entries[98].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[99].function,fwnode_property_present
+p-native-objects-20261013/selection.json.gz,0,json,entries[99].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[99].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[100].function,fwnode_property_read_int_array
+p-native-objects-20261013/selection.json.gz,0,json,entries[100].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[100].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[101].function,hlt_play_dead
+p-native-objects-20261013/selection.json.gz,0,json,entries[101].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[102].function,insb
+p-native-objects-20261013/selection.json.gz,0,json,entries[102].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[102].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[103].function,insl
+p-native-objects-20261013/selection.json.gz,0,json,entries[103].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[103].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[104].function,insw
+p-native-objects-20261013/selection.json.gz,0,json,entries[104].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[104].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[105].function,irq_chip_compose_msi_msg
+p-native-objects-20261013/selection.json.gz,0,json,entries[105].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[106].function,kallsyms_lookup_names
+p-native-objects-20261013/selection.json.gz,0,json,entries[106].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[106].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[107].function,kernel_fpu_begin_mask
+p-native-objects-20261013/selection.json.gz,0,json,entries[107].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[108].function,kernel_fpu_end
+p-native-objects-20261013/selection.json.gz,0,json,entries[108].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[109].function,ktime_get
+p-native-objects-20261013/selection.json.gz,0,json,entries[109].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[110].function,ktime_get_real_ts64
+p-native-objects-20261013/selection.json.gz,0,json,entries[110].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[111].function,ktime_get_real_ts64_mg
+p-native-objects-20261013/selection.json.gz,0,json,entries[111].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[112].function,ktime_get_ts64
+p-native-objects-20261013/selection.json.gz,0,json,entries[112].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[113].function,ktime_get_with_offset
+p-native-objects-20261013/selection.json.gz,0,json,entries[113].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[114].function,memcpy
+p-native-objects-20261013/selection.json.gz,0,json,entries[114].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[114].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[115].function,memmove
+p-native-objects-20261013/selection.json.gz,0,json,entries[115].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[115].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[116].function,memset
+p-native-objects-20261013/selection.json.gz,0,json,entries[116].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[116].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[117].function,memset16
+p-native-objects-20261013/selection.json.gz,0,json,entries[117].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[117].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[118].function,memset32
+p-native-objects-20261013/selection.json.gz,0,json,entries[118].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[118].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[119].function,memset64
+p-native-objects-20261013/selection.json.gz,0,json,entries[119].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[119].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[120].function,mwait_idle
+p-native-objects-20261013/selection.json.gz,0,json,entries[120].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[121].function,native_cpuid
+p-native-objects-20261013/selection.json.gz,0,json,entries[121].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[122].function,native_flush_tlb_global
+p-native-objects-20261013/selection.json.gz,0,json,entries[122].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[122].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[123].function,native_halt
+p-native-objects-20261013/selection.json.gz,0,json,entries[123].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[124].function,native_io_delay
+p-native-objects-20261013/selection.json.gz,0,json,entries[124].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[125].function,native_irq_disable
+p-native-objects-20261013/selection.json.gz,0,json,entries[125].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[126].function,native_irq_enable
+p-native-objects-20261013/selection.json.gz,0,json,entries[126].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[127].function,native_load_gdt
+p-native-objects-20261013/selection.json.gz,0,json,entries[127].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[128].function,native_load_gs_index
+p-native-objects-20261013/selection.json.gz,0,json,entries[128].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[129].function,native_load_idt
+p-native-objects-20261013/selection.json.gz,0,json,entries[129].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[130].function,native_load_tr_desc
+p-native-objects-20261013/selection.json.gz,0,json,entries[130].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[131].function,native_local_irq_restore
+p-native-objects-20261013/selection.json.gz,0,json,entries[131].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[132].function,native_local_irq_save
+p-native-objects-20261013/selection.json.gz,0,json,entries[132].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[133].function,native_read_cr0
+p-native-objects-20261013/selection.json.gz,0,json,entries[133].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[134].function,native_read_cr2
+p-native-objects-20261013/selection.json.gz,0,json,entries[134].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[135].function,native_read_cr4
+p-native-objects-20261013/selection.json.gz,0,json,entries[135].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[136].function,native_read_msr_safe
+p-native-objects-20261013/selection.json.gz,0,json,entries[136].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[137].function,native_read_pmc
+p-native-objects-20261013/selection.json.gz,0,json,entries[137].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[138].function,native_safe_halt
+p-native-objects-20261013/selection.json.gz,0,json,entries[138].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[139].function,native_save_fl
+p-native-objects-20261013/selection.json.gz,0,json,entries[139].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[140].function,native_set_ldt
+p-native-objects-20261013/selection.json.gz,0,json,entries[140].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[140].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[141].function,native_store_gdt
+p-native-objects-20261013/selection.json.gz,0,json,entries[141].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[142].function,native_write_cr0
+p-native-objects-20261013/selection.json.gz,0,json,entries[142].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[143].function,native_write_cr2
+p-native-objects-20261013/selection.json.gz,0,json,entries[143].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[144].function,native_write_cr3
+p-native-objects-20261013/selection.json.gz,0,json,entries[144].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[145].function,native_write_cr4
+p-native-objects-20261013/selection.json.gz,0,json,entries[145].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[146].function,native_write_msr_safe
+p-native-objects-20261013/selection.json.gz,0,json,entries[146].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[147].function,nop_func
+p-native-objects-20261013/selection.json.gz,0,json,entries[147].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[148].function,outsb
+p-native-objects-20261013/selection.json.gz,0,json,entries[148].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[148].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[149].function,outsl
+p-native-objects-20261013/selection.json.gz,0,json,entries[149].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[149].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[150].function,outsw
+p-native-objects-20261013/selection.json.gz,0,json,entries[150].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[150].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[151].function,play_dead_common
+p-native-objects-20261013/selection.json.gz,0,json,entries[151].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[152].function,raw_copy_from_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[152].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[152].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[153].function,rdmsr_safe_regs
+p-native-objects-20261013/selection.json.gz,0,json,entries[153].reason,assembly pointer extent has no source contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[153].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[154].function,rdpkru
+p-native-objects-20261013/selection.json.gz,0,json,entries[154].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[155].function,rdtsc
+p-native-objects-20261013/selection.json.gz,0,json,entries[155].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[156].function,rdtsc_ordered
+p-native-objects-20261013/selection.json.gz,0,json,entries[156].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].function,restore_fpregs_from_fpstate
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].inline,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].prototype_id,23383
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].source_prototype,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].status,selected
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].typed_object_arguments.length,1
+p-native-objects-20261013/selection.json.gz,0,json,entries[157].typed_object_arguments[0],0
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].function,save_fpregs_to_fpstate
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].inline,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].prototype_id,15774
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].source_prototype,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].status,selected
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].typed_object_arguments.length,1
+p-native-objects-20261013/selection.json.gz,0,json,entries[158].typed_object_arguments[0],0
+p-native-objects-20261013/selection.json.gz,0,json,entries[159].function,serialize
+p-native-objects-20261013/selection.json.gz,0,json,entries[159].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[160].function,sha256_blocks_avx
+p-native-objects-20261013/selection.json.gz,0,json,entries[160].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[160].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[161].function,sha256_blocks_avx2
+p-native-objects-20261013/selection.json.gz,0,json,entries[161].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[161].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[162].function,sha256_blocks_ni
+p-native-objects-20261013/selection.json.gz,0,json,entries[162].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[162].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[163].function,sha256_blocks_ssse3
+p-native-objects-20261013/selection.json.gz,0,json,entries[163].reason,variable buffer/string extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[163].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[164].function,sha256_finup_2x_arch
+p-native-objects-20261013/selection.json.gz,0,json,entries[164].reason,missing unique original FUNC prototype
+p-native-objects-20261013/selection.json.gz,0,json,entries[164].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[165].function,special_mapping_close
+p-native-objects-20261013/selection.json.gz,0,json,entries[165].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[166].function,special_mapping_fault
+p-native-objects-20261013/selection.json.gz,0,json,entries[166].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[167].function,special_mapping_mremap
+p-native-objects-20261013/selection.json.gz,0,json,entries[167].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[168].function,store_idt
+p-native-objects-20261013/selection.json.gz,0,json,entries[168].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[169].function,strncpy_from_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[169].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[170].function,strnlen_user
+p-native-objects-20261013/selection.json.gz,0,json,entries[170].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[171].function,text_poke
+p-native-objects-20261013/selection.json.gz,0,json,entries[171].reason,void-pointer extent has no BTF contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[171].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[172].function,trace_init_iter
+p-native-objects-20261013/selection.json.gz,0,json,entries[172].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[173].function,variable__ffs
+p-native-objects-20261013/selection.json.gz,0,json,entries[173].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[174].function,variable_ffs
+p-native-objects-20261013/selection.json.gz,0,json,entries[174].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[175].function,wbinvd
+p-native-objects-20261013/selection.json.gz,0,json,entries[175].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[176].function,wbnoinvd
+p-native-objects-20261013/selection.json.gz,0,json,entries[176].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[177].function,write_ibpb
+p-native-objects-20261013/selection.json.gz,0,json,entries[177].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[178].function,wrmsr_safe_regs
+p-native-objects-20261013/selection.json.gz,0,json,entries[178].reason,assembly pointer extent has no source contract
+p-native-objects-20261013/selection.json.gz,0,json,entries[178].status,failed
+p-native-objects-20261013/selection.json.gz,0,json,entries[179].function,wrpkru
+p-native-objects-20261013/selection.json.gz,0,json,entries[179].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[180].function,x86_fsbase_read_cpu
+p-native-objects-20261013/selection.json.gz,0,json,entries[180].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[181].function,x86_fsbase_write_cpu
+p-native-objects-20261013/selection.json.gz,0,json,entries[181].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[182].function,x86_gsbase_read_cpu_inactive
+p-native-objects-20261013/selection.json.gz,0,json,entries[182].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[183].function,x86_gsbase_write_cpu_inactive
+p-native-objects-20261013/selection.json.gz,0,json,entries[183].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[184].function,x86_idle_clear_cpu_buffers
+p-native-objects-20261013/selection.json.gz,0,json,entries[184].status,existing
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].function,xrstors
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].inline,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].prototype_id,25164
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].source_prototype,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].status,selected
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].typed_object_arguments.length,1
+p-native-objects-20261013/selection.json.gz,0,json,entries[185].typed_object_arguments[0],0
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].function,xsaves
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].inline,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].prototype_id,25164
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].source_prototype,false
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].status,selected
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].typed_object_arguments.length,1
+p-native-objects-20261013/selection.json.gz,0,json,entries[186].typed_object_arguments[0],0
+p-native-objects-20261013/selection.json.gz,0,json,failed,57
+p-native-objects-20261013:artifact-counts,0,json,regular_files,14
+p-native-objects-20261013:artifact-counts,0,json,member_bytes,24558
+p-native-objects-20261013:artifact-counts,0,json,extensions..gz,14

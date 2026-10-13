@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv.length,6
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261013T084455Z/units
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[1],--input
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[2],.build/wk-whole-kernel/20261013T084455Z/prepared/linked.bc
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[3],--out
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[4],.build/u-wide-loop-callbacks/source
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,argv[5],"--select-function=__zone_watermark_ok,folio_pte_batch"
+u-wide-loop-callbacks-20261013/source-extraction.json.gz,0,json,rc,0
+u-wide-loop-callbacks-20261013/build.log.gz,4,observation,text,tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+u-wide-loop-callbacks-20261013/build.log.gz,7,observation,text,1 error generated.
+u-wide-loop-callbacks-20261013:artifact-counts,0,json,regular_files,3
+u-wide-loop-callbacks-20261013:artifact-counts,0,json,member_bytes,455
+u-wide-loop-callbacks-20261013:artifact-counts,0,json,extensions..gz,3
