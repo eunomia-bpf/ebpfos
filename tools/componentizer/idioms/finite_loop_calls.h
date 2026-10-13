@@ -15,6 +15,7 @@
 #include "llvm/Transforms/Utils/LoopUtils.h"
 #include "llvm/Transforms/Utils/UnrollLoop.h"
 #include "llvm/Support/KnownBits.h"
+#include "stock_helper_reads.h"
 
 namespace ebpfos {
 // Ordinary constant-argument inlining exposes a source bound which the
@@ -89,7 +90,7 @@ struct FiniteLoopCalls : llvm::PassInfoMixin<FiniteLoopCalls> {
       auto *call = dyn_cast_or_null<CallInst>(handle);
       if (!call) continue;
       Function *source = call->getCalledFunction();
-      if (!source || source->isDeclaration() || source->isVarArg() ||
+      if (!source || source->isDeclaration() || source->empty() || source->isVarArg() ||
           source == call->getFunction() || source->isInterposable() ||
           call->isMustTailCall() || call->hasOperandBundles() || call->isConvergent() ||
           call->cannotDuplicate() || source->hasFnAttribute(Attribute::NoDuplicate) ||
@@ -97,13 +98,21 @@ struct FiniteLoopCalls : llvm::PassInfoMixin<FiniteLoopCalls> {
           call->getFunctionType() != source->getFunctionType() ||
           call->getCallingConv() != source->getCallingConv()) continue;
       unsigned size = 0;
-      bool recursive = false;
+      bool recursive = false, openCall = false;
       for (Instruction &instruction : instructions(source)) {
         if (!isa<DbgInfoIntrinsic>(instruction)) ++size;
-        if (auto *inner = dyn_cast<CallBase>(&instruction))
+        if (auto *inner = dyn_cast<CallBase>(&instruction)) {
           recursive |= inner->getCalledOperand()->stripPointerCastsAndAliases() == source;
+          // Inlining an open callback after image target discovery moves its
+          // unresolved obligation into a previously compilable caller. Keep
+          // the real helper edge until its targets are lowered. A matched
+          // stock scalar helper already has its checked target and ABI.
+          openCall |= !inner->isInlineAsm() &&
+            !isa<Function>(inner->getCalledOperand()->stripPointerCastsAndAliases()) &&
+            !stockScalarHelperRead(*inner);
+        }
       }
-      if (size > 192 || recursive ||
+      if (size > 192 || recursive || openCall ||
           functions.getResult<LoopAnalysis>(*source).empty() || finite(*source, functions)) continue;
       bool literal = false;
       for (Value *argument : call->args())

@@ -1,0 +1,14 @@
+check,before,after,scope
+WK compilation of msr_init,compiled,types: unresolved indirect targets,saved completed compilation; repair admission pending
+canonical caller retained helper calls,0,1,old/repaired constant-count inliner; same two canonical source bodies
+canonical caller imported indirect calls,1,0,old/repaired constant-count inliner
+canonical caller identical to original,0,1,exact printed function comparison against input
+unmaterialized callee reader return code,-11,0,old reader crashes; repaired retains unavailable calls
+unchanged general control bodies,not run,7,old frozen plugin stops at regression assertion; candidate checks seven bodies
+open callback imported by loop inlining,1,0,old frozen plugin reproduces added control
+matched helper target controls,not run,4,"marked read eligible; unmarked,writing,wrong marker refuse"
+complete host result/effect pairs,4096,4096,original source versus candidate host builds; no KVM
+NULL host pairs,2,2,original source versus candidate host builds; no KVM
+full-width wrap comparisons,7086,7086,original/candidate exhaustive and boundary source guards
+new original admissions,unmeasured,unmeasured,containing WK pending
+KVM execution,0,0,none

@@ -15,6 +15,13 @@ __attribute__((noinline)) uint64_t dynamic(volatile struct state *s,uint64_t n) 
 __attribute__((noinline)) uint64_t wrapping(volatile struct state *s) {return walk(s,~0ULL);}
 __attribute__((noinline)) uint64_t opaque(volatile struct state *s,uint64_t n) {while(s->stop){++s->reads;}return n;}
 __attribute__((noinline)) uint64_t opaque_caller(volatile struct state *s) {return opaque(s,235);}
+__attribute__((noinline)) uint64_t callback_walk(volatile struct state *s,uint64_t n,
+                                               uint64_t (*step)(uint64_t)) {
+ uint64_t i=0;while(i<n){s->sum+=step(i);++s->reads;++i;}return i;
+}
+__attribute__((noinline)) uint64_t callback_caller(volatile struct state *s,uint64_t (*step)(uint64_t)) {
+ return callback_walk(s,4,step);
+}
 '''
 CONTROL=r'''
 #include <stdint.h>
@@ -41,7 +48,7 @@ if __name__=='__main__':
  assert r.stderr.count('finite_loop_call ')==2
  before=(a.out/'before.ll').read_text();after=(a.out/'after.ll').read_text()
  body=lambda text,name:re.search(r'^define [^\n]*@'+name+r'\(.*?^}',text,re.M|re.S).group(0).split('@'+name+'(',1)[1]
- for name in ['walk','dynamic','wrapping','opaque','opaque_caller']:
+ for name in ['walk','dynamic','wrapping','opaque','opaque_caller','callback_walk','callback_caller']:
   assert re.sub(r'!\d+', '!metadata', body(before,name))==re.sub(r'!\d+', '!metadata', body(after,name)),name
  for name in ['fixed','larger']:
   assert 'call i64 @walk' not in body(after,name)
@@ -50,7 +57,7 @@ if __name__=='__main__':
  run(['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-finite-loop-call-bounds,verify','-S',a.out/'after.ll','-o',a.out/'again.ll'])
  assert re.sub(r';[^\n]*|!\d+', '', '\n'.join(re.findall(r'^define .*?^}',after,re.M|re.S)))==re.sub(r';[^\n]*|!\d+', '', '\n'.join(re.findall(r'^define .*?^}',(a.out/'again.ll').read_text(),re.M|re.S)))
  run(['clang-18','-O2','-c',a.out/'source.bc','-o',a.out/'before.o'])
- symbols=['walk','fixed','larger','dynamic','wrapping','opaque','opaque_caller']
+ symbols=['walk','fixed','larger','dynamic','wrapping','opaque','opaque_caller','callback_walk','callback_caller']
  run(['llvm-objcopy-18',*[v for name in symbols for v in ['--redefine-sym',name+'=before_'+name]],a.out/'before.o'])
  run(['clang-18','-O2','-c',a.out/'after.ll','-o',a.out/'after.o'])
  run(['clang-18','-O2',a.out/'control.c',a.out/'before.o',a.out/'after.o','-o',a.out/'control'])
@@ -61,7 +68,35 @@ if __name__=='__main__':
  (a.out/'convergent.ll').write_text(text)
  r=run(['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-finite-loop-calls,verify','-S',a.out/'convergent.ll','-o',a.out/'convergent-after.ll'])
  assert 'finite_loop_call fixed callee=' not in r.stderr
- print('unchanged_general_bodies=5 convergent_refusals=1 repeated_late_pass_unchanged=1')
+ print('unchanged_general_bodies=7 open_callback_refusals=1 convergent_refusals=1 repeated_late_pass_unchanged=1')
+ # A producer-marked stock scalar read has a closed target even though its
+ # LLVM operand uses the helper ID representation. Keep all other calls open.
+ for mode in ['marked','unmarked','writing','wrong-marker']:
+  annotation=', !ebpfos.stock.scalar.read !0' if mode!='unmarked' else ''
+  effect='' if mode=='writing' else ' readonly'
+  marker='other_helper' if mode=='wrong-marker' else 'bpf_get_smp_processor_id'
+  helper=f'''define i64 @helper_walk(i64 %n) {{
+entry:
+ br label %loop
+loop:
+ %i=phi i64 [0,%entry],[%next,%loop]
+ %cpu=call i64 inttoptr(i64 8 to ptr)(){effect}{annotation}
+ %next=add nuw i64 %i,1
+ %again=icmp ult i64 %next,%n
+ br i1 %again,label %loop,label %exit
+exit:
+ ret i64 %cpu
+}}
+define i64 @helper_fixed() {{
+ %result=call i64 @helper_walk(i64 4)
+ ret i64 %result
+}}
+!0=!{{!"{marker}",i32 32}}
+'''
+  path=a.out/('helper-'+mode+'.ll');path.write_text(helper)
+  r=run(['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-finite-loop-calls,verify','-S',path,'-o',a.out/('helper-'+mode+'-after.ll')])
+  assert ('finite_loop_call helper_fixed callee=' in r.stderr)==(mode=='marked'),mode
+ print('stock_scalar_helper_target_controls=4')
  # Exhaust all byte inputs and exercise full-width wrap boundaries against
  # independently compiled original guards, including retained high-bit masks.
  import ctypes

@@ -4,6 +4,13 @@ Per-function source linking can retain whole-image preparation cost if it eagerl
 
 ## What happened
 
+The [October 13 loop-inlining repair/CSV](../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
+repeats the empty-lazy-definition trap: two selected bodies are available, but
+ordinary loop analysis of an unmaterialized callee crashes the diagnostic.
+`FiniteLoopCalls` now retains that call until a body is available. The repaired
+reader keeps other definitions lazy and checks only `msr_init`/`perf_msr_probe`;
+this establishes neither whole-image source effects nor admission.
+
 On 2026-10-10, [6dbf45b2](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2) changed the C++ image linker to LLVM 18.1.3's lazy bitcode reader. Previously each missed closed-source link deserialized all bodies in the 135 MB prepared image. The new reader materializes selected real bodies before alias/storage discovery and cloning, while retaining eager metadata for source prototypes. Text IR and per-unit routes remain supported. [Implementation patch](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2), [linker interface](../../tools/componentizer/component_link/README.md).
 
 The host comparison linked actual one-, two- and five-body groups (`vdso_fault`, `initramfs_async_setup`, `vdso_setup`). Eager and lazy bitcode and call graphs matched byte for byte. Summed link times were 78.079460 and 50.545921 seconds; the final default binary also reproduced the five-body output. Six focused controls and seven existing data-alias controls passed, including imports, initialized function-pointer storage, debug prototypes, missing members and alias refusal. The initial detached build produced no usable binary, and a retry encountered its own preflight directory; both failures precede measured results and remain compressed. [Analysis and CSV](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md).

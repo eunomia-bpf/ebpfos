@@ -4,6 +4,14 @@ LLVM can emit BPF indirect-call instructions for kernel function pointers, but t
 
 ## What happened
 
+The [October 13 late loop-inlining repair/CSV](../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
+reproduces WK `140427`'s new `msr_init` compilation loss. Constant-count
+inlining runs after image call-target discovery and imports the open callback
+from `perf_msr_probe`. Retaining helpers with unresolved indirect calls keeps
+the canonical caller byte-identical; a matched stock scalar-helper read remains
+eligible. The helper's closure obligation remains. Host controls pass; WK
+admission and execution remain pending.
+
 [9cb775e1](https://github.com/eunomia-bpf/ebpfos/commit/9cb775e1) records opcode `0x8d` (`callx`) and the stock unknown-opcode failure. [3ef891ec](https://github.com/eunomia-bpf/ebpfos/commit/3ef891ec) on 2026-10-07 specifies dispatch over traced field targets. The [function-pointer idiom](../idioms/function-pointer-calls.md) and [SC indirect archive](../history/2026-10-10-sc-static-calls-rounds.md) record stores, initializer and registration analysis, including unresolved flows.
 
 The [2026-10-03 I dispatch record](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md), Steps 1–3, predates the later SC diagnosis: twelve canonical first failures were already `callx`. Dispatch removed them, but Step 1 admitted none of those twelve; later target ABI packing exposed another ordering defect, repaired by dispatching before packing. The 999-root sets included 60,770 candidate edges and a maximum 1,368-member open signature. These were static candidates, not executed or proven reachable targets. Raw: `results/i-indirect-20261003/step{1,2,3}/`; native candidate routes were subsequently retired. This preserves the early verifier fact without treating broad prototype matching as today's field-target closure.
