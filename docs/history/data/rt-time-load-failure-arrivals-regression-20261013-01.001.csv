@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+rt-time-load-failure-arrivals-regression-20261013-01/expanded-retirement.json.gz,0,json,verified_file_members,0
+rt-time-load-failure-arrivals-regression-20261013-01/expanded-retirement.json.gz,0,json,expanded_bytes,0
+rt-time-load-failure-arrivals-regression-20261013-01/expanded-retirement.json.gz,0,json,evidence_commit,c8fc205ef2debf9a64471b990090059f82d42baf
+rt-time-load-failure-arrivals-regression-20261013-01/expanded-retirement.json.gz,0,json,reason,host selection failed before any work file; compressed snapshots and traceback retained
+rt-time-load-failure-arrivals-regression-20261013-01/host-launch.log.gz,14,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261013T184705Z/units/6180.bc.gz'
+rt-time-load-failure-arrivals-regression-20261013-01/failure.log.gz,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261013T184705Z/units/6180.bc.gz'
+rt-time-load-failure-arrivals-regression-20261013-01:artifact-counts,0,json,regular_files,54
+rt-time-load-failure-arrivals-regression-20261013-01:artifact-counts,0,json,member_bytes,71123
+rt-time-load-failure-arrivals-regression-20261013-01:artifact-counts,0,json,extensions..gz,54

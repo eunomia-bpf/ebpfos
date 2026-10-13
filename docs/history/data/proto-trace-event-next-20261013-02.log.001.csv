@@ -1,0 +1,4 @@
+member,line_in_preview,record,key,value
+proto-trace-event-next-20261013-02.log:artifact-counts,0,json,regular_files,1
+proto-trace-event-next-20261013-02.log:artifact-counts,0,json,member_bytes,52
+proto-trace-event-next-20261013-02.log:artifact-counts,0,json,extensions..log,1

@@ -1,0 +1,1136 @@
+member,line_in_preview,record,key,value
+p-native-stack-facts-20261013/assembly-build.log.gz,1,observation,text,In file included from /tmp/p-native-stack-facts-20261013/source/tools/componentizer/plan/x86_ir_pass.cpp:40:
+p-native-stack-facts-20261013/assembly-build.log.gz,2,observation,text,/tmp/p-native-stack-facts-20261013/source/tools/componentizer/plan/asm_stack_call.h:92:16: error: no matching member function for call to 'addFnAttr'
+p-native-stack-facts-20261013/assembly-build.log.gz,11,observation,text,1 error generated.
+p-native-stack-facts-20261013/commands.json.gz,0,json,.length,44
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].label,before-native-source
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/p-native-extern-debug-20261013/source-unit/source.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].argv[5],/tmp/p-native-stack-facts-20261013/before-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[0].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].label,before-root-extract
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv.length,5
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv[0],llvm-extract-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv[1],--func=do_arch_prctl_64
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv[2],/tmp/p-native-stack-facts-20261013/before-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv[3],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].argv[4],/tmp/p-native-stack-facts-20261013/before-root.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[1].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].label,before-root-restore-symbolic-declarations
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[3],/tmp/p-native-stack-facts-20261013/before-root.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].argv[5],/tmp/p-native-stack-facts-20261013/before-root/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[2].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].label,before-root-idioms
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv.length,9
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[6],/tmp/p-native-stack-facts-20261013/before-root/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[7],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].argv[8],/tmp/p-native-stack-facts-20261013/before-root/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[3].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].label,before-root-assembly
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[4],/tmp/p-native-stack-facts-20261013/before-root/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].argv[6],/tmp/p-native-stack-facts-20261013/before-root/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[4].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].label,before-root-optimize
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[8],/tmp/p-native-stack-facts-20261013/before-root/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].argv[10],/tmp/p-native-stack-facts-20261013/before-root/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[5].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].label,before-root-memory-lowering
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[2],-passes=p-x86-memory-lower
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[3],/tmp/p-native-stack-facts-20261013/before-root/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].argv[5],/tmp/p-native-stack-facts-20261013/before-root/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[6].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].label,before-root-refine
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv.length,13
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[10],/tmp/p-native-stack-facts-20261013/before-root/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[11],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].argv[12],/tmp/p-native-stack-facts-20261013/before-root/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[7].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].label,before-root-types
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[8],/tmp/p-native-stack-facts-20261013/before-root/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].argv[10],/tmp/p-native-stack-facts-20261013/before-root/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[8].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].label,before-root-assembly-requirements
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[3],/tmp/p-native-stack-facts-20261013/before-root/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].argv[5],/tmp/p-native-stack-facts-20261013/before-root/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[9].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].label,before-root-codegen
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[0],llc-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[1],-mtriple=bpf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[2],-mcpu=v3
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[3],-filetype=obj
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[4],/tmp/p-native-stack-facts-20261013/before-root/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].argv[6],/tmp/p-native-stack-facts-20261013/before-root/program.o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[10].rc,-6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].label,before-called-extract
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[0],llvm-extract-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[1],--func=do_arch_prctl_64
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[2],--func=x86_fsbase_read_task
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[3],--func=x86_gsbase_read_task
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[4],/tmp/p-native-stack-facts-20261013/before-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].argv[6],/tmp/p-native-stack-facts-20261013/before-called.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[11].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].label,before-called-restore-symbolic-declarations
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[3],/tmp/p-native-stack-facts-20261013/before-called.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].argv[5],/tmp/p-native-stack-facts-20261013/before-called/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[12].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].label,before-called-idioms
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv.length,9
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[6],/tmp/p-native-stack-facts-20261013/before-called/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[7],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].argv[8],/tmp/p-native-stack-facts-20261013/before-called/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[13].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].label,before-called-assembly
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[2],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[4],/tmp/p-native-stack-facts-20261013/before-called/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].argv[6],/tmp/p-native-stack-facts-20261013/before-called/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[14].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].label,before-called-optimize
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[8],/tmp/p-native-stack-facts-20261013/before-called/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].argv[10],/tmp/p-native-stack-facts-20261013/before-called/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[15].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].label,before-called-memory-lowering
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[2],-passes=p-x86-memory-lower
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[3],/tmp/p-native-stack-facts-20261013/before-called/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].argv[5],/tmp/p-native-stack-facts-20261013/before-called/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[16].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].label,before-called-refine
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv.length,13
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[10],/tmp/p-native-stack-facts-20261013/before-called/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[11],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].argv[12],/tmp/p-native-stack-facts-20261013/before-called/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[17].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].label,before-called-types
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[8],/tmp/p-native-stack-facts-20261013/before-called/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].argv[10],/tmp/p-native-stack-facts-20261013/before-called/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[18].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].label,before-called-assembly-requirements
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/baseline-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[3],/tmp/p-native-stack-facts-20261013/before-called/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].argv[5],/tmp/p-native-stack-facts-20261013/before-called/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[19].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].label,before-called-codegen
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[0],llc-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[1],-mtriple=bpf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[2],-mcpu=v3
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[3],-filetype=obj
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[4],/tmp/p-native-stack-facts-20261013/before-called/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].argv[6],/tmp/p-native-stack-facts-20261013/before-called/program.o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[20].rc,-6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].label,after-native-source
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[2],"-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[3],/workspaces/repository/.build/p-native-extern-debug-20261013/source-unit/source.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].argv[5],/tmp/p-native-stack-facts-20261013/after-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[21].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].label,after-root-extract
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv.length,5
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv[0],llvm-extract-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv[1],--func=do_arch_prctl_64
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv[2],/tmp/p-native-stack-facts-20261013/after-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv[3],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].argv[4],/tmp/p-native-stack-facts-20261013/after-root.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[22].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].label,after-root-restore-symbolic-declarations
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[3],/tmp/p-native-stack-facts-20261013/after-root.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].argv[5],/tmp/p-native-stack-facts-20261013/after-root/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[23].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].label,after-root-idioms
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv.length,9
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[6],/tmp/p-native-stack-facts-20261013/after-root/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[7],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].argv[8],/tmp/p-native-stack-facts-20261013/after-root/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[24].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].label,after-root-assembly
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[2],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[4],/tmp/p-native-stack-facts-20261013/after-root/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].argv[6],/tmp/p-native-stack-facts-20261013/after-root/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[25].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].label,after-root-optimize
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[8],/tmp/p-native-stack-facts-20261013/after-root/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].argv[10],/tmp/p-native-stack-facts-20261013/after-root/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[26].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].label,after-root-memory-lowering
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[2],-passes=p-x86-memory-lower
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[3],/tmp/p-native-stack-facts-20261013/after-root/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].argv[5],/tmp/p-native-stack-facts-20261013/after-root/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[27].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].label,after-root-refine
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv.length,13
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[10],/tmp/p-native-stack-facts-20261013/after-root/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[11],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].argv[12],/tmp/p-native-stack-facts-20261013/after-root/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[28].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].label,after-root-types
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[8],/tmp/p-native-stack-facts-20261013/after-root/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].argv[10],/tmp/p-native-stack-facts-20261013/after-root/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[29].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].label,after-root-assembly-requirements
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[3],/tmp/p-native-stack-facts-20261013/after-root/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].argv[5],/tmp/p-native-stack-facts-20261013/after-root/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[30].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].label,after-root-codegen
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[0],llc-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[1],-mtriple=bpf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[2],-mcpu=v3
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[3],-filetype=obj
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[4],/tmp/p-native-stack-facts-20261013/after-root/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].argv[6],/tmp/p-native-stack-facts-20261013/after-root/program.o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[31].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].label,after-called-extract
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[0],llvm-extract-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[1],--func=do_arch_prctl_64
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[2],--func=x86_fsbase_read_task
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[3],--func=x86_gsbase_read_task
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[4],/tmp/p-native-stack-facts-20261013/after-source-unit.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].argv[6],/tmp/p-native-stack-facts-20261013/after-called.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[32].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].label,after-called-restore-symbolic-declarations
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[3],/tmp/p-native-stack-facts-20261013/after-called.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].argv[5],/tmp/p-native-stack-facts-20261013/after-called/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[33].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].label,after-called-idioms
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv.length,9
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/sections.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/clamp.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[6],/tmp/p-native-stack-facts-20261013/after-called/prepared.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[7],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].argv[8],/tmp/p-native-stack-facts-20261013/after-called/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[34].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].label,after-called-assembly
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/kop-bindings.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[2],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[4],/tmp/p-native-stack-facts-20261013/after-called/idioms.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].argv[6],/tmp/p-native-stack-facts-20261013/after-called/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[35].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].label,after-called-optimize
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/memory.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/bounds.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/cttz.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/returns.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/offsets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[7],"-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[8],/tmp/p-native-stack-facts-20261013/after-called/assembly.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].argv[10],/tmp/p-native-stack-facts-20261013/after-called/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[36].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].label,after-called-memory-lowering
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[2],-passes=p-x86-memory-lower
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[3],/tmp/p-native-stack-facts-20261013/after-called/optimize.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].argv[5],/tmp/p-native-stack-facts-20261013/after-called/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[37].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].label,after-called-refine
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv.length,13
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[1],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/induction.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/loop-counts.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scaled.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/rounded.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/identities.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/roundtrips.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[7],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/tables.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[8],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/scalar-switches.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[9],"-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[10],/tmp/p-native-stack-facts-20261013/after-called/memory-lowering.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[11],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].argv[12],/tmp/p-native-stack-facts-20261013/after-called/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[38].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].label,after-called-types
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv.length,11
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-types.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[2],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/abi.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[3],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/arg-packets.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[4],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/subprograms.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[5],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/fences.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[6],-load-pass-plugin=/tmp/p-native-segment-callers-20261013/wk-tools/wide-integers.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[8],/tmp/p-native-stack-facts-20261013/after-called/refine.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[9],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].argv[10],/tmp/p-native-stack-facts-20261013/after-called/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[39].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].label,after-called-assembly-requirements
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv.length,6
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[0],opt-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[1],-load-pass-plugin=/tmp/p-native-stack-facts-20261013/candidate-assembly.so
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[2],"-passes=p-x86-require-lowered,verify"
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[3],/tmp/p-native-stack-facts-20261013/after-called/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[4],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].argv[5],/tmp/p-native-stack-facts-20261013/after-called/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[40].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].label,after-called-codegen
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[0],llc-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[1],-mtriple=bpf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[2],-mcpu=v3
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[3],-filetype=obj
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[4],/tmp/p-native-stack-facts-20261013/after-called/assembly-requirements.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].argv[6],/tmp/p-native-stack-facts-20261013/after-called/program.o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[41].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].label,after-driver
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv.length,9
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[0],/tmp/p-native-segment-callers-20261013/wk-tools/driver
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[1],--input
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[2],/tmp/p-native-stack-facts-20261013/after-called/types.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[3],--entry
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[4],do_arch_prctl_64
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[5],--btf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[6],/workspaces/repository/.build/p-native-cpu-getters-20261013/image/vmlinux
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[7],--out
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].argv[8],/tmp/p-native-stack-facts-20261013/after-called/driver.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[42].rc,0
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].label,after-load-codegen
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv.length,7
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[0],llc-18
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[1],-mtriple=bpf
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[2],-mcpu=v3
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[3],-filetype=obj
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[4],/tmp/p-native-stack-facts-20261013/after-called/driver.bc
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[5],-o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].argv[6],/tmp/p-native-stack-facts-20261013/after-called/load.o
+p-native-stack-facts-20261013/commands.json.gz,0,json,[43].rc,0
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv.length,16
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[2],-cpu
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[3],host
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[4],-smp
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[5],4
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[6],-m
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[7],1024
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[8],-kernel
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-cpu-getters-20261013/image/arch/x86/boot/bzImage
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[10],-initrd
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[11],/tmp/p-native-stack-facts-20261013/family-callers.initramfs.gz
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[12],-append
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[14],-nographic
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,argv[15],-no-reboot
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,image_sha256,de7f6a7f825d467115bcc224abbb8a61cec2c9e6d07b4c3bf400b5483f3f95d5
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,inputs.stack-family,6b03db9d92bb6146254cc9685919f7b7bf60e1262044f0573d0139ca51c8836d
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,inputs.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,inputs.fields.tsv,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+p-native-stack-facts-20261013/family-callers.command.json.gz,0,json,inputs.caller.o,2a91d4ea8d4795287759fca9d12ecebf9a2d2c329647621702c915a9e2ca93f1
+p-native-stack-facts-20261013/family-callers.guest.json.gz,0,json,complete,true
+p-native-stack-facts-20261013/family-callers.guest.json.gz,0,json,returncode,0
+p-native-stack-facts-20261013/family-callers.guest.json.gz,0,json,elapsed_seconds,11.04433306120336
+p-native-stack-facts-20261013/family-callers.guest.json.gz,0,json,host_reclaimed,true
+p-native-stack-facts-20261013/family-callers.guest.json.gz,0,json,source_admission_claim,false
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,.length,20
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[0],"tail call void @__preempt_count_add(i32 noundef 1) #5, !dbg !48544, !ebpfos.native.entry !20850"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[1],"tail call void asm sideeffect """", ""~{memory}""() #6, !dbg !48544, !srcloc !48546"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[2],"%7 = tail call ptr @get_current() #5, !dbg !48547, !ebpfos.native.entry !20859, !ebpfos.btf.pointee !48549"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[3],"tail call void @native_load_gs_index(i32 noundef 0) #5, !dbg !48568, !ebpfos.native.entry !20863"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[4],"tail call void @x86_gsbase_write_cpu_inactive(i64 noundef %2) #5, !dbg !48569, !ebpfos.native.entry !20877"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[5],"tail call void asm sideeffect """", ""~{memory}""() #6, !dbg !48579, !srcloc !48581"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[6],"%14 = tail call zeroext i1 @__preempt_count_dec_and_test() #5, !dbg !48582, !ebpfos.native.entry !20851"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[7],"tail call void @preempt_schedule_thunk() #6, !dbg !48582"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[8],"tail call void @__preempt_count_add(i32 noundef 1) #5, !dbg !48589, !ebpfos.native.entry !20850"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[9],"tail call void asm sideeffect """", ""~{memory}""() #6, !dbg !48589, !srcloc !48591"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[10],"%20 = tail call ptr @get_current() #5, !dbg !48592, !ebpfos.native.entry !20859, !ebpfos.btf.pointee !48549"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[11],"tail call void @__loadsegment_fs(i16 noundef zeroext 0) #5, !dbg !48599, !ebpfos.native.entry !20848"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[12],"tail call void @x86_fsbase_write_cpu(i64 noundef %2) #5, !dbg !48600, !ebpfos.native.entry !20875"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[13],"tail call void asm sideeffect """", ""~{memory}""() #6, !dbg !48610, !srcloc !48612"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[14],"%27 = tail call zeroext i1 @__preempt_count_dec_and_test() #5, !dbg !48613, !ebpfos.native.entry !20851"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[15],"tail call void @preempt_schedule_thunk() #6, !dbg !48613"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[16],"%31 = tail call i64 @x86_fsbase_read_task(ptr noundef %0) #7, !dbg !48616"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[17],"%user.write.status = tail call i32 @ebpfos_native_put_user_8(i64 %31, ptr %32) #6, !dbg !48618, !ebpfos.native.entry !20858"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[18],"%35 = tail call i64 @x86_gsbase_read_task(ptr noundef %0) #7, !dbg !48620"
+p-native-stack-facts-20261013/before-effect-calls.json.gz,0,json,[19],"%user.write.status1 = tail call i32 @ebpfos_native_put_user_8(i64 %35, ptr %36) #6, !dbg !48622, !ebpfos.native.entry !20858"
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,.length,4
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].arm,before
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].profile,root
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].roots.length,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].stage,assembly-requirements
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].rc,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2158745512
+"
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].arm,before
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].profile,called
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].roots.length,3
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].roots[1],x86_fsbase_read_task
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].roots[2],x86_gsbase_read_task
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].stage,assembly-requirements
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].rc,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2158745512
+"
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].arm,after
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].profile,root
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].roots.length,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].stage,assembly-requirements
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].rc,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[2].diagnostic,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2158745512
+"
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].arm,after
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].profile,called
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].roots.length,3
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].roots[1],x86_fsbase_read_task
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].roots[2],x86_gsbase_read_task
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].stage,assembly-requirements
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].rc,1
+p-native-stack-facts-20261013/compile-setup-first.json.gz,0,json,[3].diagnostic,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64
+unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in do_arch_prctl_64 at line 2158745512
+"
+p-native-stack-facts-20261013/controls.log.gz,1,observation,text,merged_calls PASS
+p-native-stack-facts-20261013/controls.log.gz,2,observation,text,one_call_unproved PASS
+p-native-stack-facts-20261013/controls.log.gz,3,observation,text,all_calls_unproved PASS
+p-native-stack-facts-20261013/controls.log.gz,4,observation,text,stack_observed PASS
+p-native-stack-facts-20261013/controls.log.gz,5,observation,text,other_effect PASS
+p-native-stack-facts-20261013/controls.log.gz,6,observation,text,dynamic_alloca PASS
+p-native-stack-facts-20261013/controls.log.gz,7,observation,text,different_register PASS
+p-native-stack-facts-20261013/controls.log.gz,8,observation,text,changed_restore PASS
+p-native-stack-facts-20261013/controls.log.gz,9,observation,text,noreturn_target PASS
+p-native-stack-facts-20261013/controls.log.gz,10,observation,text,returns_twice_target PASS
+p-native-stack-facts-20261013/controls.log.gz,11,observation,text,naked_target PASS
+p-native-stack-facts-20261013/controls.log.gz,12,observation,text,non_C_ABI PASS
+p-native-stack-facts-20261013/controls.log.gz,13,observation,text,noreturn_site PASS
+p-native-stack-facts-20261013/controls.log.gz,14,observation,text,returns_twice_site PASS
+p-native-stack-facts-20261013/controls.log.gz,15,observation,text,unrelated_stack_read PASS
+p-native-stack-facts-20261013/family-callers.serial.log.gz,1995,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 883518 (timeout)
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,.length,4
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].label,family-close
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].argv.length,3
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].argv[0],/tmp/p-native-stack-facts-20261013/stack-query
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].argv[1],/tmp/p-native-stack-facts-20261013/transport.ll
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].argv[2],/tmp/p-native-stack-facts-20261013/transport-after.ll
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[0].rc,0
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].label,before-family-codegen
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv.length,6
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[0],llc-18
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[1],-mtriple=x86_64-unknown-linux-gnu
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[2],-filetype=obj
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-stack-facts-20261013/before-family.ll
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[4],-o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-stack-facts-20261013/before-family.o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[1].rc,0
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].label,after-family-codegen
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv.length,6
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[0],llc-18
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[1],-mtriple=x86_64-unknown-linux-gnu
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[2],-filetype=obj
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[3],/tmp/p-native-stack-facts-20261013/after-family.ll
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[4],-o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].argv[5],/tmp/p-native-stack-facts-20261013/after-family.o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[2].rc,0
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].label,family-link
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv.length,10
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[0],clang-18
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[1],-O2
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[2],-static
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[3],-fno-pie
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[4],-no-pie
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[5],/tmp/p-native-stack-facts-20261013/family.c
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[6],/tmp/p-native-stack-facts-20261013/before-family.o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[7],/tmp/p-native-stack-facts-20261013/after-family.o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[8],-o
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].argv[9],/tmp/p-native-stack-facts-20261013/stack-family
+p-native-stack-facts-20261013/family-commands.json.gz,0,json,[3].rc,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,call_parameters,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,container_relations,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,field_accesses,4
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,forward_enums,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,pointer_values,6
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,prototypes,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-stack-facts-20261013/before-root-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-stack-facts-20261013/identity.json.gz,0,json,compiler_source_commit,b360273a01b9ea91a4f749fa9bca53924d22dd8c
+p-native-stack-facts-20261013/identity.json.gz,0,json,kernel_commit,0b058769b91ae66a485273a212af835b3e66e7f8
+p-native-stack-facts-20261013/identity.json.gz,0,json,source_unit_input,/workspaces/repository/.build/p-native-extern-debug-20261013/source-unit/source.bc
+p-native-stack-facts-20261013/identity.json.gz,0,json,scope.length,1
+p-native-stack-facts-20261013/identity.json.gz,0,json,scope[0],do_arch_prctl_64
+p-native-stack-facts-20261013/identity.json.gz,0,json,actual_callees.length,2
+p-native-stack-facts-20261013/identity.json.gz,0,json,actual_callees[0],x86_fsbase_read_task
+p-native-stack-facts-20261013/identity.json.gz,0,json,actual_callees[1],x86_gsbase_read_task
+p-native-stack-facts-20261013/identity.json.gz,0,json,busybox_paths,841
+p-native-stack-facts-20261013/identity.json.gz,0,json,declared,210
+p-native-stack-facts-20261013/identity.json.gz,0,json,registered,153
+p-native-stack-facts-20261013/identity.json.gz,0,json,unavailable,57
+p-native-stack-facts-20261013/identity.json.gz,0,json,plugins.baseline-types.so,908800bc911a09ec8ce918d1ef9896747af8b09929e44edcb40bc1c6ff481558
+p-native-stack-facts-20261013/identity.json.gz,0,json,plugins.candidate-types.so,cef0fb35b3271803c0a18135d032e03a886fdb73e26182c1ed926c8a4a2f4f4d
+p-native-stack-facts-20261013/identity.json.gz,0,json,plugins.baseline-assembly.so,7e330930bd46ede806b4c068ccd17842e50fcde4d60465ac5de26c326228bd61
+p-native-stack-facts-20261013/identity.json.gz,0,json,plugins.candidate-assembly.so,5e3ce9259111839d8bf15a5e467040d5c829cfd36eab80345f4a90bc7388d938
+p-native-stack-facts-20261013/identity.json.gz,0,json,plugins.stack-query,a3e3b773129df0d6e5ccbd49de863e5b624348587801ecee48f63e8def3abd0d
+p-native-stack-facts-20261013/identity.json.gz,0,json,image_sha256,de7f6a7f825d467115bcc224abbb8a61cec2c9e6d07b4c3bf400b5483f3f95d5
+p-native-stack-facts-20261013/identity.json.gz,0,json,source_input_sha256,d8395b0d937f406bb5b73156dcd6c5d7b3cc88d4419b87e1fc6a8ba959163794
+p-native-stack-facts-20261013/before-root-codegen.log.gz,1,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-native-stack-facts-20261013/before-root-codegen.log.gz,4,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/p-native-stack-facts-20261013/before-root/assembly-requirements.bc -o /tmp/p-native-stack-facts-20261013/before-root/program.o
+p-native-stack-facts-20261013/before-root-codegen.log.gz,4,field,mtriple,bpf
+p-native-stack-facts-20261013/before-root-codegen.log.gz,4,field,mcpu,v3
+p-native-stack-facts-20261013/before-root-codegen.log.gz,4,field,filetype,obj
+p-native-stack-facts-20261013/before-root-codegen.log.gz,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/p-native-stack-facts-20261013/before-root/assembly-requirements.bc'.
+p-native-stack-facts-20261013/before-root-codegen.log.gz,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@do_arch_prctl_64'
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,.length,4
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].arm,before
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].profile,root
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].roots.length,1
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].stage,codegen
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].rc,-6
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[0].diagnostic,"(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000708a7c69cefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000708a7d023479 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1684479)
+#10 0x0000708a7cfc83cc llvm::SelectionDAGISel::Select_READ_REGISTER(llvm::SDNode*) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16293cc)
+#11 0x0000708a7ecfde48 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x335ee48)
+#12 0x0000708a7cfc511f llvm::SelectionDAGISel::DoInstructionSelection() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x162611f)
+#13 0x0000708a7cfc4790 llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1625790)
+#14 0x0000708a7cfc38de llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16248de)
+#15 0x0000708a7cfc1934 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1622934)
+#16 0x0000708a7cb216b9 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x11826b9)
+#17 0x0000708a7c896772 llvm::FPPassManager::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7772)
+#18 0x0000708a7c89c2f4 llvm::FPPassManager::runOnModule(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd2f4)
+#19 0x0000708a7c896e9f llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7e9f)
+#20 0x0000592a63e3e27f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#21 0x0000708a7b5341ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#22 0x0000708a7b53428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#23 0x0000592a63e38d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)
+"
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].arm,before
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].profile,called
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].roots.length,3
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].roots[1],x86_fsbase_read_task
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].roots[2],x86_gsbase_read_task
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].stage,codegen
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].rc,-6
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[1].diagnostic,"(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f0251fdcefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f0252963479 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1684479)
+#10 0x00007f02529083cc llvm::SelectionDAGISel::Select_READ_REGISTER(llvm::SDNode*) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16293cc)
+#11 0x00007f025463de48 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x335ee48)
+#12 0x00007f025290511f llvm::SelectionDAGISel::DoInstructionSelection() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x162611f)
+#13 0x00007f0252904790 llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1625790)
+#14 0x00007f02529038de llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16248de)
+#15 0x00007f0252901934 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1622934)
+#16 0x00007f02524616b9 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x11826b9)
+#17 0x00007f02521d6772 llvm::FPPassManager::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7772)
+#18 0x00007f02521dc2f4 llvm::FPPassManager::runOnModule(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd2f4)
+#19 0x00007f02521d6e9f llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7e9f)
+#20 0x00006454418cb27f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#21 0x00007f0250e741ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#22 0x00007f0250e7428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#23 0x00006454418c5d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)
+"
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].arm,after
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].profile,root
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].roots.length,1
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].stage,compiled
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].rc,0
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[2].diagnostic,
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].arm,after
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].profile,called
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].roots.length,3
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].roots[1],x86_fsbase_read_task
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].roots[2],x86_gsbase_read_task
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].stage,compiled
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].rc,0
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].diagnostic,
+p-native-stack-facts-20261013/compile-results.json.gz,0,json,[3].object,/tmp/p-native-stack-facts-20261013/after-called/load.o
+p-native-stack-facts-20261013/before-called-codegen.log.gz,1,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-native-stack-facts-20261013/before-called-codegen.log.gz,4,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/p-native-stack-facts-20261013/before-called/assembly-requirements.bc -o /tmp/p-native-stack-facts-20261013/before-called/program.o
+p-native-stack-facts-20261013/before-called-codegen.log.gz,4,field,mtriple,bpf
+p-native-stack-facts-20261013/before-called-codegen.log.gz,4,field,mcpu,v3
+p-native-stack-facts-20261013/before-called-codegen.log.gz,4,field,filetype,obj
+p-native-stack-facts-20261013/before-called-codegen.log.gz,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/p-native-stack-facts-20261013/before-called/assembly-requirements.bc'.
+p-native-stack-facts-20261013/before-called-codegen.log.gz,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@do_arch_prctl_64'
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,.length,20
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[0],"tail call void @__preempt_count_add(i32 noundef 1) #3, !dbg !48544, !ebpfos.native.entry !20850"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[1],"tail call void asm sideeffect """", ""~{memory}""() #4, !dbg !48544, !srcloc !48546"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[2],"%7 = tail call ptr @get_current() #3, !dbg !48547, !ebpfos.native.entry !20859, !ebpfos.btf.pointee !48549"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[3],"tail call void @native_load_gs_index(i32 noundef 0) #3, !dbg !48568, !ebpfos.native.entry !20863"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[4],"tail call void @x86_gsbase_write_cpu_inactive(i64 noundef %2) #3, !dbg !48569, !ebpfos.native.entry !20877"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[5],"tail call void asm sideeffect """", ""~{memory}""() #4, !dbg !48579, !srcloc !48581"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[6],"%14 = tail call zeroext i1 @__preempt_count_dec_and_test() #3, !dbg !48582, !ebpfos.native.entry !20851"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[7],"tail call void @preempt_schedule_thunk() #4, !dbg !48582"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[8],"tail call void @__preempt_count_add(i32 noundef 1) #3, !dbg !48589, !ebpfos.native.entry !20850"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[9],"tail call void asm sideeffect """", ""~{memory}""() #4, !dbg !48589, !srcloc !48591"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[10],"%19 = tail call ptr @get_current() #3, !dbg !48592, !ebpfos.native.entry !20859, !ebpfos.btf.pointee !48549"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[11],"tail call void @__loadsegment_fs(i16 noundef zeroext 0) #3, !dbg !48599, !ebpfos.native.entry !20848"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[12],"tail call void @x86_fsbase_write_cpu(i64 noundef %2) #3, !dbg !48600, !ebpfos.native.entry !20875"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[13],"tail call void asm sideeffect """", ""~{memory}""() #4, !dbg !48610, !srcloc !48612"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[14],"%26 = tail call zeroext i1 @__preempt_count_dec_and_test() #3, !dbg !48613, !ebpfos.native.entry !20851"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[15],"tail call void @preempt_schedule_thunk() #4, !dbg !48613"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[16],"%29 = tail call i64 @x86_fsbase_read_task(ptr noundef %0) #5, !dbg !48616"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[17],"%user.write.status = tail call i32 @ebpfos_native_put_user_8(i64 %29, ptr %30) #6, !dbg !48618, !ebpfos.native.entry !20858"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[18],"%32 = tail call i64 @x86_gsbase_read_task(ptr noundef %0) #5, !dbg !48620"
+p-native-stack-facts-20261013/after-effect-calls.json.gz,0,json,[19],"%user.write.status1 = tail call i32 @ebpfos_native_put_user_8(i64 %32, ptr %33) #6, !dbg !48622, !ebpfos.native.entry !20858"
+p-native-stack-facts-20261013/publication.json.gz,0,json,parent,3a4a6179a691002d6596710c9d9c7514c245205c
+p-native-stack-facts-20261013/publication.json.gz,0,json,commit,3daa001e3d1d747a4d24a49e098050b8572309a9
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs.length,10
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[0],tools/componentizer/plan/asm_register_results.h
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[1],tools/componentizer/plan/asm_stack_call.h
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[2],tools/componentizer/native_set/user_write_results.h
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[3],tools/componentizer/native_set/test_stack_identity_calls.py
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[4],experiments/p-asm-files/native-stack-facts-20261013.md
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[5],experiments/p-asm-files/native-stack-facts-20261013.csv
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[6],docs/lessons/fixed-frame-stacksave-r11.md
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[7],docs/lessons/generated-call-btf-declarations.md
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[8],docs/native-set.md
+p-native-stack-facts-20261013/publication.json.gz,0,json,pathspecs[9],experiments/p-asm-files/STATUS.md
+p-native-stack-facts-20261013/publication.json.gz,0,json,foreign_index_and_shared_hunks_preserved,true
+p-native-stack-facts-20261013/before-called-types.log.gz,2,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":8,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,call_parameters,2
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,container_relations,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,field_accesses,8
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,forward_enums,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,pointer_values,14
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,prototypes,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,read_chain_loads,8
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-stack-facts-20261013/before-called-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-stack-facts-20261013/types-build.log.gz,1,observation,text,In file included from /tmp/p-native-stack-facts-20261013/source/tools/componentizer/btf_type_pass.cpp:35:
+p-native-stack-facts-20261013/types-build.log.gz,2,observation,text,/tmp/p-native-stack-facts-20261013/source/tools/componentizer/native_set/user_write_results.h:133:11: error: no matching member function for call to 'addFnAttr'
+p-native-stack-facts-20261013/types-build.log.gz,11,observation,text,1 error generated.
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,family_cases,8192
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,family_errors,0
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.rc,-13
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.errno,13
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.stage,load
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.load_instructions,237
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.global_functions,0
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.verifier_log_capacity,8388608
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.verifier_log_bytes,24807
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.verifier_log_full,false
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller.verifier_log_level,2
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller_roots.length,3
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller_roots[0],do_arch_prctl_64
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller_roots[1],x86_fsbase_read_task
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,caller_roots[2],x86_gsbase_read_task
+p-native-stack-facts-20261013/guest-results.json.gz,0,json,entry_invoked,false
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,rows,0
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,columns.length,4
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,columns[0],function
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,columns[1],btf_id
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,columns[2],offset
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,columns[3],size
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,malformed_rows,0
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,header_recognized,true
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,preface.length,0
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,schema_known,true
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,schema_source,named header
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,outcomes.length,0
+p-native-stack-facts-20261013/zero-field-authority.tsv.gz,0,json,small_rows.length,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":8,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,call_parameters,2
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,container_relations,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,field_accesses,8
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,forward_enums,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,import_prototypes,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,native_global_scalar_reads,1
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,pointer_values,14
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,prototypes,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,read_chain_loads,8
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-stack-facts-20261013/after-called-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,call_parameters,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,container_argument_contracts,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,container_relations,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,field_accesses,4
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,fixed_memory_equalities,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,forward_enums,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,global_storage_roots,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,import_prototypes,2
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,indexed_object_arguments,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,instruction_reader_contracts,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,integer_pointer_values,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,koperation_pointer_results,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,loop_pointer_values,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,native_global_object_arguments,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,native_global_scalar_reads,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,pointer_exchanges,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,pointer_values,6
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,prototypes,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,read_chain_loads,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,same_object_pointer_differences,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,typed_object_parameters,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,unused_pointer_operands,0
+p-native-stack-facts-20261013/after-root-types.log.gz,2,json_log_field,user_address_copies,0
+p-native-stack-facts-20261013/family-callers/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-stack-facts-20261013/family-callers/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-stack-facts-20261013/family-callers/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,rc,-13
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,errno,13
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,stage,load
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,load_instructions,237
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,global_functions,0
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,verifier_log_capacity,8388608
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,verifier_log_bytes,24807
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,verifier_log_full,false
+p-native-stack-facts-20261013/family-callers/caller.json.gz,0,json,verifier_log_level,2
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,rows,8192
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns.length,7
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[0],case
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[1],mode
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[2],value
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[3],result
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[4],calls
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[5],trace
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,columns[6],matched
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,malformed_rows,0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,header_recognized,true
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,preface.length,0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,schema_known,true
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,schema_source,named header
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.0,4097
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1640503418,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1013894924,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-626608203,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2027789849,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.387282784,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1253281942,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1401159763,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-239387597,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1879848758,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.774565568,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-865929479,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1788468949,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.147924268,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1492647770,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1161847839,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-478709657,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2119199378,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.535204244,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1105283523,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1549131137,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-91487991,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1731924494,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.922474524,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-718029397,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1936363811,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.295848536,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1344701838,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1309737293,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-330816187,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1971271618,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.683119832,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-957353777,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1697041143,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.56503004,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1584069978,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1070408489,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-570144623,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2084334714,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.443782020,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1196705021,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1457662907,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-182910445,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1823349782,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.831052772,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-809456675,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1844949049,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.204430160,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1436124330,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1218314879,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-422239673,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2062697650,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.591697072,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1048776487,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1605629157,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-34875156,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1675492710,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.978985523,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-661566837,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1992916226,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.352358524,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1288221670,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1366239665,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-274326231,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1914773090,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.739625444,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-900885009,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1753526743,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.113006008,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1527551930,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1126892877,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-513662603,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2140816978,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.500281000,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1140223709,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1514208411,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-126297868,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1766912878,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.887564041,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-752984447,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1901491718,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.260935308,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1379641482,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1274822559,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-365755353,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2006192210,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.648202196,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-992305155,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1662105545,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.21581760,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1618978886,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1035500627,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-605069197,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2049396586,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.408860320,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1231643079,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1422784173,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-217714924,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1858337538,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.796139527,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-844413809,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1810065718,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.169506460,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1471062426,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1183394145,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-457175719,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2097618510,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.556793300,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1083708981,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1570672067,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-69815848,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1710401102,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.944047413,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-696491683,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1957971046,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.317438056,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1323068137,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1331352255,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-309134844,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1949754738,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.704717049,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-935834479,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1718589493,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.78085292,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1562487966,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1091971707,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-548586925,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2105877322,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.465355580,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1175131195,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1479250889,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-161238032,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1801835554,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.852625959,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-787913809,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1866547990,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.226012016,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1414482935,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1239928973,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-400557308,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2041181542,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.613294835,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1027259669,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1627167011,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-13333340,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1653903318,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1000562001,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-640009863,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2014454342,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.373932620,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1266550473,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1387828703,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-252661272,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1893255698,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.761207077,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-879336003,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1775128082,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.134588808,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1505903357,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1148506267,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-491983860,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2132604750,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.521870617,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1118648607,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1535749869,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-104753452,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1745322178,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.909136967,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-731445169,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1923032902,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.282517340,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1357978059,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1296404393,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-344074272,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1984675846,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.669779987,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-970756205,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1683703610,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.43163520,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1597327863,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1057075061,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-583411940,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.2071001254,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.430433312,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1210072857,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1444325119,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-196174124,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1836747058,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.817720641,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-822863527,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1831615602,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.191086700,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1449398949,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1205008803,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-435495384,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-2076101230,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.578357757,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-1062181499,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.1592279054,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.-48274040,1
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,counts.result.[other values],3896
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,outcomes.length,0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,numeric.calls.count,8192
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,numeric.calls.min,1.0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,numeric.calls.max,1.0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,numeric.calls.sum,8192.0
+p-native-stack-facts-20261013/family-callers/family.csv.gz,0,json,small_rows.length,0
+p-native-stack-facts-20261013:artifact-counts,0,json,regular_files,114
+p-native-stack-facts-20261013:artifact-counts,0,json,member_bytes,15095840
+p-native-stack-facts-20261013:artifact-counts,0,json,extensions..gz,114

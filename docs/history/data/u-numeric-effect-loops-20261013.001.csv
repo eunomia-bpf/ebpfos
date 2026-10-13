@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+u-numeric-effect-loops-20261013/iterator-pilot-verifier.log.gz,2,observation,text,processed 1293 insns (limit 1000000) max_states_per_insn 2 total_states 135 peak_states 191 mark_read 0
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv.length,16
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[1],-enable-kvm
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[2],-cpu
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[3],host
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[4],-smp
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[5],4
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[6],-m
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[7],1024
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[8],-kernel
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[10],-initrd
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-numeric-effect-loops/guests/iterator-pilot-initramfs.gz
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[12],-append
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[14],-nographic
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,argv[15],-no-reboot
+u-numeric-effect-loops-20261013/iterator-pilot-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-numeric-effect-loops-20261013:artifact-counts,0,json,regular_files,6
+u-numeric-effect-loops-20261013:artifact-counts,0,json,member_bytes,370704
+u-numeric-effect-loops-20261013:artifact-counts,0,json,extensions..gz,6

@@ -1,0 +1,381 @@
+member,line_in_preview,record,key,value
+proto-bpf-ksym-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/1.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-bpf-ksym-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-bpf-ksym-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-bpf-ksym-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/shape"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/0.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/clean.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-bpf-ksym-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/native-ir.log.gz,152,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bpf-ksym-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/control""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-bpf-ksym-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/ir-16.log.gz,195,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-bpf-ksym-20261013-02/ir-16.log.gz,348,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-bpf-ksym-20261013-02/ir-16.log.gz,507,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,508,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,513,observation,text,"!8 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7f32e1b9a5f020ab3c453d362957749f"")"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,518,observation,text,"!13 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,545,observation,text,"!40 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bpf-ksym-20261013-02/ir-16.log.gz,558,observation,text,"!53 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bpf-ksym-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/shape"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-bpf-ksym-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-bpf-ksym-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/ir-1.log.gz,195,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-bpf-ksym-20261013-02/ir-1.log.gz,348,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-bpf-ksym-20261013-02/ir-1.log.gz,380,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,381,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,386,observation,text,"!8 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7f32e1b9a5f020ab3c453d362957749f"")"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,391,observation,text,"!13 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,418,observation,text,"!40 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bpf-ksym-20261013-02/ir-1.log.gz,431,observation,text,"!53 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bpf-ksym-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/16.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/compiled-guest/initramfs.gz
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-bpf-ksym-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-bpf-ksym-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/ir-0.log.gz,170,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !193"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,246,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,252,observation,text,"switch i64 %4, label %invalid ["
+proto-bpf-ksym-20261013-02/ir-0.log.gz,280,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,281,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,286,observation,text,"!8 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7f32e1b9a5f020ab3c453d362957749f"")"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,291,observation,text,"!13 = !DIFile(filename: ""results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ab5b99da1e093f401a0edadc7bca84ad"")"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,318,observation,text,"!40 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bpf-ksym-20261013-02/ir-0.log.gz,331,observation,text,"!53 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bpf-ksym-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/0.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-bpf-ksym-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-bpf-ksym-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[3],872378
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native-guest/initramfs.gz
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-bpf-ksym-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],872378
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/compiled-guest/initramfs.gz
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-bpf-ksym-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-bpf-ksym-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bpf-ksym-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,source,results/proto-bpf-ksym-20261013-preflight/leaf.bc.gz
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,function,bpf_ksym_find
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-bpf-ksym-20261013-02/context.json.gz,0,json,scope,"Original latched-tree lookup; private range trees and scripted source read histories, no NMI or whole-image batch"
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native-guest/initramfs.gz
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-bpf-ksym-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-bpf-ksym-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/source-ir.log.gz,82,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bpf-ksym-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/shape""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-bpf-ksym-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-bpf-ksym-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/shape.cpp:3:
+proto-bpf-ksym-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/sources/bpf-ksym-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-bpf-ksym-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/16.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-bpf-ksym-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-bpf-ksym-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-bpf-ksym-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bpf-ksym-20261013-02/native-serial.log.gz,1472,observation,text,PROTO_RESULTS_END
+proto-bpf-ksym-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-bpf-ksym-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-bpf-ksym-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bpf-ksym-20261013-02/compiled-serial.log.gz,998,observation,text,PROTO_RESULTS_END
+proto-bpf-ksym-20261013-02/extract-first.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/bpf-ksym-verified-steps/extract.py"", ""--raw"", ""results/proto-bpf-ksym-20261013-02""], ""rc"": 1}"
+proto-bpf-ksym-20261013-02/extract-first.log.gz,1,json_log_field,rc,1
+proto-bpf-ksym-20261013-02/extract-first.log.gz,3,observation,text,"File ""/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/extract.py"", line 114, in <module>"
+proto-bpf-ksym-20261013-02/extract-first.log.gz,6,observation,text,"File ""/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/extract.py"", line 18, in main"
+proto-bpf-ksym-20261013-02/extract-final.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/bpf-ksym-verified-steps/extract.py"", ""--raw"", ""results/proto-bpf-ksym-20261013-02""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/extract-final.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/shape"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.function,bpf_ksym_find
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.failure_owner,U
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,blocker.callee,bpf_ksym_find
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-bpf-ksym-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-bpf-ksym-20261013-02/global-binding-body-comparison.json.gz,0,json,ksym_native,true
+proto-bpf-ksym-20261013-02/global-binding-body-comparison.json.gz,0,json,ksym_traced,true
+proto-bpf-ksym-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/shape"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bpf-ksym-20261013-02/work/1.o""], ""rc"": 0}"
+proto-bpf-ksym-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-bpf-ksym-20261013-02/compiled/1-verifier.log.gz,1524,observation,text,stack depth 0+0+0+0
+proto-bpf-ksym-20261013-02/compiled/1-verifier.log.gz,1525,observation,text,processed 434 insns (limit 1000000) max_states_per_insn 2 total_states 28 peak_states 28 mark_read 0
+proto-bpf-ksym-20261013-02/compiled/0-verifier.log.gz,709,observation,text,infinite loop detected at insn 56
+proto-bpf-ksym-20261013-02/compiled/0-verifier.log.gz,713,observation,text,stack depth 0+16+0+0
+proto-bpf-ksym-20261013-02/compiled/0-verifier.log.gz,714,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,rows,5185
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns.length,23
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-bpf-ksym-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-bpf-ksym-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-bpf-ksym-20261013-02/compiled/kernel.log.gz,349,observation,text,"[    2.036525] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-bpf-ksym-20261013-02/compiled/kernel.log.gz,356,observation,text,[    2.051896] busybox (69) used greatest stack depth: 13848 bytes left
+proto-bpf-ksym-20261013-02/compiled/kernel.log.gz,357,observation,text,[    2.056999] busybox (70) used greatest stack depth: 13840 bytes left
+proto-bpf-ksym-20261013-02/compiled/kernel.log.gz,363,observation,text,[    9.088431] control (74) used greatest stack depth: 13032 bytes left
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],247
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1279
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],181376
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],310
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1564
+proto-bpf-ksym-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],181376
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],5184
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-bpf-ksym-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,71,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,84,observation,text,libbpf: prog 'ksym_entry': BPF program load failed: -EINVAL
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,85,observation,text,libbpf: prog 'ksym_entry': failed to load: -EINVAL
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,86,observation,text,libbpf: failed to load object '/0.o'
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,157,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bpf-ksym-20261013-02/compiled/control.log.gz,257,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bpf-ksym-20261013-02/compiled/16-verifier.log.gz,1862,observation,text,stack depth 0+0+0+0+0
+proto-bpf-ksym-20261013-02/compiled/16-verifier.log.gz,1863,observation,text,processed 497 insns (limit 1000000) max_states_per_insn 2 total_states 36 peak_states 36 mark_read 0
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,rows,2592
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns.length,13
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[1],nodes
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[2],shape
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[3],query
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[4],retries
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[5],sequence
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[6],initial_original
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[7],result
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[8],final_original
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[9],expected
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[10],events
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,columns[12],errors
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.0,2226
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968320,78
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295006624,72
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968928,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969536,6
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295007232,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294970144,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971968,6
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295008448,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294977440,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294986560,6
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295015744,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4294987168,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295006016,6
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,counts.result.4295025472,24
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,outcomes.length,2592
+proto-bpf-ksym-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-bpf-ksym-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-bpf-ksym-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.838917] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-bpf-ksym-20261013-02/native/kernel.log.gz,356,observation,text,[    1.854926] busybox (68) used greatest stack depth: 13848 bytes left
+proto-bpf-ksym-20261013-02/native/kernel.log.gz,357,observation,text,[    1.872319] busybox (71) used greatest stack depth: 13808 bytes left
+proto-bpf-ksym-20261013-02:artifact-counts,0,json,regular_files,83
+proto-bpf-ksym-20261013-02:artifact-counts,0,json,member_bytes,2683843
+proto-bpf-ksym-20261013-02:artifact-counts,0,json,extensions..gz,83

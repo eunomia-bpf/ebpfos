@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+proto-bpf-ksym-20261013-run-01.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py"", line 65, in <module>"
+proto-bpf-ksym-20261013-run-01.log.gz,5,observation,text,"File ""/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py"", line 52, in main"
+proto-bpf-ksym-20261013-run-01.log.gz,7,observation,text,"File ""/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py"", line 10, in command"
+proto-bpf-ksym-20261013-run-01.log.gz,10,observation,text,RuntimeError: control-build: /usr/bin/ld: /workspaces/repository/results/proto-bpf-ksym-20261013-01/work/native.o:(.data..cacheline_aligned+0x0): multiple definition of `bpf_tree'; /tmp/control-ba9c66.o:(.bss+0x0): first defined here
+proto-bpf-ksym-20261013-run-01.log.gz,11,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+proto-bpf-ksym-20261013-run-01.log.gz:artifact-counts,0,json,regular_files,1
+proto-bpf-ksym-20261013-run-01.log.gz:artifact-counts,0,json,member_bytes,583
+proto-bpf-ksym-20261013-run-01.log.gz:artifact-counts,0,json,extensions..gz,1

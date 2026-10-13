@@ -1,0 +1,215 @@
+member,line_in_preview,record,key,value
+u-private-construction-20261013/initializer-before-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/cell-controls"", ""/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc"", ""pcpu_create_chunk"", ""80""], ""rc"": 0}"
+u-private-construction-20261013/initializer-before-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/allocator-scope-serial.log.gz,226,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 908786 (timeout)
+u-private-construction-20261013/pcpu_alloc_first_chunk-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-allocator-publication/selected/11723.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_alloc_first_chunk-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/initializer-after-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/cell-controls"", ""/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc"", ""pcpu_create_chunk"", ""80""], ""rc"": 0}"
+u-private-construction-20261013/initializer-after-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/pcpu_next_md_free_region-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-callback-regression-kvm/pcpu_next_md_free_region-final-driver.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_next_md_free_region-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/construction-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_image_field_construction.cpp"", ""-o"", ""/workspaces/repository/.build/u-private-construction/construction-controls"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2""], ""rc"": 0}"
+u-private-construction-20261013/construction-controls-build.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/construction-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/construction-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/effect-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/effect-controls""], ""rc"": 0}"
+u-private-construction-20261013/effect-controls.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/fixture-before-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/cell-controls"", ""/workspaces/repository/.build/u-private-construction/fixture.bc"", ""construct"", ""0""], ""rc"": 0}"
+u-private-construction-20261013/fixture-before-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/constructor-with-init-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/constructor-with-init-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_next_md_free_region.o'
+u-private-construction-20261013/final-artifacts.json.gz,0,json,.length,11
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[0].path,/workspaces/repository/.build/u-private-construction/fixture.bc
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[0].bytes,8324
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[0].sha256,dc64e0a0a993c70d50d184fb6e6c739aad11c496c442eaaeb9dd30be317c5eb5
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[1].path,/workspaces/repository/.build/u-private-construction/fixture-analysis.bc
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[1].bytes,8084
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[1].sha256,04e309b144e66d792280c29e884b3fdd80a8346f546f952af80b54a67876238e
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[2].path,/workspaces/repository/.build/u-private-construction/fixture.o
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[2].bytes,12384
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[2].sha256,19cea0ea3199c21e4be280b70d4ad5e5c9872f0273e6c08af9783f999449e79d
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[3].path,/workspaces/repository/.build/u-private-construction/native.bc
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[3].bytes,8928
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[3].sha256,adf0bc141a6f3522bf49f94a02e05f31a82710359744b8646bccf460328d85bd
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[4].path,/workspaces/repository/.build/u-private-construction/native.o
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[4].bytes,8064
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[4].sha256,e8ecc19fa050f4f5bbee5acabde7615d2e98203690a4c36f6e64950fadce18e9
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[5].path,/workspaces/repository/.build/u-private-construction/native
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[5].bytes,789224
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[5].sha256,850f56f10672f64ed5978498c8c79e3e42a7a666d3abcafce653241937a780d6
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[6].path,/workspaces/repository/.build/u-private-construction/bpf
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[6].bytes,5211568
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[6].sha256,44709c1bb54bf4dc0951f2ae75f03569e4d40365672ab0c5c1311f1622926b9c
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[7].path,/workspaces/repository/.build/u-private-construction/field-tool
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[7].bytes,566512
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[7].sha256,36e8e961410bc38188fcac1f69a9d063d14d9828958645642cb7ee4cdebbfb5c
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[8].path,/workspaces/repository/.build/u-private-construction/private-controls
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[8].bytes,120568
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[8].sha256,a7ea3cddd7888c1fc41e479ac824349c679670b0edc3859823c3020205a6faa3
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[9].path,/workspaces/repository/.build/u-private-construction/cell-controls
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[9].bytes,97184
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[9].sha256,0b7c63cc3ec708760544aaebb1c26a9b53b92fc6106937c78826efc76749c351
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[10].path,/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[10].bytes,9660668
+u-private-construction-20261013/final-artifacts.json.gz,0,json,[10].sha256,422e4909e3c499354675f7edbd9cee2eb3f5b94e061b128b04f0e26c82844e77
+u-private-construction-20261013/private-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/private-controls""], ""rc"": 0}"
+u-private-construction-20261013/private-controls.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/cell-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_source_field_cell_forwarding.cpp"", ""-o"", ""/workspaces/repository/.build/u-private-construction/cell-controls"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2""], ""rc"": 0}"
+u-private-construction-20261013/cell-controls-build.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/cell-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/cell-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/returned-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/returned-controls""], ""rc"": 0}"
+u-private-construction-20261013/returned-controls.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/returned-controls.log.gz,3,observation,text,"null_failure,1,v,1,0"
+u-private-construction-20261013/pcpu_create_chunk-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-allocator-publication/selected/11690.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_create_chunk-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/postconditions.log.gz,1,observation,text,"{""argv"": [""python3"", ""-I"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_pointer_field_postconditions.py"", ""--tool"", ""/workspaces/repository/.build/u-private-construction/field-tool"", ""--out"", ""/workspaces/repository/.build/u-private-construction/postconditions""], ""rc"": 0}"
+u-private-construction-20261013/postconditions.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv.length,16
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[2],-cpu
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[3],host
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[4],-smp
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[5],4
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[6],-m
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[7],1024
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[8],-kernel
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[10],-initrd
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-private-construction/guests/bpf-initramfs.gz
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[12],-append
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[14],-nographic
+u-private-construction-20261013/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-private-construction-20261013/bpf-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-private-construction-20261013/pcpu_chunk_refresh_hint-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-callback-regression-kvm/pcpu_chunk_refresh_hint-final-driver.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_chunk_refresh_hint-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/pcpu_create_chunk-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-allocator-publication/selected/11690.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_create_chunk-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_create_chunk-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/cell-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/cell-controls""], ""rc"": 0}"
+u-private-construction-20261013/cell-controls.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/private-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_source_private_object.cpp"", ""-o"", ""/workspaces/repository/.build/u-private-construction/private-controls"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2""], ""rc"": 0}"
+u-private-construction-20261013/private-controls-build.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/private-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/private-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/bpf-verifier.log.gz,2,observation,text,processed 134 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+u-private-construction-20261013/boundary-before-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/cell-controls"", ""/workspaces/repository/.build/u-private-construction/fixture-analysis.bc"", ""construct"", ""0""], ""rc"": 0}"
+u-private-construction-20261013/boundary-before-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.load.log.gz,5,observation,text,libbpf: failed to load object '/pcpu_chunk_refresh_hint.o'
+u-private-construction-20261013/fixture-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-private-construction/fixture.bc"", ""--btf"", ""/workspaces/repository/.build/u-private-construction/fixture.o"", ""--table"", ""/workspaces/repository/.build/u-private-construction/fixture-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/fixture-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/fixture-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/fixture-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/fixture-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/fixture-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/fixture-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/fixture-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/boundary-after-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/cell-controls"", ""/workspaces/repository/.build/u-private-construction/fixture-analysis.bc"", ""construct"", ""0""], ""rc"": 0}"
+u-private-construction-20261013/boundary-after-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/effect-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_source_call_field_writes.cpp"", ""-o"", ""/workspaces/repository/.build/u-private-construction/effect-controls"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2""], ""rc"": 0}"
+u-private-construction-20261013/effect-controls-build.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/effect-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/effect-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/fixture-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-private-construction/fixture.bc"", ""--btf"", ""/workspaces/repository/.build/u-private-construction/fixture.o"", ""--table"", ""/workspaces/repository/.build/u-private-construction/fixture-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/fixture-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/fixture-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/fixture-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/fixture-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/fixture-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/fixture-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/fixture-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/native-command.json.gz,0,json,argv.length,16
+u-private-construction-20261013/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-private-construction-20261013/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-private-construction-20261013/native-command.json.gz,0,json,argv[2],-cpu
+u-private-construction-20261013/native-command.json.gz,0,json,argv[3],host
+u-private-construction-20261013/native-command.json.gz,0,json,argv[4],-smp
+u-private-construction-20261013/native-command.json.gz,0,json,argv[5],4
+u-private-construction-20261013/native-command.json.gz,0,json,argv[6],-m
+u-private-construction-20261013/native-command.json.gz,0,json,argv[7],1024
+u-private-construction-20261013/native-command.json.gz,0,json,argv[8],-kernel
+u-private-construction-20261013/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-private-construction-20261013/native-command.json.gz,0,json,argv[10],-initrd
+u-private-construction-20261013/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-private-construction/guests/native-initramfs.gz
+u-private-construction-20261013/native-command.json.gz,0,json,argv[12],-append
+u-private-construction-20261013/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-private-construction-20261013/native-command.json.gz,0,json,argv[14],-nographic
+u-private-construction-20261013/native-command.json.gz,0,json,argv[15],-no-reboot
+u-private-construction-20261013/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-private-construction-20261013/fixture-after-effects.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/cell-controls"", ""/workspaces/repository/.build/u-private-construction/fixture.bc"", ""construct"", ""0""], ""rc"": 0}"
+u-private-construction-20261013/fixture-after-effects.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv.length,16
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[2],-cpu
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[3],host
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[4],-smp
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[5],4
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[6],-m
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[7],1024
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[8],-kernel
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[10],-initrd
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-private-construction/guests/allocator-scope-initramfs.gz
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[12],-append
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[14],-nographic
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,argv[15],-no-reboot
+u-private-construction-20261013/allocator-scope-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-private-construction-20261013/source-inputs.json.gz,0,json,head,fb98eb609f856ff70b4d299d4808f34c7730d058
+u-private-construction-20261013/source-inputs.json.gz,0,json,inputs.length,2
+u-private-construction-20261013/source-inputs.json.gz,0,json,inputs[0].path,/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc
+u-private-construction-20261013/source-inputs.json.gz,0,json,inputs[0].sha256,422e4909e3c499354675f7edbd9cee2eb3f5b94e061b128b04f0e26c82844e77
+u-private-construction-20261013/source-inputs.json.gz,0,json,inputs[1].path,/workspaces/repository/tests/typed-kernel-memory/private_construction_entry.c
+u-private-construction-20261013/source-inputs.json.gz,0,json,inputs[1].sha256,c9ed5d888cbf3d6ff3b08c44654d2c415176a787598dbecf91faa5bfa06b6349
+u-private-construction-20261013/returned-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""/workspaces/repository/.build/u-private-construction/after/tools/componentizer/idioms/test_returned_field_postconditions.cpp"", ""-o"", ""/workspaces/repository/.build/u-private-construction/returned-controls"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2""], ""rc"": 0}"
+u-private-construction-20261013/returned-controls-build.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/returned-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/returned-controls-build.log.gz,1,field,std,"c++17"","
+u-private-construction-20261013/table-inputs.json.gz,0,json,.length,6
+u-private-construction-20261013/table-inputs.json.gz,0,json,[0].name,pcpu_create_chunk
+u-private-construction-20261013/table-inputs.json.gz,0,json,[0].path,/workspaces/repository/.build/u-allocator-publication/selected/11690.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[0].sha256,27c474d0eea5b9408cc9e6f2747e60d0c5986bc54d4ddbfbd2a1c2cef63dae18
+u-private-construction-20261013/table-inputs.json.gz,0,json,[1].name,pcpu_alloc_first_chunk
+u-private-construction-20261013/table-inputs.json.gz,0,json,[1].path,/workspaces/repository/.build/u-allocator-publication/selected/11723.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[1].sha256,c5ec8369ba14d04626e027d0e6cfcf20a581e2328add1f71b7ba15839d058a5c
+u-private-construction-20261013/table-inputs.json.gz,0,json,[2].name,constructor-with-init
+u-private-construction-20261013/table-inputs.json.gz,0,json,[2].path,/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[2].sha256,422e4909e3c499354675f7edbd9cee2eb3f5b94e061b128b04f0e26c82844e77
+u-private-construction-20261013/table-inputs.json.gz,0,json,[3].name,fixture
+u-private-construction-20261013/table-inputs.json.gz,0,json,[3].path,/workspaces/repository/.build/u-private-construction/fixture.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[3].sha256,dc64e0a0a993c70d50d184fb6e6c739aad11c496c442eaaeb9dd30be317c5eb5
+u-private-construction-20261013/table-inputs.json.gz,0,json,[4].name,pcpu_next_md_free_region
+u-private-construction-20261013/table-inputs.json.gz,0,json,[4].path,/workspaces/repository/.build/u-callback-regression-kvm/pcpu_next_md_free_region-final-driver.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[4].sha256,118833c217cc97d523f098481e5599e2e9299c22c91a96bf4af747d4fdab4d43
+u-private-construction-20261013/table-inputs.json.gz,0,json,[5].name,pcpu_chunk_refresh_hint
+u-private-construction-20261013/table-inputs.json.gz,0,json,[5].path,/workspaces/repository/.build/u-callback-regression-kvm/pcpu_chunk_refresh_hint-final-driver.bc
+u-private-construction-20261013/table-inputs.json.gz,0,json,[5].sha256,96b590e6b1e0f478859341b31568dc9265c44648b716637bf4897ffe65c86622
+u-private-construction-20261013/pcpu_alloc_first_chunk-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-allocator-publication/selected/11723.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_alloc_first_chunk-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_alloc_first_chunk-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/pcpu_chunk_refresh_hint-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/field-tool"", ""--input"", ""/workspaces/repository/.build/u-callback-regression-kvm/pcpu_chunk_refresh_hint-final-driver.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_chunk_refresh_hint-after.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_chunk_refresh_hint-after.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/fixture-boundary.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--delete"", ""--func=stage"", ""/workspaces/repository/.build/u-private-construction/fixture.bc"", ""-o"", ""/workspaces/repository/.build/u-private-construction/fixture-analysis.bc""], ""rc"": 0}"
+u-private-construction-20261013/fixture-boundary.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/fixture-boundary.log.gz,1,field,func,"stage"","
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,rc,-13
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,errno,13
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,stage,load
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,load_instructions,118
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,global_functions,0
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,verifier_log_capacity,8388608
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,verifier_log_bytes,29940
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,verifier_log_full,false
+u-private-construction-20261013/allocator-scope-pcpu_next_md_free_region.json.gz,0,json,verifier_log_level,2
+u-private-construction-20261013/construction-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-private-construction/construction-controls""], ""rc"": 0}"
+u-private-construction-20261013/construction-controls.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,rc,-22
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,errno,22
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,stage,load
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,load_instructions,341
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,global_functions,0
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_capacity,8388608
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_bytes,59381
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_full,false
+u-private-construction-20261013/allocator-scope-pcpu_chunk_refresh_hint.json.gz,0,json,verifier_log_level,2
+u-private-construction-20261013/pcpu_next_md_free_region-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-callback-regression-kvm/pcpu_next_md_free_region-final-driver.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/pcpu_next_md_free_region-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/pcpu_next_md_free_region-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013/constructor-with-init-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-initializer-field-effects/field-tool"", ""--input"", ""/workspaces/repository/.build/u-source-field-effects/constructor-with-init.bc"", ""--btf"", ""/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.fields"", ""--report"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.writers"", ""--nullability"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.postconditions"", ""--construction-calls"", ""/workspaces/repository/.build/u-private-construction/constructor-with-init-before.calls""], ""rc"": 0}"
+u-private-construction-20261013/constructor-with-init-before.log.gz,1,json_log_field,rc,0
+u-private-construction-20261013:artifact-counts,0,json,regular_files,59
+u-private-construction-20261013:artifact-counts,0,json,member_bytes,10708655
+u-private-construction-20261013:artifact-counts,0,json,extensions..gz,59

@@ -1,0 +1,361 @@
+member,line_in_preview,record,key,value
+proto-rb-erase-cached-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/1.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-rb-erase-cached-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-rb-erase-cached-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-rb-erase-cached-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/0.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/clean.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-rb-erase-cached-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/native-ir.log.gz,1188,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rb-erase-cached-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/control""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,297,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1664,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1831,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1832,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1835,observation,text,"!6 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e30c01c717531283af69ee38a89c094f"")"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1840,observation,text,"!11 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1865,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rb-erase-cached-20261013-02/ir-16.log.gz,1878,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rb-erase-cached-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-rb-erase-cached-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,297,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1664,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1704,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1705,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1708,observation,text,"!6 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e30c01c717531283af69ee38a89c094f"")"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1713,observation,text,"!11 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1738,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rb-erase-cached-20261013-02/ir-1.log.gz,1751,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rb-erase-cached-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/16.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/compiled-guest/initramfs.gz
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-rb-erase-cached-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rb-erase-cached-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,193,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !175"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,856,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,862,observation,text,"switch i64 %4, label %invalid ["
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,890,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,891,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,894,observation,text,"!6 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e30c01c717531283af69ee38a89c094f"")"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,899,observation,text,"!11 = !DIFile(filename: ""results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""437ae08a8496cddcebcfde6104a22103"")"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,924,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rb-erase-cached-20261013-02/ir-0.log.gz,937,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rb-erase-cached-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/0.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-rb-erase-cached-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-rb-erase-cached-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[3],894280
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native-guest/initramfs.gz
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rb-erase-cached-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],894280
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/compiled-guest/initramfs.gz
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rb-erase-cached-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rb-erase-cached-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rb-erase-cached-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,source,results/proto-rb-erase-cached-20261013-preflight/leaf.bc.gz
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,function,rb_erase_cached
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-rb-erase-cached-20261013-02/context.json.gz,0,json,scope,"Original cached RB-tree deletion and actual erasure callee; private valid trees and partial mutations, no whole-image batch"
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native-guest/initramfs.gz
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-rb-erase-cached-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rb-erase-cached-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/source-ir.log.gz,534,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/shape""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/shape.cpp:3:
+proto-rb-erase-cached-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/sources/rb-erase-cached-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rb-erase-cached-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/16.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-rb-erase-cached-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-rb-erase-cached-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-rb-erase-cached-20261013-02/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-rb-erase-cached-20261013-02/native-serial.log.gz,26397,observation,text,PROTO_RESULTS_END
+proto-rb-erase-cached-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-rb-erase-cached-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rb-erase-cached-20261013-02/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-rb-erase-cached-20261013-02/compiled-serial.log.gz,1633,observation,text,PROTO_RESULTS_END
+proto-rb-erase-cached-20261013-02/extract-final.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/rb-erase-cached-verified-steps/extract.py"", ""--raw"", ""results/proto-rb-erase-cached-20261013-02""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/extract-final.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.function,rb_erase_cached
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.failure_owner,U
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,blocker.callee,rb_erase_cached
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-rb-erase-cached-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-rb-erase-cached-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/shape"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rb-erase-cached-20261013-02/work/1.o""], ""rc"": 0}"
+proto-rb-erase-cached-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-rb-erase-cached-20261013-02/compiled/1-verifier.log.gz,4970,observation,text,stack depth 0+0+0+0+0
+proto-rb-erase-cached-20261013-02/compiled/1-verifier.log.gz,4971,observation,text,processed 1388 insns (limit 1000000) max_states_per_insn 0 total_states 108 peak_states 108 mark_read 0
+proto-rb-erase-cached-20261013-02/compiled/0-verifier.log.gz,2568,observation,text,infinite loop detected at insn 34
+proto-rb-erase-cached-20261013-02/compiled/0-verifier.log.gz,2572,observation,text,stack depth 0+24+0+0+0
+proto-rb-erase-cached-20261013-02/compiled/0-verifier.log.gz,2573,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,rows,4009
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns.length,23
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-rb-erase-cached-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,347,observation,text,[    1.205291] kwatchdog (72) used greatest stack depth: 15536 bytes left
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,351,observation,text,[    2.205261] kwatchdog (73) used greatest stack depth: 15048 bytes left
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,357,observation,text,"[    2.292227] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,364,observation,text,[    2.301727] busybox (74) used greatest stack depth: 13848 bytes left
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,365,observation,text,[    2.310276] busybox (76) used greatest stack depth: 13808 bytes left
+proto-rb-erase-cached-20261013-02/compiled/kernel.log.gz,366,observation,text,[    6.158411] control (79) used greatest stack depth: 12936 bytes left
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],983
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],5225
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],119840
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],1046
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],5510
+proto-rb-erase-cached-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],119840
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],4008
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-rb-erase-cached-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,150,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,257,observation,text,libbpf: prog 'cached_erase_entry': BPF program load failed: -EINVAL
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,258,observation,text,libbpf: prog 'cached_erase_entry': failed to load: -EINVAL
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,259,observation,text,libbpf: failed to load object '/0.o'
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,409,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rb-erase-cached-20261013-02/compiled/control.log.gz,682,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rb-erase-cached-20261013-02/compiled/16-verifier.log.gz,5308,observation,text,stack depth 0+0+0+0+0+0
+proto-rb-erase-cached-20261013-02/compiled/16-verifier.log.gz,5309,observation,text,processed 1451 insns (limit 1000000) max_states_per_insn 0 total_states 116 peak_states 116 mark_read 0
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,rows,2004
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns.length,13
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[1],shape
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[2],pattern
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[3],nodes
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[4],target
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[5],completion
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[6],expected_completion
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[7],events
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[8],writes
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[9],model_errors
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[10],trace_errors
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[11],access_errors
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,columns[12],errors
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,outcomes.length,0
+proto-rb-erase-cached-20261013-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-rb-erase-cached-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rb-erase-cached-20261013-02/native/kernel.log.gz,349,observation,text,"[    0.734643] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rb-erase-cached-20261013-02/native/kernel.log.gz,356,observation,text,[    0.742556] busybox (71) used greatest stack depth: 13848 bytes left
+proto-rb-erase-cached-20261013-02:artifact-counts,0,json,regular_files,80
+proto-rb-erase-cached-20261013-02:artifact-counts,0,json,member_bytes,6806719
+proto-rb-erase-cached-20261013-02:artifact-counts,0,json,extensions..gz,80

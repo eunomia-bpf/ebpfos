@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+proto-trace-format-20261013-preflight/graph.tsv,0,json,rows,0
+proto-trace-format-20261013-preflight/graph.tsv,0,json,columns.length,3
+proto-trace-format-20261013-preflight/graph.tsv,0,json,columns[0],caller
+proto-trace-format-20261013-preflight/graph.tsv,0,json,columns[1],callee
+proto-trace-format-20261013-preflight/graph.tsv,0,json,columns[2],kind
+proto-trace-format-20261013-preflight/graph.tsv,0,json,malformed_rows,0
+proto-trace-format-20261013-preflight/graph.tsv,0,json,header_recognized,true
+proto-trace-format-20261013-preflight/graph.tsv,0,json,preface.length,0
+proto-trace-format-20261013-preflight/graph.tsv,0,json,schema_known,true
+proto-trace-format-20261013-preflight/graph.tsv,0,json,schema_source,named header
+proto-trace-format-20261013-preflight/graph.tsv,0,json,outcomes.length,0
+proto-trace-format-20261013-preflight/graph.tsv,0,json,small_rows.length,0
+proto-trace-format-20261013-preflight/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/trace-event-next-verified-steps/shape.cpp"", ""-o"", ""results/proto-trace-format-20261013-preflight/shape""], ""rc"": 0}"
+proto-trace-format-20261013-preflight/shape-build.log.gz,1,json_log_field,rc,0
+proto-trace-format-20261013-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-format-20261013-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-format-20261013-preflight/shape-build.log.gz,2,observation,text,In file included from experiments/proto/trace-event-next-verified-steps/shape.cpp:3:
+proto-trace-format-20261013-preflight/shape-build.log.gz,3,observation,text,experiments/proto/trace-event-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-trace-format-20261013-preflight/extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-trace-format-20261013-preflight/members"", ""--entry"", ""t_next.7629"", ""--out"", ""results/proto-trace-format-20261013-preflight/selected.bc"", ""--graph"", ""results/proto-trace-format-20261013-preflight/graph.tsv""], ""rc"": 0}"
+proto-trace-format-20261013-preflight/extraction.log.gz,1,json_log_field,rc,0
+proto-trace-format-20261013-preflight:artifact-counts,0,json,regular_files,6
+proto-trace-format-20261013-preflight:artifact-counts,0,json,member_bytes,32402084
+proto-trace-format-20261013-preflight:artifact-counts,0,json,extensions..gz,5
+proto-trace-format-20261013-preflight:artifact-counts,0,json,extensions..tsv,1

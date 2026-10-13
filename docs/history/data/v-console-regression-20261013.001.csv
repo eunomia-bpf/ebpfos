@@ -1,0 +1,462 @@
+member,line_in_preview,record,key,value
+v-console-regression-20261013/prepared-objects.json.gz,0,json,.length,1
+v-console-regression-20261013/prepared-objects.json.gz,0,json,[0].load_id,35132
+v-console-regression-20261013/prepared-objects.json.gz,0,json,[0].arm,prepared-entry
+v-console-regression-20261013/prepared-objects.json.gz,0,json,[0].sha256,e246fdaa51a5456f4a797e7cad44e88a017d726fe787f8cef82f6b3374c2f072
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.rc,-22
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.errno,22
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.stage,load
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.load_instructions,341
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.global_functions,0
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.verifier_log_capacity,8388608
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.verifier_log_bytes,3418467
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.verifier_log_full,false
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.verifier_log_level,2
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.verifier_log,"infinite loop detected at insn 341
+processed 6539 insns (limit 1000000) max_states_per_insn 7 total_states 248 peak_states 136 mark_read 0"
+v-console-regression-20261013/prepared-records.json.gz,0,json,35132.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/35132.o'
+"
+v-console-regression-20261013/records.json.gz,0,json,15132.rc,-13
+v-console-regression-20261013/records.json.gz,0,json,15132.errno,13
+v-console-regression-20261013/records.json.gz,0,json,15132.stage,load
+v-console-regression-20261013/records.json.gz,0,json,15132.load_instructions,325
+v-console-regression-20261013/records.json.gz,0,json,15132.global_functions,0
+v-console-regression-20261013/records.json.gz,0,json,15132.verifier_log_capacity,8388608
+v-console-regression-20261013/records.json.gz,0,json,15132.verifier_log_bytes,210968
+v-console-regression-20261013/records.json.gz,0,json,15132.verifier_log_full,false
+v-console-regression-20261013/records.json.gz,0,json,15132.verifier_log_level,2
+v-console-regression-20261013/records.json.gz,0,json,15132.verifier_log,"invalid access to memory, mem_size=1 off=0 size=8
+processed 352 insns (limit 1000000) max_states_per_insn 2 total_states 19 peak_states 19 mark_read 0"
+v-console-regression-20261013/records.json.gz,0,json,15132.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/15132.o'
+"
+v-console-regression-20261013/records.json.gz,0,json,5132.rc,-13
+v-console-regression-20261013/records.json.gz,0,json,5132.errno,13
+v-console-regression-20261013/records.json.gz,0,json,5132.stage,load
+v-console-regression-20261013/records.json.gz,0,json,5132.load_instructions,341
+v-console-regression-20261013/records.json.gz,0,json,5132.global_functions,0
+v-console-regression-20261013/records.json.gz,0,json,5132.verifier_log_capacity,8388608
+v-console-regression-20261013/records.json.gz,0,json,5132.verifier_log_bytes,214736
+v-console-regression-20261013/records.json.gz,0,json,5132.verifier_log_full,false
+v-console-regression-20261013/records.json.gz,0,json,5132.verifier_log_level,2
+v-console-regression-20261013/records.json.gz,0,json,5132.verifier_log,"invalid access to memory, mem_size=1 off=0 size=8
+processed 352 insns (limit 1000000) max_states_per_insn 2 total_states 19 peak_states 19 mark_read 0"
+v-console-regression-20261013/records.json.gz,0,json,5132.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/5132.o'
+"
+v-console-regression-20261013/candidate-objects.json.gz,0,json,.length,1
+v-console-regression-20261013/candidate-objects.json.gz,0,json,[0].load_id,25132
+v-console-regression-20261013/candidate-objects.json.gz,0,json,[0].arm,candidate
+v-console-regression-20261013/candidate-objects.json.gz,0,json,[0].sha256,82e0486ad177712de9f3e30b30603308719cc1cf3bf5b03b47042d52953b23be
+v-console-regression-20261013/objects.json.gz,0,json,.length,2
+v-console-regression-20261013/objects.json.gz,0,json,[0].load_id,15132
+v-console-regression-20261013/objects.json.gz,0,json,[0].arm,baseline
+v-console-regression-20261013/objects.json.gz,0,json,[0].sha256,739504cdf8d638e4c4e7cc5b18786378f20d7ab9812ecf06e2a6f7cc33e9289a
+v-console-regression-20261013/objects.json.gz,0,json,[1].load_id,5132
+v-console-regression-20261013/objects.json.gz,0,json,[1].arm,early-abi
+v-console-regression-20261013/objects.json.gz,0,json,[1].sha256,7c0068c21f13cf4e34f2bb43887823b03ae5986a3b9c22935d6bfcb34ec6a3be
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.rc,-22
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.errno,22
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.stage,load
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.load_instructions,341
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.global_functions,0
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.verifier_log_capacity,8388608
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.verifier_log_bytes,38426
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.verifier_log_full,false
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.verifier_log_level,2
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.verifier_log,"invalid access to map value, value_size=553 off=536 size=40
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6164645f7072656665727265645f636f6e736f6c65')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-console-regression-20261013/candidate-records.json.gz,0,json,25132.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/25132.o'
+"
+v-console-regression-20261013/differential/comparison.json.gz,0,json,entry,koperation_read_control
+v-console-regression-20261013/differential/comparison.json.gz,0,json,paired_cases,2048
+v-console-regression-20261013/differential/comparison.json.gz,0,json,differences,0
+v-console-regression-20261013/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-console-regression-20261013/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-console-regression-20261013/differential/comparison.json.gz,0,json,observation_start,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,observation_selector,false
+v-console-regression-20261013/differential/comparison.json.gz,0,json,writer_view,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_6b6f7065726174696f6e5f726561645f636f6e74726f6c
+v-console-regression-20261013/differential/comparison.json.gz,0,json,distinct_results.length,145
+v-console-regression-20261013/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-console-regression-20261013/differential/comparison.json.gz,0,json,first_argument_range[0],1
+v-console-regression-20261013/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-console-regression-20261013/differential/comparison.json.gz,0,json,vcpus,4
+v-console-regression-20261013/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-console-regression-20261013/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-console-regression-20261013/differential/comparison.json.gz,0,json,linker_map,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-console-regression-20261013/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-console-regression-20261013/native-control.bc
+v-console-regression-20261013/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-console-regression-20261013/differential/comparison.json.gz,0,json,bpf_unit,null
+v-console-regression-20261013/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-console-regression-20261013/bpf-control.bc
+v-console-regression-20261013/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-console-regression-20261013/differential/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-console-regression-20261013/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-console-regression-20261013/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-console-regression-20261013/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-console-regression-20261013/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-console-regression-20261013/differential/commands.json.gz,0,json,.length,10
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].label,native-source
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].argv.length,4
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-console-regression-20261013/differential/native.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-console-regression-20261013/differential/commands.json.gz,0,json,[0].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].argv.length,4
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-console-regression-20261013/differential/bpf.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-console-regression-20261013/differential/commands.json.gz,0,json,[1].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].label,bpf-instructions
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv.length,9
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/v-console-regression-20261013/assembly.so
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[3],-load-pass-plugin
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-console-regression-20261013/kop-bindings.so
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-console-regression-20261013/differential/bpf.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[7],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].argv[8],/workspaces/repository/.build/v-console-regression-20261013/differential/instructions.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[2].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].label,bpf-argument-types
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv.length,7
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[0],opt-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/v-console-regression-20261013/types.so
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-console-regression-20261013/differential/instructions.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-console-regression-20261013/differential/argument-types.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[3].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv.length,8
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[0],opt-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-console-regression-20261013/subprograms.so
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-console-regression-20261013/differential/argument-types.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-console-regression-20261013/differential/fixed.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[4].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].label,bpf-object
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv.length,7
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[0],llc-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-console-regression-20261013/differential/fixed.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[5],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-console-regression-20261013/differential/program.o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[5].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].label,native-runner
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv.length,8
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[0],clang-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[1],-O2
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[2],-static
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-console-regression-20261013/differential/native.bc
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[6],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-console-regression-20261013/differential/native
+v-console-regression-20261013/differential/commands.json.gz,0,json,[6].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].label,bpf-runner
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv.length,14
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[0],clang-18
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[1],-O2
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[2],-static
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[4],-I
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[6],-I
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[9],-lelf
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[10],-lz
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[11],-lzstd
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[12],-o
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].argv[13],/workspaces/repository/.build/v-console-regression-20261013/differential/bpf
+v-console-regression-20261013/differential/commands.json.gz,0,json,[7].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].label,native-kvm
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv.length,16
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[2],-cpu
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[3],host
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[4],-smp
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[5],4
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[6],-m
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[7],1024
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[8],-kernel
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[10],-initrd
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-console-regression-20261013/differential/native-initramfs.gz
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[12],-append
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[14],-nographic
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-console-regression-20261013/differential/commands.json.gz,0,json,[8].host_reclaimed,true
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].label,bpf-kvm
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv.length,16
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[0],qemu-system-x86_64
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[1],-enable-kvm
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[2],-cpu
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[3],host
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[4],-smp
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[5],4
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[6],-m
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[7],1024
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[8],-kernel
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[10],-initrd
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[11],/workspaces/repository/.build/v-console-regression-20261013/differential/bpf-initramfs.gz
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[12],-append
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[14],-nographic
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].argv[15],-no-reboot
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].returncode,0
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].stopped_after_marker,true
+v-console-regression-20261013/differential/commands.json.gz,0,json,[9].host_reclaimed,true
+v-console-regression-20261013/differential/stock-verifier.log.gz,291,observation,text,processed 47 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-console-regression-20261013/differential/bpf-kvm.log.gz,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=39
+v-console-regression-20261013/differential/bpf-kvm.log.gz,11,field,btf,13
+v-console-regression-20261013/differential/bpf-kvm.log.gz,11,field,functions,3
+v-console-regression-20261013/differential/bpf-kvm.log.gz,11,field,globals,3
+v-console-regression-20261013/differential/bpf-kvm.log.gz,11,field,instructions,39
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,.length,8
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv.length,13
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[0],clang-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[1],-target
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[2],bpf
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[3],-O2
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[4],-g
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[5],-fno-delete-null-pointer-checks
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[6],-DKOP_OPTIONAL_BYTE_READER
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[7],-DKOP_READER_NULL_INPUT
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[8],-emit-llvm
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[9],-c
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[10],/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[11],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].argv[12],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/source.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[0].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv.length,7
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[0],opt-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/assembly.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/kop-bindings.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/source.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[5],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].argv[6],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/instructions.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[1].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv.length,6
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[0],opt-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/types.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-btf-types,verify"
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/instructions.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[4],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/types.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[2].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv.length,7
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[0],llc-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/types.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[5],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-console-regression-20261013/negative-NULL/program.o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[3].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv.length,13
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[0],clang-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[1],-target
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[2],bpf
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[3],-O2
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[4],-g
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[5],-fno-delete-null-pointer-checks
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[6],-DKOP_OPTIONAL_BYTE_READER
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[7],-DKOP_READER_SHORT_INPUT
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[8],-emit-llvm
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[9],-c
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[10],/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[11],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].argv[12],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/source.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[4].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv.length,7
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[0],opt-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/assembly.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/kop-bindings.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/source.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[5],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/instructions.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[5].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv.length,6
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[0],opt-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-console-regression-20261013/types.so
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-types,verify"
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/instructions.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[4],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/types.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[6].rc,0
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv.length,7
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[0],llc-18
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[1],-mtriple=bpf
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[2],-mcpu=v3
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[3],-filetype=obj
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[4],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/types.bc
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[5],-o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].argv[6],/workspaces/repository/.build/v-console-regression-20261013/negative-SHORT/program.o
+v-console-regression-20261013/negative-loads/commands.json.gz,0,json,[7].rc,0
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.rc,0
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.errno,0
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.stage,load
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.load_instructions,10
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.global_functions,2
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_capacity,8388608
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_bytes,2504
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_full,false
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.verifier_log_level,2
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.verifier_log,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,1.libbpf_log,
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.rc,-22
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.errno,22
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.stage,load
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.load_instructions,27
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.global_functions,0
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_capacity,8388608
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_bytes,4904
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_full,false
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.verifier_log_level,2
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.verifier_log,"invalid access to map value, value_size=7 off=0 size=8
+Caller passes invalid args into func#2 ('koperation_scalar_read')
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-console-regression-20261013/negative-loads/records.json.gz,0,json,2.libbpf_log,"libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+libbpf: failed to load object '/objects/2.o'
+"
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,call_parameters,1
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,container_relations,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,field_accesses,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,forward_enums,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,global_storage_roots,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,import_prototypes,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,indexed_object_arguments,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,instruction_reader_contracts,1
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,native_global_object_arguments,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,native_global_scalar_reads,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,pointer_values,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,prototypes,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,read_chain_loads,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-console-regression-20261013/negative-loads/NULL-types.log.gz,1,json_log_field,user_address_copies,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,call_parameters,1
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,container_argument_contracts,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,container_relations,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,field_accesses,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,forward_enums,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,global_storage_roots,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,import_prototypes,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,indexed_object_arguments,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,instruction_reader_contracts,1
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,native_global_object_arguments,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,native_global_scalar_reads,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,pointer_values,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,prototypes,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,read_chain_loads,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-console-regression-20261013/negative-loads/SHORT-types.log.gz,1,json_log_field,user_address_copies,0
+v-console-regression-20261013:artifact-counts,0,json,regular_files,46
+v-console-regression-20261013:artifact-counts,0,json,member_bytes,14177825
+v-console-regression-20261013:artifact-counts,0,json,extensions..gz,46

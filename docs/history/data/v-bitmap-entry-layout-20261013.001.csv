@@ -1,0 +1,161 @@
+member,line_in_preview,record,key,value
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.rc,-13
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.errno,13
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.load_instructions,172
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.global_functions,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.verifier_log_bytes,25604
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.verifier_log,"R1 unbounded memory access, make sure to bounds check any such access
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,115118.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115118.o'
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.rc,-22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.errno,22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.load_instructions,171
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.global_functions,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.verifier_log_bytes,58481
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.verifier_log,"math between mem pointer and register with unbounded min value is not allowed
+processed 167 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 20 mark_read 0"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15117.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15117.o'
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.rc,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.errno,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.load_instructions,156
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.global_functions,4
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.verifier_log_bytes,52568
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.verifier_log,processed 191 insns (limit 1000000) max_states_per_insn 2 total_states 17 peak_states 20 mark_read 0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15101.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.rc,-22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.errno,22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.load_instructions,212
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.global_functions,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.verifier_log_bytes,63687
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.verifier_log,"math between mem pointer and register with unbounded min value is not allowed
+processed 169 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 20 mark_read 0"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15102.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15102.o'
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.rc,-22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.errno,22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.load_instructions,212
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.global_functions,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.verifier_log_bytes,63645
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.verifier_log,"math between mem pointer and register with unbounded min value is not allowed
+processed 169 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 20 mark_read 0"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15103.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15103.o'
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.rc,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.errno,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.load_instructions,156
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.global_functions,4
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.verifier_log_bytes,52524
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.verifier_log,processed 191 insns (limit 1000000) max_states_per_insn 2 total_states 17 peak_states 20 mark_read 0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15112.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.rc,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.errno,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.load_instructions,142
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.global_functions,4
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.verifier_log_bytes,48179
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.verifier_log,processed 181 insns (limit 1000000) max_states_per_insn 2 total_states 17 peak_states 20 mark_read 0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15115.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.rc,-22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.errno,22
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.stage,load
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.load_instructions,172
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.global_functions,0
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.verifier_log_capacity,8388608
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.verifier_log_bytes,58449
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.verifier_log_full,false
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.verifier_log_level,2
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.verifier_log,"math between mem pointer and register with unbounded min value is not allowed
+processed 168 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 20 mark_read 0"
+v-bitmap-entry-layout-20261013/records.json.gz,0,json,15118.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15118.o'
+"
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,.length,8
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[0].function,__bitmap_and
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[0].arm,baseline
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[0].load_id,115118
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[0].sha256,11fcfb3235c847a06c42df6898fc3af69533126705585e9a39881fc3a7e49e03
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[1].function,__bitmap_andnot
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[1].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[1].load_id,15117
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[1].sha256,17a20a1e932df40989a36010f62f5783e1ea18903d59d8056344f0e1a9f19906
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[2].function,__bitmap_xor
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[2].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[2].load_id,15101
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[2].sha256,1c7bac6c03d611dc5c8909fb9808c1b8552d7c5ccf27ec20b9a34bc2c9fd9346
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[3].function,__bitmap_weighted_xor
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[3].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[3].load_id,15102
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[3].sha256,a8611736898ed766663decf1bb0a610ee866ce9845dfbc1782f2da636dbcce19
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[4].function,__bitmap_weighted_or
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[4].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[4].load_id,15103
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[4].sha256,3ea05247c754844b25c9db4c94f496ae176814c9571da4116cd1acf16bd13f5c
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[5].function,__bitmap_or
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[5].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[5].load_id,15112
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[5].sha256,90154dd3a6f04b2c0110e644f60c053bb0879b70f8d59294368b9a1c378b61ae
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[6].function,__bitmap_complement
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[6].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[6].load_id,15115
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[6].sha256,2e5ff07f4a738c221ef112cb0f9cbd2c706c38fd62c66a51fca8bcdbccb4765b
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[7].function,__bitmap_and
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[7].arm,candidate
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[7].load_id,15118
+v-bitmap-entry-layout-20261013/objects.json.gz,0,json,[7].sha256,ab1e3312fbe4ad5d7da8e924f47f869cdf26ce9a053b7056690d510d79357880
+v-bitmap-entry-layout-20261013:artifact-counts,0,json,regular_files,15
+v-bitmap-entry-layout-20261013:artifact-counts,0,json,member_bytes,3192263
+v-bitmap-entry-layout-20261013:artifact-counts,0,json,extensions..gz,15
