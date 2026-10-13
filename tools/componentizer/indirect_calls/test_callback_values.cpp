@@ -4,6 +4,7 @@
 #include "../plan/koperation_emitter.h"
 #include "../idioms/frame_addresses.h"
 #include "../idioms/percpu_effects.h"
+#include "../idioms/stock_helper_reads.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/Bitcode/BitcodeReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -766,6 +767,43 @@ static void checkCpuSelectionControls(const char *path,const char *btf) {
       {"unknown_writer",writer},{"pass",true}})<<'\n';
   }
 }
+static void checkStockHelperReadControls(const char *path,const char *btf,const char *output) {
+  for(StringRef mode:{"matched","missing","bad-name","bad-width","wrong-id",
+      "argument","return-width","writes","bundle"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);IRBuilder<> builder(context);
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,("stock_helper_"+mode).str(),*module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",owner));
+    SmallVector<Value *,1> inputs;SmallVector<Type *,1> types;
+    if(mode=="argument"){inputs.push_back(builder.getInt64(0));types.push_back(builder.getInt64Ty());}
+    auto *type=FunctionType::get(mode=="return-width" ? builder.getInt32Ty() : builder.getInt64Ty(),types,false);
+    auto *target=ConstantExpr::getIntToPtr(builder.getInt64(mode=="wrong-id" ? 7 : 8),builder.getPtrTy());
+    SmallVector<OperandBundleDef,1> bundles;
+    if(mode=="bundle")bundles.emplace_back("deopt",ArrayRef<Value *>{});
+    auto *call=builder.CreateCall(type,target,inputs,bundles);
+    if(mode!="writes")call->setMemoryEffects(MemoryEffects::readOnly());
+    if(mode!="missing")call->setMetadata("ebpfos.stock.scalar.read",MDNode::get(context,{
+      MDString::get(context,mode=="bad-name" ? "unmatched_helper" : "bpf_get_smp_processor_id"),
+      ConstantAsMetadata::get(builder.getInt32(mode=="bad-width" ? 64 : 32))}));
+    builder.CreateRetVoid();assert(!verifyModule(*module,&errs()));
+    auto attributes=call->getAttributes();auto memory=call->getMemoryEffects();
+    bool expected=mode=="matched";assert(ebpfos::stockScalarHelperRead(*call)==expected);
+    std::string before;raw_string_ostream beforeIR(before);module->print(beforeIR,nullptr);
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    bool recorded=false;for(auto &site:effects.sites)recorded|=site.call==call;
+    assert(recorded==!expected);
+    if(expected)assert(!effects.callEffects(call).reads && !effects.callEffects(call).writes);
+    assert(call->getAttributes()==attributes && call->getMemoryEffects()==memory);
+    std::string after;raw_string_ostream afterIR(after);module->print(afterIR,nullptr);
+    assert(before==after);
+    auto file=(Twine(output)+"/stock-helper-"+mode+".bc").str();
+    std::error_code error;raw_fd_ostream stream(file,error);assert(!error);
+    WriteBitcodeToFile(*module,stream);
+    outs()<<json::Value(json::Object{{"kind","stock_helper_control"},{"mode",mode},
+      {"indirect",recorded},{"pass",true}})<<'\n';
+  }
+}
 static void checkCpuAssemblyDomainControls(const char *path,const char *btf) {
   for(StringRef mode:{"original","data","scalar","callback","overlap","overrun","load","scalar-load",
       "narrow-load","no-source-init","erased","wrong-layout","missing-tag","not-percpu",
@@ -958,6 +996,8 @@ int main(int argc,char **argv) {
   checkKoperationLookupControls();
   checkEffectCacheControls(argv[6],argv[7]);
   checkCpuSelectionControls(argv[6],argv[7]);
+  if(auto *output=std::getenv("EBPFOS_STOCK_HELPER_CONTROLS"))
+    checkStockHelperReadControls(argv[6],argv[7],output);
   checkCpuInitializerControls(argv[6],argv[7]);
   checkCpuAssemblyDomainControls(argv[6],argv[7]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;

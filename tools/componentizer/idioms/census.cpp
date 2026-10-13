@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Measurement only: inspect the native IR; never change it or grant authority.
 #include "../static_calls/binding.h"
+#include "stock_helper_reads.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -343,7 +344,7 @@ struct Census : PassInfoMixin<Census> {
                 indirect += !ebpfos::bindingComplete(*record);
               }
           } else if (call->isInlineAsm()) ++assembly;
-          else ++indirect;
+          else if (!ebpfos::stockScalarHelperRead(*call)) ++indirect;
         }
       auto *binding = ebpfos::binding(f);
       if (binding) {
@@ -391,7 +392,8 @@ struct Census : PassInfoMixin<Census> {
             if (text.contains("%gs:")) record.site("per_cpu", i, "explicit x86 GS memory operand");
             if (text.contains("__ex_table")) record.site("user_copy_candidate", i, "inline exception-table access (may be a kernel probe)");
             if (text.trim() == "cli" || text.trim() == "sti") record.site("interrupt_state", i, text);
-          } else record.site("indirect_call", i, "unresolved indirect target");
+          } else if (!ebpfos::stockScalarHelperRead(*call))
+            record.site("indirect_call", i, "unresolved indirect target");
         }
         if (auto *gep = dyn_cast<GetElementPtrInst>(&i)) {
           APInt offset(module.getDataLayout().getIndexTypeSizeInBits(gep->getType()), 0);

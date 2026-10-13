@@ -814,6 +814,9 @@ struct IndirectAnalysis {
     // Imported bodies retain their proven callback-storage effects even
     // after the native boundary becomes a declaration. Keep LLVM ordering.
     if(ebpfos::nativeAddressableMemoryFree(*call))return {false,false,{}};
+    // The matched stock helper reads a scalar CPU number, not callback storage.
+    // Keep LLVM's readonly effects and the invocation's source position.
+    if(ebpfos::stockScalarHelperRead(*call))return {false,false,{}};
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
     // relative to other state changes. Retain those attributes and the call;
@@ -2962,7 +2965,8 @@ struct IndirectAnalysis {
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
           }
         }
-        if(!c->isInlineAsm() && !function(c->getCalledOperand()) && !ebpfos::cpuSelectionSource(*c)) {
+        if(!c->isInlineAsm() && !function(c->getCalledOperand()) && !ebpfos::cpuSelectionSource(*c) &&
+            !ebpfos::stockScalarHelperRead(*c)) {
           Site s{c,{},{},0,{},false};std::set<Value *> active;locate(c->getCalledOperand(),s.fields,active);
           for(auto field:s.fields)info(field);
           sites.push_back(std::move(s));

@@ -282,3 +282,17 @@ constructor code-value discovery already decodes it. That failed assertion
 and the corrected opaque-token control remain in
 `results/sc-effect-cache-20261013/`. WK's same-class abort remains unisolated
 until a containing full run; no admission or KVM execution is inferred.
+
+## Matched helper calls still counted as indirect, 2026-10-13
+
+The [helper graph repair/CSV](../../experiments/sc-static-calls/HELPER-GRAPH-20261013.md)
+finds disagreement after a compiler-proved stock CPU helper substitution:
+discovery, both extraction inventories and M2 counted the immediate helper
+as an open source callback. The common contract reader requires the actual
+helper number, scalar ABI, readonly call and producer marker. All three graphs
+now report zero indirect sites for the matched control and one for each of
+eight refusals. Discovery preserves their complete printed IR; 102 host
+controls and 54 paired graph checks pass. The earlier fixture runner guessed
+a shared-library suffix for an executable and failed before testing; its raw
+setup receipt remains in `results/sc-helper-graph-20261013/`. No new KVM or
+original admission follows from these host results.

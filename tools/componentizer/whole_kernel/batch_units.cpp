@@ -12,6 +12,7 @@
 #include "../idioms/image_nonnull_assembly.h"
 #include "../idioms/image_global_pointer_cells.h"
 #include "../idioms/percpu_selection.h"
+#include "../idioms/stock_helper_reads.h"
 #include "../idioms/address_value_arguments.h"
 #include "../idioms/scalar_index_arguments.h"
 #include "../idioms/scalar_source_bits.h"
@@ -343,7 +344,7 @@ int main(int argc, char **argv) {
       if (c->isInlineAsm()) { ++assembly; continue; }
       auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());
       if (f && !f->isIntrinsic()) calls.insert(f->getName().str());
-      else if (!f && !ebpfos::cpuSelectionSource(*c)) ++indirect;
+      else if (!f && !ebpfos::cpuSelectionSource(*c) && !ebpfos::stockScalarHelperRead(*c)) ++indirect;
       // Only an actual direct .ksyms import marked by NativeSet closes this
       // caller's native edge. Other references to the same name stay open.
       bool nativeCall=false;

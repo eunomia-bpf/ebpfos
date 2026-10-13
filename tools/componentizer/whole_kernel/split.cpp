@@ -3,6 +3,7 @@
 #include "../static_calls/binding.h"
 #include "../native_set/extracted_declarations.h"
 #include "../component_link/code_dependencies.h"
+#include "../idioms/stock_helper_reads.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -94,7 +95,7 @@ int main(int argc, char **argv) {
       if (!call) continue;
       if (call->isInlineAsm()) { ++assembly; continue; }
       Function *callee = direct(call->getCalledOperand());
-      if (!callee) { ++indirect; continue; }
+      if (!callee) { if (!ebpfos::stockScalarHelperRead(*call)) ++indirect; continue; }
       if (!callee->isIntrinsic() && !callee->isDeclaration()) {
         ++calls; callees.insert(ids.lookup(callee));
       }
