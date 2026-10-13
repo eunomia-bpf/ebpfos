@@ -1,0 +1,93 @@
+member,line_in_preview,record,key,value
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,rows,0
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,columns.length,4
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,columns[0],function
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,columns[1],btf_id
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,columns[2],offset
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,columns[3],size
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,malformed_rows,0
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,header_recognized,true
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,preface.length,0
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,schema_known,true
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,schema_source,named header
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,outcomes.length,0
+v-vma-real-callers-20261013/field-authority.tsv.gz,0,json,small_rows.length,0
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,rows,0
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,columns.length,4
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,columns[0],function
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,columns[1],btf_id
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,columns[2],offset
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,columns[3],size
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,malformed_rows,0
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,header_recognized,true
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,preface.length,0
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,schema_known,true
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,schema_source,named header
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,outcomes.length,0
+v-vma-real-callers-20261013/baseline/field-authority.tsv.gz,0,json,small_rows.length,0
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.rc,-13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.errno,13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.stage,load
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.load_instructions,30
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.global_functions,0
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.verifier_log_capacity,8388608
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.verifier_log_bytes,3917
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.verifier_log_full,false
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.verifier_log_level,2
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.verifier_log,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,11791.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/11791.o'
+"
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.rc,-13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.errno,13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.stage,load
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.load_instructions,131
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.global_functions,0
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.verifier_log_capacity,8388608
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.verifier_log_bytes,13782
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.verifier_log_full,false
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.verifier_log_level,2
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21131.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/21131.o'
+"
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.rc,-13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.errno,13
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.stage,load
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.load_instructions,203
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.global_functions,0
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.verifier_log_capacity,8388608
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.verifier_log_bytes,20405
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.verifier_log_full,false
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.verifier_log_level,2
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.verifier_log,"R8 invalid mem access 'scalar'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-vma-real-callers-20261013/baseline/records.json.gz,0,json,21132.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/21132.o'
+"
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,.length,3
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[0].function,vma_interval_tree_augment_rotate
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[0].stage,compiled
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[0].message,
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[0].object,/workspaces/repository/.build/v-vma-real-callers-20261013/scoped/vma_interval_tree_augment_rotate/program.o
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[1].function,__ebpfos_callback_151
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[1].stage,compiled
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[1].message,
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[1].object,/workspaces/repository/.build/v-vma-real-callers-20261013/scoped/__ebpfos_callback_151/program.o
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[2].function,__ebpfos_callback_152
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[2].stage,compiled
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[2].message,
+v-vma-real-callers-20261013/baseline/compilation.json.gz,0,json,[2].object,/workspaces/repository/.build/v-vma-real-callers-20261013/scoped/__ebpfos_callback_152/program.o
+v-vma-real-callers-20261013:artifact-counts,0,json,regular_files,14
+v-vma-real-callers-20261013:artifact-counts,0,json,member_bytes,351094
+v-vma-real-callers-20261013:artifact-counts,0,json,extensions..gz,14
