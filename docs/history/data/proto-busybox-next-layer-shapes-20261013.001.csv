@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,selected_functions,6
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,forms,12
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,comparisons,6904
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,ordered_read_functions,5
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,result_only_functions.length,1
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,result_only_functions[0],strcmp
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,independently_checked_primitives,5
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,strcmp_primitive,entry-context checks; named group only
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,raw_source_functions,7
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,source_edges,7
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,new_KVM_runs,0
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,new_compilations,0
+proto-busybox-next-layer-shapes-20261013/readback.json.gz,0,json,scope,existing measurements plus source descriptions; overlapping hypothetical rank
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=_find_next_zero_bit"", ""--func=pcpu_chunk_refresh_hint"", ""--func=ktime_get_coarse_real_ts64_mg"", ""--func=strcmp"", ""--func=__lookup_mnt"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/tmp/busybox-shapes-jz2rahae/leaves.bc""], ""rc"": 0, ""scope"": ""five selected source descriptions; no compiler/admission batch""}"
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,json_log_field,rc,0
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,json_log_field,scope,five selected source descriptions; no compiler/admission batch
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,field,func,"_find_next_zero_bit"","
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,field,func,"pcpu_chunk_refresh_hint"","
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,field,func,"ktime_get_coarse_real_ts64_mg"","
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,field,func,"strcmp"","
+proto-busybox-next-layer-shapes-20261013/extraction.log.gz,1,field,func,"__lookup_mnt"","
+proto-busybox-next-layer-shapes-20261013:artifact-counts,0,json,regular_files,4
+proto-busybox-next-layer-shapes-20261013:artifact-counts,0,json,member_bytes,7375
+proto-busybox-next-layer-shapes-20261013:artifact-counts,0,json,extensions..gz,4
