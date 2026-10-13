@@ -1,0 +1,414 @@
+member,line_in_preview,record,key,value
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv.length,11
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[0],.build/sc-native-initializer-regressions-20261013/select
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/source-selected.bc
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[3],__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[4],_install_special_mapping
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[5],is_optimized
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[6],map_vdso_once
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[7],vma_is_special_mapping
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[8],special_mapping_close
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[9],special_mapping_fault
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,argv[10],special_mapping_mremap
+sc-native-initializer-regressions-20261013/source-selection-command.json.gz,0,json,rc,1
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv.length,24
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[0],clang++-18
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[1],-O1
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[2],-shared
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[3],-fPIC
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[4],.build/sc-native-initializer-regressions-20261013/after/tools/componentizer/btf_type_pass.cpp
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[5],-Ikernel/tools/lib
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[6],-Ikernel/tools/include
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[7],-l:libbpf.so.1
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[8],-lelf
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[9],-lz
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[10],-lzstd
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[11],-I/usr/lib/llvm-18/include
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[12],-std=c++17
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[13],-fno-exceptions
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[14],-funwind-tables
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[15],-D_GNU_SOURCE
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[16],-D__STDC_CONSTANT_MACROS
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[17],-D__STDC_FORMAT_MACROS
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[18],-D__STDC_LIMIT_MACROS
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[19],-L/usr/lib/llvm-18/lib
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[20],-lLLVM-18
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[21],-std=c++17
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[22],-o
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,argv[23],.build/sc-native-initializer-regressions-20261013/after-types.so
+sc-native-initializer-regressions-20261013/after-build-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,.length,10
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].arm,before
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].function,map_vdso_once
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].stage,types
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].diagnostic,"nux-gnu/libc.so.6+0x288ff)
+ #7 0x00007a19934ca0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007a198fe5c9e1 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007a198fe54add llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007a19936fa261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000063a2bd849a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000063a2bd856411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007a19923611ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007a199236128b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000063a2bd843705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].unit_id,0
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[0].input_sha256,31035615c4316d0d076b54c7e6f49771e3b33b5755cdcd80999d1dbdd614ba8f
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].arm,before
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].function,__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].stage,types
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].diagnostic,"nux-gnu/libc.so.6+0x288ff)
+ #7 0x00007680932210c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076808fbb39e1 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000076808fbabadd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000768093451261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000055761396ca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000557613979411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007680920b81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007680920b828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000557613966705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].unit_id,1
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[1].input_sha256,6ca7925d39bafaf4d26ea1d1bf360ba269f1c3a27a5dc2a199cb22a8c45ca7c7
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].arm,before
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].function,is_optimized
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].stage,types
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].diagnostic,"nux-gnu/libc.so.6+0x288ff)
+ #7 0x000071e94c2b90c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071e948c4b9e1 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000071e948c43add llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000071e94c4e9261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005cf414ca9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005cf414cb6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000071e94b1501ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000071e94b15028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005cf414ca3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].unit_id,2
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[2].input_sha256,31b63da2fb691d099e8402781204ebc873c03b1a27d6cdc032d0268ad8fcc960
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].arm,before
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].function,vma_is_special_mapping
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].stage,types
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].diagnostic,"nux-gnu/libc.so.6+0x288ff)
+ #7 0x00007be8646950c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007be8610279e1 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007be86101fadd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007be8648c5261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005ecd1e495a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005ecd1e4a2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007be86352c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007be86352c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005ecd1e48f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].unit_id,3
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[3].input_sha256,1dc50bd7b230aa62d367c3214172371b5f1170c5a1de78059f5f72061ff22f26
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].arm,before
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].function,_install_special_mapping
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].stage,types
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].diagnostic,"nux-gnu/libc.so.6+0x288ff)
+ #7 0x000071ebe59610c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071ebe22f39e1 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000071ebe22ebadd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000071ebe5b91261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005f7c1b0eba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005f7c1b0f8411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000071ebe47f81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000071ebe47f828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005f7c1b0e5705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].unit_id,4
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[4].input_sha256,9def241c859ea9ba0e550a086a61fe197794dbd60e788e38ffa232c3f1932657
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].arm,after
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].function,map_vdso_once
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].stage,compiled
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].diagnostic,
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].instructions,116
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].unit_id,0
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[5].input_sha256,b7bb9d83b5dcd1612af0e2db9013f3007013f7975d0701417683304124115756
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].arm,after
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].function,__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].stage,assembly-requirements
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].diagnostic,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_uprobe
+unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in __x64_sys_uprobe
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in __x64_sys_uprobe at line 2150495944
+"
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].instructions,null
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].unit_id,1
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[6].input_sha256,bebabc4ca2feff5e59dacb4d18e31b7c95ad8f52535201ab856f45235070e8a6
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].arm,after
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].function,is_optimized
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].stage,compiled
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].diagnostic,
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].instructions,45
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].unit_id,2
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[7].input_sha256,e46fd082e45d25c60732330cc4f036f95c9f6111efe66e717774ac21b2296dfe
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].arm,after
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].function,vma_is_special_mapping
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].stage,compiled
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].diagnostic,
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].instructions,26
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].unit_id,3
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[8].input_sha256,c47df93d616bfd58d6c2c5e3e32373eeeb1c1cc311dbed575a1c49ce9da60e9f
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].arm,after
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].function,_install_special_mapping
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].stage,compiled
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].diagnostic,
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].instructions,104
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].unit_id,7
+sc-native-initializer-regressions-20261013/original-checks.json.gz,0,json,[9].input_sha256,eff770ee9d409fc6280678d067f2d17cdbb4b2fbe79f76e735634ce627a0e654
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv.length,10
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261013T084455Z/units
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[1],--input
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/after-selected.bc
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[3],--out
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[4],.build/sc-native-initializer-regressions-20261013/after-units
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[5],--select-function=__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[6],--select-function=_install_special_mapping
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[7],--select-function=is_optimized
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[8],--select-function=map_vdso_once
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,argv[9],--select-function=vma_is_special_mapping
+sc-native-initializer-regressions-20261013/after-unit-extraction-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv.length,16
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[0],clang++-18
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[1],-O1
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/select.cpp
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[3],-I/usr/lib/llvm-18/include
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[4],-std=c++17
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[5],-fno-exceptions
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[6],-funwind-tables
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[7],-D_GNU_SOURCE
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[8],-D__STDC_CONSTANT_MACROS
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[9],-D__STDC_FORMAT_MACROS
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[10],-D__STDC_LIMIT_MACROS
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[11],-L/usr/lib/llvm-18/lib
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[12],-lLLVM-18
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[13],-std=c++17
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[14],-o
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,argv[15],.build/sc-native-initializer-regressions-20261013/select
+sc-native-initializer-regressions-20261013/select-final-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/select-build.log.gz,1,observation,text,.build/sc-native-initializer-regressions-20261013/select.cpp:12:14: error: use of undeclared identifier 'getLazyIRFileModule'; did you mean 'getLazyBitcodeModule'?
+sc-native-initializer-regressions-20261013/select-build.log.gz,8,observation,text,.build/sc-native-initializer-regressions-20261013/select.cpp:12:34: error: no viable conversion from 'char *' to 'MemoryBufferRef'
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv.length,6
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[0],opt-18
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-native-initializer-regressions-20261013/after-types.so
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[3],.build/sc-native-initializer-regressions-20261013/source-selected.bc
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[4],-o
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,argv[5],.build/sc-native-initializer-regressions-20261013/after-selected.bc
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,env.EBPFOS_NATIVE_SET,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/native-list/linux/ebpfos_native_set.def
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,env.EBPFOS_NATIVE_INLINE_IR,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/kernel/ebpfos/native_inline.o
+sc-native-initializer-regressions-20261013/after-selected-import-complete-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,1,observation,text,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/sc-native-initializer-regressions-20261013/before-types.so -passes=ebpfos-native-set,verify .build/sc-native-initializer-regressions-20261013/source-selected.bc -o .build/sc-native-initializer-regressions-20261013/before-selected.bc"
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,4,field,load-pass-plugin,/workspaces/repository/.build/sc-native-initializer-regressions-20261013/before-types.so
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,14,observation,text,"#9 0x0000754cc27cb966 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,15,observation,text,"#10 0x0000754cc27c0947 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-initializer-regressions-20261013/before-selected-import.log.gz,16,observation,text,"#11 0x0000754cc27c071c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,13,observation,text,native_inline_unused_result_preserves_complete_effect PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,28,observation,text,native_inline_scalar_argument_recovered_multiblock_unchanged PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,29,observation,text,native_inline_repeated_formal_must_have_one_actual_value PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,30,observation,text,native_inline_computational_scalar_frame_keeps_existing_lowering PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,31,observation,text,native_inline_constant_specialization_and_discarded_effect PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,32,observation,text,native_inline_discarded_result_must_have_nontrapping_suffix PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,33,observation,text,native_inline_unfolded_constant_graph_remains_supported PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,34,observation,text,native_inline_constant_false_debug_constant_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,35,observation,text,native_inline_constant_changed_assembly_operand_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,36,observation,text,native_inline_constant_missing_debug_constant_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,37,observation,text,native_inline_constant_discarded_intermediate_escape_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,38,observation,text,native_inline_promoted_scalar_slots_direct_pointers_chains_and_stack_reuse PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,39,observation,text,native_inline_promoted_asm_clobber_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,40,observation,text,native_inline_promoted_pointee_encoding_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,41,observation,text,native_inline_promoted_all_output_fields_must_be_stored PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,42,observation,text,native_inline_promoted_memory_facts_are_not_erased PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,43,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,44,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,45,observation,text,configured_count_zero_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,46,observation,text,configured_count_negative_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,47,observation,text,configured_count_mismatched_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,48,observation,text,configured_count_overflow_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,49,observation,text,disabled_noop PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,50,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,50,field,positives,3
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,50,field,excluded,15
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,51,observation,text,static_call_schema PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,52,observation,text,renamed_mapping_existing_native_definition PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,53,observation,text,no_debug_input_extern_btf PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,54,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,55,observation,text,width_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,56,observation,text,space_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,57,observation,text,aggregate_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,58,observation,text,variadic_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,59,observation,text,callsite_abi_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,60,observation,text,native_initializer_pointer_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,61,observation,text,native_initializer_aggregate_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,62,observation,text,native_initializer_integer_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,63,observation,text,native_initializer_llvm.used_retention PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,64,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,65,observation,text,native_initializer_source_alias_group_first PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,66,observation,text,native_initializer_source_alias_group_repeat PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,67,observation,text,native_initializer_source_declaration_transport PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,68,observation,text,native_initializer_materialized_call_import PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,69,observation,text,fastcc_width_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,70,observation,text,target_convention_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,71,observation,text,fastcc_byval_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,72,observation,text,fastcc_inreg_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,73,observation,text,fastcc_address_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,74,observation,text,fastcc_musttail_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,75,observation,text,fastcc_call_convention_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,76,observation,text,missing_tag_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,77,observation,text,missing_user_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,78,observation,text,sentinel_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,79,observation,text,missing_function_refusal PASS
+sc-native-initializer-regressions-20261013/native-controls-initial.log.gz,80,observation,text,grammar_refusal PASS
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv.length,6
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[0],opt-18
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-native-initializer-regressions-20261013/before-types.so
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[3],.build/sc-native-initializer-regressions-20261013/source-selected.bc
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[4],-o
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,argv[5],.build/sc-native-initializer-regressions-20261013/before-selected.bc
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,env.EBPFOS_NATIVE_SET,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/native-list/linux/ebpfos_native_set.def
+sc-native-initializer-regressions-20261013/before-selected-import-command.json.gz,0,json,rc,-6
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv.length,24
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[0],clang++-18
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[1],-O1
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[2],-shared
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[3],-fPIC
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[4],.build/sc-native-initializer-regressions-20261013/before/tools/componentizer/btf_type_pass.cpp
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[5],-Ikernel/tools/lib
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[6],-Ikernel/tools/include
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[7],-l:libbpf.so.1
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[8],-lelf
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[9],-lz
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[10],-lzstd
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[11],-I/usr/lib/llvm-18/include
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[12],-std=c++17
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[13],-fno-exceptions
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[14],-funwind-tables
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[15],-D_GNU_SOURCE
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[16],-D__STDC_CONSTANT_MACROS
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[17],-D__STDC_FORMAT_MACROS
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[18],-D__STDC_LIMIT_MACROS
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[19],-L/usr/lib/llvm-18/lib
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[20],-lLLVM-18
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[21],-std=c++17
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[22],-o
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,argv[23],.build/sc-native-initializer-regressions-20261013/before-types.so
+sc-native-initializer-regressions-20261013/before-build-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv.length,5
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv[0],python3
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv[1],-P
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/after/tools/componentizer/native_set/test_native_set.py
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv[3],--plugin
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,argv[4],.build/sc-native-initializer-regressions-20261013/after-types.so
+sc-native-initializer-regressions-20261013/native-controls-initial-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv.length,16
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[0],clang++-18
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[1],-O1
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/select.cpp
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[3],-I/usr/lib/llvm-18/include
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[4],-std=c++17
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[5],-fno-exceptions
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[6],-funwind-tables
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[7],-D_GNU_SOURCE
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[8],-D__STDC_CONSTANT_MACROS
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[9],-D__STDC_FORMAT_MACROS
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[10],-D__STDC_LIMIT_MACROS
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[11],-L/usr/lib/llvm-18/lib
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[12],-lLLVM-18
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[13],-std=c++17
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[14],-o
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,argv[15],.build/sc-native-initializer-regressions-20261013/select
+sc-native-initializer-regressions-20261013/select-retry-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv.length,10
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[0],.build/wk-whole-kernel/20261013T084455Z/units
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[1],--input
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/before-selected.bc
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[3],--out
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[4],.build/sc-native-initializer-regressions-20261013/before-units
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[5],--select-function=__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[6],--select-function=_install_special_mapping
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[7],--select-function=is_optimized
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[8],--select-function=map_vdso_once
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,argv[9],--select-function=vma_is_special_mapping
+sc-native-initializer-regressions-20261013/before-unit-extraction-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv.length,16
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[0],clang++-18
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[1],-O1
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/select.cpp
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[3],-I/usr/lib/llvm-18/include
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[4],-std=c++17
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[5],-fno-exceptions
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[6],-funwind-tables
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[7],-D_GNU_SOURCE
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[8],-D__STDC_CONSTANT_MACROS
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[9],-D__STDC_FORMAT_MACROS
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[10],-D__STDC_LIMIT_MACROS
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[11],-L/usr/lib/llvm-18/lib
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[12],-lLLVM-18
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[13],-std=c++17
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[14],-o
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,argv[15],.build/sc-native-initializer-regressions-20261013/select
+sc-native-initializer-regressions-20261013/select-command.json.gz,0,json,rc,1
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv.length,6
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[0],opt-18
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sc-native-initializer-regressions-20261013/before-types.so
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[2],"-passes=ebpfos-native-set,verify"
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[3],.build/sc-native-initializer-regressions-20261013/source-selected.bc
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[4],-o
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,argv[5],.build/sc-native-initializer-regressions-20261013/before-selected.bc
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/vmlinux
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,env.EBPFOS_NATIVE_SET,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/native-list/linux/ebpfos_native_set.def
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,env.EBPFOS_NATIVE_INLINE_IR,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/kernel/ebpfos/native_inline.o
+sc-native-initializer-regressions-20261013/before-selected-import-complete-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv.length,11
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[0],.build/sc-native-initializer-regressions-20261013/select
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[2],.build/sc-native-initializer-regressions-20261013/source-selected.bc
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[3],__x64_sys_uprobe
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[4],_install_special_mapping
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[5],is_optimized
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[6],map_vdso_once
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[7],vma_is_special_mapping
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[8],special_mapping_close
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[9],special_mapping_fault
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,argv[10],special_mapping_mremap
+sc-native-initializer-regressions-20261013/source-selection-final-command.json.gz,0,json,rc,0
+sc-native-initializer-regressions-20261013:artifact-counts,0,json,regular_files,110
+sc-native-initializer-regressions-20261013:artifact-counts,0,json,member_bytes,5178686
+sc-native-initializer-regressions-20261013:artifact-counts,0,json,extensions..gz,110

@@ -1,0 +1,722 @@
+member,line_in_preview,record,key,value
+p-native-scalar-effects-20261013/before.json.gz,0,json,assembly_body_calls.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,callback_arguments.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls.length,4
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].fields.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].file,kernel-src/arch/x86/include/asm/apic.h
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].function,parse_topology
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].instruction,142
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].ir_prototype,i32 (i32)
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].line,588
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].prototype.id,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].prototype.parameters.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].unknown.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.allows_null,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.constant,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.operand,parse_topology:instruction:141
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].address,parse_topology:instruction:140
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].base,parse_topology:instruction:139
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].byte_offset,184
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].file,kernel-src/arch/x86/include/asm/apic.h
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].function,parse_topology
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].instruction,141
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.origins[0].line,588
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[0].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].fields.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].function,identify_cpu
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].instruction,161
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].ir_prototype,void (ptr)
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].line,2035
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].prototype.id,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].prototype.parameters.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].unknown.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.allows_null,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.constant,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.operand,identify_cpu:instruction:158
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].address,identify_cpu:instruction:157
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].base,identify_cpu:instruction:156
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].byte_offset,48
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].function,identify_cpu
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].instruction,158
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.origins[0].line,2034
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[1].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].fields.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].function,identify_cpu
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].instruction,192
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].ir_prototype,void (ptr)
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].line,2057
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].prototype.id,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].prototype.parameters.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].unknown.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.allows_null,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.constant,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.operand,identify_cpu:instruction:189
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].address,identify_cpu:instruction:188
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].base,identify_cpu:instruction:187
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].byte_offset,40
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].function,identify_cpu
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].instruction,189
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.origins[0].line,2056
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[2].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].fields.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].file,kernel-src/arch/x86/kernel/cpu/microcode/core.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].function,microcode_bsp_resume
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].instruction,33
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].ir_prototype,i32 (i32)
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].line,827
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].prototype.id,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].prototype.parameters.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].unknown.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.allows_null,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.constant,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.operand,microcode_bsp_resume:instruction:32
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].address,microcode_bsp_resume:instruction:31
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].base,microcode_bsp_resume:instruction:30
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].byte_offset,16
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/microcode/core.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].function,microcode_bsp_resume
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].instruction,32
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.origins[0].line,827
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,calls[3].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields.length,4
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].dependencies.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].member,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].name,struct device_attribute.show
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.id,3806
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[0].type,1356
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[1].type,3807
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[2].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.parameters[2].type,147
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].prototype.return_type,160
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].record,3804
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].sources.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].unknown.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].unknown[2],unresolved_field_write
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].writers.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[0].writers[0],pt_pmu_hw_init
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].dependencies.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].member,5
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].name,struct kmem_cache_args.ctor
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].nullable,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].prototype.id,442
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].prototype.parameters.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].prototype.parameters[0].type,15
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].record,4431
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources.length,2
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].file,kernel-src/include/linux/slab.h
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].function,intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].instruction,333
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].kind,memory_clear
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].line,394
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.allows_null,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.constant,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.operand,null
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].file,kernel-src/include/linux/slab.h
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].function,intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].instruction,360
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].kind,memory_clear
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].line,394
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.allows_null,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.constant,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.operand,null
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.origins.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].sources[1].value.unknown.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].unknown.length,2
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].writers.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[1].writers[0],intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].dependencies.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].member,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].name,struct wrapper.cmp
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].nullable,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.id,8968
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.parameters.length,2
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.parameters[0].type,19
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.parameters[1].type,19
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].prototype.return_type,21
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].record,15050
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].file,kernel-src/lib/sort.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].function,setup_xstate_cache
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].instruction,118
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].kind,store
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].line,337
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.allows_null,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.constant,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.known_functions.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.known_functions[0],compare_xstate_offsets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.operand,@compare_xstate_offsets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets[0].body_available,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets[0].btf_compatible,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets[0].btf_prototype,20673
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets[0].function,compare_xstate_offsets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].targets[0].ir_compatible,null
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].unknown.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].unknown[0],unattributed_memory_writes
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].writers.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[2].writers[0],setup_xstate_cache
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].closed,false
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].dependencies.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].member,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].name,struct wrapper.swap
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].nullable,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.id,7638
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters.length,3
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[0].type,15
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[1].type,15
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[2].name,
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.parameters[2].type,21
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].prototype.return_type,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].record,15050
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].file,kernel-src/lib/sort.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].function,setup_xstate_cache
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].instruction,120
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].kind,store
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].line,337
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.allows_null,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.constant,true
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.known_functions.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.operand,null
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].targets.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].unknown.length,2
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].writers.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,fields[3].writers[0],setup_xstate_cache
+p-native-scalar-effects-20261013/before.json.gz,0,json,global_callback_writes.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,llvm,18.1.3
+p-native-scalar-effects-20261013/before.json.gz,0,json,object_effects.length,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,schema,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].address,pt_pmu_hw_init:instruction:262
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].btf_object,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].bytes,8
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].fields.length,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].fields[0].member,1
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].fields[0].name,struct device_attribute.show
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].fields[0].record,3804
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].file,kernel-src/arch/x86/events/intel/pt.c
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].function,pt_pmu_hw_init
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].instruction,263
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].line,267
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].reason,unmapped_code_residence
+p-native-scalar-effects-20261013/before.json.gz,0,json,scoped_unknown_writes[0].value,@pt_cap_show
+p-native-scalar-effects-20261013/before.json.gz,0,json,source_bodies_unmaterialized,0
+p-native-scalar-effects-20261013/before.json.gz,0,json,unattributed_writes.length,1921
+p-native-scalar-effects-20261013/before.json.gz,0,json,unattributed_writes.counts.reason.unmapped_code_residence,1303
+p-native-scalar-effects-20261013/before.json.gz,0,json,unattributed_writes.counts.reason.opaque_call_memory_effect,502
+p-native-scalar-effects-20261013/before.json.gz,0,json,unattributed_writes.counts.reason.memory_intrinsic,112
+p-native-scalar-effects-20261013/before.json.gz,0,json,unattributed_writes.counts.reason.opaque_indirect_memory_effect,4
+p-native-scalar-effects-20261013/import-failure.log.gz,12,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+p-native-scalar-effects-20261013/current-head.json.gz,0,json,head,a6a36fd30310c53920a8b1fc1a1722a967fca71f
+p-native-scalar-effects-20261013/current-head.json.gz,0,json,source_scope,60
+p-native-scalar-effects-20261013/current-head.json.gz,0,json,canonical_inputs_read_in_place,true
+p-native-scalar-effects-20261013/memory-tests.log.gz,1,observation,text,actual retained provider: 6 controls pass
+p-native-scalar-effects-20261013/memory-tests.log.gz,2,observation,text,"memory accesses, incomplete bodies and stack effects: 12 controls pass"
+p-native-scalar-effects-20261013/memory-tests.log.gz,3,observation,text,"complete fixed scalar accesses; escapes, dynamic/global/atomic/opaque/stack effects and ABI mismatch refuse: 11 controls pass"
+p-native-scalar-effects-20261013/memory-tests.log.gz,4,observation,text,"marker, declaration ABI and unchanged LLVM effects: 4 controls pass"
+p-native-scalar-effects-20261013/after.json.gz,0,json,assembly_body_calls.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,callback_arguments.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls.length,4
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].fields.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].file,kernel-src/arch/x86/include/asm/apic.h
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].function,parse_topology
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].instruction,142
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].ir_prototype,i32 (i32)
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].line,588
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].prototype.id,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].prototype.parameters.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].unknown.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.allows_null,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.constant,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.operand,parse_topology:instruction:141
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].address,parse_topology:instruction:140
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].base,parse_topology:instruction:139
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].byte_offset,184
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].file,kernel-src/arch/x86/include/asm/apic.h
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].function,parse_topology
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].instruction,141
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.origins[0].line,588
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[0].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].fields.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].function,identify_cpu
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].instruction,161
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].ir_prototype,void (ptr)
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].line,2035
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].prototype.id,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].prototype.parameters.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].unknown.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.allows_null,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.constant,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.operand,identify_cpu:instruction:158
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].address,identify_cpu:instruction:157
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].base,identify_cpu:instruction:156
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].byte_offset,48
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].function,identify_cpu
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].instruction,158
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.origins[0].line,2034
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[1].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].fields.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].function,identify_cpu
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].instruction,192
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].ir_prototype,void (ptr)
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].line,2057
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].prototype.id,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].prototype.parameters.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].unknown.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.allows_null,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.constant,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.operand,identify_cpu:instruction:189
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].address,identify_cpu:instruction:188
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].base,identify_cpu:instruction:187
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].byte_offset,40
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/common.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].function,identify_cpu
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].instruction,189
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.origins[0].line,2056
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[2].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].fields.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].file,kernel-src/arch/x86/kernel/cpu/microcode/core.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].function,microcode_bsp_resume
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].instruction,33
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].ir_prototype,i32 (i32)
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].line,827
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].prototype.id,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].prototype.parameters.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].unknown.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].unknown[1],missing_btf_prototype
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].unknown[2],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.allows_null,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.constant,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.operand,microcode_bsp_resume:instruction:32
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].address,microcode_bsp_resume:instruction:31
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].base,microcode_bsp_resume:instruction:30
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].btf_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].byte_offset,16
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].file,kernel-src/arch/x86/kernel/cpu/microcode/core.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].function,microcode_bsp_resume
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].instruction,32
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].kind,load
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.origins[0].line,827
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.unknown.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,calls[3].value_flow.unknown[0],memory_flow
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields.length,4
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].dependencies.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].member,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].name,struct device_attribute.show
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.id,3806
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[0].type,1356
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[1].type,3807
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[2].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.parameters[2].type,147
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].prototype.return_type,160
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].record,3804
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].sources.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].unknown.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].unknown[2],unresolved_field_write
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].writers.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[0].writers[0],pt_pmu_hw_init
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].dependencies.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].member,5
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].name,struct kmem_cache_args.ctor
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].nullable,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].prototype.id,442
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].prototype.parameters.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].prototype.parameters[0].type,15
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].record,4431
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources.length,2
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].file,kernel-src/include/linux/slab.h
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].function,intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].instruction,333
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].kind,memory_clear
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].line,394
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.allows_null,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.constant,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.operand,null
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].file,kernel-src/include/linux/slab.h
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].function,intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].instruction,360
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].kind,memory_clear
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].line,394
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.allows_null,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.constant,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.operand,null
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.origins.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].sources[1].value.unknown.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].unknown.length,2
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].writers.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[1].writers[0],intel_pmu_arch_lbr_init
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].dependencies.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].member,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].name,struct wrapper.cmp
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].nullable,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.id,8968
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.parameters.length,2
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.parameters[0].type,19
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.parameters[1].type,19
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].prototype.return_type,21
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].record,15050
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].file,kernel-src/lib/sort.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].function,setup_xstate_cache
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].instruction,118
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].kind,store
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].line,337
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.allows_null,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.constant,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.known_functions.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.known_functions[0],compare_xstate_offsets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.operand,@compare_xstate_offsets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets[0].body_available,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets[0].btf_compatible,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets[0].btf_prototype,20673
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets[0].function,compare_xstate_offsets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].targets[0].ir_compatible,null
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].unknown.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].unknown[0],unattributed_memory_writes
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].writers.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[2].writers[0],setup_xstate_cache
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].closed,false
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].dependencies.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].member,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].name,struct wrapper.swap
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].nullable,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.id,7638
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters.length,3
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[0].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[0].type,15
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[1].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[1].type,15
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[2].name,
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.parameters[2].type,21
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].prototype.return_type,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].record,15050
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].file,kernel-src/lib/sort.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].function,setup_xstate_cache
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].instruction,120
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].kind,store
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].line,337
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.allows_null,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.constant,true
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.known_functions.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.operand,null
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.origins.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].sources[0].value.unknown.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].targets.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].unknown.length,2
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].unknown[0],no_function_targets
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].unknown[1],unattributed_memory_writes
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].writers.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,fields[3].writers[0],setup_xstate_cache
+p-native-scalar-effects-20261013/after.json.gz,0,json,global_callback_writes.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,llvm,18.1.3
+p-native-scalar-effects-20261013/after.json.gz,0,json,object_effects.length,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,schema,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].address,pt_pmu_hw_init:instruction:262
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].btf_object,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].bytes,8
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].directory,/workspaces/repository/.build/m2-canonical-de109
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].fields.length,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].fields[0].member,1
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].fields[0].name,struct device_attribute.show
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].fields[0].record,3804
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].file,kernel-src/arch/x86/events/intel/pt.c
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].function,pt_pmu_hw_init
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].instruction,263
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].line,267
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].reason,unmapped_code_residence
+p-native-scalar-effects-20261013/after.json.gz,0,json,scoped_unknown_writes[0].value,@pt_cap_show
+p-native-scalar-effects-20261013/after.json.gz,0,json,source_bodies_unmaterialized,0
+p-native-scalar-effects-20261013/after.json.gz,0,json,unattributed_writes.length,1371
+p-native-scalar-effects-20261013/after.json.gz,0,json,unattributed_writes.counts.reason.unmapped_code_residence,863
+p-native-scalar-effects-20261013/after.json.gz,0,json,unattributed_writes.counts.reason.opaque_call_memory_effect,392
+p-native-scalar-effects-20261013/after.json.gz,0,json,unattributed_writes.counts.reason.memory_intrinsic,112
+p-native-scalar-effects-20261013/after.json.gz,0,json,unattributed_writes.counts.reason.opaque_indirect_memory_effect,4
+p-native-scalar-effects-20261013/publication.json.gz,0,json,parent,795eb32b569ed50fffa35ac10aae8892876f23cc
+p-native-scalar-effects-20261013/publication.json.gz,0,json,commit,5adc74b80c81dc0814c92fecc589ae7a08666948
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs.length,13
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[0],tools/componentizer/idioms/native_memory_effects.h
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[1],tools/componentizer/native_set/memory_effects.h
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[2],tools/componentizer/static_calls/indirect_calls.h
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[3],tools/componentizer/native_set/test_memory_effects.cpp
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[4],tools/componentizer/native_set/test_scalar_memory.cpp
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[5],tools/componentizer/btf_type_pass.cpp
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[6],experiments/p-asm-files/STATUS.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[7],experiments/p-asm-files/native-scalar-effects-20261013.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[8],experiments/p-asm-files/native-scalar-effects-20261013.csv
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[9],docs/lessons/native-tail-effects-source-domains.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[10],docs/lessons/measurement-identity-drift.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[11],docs/lessons/px2-prototype-helper-import-shadowing.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,pathspecs[12],docs/lessons/csv-writer-git-whitespace.md
+p-native-scalar-effects-20261013/publication.json.gz,0,json,foreign_work_preserved,true
+p-native-scalar-effects-20261013/publication.json.gz,0,json,CSV_parsed_records_equal,74
+p-native-scalar-effects-20261013/consumer-tests-published.log.gz,1,observation,text,Fixed scalar effects: data/private slots stay data; short/callback/overlay writes and callback reads stay open; malformed/ABI markers refuse; LLVM effects unchanged: 11 controls pass
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,source_functions,60
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,affected_functions,57
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,unattributed_before,1921
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,unattributed_after,1371
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,opaque_imports_removed,110
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,private_slot_writes_removed,440
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,new_unattributed,0
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,fields_newly_closed,0
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,functions_newly_admitted,0
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,new_KVM_loads,0
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,new_native_entries,0
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,host_controls_passed,45
+p-native-scalar-effects-20261013/key-data.json.gz,0,json,LLVM_body_comparison_rc,0
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,before_unattributed,1921
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,after_unattributed,1371
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,removed.length,550
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,added.length,0
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,llvm_diff_rc,0
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,source_functions,60
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,new_KVM_loads,0
+p-native-scalar-effects-20261013/scope-summary.json.gz,0,json,new_original_admissions,0
+p-native-scalar-effects-20261013/consumer-build-initial.log.gz,1,observation,text,/tmp/p-native-scalar-effects-20261013/source/tools/componentizer/native_set/test_scalar_memory.cpp:10:3: error: 'auto' deduced as 'IntegerType' in declaration of 'word' and deduced as 'PointerType' in declaration of 'pointer'
+p-native-scalar-effects-20261013/consumer-build-initial.log.gz,4,observation,text,1 error generated.
+p-native-scalar-effects-20261013/memory-tests-final.log.gz,1,observation,text,actual retained provider: 6 controls pass
+p-native-scalar-effects-20261013/memory-tests-final.log.gz,2,observation,text,"memory accesses, incomplete bodies and stack effects: 12 controls pass"
+p-native-scalar-effects-20261013/memory-tests-final.log.gz,3,observation,text,"complete fixed scalar accesses; escapes, code bits, dynamic/global/atomic/opaque/stack effects and ABI mismatch refuse: 12 controls pass"
+p-native-scalar-effects-20261013/memory-tests-final.log.gz,4,observation,text,"marker, declaration ABI and unchanged LLVM effects: 4 controls pass"
+p-native-scalar-effects-20261013/consumer-tests-final.log.gz,1,observation,text,Fixed scalar effects: data/private slots stay data; short/callback/overlay writes and callback reads stay open; malformed/ABI markers refuse; LLVM effects unchanged: 11 controls pass
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,26,observation,text,"+key data,host_controls_passed,45,,,key-data.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,30,observation,text,"+scoped caller,__apply_microcode,10,16,6,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,32,observation,text,"+scoped caller,__get_ibs_caps,10,10,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,34,observation,text,"+scoped caller,__xstate_dump_leaves,5,7,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,36,observation,text,"+scoped caller,acpi_processor_ffh_cstate_probe_cpu,5,9,4,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,38,observation,text,"+scoped caller,amd_core_pmu_init,5,47,42,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,40,observation,text,"+scoped caller,amd_fill_cpuid4_info,15,15,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,42,observation,text,"+scoped caller,amd_pmu_lbr_init,5,7,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,44,observation,text,"+scoped caller,bsp_init_amd,5,42,37,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,46,observation,text,"+scoped caller,cacheinfo_amd_init_llc_id,10,10,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,48,observation,text,"+scoped caller,cacheinfo_hygon_init_llc_id,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,50,observation,text,"+scoped caller,check_xstate_against_struct,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,52,observation,text,"+scoped caller,check_xtile_data_against_struct,10,12,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,54,observation,text,"+scoped caller,collect_cpu_info_amd,5,8,3,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,56,observation,text,"+scoped caller,cpu_detect,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,58,observation,text,"+scoped caller,cpu_detect_cache_sizes,10,10,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,60,observation,text,"+scoped caller,cpu_detect_tlb_amd,25,32,7,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,62,observation,text,"+scoped caller,cpu_detect_tlb_hygon,15,21,6,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,64,observation,text,"+scoped caller,cpu_parse_topology_amd,20,28,8,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,66,observation,text,"+scoped caller,detect_art,0,10,10,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,68,observation,text,"+scoped caller,early_init_amd,10,29,19,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,70,observation,text,"+scoped caller,early_init_intel,5,36,31,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,72,observation,text,"+scoped caller,fpu__init_system_xstate,10,39,29,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,74,observation,text,"+scoped caller,get_cpu_address_sizes,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,76,observation,text,"+scoped caller,get_cpu_cap,60,61,1,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,78,observation,text,"+scoped caller,get_xsave_compacted_size,10,14,4,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,80,observation,text,"+scoped caller,hpet_is_pc10_damaged,5,10,5,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,82,observation,text,"+scoped caller,identify_cpu,0,32,32,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,84,observation,text,"+scoped caller,init_amd,5,59,54,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,86,observation,text,"+scoped caller,init_amd_cacheinfo,10,10,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,88,observation,text,"+scoped caller,init_centaur,20,32,12,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,90,observation,text,"+scoped caller,init_hygon_cacheinfo,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,92,observation,text,"+scoped caller,init_intel,5,17,12,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,94,observation,text,"+scoped caller,init_intel_cacheinfo,10,10,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,96,observation,text,"+scoped caller,init_scattered_cpuid_features,5,6,1,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,98,observation,text,"+scoped caller,init_xstate_size,10,19,9,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,100,observation,text,"+scoped caller,init_zhaoxin,20,32,12,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,102,observation,text,"+scoped caller,intel_collect_cpu_info,10,12,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,104,observation,text,"+scoped caller,intel_detect_tlb,0,14,14,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,106,observation,text,"+scoped caller,intel_get_platform_id,5,6,1,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,108,observation,text,"+scoped caller,intel_pmu_arch_lbr_init,15,48,33,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,110,observation,text,"+scoped caller,intel_pmu_init,5,848,843,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,112,observation,text,"+scoped caller,intel_unlock_cpuid_leafs,5,6,1,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,114,observation,text,"+scoped caller,load_builtin_intel_microcode,5,6,1,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,116,observation,text,"+scoped caller,load_ucode_ap,10,12,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,118,observation,text,"+scoped caller,load_ucode_bsp,15,19,4,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,120,observation,text,"+scoped caller,microcode_bsp_resume,15,17,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,122,observation,text,"+scoped caller,microcode_loader_disabled,5,7,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,124,observation,text,"+scoped caller,native_calibrate_cpu_early,5,7,2,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,126,observation,text,"+scoped caller,native_calibrate_tsc,10,15,5,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,128,observation,text,"+scoped caller,parse_legacy,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,130,observation,text,"+scoped caller,parse_topology,10,13,3,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,132,observation,text,"+scoped caller,parse_topology_leaf,5,13,8,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,134,observation,text,"+scoped caller,populate_cache_leaves,5,19,14,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,136,observation,text,"+scoped caller,prefer_mwait_c1_over_halt,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,138,observation,text,"+scoped caller,pt_pmu_hw_init,5,26,21,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,140,observation,text,"+scoped caller,save_microcode_in_initrd,5,8,3,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,142,observation,text,"+scoped caller,setup_xstate_cache,5,14,9,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,144,observation,text,"+scoped caller,update_pmu_cap,25,45,20,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,146,observation,text,"+scoped caller,xfeature_size,5,5,0,scope-summary.json.gz"
+p-native-scalar-effects-20261013/csv-whitespace-failure.log.gz,148,observation,text,"+scoped caller,zhaoxin_pmu_init,5,36,31,scope-summary.json.gz"
+p-native-scalar-effects-20261013:artifact-counts,0,json,regular_files,65
+p-native-scalar-effects-20261013:artifact-counts,0,json,member_bytes,25476790
+p-native-scalar-effects-20261013:artifact-counts,0,json,extensions..gz,65
