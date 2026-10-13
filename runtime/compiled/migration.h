@@ -4,7 +4,7 @@
 #include "effects.h"
 enum ebpfos_migration_phase { EBPFOS_MIGRATION_IDLE, EBPFOS_MIGRATION_COPYING,
  EBPFOS_MIGRATION_ABORTED, EBPFOS_MIGRATION_PUBLISHED,
- EBPFOS_MIGRATION_ABORTING, EBPFOS_MIGRATION_PUBLISHING };
+ EBPFOS_MIGRATION_ABORTING, EBPFOS_MIGRATION_PUBLISHING, EBPFOS_MIGRATION_COPY_OWNED };
 struct ebpfos_migration_cursor {
  ebpfos_u64 token, retiring_version, selected_version, expected, completed;
  unsigned int phase;
@@ -34,6 +34,16 @@ struct ebpfos_migration_domain {
 long long ebpfos_migration_begin(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  const struct ebpfos_drain_scan *, const struct ebpfos_migration_preparation *, struct ebpfos_migration_domain *);
 int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token, ebpfos_u64 index);
+/* A generated object copy claims before any source/target access and finishes
+ * after its last store. Claim validates token and next index after reserving
+ * the command phase. Finish consumes that claim, advances only on success,
+ * and releases command ownership on success or migrator refusal. Abort,
+ * publication and another copy cannot reuse the domain during these stores.
+ * The claim owner alone calls finish; code retirement still waits for actual
+ * invocation return. Object/reference closure remains the caller's duty. */
+int ebpfos_migration_copy_claim(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *, ebpfos_u64 token, ebpfos_u64 index);
+int ebpfos_migration_copy_finish(struct ebpfos_migration_cursor *, ebpfos_u64 token, ebpfos_u64 index, int error);
 /* Abort reverses the domain's actual journal before releasing the writer, with
  * admission still closed. Neither abort nor publication accepts another journal
  * or selection. Both require the token returned by begin, retained by the
@@ -41,8 +51,8 @@ int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token,
  * Abort/publish claim the command phase, then recheck the retained token;
  * another command cannot release/reuse the domain while either is in flight.
  * A refused inverse releases the command phase while retaining the inventory
- * writer for repair/retry. The owner still serializes actual copy/advance;
- * this command exclusion does not make generated stores concurrent-safe. */
+ * writer for repair/retry. Generated stores use copy_claim/copy_finish as one owned
+ * operation. Bare advance still requires the serialized legacy copy owner. */
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *, ebpfos_u64 token, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,

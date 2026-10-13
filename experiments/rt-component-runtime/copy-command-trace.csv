@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls
+rt-copy-command-20261013-01,native,pcpu_block_update,9350,5521
+rt-copy-command-20261013-01,compiled,pcpu_block_update,10629,6767
+rt-copy-command-runtime-20261013-01,native,pcpu_block_update,12997,7031
+rt-copy-command-runtime-20261013-01,compiled,pcpu_block_update,16000,9601

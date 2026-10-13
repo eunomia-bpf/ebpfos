@@ -1,0 +1,2 @@
+run,guest_executed,source_executed,reason
+rt-copy-command-unsafe-20261013-01,False,False,host legacy-copy observation did not consume its saved cursor; no guest

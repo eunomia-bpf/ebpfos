@@ -955,3 +955,35 @@ python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
   --baseline results/rt-pending-handoff-runtime-20261013-02 \
   --abort-counterexample results/rt-abort-command-unsafe-NEW --prefix abort-command
 ```
+
+The [copy-store ownership measurement](copy-command-analysis.md) extends the
+command protocol through BTF-generated stores and their completed-object index.
+A held former copy executes stores after an abort returns in both KVM guests.
+The product C copy claim now excludes abort, publication, another copy and
+transaction reuse until stores and progress finish. Replaying that completed
+index refuses without stores. Migrator failure releases the command but keeps
+the transaction writer for repair; actual code retirement requires the call
+to return. Diagnostic holds reuse the test command channel and disappear from
+production builds. Live BusyBox entry binding remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-copy \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-copy-command-unsafe-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-deferrals \
+  --pending-handoff --copy-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-copy-command-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover \
+  --completion-checks --defer-closed --pending-handoff --copy-ownership \
+  --kernel-build .build/p-native-source-prototypes-20261013/image \
+  --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a \
+  --out results/rt-copy-command-runtime-NEW
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/rt-copy-command-NEW --regression results/rt-copy-command-runtime-NEW \
+  --state-baseline results/rt-abort-command-20261013-02 \
+  --baseline results/rt-abort-command-runtime-20261013-01 \
+  --copy-counterexample results/rt-copy-command-unsafe-NEW --prefix copy-command
+```

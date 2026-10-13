@@ -294,3 +294,21 @@ command. The existing phase field suffices; record layouts remain unchanged.
 Copy/advance still require the serialized owner, and old-protocol calls must
 finish before adoption. The bounded test hold adds scheduling evidence, not
 owner-death recovery or all-context discovery.
+
+## A generated copy outlived its completed abort, 2026-10-13
+
+The [allocator copy-command differential](../../experiments/rt-component-runtime/copy-command-analysis.md)
+reproduces the active-migrator trap with the product runtime and actual
+BTF-generated layout stores. A copy validates its token/index and holds before
+its stores. Abort completes, but releasing the held call still changes the
+inactive CPU object before advance returns stale. Separate native/eBPF KVM
+observes the full target change and unchanged aborted cursor; the stale reply
+alone did not prevent writes.
+
+Product C now claims copy ownership before either layout access, checks the
+retained transaction and next index after the claim, and retains it through
+the generated stores and progress update. Abort/publication/another copy cannot
+release or reuse that command. A refused migrator releases only the command,
+not the transaction writer; a completed index refuses before stores. These
+stores-done boundaries do not make actual running code reclaimable, establish
+owner-death recovery, or discover unknown object/reference holders.

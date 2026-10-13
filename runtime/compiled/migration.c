@@ -56,12 +56,32 @@ static int command(struct ebpfos_execution_inventory *inventory,struct ebpfos_en
  if(!token || !(token&1) || token>(~0ULL>>1))return -ESTALE;
  unsigned int seen=__sync_val_compare_and_swap(&cursor->phase,EBPFOS_MIGRATION_COPYING,phase);
  if(seen!=EBPFOS_MIGRATION_COPYING)
-  return seen==EBPFOS_MIGRATION_ABORTING || seen==EBPFOS_MIGRATION_PUBLISHING?-EBUSY:-ESTALE;
+  return seen==EBPFOS_MIGRATION_ABORTING || seen==EBPFOS_MIGRATION_PUBLISHING || seen==EBPFOS_MIGRATION_COPY_OWNED?-EBUSY:-ESTALE;
  /* A completed command may have released the writer and a new transaction
   * may have begun before this CAS. Recheck after taking command ownership. */
  int error=owned(inventory,binding,cursor,token);
  if(error)release_command(cursor,phase);
  return error;
+}
+int ebpfos_migration_copy_claim(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+ struct ebpfos_migration_domain *domain,ebpfos_u64 token,ebpfos_u64 index)
+{
+ if(!inventory || !binding || !domain)return -EINVAL;
+ struct ebpfos_migration_cursor *cursor=&domain->cursor;
+ int error=command(inventory,binding,cursor,token,EBPFOS_MIGRATION_COPY_OWNED);
+ if(error)return error;
+ if(index!=cursor->completed || cursor->completed>=cursor->expected){
+  release_command(cursor,EBPFOS_MIGRATION_COPY_OWNED);return -EINVAL;
+ }
+ return 0;
+}
+int ebpfos_migration_copy_finish(struct ebpfos_migration_cursor *cursor,ebpfos_u64 token,ebpfos_u64 index,int error)
+{
+ if(!cursor)return -EINVAL;
+ if(!token || token!=cursor->token || __sync_val_compare_and_swap(&cursor->phase,0,0)!=EBPFOS_MIGRATION_COPY_OWNED)return -ESTALE;
+ if(index!=cursor->completed || cursor->completed>=cursor->expected)return -EINVAL;
+ if(!error)++cursor->completed;
+ release_command(cursor,EBPFOS_MIGRATION_COPY_OWNED);return error;
 }
 static int finish_abort(struct ebpfos_execution_inventory *inventory,
  struct ebpfos_migration_domain *domain,ebpfos_u64 token,int error,unsigned int phase)

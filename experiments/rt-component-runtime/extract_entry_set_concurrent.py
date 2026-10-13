@@ -56,6 +56,7 @@ def main():
     parser.add_argument('--completion-counterexample', type=Path)
     parser.add_argument('--defer-counterexample', type=Path)
     parser.add_argument('--abort-counterexample', type=Path)
+    parser.add_argument('--copy-counterexample', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -93,6 +94,8 @@ def main():
             streams += ('pending-handoff.csv', 'pending-handoff-verdict.csv')
         if configuration.get('abort_ownership'):
             streams += ('abort-commands.csv','abort-verdict.csv')
+        if configuration.get('copy_ownership'):
+            streams += ('copy-commands.csv','copy-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -343,7 +346,7 @@ def main():
             assert same_code
         metadata.append(dict(object=name, byte_identical=current == previous,
                              executable_sections_and_relocations_equal=same_code,
-                             difference=('migration command phase ownership' if json.loads(raw(args.run, 'context.json')).get('abort_ownership') else 'return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
+                             difference=('generated copy ownership' if json.loads(raw(args.run, 'context.json')).get('copy_ownership') else 'migration command phase ownership' if json.loads(raw(args.run, 'context.json')).get('abort_ownership') else 'return pending input to waiting' if json.loads(raw(args.run, 'context.json')).get('defer_checks') else 'bound input/execution completion' if json.loads(raw(args.run, 'context.json')).get('bound_completion') else 'inventory-wide execution tickets') if not same_code else 'generated migration debug source directory', baseline=args.state_baseline.name))
         for name in ('component1.o.gz', 'component2.o.gz'):
             assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
             metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
@@ -574,7 +577,7 @@ def main():
                 group={r['event']:r for r in commands if int(r['trial'])==trial}
                 assert set(group)=={'first_held','second_refused','publish_refused','restart_refused','first_finished'}
                 held=group['first_held'];token=int(held['old_token'])
-                assert int(held['generation'])==token and token&1 and held['phase']=='4' and held['closed']=='1' and held['completed']=='1' and held['candidate_state']=='5'
+                assert int(held['generation'])==token and token&1 and held['phase']=='4' and held['closed']=='1' and held['completed']==('2' if configuration.get('copy_ownership') else '1') and held['candidate_state']=='5'
                 for event,result in (('second_refused',-16),('publish_refused',-16),('restart_refused',-11)):
                     record=group[event];assert int(record['result'])==result and record['generation']==held['generation'] and record['phase']=='4'
                     assert all(record[field]==held[field] for field in ('binding','closed','candidate_state','complete_transaction','complete_arrivals','old_storage','new_storage'))
@@ -585,6 +588,55 @@ def main():
                 assert before[0]==token and after==before[:5]+(2,-5)
             abort_rows.extend(dict(run=run.name,mode=mode,**r) for r in commands)
     if abort_rows:write('abort-commands',abort_rows)
+    copy_rows = []
+    for run in (args.run,args.regression):
+        configuration=json.loads(raw(run,'context.json'))
+        if not configuration.get('copy_ownership'):continue
+        source_count=336 if configuration.get('racing_arrivals') else 320
+        for mode in ('native','compiled'):
+            directory=run/mode;verdict=rows(directory,'copy-verdict.csv')[0]
+            assert [int(verdict[k]) for k in ('trials','abort_refusals','publish_refusals','copy_refusals','restart_refusals','replay_refusals','source_calls','failures')]==[8,8,8,8,8,8,source_count,0]
+            results.append(dict(run=run.name,mode=mode,stream='copy-verdict.csv',**verdict))
+            commands=rows(directory,'copy-commands.csv');assert len(commands)==56
+            for trial in range(8):
+                group={r['event']:r for r in commands if int(r['trial'])==trial}
+                assert set(group)=={'copy_held','abort_refused','publish_refused','copy_refused','restart_refused','copy_finished','replay_refused'}
+                held=group['copy_held'];token=int(held['old_token'])
+                assert held['phase']=='6' and held['closed']=='1' and held['completed']=='1' and int(held['generation'])==token and token&1 and held['candidate_state']=='5'
+                for event,result in (('abort_refused',-16),('publish_refused',-16),('copy_refused',-16),('restart_refused',-11)):
+                    r=group[event];assert int(r['result'])==result
+                    assert all(r[k]==held[k] for k in ('generation','binding','closed','phase','error','completed','candidate_state','complete_transaction','complete_arrivals','old_storage','new_storage'))
+                done=group['copy_finished'];assert done['result']=='0' and done['phase']=='1' and done['completed']=='2'
+                assert all(done[k]==held[k] for k in ('generation','binding','closed','error','candidate_state','complete_arrivals'))
+                before=bytes.fromhex(held['complete_transaction']);after=bytes.fromhex(done['complete_transaction'])
+                cursor=struct.unpack('<QQQQQIi',before[:48]);assert struct.unpack('<QQQQQIi',after[:48])==cursor[:4]+(2,1,cursor[6]) and before[48:]==after[48:]
+                old_before,new_before=bytes.fromhex(held['old_storage']),bytes.fromhex(held['new_storage'])
+                old_after,new_after=bytes.fromhex(done['old_storage']),bytes.fromhex(done['new_storage'])
+                if not trial%2:
+                    assert old_before==old_after and new_after==new_before[:40]+bytes(8)+old_before[32:64]+new_before[80:]
+                else:
+                    assert new_before==new_after and new_before[40:48]==bytes(8) and old_after==old_before[:32]+new_before[48:80]+old_before[64:]
+                replay=group['replay_refused'];assert replay['result']=='-22'
+                assert all(replay[k]==done[k] for k in ('generation','binding','closed','phase','error','completed','candidate_state','complete_transaction','complete_arrivals','old_storage','new_storage'))
+            copy_rows.extend(dict(run=run.name,mode=mode,**r) for r in commands)
+    if copy_rows:write('copy-commands',copy_rows)
+    if args.copy_counterexample:
+        diagnostic=[]
+        for mode in ('native','compiled'):
+            directory=args.copy_counterexample/mode
+            assert raw(directory,'control.rc').strip()=='12' and raw(directory,'workload.rc').strip()=='143'
+            verdict=rows(directory,'copy-counterexample.csv')[0]
+            assert [int(verdict[k]) for k in ('abort_result','copy_result','post_abort_store','phase','completed','failures')]==[-5,-116,1,2,1,0]
+            commands=rows(directory,'copy-commands.csv');assert len(commands)==3
+            group={r['event']:r for r in commands};held=group['copy_held'];aborted=group['abort_completed'];late=group['store_after_abort'];token=int(verdict['token'])
+            assert held['phase']=='1' and held['completed']=='1' and int(held['generation'])==token
+            assert aborted['result']=='-5' and aborted['phase']=='2' and aborted['completed']=='1' and int(aborted['generation'])==token+1
+            assert aborted['old_storage']==held['old_storage'] and aborted['new_storage']==held['new_storage']
+            assert late['result']=='-116' and all(late[k]==aborted[k] for k in ('generation','binding','closed','phase','error','completed','candidate_state','complete_transaction','complete_arrivals','old_storage'))
+            old=bytes.fromhex(late['old_storage']);before=bytes.fromhex(aborted['new_storage']);after=bytes.fromhex(late['new_storage'])
+            assert before!=after and after==before[:40]+bytes(8)+old[32:64]+before[80:]
+            diagnostic.extend(dict(run=args.copy_counterexample.name,mode=mode,**r) for r in commands)
+        write('copy-counterexample',diagnostic)
     if args.abort_counterexample:
         diagnostic=[]
         for mode in ('native','compiled'):
@@ -834,6 +886,8 @@ def main():
                 reason='host held-call lambda lacked its result type and the struct keyword; no guest'
             elif 'undefined reference to `native_abort_hold' in log:
                 reason='host hold storage definition was in the excluded variant branch; no guest'
+            elif "unused variable 'before'" in log:
+                reason='host legacy-copy observation did not consume its saved cursor; no guest'
             elif 'unused-but-set-variable' in log:
                 reason = 'host serial configuration had an unused claim-race flag; guard it with the claim mode; no guest'
             else:

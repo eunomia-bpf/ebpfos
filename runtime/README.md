@@ -486,3 +486,13 @@ Actual generated copies and cursor advance remain serialized by their owner.
 [Separate-KVM counterexample, repair and manager replacement](../experiments/rt-component-runtime/abort-command-analysis.md)
 retain the measured scope. Existing old-protocol calls must finish before
 adopting the command protocol.
+
+Generated object migration now reserves a copy command before accessing either
+layout and releases it after the final store and progress update. Abort,
+publication and another copy refuse during that command; a completed index
+cannot replay stores. A migrator refusal returns to copying without advancing,
+so repair and retry still hold the transaction writer. The
+[copy-store differential](../experiments/rt-component-runtime/copy-command-analysis.md)
+reproduces actual BTF-generated stores after a former abort returned, then
+checks the repaired protocol and actual manager replacement in separate KVM
+guests. Code retirement still waits for actual invocation return.

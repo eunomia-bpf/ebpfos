@@ -171,17 +171,30 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(RT_SET_REQUEST
 #endif
   result=ebpfos_entry_set_migration_begin(&data->domain,&data->scan,&data->migration,registration);break;
  case RT_SET_MIG_COPY:
+#ifdef RT_UNSAFE_COPY
   if(data->migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING || data->migration.transaction.cursor.token!=request->expected ||
      data->migration.transaction.cursor.selected_version!=set->handle || set->state!=EBPFOS_SET_MIGRATING){result=-ESTALE;break;}
+  if(request->to!=data->migration.transaction.cursor.completed){result=-EINVAL;break;}
+#else
+  result=ebpfos_migration_copy_claim(rt_set_inventory(data),rt_set_binding(data),&data->migration.transaction,request->expected,request->to);
+  if(result)break;
+  if(data->migration.transaction.cursor.selected_version!=set->handle || set->state!=EBPFOS_SET_MIGRATING){
+   result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,request->to,-ESTALE);break;}
+#endif
+#ifdef RT_REFERENCE_COPY_COMMAND
+  /* Reuse the diagnostic command channel; never part of production stores. */
+  ebpfos_test_migration_abort_hold(request->expected);
+#endif
 #ifdef RT_REFERENCE_PERCPU
-  if(request->to>=RT_PCPU_CPUS || request->to!=data->migration.transaction.cursor.completed){result=-EINVAL;break;}
   {struct pcpu_block_md *old=rt_pcpu_old_at(request->to);struct pcpu_block_md_v2 *new=rt_pcpu_new_at(request->to);
-   if(!old || !new){result=-ENOENT;break;}
-   result=request->from==2?rt_migrate_forward(old,new):rt_migrate_reverse(new,old);
-   if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,request->to);}
+   result=!old || !new?-ENOENT:request->from==2?rt_migrate_forward(old,new):rt_migrate_reverse(new,old);}
 #else
   result=request->from==2?rt_migrate_forward(&rt_reference_owned,&rt_reference_owned_v2):rt_migrate_reverse(&rt_reference_owned_v2,&rt_reference_owned);
-  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);
+#endif
+#ifdef RT_UNSAFE_COPY
+  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,request->to);
+#else
+  result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,request->to,result);
 #endif
   break;
  case RT_SET_MIG_PUBLISH:result=ebpfos_entry_set_migration_publish(&data->domain,&data->migration,registration,request->expected);break;

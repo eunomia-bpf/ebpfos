@@ -458,6 +458,99 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
  };
 #endif
+#ifdef RT_REFERENCE_COPY_COMMAND
+ unsigned copy_trials=0,copy_abort_refusals=0,copy_publish_refusals=0,copy_copy_refusals=0,copy_restart_refusals=0,copy_replay_refusals=0;
+ std::ofstream copy_commands("/output/copy-commands.csv");
+ copy_commands<<"trial,event,old_token,new_token,result,generation,binding,closed,phase,error,completed,journal_state,journal_applied,candidate_state,complete_transaction,complete_arrivals,old_storage,new_storage\n";
+ auto observe_copy=[&](unsigned trial,const char *event,ebpfos_u64 old_token,ebpfos_u64 new_token,long long result){read();
+  auto &transaction=data.migration.transaction;
+  copy_commands<<trial<<','<<event<<','<<old_token<<','<<new_token<<','<<result<<','<<rt_set_inventory(&data)->generation<<','<<rt_set_binding(&data)->code_version<<','<<rt_set_binding(&data)->closed<<','<<transaction.cursor.phase<<','<<transaction.cursor.error<<','<<transaction.cursor.completed<<','<<transaction.journal.state<<','<<transaction.journal.applied<<','<<rt_set_candidate(&data)->state;
+  auto hex=[&](const void *pointer,unsigned size){copy_commands<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)copy_commands<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&transaction,sizeof(transaction));hex(data.arrivals,sizeof(data.arrivals));
+  for(unsigned v=1;v<=2;++v){auto bytes=storage(v);hex(bytes.data(),bytes.size());}
+  copy_commands<<'\n';copy_commands.flush();
+ };
+ auto copy_owned=[&](unsigned trial,ebpfos_u64 token,unsigned next){
+  Blob memory;struct rt_abort_hold control={};control.armed=token;
+  if(compiled){
+   bpf_map *map=
+#ifdef RT_REFERENCE_HANDOVER
+    runtime.map(4);
+#else
+    bpf_object__find_map_by_name(manager,".data.mig.hold");
+#endif
+   memory.locate(manager,map,".data.mig.hold","rt_abort_hold",sizeof(control));memory.write(&control,sizeof(control));
+  }else{native_abort_hold.armed=token;native_abort_hold.entered=0;native_abort_hold.stop=0;native_abort_hold.timed_out=0;}
+#ifdef RT_REFERENCE_HANDOVER
+  auto runtime_segment=runtime.invoke(RT_RUNTIME_ENTER,1);if(runtime_segment<=0)std::exit(21);
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"copy call retains actual runtime");
+  unsigned held_variant=runtime.current;
+#endif
+  int held_fd=manager_fd;std::atomic<bool> returned{false};std::atomic<long long> held_result{0};
+  rt_entry_set_request request={};request.operation=RT_SET_MIG_COPY;request.expected=token;request.to=1;request.from=next;
+  std::thread worker([&](){
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+3)%RT_PCPU_CPUS,&affinity);if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   int error=0;
+   if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);
+    error=bpf_prog_test_run_opts(held_fd,&run);if(!error)error=run.retval;
+   }else{
+#ifdef RT_REFERENCE_HANDOVER
+    error=held_variant?native_set_manager_2(&request):native_set_manager(&request);
+#else
+    error=native_set_manager(&request);
+#endif
+   }
+   if(error){fprintf(stderr,"held copy entry error %d\n",error);++failures;}
+#ifdef RT_REFERENCE_RACING
+   held_result=request.response;
+#else
+   if(compiled){struct rt_entry_set_data final={};manager_memory.read(&final,sizeof(final));held_result=final.result;}
+   else held_result=native_set_data.result;
+#endif
+   returned=true;
+  });
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  do{if(compiled)memory.read(&control,sizeof(control));else control.entered=__sync_val_compare_and_swap(&native_abort_hold.entered,0,0);
+   if(control.entered)break;std::this_thread::yield();}while(std::chrono::steady_clock::now()<deadline && !returned);
+  if(!control.entered || returned)std::exit(21);
+  observe_copy(trial,"copy_held",token,0,0);auto before=data.migration.transaction;auto target_before=storage(next);
+  failures+=before.cursor.completed!=1;
+#ifdef RT_UNSAFE_COPY
+  auto abort_result=invoke(RT_SET_MIG_ABORT,0,0,token);expect(abort_result,-EIO,"legacy copy lets abort finish before stores");
+  observe_copy(trial,"abort_completed",token,0,abort_result);auto after_abort=data.migration.transaction;
+#else
+  auto abort_result=invoke(RT_SET_MIG_ABORT,0,0,token);expect(abort_result,-EBUSY,"abort cannot terminate in-flight stores");++copy_abort_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_copy(trial,"abort_refused",token,0,abort_result);
+  auto publish_result=invoke(RT_SET_MIG_PUBLISH,0,0,token);expect(publish_result,-EBUSY,"publish cannot pass in-flight stores");++copy_publish_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_copy(trial,"publish_refused",token,0,publish_result);
+  auto contender=invoke(RT_SET_MIG_COPY,0,0,token,next,1);expect(contender,-EBUSY,"another copy cannot share stores");++copy_copy_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_copy(trial,"copy_refused",token,0,contender);
+  auto restart=invoke(RT_SET_MIG_BEGIN);expect(restart,-EAGAIN,"begin cannot reuse in-flight copy");++copy_restart_refusals;
+  failures+=memcmp(&before,&data.migration.transaction,sizeof(before));observe_copy(trial,"restart_refused",token,0,restart);
+#endif
+  if(compiled){memory.read(&control,sizeof(control));control.stop=1;memory.write(&control,sizeof(control));}
+  else __sync_lock_test_and_set(&native_abort_hold.stop,1);
+  worker.join();read();if(compiled)memory.read(&control,sizeof(control));else control.timed_out=__sync_val_compare_and_swap(&native_abort_hold.timed_out,0,0);
+  failures+=control.timed_out;
+#ifdef RT_REFERENCE_HANDOVER
+  runtime.expect(runtime.invoke(RT_RUNTIME_CHANGE,1,runtime_segment,EBPFOS_EXECUTING,0),0,"returned copy releases actual runtime");
+#endif
+#ifdef RT_UNSAFE_COPY
+  expect(held_result,-ESTALE,"legacy advance refuses after stores already ran");
+  bool late_store=storage(next)!=target_before;failures+=!late_store || memcmp(&after_abort,&data.migration.transaction,sizeof(after_abort));
+  observe_copy(trial,"store_after_abort",token,0,held_result);
+  std::ofstream("/output/copy-counterexample.csv")<<"token,abort_result,copy_result,post_abort_store,phase,completed,failures\n"<<token<<','<<abort_result<<','<<held_result<<','<<late_store<<','<<data.migration.transaction.cursor.phase<<','<<data.migration.transaction.cursor.completed<<','<<failures<<'\n';
+  std::exit(failures?22:12);
+#else
+  expect(held_result,0,"held generated copy finishes once");failures+=data.migration.transaction.cursor.completed!=2 || data.migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING;
+  observe_copy(trial,"copy_finished",token,0,held_result);
+  auto done=data.migration.transaction;auto finished_storage=storage(next);
+  auto replay=invoke(RT_SET_MIG_COPY,0,0,token,next,1);expect(replay,-EINVAL,"completed copy cannot replay stores");++copy_replay_refusals;
+  failures+=memcmp(&done,&data.migration.transaction,sizeof(done)) || storage(next)!=finished_storage;
+  observe_copy(trial,"replay_refused",token,0,replay);++copy_trials;
+#endif
+ };
+#endif
  unsigned pending_completion_refusals=0,completion_pair_checks=0;
 #ifdef RT_REFERENCE_PENDING_HANDOFF
 #ifdef RT_REFERENCE_CLAIMS
@@ -954,6 +1047,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   expect(invoke(RT_SET_MIG_PUBLISH,0,0,cancelled_token),-EAGAIN,"one of four CPUs cannot publish layout");++partial_copy_refusals;
 #endif
   observe_migration(trial,"copied_before_cancel");
+#ifdef RT_REFERENCE_COPY_COMMAND
+  copy_owned(trial,cancelled_token,next);
+#endif
 #ifdef RT_REFERENCE_RACING
 #ifdef RT_REFERENCE_ABORT_COMMAND
   expect(abort_owned(trial,cancelled_token),-EIO,"exclusive abort before racing producers");
@@ -1270,6 +1366,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_ABORT_COMMAND
  std::ofstream("/output/abort-verdict.csv")<<"trials,abort_refusals,publish_refusals,restart_refusals,source_calls,failures\n"<<abort_trials<<','<<abort_refusals<<','<<abort_publish_refusals<<','<<abort_restart_refusals<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_COPY_COMMAND
+ std::ofstream("/output/copy-verdict.csv")<<"trials,abort_refusals,publish_refusals,copy_refusals,restart_refusals,replay_refusals,source_calls,failures\n"<<copy_trials<<','<<copy_abort_refusals<<','<<copy_publish_refusals<<','<<copy_copy_refusals<<','<<copy_restart_refusals<<','<<copy_replay_refusals<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  std::ofstream("/output/completion-verdict.csv")<<"completed,wrong_pair_refusals,pending_refusals,raced_pairs,source_calls,failures\n"<<completed_operations<<','<<completion_pair_checks<<','<<pending_completion_refusals<<','<<raced_completions<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif

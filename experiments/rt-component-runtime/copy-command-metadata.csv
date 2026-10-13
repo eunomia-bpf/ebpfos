@@ -1,0 +1,8 @@
+object,byte_identical,baseline,executable_sections_and_relocations_equal,difference
+v1.o,True,rt-busybox-pcpu-20261012-03,,
+v2.o,True,rt-busybox-pcpu-20261012-03,,
+manager.o.gz,False,rt-abort-command-20261013-02,False,generated copy ownership
+component1.o.gz,True,rt-abort-command-20261013-02,,
+component2.o.gz,True,rt-abort-command-20261013-02,,
+component1.o.gz,True,rt-entry-set-concurrent-20261013-04,,
+component2.o.gz,True,rt-entry-set-concurrent-20261013-04,,

@@ -14,7 +14,10 @@ struct ebpfos_entry_set_migration {
  * disjoint inactive storage remain owner duties; no ordinary call uses this. */
 long long ebpfos_entry_set_migration_begin(struct ebpfos_program_effect_domain *,const struct ebpfos_drain_scan *,
  struct ebpfos_entry_set_migration *,struct ebpfos_entry_set_registration *);
-/* Generated copy precedes advance. Only complete copying can publish every
+/* Generated stores run between migration_copy_claim and migration_copy_finish.
+ * That claim excludes abort/publication and another copy until the last store
+ * and progress update; the actual invocation separately retains its code.
+ * Only complete copying can publish every
  * entry and the new layout. Saved begin token and selected set bind commands
  * to this transaction. Abort retains every descriptor and post-drain old
  * data; an unavailable inverse retains the writer and migrating set for repair.
