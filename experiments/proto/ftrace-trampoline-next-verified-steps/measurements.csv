@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,3,0,62,1000000,6,6,0,0,0,0,0,0,0,0,infinite loop detected at insn 48,results/proto-ftrace-trampoline-next-20261013-01
+1,0,305,1583,466680,200,19,3,3,411,1000000,32,32,1,0,1839,289613,0,130175,1553,0,,results/proto-ftrace-trampoline-next-20261013-01
+16,0,368,1868,466680,200,19,3,3,474,1000000,40,40,1,1,1839,289613,0,7736,97,0,,results/proto-ftrace-trampoline-next-20261013-01

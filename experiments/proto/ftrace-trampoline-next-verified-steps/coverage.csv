@@ -1,0 +1,15 @@
+category,cases,reads,outer_backedges,positive_backedges,exclusion_backedges,matches,raw
+null_exit,45,4278,2052,0,0,0,results/proto-ftrace-trampoline-next-20261013-01
+sentinel_exit,45,4278,2052,0,0,0,results/proto-ftrace-trampoline-next-20261013-01
+match,1749,281057,6883,70290,48898,1749,results/proto-ftrace-trampoline-next-20261013-01
+advance_current,96,6636,3078,0,0,48,results/proto-ftrace-trampoline-next-20261013-01
+no_trampoline,1446,227778,10972,60706,30074,1362,results/proto-ftrace-trampoline-next-20261013-01
+both_hashes,1131,205387,1833,41132,48738,1131,results/proto-ftrace-trampoline-next-20261013-01
+serial_candidates,1249,211047,2723,60976,30160,1249,results/proto-ftrace-trampoline-next-20261013-01
+three_backedges,336,96388,786,22664,20766,336,results/proto-ftrace-trampoline-next-20261013-01
+null_hash,72,1700,92,160,240,72,results/proto-ftrace-trampoline-next-20261013-01
+count_one_long_chain,32,1136,48,128,192,32,results/proto-ftrace-trampoline-next-20261013-01
+zero_count_modified,16,584,24,64,96,16,results/proto-ftrace-trampoline-next-20261013-01
+257_nodes,289,167241,469,46152,34614,289,results/proto-ftrace-trampoline-next-20261013-01
+257_successors,48,12540,6144,0,0,30,results/proto-ftrace-trampoline-next-20261013-01
+duplicate_keys,3,63,3,0,0,3,results/proto-ftrace-trampoline-next-20261013-01
