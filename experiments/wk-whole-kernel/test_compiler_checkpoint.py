@@ -90,6 +90,18 @@ class Checkpoint(unittest.TestCase):
         self.assertEqual(data['delta']['gained'], ['root'])
         self.assertEqual(data['delta']['lost'], ['callee'])
 
+    def test_abandoned_history_without_summary_is_not_a_completed_baseline(self):
+        import tarfile, io
+        self.baseline()
+        history = self.root/'wk-history'; history.mkdir()
+        with tarfile.open(history/'wk-20261011T015000Z.tar.gz', 'w:gz') as archive:
+            payload = gzip.compress(b'{"KVM_loads":0,"reason":"abandoned setup"}')
+            member = tarfile.TarInfo('abandoned.json.gz'); member.size = len(payload)
+            archive.addfile(member, io.BytesIO(payload))
+        data, _ = self.record()
+        self.assertEqual(data['baseline'], str(self.before))
+        self.assertEqual(data['delta']['gained'], ['root'])
+
     def test_publication_has_only_compile_projection_and_explicit_pending_claims(self):
         with patch('evidence.publish') as publish:
             checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)

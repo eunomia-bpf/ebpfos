@@ -12,6 +12,8 @@ active object readback,native import section,False,boolean,results/wk-20261013T0
 active object readback,object sha256,87ea8ba84a53cad8270e3c66fa80e22f6445b21546298c0dcfd74c34f6cf7a04,sha256,results/wk-20261013T025513Z/dependency-screen-object-readback.json.gz
 active fixed context,compiler recipe,80d5401cc09f,sha256 prefix,results/wk-20261013T025513Z/identity.json.gz
 active fixed context,image,11d33b167c3e,sha256 prefix,results/wk-20261013T025513Z/identity.json.gz
-full-run measurement,refusal count,pending,functions,results/wk-20261013T025513Z/
+full-run measurement,refusal count,1752,functions,results/wk-20261013T025513Z/load-dependency-refusals.json.gz
 full-run measurement,admission delta,pending,functions,results/wk-20261013T025513Z/
 full-run measurement,runtime saving,pending,seconds,results/wk-20261013T025513Z/
+host completed compilation preparation,refused originals,1672,functions,results/wk-20261013T025513Z/dependency-screen-cohort-readback.json.gz
+host completed compilation preparation,refused auxiliary,80,functions,results/wk-20261013T025513Z/dependency-screen-cohort-readback.json.gz

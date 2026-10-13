@@ -1330,7 +1330,7 @@ def recover_preparation(run, row):
 
 def resume_loads(args):
     """Recover a completed compilation phase after a batch-driver repair."""
-    global FROZEN_STAGES
+    global FROZEN_STAGES, CACHE
     run = args.resume.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
@@ -1353,6 +1353,21 @@ def resume_loads(args):
         rows[index].update(admitted=False, verification='pending')
     shutil.rmtree(build/'loads', ignore_errors=True)
     old_driver = (build/'driver').read_bytes()
+    if (run/'load-dependency-refusals.json.gz').is_file() and digest(build/'driver') == identity['compiler']['driver']:
+        # A reporting failure after the complete compile join needs no fresh
+        # driver or compiler. Restore the offline cache lease and clock too.
+        from cache import Cache
+        with gzip.open(run/'cache-metrics.json.gz', 'rt') as stream: metrics = json.load(stream)
+        with gzip.open(run/'prepared-image.json.gz', 'rt') as stream: prepared_context = json.load(stream)
+        CACHE = Cache(ROOT/'results/wk-cache', run)
+        CACHE.context = prepared_context['context']
+        CACHE.counts.update(metrics['operations'])
+        CACHE.used.update(metrics['records']); CACHE.blobs.update(metrics['blobs'])
+        CACHE.pin(CACHE.blobs)
+        CACHE.started -= metrics['elapsed_seconds'] + max(0, time.time()-metrics['observed_unix'])
+        reused = sum(recover_preparation(run,row) for row in rows.values() if row['compiled'])
+        print(f'resume {run}; frozen compiler/driver retained; reuse {reused} completed preparations', flush=True)
+        return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
     with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
     rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
     if rc: raise RuntimeError('measurement driver rebuild: '+text)
@@ -1511,6 +1526,7 @@ def main():
         # watcher. Keep its diagnostics and retry when the owner changes code.
         key = source_key()
         missing_inputs = []
+        resume_after_failure = None
         try:
             key = resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
             args.resume_report = None
@@ -1534,6 +1550,10 @@ def main():
                 # than starting another expensive full image on a source edit.
                 if (failed_run/'per-function.jsonl.gz').is_file():
                     args.resume_report = failed_run
+                elif (failed_run/'load-dependency-refusals.json.gz').is_file():
+                    # The emitted-call join requires every terminal compile
+                    # row. Retain that completed phase across report repairs.
+                    resume_after_failure = failed_run
                 from evidence import publish
                 try: publish(ROOT/'results',[failed_run])
                 except RuntimeError as publication:
@@ -1541,7 +1561,7 @@ def main():
             if not args.watch: raise
             print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
                    else f'batch failed; diagnostics retained: {error}'), flush=True)
-        args.resume = None
+        args.resume = resume_after_failure
         args.resume_verification = None
         if not args.watch: break
         print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
@@ -1552,6 +1572,7 @@ def main():
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
         if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
+        elif args.resume: argv.extend(['--resume', str(args.resume)])
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
         if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
         if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])

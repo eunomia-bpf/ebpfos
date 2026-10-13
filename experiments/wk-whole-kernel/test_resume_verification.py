@@ -15,6 +15,42 @@ import run
 
 
 class ResumeVerification(unittest.TestCase):
+    def test_completed_compile_resume_keeps_driver_artifacts_and_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); raw = root/'results/wk-sample'
+            build = root/'.build/wk-whole-kernel/sample'
+            (raw/'rows').mkdir(parents=True); (build/'original').mkdir(parents=True)
+            (build/'driver').write_bytes(b'frozen driver')
+            identity = dict(source_key='frozen', lowering_stages=[],
+                            compiler={'driver':run.digest(build/'driver')})
+            run.packed(raw/'identity.json.gz', json.dumps(identity).encode())
+            table = b'id\tfunction\tcallees\tindirect\n1\tf\t\t0\n'
+            run.packed(raw/'functions.tsv.gz', table)
+            (build/'original/functions-0.tsv').write_bytes(table)
+            run.packed(raw/'rows/1.json.gz', b'{"id":1,"function":"f","compiled":true}')
+            run.packed(raw/'load-dependency-refusals.json.gz', b'{"functions":0}')
+            run.packed(raw/'prepared-image.json.gz', b'{"context":{"image":"same image"}}')
+            run.packed(raw/'cache-metrics.json.gz', json.dumps(dict(elapsed_seconds=100,
+                observed_unix=1000, operations={'function_result_executed':1},
+                records=['old-record'], blobs=['old-blob'])).encode())
+            args = argparse.Namespace(resume=raw, limit=0)
+            def finish(*arguments):
+                self.assertEqual(arguments[-1], 'frozen')
+                self.assertEqual(run.FROZEN_STAGES, [])
+                self.assertEqual(run.CACHE.context, {'image':'same image'})
+                self.assertEqual(run.CACHE.counts['function_result_executed'], 1)
+                self.assertEqual(run.CACHE.used, {'old-record'})
+                self.assertEqual(run.CACHE.pinned, {'old-blob'})
+                self.assertEqual((build/'driver').read_bytes(), b'frozen driver')
+                run.CACHE.close(False)
+                return 'frozen'
+            with patch.object(run, 'ROOT', root), patch.object(run, 'CACHE', None), \
+                 patch.object(run, 'FROZEN_STAGES', None), patch.object(run, 'configure_image'), \
+                 patch.object(run, 'recover_preparation', return_value=False), \
+                 patch.object(run, 'invoke', side_effect=AssertionError('compiler or driver rebuilt')), \
+                 patch.object(run, 'finish_run', side_effect=finish):
+                self.assertEqual(run.resume_loads(args), 'frozen')
+
     def test_final_numeric_records_survive_attempt_names_and_overlap(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

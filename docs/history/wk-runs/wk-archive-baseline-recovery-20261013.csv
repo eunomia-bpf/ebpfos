@@ -1,0 +1,16 @@
+scope,metric,value,unit,evidence
+host controls,baseline checks passed,104,tests,results/wk-20261013T025513Z/archive-baseline-controls.log.gz
+host controls,frozen resume checks passed,105,tests,results/wk-20261013T025513Z/archive-baseline-controls-final.log.gz
+host controls,final checks passed,106,tests,results/wk-20261013T025513Z/archive-baseline-controls-watcher.log.gz
+observed failure,stage,baseline lookup before load preparation,stage,results/wk-20261013T025513Z/batch-failure.json.gz
+observed failure,type,ValueError,type,results/wk-20261013T025513Z/batch-failure.json.gz
+resume launch,controller PID,3940374,pid,results/wk-20261013T025513Z/archive-baseline-recovery.json.gz
+resume launch,frozen artifacts unchanged,34,artifacts,results/wk-20261013T025513Z/archive-baseline-recovery.json.gz
+resume launch,compiler source,80d5401cc09fdc0ff907e2991f2efe2d4b1f62aac28fdb19098e584e8eec87a6,sha256,results/wk-20261013T025513Z/archive-baseline-recovery.json.gz
+resume launch,image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,sha256,results/wk-20261013T025513Z/archive-baseline-recovery.json.gz
+stopped automatic attempt,KVM loads,0,loads,results/wk-20261013T042431Z/abandoned.json.gz
+stopped automatic attempt,compiler units attempted,0,functions,results/wk-20261013T042431Z/abandoned.json.gz
+host completed compilation,compiled originals,18438,functions,results/wk-20261013T025513Z/archive-baseline-compilation-readback.json.gz
+host completed compilation,compiled auxiliaries,537,functions,results/wk-20261013T025513Z/archive-baseline-compilation-readback.json.gz
+host completed compilation,compiled total,18975,functions,results/wk-20261013T025513Z/archive-baseline-compilation-readback.json.gz
+host completed compilation,inventory,21602,functions,results/wk-20261013T025513Z/archive-baseline-compilation-readback.json.gz

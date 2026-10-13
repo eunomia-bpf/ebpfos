@@ -445,7 +445,9 @@ def previous_reports(results, before, inputs=None):
                 with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
                     data['comparison_inputs'] = comparison_inputs(json.load(stream))
                 break
-        if data is None: raise ValueError(f'{name}: retained summary missing')
+        # Retention also archives abandoned setup/compilation attempts. They
+        # are evidence, but have no completed report to use as a baseline.
+        if data is None: continue
         if not data['diagnostic'] and not data.get('benchmark'): reports[name] = data
     # Prefer the current saved summary if it also has an older archive.
     for path in sorted(results.glob('wk-*/summary.json.gz')):

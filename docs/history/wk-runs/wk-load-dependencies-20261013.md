@@ -32,6 +32,9 @@ the object or running a guest.
 The sole full run keeps compiler recipe `80d5401cc09f`, guest image
 `11d33b167c3e`, four CPUs, 4096 MiB and unchanged verifier limits. This helper
 is used at its compilation-to-preparation boundary; no restart or image swap
-is requested. The full-run refusal count, KVM verdict delta and runtime saving
-remain pending. Completed headlines remain 18,314 compiled / 3,243 own-body
+is requested. At the completed compilation boundary, `load-dependency-refusals.json.gz`
+records 1,752 preparation refusals: 1,672 original functions and 80 auxiliaries.
+`dependency-screen-cohort-readback.json.gz` retains that original-name split.
+These are host decisions with unchecked bodies, not verifier rejections or
+closure gains. KVM verdict delta and runtime saving remain pending. Completed headlines remain 18,314 compiled / 3,243 own-body
 admitted / 2,905 closure-complete, and BusyBox 55/1,012.

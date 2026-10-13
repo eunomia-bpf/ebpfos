@@ -2,6 +2,15 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [abandoned-baseline recovery/CSV](../history/wk-runs/wk-archive-baseline-recovery-20261013.md)
+retains a completed-compilation stop: historical archives also contain abandoned
+attempts with no summary. Baseline lookup must skip those incomplete records.
+The old watcher then started a new compiler build; WK stopped it before unit
+compilation or KVM and resumed all 21,602 saved outcomes with the same 34
+artifacts. After a completed emitted-call join, recover load preparation rather
+than restarting compilation. All 106 host controls pass; paused wall time stays
+in the resumed clock and supplies no uninterrupted-speedup claim.
+
 The [emitted-dependency preparation controls/CSV](../history/wk-runs/wk-load-dependencies-20261013.md)
 distinguish a real unresolved direct BPF call from exception-entry metadata
 reported by the same dependency reader. The active `native_write_cr0` object
@@ -324,3 +333,11 @@ already-declared `default_idle`. The 264-byte set and its 32 function symbols
 agree. Correct the prose from those actual artifacts before queuing the guest;
 the readback creates no fresh KVM verdict or whole-image gain. An unavailable
 optional Python ELF package is handled by the retained stdlib metadata reader.
+
+The [bulk-image handoff readback/CSV](../history/wk-runs/wk-native-bulk-handoff-20261013.md)
+checks 116 registrations against the actual frozen list, 936-byte ELF set and
+P's saved KVM initcall output. Its 79 additions compare a 37-entry predecessor;
+the queued change adds 84 versus WK's active 32-entry image. Keep the comparison
+population explicit. The other 66 declared entries failed preparation and
+receive no native dependency credit; registration success establishes neither
+caller admission nor BusyBox replacement. The active batch remains fixed.

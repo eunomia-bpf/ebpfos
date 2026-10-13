@@ -349,6 +349,27 @@ class Results(unittest.TestCase):
         self.assertEqual(attempt.call_count, 1)
         sleep.assert_called_once_with(30)
 
+    def test_watch_resumes_completed_compilation_after_checkpoint_failure(self):
+        from types import SimpleNamespace
+        class Reload(Exception): pass
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)/'wk-complete-compile'; raw.mkdir()
+            run.packed(raw/'load-dependency-refusals.json.gz', b'{"functions":1}')
+            lease = SimpleNamespace(run=raw, close=lambda complete: None)
+            with patch('sys.argv', ['run.py','--watch','--jobs','1']), \
+                 patch.object(run, 'CACHE', lease), patch.object(run.os, 'chdir'), \
+                 patch.object(run, 'source_key', side_effect=['before','fixed']), \
+                 patch.object(run, 'run_once', side_effect=ValueError('incomplete retained summary')), \
+                 patch('evidence.publish'), \
+                 patch.object(run.os, 'execv', side_effect=Reload) as reload, \
+                 redirect_stdout(io.StringIO()):
+                with self.assertRaises(Reload): run.main()
+            argv = reload.call_args.args[1]
+            self.assertIn('--resume', argv)
+            self.assertEqual(argv[argv.index('--resume')+1], str(raw))
+            self.assertNotIn('--resume-report', argv)
+            self.assertTrue((raw/'batch-failure.json.gz').is_file())
+
     def test_default_measurement_uses_canonical_guest(self):
         selected = run.KERNEL_BUILD
         try:
