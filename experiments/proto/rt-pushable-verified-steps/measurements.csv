@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,1,0,132,1000000,13,13,1,0,0,0,0,0,0,0,infinite loop detected at insn 27,results/proto-rt-pushable-20261013-03
+1,0,188,996,502496,112,8,1,0,1,318,1000000,25,25,3,1,0,384,12828,5214,127,0,,results/proto-rt-pushable-20261013-03
+16,0,251,1281,502496,112,8,1,0,1,360,1000000,31,31,3,1,1,384,12828,234,7,0,,results/proto-rt-pushable-20261013-03

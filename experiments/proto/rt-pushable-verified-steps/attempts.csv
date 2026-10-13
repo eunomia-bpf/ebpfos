@@ -1,0 +1,4 @@
+attempt,outcome,native_calls,compiled_comparisons,raw
+1,libbpf relocation failure; no instruction analysis,384,0,results/proto-rt-pushable-20261013-01
+2,superseded snapshot; operator lane interrupt during compiled guest,384,0,results/proto-rt-pushable-20261013-02
+3,both guests complete; two forms admit; zero errors,384,768,results/proto-rt-pushable-20261013-03
