@@ -1,0 +1,3 @@
+raw,role,executed
+results/proto-mountpoint-rcu-20261013-preflight,single canonical leaf extraction and exact configured source IR,0
+results/proto-mountpoint-rcu-20261013-01,unchanged cut; separate original/observed native KVM; admitted actual BPF entries,644

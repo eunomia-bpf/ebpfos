@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,events,reads,writes,pending,phase1,phase2,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,2,2,0,124,1000000,12,12,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 79,results/proto-mountpoint-rcu-20261013-01
+1,0,385,1981,164992,22,176,16,2,0,2,547,1000000,39,39,1,0,322,47698,46906,792,24746,6794,17952,383,0,,results/proto-mountpoint-rcu-20261013-01
+16,0,448,2266,164992,22,176,16,2,0,2,610,1000000,47,47,1,1,322,47698,46906,792,1505,383,1122,23,0,,results/proto-mountpoint-rcu-20261013-01

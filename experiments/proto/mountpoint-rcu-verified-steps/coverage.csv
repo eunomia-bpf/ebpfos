@@ -1,0 +1,2 @@
+native_cases,compiled_comparisons,original_stable_calls,observed_native_calls,true_cases,false_cases,scheduled_wait_cases,maximum_parent_depth,maximum_odd_sequence_reads,maximum_events,ordered_events,ordered_reads,ordered_writes,pending_returns,errors
+322,644,322,322,264,58,198,128,257,774,95396,93812,1584,26251,0

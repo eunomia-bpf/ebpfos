@@ -1,0 +1,3 @@
+phase,original_latch,original_header,condition,saved,resume,output_effects
+1,20 / bb.4,6 / bb.1,child mountpoint equals parent mount root,next mount; root/output pointers; root dentry address,read next mount parent; repeat self-parent and root tests,no path or sequence stores before this pending edge
+2,.preheader / bb.6,.preheader / bb.6,reread dentry sequence is odd,chosen parent/mountpoint; sequence address and latest value; outputs,PAUSE lowering then reread the same sequence; do not repeat path stores,two path stores already done; sequence output untouched

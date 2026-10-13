@@ -1,0 +1,2 @@
+function,wk_run,cause,state,trace_root,busybox_root_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,question,raw
+choose_mountpoint_rcu,wk-20261012T212637Z,loop_bound: infinite loop detected at insn #,rejected,handle_dots,2,handle_dots -> choose_mountpoint_rcu,843,0,preserve mount walk and path writes across odd-sequence resumption,results/proto-mountpoint-rcu-20261013-01
