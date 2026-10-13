@@ -271,7 +271,7 @@ The [cache regression/CSV](../../experiments/sc-static-calls/EFFECT-CACHE-202610
 reproduces `std::out_of_range` when a source effect answers a call without MC
 decoding and reporting uses `assemblyEffects.at`. Reporting now counts only
 entries actually decoded. Five boundaries retain body stores, missing-body
-uncertainty and ordinary decoded writes; all 96 callback controls pass.
+uncertainty and ordinary decoded writes; all 93 callback controls pass.
 The first test incorrectly assumed a protected function operand had no cache:
 constructor code-value discovery already decodes it. That failed assertion
 and the corrected opaque-token control remain in

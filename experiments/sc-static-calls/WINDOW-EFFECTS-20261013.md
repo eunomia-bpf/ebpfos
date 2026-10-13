@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---:|---|
-| Preserve a decoded memory-free source operation through ordinary optimization; keep its call and memory ordering | 0 measured; WK pending | 17 actual BusyBox-path bodies: 52 false callback-write effects removed, LLVM instructions identical; 91 callback controls and existing window-family controls pass. No new KVM execution |
+| Preserve a decoded memory-free source operation through ordinary optimization; keep its call and memory ordering | 0 measured; WK pending | 17 actual BusyBox-path bodies: 52 false callback-write effects removed, LLVM instructions identical; 88 callback controls and existing window-family controls pass. No new KVM execution |
 
 The proof token remains opaque. This describes existing STAC/CLAC operations;
 no new KOperation, native entry or verifier change. Unrelated stores, missing
