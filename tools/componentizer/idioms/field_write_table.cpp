@@ -128,12 +128,79 @@ struct Binding {
   unsigned root=0;
   int argument=-1;
   int64_t offset=0;
+  bool unresolvedStorage=false;
   std::string origin="unknown",reason="unknown_pointer";
 };
 // One matching-image view for this analysis invocation, sharing the native
 // BTF and the compiler's physical storage matcher (including real padding).
 static ebpfos::ImageTypes *StorageTypes;
 static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
+// A constructor may allocate untyped bytes but return one exact object through
+// its original record-pointer prototype. Recover that declared storage layout
+// for its writes. This is not an allocation, alias, bounds, lifetime or non-null
+// proof: every write through this root remains an unresolved nullability writer.
+// Only one direct call result (or NULL) may reach any normal source return.
+static DenseMap<Function *,std::pair<Value *,unsigned>> ReturnedStorageRoots;
+static unsigned returnedStorageType(CallBase &call,Function &function,
+                                    const btf_type *signature,const ebpfos::BTF &image) {
+  auto found=ReturnedStorageRoots.find(&function);
+  if (found==ReturnedStorageRoots.end()) {
+    std::pair<Value *,unsigned> result{nullptr,0};
+    auto analyze=[&]() -> std::pair<Value *,unsigned> {
+      auto *description=function.getSubprogram();
+      auto *source=description ? description->getType():nullptr;
+      if (!signature || !StorageTypes || !source || !source->getTypeArray().size() ||
+          !function.getReturnType()->isPointerTy() ||
+          function.getReturnType()->getPointerAddressSpace())return result;
+      auto *returnType=dyn_cast_or_null<DIType>(source->getTypeArray()[0]);
+      std::set<std::pair<unsigned,DIType *>> seen;
+      if (!returnType || !StorageTypes->describes(signature->type,returnType,seen,true,true))return result;
+      auto *native=image.type(image.strip(signature->type));
+      unsigned record=native && btf_is_ptr(native) ? image.strip(native->type):0;
+      if (!record || !btf_is_struct(image.type(record)) ||
+          StorageTypes->declarationTags.count(record))return result;
+      // Require a complete original declaration of the returned record, not
+      // merely a forward declaration or a same-sized LLVM record.
+      while (auto *qualifier=dyn_cast_or_null<DIDerivedType>(returnType)) {
+        unsigned tag=qualifier->getTag();
+        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        returnType=qualifier->getBaseType();
+      }
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(returnType);
+      if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+          StorageTypes->debugStorageRecord(pointer->getBaseType())!=record)return result;
+      SmallPtrSet<Value *,32> visited;
+      SmallVector<Value *,16> pending;
+      unsigned returns=0;
+      for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+        ++returns;pending.push_back(ret->getReturnValue());
+      }
+      Value *root=nullptr;
+      for (unsigned n=0;n<pending.size();++n) {
+        Value *value=pending[n];
+        if (!value || !value->getType()->isPointerTy() ||
+            value->getType()->getPointerAddressSpace())return result;
+        if (!visited.insert(value).second)continue;
+        if (isa<ConstantPointerNull>(value))continue;
+        if (auto *phi=dyn_cast<PHINode>(value)) {
+          pending.append(phi->incoming_values().begin(),phi->incoming_values().end());continue;
+        }
+        if (auto *select=dyn_cast<SelectInst>(value)) {
+          pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());continue;
+        }
+        auto *producer=dyn_cast<CallInst>(value);
+        if (!producer || producer->getFunction()!=&function ||
+            !producer->getCalledFunction() || producer->getCalledFunction()->isIntrinsic() ||
+            (root && root!=producer))return result;
+        root=producer;
+      }
+      return returns && root ? std::make_pair(root,record):result;
+    };
+    found=ReturnedStorageRoots.insert({&function,analyze()}).first;
+  }
+  return found->second.first==&call ? found->second.second:0;
+}
 // Optimization can remove a pointer cell's native VAR while retaining its
 // complete debug declaration. Identify its storage type from that declaration,
 // including the pointee's fields and tags; an initializer is not a pointee
@@ -295,6 +362,10 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
         result.origin="percpu_object";result.reason="";
       }
     }
+    if (!result.root)if (auto root=returnedStorageType(*call,function,signature,image)) {
+      result.root=root;result.origin="returned_object_layout";result.reason="";
+      result.unresolvedStorage=true;
+    }
   } else if (auto *cast=dyn_cast<Operator>(base);
              cast && cast->getOpcode()==Instruction::IntToPtr &&
              !layout.isNonIntegralAddressSpace(0)) {
@@ -308,6 +379,7 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       result.origin=cell.origin=="global"?"global_indirect":cell.origin=="argument"?"argument_indirect":cell.origin;
       result.argument=cell.argument;
       result.reason=cell.reason;
+      result.unresolvedStorage=cell.unresolvedStorage;
       if (cell.root) {
         std::set<unsigned> path;
         auto leaf=scalarLeaf(image,cell.root,cell.offset,layout.getPointerSize(0),path,true);
@@ -622,6 +694,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       std::set<std::pair<unsigned,uint64_t>> counted;
       bool unknownSpan=false;
       for (auto binding:bindings) {
+        unknownSpan |= binding.unresolvedStorage;
         if (!binding.root || binding.offset<0 || !bytes) { unknownSpan=true;continue; }
         auto *fact=registerSlot(binding.root,binding.offset,bytes);
         if (!fact) {

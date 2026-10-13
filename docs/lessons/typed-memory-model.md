@@ -2,6 +2,16 @@
 
 If each new source record needs another narrow write or pointer contract, the compiler may be adapting to a model that cannot express the intended in-place typed kernel memory.
 
+The [allocator constructor check/CSV](../../experiments/u-imports/allocator-writer-layout-20261013.md)
+finds the same distinction in writer accounting: an opaque allocation call
+lost the enclosing function's original returned-record layout, omitting
+both chunk constructors' metadata-array stores. Recovering that checked
+layout records7/6 pointer writers but retains28/29 unresolved aliases and
+every nullable field. The scoped allocator still rejects at60 and its real
+caller at53; the private constructor matches2048 separate-native records.
+Declared layout is not exclusive allocation, publication or a non-null read
+contract. The governing model remains [memory-model.md](../idioms/memory-model.md).
+
 ## What happened
 
 Current at fixed source `e155f9f0`, 2026-10-10: the generic checked rule has

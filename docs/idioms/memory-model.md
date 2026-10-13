@@ -151,6 +151,14 @@ checks; LRU reaches its unchecked nullable destination and rejects at 29.
 retains 12 admits / 38 rejects / two unmeasured prerequisites. Construction,
 publication and tagged-parent proofs remain open.
 
+[Returned-object writer accounting/CSV](../../experiments/u-imports/allocator-writer-layout-20261013.md)
+recovers the original record layout when a constructor returns one exact
+opaque call result or NULL, with the complete source/native return type
+checked. Its field stores enter the writer tables, while every unmodeled
+allocation/alias remains unresolved. Both per-CPU chunk constructors now
+record their possible-NULL metadata-array stores; neither establishes a
+published non-null field. No read promotion or annotation is added.
+
 [Typed object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
 emit actual untrusted global BTF contracts; canonical reads match 64/64
 separate-native results. Loaded task pointers pass the untrusted `task_prio`

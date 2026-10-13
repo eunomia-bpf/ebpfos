@@ -1,5 +1,14 @@
 # U — generic effect compiler rules
 
+[Constructor writers/CSV](allocator-writer-layout-20261013.md): original
+allocator constructors now contribute7/6 pointer writer records, including
+their possible-NULL md_blocks stores. Unresolved aliases stay28/29; all fields
+remain nullable.10 new host controls,5 identity controls and25 postcondition
+controls pass;2048 complete constructor records match separate native Linux.
+One four-object KVM group retains bitmap/core-caller admission430/433;
+allocator nullable arithmetic60 and caller outer restart53 remain. Zero new
+admissions, annotations+0/total1; only these two paths remain U's priority.
+
 [Two-core loop check/CSV](core-loop-progress-20261013.md): original
 _find_next_bit admits at430 processed and its actual find_next_clump8 caller
 at433;2048 complete pairs (4096 source calls) match separate native Linux.
