@@ -125,3 +125,26 @@ logical signature still matched. Provider lowering keeps canonical callable
 BTF, while owned entries and migration use their storage schema. Both physical
 and logical contracts remain checked; no adapter coerces the mismatch. Four
 passing KVM guests include an unchanged switch-only regression.
+
+## Const fields and a larger contained graph, October 14
+
+[RT's timer layout analysis/CSVs](../../experiments/rt-component-runtime/hrtimer-layout-analysis.md)
+retains a refusal on an anonymous numeric union beside a pointer, followed by
+illegal const-field assignments and BPF stack overflow before any guest.
+Address a complete pointer-free union alternative only for its byte copy;
+keep neighboring pointers independently typed, and exclude that anchor from
+pointer-to-union targets. Const destination fields must already match before
+stores; leave them untouched and omit enclosing clears. This supports retained
+immutable values, not arbitrary construction of new ones.
+
+The 85-pointer graph needs separate preflight and small typed copy subprograms
+to reduce live values. A subsequent KVM refusal at 2,906 processed instructions
+shows that a validation callee's NULL checks do not refine its caller's target
+before a store. Retaining checks in the public migrator admits the complete
+manager at 63,249, without changing verifier budgets. Both final guests match
+24 copies, eight cancellations and eight partial-publication rollbacks over
+152 requests. The first external-pointer control had supplied a valid NULL
+for an empty queue; a timer/base link into the other allocation supplies a
+real negative case. These finite private-graph results leave live aliases,
+callback producers and physical storage retirement open. Prior fair/RCU
+generated C remains byte-identical.

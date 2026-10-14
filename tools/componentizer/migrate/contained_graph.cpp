@@ -7,7 +7,7 @@
 #include <cctype>
 #include <fstream>
 #include <stdexcept>
-struct Node {std::string path;unsigned id;uint64_t offset;bool pointer;bool representation=false;};
+struct Node {std::string path;unsigned id;uint64_t offset;bool pointer;bool representation=false;bool readonly=false;bool addressable=true;};
 static bool identifier(const std::string &s) {
  return !s.empty() && (std::isalpha(s[0]) || s[0]=='_') &&
   std::all_of(s.begin(),s.end(),[](unsigned char c){return std::isalnum(c)||c=='_';});
@@ -33,11 +33,29 @@ static bool numericStorage(e2::BtfModel &m,unsigned raw,std::set<unsigned> seen=
   if(!numericStorage(m,btf_members(t)[i].type,seen))return false;
  return true;
 }
+// A const subobject already exists in destination storage. Never cast away its
+// qualifier or overwrite it through a whole-object memset/memcpy. Pointer-free
+// union storage with any const alternative is conservatively all read-only.
+static bool hasConst(e2::BtfModel &m,unsigned raw,std::set<unsigned> seen={}) {
+ unsigned id=raw;
+ while(id) {
+  auto *t=m.type(id);if(btf_is_const(t))return true;
+  if(!btf_is_mod(t) && !btf_is_typedef(t))break;
+  id=t->type;
+ }
+ if(!id || !seen.insert(id).second)return false;
+ auto *t=m.type(id);
+ if(btf_is_array(t))return hasConst(m,btf_array(t)->type,seen);
+ if(btf_is_composite(t))for(unsigned i=0;i<btf_vlen(t);++i)
+  if(hasConst(m,btf_members(t)[i].type,seen))return true;
+ return false;
+}
 static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t offset,
- std::vector<Node> &nodes,std::set<unsigned> seen={}) {
+ std::vector<Node> &nodes,std::set<unsigned> seen={},bool readonly=false) {
  for(unsigned id=raw;id;) {
   auto *t=m.type(id);
   if(btf_is_type_tag(t) || btf_is_decl_tag(t))throw std::runtime_error("qualified pointer domains require another migration policy");
+  readonly|=btf_is_const(t);
   if(!btf_is_mod(t) && !btf_is_typedef(t))break;
   id=t->type;
  }
@@ -47,12 +65,13 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
  bool unionStorage=btf_is_union(t);
  if(btf_is_struct(t))for(unsigned i=0;i<btf_vlen(t);++i)
   unionStorage|=m.memberName(id,i).empty() && btf_is_union(m.type(m.resolve(btf_members(t)[i].type)));
- if(unionStorage) {
+ if(unionStorage && (btf_is_union(t) || numericStorage(m,raw))) {
   if(path.empty())throw std::runtime_error("anonymous union needs a retained enclosing member");
   if(!numericStorage(m,raw))throw std::runtime_error("union storage contains pointers or unsupported representation");
-  nodes.push_back({path,raw,offset,false,true});return;
+  nodes.push_back({path,raw,offset,false,true,readonly || hasConst(m,raw)});return;
  }
- nodes.push_back({path,raw,offset,btf_is_ptr(t)});
+ if(readonly && btf_is_ptr(t))throw std::runtime_error("const pointer cells require another migration policy");
+ nodes.push_back({path,raw,offset,btf_is_ptr(t),false,readonly});
  if(btf_is_ptr(t))return;
  if(btf_is_int(t)) {
   if(btf_int_offset(t) || btf_int_bits(t)!=t->size*8 ||
@@ -63,7 +82,7 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
  if(btf_is_array(t)) {
   auto *a=btf_array(t);auto stride=m.size(a->type);
   if(!a->nelems || stride<=0)throw std::runtime_error("unknown array extent");
-  for(unsigned i=0;i<a->nelems;++i)walk(m,a->type,path+"["+std::to_string(i)+"]",offset+i*stride,nodes,seen);
+  for(unsigned i=0;i<a->nelems;++i)walk(m,a->type,path+"["+std::to_string(i)+"]",offset+i*stride,nodes,seen,readonly);
   return;
  }
  if(!btf_is_struct(t))throw std::runtime_error("requires disjoint integer, pointer, array or struct members");
@@ -75,14 +94,30 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
   auto bytes=m.size(member.type);auto width=btf_member_bitfield_size(t,i);
   e2::Field f{m.memberName(id,i),"",member.type,btf_member_bit_offset(t,i),width,
     width ? width : bytes<0 ? -1 : bytes*8};
-  if(!identifier(f.name) || f.width || f.bits%8 || f.size<=0 ||
+  bool anonymousUnion=f.name.empty() && btf_is_union(m.type(m.resolve(f.id)));
+  if((!identifier(f.name) && !anonymousUnion) || f.width || f.bits%8 || f.size<=0 ||
      f.bits+f.size>t->size*8)throw std::runtime_error("unsupported member extent");
   for(unsigned j=0;j<i;++j) {
    auto &g=fields[j];
    if(f.bits<g.bits+g.size && g.bits<f.bits+f.size)throw std::runtime_error("overlapping members");
   }
   fields.push_back(f);
-  walk(m,f.id,path+"."+f.name,offset+f.bits/8,nodes,seen);
+  if(anonymousUnion) {
+   // Address a complete pointer-free anonymous union through one visible,
+   // full-size member at offset zero. This is a byte copy of the union,
+   // not a choice of its active alternative. Sibling pointers stay typed.
+   if(!numericStorage(m,f.id))throw std::runtime_error("union storage contains pointers or unsupported representation");
+   unsigned uid=m.resolve(f.id);auto *u=m.type(uid);std::string anchor;
+   for(unsigned j=0;j<btf_vlen(u);++j) {
+    auto name=m.memberName(uid,j);auto &member=btf_members(u)[j];
+    if(identifier(name) && !btf_member_bit_offset(u,j) && !btf_member_bitfield_size(u,j) && m.size(member.type)==m.size(f.id)){anchor=name;break;}
+   }
+   if(anchor.empty())throw std::runtime_error("anonymous numeric union needs a complete addressable alternative");
+   walk(m,f.id,path+"."+anchor,offset+f.bits/8,nodes,seen,readonly);
+   // The anchor names a member, not the anonymous union's own C object.
+   // Its address cannot stand for a pointer to that union type.
+   nodes.back().addressable=false;
+  } else walk(m,f.id,path+"."+f.name,offset+f.bits/8,nodes,seen,readonly);
  }
 }
 static std::string access(const char *root,const std::string &path) {
@@ -107,7 +142,7 @@ int main(int argc,char **argv) {
     if(f.type!=match->type || f.size!=match->size)throw std::runtime_error("retained nested type changed");
    } else {
     auto *t=next.type(next.resolve(f.id));
-    if(addition || f.name!=added || !btf_is_int(t) || btf_int_encoding(t) || btf_int_offset(t) ||
+    if(addition || f.name!=added || hasConst(next,f.id) || !btf_is_int(t) || btf_int_encoding(t) || btf_int_offset(t) ||
        btf_int_bits(t)!=t->size*8 || (t->size!=1 && t->size!=2 && t->size!=4 && t->size!=8) ||
        (t->size<8 && value>=(1ULL<<(t->size*8))))throw std::runtime_error("unsupported addition or default");
     addition=&f;
@@ -129,41 +164,73 @@ int main(int argc,char **argv) {
    output<<"_Static_assert(sizeof(struct "<<pair.first->name<<")=="<<pair.first->size<<",\"BTF extent\");\n";
    for(auto &n:*pair.second)if(!n.path.empty())output<<"_Static_assert(__builtin_offsetof(struct "<<pair.first->name<<","<<n.path.substr(1)<<")=="<<n.offset<<",\"BTF subobject offset\");\n";
   }
-  unsigned pointerCount=0,scalarCount=0,representationCount=0,representationBytes=0;
+  unsigned pointerCount=0,scalarCount=0,representationCount=0,representationBytes=0,readonlyCount=0;
+  for(auto &leaf:leaves)if(leaf.first.readonly)++readonlyCount;
   for(auto &leaf:leaves)if(leaf.first.pointer)++pointerCount;
   else if(leaf.first.representation){++representationCount;representationBytes+=old.size(leaf.first.id);}
   else ++scalarCount;
+  const bool split=pointerCount>32;
   for(bool reverse:{false,true}) {
    auto &model=reverse?next:old;auto &sourceNodes=reverse?after:before;auto &targetNodes=reverse?before:after;
-   output<<"int rt_migrate_"<<(reverse?"reverse":"forward")<<"(const struct "<<(reverse?z.name:a.name)<<" *restrict source,struct "<<(reverse?a.name:z.name)<<" *restrict target) {\n if(!source || !target)return -22;\n";
+   std::string direction=reverse?"reverse":"forward";
+   std::string signature="(const struct "+(reverse?z.name:a.name)+" *restrict source,struct "+(reverse?a.name:z.name)+" *restrict target)";
+   if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
+   else output<<"int rt_migrate_"<<direction<<signature;
+   output<<" {\n if(!source || !target)return -22;\n";
    if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
+   // All const values must already match, before the first mutable store.
+   // Padding is left in place when a whole-object clear would touch const.
+   for(auto &pair:leaves)if(pair.first.readonly) {
+    auto &leaf=reverse?pair.second:pair.first;
+    if(leaf.representation)output<<" if(__builtin_memcmp(&"<<access("source",leaf.path)<<",&"<<access("target",leaf.path)<<","<<model.size(leaf.id)<<"))return -34;\n";
+    else output<<" if("<<access("source",leaf.path)<<"!="<<access("target",leaf.path)<<")return -34;\n";
+   }
    // Capture typed selectors before writing. External, one-past and function
    // addresses have no corresponding contained subobject and refuse first.
    for(auto &pair:leaves)if(pair.first.pointer) {
     const auto &leaf=reverse?pair.second:pair.first;auto *t=model.type(model.resolve(leaf.id));
     std::string pointee=model.shape(t->type,true);llvm::json::Array targets;
     output<<" if("<<access("source",leaf.path);
-    for(auto &n:sourceNodes)if(!n.path.empty() && model.shape(n.id,true)==pointee &&
+    for(auto &n:sourceNodes)if(n.addressable && !n.path.empty() && model.shape(n.id,true)==pointee &&
       std::any_of(targetNodes.begin(),targetNodes.end(),[&](const auto &m){return m.path==n.path;})) {
      output<<" && "<<access("source",leaf.path)<<"!=&"<<access("source",n.path);targets.push_back(n.path);
     }
     output<<")return -34;\n";
     if(!reverse)references.push_back(llvm::json::Object{{"field",leaf.path},{"source_offset",leaf.offset},{"destination_offset",pair.second.offset},{"targets",std::move(targets)}});
    }
-   output<<" __builtin_memset(target,0,sizeof(*target));\n";
-   for(auto &pair:leaves) {
+   if(split)output<<" return 0;\n}\n";
+   else if(!readonlyCount)output<<" __builtin_memset(target,0,sizeof(*target));\n";
+   // Separate preflight from bounded straight-line copy helpers so pointer
+   // values cannot remain live across the complete graph's validation/copy.
+   // All preflight checks finish before the first target store. The caller's
+   // quiescence contract keeps source and target stable between helpers.
+   const unsigned chunk=16;
+   for(unsigned ordinal=0;ordinal<leaves.size();++ordinal) {
+    auto &pair=leaves[ordinal];
+    if(split && ordinal%chunk==0)output<<"static __attribute__((noinline)) void rt_copy_"<<direction<<"_"<<ordinal/chunk<<signature<<" {\n";
+    auto emitLeaf=[&](){
     auto &leaf=reverse?pair.second:pair.first;
-    if(leaf.representation){output<<" __builtin_memcpy(&"<<access("target",leaf.path)<<",&"<<access("source",leaf.path)<<","<<model.size(leaf.id)<<");\n";continue;}
-    if(!leaf.pointer){output<<" "<<access("target",leaf.path)<<"="<<access("source",leaf.path)<<";\n";continue;}
+    if(leaf.readonly)return;
+    if(leaf.representation){output<<" __builtin_memcpy(&"<<access("target",leaf.path)<<",&"<<access("source",leaf.path)<<","<<model.size(leaf.id)<<");\n";return;}
+    if(!leaf.pointer){output<<" "<<access("target",leaf.path)<<"="<<access("source",leaf.path)<<";\n";return;}
     auto *t=model.type(model.resolve(leaf.id));std::string pointee=model.shape(t->type,true);
-    for(auto &n:sourceNodes)if(!n.path.empty() && model.shape(n.id,true)==pointee &&
+    if(readonlyCount)output<<" "<<access("target",leaf.path)<<"=0;\n";
+    for(auto &n:sourceNodes)if(n.addressable && !n.path.empty() && model.shape(n.id,true)==pointee &&
       std::any_of(targetNodes.begin(),targetNodes.end(),[&](const auto &m){return m.path==n.path;}))
      output<<" if("<<access("source",leaf.path)<<"==&"<<access("source",n.path)<<")"<<access("target",leaf.path)<<"=&"<<access("target",n.path)<<";\n";
+    };
+    emitLeaf();
+    if(split && (ordinal%chunk==chunk-1 || ordinal+1==leaves.size()))output<<"}\n";
+   }
+   if(split) {
+    output<<"int rt_migrate_"<<direction<<signature<<" {\n if(!source || !target)return -22;\n int checked=rt_validate_"<<direction<<"(source,target);\n if(checked)return checked;\n";
+    if(!readonlyCount)output<<" __builtin_memset(target,0,sizeof(*target));\n";
+    for(unsigned i=0;i<leaves.size();i+=chunk)output<<" rt_copy_"<<direction<<"_"<<i/chunk<<"(source,target);\n";
    }
    if(!reverse)output<<" target->"<<added<<"="<<value<<"ULL;\n";
    output<<" return 0;\n}\n";
   }
-  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true},{"inverse_requires_current_default",true}});
+  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"readonly_leaves",readonlyCount},{"copy_helper_leaf_limit",split?16:0},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true},{"inverse_requires_current_default",true}});
   return 0;
  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}
 }

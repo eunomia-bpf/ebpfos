@@ -1946,3 +1946,25 @@ effects remain open; only private component state is switched.
 python3 experiments/rt-component-runtime/run_hrtimer.py --out results/NEW-RUN
 python3 experiments/rt-component-runtime/extract_hrtimer.py --run results/NEW-RUN
 ```
+
+## High-resolution timer owned-record migration
+
+`run_hrtimer.py --layout` moves the CPU/eight-timer owned record from 1,664
+to 1,728 bytes. BTF-generated C checks and rebases 85 pointer fields, preserves
+sixteen const fields without writes, and transfers numeric union storage.
+All validation precedes small typed copy subprograms. Existing compiled C
+quiesces the two entries and publishes their code/layout together or reverses
+a failed partial registration.
+
+[Analysis and twenty-four CSVs](hrtimer-layout-analysis.md) retain paired KVM
+execution: 152 requests, eight layout switches, 24 copies, eight cancellations,
+eight publication rollbacks and zero failures per guest. Complete normalized
+state is independently reconstructed. The manager admits at 63,249 processed
+instructions with unchanged limits. Failed compilation, load and diagnostic
+attempts remain recorded. This covers private timer state; live timer routing,
+callbacks, alias discovery and storage reclamation remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_hrtimer.py --layout --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_hrtimer_layout.py --run results/NEW-RUN
+```

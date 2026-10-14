@@ -1,0 +1,16 @@
+check,rows,result
+cases.csv,152,equal complete native/eBPF histories
+ownership.csv,118,equal complete native/eBPF histories
+held.csv,8,equal complete native/eBPF histories
+verdict.csv,1,equal complete native/eBPF histories
+migrations.csv,118,equal complete native/eBPF histories
+native complete source states,152,"304 direct entry calls plus original nested calls; every normalized byte reconstructed independently; 40 batches, 57 zero results, 19 empty queues, 19 pending-softirq states, 18 scope differences"
+native migration and rollback,118,"24 complete graph copies, 8 external-pointer refusals, 4 reverse-default refusals, 8 cancellations, 8 partial registration reversals; 56 full-record source/untouched checks"
+compiled complete source states,152,"304 direct entry calls plus original nested calls; every normalized byte reconstructed independently; 40 batches, 57 zero results, 19 empty queues, 19 pending-softirq states, 18 scope differences"
+compiled migration and rollback,118,"24 complete graph copies, 8 external-pointer refusals, 4 reverse-default refusals, 8 cancellations, 8 partial registration reversals; 56 full-record source/untouched checks"
+BTF migration and loaded contracts,2,"same entry prototype, actual changed owned versions and generated pointer graph"
+complete source variant 1,3,all three original bodies retained; original provider executable sections unchanged
+complete source variant 2,3,all three original bodies retained; original provider executable sections unchanged
+host generator controls,1082,"original graphs/numeric unions, const equality before stores, 81-pointer graph helpers, NULL roots and six unsupported layouts; host diagnostics only"
+previous migration C,2,complete fair/RCU generated C unchanged
+existing timer packaging,2,"both basic component executable sections unchanged; controller host build passes, no new basic KVM claim"

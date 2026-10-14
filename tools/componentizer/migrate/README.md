@@ -272,3 +272,24 @@ in 640/704-byte records. Both directions, external references, reverse-default
 refusal, cancellation with source progress and partial-publication rollback
 match separate native/eBPF KVM. This moves the owned container; original Linux
 runqueue/entity types stay unchanged. It supplies no live lock-transfer protocol.
+
+[Timer layout KVM analysis/CSVs](../../../experiments/rt-component-runtime/hrtimer-layout-analysis.md)
+extend the contained graph to 85 pointer leaves, 16 const scalar leaves and two
+numeric union regions in 1664/1728-byte records. An anonymous numeric union may
+sit beside a separate pointer: a complete offset-zero alternative supplies
+its byte-copy address, without making that member a pointer-to-union target.
+Const leaves must already match initialized destination values before any
+store; they are never overwritten, and enclosing clears are omitted. Mutable
+pointer cells are explicitly initialized before typed rebasing. Padding stays
+in place for a graph with const leaves. Const pointer cells remain unsupported.
+
+Above 32 pointer leaves, the generator emits a separate complete preflight and
+straight-line copy subprograms of at most 16 leaves, retaining typed root
+arguments. This repairs an observed BPF stack overflow without limiting graph
+work. The public migrator retains its own NULL checks: a callee's refusal does
+not refine the caller's pointer state. The complete generated runtime admits
+under unchanged limits and executes forward/reverse migration, cancellation
+and publication rollback in separate native/eBPF KVM. Fair/RCU generated C
+remains byte-identical; host controls add nonzero immutable values, mismatches,
+large cyclic graphs and NULL roots. No general immutable-object construction,
+external-alias discovery or live timer callback transfer is established.

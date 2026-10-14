@@ -1,0 +1,7 @@
+run,guests,result
+rt-hrtimer-layout-20261014-01,0,original BTF walk refuses anonymous numeric union beside pointer; next emission then rejects const member assignments
+rt-hrtimer-layout-20261014-02,0,complete generated migration exceeds BPF stack; separate all preflight checks from small typed copy helpers
+rt-hrtimer-layout-20261014-03,0,component storage declaration has no definition/BTF export; give each component its real map definition and reuse manager storage
+rt-hrtimer-layout-20261014-04,1,native guest executes all requests; first NULL injection is a valid pointer and cannot serve as external-reference refusal
+rt-hrtimer-layout-20261014-05,2,corrected native controls pass; compiled manager refuses nullable target after validation moved to subprogram; no compiled source entry executes
+rt-hrtimer-layout-20261014-06,2,public migrator checks its own NULL roots; complete native/eBPF migration and rollback pass
