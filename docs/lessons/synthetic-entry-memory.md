@@ -436,3 +436,14 @@ controls stay load-only; the prior scalar/NULL acceptance bug is not tested
 by executing an invalid program. Older own-body/closure counts remain historical
 under their actual checker and need the stricter-image rerun; an unchanged
 configuration and budget alone cannot make those verdicts transferable.
+
+The [native source-frontier refresh/CSV](../history/wk-runs/wk-native-frontier-checker-20261014T100918Z.md)
+repeats that handoff requirement: P's larger registered archive still references
+the earlier checker object. Reusing the approved `215e4ffe8` object in Linux's
+normal relink retains the new native providers without weakening checks.
+Two four-CPU/4,096-MiB KVM controls register 1,563 IDs and independently load
+the valid caller while rejecting the scalar caller. These load-only controls
+establish the new image's handoff, not BusyBox admission or source execution;
+the active scoped run keeps its inputs, and the next cohort waits for its
+audited publication. Commands and both terminal triplets stay compressed in
+the cited raw directory.

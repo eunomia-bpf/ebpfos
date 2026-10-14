@@ -1,0 +1,19 @@
+normalized_compile_cause,functions,owner
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,121,SC
+native-boundary: source ABI differs from matching-image FUNC_PROTO,79,V
+types: unmaterialized native function address,5,SC
+inline assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,4,P
+inline assembly: typed CPU/context storage binding required,4,U
+codegen: only small returns supported,4,V
+inline assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2,P
+"inline assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P
+"inline assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",1,P
+inline assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,P
+"inline assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,P
+"inline assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P
+"inline assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+"inline assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+"inline assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P
+codegen: BPF stack limit exceeded,1,U
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC (callees)

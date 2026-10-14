@@ -21,3 +21,5 @@ Raw plan/process receipt:
 [Key inputs](wk-busybox-next-compiler-20261014T0957Z.csv).
 The queued scope will compare all 1,012 named roots with its audited predecessor;
 its final publisher retains raw until its analysis and extracts are pushed.
+
+Superseded before launch by the [verified source-frontier/stricter-checker handoff](wk-native-frontier-checker-20261014T100918Z.md) at compiler `53fbc6b67`; active `093522Z` inputs remain unchanged.

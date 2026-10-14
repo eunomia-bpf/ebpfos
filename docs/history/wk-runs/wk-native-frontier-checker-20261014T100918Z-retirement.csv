@@ -1,0 +1,11 @@
+path,bytes,allocated_bytes
+.build/wk-whole-kernel/20261013T081005Z/assembly.bc,143972744,143978496
+.build/wk-whole-kernel/20261013T081625Z/assembly.bc,143972744,143978496
+.build/wk-whole-kernel/20261013T081713Z/assembly.bc,143972744,143978496
+.build/wk-whole-kernel/20261013T081954Z/assembly.bc,143972744,143978496
+.build/wk-whole-kernel/20261013T132940Z/prepared/linked.bc,148137340,148144128
+.build/wk-whole-kernel/20261013T134808Z/prepared/linked.bc,148137340,148144128
+.build/wk-whole-kernel/20261013T221458Z/prepared/linked.bc,149785684,149790720
+.build/wk-typed-store-20261014T100918Z/image/vmlinux.o,118684216,118689792
+.build/wk-typed-store-20261014T100918Z/image/vmlinux.unstripped,69110952,66437120
+.build/wk-typed-store-20261014T100918Z/image/arch/x86/boot/compressed/vmlinux.bin,15076048,15081472
