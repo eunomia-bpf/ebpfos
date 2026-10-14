@@ -30,6 +30,15 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Joint cursor periods](../../experiments/u-imports/affine-read-states-20261014/analysis.md)
+use the largest modular period for independent constant-stride source words
+after the complete read-only progress proof. Exact cached reads get one
+initial transition before their values depend only on those cursors; an extra
+bit covers that phase without asserting freshness. Narrow backedge values
+retain ordinary zero-extension through BPF instruction selection, so unused
+register bits do not enlarge the verifier state. Other effects keep their
+existing full-state bound or refusal; no memory facts or source caps are added.
+
 [Native iterator imports](../../experiments/u-imports/native-iterator-imports-20261014/analysis.md)
 use libbpf’s existing function-name flavor when a retained source definition
 occupies a generated native declaration’s name. Original bodies and references

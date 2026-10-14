@@ -1539,3 +1539,5 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Asm-goto results can remain live on recovery successors](lessons/asm-goto-recovery-results.md) — Source stores and PHI edges retain incoming-register obligations; only unobserved successor results may be omitted.
 - [A matching native comparison can use an invalid source alias](lessons/native-word-array-alias-oracle.md) — Matching saved byte-region attempts retain their native word-array aliasing limitation; they do not establish the later corrected fixture's execution.
 - [Standalone jump threading needs analysis-manager proxies](lessons/jump-threading-needs-analysis-proxies.md) — Registering cross-manager proxies removed a diagnostic alias-analysis crash; the repaired trial still supplied no frame proof.
+
+- [Narrow source words can carry wider target register state](lessons/narrow-loop-register-state.md) — Backedge zero-extension preserves the proved source word width through BPF instruction selection; the scalar control admits while xattr retains its jump-limit stop.

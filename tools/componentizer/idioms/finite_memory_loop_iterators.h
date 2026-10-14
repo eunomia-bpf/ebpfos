@@ -3,10 +3,12 @@
 #include "periodic_read_loops.h"
 #include "source_call_field_writes.h"
 #include "../native_import_names.h"
+#include "affine_read_loop_states.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicsBPF.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "llvm/Transforms/Utils/LoopUtils.h"
@@ -155,6 +157,8 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
   active.insert(&owner);
   for (BasicBlock *block:loop.blocks())for (Instruction &instruction:*block)
     if (!inspect(instruction,arguments))return std::nullopt;
+  if(cells.empty())
+    if(auto period=affineReadLoopStateBits(loop))bits=std::min(bits,*period);
   // With no writes, the carried state alone is complete. The same argument
   // applies to several integer or pointer PHIs, not just one modular counter.
   return bits ? std::optional<unsigned>(bits) : std::nullopt;
@@ -213,6 +217,21 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     auto *initialize=declaration(*initializeName,newType,{integer,iteratorPointer,integer,integer});
     auto *next=declaration(*nextName,nextType,{debug.createPointerType(integer,64),iteratorPointer});
     auto *destroy=declaration(*destroyName,destroyType,{nullptr,iteratorPointer});
+    // Legalization may carry unobserved high register bits for a narrow LLVM
+    // PHI. Keep its complete source word canonical on the actual BPF backedge,
+    // rather than asking the verifier to discover a wider target-word cycle.
+    // The stock passthrough intrinsic preserves this zero-extension through
+    // instruction selection; it emits no additional call or memory effect.
+    for(PHINode &phi:header->phis())if(phi.getType()->isIntegerTy() &&
+        phi.getType()->getIntegerBitWidth()<32) {
+      IRBuilder<> normalize(latch->getTerminator());
+      normalize.SetCurrentDebugLocation(phi.getDebugLoc());
+      auto *word=normalize.getInt32Ty();
+      auto *keep=Intrinsic::getDeclaration(&module,Intrinsic::bpf_passthrough,{word,word});
+      Value *value=normalize.CreateZExt(phi.getIncomingValueForBlock(latch),word);
+      value=normalize.CreateCall(keep,{normalize.getInt32(0),value});
+      phi.setIncomingValue(phi.getBasicBlockIndex(latch),normalize.CreateTrunc(value,phi.getType()));
+    }
     IRBuilder<> allocation(&*source.getEntryBlock().getFirstInsertionPt());
     auto *storage=allocation.CreateAlloca(ArrayType::get(allocation.getInt64Ty(),digits),nullptr,"loop.iterators");
     storage->setAlignment(Align(8));
