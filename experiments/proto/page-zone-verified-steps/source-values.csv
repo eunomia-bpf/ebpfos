@@ -1,0 +1,35 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-page-zone-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-page-zone-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-page-zone-20261014-01
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-page-zone-20261014-01
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-page-zone-20261014-01
+%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-page-zone-20261014-01
+%capture.v6,"getelementptr i64, ptr %0, i64 2",results/proto-page-zone-20261014-01
+%capture.v7,"load i64, ptr %capture.v6, align 8",results/proto-page-zone-20261014-01
+%capture.v8,trunc i64 %capture.v7 to i32,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v0,zext i32 %capture.v8 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v1,"getelementptr inbounds %struct.page, ptr %capture.v5, i64 0, i32 1",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v2,"getelementptr inbounds %struct.page, ptr %capture.v5, i64 0, i32 1, i32 0, i32 3",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v3,ptrtoint ptr %add_page_to_zone_llist.bb.0.v2 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v5,"getelementptr inbounds %struct.zone, ptr %capture.v2, i64 0, i32 22",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v6,ptrtoint ptr %add_page_to_zone_llist.bb.0.v5 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v7,"call i64 @probe_read(i64 %add_page_to_zone_llist.bb.0.v6, i64 8, i64 1, i64 1)",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v8,inttoptr i64 %add_page_to_zone_llist.bb.0.v7 to ptr,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v9,ptrtoint ptr %add_page_to_zone_llist.bb.0.v1 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v10,ptrtoint ptr %add_page_to_zone_llist.bb.0.v8 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v13,ptrtoint ptr %add_page_to_zone_llist.bb.0.v5 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v14,ptrtoint ptr %add_page_to_zone_llist.bb.0.v8 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v15,ptrtoint ptr %add_page_to_zone_llist.bb.0.v1 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v16,"call i64 @probe_cas(i64 %add_page_to_zone_llist.bb.0.v13, i64 %add_page_to_zone_llist.bb.0.v14, i64 %add_page_to_zone_llist.bb.0.v15)",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v17,inttoptr i64 %add_page_to_zone_llist.bb.0.v16 to ptr,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.0.v18,"icmp eq ptr %add_page_to_zone_llist.bb.0.v8, %add_page_to_zone_llist.bb.0.v17",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v0,"phi ptr [ %add_page_to_zone_llist.bb.1.v9, %source.edge.1 ], [ %add_page_to_zone_llist.bb.0.v17, %add_page_to_zone_llist.bb.0 ]",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v1,ptrtoint ptr %add_page_to_zone_llist.bb.0.v1 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v2,ptrtoint ptr %add_page_to_zone_llist.bb.1.v0 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v5,ptrtoint ptr %add_page_to_zone_llist.bb.0.v5 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v6,ptrtoint ptr %add_page_to_zone_llist.bb.1.v0 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v7,ptrtoint ptr %add_page_to_zone_llist.bb.0.v1 to i64,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v8,"call i64 @probe_cas(i64 %add_page_to_zone_llist.bb.1.v5, i64 %add_page_to_zone_llist.bb.1.v6, i64 %add_page_to_zone_llist.bb.1.v7)",results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v9,inttoptr i64 %add_page_to_zone_llist.bb.1.v8 to ptr,results/proto-page-zone-20261014-01
+%add_page_to_zone_llist.bb.1.v10,"icmp eq ptr %add_page_to_zone_llist.bb.1.v0, %add_page_to_zone_llist.bb.1.v9",results/proto-page-zone-20261014-01

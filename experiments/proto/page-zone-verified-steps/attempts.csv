@@ -1,0 +1,4 @@
+stage,raw,outcome
+initial preflight,results/proto-page-zone-20261014-preflight/,"Initial host session unavailable, no extraction receipt or focused IR; no matching process, no cause assigned, no execution claim"
+retried preflight,results/proto-page-zone-20261014-preflight/,"Focused original extraction completed; page next 8/private 40 and zone head 1000; one retry, two existing aligned pointer exchange sites; no guest"
+first KVM pair,results/proto-page-zone-20261014-01,"648 original/observed calls and 1296 compiled comparisons; complete ordered prefix, order width and publication checks pass with unchanged stock limits"

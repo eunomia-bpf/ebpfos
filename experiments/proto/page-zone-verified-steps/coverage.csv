@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,original_atomic_attempts,errors
+initial_empty,324,648,3456,0
+initial_nonempty,324,648,3456,0
+no_interference,108,216,108,0
+forced_failed_compare,540,1080,6804,0
+cut_resumed,432,864,6588,0
+cleared_winning_head,198,396,2340,0
+winning_head_changed,450,900,5652,0
+group_can_return_pending,216,432,5400,0
+order_bit31_zero_extended,216,432,2304,0
+order_all_ones_zero_extended,108,216,1152,0
+prefix_preserved_across_resume_with_bit31,144,288,2196,0

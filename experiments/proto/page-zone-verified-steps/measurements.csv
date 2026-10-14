@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,128,1000000,1,11,11,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 56,results/proto-page-zone-20261014-01
+1,0,478,2474,17440,112,8,1,0,739,1000000,1,58,58,1,1,0,648,648,8208,6912,6264,5724,30,0,,results/proto-page-zone-20261014-01
+16,0,541,2759,17440,112,8,1,0,822,1000000,1,67,67,1,1,1,648,648,8208,6912,6264,216,1,0,,results/proto-page-zone-20261014-01
