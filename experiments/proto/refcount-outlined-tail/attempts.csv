@@ -1,0 +1,5 @@
+raw,stage,result
+results/proto-refcount-source-20261014-preflight,refcount_inc_not_zero and try_get_uprobe source-only extraction,same acquisition loop as earlier kobject prototype;selected new suffix-outlining question;no KVM
+results/proto-kernel-range-20261014-preflight,do_kernel_range_flush source-only extraction,CPU alternatives and per-CPU assembly prevent treating full body as only a range callback loop;no KVM
+results/proto-refcount-outlined-20261014-01,first outlining build,getExitBlocks repeats one common exit for its different loop predecessors;assert failed before native build/KVM;use getUniqueExitBlocks
+results/proto-refcount-outlined-20261014-02,first complete KVM pair,"540 native originals;1620 compiled comparisons;all checked events,images and saved records match"

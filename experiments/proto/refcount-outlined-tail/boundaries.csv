@@ -1,0 +1,2 @@
+phase,original_latch,header,cut,edge_copy,resume
+1,10 / refcount.bb.2,.preheader / refcount.bb.1,source.edge.1 after failed exchange returned nonzero,word8->word9 before phase1/pending,expected=word9;desired=expected+1 modulo2^32;do not repeat initial volatile read

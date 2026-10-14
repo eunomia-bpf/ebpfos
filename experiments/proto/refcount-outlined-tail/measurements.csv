@@ -1,0 +1,5 @@
+variant,max_steps_per_entry,tail,load_rc,processed,limit,bpf_slots,jit_bytes,map_bytes,record_bytes,comparisons,pending_returns
+0,1,inline,-22,39,1000000,0,0,0,48,0,0
+1,1,inline,0,746,1000000,481,2384,14368,96,540,4563
+2,1,outlined,0,754,1000000,482,2403,14368,88,540,4563
+16,16,outlined,0,807,1000000,545,2681,14368,88,540,162

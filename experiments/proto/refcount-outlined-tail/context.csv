@@ -1,0 +1,6 @@
+key,value
+function,refcount_inc_not_zero
+image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+scope,Complete original reference acquisition in separate native and compiled KVM guests; staged interfering count writes; inline versus outlined saturation tail; existing stock BPF atomic; no new operation or whole-image run
+source,/workspaces/repository/results/proto-refcount-source-20261014-preflight/refcount_inc_not_zero.bc.gz

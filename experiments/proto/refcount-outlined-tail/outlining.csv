@@ -1,0 +1,7 @@
+stage,shape,meaning
+entry selection,retain source exit PHI in refcount.bb.3,0 for initial/failed zero;expected old for successful exchange
+parameters,count_address:i64;selected_old:i32,fixture scalar address and source count width retained
+region,clone refcount.bb.3 non-PHI instructions plus bb.4 and bb.5,three source blocks;one entry;no external exits except return
+tail,if signed32(old|(old+1))<0 store0xc0000000;return old!=0,wrapping addition and volatile saturation write retained
+return,helper zero-extends i1 to i64;caller truncates to i1,original Boolean result enters ordinary step completion
+proof,global noinline helper with matching two-scalar BTF prototype,checker separately proves helper for arbitrary scalar arguments;private accesses check offsets
