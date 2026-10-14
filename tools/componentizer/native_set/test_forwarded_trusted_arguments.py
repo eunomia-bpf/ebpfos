@@ -61,6 +61,8 @@ long displaced_negative(struct displaced *p) { return consume((struct item *)((c
 long displaced_conditional(struct displaced *p,int flag) { return flag ? consume(&p->item) : 3; }
 long union_member(union ambiguous *p) { return consume(&p->item); }
 long read_then_conditional(struct item *p,int flag) { long value=*(volatile long *)&p->value; return value+(flag ? consume(p) : 3); }
+extern long opaque_scalar(void);
+long late_write_conditional(struct item *p,int flag) { long before=opaque_scalar(); *(volatile long *)&p->value+=before; return before+(flag ? consume(p) : 3); }
 long enclosing_read_then_conditional(struct enclosing *p,int flag) { long value=*(volatile long *)&p->tail; return value+(flag ? consume(&p->first) : 3); }
 long optimization_nonnull(struct item *p,int flag) __attribute__((nonnull(1)));
 long optimization_nonnull(struct item *p,int flag) { return flag ? consume(p) : 3; }
@@ -116,13 +118,21 @@ def main():
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve()),'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve())}
  plugin='-load-pass-plugin='+str(a.plugin.resolve())
  run('imports',['opt-18',plugin,'-passes=ebpfos-closed-image-nonnull,ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'imports.bc'],env)
+ # Model the checked extent retained by whole-image memory preparation.
+ # Its BTF non-null tag is emitted during typing, after native inference.
+ incoming=run('incoming',['llvm-dis-18',a.out/'imports.bc','-o','-'])
+ incoming,n=re.subn(r'(^define[^\n]*@late_write_conditional\(ptr)( )',
+     r'\1 "ebpfos.required.memory.extent"="16"\2',incoming,flags=re.M)
+ assert n==1
+ (a.out/'incoming.ll').write_text(incoming)
+ run('incoming-assemble',['llvm-as-18',a.out/'incoming.ll','-o',a.out/'imports.bc'])
  before=run('before',['llvm-dis-18',a.out/'imports.bc','-o','-'])
  run('types',['opt-18',plugin,'-passes=ebpfos-btf-object-types,verify',a.out/'imports.bc','-o',a.out/'types.bc'],env)
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
- positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable'})
+ positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:

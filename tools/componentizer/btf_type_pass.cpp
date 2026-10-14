@@ -1957,9 +1957,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned trustedArguments=objectModel ? ebpfos::native_set::describeForwardedTrustedArguments(module,types,
         [&](unsigned id)->DIType * {auto *type=trustedTypes.get(id);return trustedTypes.supported ? type : nullptr;}) : 0;
     trustedDebug.finalize();
-    changed |= trustedArguments!=0;
     unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
     changed |= objectParameters!=0;
+    changed |= trustedArguments!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
     unsigned pointerExchanges=ebpfos::lowerPointerExchangeValues(module);
@@ -1975,6 +1975,17 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned requiredObjects=ebpfos::retainRequiredMemoryArguments(module);
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
+    // Newly emitted required-memory preconditions can strengthen a native
+    // forwarding interface. Compose them in this pass as well; linked inputs
+    // must not require a second type pass to expose the checked contract.
+    if (callTypes && objectModel) {
+      DIBuilder requiredDebug(module,true);
+      DebugTypes requiredTypes(types,requiredDebug,file,true);
+      trustedArguments += ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+          [&](unsigned id)->DIType * {auto *type=requiredTypes.get(id);return requiredTypes.supported ? type : nullptr;});
+      requiredDebug.finalize();
+    }
+    changed |= trustedArguments!=0;
     changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0 || requiredObjects!=0;
     globalReads+=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});

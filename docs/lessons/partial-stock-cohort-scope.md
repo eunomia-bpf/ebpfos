@@ -335,6 +335,8 @@ measurement extraction and supplies no KVM verdict.
 
 The [69-root comparison/CSV](../../experiments/v-verifier/NATIVE-NONNULL-CONTRACTS-20261014.md) changes 17 terminal-unit objects but admits 0 originals. Seven changed loads omit support that WK links into its actual programs; their unresolved symbols are scoped preparation limits, not new binding regressions. Keep those stops separate from the two reached body failures and eight invalid typed entries. The 4,096-record representative checks the contract's execution, not original BusyBox admission.
 
+The [linked follow-up/CSV](../../experiments/v-verifier/NATIVE-LINKED-CONTRACTS-20261014.md) restores 68 exact linked units and WK's one standalone route. Terminal retyping had hidden contract emission after native inference: compose the newly checked precondition in the same pass. All 17 changed objects now stop in the saved caller on `map_value` versus a typed pointer; their bodies are not checked, and original gain stays zero. Fifty-nine host controls and 4,096 fresh representative pairs pass. Replaying the complete frozen stage set matters: the first attempt omitted fence lowering; compressed build logs were then mistaken for binaries. Cache receipt outputs, not receipt files, recover the actual plugins. Both preparation failures precede KVM and remain compressed.
+
 The [active-scope handoff controls/CSV](../history/wk-runs/wk-active-status-handoff-20261014.md)
 reproduces the same marker problem at launch and full-page refresh: the
 launcher leaves the old active cohort, compaction merges its label, and
