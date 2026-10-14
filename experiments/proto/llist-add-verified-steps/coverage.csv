@@ -1,0 +1,9 @@
+category,original_calls,compiled_comparisons,original_atomic_attempts,errors
+initial_empty,54,108,576,0
+initial_nonempty,54,108,576,0
+no_interference,18,36,18,0
+forced_failed_compare,90,180,1134,0
+cut_resumed,72,144,1098,0
+head_cleared_before_winning_exchange,33,66,390,0
+result_differs_from_initial_head,48,96,573,0
+group_can_return_pending,36,72,900,0

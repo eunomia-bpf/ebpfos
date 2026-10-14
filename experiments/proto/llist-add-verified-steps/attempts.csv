@@ -1,0 +1,6 @@
+stage,raw,outcome
+preflight,results/proto-llist-add-20261014-preflight/,Focused specialized root extraction; two aligned LOCK pointer exchanges and one retry inspected; no KVM
+first host shape,results/proto-llist-add-20261014-01/,Diagnostic CAS accessor accidentally inlined into root; cut refuses unsupported aggregate; no KVM
+second host build,results/proto-llist-add-20261014-02/,Accessor retained globally; 96-byte step emits; controller rejects mixed signed/unsigned initializer; no KVM
+first KVM pair,results/proto-llist-add-20261014-03/,"108 original/observed native calls and 1152 publication checks pass; BPF atomic accessor rejects dynamic byte-offset alignment, zero BPF executions"
+second KVM pair,results/proto-llist-add-20261014-04,Separate bounds-checked word-index accessor makes alignment explicit; 108 original/observed and 216 BPF comparisons match all staged effects; unchanged verifier limits

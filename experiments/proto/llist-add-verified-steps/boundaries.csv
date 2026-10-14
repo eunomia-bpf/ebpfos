@@ -1,0 +1,2 @@
+phase,latch,cut_edge,header,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,llist_add.15339.bb.1,source.edge.1,llist_add.15339.bb.1,10;6;6;9,954,954,use most recent failed-CAS old pointer; store it to new.next before another atomic publication; retain new-node argument and winner-result join,results/proto-llist-add-20261014-04

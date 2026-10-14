@@ -1,0 +1,13 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-llist-add-20261014-04
+1,8,,,results/proto-llist-add-20261014-04
+2,16,,,results/proto-llist-add-20261014-04
+3,24,,,results/proto-llist-add-20261014-04
+4,32,1;2,,results/proto-llist-add-20261014-04
+5,40,%llist_add.15339.bb.2.v1,"%llist_add.15339.bb.2.v1 = icmp eq ptr %llist_add.15339.bb.2.v0, null",results/proto-llist-add-20261014-04
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-llist-add-20261014-04
+7,56,%llist_add.15339.bb.0.v0,"%llist_add.15339.bb.0.v0 = call i64 @probe_read(i64 4294967296, i64 8, i64 1, i64 1)",results/proto-llist-add-20261014-04
+8,64,%llist_add.15339.bb.0.v8,"%llist_add.15339.bb.0.v8 = call i64 @probe_cas(i64 4294967296, i64 %llist_add.15339.bb.0.v6, i64 %llist_add.15339.bb.0.v7)",results/proto-llist-add-20261014-04
+9,72,%llist_add.15339.bb.1.v7,"%llist_add.15339.bb.1.v7 = call i64 @probe_cas(i64 4294967296, i64 %llist_add.15339.bb.1.v5, i64 %llist_add.15339.bb.1.v6)",results/proto-llist-add-20261014-04
+10,80,reload word 8;reload word 9,,results/proto-llist-add-20261014-04
+11,88,reload word 10;reload word 7,,results/proto-llist-add-20261014-04

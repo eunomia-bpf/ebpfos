@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,103,1000000,1,10,10,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 46,results/proto-llist-add-20261014-04
+1,0,453,2346,13856,96,6,1,0,776,1000000,1,59,59,1,1,0,108,108,1260,1152,1044,954,30,0,,results/proto-llist-add-20261014-04
+16,0,516,2631,13856,96,6,1,0,829,1000000,1,66,66,1,1,1,108,108,1260,1152,1044,36,1,0,,results/proto-llist-add-20261014-04

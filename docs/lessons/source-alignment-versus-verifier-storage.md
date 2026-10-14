@@ -6,6 +6,19 @@ A compiler can reject a valid source instruction by requiring alignment the inst
 
 On 2026-10-08 [52cfe45b](https://github.com/eunomia-bpf/ebpfos/commit/52cfe45b) removed natural-alignment requirements from local unlocked 32/64-bit XADD and CMPXCHG lifting. The instruction descriptors check the actual read/write span. The [P archive](../history/2026-10-10-p-inline-asm-rounds.md) retains the accepted global-storage differential in `results/p-local-arithmetic-global-kvm-20261008.tar.gz`, the local-exchange differential in `results/p-local-exchanges-kvm-20261008.tar.gz`, and the packed-stack rejection in `results/p-local-arithmetic-packed-kvm-20261008.tar.gz`: `misaligned stack access off -15+0 size 8`. The stock verifier was unchanged. The first exchange image lacked descriptors, a separate failure retained in `results/p-local-exchanges-missing-descriptor-20261008.tar.gz`.
 
+## Checked byte offsets can lose atomic alignment
+
+The [list-insertion prototype](../../experiments/proto/llist-add-verified-steps/README.md)
+retains a related storage rejection in `results/proto-llist-add-20261014-03/`:
+a checked offset stays bounded by 504 but reaches BPF atomic compare-exchange
+with variable low bits, producing `misaligned value access off (0x0; 0x1ff)+1024 size 8`.
+The native original and its actual LOCK operations already pass 108 calls and
+1,152 successor-before-publication checks. The repair in `-04/` keeps the
+byte-span/alignment guards and calls a separately verified word-index accessor:
+index below 64, address computed as index times eight. It admits and matches
+216 compiled comparisons. This exposes alignment to the stock checker; it
+adds no source alignment fact, pointer authority or weaker storage check.
+
 ## Root cause
 
 The compiler had treated natural alignment as a prerequisite for unlocked machine instructions. Source instruction validity, a descriptor’s span contract and stock rules for BPF storage are distinct obligations; satisfying one does not imply the others.

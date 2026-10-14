@@ -1,0 +1,24 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-llist-add-20261014-04
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-llist-add-20261014-04
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v0,"call i64 @probe_read(i64 4294967296, i64 8, i64 1, i64 1)",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v1,inttoptr i64 %llist_add.15339.bb.0.v0 to ptr,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v2,ptrtoint ptr %capture.v2 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v3,ptrtoint ptr %llist_add.15339.bb.0.v1 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v6,ptrtoint ptr %llist_add.15339.bb.0.v1 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v7,ptrtoint ptr %capture.v2 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v8,"call i64 @probe_cas(i64 4294967296, i64 %llist_add.15339.bb.0.v6, i64 %llist_add.15339.bb.0.v7)",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v9,inttoptr i64 %llist_add.15339.bb.0.v8 to ptr,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.0.v10,"icmp eq ptr %llist_add.15339.bb.0.v1, %llist_add.15339.bb.0.v9",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v0,"phi ptr [ %llist_add.15339.bb.1.v8, %source.edge.1 ], [ %llist_add.15339.bb.0.v9, %llist_add.15339.bb.0 ]",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v1,ptrtoint ptr %capture.v2 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v2,ptrtoint ptr %llist_add.15339.bb.1.v0 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v5,ptrtoint ptr %llist_add.15339.bb.1.v0 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v6,ptrtoint ptr %capture.v2 to i64,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v7,"call i64 @probe_cas(i64 4294967296, i64 %llist_add.15339.bb.1.v5, i64 %llist_add.15339.bb.1.v6)",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v8,inttoptr i64 %llist_add.15339.bb.1.v7 to ptr,results/proto-llist-add-20261014-04
+%llist_add.15339.bb.1.v9,"icmp eq ptr %llist_add.15339.bb.1.v0, %llist_add.15339.bb.1.v8",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.2.v0,"phi ptr [ %llist_add.15339.bb.0.v1, %llist_add.15339.bb.0 ], [ %llist_add.15339.bb.1.v0, %llist_add.15339.bb.1 ]",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.2.v1,"icmp eq ptr %llist_add.15339.bb.2.v0, null",results/proto-llist-add-20261014-04
+%llist_add.15339.bb.2.v2,zext i1 %llist_add.15339.bb.2.v1 to i64,results/proto-llist-add-20261014-04
