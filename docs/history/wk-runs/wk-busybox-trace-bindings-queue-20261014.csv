@@ -1,0 +1,18 @@
+metric,value,source
+entries,1778,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+sources,2000,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+contracts,69,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+configuration_delta,{},results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+guest_cpus,4,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+guest_memory_mb,4096,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+phase,"""queued only; current scoped result pending""",results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+kvm_calls,0,results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/readback.json.gz
+compiler_revision,583f59017ed476d7ce62bb411e4693f8a0b0d564,committed parent source
+input_sha256,1a673131a445353f2de666662e90f5970b475288385fb250b829fd95f3652083,/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/arch/x86/boot/bzImage
+input_sha256,80c46fc79ff1757cacb54294ef133dc6d225ebbaede89ee74973508c06dff9a8,/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+input_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/.config
+input_sha256,75ec4e552d9d30e20707e9b6493db9c72673622f3f1ed1b0cd705730be9b9b35,/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/kernel/ebpfos/native_inline.o
+input_sha256,0442d50bf51dc39fe453cdb82e5a5227d12c3781880a7bfc0ae502eeec9fd03e,/workspaces/repository/experiments/p-asm-files/trace-bindings-bulk-20261014.def
+input_sha256,6c09d3d4bc281bc3d330fa7b6aa7684732e4ffca740994587e3ebc5e9af22d8d,/workspaces/repository/results/wk-busybox-open-scope-20261014T144219Z/next-trace-bindings/candidate-definition.json.gz
+input_sha256,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344,/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control
+input_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a

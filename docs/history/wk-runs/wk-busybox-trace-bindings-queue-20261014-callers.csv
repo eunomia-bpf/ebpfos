@@ -1,0 +1,8 @@
+function,current_compiled,current_compile_cause,current_compile_owner,previous_own_body,previous_closure,previous_cause,previous_owner,p_repaired_compiled
+__hrtimer_run_queues,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__smp_call_single_queue,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__zap_vma_range,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,not_compiled,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+copy_page_range,True,,,not_compiled,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+do_task_dead,True,,,not_checked,False,unresolved_symbol: unresolved extern or call binding,SC,True
+handle_softirqs,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,not_compiled,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+run_timer_softirq,True,,,not_checked,False,unresolved_symbol: unresolved extern or call binding,SC,True
