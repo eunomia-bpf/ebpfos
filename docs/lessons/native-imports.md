@@ -14,6 +14,12 @@ refusal conditions and require the owning C unit for private aliases; never
 strip a numeric suffix into a different function. Generic5,009-row controls
 pass,3,746 providers/396 refusals stay; no new KVM/admission. Compressed raw:
 `results/p-native-named-bulk-20261014/`.
+WK's [queued-boundary reconciliation/CSV](../history/wk-runs/wk-busybox-deeper-boundary-queue-20261014.md)
+also corrects the consumer report's exclusive first-reason groups. Its complete
+table join retains all 396 refused names with overlapping conditions: 232
+missing FUNC, 180 missing executable symbols, 171 non-live bodies and 26 invalid
+C identifiers. All 26 name failures lack both FUNC and code; availability and
+both queued input sets remain unchanged. The join adds no compiler or KVM call.
 
 The [remaining-binding bulk report/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
 finds that a NULL initial static-call key has no target from which to borrow

@@ -30,3 +30,12 @@ closure_complete,pending
 /workspaces/repository/results/wk-busybox-open-scope-20261014T163005Z/next-deeper-boundary/candidate-definition.json.gz,ca522bc9b385fbe738d0f8359f9760f480a2405468db28db75de2e3493b71deb
 /workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
 /var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+source_refusal_correction_commit,49bdc790c7b0d93b0d786e8ae08e13950b126100
+refusal_conditions_overlap,True
+missing_btf_func,232
+missing_executable_symbol,180
+not_live_code,171
+invalid_c_identifier,26
+name_refusals_with_missing_btf_and_code,26
+availability_reconciliation_compiler_calls,0
+availability_reconciliation_kvm_calls,0
