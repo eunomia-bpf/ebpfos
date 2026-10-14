@@ -100,7 +100,7 @@ __try_to_del_timer_sync,True,False,not_checked,lock_state: libbpf: extern (func 
 calc_wheel_index,True,True,admitted,,
 __remove_hrtimer,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
 __hrtimer_get_next_event,True,True,admitted,,
-__hrtimer_setup,True,False,rejected,no_diagnostic,V
+__hrtimer_setup,True,False,rejected,global_linkage: callback function not static,V
 futex_exec_release,True,False,not_checked,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs,U
 futex_cleanup_begin,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
 futex_cleanup,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V

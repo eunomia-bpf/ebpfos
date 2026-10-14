@@ -6,3 +6,12 @@ closure_complete,unmeasured
 terminal_triplets,256
 exact_cache_receipts,256
 compiler_calls,0
+parent_keys_match,256
+cache_hits,64
+new_guest_loads,192
+KVM_batches,1
+preceding_selected_names_included,64
+preceding_named_flags_changed,0
+previous_same_names_admitted,37
+admission_gains,0
+admission_losses,0
