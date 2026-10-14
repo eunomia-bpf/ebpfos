@@ -1,0 +1,10 @@
+metric,value
+denominator,1012
+compiled,704
+previous_compiled,704
+gained,0
+lost,0
+own_body_admission,pending
+closure_complete,pending
+compiler_calls,0
+kvm_calls,0

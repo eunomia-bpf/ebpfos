@@ -1,0 +1,13 @@
+cause,functions,SC,V,P,U,other
+types: unmaterialized native function address,119,119,0,0,0,0
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,105,105,0,0,0,0
+native-boundary: source ABI differs from matching-image FUNC_PROTO,61,0,0,61,0,0
+codegen: unsupported argument ABI,13,0,13,0,0,0
+assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2,0,0,2,0,0
+assembly: typed CPU/context storage binding required,2,0,0,0,2,0
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1,0,0,1,0,0
+assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,0,0,1,0,0
+"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,0,0,1,0,0
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,1,0,0
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,0,0,1,0,0
+codegen: BPF stack limit exceeded,1,0,0,0,1,0
