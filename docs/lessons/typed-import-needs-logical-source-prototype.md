@@ -166,3 +166,22 @@ covers sticky pending flags and neighboring bits. These execution checks do
 not make BTF offsets a complete description of C allocation, synchronization
 or native calling conventions; preserve missing source facts rather than
 relaxing compatibility. Live Linux route integration remains open.
+
+## Discarded source results after internal specialization, October14
+
+[RT's file-lifetime group and CSVs](../../experiments/rt-component-runtime/fileref-group-analysis.md)
+finds `init_file` physically returns void after LLVM erases an unused integer
+result, while its logical source prototype stays int with `DW_CC_nocall`.
+The explicit C export wrapper now uses the default C debug convention, retaining
+all source types and the original internal body. The compiled-import binder
+can discard that result only if every use is a direct non-must-tail call whose
+result is unused. It still compares complete logical types, argument attributes,
+calling convention and address space; it never supplies an invented result.
+Six invalid host controls refuse, two valid discarded-result controls repair
+old-tool refusals, and an ordinary Boolean result still matches. The existing
+33-entry C-export host regression preserves bodies and rejects other conventions.
+Final separate native/eBPF KVM matches144 requests/432 original calls and eight
+held-call switches over the complete576-byte file/credential state. A fresh
+page-protection pair preserves every prior history and three executable objects.
+This repairs checked ABI composition, not missing source return semantics or
+live Linux routing; the initializer result remains unobserved.

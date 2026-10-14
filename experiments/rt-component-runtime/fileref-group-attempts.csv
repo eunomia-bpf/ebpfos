@@ -1,0 +1,8 @@
+run,stage,result
+rt-access-selection-20261014-01,host selection,VMA access roots retain current-task/PKRU context; deferred; no guest
+rt-fileref-selection-20261014-01,host selection,premature assembly-stage source retains file assembly; header refuses; no guest
+rt-fileref-selection-20261014-02,closed selection,completed WK preparation supplies three closed members/two BusyBox roots and exact source header
+rt-fileref-group-20261014-01,host fixture compile,extra endif refuses before KVM; corrected
+rt-fileref-group-20261014-02,host runner then KVM load,"layout linker receives Python input; corrected command resumes unchanged objects; native controller then refuses wrong image BTF ID33059 at zero processed instructions, zero requests"
+rt-fileref-group-20261014-03,final separate native/compiled KVM,fresh matching-image operation bindings;144 requests/432 direct calls/eight switches/eight rollback/zero failures each
+rt-fileref-regression-20261014-01,separate native/compiled KVM regression,preceding VMA protection group retains complete histories and three executable objects

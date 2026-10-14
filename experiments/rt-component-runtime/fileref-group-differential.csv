@@ -1,0 +1,25 @@
+check,rows,result
+cases.csv,144,equal complete histories from separate native and compiled guests
+ownership.csv,34,equal complete histories from separate native and compiled guests
+held.csv,8,equal complete histories from separate native and compiled guests
+verdict.csv,1,equal complete histories from separate native and compiled guests
+layout.csv,21,equal complete histories from separate native and compiled guests
+C/C++/BTF layouts,21,all source observer extents and offsets agree with emitted BTF
+native complete source state,144,"all 576 normalized bytes reconstructed;32 flag patterns/five credential cases/eight count cases;93 count repairs;first values=[0, 1],last values=[0];no initializer result consumed"
+native whole-call replacement,8,actual initializer return held before reference retirement blocks drain/publication/release; failed second registration reverses first; complete file/credential graph survives
+native shared original storage,18,every mutable section retains its map ID and extent for all nine loads
+compiled complete source state,144,"all 576 normalized bytes reconstructed;32 flag patterns/five credential cases/eight count cases;93 count repairs;first values=[0, 1],last values=[0];no initializer result consumed"
+compiled whole-call replacement,8,actual initializer return held before reference retirement blocks drain/publication/release; failed second registration reverses first; complete file/credential graph survives
+compiled shared original storage,18,every mutable section retains its map ID and extent for all nine loads
+ordinary direct call path,22,no lookup or indirect call; only existing atomic operation and bounded hold helper apart from direct subprogram calls
+typed publication contracts,2,"same symbol, source prototype, owned versions and every mutable section layout"
+compiled runtime unchanged,1,executable sections equal preceding admitted code-only runtime; unchanged manager executable sections
+original selected source,2,both input groups equal the retained selection; no substituted native function or body
+WK selected roots,2,"completed112157 reference verdicts; actual source from125904 separately frozen and freshly admitted here, not an isolated WK delta"
+host-c-layout,1,"existing source-layout, unwind or prototype host regression passed"
+host-unwind-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-enum-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-discarded-result,1,"existing source-layout, unwind or prototype host regression passed"
+existing atomic image binding,3,"actual matching-name/ABI descriptor31667 replaces stale33059, which is a declaration tag in the execution image; no bytecode patch"
+fresh preceding component regression,13,two separate KVM guests retain every preceding history and all three executable objects
+C export convention regression,33,native host calls preserve every original Fast body; unsupported convention refuses

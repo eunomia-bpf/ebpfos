@@ -1,0 +1,4 @@
+domain,id,kind,name,arguments
+canonical,33059,12,bpf_ebpfos_kop_atomic64,3
+execution,31667,12,bpf_ebpfos_kop_atomic64,3
+execution,33059,17,bpf_kfunc,-1

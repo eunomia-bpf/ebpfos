@@ -1,0 +1,23 @@
+variant,section,byte_offset,kind,immediate
+1,.text,40,existing atomic operation,31667
+1,.text,88,direct subprogram,2
+1,.text,192,direct subprogram,1
+1,.text,480,direct subprogram,-47
+1,.text,592,bounded hold helper,181
+1,.text,640,direct subprogram,31
+1,syscall,408,direct subprogram,-1
+1,syscall,688,bounded hold helper,181
+1,syscall,848,direct subprogram,-1
+1,syscall,944,direct subprogram,-1
+1,syscall,1024,direct subprogram,-1
+2,.text,40,existing atomic operation,31667
+2,.text,88,direct subprogram,2
+2,.text,192,direct subprogram,1
+2,.text,480,direct subprogram,-47
+2,.text,592,bounded hold helper,181
+2,.text,640,direct subprogram,31
+2,syscall,408,direct subprogram,-1
+2,syscall,688,bounded hold helper,181
+2,syscall,848,direct subprogram,-1
+2,syscall,944,direct subprogram,-1
+2,syscall,1024,direct subprogram,-1

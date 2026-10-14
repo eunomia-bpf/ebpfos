@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Describe compiled imports with their provider's physical BPF prototype,
-// after checking the original source ABI. No calls or values are rewritten.
+// after checking the original source ABI. An erased implementation result may
+// be bound only when every direct caller discards the original C result.
 #include "unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/Instructions.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
@@ -36,17 +38,54 @@ static bool completeArgumentRecords(const Function &function)
   if(auto *record=dyn_cast_or_null<DICompositeType>(type))if(record->isForwardDecl())return false;
  }return true;
 }
-static bool sameRegisterABI(const Function &left,const Function &right)
+static bool sameRegisterABI(const Function &left,const Function &right,bool erasedResult=false)
 {
  // These attributes affect the physical argument/result convention. Source
  // layout matching cannot repair an incompatible call instruction.
- for(unsigned index=0;index<=left.arg_size();++index){
+ for(unsigned index=erasedResult?1:0;index<=left.arg_size();++index){
   auto a=index?left.getAttributes().getParamAttrs(index-1):left.getAttributes().getRetAttrs();
   auto b=index?right.getAttributes().getParamAttrs(index-1):right.getAttributes().getRetAttrs();
   for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::ByVal,Attribute::StructRet,Attribute::InReg,
                 Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
    if(a.getAttribute(kind)!=b.getAttribute(kind))return false;
  }return true;
+}
+static bool discardedResult(const Function &caller,const Function &provider)
+{
+ auto *a=caller.getFunctionType(),*b=provider.getFunctionType();
+ if(!a->getReturnType()->isIntegerTy() || !b->getReturnType()->isVoidTy() ||
+    a->isVarArg() || b->isVarArg() || a->params()!=b->params() || caller.use_empty())return false;
+ for(auto *user:caller.users()) {
+  auto *call=dyn_cast<CallInst>(user);
+  if(!call || call->getCalledFunction()!=&caller || call->getFunctionType()!=a ||
+     !call->use_empty() || call->isMustTailCall())return false;
+ }
+ return true;
+}
+static AttributeList withoutResult(LLVMContext &context,AttributeList attributes)
+{
+ return attributes.removeAttributesAtIndex(context,AttributeList::ReturnIndex);
+}
+static Function *bindDiscardedResult(Function &old,const Function &provider)
+{
+ auto &context=old.getContext();
+ auto *entry=Function::Create(provider.getFunctionType(),old.getLinkage(),old.getAddressSpace(),"",old.getParent());
+ entry->takeName(&old);entry->setCallingConv(old.getCallingConv());
+ entry->setVisibility(old.getVisibility());entry->setDSOLocal(old.isDSOLocal());
+ entry->setAttributes(withoutResult(context,old.getAttributes()));entry->setSubprogram(old.getSubprogram());
+ SmallVector<CallInst *,8> calls;
+ for(auto *user:old.users())calls.push_back(cast<CallInst>(user));
+ for(auto *call:calls) {
+  SmallVector<Value *,8> arguments(call->args());SmallVector<OperandBundleDef,2> bundles;
+  call->getOperandBundlesAsDefs(bundles);
+  auto *replacement=CallInst::Create(entry->getFunctionType(),entry,arguments,bundles,"",call);
+  replacement->setCallingConv(call->getCallingConv());replacement->setTailCallKind(call->getTailCallKind());
+  replacement->setAttributes(withoutResult(context,call->getAttributes()));replacement->copyMetadata(*call);
+  replacement->setMetadata(LLVMContext::MD_range,nullptr);replacement->setDebugLoc(call->getDebugLoc());
+  call->eraseFromParent();
+ }
+ outs()<<"discarded_result_import "<<entry->getName()<<" calls="<<calls.size()<<'\n';
+ old.eraseFromParent();return entry;
 }
 int main(int argc,char **argv)
 {
@@ -67,19 +106,24 @@ int main(int argc,char **argv)
   }providers.push_back(std::move(provider));
  }
  std::vector<std::pair<Function *,Function *>> imports;
+ std::vector<bool> erased;
  for(Function &function:*caller){
   if(!function.isDeclaration() || function.use_empty() || function.getSection()==".ksyms")continue;
   auto found=definitions.find(function.getName().str());if(found==definitions.end())continue;
   auto &provider=*found->second;
-  if(function.getFunctionType()!=provider.getFunctionType() || function.getCallingConv()!=provider.getCallingConv() ||
+  bool discard=discardedResult(function,provider);
+  if((function.getFunctionType()!=provider.getFunctionType() && !discard) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
-     !sameRegisterABI(function,provider) || !completeArgumentRecords(function) || !completeArgumentRecords(provider) ||
+     !sameRegisterABI(function,provider,discard) || !completeArgumentRecords(function) || !completeArgumentRecords(provider) ||
      !component_link::sameUnitSourceTypes(function,provider)){
-   errs()<<"incompatible logical source prototype: "<<function.getName()<<'\n';return 1;
+   errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<(completeArgumentRecords(function)&&completeArgumentRecords(provider))<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;
   }
   imports.emplace_back(&function,&provider);
+  erased.push_back(discard);
  }
- for(auto [function,provider]:imports){
+ for(unsigned index=0;index<imports.size();++index){
+  auto [function,provider]=imports[index];
+  if(erased[index])function=bindDiscardedResult(*function,*provider);
   auto *source=provider->getSubprogram();auto flags=source->getSPFlags()&~DISubprogram::SPFlagDefinition&~DISubprogram::SPFlagLocalToUnit;
   function->setSubprogram(DISubprogram::get(context,source->getScope(),function->getName(),function->getName(),source->getFile(),
    source->getLine(),source->getType(),source->getScopeLine(),source->getContainingType(),source->getVirtualIndex(),source->getThisAdjustment(),

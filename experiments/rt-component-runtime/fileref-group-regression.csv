@@ -1,0 +1,14 @@
+mode,artifact,rows,sha256,result
+native,cases.csv,144,4ad3329ef9e11303eb990c79794da175bbffd406822a3469a2de0485bb706e58,equal complete history
+native,ownership.csv,34,9d9a87f47e8fbd0260e635f43d0be11b372c068092cb7c74005c43097f6d5cda,equal complete history
+native,held.csv,8,f57eaa00aa5cdc32585c33474e85b933584ed01921bfdc09f40a1660ebe935b8,equal complete history
+native,verdict.csv,1,dcdc2dc3319ac0c770f005d425c0732bed913a04417358cb734b67cfb03f85c1,equal complete history
+native,layout.csv,27,b0d7b3f0dd2980c1e50b4625dfb52d7d45434cc36ded9e759e09d4b6c5e4cfe5,equal complete history
+compiled,cases.csv,144,4ad3329ef9e11303eb990c79794da175bbffd406822a3469a2de0485bb706e58,equal complete history
+compiled,ownership.csv,34,9d9a87f47e8fbd0260e635f43d0be11b372c068092cb7c74005c43097f6d5cda,equal complete history
+compiled,held.csv,8,f57eaa00aa5cdc32585c33474e85b933584ed01921bfdc09f40a1660ebe935b8,equal complete history
+compiled,verdict.csv,1,dcdc2dc3319ac0c770f005d425c0732bed913a04417358cb734b67cfb03f85c1,equal complete history
+compiled,layout.csv,27,b0d7b3f0dd2980c1e50b4625dfb52d7d45434cc36ded9e759e09d4b6c5e4cfe5,equal complete history
+compiled,manager.o,,,equal executable sections
+compiled,component1.o,,,equal executable sections
+compiled,component2.o,,,equal executable sections

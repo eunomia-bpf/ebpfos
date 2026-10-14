@@ -107,3 +107,17 @@ new BTF resolves the real operations; all three then reach distinct U/V failures
 Both preparation failures and the final paired loads remain compressed under
 `results/p-native-global-reads-20261013/`. There is no new identity gate, opcode
 lifting, admission or execution claim.
+
+## RT atomic descriptor binding, October14
+
+[The file-lifetime group and CSVs](../../experiments/rt-component-runtime/fileref-group-analysis.md)
+recurs when a runner passes canonical BTF to the existing operation binder but
+boots the strict L1 image. Its existing atomic64 operation is33059 in canonical
+BTF and31667 in the execution image;33059 there names a declaration tag. The
+first guest refuses at zero processed instructions and executes no component
+request. Supplying the actual execution-image BTF and recompiling from source
+repairs the binding; no bytecode patch, new operation or verifier change is made.
+Both final guests match144 requests/432 direct calls/eight held-call switches,
+with full owned-state reconstruction. The three-row readback and rejected
+object/log remain compressed. Source layout BTF and execution descriptor BTF
+have different roles even when the underlying C records agree.

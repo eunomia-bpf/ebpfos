@@ -2,6 +2,7 @@
 // Export selected, internally optimized functions through the source C ABI.
 // The implementation and its existing calls retain their calling convention.
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -35,10 +36,21 @@ int main(int argc,char **argv)
   entry->setVisibility(visibility);entry->setCallingConv(CallingConv::C);
   entry->setAttributes(body->getAttributes());entry->setSection(body->getSection());
   auto *source=body->getSubprogram();
+  // LLVM marks an internally specialized C body DW_CC_nocall. This public
+  // wrapper supplies the C calling convention; retain every source type.
+  auto publicType=[&](DISubroutineType *type){
+   return type && type->getCC()==dwarf::DW_CC_nocall?
+    debug.createSubroutineType(type->getTypeArray(),type->getFlags(),0):type;
+  };
   auto *scope=debug.createFunction(source->getScope(),name,name,source->getFile(),source->getLine(),
-    source->getType(),source->getScopeLine(),source->getFlags(),source->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
+    publicType(source->getType()),source->getScopeLine(),source->getFlags(),source->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
   scope->replaceUnit(source->getUnit());entry->setSubprogram(scope);
-  if(auto *signature=body->getMetadata("ebpfos.source.value-abi"))entry->setMetadata("ebpfos.source.value-abi",signature);
+  if(auto *signature=body->getMetadata("ebpfos.source.value-abi")){
+   if(signature->getNumOperands()!=1 || !isa<DISubroutineType>(signature->getOperand(0))){
+    errs()<<"invalid source signature: "<<name<<'\n';return 1;
+   }
+   entry->setMetadata("ebpfos.source.value-abi",MDNode::get(context,publicType(cast<DISubroutineType>(signature->getOperand(0)))));
+  }
   IRBuilder<> builder(BasicBlock::Create(context,"entry",entry));
   builder.SetCurrentDebugLocation(DILocation::get(context,source->getLine(),0,scope));
   SmallVector<Value *,8> arguments;

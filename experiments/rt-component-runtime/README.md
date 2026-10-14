@@ -2262,3 +2262,30 @@ and final copy 76.285 µs, with substantial transport and clock variation.
 Use `run_protection.py --layout`, then a code-only run and
 `extract_protection_layout.py --run ... --regression ...`. Live Linux routes
 replaced remain zero; general users, aliases, callbacks and locking remain open.
+
+
+### File lifetime component
+
+`init_file` and `__file_ref_put` now switch together with their closed repair
+helper over576 owned file/credential bytes. Separate native/eBPF KVM alongside
+BusyBox matches144 requests,432 direct original calls, eight held-call switches,
+eight publication rollbacks and49 expected refusals with zero failures per guest.
+All24 comparisons pass, including full byte reconstruction and a fresh unchanged
+page-protection regression. Both original roots check independently; the complete
+component verifies at670 processed instructions and the unchanged runtime at4990.
+
+The C++ binder now handles an erased integer result only when every direct caller
+discards it, retaining the complete source and argument ABI checks. A real
+zero-instruction load refusal also corrects this runner's operation binding to
+use the execution image's BTF. No new KOperation or verifier change is added.
+Compiled publication transport median is6.786 µs and ordinary three-call
+transport2.996 µs, with large variation and no isolated overhead claim.
+[Analysis and31 CSVs](fileref-group-analysis.md) retain failures and exact scope.
+Private current-checker originals are twelve; live Linux routes replaced remain
+zero. Layout migration and real caller routing are next.
+
+```sh
+python3 experiments/rt-component-runtime/run_fileref.py --out results/NEW-FILEREF
+python3 experiments/rt-component-runtime/run_protection.py --out results/NEW-FILEREF-REGRESSION
+python3 experiments/rt-component-runtime/extract_fileref.py --run results/NEW-FILEREF --regression results/NEW-FILEREF-REGRESSION
+```

@@ -1,0 +1,2 @@
+named_enum_width_sign_cases,complete_source_prototype_roundtrips,incompatible_prototypes_refused,scope
+8,1,"[""u8_sign"", ""u16_sign"", ""u64_sign"", ""enum_value"", ""negative_vs_unsigned_all_ones"", ""packed_argument_role""]",host Clang/BTF/declaration checks; no KVM execution claim
