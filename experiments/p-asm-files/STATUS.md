@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Remaining native source frontier/CSVs](native-source-frontier-20261014.md):
+all70 unavailable entries examined (129 overlapping BusyBox memberships).
+14 original C providers across11 units add10 usable bindings; availability
+1420/1480,60 remain.15 caller checks preserve8 compilations, gain/loss0;
+admission WK pending. Owned KVM registers1563 IDs;1549 old BTF graphs identical.
+WK image `.build/p-native-source-frontier-20261014/image-final`,
+`native-source-frontier-20261014.def`. Four live-specialized aliases remain
+unavailable. V keeps caller ABI/type work; SC keeps indirect target closure.
+
 [Identical helper aliases/CSVs](native-equivalent-aliases-20261014.md): **15
 aliases on 16 BusyBox paths → 2 new bindings on 2 paths**, **1,410 / 1,480
 provided**, 70 unavailable. Complete body/global/callee and logical source

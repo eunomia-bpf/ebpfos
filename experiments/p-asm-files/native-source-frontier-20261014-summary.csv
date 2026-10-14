@@ -1,0 +1,27 @@
+metric,value
+remaining_boundary_entries_examined,70
+overlapping_path_memberships,129
+original_C_candidates,14
+candidate_path_memberships,16
+source_units,11
+new_native_providers,14
+new_usable_source_bindings,10
+boundary_available,1420
+boundary_total,1480
+remaining_unavailable,60
+affected_BusyBox_roots,15
+baseline_compiled,8
+candidate_compiled,8
+newly_compiled,0
+compilation_losses,0
+admission,WK pending
+namespace_functions_declarations_preserved,1275
+projection_functions_declarations_preserved,195
+legacy_BTF_prototypes_checked,1549
+legacy_BTF_prototype_changes,0
+registered_IDs,1563
+registration_return,0
+entry_execution,False
+per_entry_differential,not required: original Linux bodies
+image_sha256,deb26867e74d5bc55d7edb473b4d338be030fe7d479e761061ce3eb18c1f74b7
+frozen_compiler,e88632190d0d0abf938c19e14786871c1eba9e2e

@@ -546,3 +546,15 @@ intact. Eighteen controls and8192 new host Boolean result/store comparisons
 pass; KVM registers1549 IDs. Admission stays with WK, and three live
 specialization stops remain. The raw incomplete-image readback failure is
 retained alongside final post-link BTF success.
+
+The [source-frontier bulk/CSVs](../../experiments/p-asm-files/native-source-frontier-20261014.md)
+exposes four original C providers whose full prototypes differ from canonical
+live specialization (`__do_trace_contention_begin.5500`,
+`__do_trace_contention_end.5501`, `__do_trace_ipi_send_cpu.7212`,
+`llist_add.15339`). Native registration is not an optimized source binding.
+The initial aliases lose3 compilations; excluding those four source aliases
+and projecting two wholly unused formals restores8/15 affected callers, with
+zero net compile gain/loss. All1549 old BTF graphs remain identical. Fourteen
+original providers register, ten source bindings become usable; stock caller
+admission and remaining live specialization stay open. No missing live value
+is invented to make a prototype match.

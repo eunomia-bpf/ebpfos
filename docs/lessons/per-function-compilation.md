@@ -542,3 +542,15 @@ with its audited predecessor's named eBPF admissions; retain those real
 bodies and verify them again on the new image. Six host controls distinguish
 named admission from unchecked, native and metadata-only rows. The active
 recipe stays fixed; this changes following-run inputs, not historical counts.
+
+## Lazy function metadata must be materialized (2026-10-14)
+
+The [remaining native-source census/CSVs](../../experiments/p-asm-files/native-source-frontier-20261014.md)
+initially finds0 original C candidates among70 requested functions because
+`getLazyIRFileModule` has not attached their `DISubprogram` metadata yet.
+Materializing only those requested bodies before reading their scope/unit
+finds14 candidates on the identical IR. `isMaterializable` distinguishes an
+unloaded body from a declaration. The saved0/14 counts and original input
+selection are in `results/p-native-source-frontier-20261014/`; no full batch or
+canonical copy follows. The locator uses this metadata only to choose source
+units; actual C prototypes, image BTF and every source call remain checked.

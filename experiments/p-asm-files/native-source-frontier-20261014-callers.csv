@@ -1,0 +1,16 @@
+function,baseline_compiled,candidate_compiled,newly_compiled,candidate_stage,candidate_message,own_body_admission
+ret_from_fork,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+fpu__drop,0,0,0,assembly-requirements,"error: unlowered x86 assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1 in fpu__drop",WK pending
+queued_spin_lock_slowpath,1,1,0,compiled,,WK pending
+__smp_call_single_queue,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+__get_user_pages,0,0,0,native-boundary,LLVM ERROR: native-set vm_normal_page: source ABI differs from matching-image FUNC_PROTO,WK pending
+lock_vma_under_rcu,1,1,0,compiled,,WK pending
+handle_mm_fault,0,0,0,native-boundary,LLVM ERROR: native-set finish_mkwrite_fault: source ABI differs from matching-image FUNC_PROTO,WK pending
+__vmf_anon_prepare,1,1,0,compiled,,WK pending
+__x64_sys_brk,0,0,0,native-boundary,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,WK pending
+vm_brk_flags,0,0,0,native-boundary,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,WK pending
+do_vmi_munmap,1,1,0,compiled,,WK pending
+handle_dots,1,1,0,compiled,,WK pending
+nd_jump_root,1,1,0,compiled,,WK pending
+pidfs_add_pid,1,1,0,compiled,,WK pending
+pidfs_free_pid,1,1,0,compiled,,WK pending

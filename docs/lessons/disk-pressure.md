@@ -342,3 +342,10 @@ repairs it. Compressed relocation evidence and the unchanged1,086-function
 member audit are in `results/p-regression-native-20261014/`, cited by the
 [recovery/CSVs](../../experiments/p-asm-files/native-unused-formals-20261014.md).
 The image hash and registration result stay unchanged.
+
+2026-10-14 source-frontier recurrence: suffix `mm/mmap.o` matches both
+`arch/x86/mm/mmap.o` and `mm/mmap.o` in the borrowed thin archive. The selection
+refuses before linking, then chooses the exact canonical or retained member
+path. Evidence: `results/p-native-source-frontier-20261014/remaining.json.gz`
+and the [bulk handoff/CSVs](../../experiments/p-asm-files/native-source-frontier-20261014.md).
+Generated source objects remain in `.build`; no canonical object is copied.

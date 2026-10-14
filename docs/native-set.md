@@ -125,6 +125,16 @@ parameters while retaining live types and all preconditions/contracts.
 exports stay. Caller admissions remain WK pending; three live specialization
 stops remain. V keeps pointer/layout checks; SC keeps indirect targets.
 
+P’s [remaining source frontier/CSVs](../experiments/p-asm-files/native-source-frontier-20261014.md)
+examines all70 unavailable boundary entries together:14 original C providers
+across11 units yield10 usable bindings. Availability **1,420/1,480**,60 remain;
+four source aliases need live specialization. One owned KVM registration:
+**1,563 IDs, return0**. All1,549 previous BTF prototype graphs stay identical;
+15 scoped caller checks preserve8 compilations, gain/loss0, admission pending.
+WK next image `.build/p-native-source-frontier-20261014/image-final`, definition
+`experiments/p-asm-files/native-source-frontier-20261014.def`. No per-entry
+execution/differential; V keeps caller ABI/type checks, SC indirect targets.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
