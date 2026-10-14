@@ -1,0 +1,15 @@
+metric,value
+phase,waiting for audited scoped evidence push
+old_checkpoint,/workspaces/repository/results/wk-20261014T025937Z
+scope_roots,1012
+scope_compiled,783
+scope_own_body_admitted,92
+scope_closure_complete,77
+next_image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+native_definition_sha256,edd35731d645e2a81b00c9af669a631ebbeaf90d8c841df6c4ad2c381627e270
+compile_workers,2
+preparation_workers,2
+KVM_batch_size,128
+guest_CPUs,4
+guest_memory_MiB,4096
+new_whole_image_verdicts,pending

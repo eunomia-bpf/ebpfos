@@ -1,0 +1,7 @@
+# Adopt the published scoped boundary in the whole-image watcher
+
+The completed [1,012-root scope](analysis.md) admits 92 own bodies and 77 closures on strict checker `215e4ffe8`, image `2ffcf02c2e54`, with unchanged guest configuration and budgets. Its native definition `edd35731d645` may be adopted by the whole-image run **after these audited results and CSV extracts are pushed**. Preflight found all required canonical preparation inputs and the matching image, BTF, definition and libbpf archive available. No canonical IR, BTF or image was copied.
+
+The old `025937Z` checkpoint remains frozen and retained; its missing image `533673dfcfd0` cannot be substituted during resume. After publication, retire only its waiting watcher, then start the sole whole-image watcher against the measured boundary/image using two compile workers, two preparation workers, 128-object KVM batches, four CPUs and 4,096 MiB. P9 content-addressed compilation and verdict reuse remain enabled. The watcher captures actual compiler binaries and inputs; it does not claim the scoped compiler pin for later live-source changes.
+
+[Planned handoff inputs](whole-image-handoff.csv) are extracted from `results/wk-busybox-open-scope-20261014T093522Z/whole-image-handoff/plan.json.gz`. Its compressed controller and launch receipt remain beside that plan. This document records an authorized transition, not a completed new whole-image result. The separately queued next BusyBox scope uses its own P source-frontier image; that later boundary is not adopted here.
