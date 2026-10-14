@@ -176,3 +176,33 @@ the final tool passes, with exactly the same dentry generated C/plan and the
 same preceding fair/timer/placement generated C. Final host controls include
 const-address rebasing and refusal of qualifier removal. The two final KVM
 inputs remain identified separately from this later host-only repair.
+
+## Empty records, bitfields and complete numeric union storage, October14
+
+[RT's VMA layout analysis/CSVs](../../experiments/rt-component-runtime/vma-layout-analysis.md)
+first refuses the memory descriptor's empty `mm_cid` record. Skipping a
+zero-byte record must also keep member-overlap checking on the collected
+members, rather than indexing that collection with the original BTF member
+ordinal. Empty records contribute no values or pointer targets. Seven named
+integer bitfields now use typed C field assignments with unchanged widths;
+read-only fields must already agree. There is no bitfield address to rebase.
+
+Each VMA also contains a16-byte anonymous numeric union exposed as two8-byte
+members. Requiring a single full-size named alternative unnecessarily refused
+this representation. A disjoint complete cover supplies its numeric byte
+copies without choosing an active member or admitting pointers into the union.
+Qualified pointer types are retained; unsupported non-NULL domains still refuse
+before stores. New host controls preserve signed values, neighboring read-only
+bits and nonzero numeric storage, and refuse external/empty-record/domain
+addresses and non-default inverses. The preceding dentry generated C remains
+byte-identical under the actual new tool.
+
+A further pre-guest contract refusal recurs when declaration-only storage
+roots disappear from emitted BTF. Defining each compiled version's actual
+owned map retains the complete layout; runtime publication reuses that map.
+No type-version check is weakened. Both final KVM guests match152 requests,
+24 copies and eight cancellation/publication-rollback cycles with zero failures;
+the complete compiled runtime admits at156,782 processed instructions. These
+are private, quiesced roots with qualified pointers NULL, not a live Linux
+alias, lock-transfer or callback-discovery proof. Earlier host and orchestration
+failures remain distinguished from the four completed final/regression guests.

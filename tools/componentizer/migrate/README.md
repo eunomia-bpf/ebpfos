@@ -248,11 +248,12 @@ all pointers before any target store, copies scalar members, and assigns each
 pointer to the corresponding actual destination member. It preserves aliases,
 cycles and pointer-to-pointer links through typed C selectors; no address bits
 or integer offsets are copied as pointers. Non-NULL function pointers, external
-or one-past addresses, pointer-containing unions, standalone bitfields,
-unsized arrays and tagged pointer domains are unsupported. Unchanged complete
+or one-past addresses, populated pointer-containing unions, unsized arrays
+and non-NULL pointers into qualified domains remain unsupported. Unchanged complete
 pointer-free numeric unions can be copied as storage without selecting an
-active alternative. An anonymous union needs a retained enclosing member;
-its interiors are not enumerated as pointer targets. Named fields with
+active alternative. An anonymous union needs an addressable complete storage alternative or a
+disjoint complete cover through anonymous numeric members; its interiors are
+not enumerated as pointer targets. Named fields with
 anonymous struct types are walked by actual BTF member IDs. Reverse migration also checks the current added
 field's declared default before writing. The caller must supply disjoint,
 stable roots, quiesced users and complete ownership of the contained graph;
@@ -293,3 +294,19 @@ and publication rollback in separate native/eBPF KVM. Fair/RCU generated C
 remains byte-identical; host controls add nonzero immutable values, mismatches,
 large cyclic graphs and NULL roots. No general immutable-object construction,
 external-alias discovery or live timer callback transfer is established.
+
+[VMA layout analysis and CSVs](../../../experiments/rt-component-runtime/vma-layout-analysis.md)
+extend this to a 2944/3008-byte owned graph with seven named integer bitfields.
+Retained bitfields use typed C assignments, with their width and underlying
+BTF type unchanged; read-only bitfields must already agree. There is no address
+or pointer target for a bitfield. Under the explicit empty-value policy, empty
+C records contribute no value bytes or pointer targets, and the fixed flexible
+tail contributes no payload. Qualified pointer types remain in the generated C;
+a non-NULL qualified pointer with no matching contained target refuses before
+stores. No pointer bits are copied as numeric storage.
+
+`test_bitfield_graph.py --tool TOOL --previous-tool OLD_TOOL` checks signed and
+unsigned bitfields, a read-only bitfield, complete anonymous numeric storage,
+empty records, reverse defaults and non-NULL qualified-pointer refusal on the
+host. These controls do not establish admission, reachability or live Linux
+object ownership. The actual VMA KVM evidence is reported separately.

@@ -112,7 +112,7 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);run([d/'test'])
   negatives=0
-  for field in ('unsigned bits:3;','union {u64 a;void *pointer;} overlap;','u64 flexible[];','union {u64 a;u64 b;};','void *const fixed;','union {u64 a;void *pointer;};'):
+  for field in ('union {u64 a;void *pointer;} overlap;','u64 flexible[];','union {u64 a;u64 b;};','void *const fixed;','union {u64 a;void *pointer;};'):
    header.write_text('struct old_record {unsigned long value;'+field+'};\nstruct new_record {unsigned long reserved;unsigned long value;'+field+'};\n')
    # Pointer union alternatives and unaddressable root overlap remain unsupported.
    header.write_text('typedef unsigned long u64;\n'+header.read_text())

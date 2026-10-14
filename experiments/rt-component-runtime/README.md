@@ -2083,3 +2083,24 @@ python3 experiments/rt-component-runtime/extract_vma.py --run results/NEW-VMA --
 
 No new native boundary or KOperation; complete live route/user/reference
 inventory, source effects and this group's layout migration remain open.
+
+### VMA layout migration
+
+The same four VMA/accounting originals now switch between2944/3008-byte owned
+containers. The C++ BTF generator preserves typed graph references, named
+bitfields and complete numeric union storage; the compiled C runtime drains
+users, migrates current state, publishes both entries with the layout, and
+rolls back failed publication. Separate native/eBPF KVM matches152 requests,
+760 direct calls,24 copies and eight cancellation/rollback cycles per guest,
+with zero failures. A fresh switching-only regression preserves the preceding
+histories and executable objects. This remains twenty private BusyBox-path
+originals and zero live Linux routes replaced.
+[Analysis and44 CSVs](vma-layout-analysis.md) include29 checks and the real
+admission/timing limits.
+
+```sh
+python3 experiments/rt-component-runtime/run_vma.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_vma.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_vma_layout.py \
+  --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```

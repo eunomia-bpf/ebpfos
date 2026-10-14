@@ -1,0 +1,7 @@
+run,stage,guests,result
+rt-vma-layout-20261014-01,host generation,0,refused empty mm_cid record before KVM
+rt-vma-layout-20261014-02,host regression,0,old standalone-bitfield negative assertion conflicts with newly supported C bitfields; updated positive controls
+rt-vma-layout-20261014-03,orchestration,0,malformed host-test tuple unpacking; fixed before schema or guest
+rt-vma-layout-20261014-04,host contract,0,declaration-only root omitted from emitted BTF; strong owned-map definitions retain complete layout
+rt-vma-layout-20261014-05,separate native and compiled KVM,2,152 requests and760 direct calls per guest;24 copies;8 cancellations;8 publication rollbacks;125 expected refusals;0 failures
+rt-vma-layout-regression-20261014-01,separate native and compiled KVM regression,2,"144 requests and720 direct calls per guest; complete preceding histories,3 executable objects and2 contracts unchanged;0 failures"

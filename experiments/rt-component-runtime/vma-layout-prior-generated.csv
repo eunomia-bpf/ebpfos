@@ -1,0 +1,2 @@
+component,baseline,generated_c_sha256,bytes,result
+dentry,rt-dentry-layout-20261014-04,d33049752828364ba0d4a543ac3a7602bbc53beb3b6970e9331168921bbaac09,162146,"byte-identical generated C; host diagnostic, prior KVM inputs unchanged"

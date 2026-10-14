@@ -1,0 +1,2 @@
+executable_sections_unchanged,legacy_link_refusal_reproduced,ordinary_link_passes,actual_exception_path_refused,scope
+2,True,True,True,host LLVM/BTF/ELF checks; no KVM claim

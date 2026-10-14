@@ -4,12 +4,30 @@ extern void RT_VMA_ACCOUNT(struct mm_struct *,unsigned long,long);
 extern _Bool RT_VMA_LEFT(struct vma_merge_struct *);
 extern _Bool RT_VMA_RIGHT(struct vma_merge_struct *,_Bool);
 extern _Bool RT_VMA_ANON(struct vma_merge_struct *,_Bool);
+#ifdef RT_VMA_LAYOUT
+#include "vma_layout_types.h"
+#if RT_VMA_VARIANT==2
+#define rt_vma_owned rt_vma_layout_new.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_vma_record_v2 rt_vma_layout_new __attribute__((section(".data.vma.new")))={.state={.mm={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.view={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.marker=0x564d4134}};
+#endif
+#else
+#define rt_vma_owned rt_vma_layout_old.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_vma_record rt_vma_layout_old __attribute__((section(".data.vma.old")))={.state={.mm={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.view={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.marker=0x564d4134}};
+#endif
+#endif
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+volatile struct rt_vma_hold rt_vma_hold __attribute__((section(".data.vma.hold")))={0};
+#endif
+#else
 #if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_VMA_VARIANT==2
 extern struct rt_vma_storage rt_vma_owned;
 extern volatile struct rt_vma_hold rt_vma_hold;
 #else
 struct rt_vma_storage rt_vma_owned __attribute__((section(".data.vma")))={.mm={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.view={.total_vm=~0UL-3,.data_vm=17,.exec_vm=29,.stack_vm=37},.marker=0x564d4134};
 volatile struct rt_vma_hold rt_vma_hold __attribute__((section(".data.vma.hold")))={0};
+#endif
 #endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_vma_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);
