@@ -1,0 +1,18 @@
+metric,value,source
+entries,1780,readback.json.gz
+sources,2004,readback.json.gz
+contracts,69,readback.json.gz
+configuration_delta,{},readback.json.gz
+guest_cpus,4,readback.json.gz
+guest_memory_mb,4096,readback.json.gz
+phase,"""queued only; predecessor audit/publication pending""",readback.json.gz
+kvm_loads_added,0,readback.json.gz
+revision,43ee06c3ab9513579fdd7a91383aabed3c3e5aa8,committed compiler
+input_sha256,fd75117ab8d10276aa3774371bbf6ec8428de7baa66cb36872ea2e9914d62a21,/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/image/arch/x86/boot/bzImage
+input_sha256,de8a329e98fd0eeb2653715a0284b297196d1b8bb4d22ade1e71fc6c33f1528e,/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/image/vmlinux
+input_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/image/.config
+input_sha256,e04ef55c331faef4288bdd4062212f85a72b6c4acef6242089f13d1c1153d29d,/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/image/kernel/ebpfos/native_inline.o
+input_sha256,a8ff6ff361680449e927aaf3545f0ac4f5ab52f13a93b634d246e077c73d8acc,/workspaces/repository/experiments/p-asm-files/remaining-bindings-bulk-20261014.def
+input_sha256,45c3790b8352361d548567df7b37bcc01bf6ebf980e8d4706e5c7f25ca8ec597,/workspaces/repository/results/wk-busybox-open-scope-20261014T163005Z/next-remaining-bindings/candidate-definition.json.gz
+input_sha256,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344,/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control
+input_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
