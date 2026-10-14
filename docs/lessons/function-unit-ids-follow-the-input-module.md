@@ -16,6 +16,14 @@ at 15484. Its corrected old/new checks both fail before codegen; the candidate
 diagnostic names XSHA256. The initial selection and outputs remain in raw,
 and the CSV separates them from the corrected checks. All are host diagnostics.
 
+The [remaining-native-binding check/CSVs](../../experiments/p-asm-files/native-binding-bulk-20261014.md)
+repeats the original/prepared ID mismatch while extracting44 roots from WK
+assembly IR. Withdraw both initial lowering arms, rejoin every name through
+the consumed module's `functions-0.tsv`, then rerun. Only that44-name inventory
+supports the32→11 withdrawn-marking comparison and32→32 retained definition.
+Compressed `withdrawn-original-unit-ids-*.json.gz` and all final attempts remain
+under `results/p-native-binding-bulk-20261014/`.
+
 ## Root cause
 
 The [October 14 scalar-group check/CSV](../../experiments/v-verifier/SOURCE-SLOT-READ-SLICES-20261014.md)

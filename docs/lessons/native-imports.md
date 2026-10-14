@@ -4,6 +4,16 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [remaining original binding bulk/CSVs](../../experiments/p-asm-files/native-binding-bulk-20261014.md)
+register27 original functions with unchanged complete BTF graphs, but marking
+all sources creates21 compilation losses through native function addresses in
+global initializers. Withhold that marking and retain the existing compiler
+definition:44 affected verdicts recover,32→32 compilations. KVM registers
+5,622 IDs, all three sets return0. Registered/native code values still need
+their actual typed binding; do not suppress the unresolved-address check or
+claim registration cleared the167-root failure class. Raw
+`results/p-native-binding-bulk-20261014/` retains the full census and attempts.
+
 The [native ABI export composition/CSVs](../../experiments/p-asm-files/native-adapter-compose-20261014.md)
 finds17 previously verified V interfaces absent from P's newer registry.
 Replay their existing exporters on current retained members, preserving993

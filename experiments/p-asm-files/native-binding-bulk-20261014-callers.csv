@@ -1,0 +1,45 @@
+function,before_compiled,withdrawn_mapping_compiled,retained_mapping_compiled,withdrawn_cause,retained_cause
+copy_oom_score_adj,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+kernel_clone,False,False,False,LLVM ERROR: native function __traceiter_sched_process_fork: unmaterialized native function address in global initializer __tracepoint_sched_process_fork,LLVM ERROR: native function __traceiter_sched_process_fork: unmaterialized native function address in global initializer __tracepoint_sched_process_fork
+put_task_struct_rcu_user,True,True,True,,
+delayed_put_task_struct,False,False,False,LLVM ERROR: native function __traceiter_sched_process_free: unmaterialized native function address in global initializer __tracepoint_sched_process_free,LLVM ERROR: native function __traceiter_sched_process_free: unmaterialized native function address in global initializer __tracepoint_sched_process_free
+do_wait,False,False,False,LLVM ERROR: native function __traceiter_sched_process_wait: unmaterialized native function address in global initializer __tracepoint_sched_process_wait,LLVM ERROR: native function __traceiter_sched_process_wait: unmaterialized native function address in global initializer __tracepoint_sched_process_wait
+__x64_sys_prctl,False,False,False,LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __tracepoint_task_prctl_unknown,LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __tracepoint_task_prctl_unknown
+__put_cred,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+commit_creds,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+ttwu_queue_wakelist,True,True,True,,
+update_other_load_avgs,True,True,True,,
+irq_can_handle_pm,True,True,True,,
+run_timer_softirq,False,False,False,LLVM ERROR: native function __traceiter_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel,LLVM ERROR: native function __traceiter_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel
+schedule_timeout,False,False,False,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+futex_exec_release,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+futex_exit_release,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+perf_event_exit_task,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+perf_event_exit_task_context,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+uprobe_clear_state,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+uprobe_copy_process,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+filemap_map_pages,False,False,False,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+splice_folio_into_pipe,True,False,True,LLVM ERROR: native function page_cache_pipe_buf_confirm: unmaterialized native function address in global initializer page_cache_pipe_buf_ops,
+shmem_mmap_prepare,True,False,True,LLVM ERROR: native function shmem_fault: unmaterialized native function address in global initializer shmem_anon_vm_ops,
+shmem_init_fs_context,True,False,True,LLVM ERROR: native function shmem_free_fc: unmaterialized native function address in global initializer shmem_fs_context_ops,
+finish_fault,False,False,False,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+insert_vm_struct,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+free_slab,True,True,True,,
+memfd_check_seals_mmap,True,True,True,,
+__fput_deferred,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+free_bprm,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+pipe_unlock,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+pipe_release,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+shrink_dcache_tree,True,True,True,,
+d_alloc_parallel,False,False,False,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+expand_files,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+mount_too_revealing,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+inode_wait_for_writeback,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+do_splice_direct_actor,True,True,True,,
+proc_pident_lookup,True,True,True,,
+proc_pid_permission,True,True,True,,
+proc_pid_lookup,True,True,True,,
+proc_pid_instantiate,False,False,False,LLVM ERROR: native function proc_tgid_base_lookup: unmaterialized native function address in global initializer proc_tgid_base_inode_operations,LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+ldsem_down_read,False,False,False,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+ps2_command,True,False,True,LLVM ERROR: native function do_no_restart_syscall: unmaterialized native function address in global initializer init_task,
+psmouse_apply_defaults,False,False,False,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols

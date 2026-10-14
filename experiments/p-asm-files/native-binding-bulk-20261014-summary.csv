@@ -1,0 +1,39 @@
+metric,value
+unresolved_roots,167
+distinct_symbols,96
+new_native_ids,27
+registered_ids,5622
+registration_failures,0
+old_and_new_complete_prototypes_unchanged,5622
+affected_roots,44
+compiled_before,32
+compiled_retained_mapping,32
+compiled_withdrawn_mapping,11
+withdrawn_compilation_losses,21
+newly_compiled,0
+newly_admitted,WK pending
+differential,none; unchanged native originals
+leading_historical_paths,370
+allocated extern data lacks VAR/DATASEC,13
+generated variadic adapter requires format contract,22
+no matching-image FUNC prototype,2
+retain already admitted eBPF support,10
+already registered; caller binding still required,60
+new native registration,44
+compiled callback/dispatch binding; SC target sets,10
+linker boundary has no allocated object extent,2
+registered prototype incompatible,4
+bzImage,3d0f16bc679a7ce29b19562d959989ff45d2de45d437d4ee0266747e3d82668b
+vmlinux,990b396f7423e47244861dd26a6133b9401e9adbb61b1241874ccb6069eeeabb
+definition,e5980fb66a7c7fabcea30853e93ed3929d9dede4991de2b07715f2245a44992c
+capture_definition,3feccc3b99abc2df0754af574d555964dd127bf6707b45c8921c37fab36f03a3
+attempted_definition,2df8b442e3525c7719db4a724bb6de6e679cab3d0b8fedcef8ae77fc74ff2bc4
+wk_5526_roots,1012
+wk_5526_newly_admitted,0
+wk_5526_admission_losses,0
+wk_5526_own_admitted,93
+wk_5526_closure_complete,78
+former_167_still_unresolved,88
+former_167_earlier_native_address_stop,74
+former_167_reached_verifier_rejected,5
+wk_5526_abi_failures,63

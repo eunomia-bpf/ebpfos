@@ -4,6 +4,20 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Remaining original native bindings/CSVs](native-binding-bulk-20261014.md):
+27 missing original functions register in bulk,44 affected roots; leading
+worklist dependency370 overlapping BusyBox paths. KVM5,622 IDs (5,594+1+27),
+all return0/all5,622 complete BTF graphs match. New source marking caused21
+compilation losses and is withheld; old definition restores44 verdicts,32→32.
+No per-entry tests. Complete167-root census distinguishes60 already registered,
+44 new-registration roots and63 other cases; resolution/admission WK pending.
+WK `.build/p-native-binding-bulk-20261014/image` SHA3d0f16bc679a,
+unchanged `native-record-abi-20261014.def`, capture separate. P keeps bindings/ABI;
+SC keeps native code values/indirect sets. The split-record rule +2 compilation
+gain awaits WK. Completed5,526 run:0 new admissions/0 admission losses,
+93 own/78 closures of1,012. Former167:88 unresolved/74 earlier native-address
+stops/5 verifier rejections;63 ABI stops remain.
+
 [Split scalar record ABI/CSVs](native-record-abi-20261014.md):1 interface/10 roots,
 841 historical overlapping BusyBox paths. Compile3→5 (+2), no losses;
 189 original functions/all5,594 prior complete BTF graphs unchanged.
