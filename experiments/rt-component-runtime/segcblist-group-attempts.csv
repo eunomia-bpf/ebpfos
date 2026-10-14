@@ -1,0 +1,7 @@
+run,stage,guests,result
+rt-segcblist-selection-20261014-01,focused source selection,0,two original prepared units; length-moving helper already inlined; no whole-image compilation
+rt-segcblist-group-20261014-01,host entry build,0,generated BTF header caught assumed atomic len; matching kernel uses plain long; corrected two fixture accesses
+rt-segcblist-group-20261014-02,first KVM static reader load,1,EACCES at 180 processed instructions: reloaded tail is scalar; zero source executions
+rt-segcblist-group-20261014-03,current type-pass diagnostic,1,same EACCES at 180; newer type pass does not repair lost static reader argument contract
+rt-segcblist-group-20261014-04,host runner build,0,build tuple gained an unintended third item while adding context tool; corrected before KVM
+rt-segcblist-group-20261014-05,paired differential,2,native/eBPF zero failures

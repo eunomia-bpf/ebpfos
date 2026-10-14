@@ -1,0 +1,14 @@
+check,rows,result
+cases.csv,144,equal complete native/eBPF history
+ownership.csv,34,equal complete native/eBPF history
+held.csv,8,equal complete native/eBPF history
+verdict.csv,1,equal complete native/eBPF history
+native list and version progression,144,288 calls; 40 reset batches; all segment lengths/tails/order and sequence values compared; 32 empty results; 36 wrapped-sequence requests; eight half-complete calls and rollbacks
+compiled list and version progression,144,288 calls; 40 reset batches; all segment lengths/tails/order and sequence values compared; 32 empty results; 36 wrapped-sequence requests; eight half-complete calls and rollbacks
+existing compiled runtime,2,all executable sections unchanged from passing ChaCha group runtime
+rejected baseline manager.o,2,unchanged complete source provider/runtime executable sections; only context packaging repaired
+rejected baseline v1.o,1,unchanged complete source provider/runtime executable sections; only context packaging repaired
+rejected baseline v2.o,1,unchanged complete source provider/runtime executable sections; only context packaging repaired
+component1 direct calls,2,both original Linux bodies retained as static subprograms; one direct call each; checked readers remain global with untrusted BTF tags; no runtime switching calls in source providers
+component2 direct calls,2,both original Linux bodies retained as static subprograms; one direct call each; checked readers remain global with untrusted BTF tags; no runtime switching calls in source providers
+context packager regression,1,"host check preserves independent reader, source member, untrusted debug tag, volatile read and exported data"

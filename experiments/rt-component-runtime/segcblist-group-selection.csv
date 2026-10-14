@@ -1,0 +1,3 @@
+function,wk_id,trace_events,own_body,closure,native_callees,choice
+rcu_segcblist_advance,5931,6,admitted in completed 184705Z,complete in completed WK worklist,0,exported RCU segment advancement and live tail pointers
+rcu_segcblist_accelerate,5932,16,admitted in completed 184705Z,complete in completed WK worklist,0,exported RCU pending segment scheduling on the same owned list

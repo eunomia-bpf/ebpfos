@@ -165,3 +165,22 @@ retaining the required `license` section repairs emission; attempt 05 admits
 all four forms and executes the separate-native comparison. This is an ELF
 symbol/section collision, not a verifier rejection. The archived failing
 object command and final frozen source preserve that distinction.
+
+## Internalization erased a checked reader's entry contract, 2026-10-14
+
+The [RT segmented-list group/CSV](../../experiments/rt-component-runtime/segcblist-group-analysis.md)
+first internalizes every non-exported function. This includes a generated
+read-only helper with an untrusted BTF argument. Two focused KVM loads reject
+a reloaded list tail's following dereference after 180 processed instructions;
+the newer type pass alone reaches the same stop. No component request runs.
+Keeping Linux members static is useful for their actual caller context, but
+that does not justify making independently checked readers static too.
+
+The C++ context packager now retains the compiler's checked-reader globals
+alongside the requested exports. The verifier checks each reader independently;
+source provider and runtime executable sections match the rejected baseline.
+The final separate native/eBPF KVM histories match through eight held switches
+and eight partial publication reversals. Raw attempts
+`results/rt-segcblist-group-20261014-{02,03,05}/` retain the failed and successful
+boundaries. This preserves an existing read-only interface, granting no stored
+pointer write authority, new lifetime or general pointer-storage proof.

@@ -1837,3 +1837,29 @@ python3 experiments/rt-component-runtime/run_chacha.py --layout --out results/NE
 python3 experiments/rt-component-runtime/run_chacha.py --out results/NEW-REGRESSION
 python3 experiments/rt-component-runtime/extract_chacha_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
 ```
+
+## BusyBox segmented callback-list group
+
+`run_segcblist.py` loads and replaces Linux's `rcu_segcblist_advance` and
+`rcu_segcblist_accelerate` together. Their real list pointers, segment counts
+and sequence numbers stay in one owned storage map through nine admitted
+program loads. An old request pauses between the members; compiled C drains
+it before publishing both entry registrations and reverses partial publication.
+
+[Analysis and eighteen CSVs](segcblist-group-analysis.md) retain the separate
+native/eBPF KVM comparison: 144 requests, eight switches, eight held calls,
+eight registration rollbacks and zero failures per guest. Two real rejected
+loads exposed lost independent read-helper contracts during internalization;
+the C++ context packager preserves those global readers while retaining the
+Linux members as static subprograms. All source bodies remain complete.
+Private list execution is measured; live RCU routing, callback effects and
+RCU layout migration remain open, with no new WK open-boundary credit.
+
+```sh
+python3 experiments/rt-component-runtime/run_segcblist.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_segcblist.py --run results/NEW-RUN
+```
+
+The successful runner archives and removes its expanded `work/` directory;
+the host regression `tools/componentizer/component_link/test_context_object.py`
+accepts `--tool /path/to/context`, using the tool retained inside that archive.
