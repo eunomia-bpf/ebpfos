@@ -89,3 +89,16 @@ clears libbpf `-95` but reaches `-22`, “R1 must be referenced or trusted”. A
 resolved persistent VAR address establishes neither trusted-pointer provenance
 nor dynamic FPU-state allocation/ownership. No verifier checks are relaxed and
 no caller executes. Compressed evidence: `results/p-native-fpu-callers-20261013/`.
+
+## Read record values with their complete graph and tags, October 14
+
+The [119-root SC pair/CSV](../../experiments/sc-static-calls/TAGGED-RECORD-READS-20261014.md)
+finds four read-only probe-data interfaces with matching complete record graphs
+and RCU tags. The old NULL-only interface refused them. Full graph/tag
+comparison recovers three compilations without supplying lifetime or write
+authority; five final KVM loads add no admission. Clang emits FWD `node` for
+an uninstantiated schema, but STRUCT/16 bytes/two fields for its declared
+instance. The explicit Clang-BTF control producer follows a retired borrowed
+pahole path; failed setup and both schema objects remain in
+`results/sc-described-pointer-reads-20261014/`. Presence-only, opaque/code
+pointer, write, atomic and escaping-address refusals remain checked.

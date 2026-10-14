@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Check scalar global bindings without granting writer or pointer authority."""
+"""Check typed global reads without adding writer authority."""
 import argparse
 import os
 from pathlib import Path
@@ -21,9 +21,12 @@ def normalized(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
-    parser.add_argument('--pahole', type=Path, required=True)
+    producer = parser.add_mutually_exclusive_group(required=True)
+    producer.add_argument('--pahole', type=Path)
+    producer.add_argument('--clang-btf', action='store_true', help='emit the layout-only schema with Clang BPF')
     args = parser.parse_args()
-    declaration = '''struct record { unsigned flag, words[2]; void (*callback)(int); unsigned short tail; };
+    declaration = '''struct node { unsigned long value; void *data; };
+struct record { unsigned flag, words[2]; void (*callback)(int); unsigned short tail; struct node __attribute__((btf_type_tag("rcu"))) *node; };
 struct record state;
 enum phase { OFF, ON }; enum phase phase;
 volatile unsigned long ticks;
@@ -65,18 +68,50 @@ struct flags { unsigned bit:1; }; struct flags flags;
         ('callback_presence_bad_member', 'return state.callback == 0;', 'member_name', False, 'state'),
         ('callback_presence_bad_extent', 'return state.callback == 0;', 'member_width', False, 'state'),
         ('pointer_union_presence', 'return mixed.pointer == 0;', '', False, 'mixed'),
+        ('record_value', 'return state.node->value;', '', True, 'state'),
+        ('record_volatile', 'return *(volatile unsigned long *)&((volatile struct record *)&state)->node->value;', '', True, 'state'),
+        ('record_data', 'sink(state.node->data); return 0;', '', True, 'state'),
+        ('record_write', 'state.node->value = index; return 0;', '', False, 'state'),
+        ('record_escape', 'sink(state.node); return 0;', '', False, 'state'),
+        ('record_atomic', 'return __atomic_load_n(&state.node->value, __ATOMIC_RELAXED);', '', False, 'state'),
+        ('record_pointer_atomic', 'return __atomic_load_n(&state.node, __ATOMIC_RELAXED)->value;', '', False, 'state'),
+        ('record_wrong_member', 'return state.node->other;', 'node_member', False, 'state'),
+        ('record_wrong_extent', 'return state.node->value;', 'node_extent', False, 'state'),
+        ('record_wrong_width', 'return state.node->value;', 'node_width', False, 'state'),
+        ('record_wrong_data_graph', 'return state.node->value;', 'node_data_graph', False, 'state'),
+        ('record_tag_missing', 'return state.node->value;', 'node_tag_missing', False, 'state'),
+        ('record_tag_wrong', 'return state.node->value;', 'node_tag_wrong', False, 'state'),
+        ('record_opaque', 'return ((struct node *)state.node)->value;', 'opaque_node', False, 'state'),
+        ('function_pointer_dereference', 'return *(unsigned long *)(void *)state.callback;', '', False, 'state'),
     ]
     with tempfile.TemporaryDirectory(prefix='native-global-reads-') as temp:
         work = Path(temp)
-        (work / 'image.c').write_text(declaration.replace('unsigned missing;\n', '') + 'int main(void) { return 0; }\n')
-        run(['clang-18', '-g', '-O0', '-fno-pie', '-no-pie', work / 'image.c', '-o', work / 'image'])
-        run([args.pahole.absolute(), '-J', '--btf_features=var,global_var',
-             '--btf_encode_detached=' + str(work / 'image.btf'), work / 'image'])
+        (work / 'image.c').write_text(declaration.replace('unsigned missing;\n', '') + 'struct node node_instance;\nint main(void) { return 0; }\n')
+        if args.clang_btf:
+            run(['clang-18', '-target', 'bpf', '-g', '-O0', '-c', work / 'image.c', '-o', work / 'image.btf'])
+        else:
+            run(['clang-18', '-g', '-O0', '-fno-pie', '-no-pie', work / 'image.c', '-o', work / 'image'])
+            run([args.pahole.absolute(), '-J', '--btf_features=var,global_var,type_tag',
+                 '--btf_encode_detached=' + str(work / 'image.btf'), work / 'image'])
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'image.btf')}
         for label, body, change, accepted, name in cases:
             data = declaration
             if change == 'callback_proto':
                 data = data.replace('(*callback)(int)', '(*callback)(unsigned long)')
+            if change == 'node_tag_missing':
+                data = data.replace('__attribute__((btf_type_tag("rcu")))', '')
+            if change == 'node_tag_wrong':
+                data = data.replace('btf_type_tag("rcu")', 'btf_type_tag("user")')
+            if change == 'node_member':
+                data = data.replace('unsigned long value;', 'unsigned long other;')
+            if change == 'node_extent':
+                data = data.replace('unsigned long value;', 'unsigned long value, extra;')
+            if change == 'node_width':
+                data = data.replace('unsigned long value;', 'unsigned value;')
+            if change == 'node_data_graph':
+                data = data.replace('void *data;', 'void (*data)(int);')
+            if change == 'opaque_node':
+                data = data.replace('struct node __attribute__((btf_type_tag("rcu"))) *node;', 'void *node;')
             if change == 'member_name':
                 data = data.replace('words[2]', 'other[2]')
             if change == 'member_width':

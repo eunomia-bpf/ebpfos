@@ -64,3 +64,13 @@ guest-workspace allocation to the helper. This fixes naming ownership without
 relaxing the fresh-run check or changing any compiled body, verifier rule or
 limit. A directory's presence is neither a completed guest nor permission to
 overwrite its existing contents.
+
+## Repeated scoped-load transport name, October 14
+
+The [tagged-record read pair/CSV](../../experiments/sc-static-calls/TAGGED-RECORD-READS-20261014.md)
+reuses one guest-output name for its initial two-control load and final five
+loads. The first control transports are overwritten and unavailable; only
+final five triplets receive execution credit. The replay script now adds an
+invocation timestamp to its guest/output name. Actual executed script,
+initial host receipts, final complete transport and the explicit credit
+exclusion remain in `results/sc-described-pointer-reads-20261014/`.

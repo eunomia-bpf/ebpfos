@@ -41,7 +41,8 @@ int main(int argc,char **argv) {
       "read_missing_native","read_missing_marker","read_private","read_externally_initialized",
       "read_thread_local","read_no_debug","read_wrong_member","read_wrong_extent","read_debug_offset",
       "read_missing_var","read_duplicate_var","read_freed_section","read_var_tag",
-      "read_pointer_call","read_pointer_escape"});
+      "read_pointer_call","read_pointer_escape","read_pointer_dereference",
+      "read_pointer_dereference_atomic"});
   for(StringRef label:cases) {
     StringRef test=label;bool scalarReads=test.consume_front("read_");
     bool local=test.starts_with("static_");
@@ -82,6 +83,12 @@ int main(int argc,char **argv) {
       if(test=="pointer_presence")returned=builder.CreateZExt(builder.CreateICmpEQ(callback,ConstantPointerNull::get(ptr)),integer);
       if(test=="pointer_call")returned=builder.CreateCall(target->getFunctionType(),callback,{builder.getInt64(1)});
       if(test=="pointer_escape")builder.CreateStore(callback,argument);
+    }
+    if(test.starts_with("pointer_dereference")) {
+      auto *callback=builder.CreateLoad(ptr,builder.CreateStructGEP(storage,global,0));
+      auto *value=builder.CreateLoad(integer,callback);value->setVolatile(true);
+      if(test=="pointer_dereference_atomic")value->setAtomic(AtomicOrdering::Monotonic);
+      returned=value;
     }
     if(test=="field_read" || test=="field_write") {
       auto *address=builder.CreateStructGEP(storage,global,1);
