@@ -1,0 +1,136 @@
+member,line_in_preview,record,key,value
+rt-protection-layout-probe-20261014-01/migration.log.gz,1,observation,text,"{""argv"": [""results/rt-protection-layout-probe-20261014-01/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/schema.o"", ""rt_protection_record"", ""results/rt-protection-layout-probe-20261014-01/work/schema.o"", ""rt_protection_record_v2"", ""protection_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/migration.json"", ""--empty-unions"", ""--owned-references""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/migration.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/migration.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/corrected-prior-vma.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-vma/schema.o"", ""rt_vma_record"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-vma/schema.o"", ""rt_vma_record_v2"", ""vma_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-vma/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-vma/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/corrected-prior-vma.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/corrected-prior-vma.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/schema.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-I"", ""experiments/rt-component-runtime"", ""-I"", ""results/rt-protection-layout-probe-20261014-01/work"", ""-c"", ""experiments/rt-component-runtime/protection_layout_schema.c"", ""-o"", ""results/rt-protection-layout-probe-20261014-01/work/schema.o""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/schema.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,added,reserved
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,bitfield_leaves,0
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,copy_helper_leaf_limit,16
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,default,0
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,empty_flexible_tails,0
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,empty_records,1
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,empty_union_leaves,26
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,empty_union_views,7
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,external_references_refuse_before_stores,true
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,from,0905d5d342ffb5cf2214478323d13c0b886d8184c7e80a381d604ce8f72b0463
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,inverse_requires_current_default,true
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,new_size,3392
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,new_type,rt_protection_record_v2
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,numeric_storage_bytes,212
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,numeric_storage_leaves,41
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,old_size,3328
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,old_type,rt_protection_record
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,pointer_leaves,213
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,readonly_leaves,6
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,references.length,195
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,scalar_leaves,335
+rt-protection-layout-probe-20261014-01/migration.json.gz,0,json,to,893d95d672db5616950a14600a496180682ecea7c79f2bfb6417072daeb1851a
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,.length,4
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].component,loadavg
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].baseline,rt-loadavg-layout-20261014-05
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].byte_equal,true
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].previous_bytes,380559
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].new_bytes,380559
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].pointer_leaves,251
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].sha256,e73d0cfaf01693f8e49f554ad8ef492772f97260e60c95c7b8858aed8ab6105b
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[0].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].component,vma
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].baseline,rt-vma-strict-20261014-01
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].byte_equal,false
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].previous_bytes,671107
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].new_bytes,670923
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].pointer_leaves,144
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].sha256,4957ab0456c9792bbcf2edb3824cc304884b8600696245f617afaf9656346e6e
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[1].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].component,dentry
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].baseline,rt-dentry-layout-20261014-04
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].byte_equal,false
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].previous_bytes,162146
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].new_bytes,162130
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].readonly_leaves,8
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].pointer_leaves,104
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].sha256,11ba943f13ad169bbfe7e89eb2cabbff3653362d28cb65968cecec7c569ec268
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[2].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].component,signal
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].baseline,rt-signal-layout-20261014-03
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].byte_equal,false
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].previous_bytes,671107
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].new_bytes,1338665
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].pointer_leaves,326
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].sha256,bc977fb9508834c56c562e38ac7fe32c564529e879a87ae5c057a3b09a892c12
+rt-protection-layout-probe-20261014-01/prior-generated-basename-collision.json.gz,0,json,[3].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/corrected-prior-signal.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-signal/schema.o"", ""rt_signal_record"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-signal/schema.o"", ""rt_signal_record_v2"", ""signal_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-signal/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-signal/plan.json"", ""--empty-unions"", ""--owned-references""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/corrected-prior-signal.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/corrected-prior-signal.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/host-retained-work.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/rt-component-runtime/test_retained_work.py""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/host-retained-work.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/prior-loadavg.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/prior-loadavg/schema.o"", ""rt_loadavg_record"", ""results/rt-protection-layout-probe-20261014-01/work/prior-loadavg/schema.o"", ""rt_loadavg_record_v2"", ""loadavg_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/prior-loadavg/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/prior-loadavg/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/prior-loadavg.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/prior-loadavg.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/corrected-prior-dentry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-dentry/schema.o"", ""rt_dentry_record"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-dentry/schema.o"", ""rt_dentry_record_v2"", ""dentry_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-dentry/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-dentry/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/corrected-prior-dentry.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/corrected-prior-dentry.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/prior-dentry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/prior-dentry/schema.o"", ""rt_dentry_record"", ""results/rt-protection-layout-probe-20261014-01/work/prior-dentry/schema.o"", ""rt_dentry_record_v2"", ""dentry_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/prior-dentry/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/prior-dentry/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/prior-dentry.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/prior-dentry.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,.length,4
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].component,loadavg
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].baseline,rt-loadavg-layout-20261014-05
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].byte_equal,true
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].previous_bytes,380559
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].new_bytes,380559
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].pointer_leaves,251
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].sha256,e73d0cfaf01693f8e49f554ad8ef492772f97260e60c95c7b8858aed8ab6105b
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[0].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].component,vma
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].baseline,rt-vma-strict-20261014-01
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].byte_equal,false
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].previous_bytes,671107
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].new_bytes,670923
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].pointer_leaves,144
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].sha256,4957ab0456c9792bbcf2edb3824cc304884b8600696245f617afaf9656346e6e
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[1].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].component,dentry
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].baseline,rt-dentry-layout-20261014-04
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].byte_equal,false
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].previous_bytes,162146
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].new_bytes,162130
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].readonly_leaves,8
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].pointer_leaves,104
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].sha256,11ba943f13ad169bbfe7e89eb2cabbff3653362d28cb65968cecec7c569ec268
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[2].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].component,signal
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].baseline,rt-signal-layout-20261014-03
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].byte_equal,true
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].previous_bytes,1338665
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].new_bytes,1338665
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].readonly_leaves,0
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].pointer_leaves,326
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].sha256,bc977fb9508834c56c562e38ac7fe32c564529e879a87ae5c057a3b09a892c12
+rt-protection-layout-probe-20261014-01/prior-generated.json.gz,0,json,[3].scope,host generation only; mutable union views may change emitted copies
+rt-protection-layout-probe-20261014-01/prior-signal.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/prior-signal/schema.o"", ""rt_signal_record"", ""results/rt-protection-layout-probe-20261014-01/work/prior-signal/schema.o"", ""rt_signal_record_v2"", ""signal_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/prior-signal/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/prior-signal/plan.json"", ""--empty-unions"", ""--owned-references""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/prior-signal.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/prior-signal.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/prior-vma.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/prior-vma/schema.o"", ""rt_vma_record"", ""results/rt-protection-layout-probe-20261014-01/work/prior-vma/schema.o"", ""rt_vma_record_v2"", ""vma_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/prior-vma/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/prior-vma/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/prior-vma.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/prior-vma.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01/host-retained-work.json.gz,0,json,direct_and_nested_archives,2
+rt-protection-layout-probe-20261014-01/host-retained-work.json.gz,0,json,root_members,4
+rt-protection-layout-probe-20261014-01/host-retained-work.json.gz,0,json,missing_root_refusals,2
+rt-protection-layout-probe-20261014-01/host-retained-work.json.gz,0,json,duplicate_basename_cannot_replace_root,true
+rt-protection-layout-probe-20261014-01/host-retained-work.json.gz,0,json,scope,host artifact reader diagnostic
+rt-protection-layout-probe-20261014-01/corrected-prior-loadavg.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-protection-layout-20261014-02/work/contained-graph"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-loadavg/schema.o"", ""rt_loadavg_record"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-loadavg/schema.o"", ""rt_loadavg_record_v2"", ""loadavg_layout_types.h"", ""reserved=0"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-loadavg/generated.c"", ""results/rt-protection-layout-probe-20261014-01/work/corrected-prior-loadavg/plan.json"", ""--empty-unions""], ""rc"": 0}"
+rt-protection-layout-probe-20261014-01/corrected-prior-loadavg.log.gz,1,json_log_field,rc,0
+rt-protection-layout-probe-20261014-01/corrected-prior-loadavg.log.gz,1,field,reserved,"0"","
+rt-protection-layout-probe-20261014-01:artifact-counts,0,json,regular_files,20
+rt-protection-layout-probe-20261014-01:artifact-counts,0,json,member_bytes,1978748
+rt-protection-layout-probe-20261014-01:artifact-counts,0,json,extensions..gz,20

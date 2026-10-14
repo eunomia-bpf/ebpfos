@@ -274,3 +274,7 @@ u-multiple-bounded-loops,2026-10-14T11:46Z
 v-late-enclosing-writers-20261013,2026-10-14T11:46Z
 v-next-mem-range-20261013,2026-10-14T11:46Z
 v-path-required-memory-20261013,2026-10-14T12:17Z
+p-native-iret-callers-20261013,2026-10-14T12:51Z
+p-native-objects-20261013,2026-10-14T12:51Z
+sc-native-initializer-regressions-20261013,2026-10-14T12:51Z
+u-short-source-loops,2026-10-14T12:51Z
