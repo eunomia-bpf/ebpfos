@@ -13,6 +13,9 @@ struct List {
   std::map<std::string,Row> entries;
   std::set<std::string> inlineSources;
   std::vector<Row> contracts;
+  // Keep registration-only directives too. Compiler lookup may ignore a
+  // retained prototype, but emitting a new image must not discard it.
+  std::vector<Row> directives;
 };
 inline List read(const char *path) {
   auto input=llvm::MemoryBuffer::getFile(path);
@@ -61,6 +64,7 @@ inline List read(const char *path) {
       char separator=text[at++];if(separator==')')break;if(separator!=',')fail();
     }
     unsigned count=row.arguments.size();
+    list.directives.push_back(row);
     bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL";
     if(entry) {
       if(count!=(row.macro=="NATIVE_STATIC_CALL" ? 5u : 3u))fail();

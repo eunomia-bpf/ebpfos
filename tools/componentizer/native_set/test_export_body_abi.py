@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--merge-tool', type=Path)
     args = parser.parse_args()
     tool = args.tool.resolve()
     if args.out:
@@ -165,6 +166,35 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
         pointer_ir=subprocess.check_output(['llvm-dis-18',work/'body.bc','-o','-']).decode()
         check('pointer-bearing value record refuses', body=pointer_ir,
               definition='NATIVE_FUNCTION(pointer_helper, pointer_helper, 0)\n',requested='pointer_helper')
+        if args.merge_tool:
+            merge=args.merge_tool.resolve()
+            original=('NATIVE_FUNCTION(helper, helper, KF_DESTRUCTIVE)\n'
+                      'NATIVE_ARG(helper, 1, "arg:nonnull")\n'
+                      'NATIVE_ALIAS("source.alias", helper)\n'
+                      'NATIVE_FUNCTION(other, other, KF_SLEEPABLE)\n'
+                      'NATIVE_PROTOTYPE(other)\n'
+                      'NATIVE_STATIC_CALL(source_call, native_call, ops, slot, 0)\n')
+            replacement=('NATIVE_FUNCTION(helper, exported, KF_DESTRUCTIVE)\n'
+                         'NATIVE_ARG(exported, 1, "arg:nonnull")\n')
+            (work/'merge-original.def').write_text(original)
+            def merge_check(label,fragment,accept=True,extra=()):
+                (work/'merge-fragment.def').write_text(fragment)
+                p=subprocess.run([merge,work/'merge-original.def',work/'merged.def',
+                                  work/'merge-fragment.def',*extra],capture_output=True)
+                (work/(label+'.log')).write_bytes(p.stdout+p.stderr)
+                assert (p.returncode==0)==accept,label
+                checks.append(label)
+            merge_check('complete registration directives survive',replacement)
+            merged=(work/'merged.def').read_text()
+            assert 'NATIVE_PROTOTYPE(other)' in merged
+            assert 'NATIVE_ALIAS("source.alias", exported)' in merged
+            assert 'NATIVE_STATIC_CALL(source_call, native_call, ops, slot, 0)' in merged
+            assert 'NATIVE_ARG(exported, 1, "arg:nonnull")' in merged
+            merge_check('lost buffer or lifetime contract refuses',replacement.splitlines()[0]+'\n',False)
+            merge_check('changed parameter contract refuses',replacement.replace('arg:nonnull','arg:nullable'),False)
+            merge_check('changed native flags refuse',replacement.replace('KF_DESTRUCTIVE','0'),False)
+            merge_check('undeclared replacement refuses',replacement.replace('helper, exported','absent, exported'),False)
+            merge_check('repeated replacement refuses',replacement,False,[work/'merge-fragment.def'])
         print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'aggregate_host_cases': 4096,
                           'status': 'PASS', 'checks': checks}, indent=2))
 
