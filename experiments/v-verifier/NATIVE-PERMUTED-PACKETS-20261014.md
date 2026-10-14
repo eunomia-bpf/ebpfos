@@ -13,3 +13,5 @@ Eight additional exports preserve the original C ABI in a five-argument native w
 The differential exercises a generic original seven-argument native arithmetic/store body through its registered C wrapper, including a moved pointer and narrow/wide values. Its separate test image adds one native entry; production excludes it. This demonstrates the tested ABI, not Linux entry/BusyBox replacement execution. Invalid controls are never executed. WK containing acceptance is pending.
 
 WK handoff: `.build/v-native-permuted-packets-20261014/image-final/` and [complete native definition](native-permuted-packets-20261014.def). No kernel, KOperation or per-CPU lowering change. Raw is compressed; canonical IR/BTF/images were read in place.
+
+Publication: default CSV CRLF stopped the staged check before commit; explicit LF preserves all 92 parsed rows. The reconstructed initial format and reproduced refusal are compressed under raw `publication/`; no execution changes.
