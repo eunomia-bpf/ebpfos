@@ -157,3 +157,25 @@ the actual alternatives; no pointer bits are selected with integer masks.
 [Timer-group KVM evidence](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
 records real loop/provenance/log-capacity failures, paired replacement results
 and unchanged preceding fair component executable sections.
+
+`version-object INPUT.bc OUTPUT.bc PREFIX --share-data` namespaces function
+versions while retaining original data definitions and data aliases. The
+loader must retain their actual storage across compatible code replacement;
+function aliases still follow their code version. Default namespace behavior
+and `--inline-internal` remain available.
+
+`runtime-contract ... --storage-section SECTION` adds actual ELF section
+layout to the existing publication contract. `--storage-section all` selects
+writable `.data`/`.bss` sections and their named subsections. libbpf fills actual
+section extents and VAR offsets before hashing field names, offsets, extents
+and complete BTF types. Unknown/missing extents refuse. Equal total size alone
+cannot establish compatible global storage; initial values are not layout
+identity and may change while retained storage keeps its current values.
+
+[Scheduler placement KVM evidence](../../../experiments/rt-component-runtime/placement-group-analysis.md)
+reproduces eight settings resets with fresh per-version global maps. Retaining
+all four writable allocations, original data names and their section contracts
+matches separate native/eBPF switching and rollback. `test_shared_data.py`
+checks LLVM namespaces, actual ELF/BTF section contracts, same-size field-order/
+signedness differences, compatible initializer changes and refusals on the host;
+it supplies no verifier or live-reference proof.

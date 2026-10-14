@@ -69,3 +69,23 @@ and 338 source calls, including nine pending-only destruction refusals with no
 component code/frames. A claimed operation can still await client completion
 after its source frame ends. Full external alias/producer discovery remains open;
 the rule remains Design Safety rather than a new descriptor or provenance gate.
+
+## Original mutable globals during code replacement, October 14
+
+[RT's scheduler placement analysis/CSVs](../../experiments/rt-component-runtime/placement-group-analysis.md)
+retains the owned runqueue map but recreates Linux's original scheduler-setting
+maps on each new load. Native completes 144 requests correctly; compiled
+execution reports eight resets across eight switches, with 127 differing setting
+observations. The original source bodies and completed-call counts still match.
+An explicit owned record did not cover all mutable storage used by its code.
+
+Code versioning now keeps original data names when sharing storage; the loader
+retains every supplied writable data allocation. Actual ELF DATASEC field names,
+offsets, extents and BTF shapes enter publication layout compatibility, so equal
+map size alone cannot excuse field reorder or type change. libbpf supplies real
+ELF offsets where raw LLVM BTF still has placeholders. Compatible initializer
+changes do not reset current state. Both final KVM guests pass 144 requests and
+eight replacements/partial-publication rollbacks, retaining four map IDs through
+nine loads. Immutable data stays private. This repairs supplied private storage
+retention; general source object discovery, live kernel references and physical
+storage retirement remain open. Design owns the existing data-lifetime rule.

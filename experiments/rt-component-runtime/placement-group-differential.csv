@@ -1,0 +1,18 @@
+check,rows,result
+cases.csv,144,equal complete native/eBPF history
+ownership.csv,34,equal complete native/eBPF history
+held.csv,8,equal complete native/eBPF history
+verdict.csv,1,equal complete native/eBPF history
+native complete source states,144,"432 direct entry calls plus original nested average calls; every normalized state byte reconstructed; continuous settings from all accepted feeds; {""zero_moves"": 52, ""weighted_targets"": 72, ""relative_retained"": 36, ""custom_slice"": 72, ""initial_flag"": 73}"
+native in-flight replacement,8,old average/placement/eligibility stay in one version; partial registration reverses before retry; completed state survives
+native retained global allocations,36,same four actual writable map IDs across all nine loads; immutable data stays private
+compiled complete source states,144,"432 direct entry calls plus original nested average calls; every normalized state byte reconstructed; continuous settings from all accepted feeds; {""zero_moves"": 52, ""weighted_targets"": 72, ""relative_retained"": 36, ""custom_slice"": 72, ""initial_flag"": 73}"
+compiled in-flight replacement,8,old average/placement/eligibility stay in one version; partial registration reverses before retry; completed state survives
+compiled retained global allocations,36,same four actual writable map IDs across all nine loads; immutable data stays private
+shared BTF section contracts,4,"same actual field names, types, offsets and extents in both variants, including scalar source globals"
+complete source variant 1,3,all original bodies static in the actual entry context; original mutable global names retained
+complete source variant 2,3,all original bodies static in the actual entry context; original mutable global names retained
+version and actual section host controls,11,"default namespace bitcode unchanged;  compatible initializer changes, distinct same-size field orders and signedness, missing section and repeated option refusals; host diagnostics only"
+WK admission selection,6,all three names have actual completed and open-boundary named admission and closure evidence; RT adds no WK admission
+retained settings counterexample,127,"unshared source globals reset on eight switches; native completion passes, compiled completion reports eight failures"
+existing compiled runtime,1,all manager executable sections unchanged from preceding passing scheduler group

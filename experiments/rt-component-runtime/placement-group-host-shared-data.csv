@@ -1,0 +1,2 @@
+shared_namespaces,private_namespace,default_namespace_checked,unchanged_default,initializer_change_compatible,same_size_reorder_distinguished,same_size_signedness_distinguished,missing_section_refused,repeated_option_refused,scope
+4,1,True,True,True,True,True,True,True,host LLVM/BTF/ELF diagnostics; no KVM admission claim

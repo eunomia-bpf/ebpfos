@@ -1,0 +1,5 @@
+run,guests,result
+rt-placement-selection-20261014-01,0,four source candidates inspected; entity_lag exposes projected arguments and is outside the selected three-member group
+rt-placement-group-20261014-01,0,"weak zero scalar lands in BSS, original scalar in data; ordinary ELF linker refuses section mismatch"
+rt-placement-group-20261014-02,2,native passes; compiled settings reset on eight code switches
+rt-placement-group-20261014-03,2,shared global allocations and section type versions preserve settings and all source states

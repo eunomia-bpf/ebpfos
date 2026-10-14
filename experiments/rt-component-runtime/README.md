@@ -1968,3 +1968,25 @@ callbacks, alias discovery and storage reclamation remain open.
 python3 experiments/rt-component-runtime/run_hrtimer.py --layout --out results/NEW-RUN
 python3 experiments/rt-component-runtime/extract_hrtimer_layout.py --run results/NEW-RUN
 ```
+
+## BusyBox scheduler placement and shared settings
+
+`run_placement.py` groups `place_entity`, `avg_vruntime` and
+`vruntime_eligible`, all admitted with closure in WK's open-boundary result.
+Their complete source bodies operate on one retained private runqueue/entity
+record. Both original mutable setting globals also retain their allocations
+and values while code changes. C++ publication metadata checks actual ELF data
+section fields and layouts before the existing compiled C runtime selects a
+replacement.
+
+[Analysis and twenty-one CSVs](placement-group-analysis.md) retain the observed
+eight-switch settings reset and its repair. Final separate native/eBPF KVM
+matches 144 requests, eight held calls and eight registration rollbacks, with
+zero failures. Four writable map IDs survive all nine loads. Original source
+verifier work is 3,637/3,503 instructions; limits stay unchanged. This adds one
+private BusyBox original, bringing the total to fourteen; live routing stays zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_placement.py --run results/NEW-RUN
+```
