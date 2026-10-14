@@ -1,0 +1,7 @@
+subject,kind,group_size,newly_admitted,rc,processed,evidence,result
+acpi_ut_check_and_repair_ascii,regression,1,0,-13,137,results/v-counted-byte-writer-20261014/kvm/1.tar.gz,physical64 pointer/count diagnostic retains original low32 count; instruction96 store rejects mem_size=0 off=0 size=1
+acpi_ut_check_and_repair_ascii,source callers,1,0,0,,results/v-counted-byte-writer-20261014/sources.tar.gz:callers.log,zero retained out-of-line LLVM uses; cannot infer a finite caller maximum
+acpi_ut_check_and_repair_ascii,previous saved WK stop,1,0,,,results/v-contract-regressions-20261014/saved-receipts.tar.gz,invalid access to map value value_size=12 off=8 size=-1
+acpi_ut_check_and_repair_ascii,previous current host extent,1,0,0,,results/v-contract-regressions-20261014/acpi-current-diagnostic.tar.gz,fixed4294967295-byte requirement; no map allocation/load
+acpi_ut_check_and_repair_ascii,differential,1,0,,,,not executed: paired contract body rejects; zero BPF/native pairs
+acpi_ut_check_and_repair_ascii,candidate scope,1,0,,,results/v-counted-byte-writer-20261014/sources.tar.gz:try-pair.py,unlanded diagnostic only; explicit dst nonnull/size preconditions; no claim they were inferred from Linux callers

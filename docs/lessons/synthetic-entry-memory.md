@@ -39,6 +39,18 @@ The source body and its input authority are separate parts of the checked progra
 
 ## Options and trade-offs
 
+The [October 14 counted-byte diagnostic/CSV](../../experiments/v-verifier/COUNTED-BYTE-WRITER-STOP-20261014.md)
+shows that the existing pointer/count contract can forward a checked dynamic
+span without proving an indexed store in the independently checked body.
+With a 64-bit physical count retaining the original low32 semantics, ACPI's
+outlined step reaches instruction96 and rejects `mem_size=0 off=0 size=1`,
+with index0..UINT32_MAX (137 processed instructions). The one-byte diagnostic
+output and explicit size/nonnull tags are not an inferred Linux contract;
+the consumed prepared function has zero retained out-of-line uses. No finite
+caller maximum, 4GB allocation, admission or differential pair is justified.
+The unlanded adapter and KVM receipt remain compressed under
+`results/v-counted-byte-writer-20261014/`.
+
 NULL entry probes are cheap and expose arithmetic or loader progress but reject valid dereferences trivially. Bounded map objects isolate a compiler/verifier memory question at modest fixture cost; they change sharing and identity and cannot be a production substitute. Compiling the actual callers, pointer producers and lifetime/context closure costs more work but preserves Linux storage and enables stock checking of the real contract. Blanket trust, private copies or suppressed dereferences would misrepresent source behavior. Today's [design](../design.md) requires the actual typed memory and compiled closure; these historical admissions prove no general runtime or performance gain.
 
 Keeping a private callee static can retain caller facts that independent global validation does not assume; making a real public export static instead changes its verification/interface boundary. Correct LLVM/debug/BTF linkage costs metadata analysis, while a faithful live timer root additionally needs its actual base-pointer producer, lifetime and synchronization. A sized map allocation cannot provide those relationships, and suppressing the nested load would change Linux behavior. The historical linkage control establishes no stock pointer authority or runtime-performance benefit; today's [compiled interfaces and typed memory](../design.md) retain both obligations. [Timer comparison](../history/toolchain-before-end-state/orphaned-bindings/p-entry-root/timer-linkage.md), [linkage repair lesson](compiler-subprogram-symbols.md).
