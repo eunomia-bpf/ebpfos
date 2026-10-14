@@ -1,0 +1,84 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-regex-middle-20261014-01
+1,8,,,results/proto-regex-middle-20261014-01
+2,16,,,results/proto-regex-middle-20261014-01
+3,24,,,results/proto-regex-middle-20261014-01
+4,32,1;10;2;3;4;5;6;7;8;9,,results/proto-regex-middle-20261014-01
+5,40,%regex_match_middle.bb.3.v1,"%regex_match_middle.bb.3.v1 = icmp ne ptr %regex_match_middle.bb.3.v0, null",results/proto-regex-middle-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-regex-middle-20261014-01
+7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-regex-middle-20261014-01
+8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-regex-middle-20261014-01
+9,72,%strstr.bb.1.i.v5,"%strstr.bb.1.i.v5 = getelementptr i8, ptr %strstr.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+10,80,%strstr.bb.2.i.v2,"%strstr.bb.2.i.v2 = sub i64 %strstr.bb.2.i.v0, %strstr.bb.2.i.v1",results/proto-regex-middle-20261014-01
+11,88,%strstr.bb.3.i.v5,"%strstr.bb.3.i.v5 = getelementptr i8, ptr %strstr.bb.3.i.v0, i64 1",results/proto-regex-middle-20261014-01
+12,96,%strstr.bb.4.i.v2,"%strstr.bb.4.i.v2 = sub i64 %strstr.bb.4.i.v0, %strstr.bb.4.i.v1",results/proto-regex-middle-20261014-01
+13,104,%memcmp.bb.2.i9.v0,"%memcmp.bb.2.i9.v0 = getelementptr i64, ptr %memcmp.bb.1.i8.v0, i64 1",results/proto-regex-middle-20261014-01
+14,112,%memcmp.bb.2.i9.v1,"%memcmp.bb.2.i9.v1 = getelementptr i64, ptr %memcmp.bb.1.i8.v1, i64 1",results/proto-regex-middle-20261014-01
+15,120,%memcmp.bb.2.i9.v2,"%memcmp.bb.2.i9.v2 = add i64 %memcmp.bb.1.i8.v2, -8",results/proto-regex-middle-20261014-01
+16,128,%memcmp.bb.6.i7.v0,"%memcmp.bb.6.i7.v0 = getelementptr i8, ptr %memcmp.bb.5.i6.v1, i64 1",results/proto-regex-middle-20261014-01
+17,136,%memcmp.bb.6.i7.v1,"%memcmp.bb.6.i7.v1 = getelementptr i8, ptr %memcmp.bb.5.i6.v2, i64 1",results/proto-regex-middle-20261014-01
+18,144,%memcmp.bb.6.i7.v2,"%memcmp.bb.6.i7.v2 = add i64 %memcmp.bb.5.i6.v0, -1",results/proto-regex-middle-20261014-01
+19,152,%strstr.bb.6.i.v0,"%strstr.bb.6.i.v0 = add i64 %strstr.bb.5.i.v0, -1",results/proto-regex-middle-20261014-01
+20,160,%strstr.bb.6.i.v1,"%strstr.bb.6.i.v1 = getelementptr i8, ptr %strstr.bb.5.i.v1, i64 1",results/proto-regex-middle-20261014-01
+21,168,%regex_match_middle.bb.2.v0,%regex_match_middle.bb.2.v0 = sext i32 %capture.v8 to i64,results/proto-regex-middle-20261014-01
+22,176,%strnstr.bb.1.i.v5,"%strnstr.bb.1.i.v5 = getelementptr i8, ptr %strnstr.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+23,184,%strnstr.bb.2.i.v2,"%strnstr.bb.2.i.v2 = sub i64 %strnstr.bb.2.i.v0, %strnstr.bb.2.i.v1",results/proto-regex-middle-20261014-01
+24,192,%memcmp.bb.2.i.v0,"%memcmp.bb.2.i.v0 = getelementptr i64, ptr %memcmp.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+25,200,%memcmp.bb.2.i.v1,"%memcmp.bb.2.i.v1 = getelementptr i64, ptr %memcmp.bb.1.i.v1, i64 1",results/proto-regex-middle-20261014-01
+26,208,%memcmp.bb.2.i.v2,"%memcmp.bb.2.i.v2 = add i64 %memcmp.bb.1.i.v2, -8",results/proto-regex-middle-20261014-01
+27,216,%memcmp.bb.6.i.v0,"%memcmp.bb.6.i.v0 = getelementptr i8, ptr %memcmp.bb.5.i.v1, i64 1",results/proto-regex-middle-20261014-01
+28,224,%memcmp.bb.6.i.v1,"%memcmp.bb.6.i.v1 = getelementptr i8, ptr %memcmp.bb.5.i.v2, i64 1",results/proto-regex-middle-20261014-01
+29,232,%memcmp.bb.6.i.v2,"%memcmp.bb.6.i.v2 = add i64 %memcmp.bb.5.i.v0, -1",results/proto-regex-middle-20261014-01
+30,240,%strnstr.bb.5.i.v0,"%strnstr.bb.5.i.v0 = add i64 %strnstr.bb.4.i.v0, -1",results/proto-regex-middle-20261014-01
+31,248,%strnstr.bb.5.i.v1,"%strnstr.bb.5.i.v1 = getelementptr i8, ptr %strnstr.bb.4.i.v1, i64 1",results/proto-regex-middle-20261014-01
+32,256,reload word 7;reload word 9,,results/proto-regex-middle-20261014-01
+33,264,reload word 11;reload word 6,,results/proto-regex-middle-20261014-01
+34,272,reload word 12;reload word 19,,results/proto-regex-middle-20261014-01
+35,280,reload word 20;reload word 6,,results/proto-regex-middle-20261014-01
+36,288,reload word 13;reload word 66,,results/proto-regex-middle-20261014-01
+37,296,reload word 14;reload word 7,,results/proto-regex-middle-20261014-01
+38,304,reload word 10;reload word 15,,results/proto-regex-middle-20261014-01
+39,312,reload word 10;reload word 15,,results/proto-regex-middle-20261014-01
+40,320,reload word 14;reload word 7,,results/proto-regex-middle-20261014-01
+41,328,reload word 13;reload word 66,,results/proto-regex-middle-20261014-01
+42,336,reload word 39;reload word 68,,results/proto-regex-middle-20261014-01
+43,344,reload word 41;reload word 70,,results/proto-regex-middle-20261014-01
+44,352,reload word 40;reload word 69,,results/proto-regex-middle-20261014-01
+45,360,reload word 18;reload word 42,,results/proto-regex-middle-20261014-01
+46,368,reload word 16;reload word 43,,results/proto-regex-middle-20261014-01
+47,376,reload word 17;reload word 44,,results/proto-regex-middle-20261014-01
+48,384,reload word 22;reload word 7,,results/proto-regex-middle-20261014-01
+49,392,reload word 21;reload word 30,,results/proto-regex-middle-20261014-01
+50,400,reload word 31;reload word 6,,results/proto-regex-middle-20261014-01
+51,408,reload word 24;reload word 75,,results/proto-regex-middle-20261014-01
+52,416,reload word 25;reload word 7,,results/proto-regex-middle-20261014-01
+53,424,reload word 23;reload word 26,,results/proto-regex-middle-20261014-01
+54,432,reload word 23;reload word 26,,results/proto-regex-middle-20261014-01
+55,440,reload word 25;reload word 7,,results/proto-regex-middle-20261014-01
+56,448,reload word 24;reload word 75,,results/proto-regex-middle-20261014-01
+57,456,reload word 54;reload word 77,,results/proto-regex-middle-20261014-01
+58,464,reload word 56;reload word 79,,results/proto-regex-middle-20261014-01
+59,472,reload word 55;reload word 78,,results/proto-regex-middle-20261014-01
+60,480,reload word 29;reload word 57,,results/proto-regex-middle-20261014-01
+61,488,reload word 27;reload word 58,,results/proto-regex-middle-20261014-01
+62,496,reload word 28;reload word 59,,results/proto-regex-middle-20261014-01
+63,504,0;reload word 6;reload word 66;reload word 75,,results/proto-regex-middle-20261014-01
+64,512,reload word 32,,results/proto-regex-middle-20261014-01
+65,520,reload word 33,,results/proto-regex-middle-20261014-01
+66,528,reload word 35,,results/proto-regex-middle-20261014-01
+67,536,reload word 34,,results/proto-regex-middle-20261014-01
+68,544,reload word 38,,results/proto-regex-middle-20261014-01
+69,552,reload word 37,,results/proto-regex-middle-20261014-01
+70,560,reload word 36,,results/proto-regex-middle-20261014-01
+71,568,reload word 47,,results/proto-regex-middle-20261014-01
+72,576,reload word 46,,results/proto-regex-middle-20261014-01
+73,584,reload word 45,,results/proto-regex-middle-20261014-01
+74,592,reload word 48,,results/proto-regex-middle-20261014-01
+75,600,reload word 50,,results/proto-regex-middle-20261014-01
+76,608,reload word 49,,results/proto-regex-middle-20261014-01
+77,616,reload word 53,,results/proto-regex-middle-20261014-01
+78,624,reload word 52,,results/proto-regex-middle-20261014-01
+79,632,reload word 51,,results/proto-regex-middle-20261014-01
+80,640,reload word 62,,results/proto-regex-middle-20261014-01
+81,648,reload word 61,,results/proto-regex-middle-20261014-01
+82,656,reload word 60,,results/proto-regex-middle-20261014-01

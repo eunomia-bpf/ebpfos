@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,errors
+aliased_pattern,48,96,0
+bounded_branch,332,664,0
+embedded_nul,96,192,0
+empty_pattern,83,166,0
+match,320,640,0
+match_after_embedded_nul,48,96,0
+match_excluded_by_count,28,56,0
+miss,316,632,0
+negative_count_early_completion,8,16,0
+nul_terminated_branch,304,608,0
+word_reads,234,468,0

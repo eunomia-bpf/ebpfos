@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,word_reads,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,0,9,98307,1000000,4,1644,1644,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-regex-middle-20261014-01
+1,0,584,3304,250272,664,77,9,0,729,1000000,0,50,50,1,0,636,179228,26752,92090,2310,0,,results/proto-regex-middle-20261014-01
+16,0,647,3589,250272,664,77,9,0,792,1000000,0,58,58,1,1,636,179228,26752,5485,144,0,,results/proto-regex-middle-20261014-01

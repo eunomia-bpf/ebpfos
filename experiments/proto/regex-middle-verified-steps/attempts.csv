@@ -1,0 +1,3 @@
+stage,raw,outcome
+preflight,results/proto-regex-middle-20261014-preflight/,Focused four-body extraction; exact zero-length dispatch and signed extension inspected; no KVM
+first separate KVM pair,results/proto-regex-middle-20261014-01,636 native originals and 1272 compiled comparisons match; all nine cut edges executed; unsplit complexity rejection; independent step/group admission

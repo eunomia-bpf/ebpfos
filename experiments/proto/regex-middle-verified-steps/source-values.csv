@@ -1,0 +1,125 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-regex-middle-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-regex-middle-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-regex-middle-20261014-01
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-regex-middle-20261014-01
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-regex-middle-20261014-01
+%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-regex-middle-20261014-01
+%capture.v6,"getelementptr i64, ptr %0, i64 2",results/proto-regex-middle-20261014-01
+%capture.v7,"load i64, ptr %capture.v6, align 8",results/proto-regex-middle-20261014-01
+%capture.v8,trunc i64 %capture.v7 to i32,results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.0.v0,"icmp eq i32 %capture.v8, 0",results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v0,"phi ptr [ %strstr.bb.1.i.v5, %source.edge.5 ], [ %capture.v5, %regex_match_middle.bb.0 ]",results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v1,ptrtoint ptr %strstr.bb.1.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v2,"call i64 @probe_read(i64 %strstr.bb.1.i.v1, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v3,trunc i64 %strstr.bb.1.i.v2 to i8,results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v4,"icmp eq i8 %strstr.bb.1.i.v3, 0",results/proto-regex-middle-20261014-01
+%strstr.bb.1.i.v5,"getelementptr i8, ptr %strstr.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+%strstr.bb.2.i.v0,ptrtoint ptr %strstr.bb.1.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.2.i.v1,ptrtoint ptr %capture.v5 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.2.i.v2,"sub i64 %strstr.bb.2.i.v0, %strstr.bb.2.i.v1",results/proto-regex-middle-20261014-01
+%strstr.bb.2.i.v3,"icmp eq ptr %strstr.bb.1.i.v0, %capture.v5",results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v0,"phi ptr [ %strstr.bb.3.i.v5, %source.edge.6 ], [ %capture.v2, %strstr.bb.2.i ]",results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v1,ptrtoint ptr %strstr.bb.3.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v2,"call i64 @probe_read(i64 %strstr.bb.3.i.v1, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v3,trunc i64 %strstr.bb.3.i.v2 to i8,results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v4,"icmp eq i8 %strstr.bb.3.i.v3, 0",results/proto-regex-middle-20261014-01
+%strstr.bb.3.i.v5,"getelementptr i8, ptr %strstr.bb.3.i.v0, i64 1",results/proto-regex-middle-20261014-01
+%strstr.bb.4.i.v0,ptrtoint ptr %strstr.bb.3.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.4.i.v1,ptrtoint ptr %capture.v2 to i64,results/proto-regex-middle-20261014-01
+%strstr.bb.4.i.v2,"sub i64 %strstr.bb.4.i.v0, %strstr.bb.4.i.v1",results/proto-regex-middle-20261014-01
+%strstr.bb.4.i.v3,"icmp ult i64 %strstr.bb.4.i.v2, %strstr.bb.2.i.v2",results/proto-regex-middle-20261014-01
+%strstr.bb.5.i.v0,"phi i64 [ %strstr.bb.6.i.v0, %source.edge.7 ], [ %strstr.bb.4.i.v2, %strstr.bb.4.i ]",results/proto-regex-middle-20261014-01
+%strstr.bb.5.i.v1,"phi ptr [ %strstr.bb.6.i.v1, %source.edge.7 ], [ %capture.v2, %strstr.bb.4.i ]",results/proto-regex-middle-20261014-01
+%strstr.bb.5.i.v2,"icmp ugt i64 %strstr.bb.2.i.v2, 7",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v0,"phi ptr [ %memcmp.bb.2.i9.v0, %source.edge.8 ], [ %strstr.bb.5.i.v1, %strstr.bb.5.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v1,"phi ptr [ %memcmp.bb.2.i9.v1, %source.edge.8 ], [ %capture.v5, %strstr.bb.5.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v2,"phi i64 [ %memcmp.bb.2.i9.v2, %source.edge.8 ], [ %strstr.bb.2.i.v2, %strstr.bb.5.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v3,ptrtoint ptr %memcmp.bb.1.i8.v0 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v4,"call i64 @probe_read(i64 %memcmp.bb.1.i8.v3, i64 8, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v5,ptrtoint ptr %memcmp.bb.1.i8.v1 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v6,"call i64 @probe_read(i64 %memcmp.bb.1.i8.v5, i64 8, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i8.v7,"icmp eq i64 %memcmp.bb.1.i8.v4, %memcmp.bb.1.i8.v6",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i9.v0,"getelementptr i64, ptr %memcmp.bb.1.i8.v0, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i9.v1,"getelementptr i64, ptr %memcmp.bb.1.i8.v1, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i9.v2,"add i64 %memcmp.bb.1.i8.v2, -8",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i9.v3,"icmp ugt i64 %memcmp.bb.2.i9.v2, 7",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i1.v0,"phi i64 [ %strstr.bb.2.i.v2, %strstr.bb.5.i ], [ %memcmp.bb.2.i9.v2, %memcmp.bb.2.i9 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i1.v1,"phi ptr [ %capture.v5, %strstr.bb.5.i ], [ %memcmp.bb.2.i9.v1, %memcmp.bb.2.i9 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i1.v2,"phi ptr [ %strstr.bb.5.i.v1, %strstr.bb.5.i ], [ %memcmp.bb.2.i9.v0, %memcmp.bb.2.i9 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i1.v3,"icmp eq i64 %memcmp.bb.3.i1.v0, 0",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i2.v0,"phi i64 [ %memcmp.bb.3.i1.v0, %memcmp.bb.3.i1 ], [ %memcmp.bb.1.i8.v2, %memcmp.bb.1.i8 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i2.v1,"phi ptr [ %memcmp.bb.3.i1.v2, %memcmp.bb.3.i1 ], [ %memcmp.bb.1.i8.v0, %memcmp.bb.1.i8 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i2.v2,"phi ptr [ %memcmp.bb.3.i1.v1, %memcmp.bb.3.i1 ], [ %memcmp.bb.1.i8.v1, %memcmp.bb.1.i8 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v0,"phi i64 [ %memcmp.bb.6.i7.v2, %source.edge.9 ], [ %memcmp.bb.4.i2.v0, %memcmp.bb.4.i2 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v1,"phi ptr [ %memcmp.bb.6.i7.v0, %source.edge.9 ], [ %memcmp.bb.4.i2.v1, %memcmp.bb.4.i2 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v2,"phi ptr [ %memcmp.bb.6.i7.v1, %source.edge.9 ], [ %memcmp.bb.4.i2.v2, %memcmp.bb.4.i2 ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v3,ptrtoint ptr %memcmp.bb.5.i6.v1 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v4,"call i64 @probe_read(i64 %memcmp.bb.5.i6.v3, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v5,trunc i64 %memcmp.bb.5.i6.v4 to i8,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v6,ptrtoint ptr %memcmp.bb.5.i6.v2 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v7,"call i64 @probe_read(i64 %memcmp.bb.5.i6.v6, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v8,trunc i64 %memcmp.bb.5.i6.v7 to i8,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i6.v9,"icmp eq i8 %memcmp.bb.5.i6.v5, %memcmp.bb.5.i6.v8",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i7.v0,"getelementptr i8, ptr %memcmp.bb.5.i6.v1, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i7.v1,"getelementptr i8, ptr %memcmp.bb.5.i6.v2, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i7.v2,"add i64 %memcmp.bb.5.i6.v0, -1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i7.v3,"icmp eq i64 %memcmp.bb.6.i7.v2, 0",results/proto-regex-middle-20261014-01
+%strstr.bb.6.i.v0,"add i64 %strstr.bb.5.i.v0, -1",results/proto-regex-middle-20261014-01
+%strstr.bb.6.i.v1,"getelementptr i8, ptr %strstr.bb.5.i.v1, i64 1",results/proto-regex-middle-20261014-01
+%strstr.bb.6.i.v2,"icmp ult i64 %strstr.bb.6.i.v0, %strstr.bb.2.i.v2",results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.2.v0,sext i32 %capture.v8 to i64,results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v0,"phi ptr [ %capture.v5, %regex_match_middle.bb.2 ], [ %strnstr.bb.1.i.v5, %source.edge.1 ]",results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v1,ptrtoint ptr %strnstr.bb.1.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v2,"call i64 @probe_read(i64 %strnstr.bb.1.i.v1, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v3,trunc i64 %strnstr.bb.1.i.v2 to i8,results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v4,"icmp eq i8 %strnstr.bb.1.i.v3, 0",results/proto-regex-middle-20261014-01
+%strnstr.bb.1.i.v5,"getelementptr i8, ptr %strnstr.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+%strnstr.bb.2.i.v0,ptrtoint ptr %strnstr.bb.1.i.v0 to i64,results/proto-regex-middle-20261014-01
+%strnstr.bb.2.i.v1,ptrtoint ptr %capture.v5 to i64,results/proto-regex-middle-20261014-01
+%strnstr.bb.2.i.v2,"sub i64 %strnstr.bb.2.i.v0, %strnstr.bb.2.i.v1",results/proto-regex-middle-20261014-01
+%strnstr.bb.2.i.v3,"icmp eq ptr %strnstr.bb.1.i.v0, %capture.v5",results/proto-regex-middle-20261014-01
+%strnstr.bb.3.i.v0,"icmp ugt i64 %strnstr.bb.2.i.v2, %regex_match_middle.bb.2.v0",results/proto-regex-middle-20261014-01
+%strnstr.bb.4.i.v0,"phi i64 [ %strnstr.bb.5.i.v0, %source.edge.2 ], [ %regex_match_middle.bb.2.v0, %strnstr.bb.3.i ]",results/proto-regex-middle-20261014-01
+%strnstr.bb.4.i.v1,"phi ptr [ %strnstr.bb.5.i.v1, %source.edge.2 ], [ %capture.v2, %strnstr.bb.3.i ]",results/proto-regex-middle-20261014-01
+%strnstr.bb.4.i.v2,"icmp ugt i64 %strnstr.bb.2.i.v2, 7",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v0,"phi ptr [ %memcmp.bb.2.i.v0, %source.edge.3 ], [ %strnstr.bb.4.i.v1, %strnstr.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v1,"phi ptr [ %memcmp.bb.2.i.v1, %source.edge.3 ], [ %capture.v5, %strnstr.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v2,"phi i64 [ %memcmp.bb.2.i.v2, %source.edge.3 ], [ %strnstr.bb.2.i.v2, %strnstr.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v3,ptrtoint ptr %memcmp.bb.1.i.v0 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v4,"call i64 @probe_read(i64 %memcmp.bb.1.i.v3, i64 8, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v5,ptrtoint ptr %memcmp.bb.1.i.v1 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v6,"call i64 @probe_read(i64 %memcmp.bb.1.i.v5, i64 8, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.1.i.v7,"icmp eq i64 %memcmp.bb.1.i.v4, %memcmp.bb.1.i.v6",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i.v0,"getelementptr i64, ptr %memcmp.bb.1.i.v0, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i.v1,"getelementptr i64, ptr %memcmp.bb.1.i.v1, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i.v2,"add i64 %memcmp.bb.1.i.v2, -8",results/proto-regex-middle-20261014-01
+%memcmp.bb.2.i.v3,"icmp ugt i64 %memcmp.bb.2.i.v2, 7",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i.v0,"phi i64 [ %strnstr.bb.2.i.v2, %strnstr.bb.4.i ], [ %memcmp.bb.2.i.v2, %memcmp.bb.2.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i.v1,"phi ptr [ %capture.v5, %strnstr.bb.4.i ], [ %memcmp.bb.2.i.v1, %memcmp.bb.2.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i.v2,"phi ptr [ %strnstr.bb.4.i.v1, %strnstr.bb.4.i ], [ %memcmp.bb.2.i.v0, %memcmp.bb.2.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.3.i.v3,"icmp eq i64 %memcmp.bb.3.i.v0, 0",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i.v0,"phi i64 [ %memcmp.bb.3.i.v0, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v2, %memcmp.bb.1.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i.v1,"phi ptr [ %memcmp.bb.3.i.v2, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v0, %memcmp.bb.1.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.4.i.v2,"phi ptr [ %memcmp.bb.3.i.v1, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v1, %memcmp.bb.1.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v0,"phi i64 [ %memcmp.bb.6.i.v2, %source.edge.4 ], [ %memcmp.bb.4.i.v0, %memcmp.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v1,"phi ptr [ %memcmp.bb.6.i.v0, %source.edge.4 ], [ %memcmp.bb.4.i.v1, %memcmp.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v2,"phi ptr [ %memcmp.bb.6.i.v1, %source.edge.4 ], [ %memcmp.bb.4.i.v2, %memcmp.bb.4.i ]",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v3,ptrtoint ptr %memcmp.bb.5.i.v1 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v4,"call i64 @probe_read(i64 %memcmp.bb.5.i.v3, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v5,trunc i64 %memcmp.bb.5.i.v4 to i8,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v6,ptrtoint ptr %memcmp.bb.5.i.v2 to i64,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v7,"call i64 @probe_read(i64 %memcmp.bb.5.i.v6, i64 1, i64 0, i64 0)",results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v8,trunc i64 %memcmp.bb.5.i.v7 to i8,results/proto-regex-middle-20261014-01
+%memcmp.bb.5.i.v9,"icmp eq i8 %memcmp.bb.5.i.v5, %memcmp.bb.5.i.v8",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i.v0,"getelementptr i8, ptr %memcmp.bb.5.i.v1, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i.v1,"getelementptr i8, ptr %memcmp.bb.5.i.v2, i64 1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i.v2,"add i64 %memcmp.bb.5.i.v0, -1",results/proto-regex-middle-20261014-01
+%memcmp.bb.6.i.v3,"icmp eq i64 %memcmp.bb.6.i.v2, 0",results/proto-regex-middle-20261014-01
+%strnstr.bb.5.i.v0,"add i64 %strnstr.bb.4.i.v0, -1",results/proto-regex-middle-20261014-01
+%strnstr.bb.5.i.v1,"getelementptr i8, ptr %strnstr.bb.4.i.v1, i64 1",results/proto-regex-middle-20261014-01
+%strnstr.bb.5.i.v2,"icmp ult i64 %strnstr.bb.5.i.v0, %strnstr.bb.2.i.v2",results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.3.v0,"phi ptr [ %capture.v2, %strstr.bb.2.i ], [ null, %strstr.bb.4.i ], [ null, %strstr.bb.6.i ], [ %strstr.bb.5.i.v1, %memcmp.bb.6.i7 ], [ %strstr.bb.5.i.v1, %memcmp.bb.3.i1 ], [ %capture.v2, %strnstr.bb.2.i ], [ null, %strnstr.bb.3.i ], [ null, %strnstr.bb.5.i ], [ %strnstr.bb.4.i.v1, %memcmp.bb.6.i ], [ %strnstr.bb.4.i.v1, %memcmp.bb.3.i ]",results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.3.v1,"icmp ne ptr %regex_match_middle.bb.3.v0, null",results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.3.v2,zext i1 %regex_match_middle.bb.3.v1 to i32,results/proto-regex-middle-20261014-01
+%regex_match_middle.bb.3.v3,zext i32 %regex_match_middle.bb.3.v2 to i64,results/proto-regex-middle-20261014-01
