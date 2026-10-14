@@ -28,6 +28,15 @@ the LLVM `types.so` plugin. The import fails before staging or a guest call;
 KVM results remain unchanged. Keep orchestration imports isolated from compiler
 plugin directories; this is the same search-path trap, not a new verifier stop.
 
+WK's [open-boundary scoped restart/repair CSV](../history/wk-runs/wk-busybox-open-scoped-20261014.md)
+repeats this on October 14. The initial controller starts before `types.so`
+exists; restarting it beside the completed compiler tools selects that LLVM
+plugin as Python's standard-library module and stops at `PyInit_types` before
+orchestration. `python3 -P` starts the same repaired controller, reusing its
+frozen preparation and stage caches. The failed import adds no compiler or
+caller KVM verdict. Raw startup log and corrected launch command remain under
+`results/wk-busybox-open-scope-20261014/`.
+
 ## Root cause
 
 The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import

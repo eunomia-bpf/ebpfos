@@ -469,6 +469,17 @@ future scoped launcher captures it explicitly. `captured-catalog.json.gz` in
 the scoped raw directory records the pin and bytes. A frozen script's relative
 data inputs need the same treatment as its relative headers.
 
+The scoped [per-root preparation repair/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014.md)
+finds that global native marking and later per-root marking must consume the
+same original inline IR. The first per-root calls omit that input and record
+240 explicit `native inline frames require EBPFOS_NATIVE_INLINE_IR` stops.
+The matching-image 132,460-byte input is added to that command's cache recipe,
+with the original logs preserved before the scoped restart. Its row producer
+also must supply the actual `input_ir_hash` required by terminal cache saving.
+These are host orchestration repairs; genuine source/BTF ABI mismatches remain
+refusals, and the unchanged whole-image batch and guest budgets receive no
+new admission credit. Raw: `results/wk-busybox-open-scope-20261014/`.
+
 ## An admitted body in a different scalar calling context, 2026-10-14
 
 The [RT ChaCha group/CSV](../../experiments/rt-component-runtime/chacha-group-analysis.md)

@@ -1,0 +1,11 @@
+metric,value
+phase,"""host preparation repair; zero caller KVM loads"""
+inline_ir_path,"""/workspaces/repository/.build/p-busybox-open-20261014/image/kernel/ebpfos/native_inline.o"""
+inline_ir_bytes,132460
+inline_ir_sha256,"""82ea9a9534c1b78b16807ae86f4ee4450ce2cd62a10c161fafb3282850d00edb"""
+counts,"{""LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR"": 240, ""LLVM ERROR: native-set __do_trace_call_function_single_entry: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set __do_trace_local_timer_entry: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set __xa_alloc: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO"": 2, ""LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO"": 2, ""LLVM ERROR: native-set extract_entropy: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set free_to_partial_list: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set hrtimer_reprogram: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO"": 2, ""LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO"": 1, ""LLVM ERROR: native-set slab_free: source ABI differs from matching-image FUNC_PROTO"": 1, ""codegen rc 0"": 236, ""codegen rc 1"": 2}"
+compiler_source,"""bd50987d7b379309b147975c57983934649b2d8e"""
+missing_terminal_field,"""input_ir_hash"""
+whole_image_controller_unchanged,true
+restart_python_safe_path,true
+recovered_frontends_at_readback,87

@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
@@ -143,6 +144,10 @@ def measure(args):
     identity=dict(scope='1012 original BusyBox roots and necessary real callee units',git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    inline=runner.native_inline_ir(build)
+    if inline:
+        identity['input']['native-inline.bc']=runner.digest(inline)
+        packed(raw/'native-inline.bc.gz',inline.read_bytes())
     packed(raw/'identity.json.gz',identity)
     rows={};state=threading.local();original_environment=runner.environment
     def environment():
@@ -168,10 +173,16 @@ def measure(args):
             name=by_name_by_id[index]['function'];native_file=build/'native-subsets'/f'{index}.def'
             definition(provided,native_file,excluded=admitted|{name});state.definition=native_file
             output=folder/'native.bc'
+            env=environment()
+            inputs={'unit':source,'native-set':native_file,'btf':runner.image_btf()}
+            inline=runner.native_inline_ir(build)
+            if inline:
+                env['EBPFOS_NATIVE_INLINE_IR']=str(inline)
+                inputs['native-inline']=inline
             rc,text=runner.cached_command('busybox/native-root',[
                 'opt-18','-load-pass-plugin='+str(build/'types.so'),'-passes=ebpfos-native-set,verify',source,'-o',output],
-                logs/'native-boundary.gz',{'unit':source,'native-set':native_file,'btf':runner.image_btf()},
-                {'unit':output},environment(),timeout=600)
+                logs/'native-boundary.gz',inputs,
+                {'unit':output},env,timeout=600)
             return rc,text,output
         by_name_by_id={int(r['id']):r for r in inventory}
         def compile_group(names):
@@ -202,6 +213,7 @@ def measure(args):
                         stage,text,obj=compiled_lower(build,native,folder,logs)
                         row=dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,compiler_message=runner.message(text),
                             instructions=runner.instruction_count(obj,name) if obj else None,admitted=False,verification='pending' if obj else 'not_compiled')
+                        row['input_ir_hash']=input_hash
                         object_bytes=unit_bytes=None
                         if obj:
                             object_bytes=obj.read_bytes();unit_bytes=(folder/'types.bc').read_bytes()
@@ -213,10 +225,16 @@ def measure(args):
                 finally:
                     state.definition=None;source.unlink(missing_ok=True);shutil.rmtree(folder)
             with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                for count,future in enumerate(as_completed([pool.submit(compile_one,n) for n in names]),1):
-                    index,row,own_graph=future.result();rows[index]=row
-                    if own_graph:by_name[row['function']]=own_graph
-                    if count%50==0:print('scoped compile',count,'/',len(names),flush=True)
+                futures=[pool.submit(compile_one,n) for n in names]
+                try:
+                    for count,future in enumerate(as_completed(futures),1):
+                        index,row,own_graph=future.result();rows[index]=row
+                        if own_graph:by_name[row['function']]=own_graph
+                        if count%50==0:print('scoped compile',count,'/',len(names),flush=True)
+                except Exception:
+                    packed(raw/'compile-group-failure.json.gz',dict(traceback=traceback.format_exc()))
+                    for future in futures:future.cancel()
+                    raise
             runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
         def needed():
             pending=list(roots);seen=set()
