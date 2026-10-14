@@ -1,0 +1,13 @@
+path,bytes,evidence
+.build/v-container-inputs-20261014,77022473,results/v-container-inputs-20261014/checks.tar.gz;experiments/v-verifier/CONTAINER-INPUTS-20261014.md
+.build/v-embedded-inputs-20261014,41006571,results/v-embedded-inputs-20261014/checks.tar.gz;experiments/v-verifier/EMBEDDED-INPUTS-20261014.md
+.build/v-native-forwarding-regressions-20261014,1200739052,results/v-native-forwarding-regressions-20261014/checks.tar.gz;experiments/v-verifier/NATIVE-FORWARDING-REGRESSIONS-20261014.md
+.build/v-native-permuted-packets-20261014,1427714038,results/v-native-permuted-packets-20261014.tar.gz;experiments/v-verifier/NATIVE-PERMUTED-PACKETS-20261014.md
+.build/v-native-register-packets-20261014,2073403556,results/v-native-register-packets-20261014/checks.tar.gz;experiments/v-verifier/NATIVE-REGISTER-PACKETS-20261014.md
+.build/v-native-regression-inputs-20261014,12740529,canonical derived host diagnostic; no execution claim
+.build/v-native-scalar-results-20261014,923241455,results/v-native-scalar-results-20261014/checks.tar.gz;experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md
+.build/v-native-value-current-20261014,784997411,results/v-native-value-current-20261014/checks.tar.gz;experiments/v-verifier/NATIVE-VALUE-CURRENT-20261014.md
+.build/v-native-value-records-20261014,1305106260,results/v-native-value-records-20261014/checks.tar.gz;experiments/v-verifier/NATIVE-VALUE-REGISTERS-20261014.md
+.build/v-single-symbol-native-20261014,159298842,results/v-single-symbol-native-20261014/checks.tar.gz;experiments/v-verifier/SINGLE-SYMBOL-NATIVE-20261014.md
+.build/v-typed-entry-group-20261014,49034830,results/v-typed-entry-group-20261014.tar.gz;experiments/v-verifier/TYPED-ENTRY-GROUP-20261014.md
+.build/v-typed-input-survey-20261014,78930969,canonical derived host diagnostic; no execution claim
