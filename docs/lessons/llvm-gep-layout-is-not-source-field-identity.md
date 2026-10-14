@@ -154,3 +154,12 @@ pass, with unchanged source IR and no new KVM admission. Raw includes the
 initial layout refusal and failed controls; the first assertion incorrectly
 treated a known immutable initializer's target as unknown, then retained a
 mutable source slot to check the actual open-set obligation.
+
+The [October 14 native-parent effect comparison/CSV](../../experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
+finds a redundant fallback after every complete parent and additional native
+view has already been checked. For an erased origin, choosing its smaller
+contained child again rejects a valid parent span. The scoped 431-body scan
+removes 40 unattributed writes in five executed bodies, retaining callback
+producers and scoped unknown effects. Sixteen controls keep conflicting,
+missing/non-dominating parents, callback overlays and overruns open. This is
+source-effect attribution, with no pointer authority or admission gain.

@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Compiler controls: complete native effect parents and their actual children.
+#include "pass.cpp"
+#include "llvm/IR/Verifier.h"
+#include <fstream>
+
+int main(int argc,char **argv) {
+  if(argc<2 || argc>3)return 2;
+  bool before=argc==3 && StringRef(argv[2])=="--before";
+  auto *types=btf__new_empty();if(!types || libbpf_get_error(types))return 2;
+  // Raw BTF has no pointer-size header. libbpf recovers this image's ABI
+  // from the original long integer type when it parses the saved control.
+  int word=btf__add_int(types,"unsigned long",8,0);
+  int prototype=btf__add_func_proto(types,word),code=btf__add_ptr(types,prototype);
+  auto child=[&](const char *name) {
+    int id=btf__add_struct(types,name,8);
+    return id>0 && btf__add_field(types,"value",word,0,0)>=0 ? id : -1;
+  };
+  int nativeChild=child("child"),unrelated=child("unrelated");
+  auto parent=[&](const char *name,bool callback,bool small=false) {
+    int id=btf__add_struct(types,name,small ? 8 : 32);
+    if(id<0 || btf__add_field(types,"child",nativeChild,0,0)<0)return -1;
+    if(!small && (btf__add_field(types,"value",callback ? code : word,64,0)<0 ||
+        btf__add_field(types,"run",code,128,0)<0 ||
+        btf__add_field(types,"tail",word,192,0)<0))return -1;
+    return id;
+  };
+  int first=parent("parent",false),second=parent("parent",false);
+  int overlay=parent("overlay",true),small=parent("small",false,true);
+  if(word<0 || prototype<0 || code<0 || nativeChild<0 || unrelated<0 ||
+     first<0 || second<0 || overlay<0 || small<0)return 2;
+  // Finish the builder before parsing/indexing: source indexes do not follow
+  // subsequent additions to BTF's type/string arrays.
+  __u32 size=0;auto *raw=btf__raw_data(types,&size);if(!raw)return 2;
+  std::ofstream file(argv[1],std::ios::binary);file.write(static_cast<const char *>(raw),size);
+  file.close();btf__free(types);if(!file)return 2;
+
+  LLVMContext context;Module module("parent-effect-controls",context);
+  module.setTargetTriple("x86_64-linux-gnu");module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  IRBuilder<> build(context);
+  auto *allocator=Function::Create(FunctionType::get(build.getPtrTy(),false),
+      GlobalValue::ExternalLinkage,"erased_allocator",module);
+  auto *owner=Function::Create(FunctionType::get(build.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"effect_controls",module);
+  auto *entry=BasicBlock::Create(context,"entry",owner);
+  build.SetInsertPoint(entry);auto *root=build.CreateCall(allocator);
+  auto *address=cast<GetElementPtrInst>(build.CreateGEP(build.getInt8Ty(),root,build.getInt64(8)));
+  auto *write=build.CreateStore(build.getInt64(0),address);
+  auto *late=build.CreateCall(allocator);build.CreateRetVoid();
+  Analysis source(module,argv[1],false);
+  if(source.objectType(root))return 1;
+  auto reset=[&] {
+    source.sourceViews[root]={{root,0,unsigned(nativeChild),{root}}};
+    source.effectSourceViews[root]={{root,0,unsigned(first),{root}},
+                                  {root,0,unsigned(second),{root}}};
+  };
+  unsigned checks=0;
+  auto check=[&](StringRef label,int64_t offset,uint64_t bytes,bool expected) {
+    address->setOperand(1,build.getInt64(offset));IndirectAnalysis effects(source);
+    bool data=effects.nonCodeSpan(address,bytes,0,write);
+    if(data!=expected){errs()<<label<<": data="<<data<<" expected="<<expected<<"\n";return false;}
+    ++checks;return true;
+  };
+  reset();if(!check("complete parents",8,8,!before) ||
+      !check("complete tail",24,8,!before) || !check("child",0,8,true))return 1;
+  reset();source.sourceViews[root].push_back({root,0,unsigned(unrelated),{root}});
+  if(!check("unrelated ordinary view",8,8,false))return 1;
+  reset();source.effectSourceViews[root].push_back({root,0,unsigned(overlay),{root}});
+  if(!check("callback parent alternative",8,8,false))return 1;
+  reset();source.effectSourceViews[root].push_back({root,0,unsigned(small),{root}});
+  if(!check("smaller parent",8,8,false))return 1;
+  reset();for(auto &view:source.effectSourceViews[root])view.definitions={late};
+  if(!check("non-dominating parents",8,8,false))return 1;
+  reset();source.effectSourceViews[root].clear();
+  if(!check("missing parents",8,8,false))return 1;
+  reset();if(!check("negative span",-8,8,false) ||
+      !check("overrun",28,8,false) || !check("callback",16,8,false) ||
+      !check("partial callback",16,4,false) || !check("cross callback",12,8,false))return 1;
+  reset();address->setOperand(1,build.getInt64(16));IndirectAnalysis effects(source);
+  std::set<IndirectAnalysis::Field> affected;
+  bool attributed=effects.writeSpanFields(address,8,0,write,affected);
+  if(attributed==before || (!before && affected!=std::set<IndirectAnalysis::Field>{
+        {unsigned(first),2},{unsigned(second),2}}))return 1;
+  ++checks;
+  reset();address->setOperand(1,build.getInt64(8));effects.erasedCodeObjects.insert(root);
+  if(effects.nonCodeSpan(address,8,0,write))return 1;
+  ++checks;
+  IndirectAnalysis erasedField(source);
+  erasedField.erasedCodeFields.insert({unsigned(second),1});
+  if(erasedField.nonCodeSpan(address,8,0,write))return 1;
+  ++checks;
+  if(verifyModule(module,&errs()))return 1;
+  outs()<<checks<<" parent-span controls: pass ("<<(before ? "before" : "after")<<")\n";
+}

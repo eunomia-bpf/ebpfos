@@ -83,6 +83,10 @@ def main():
     run(['clang', '-O1', '-g', '-emit-llvm', '-c', fixture, '-o', out/'fixture.bc'])
     run(['clang', '-target', 'bpf', '-O1', '-g', '-c', fixture, '-o', out/'fixture.o'])
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs', 'all'], text=True).split()
+    run(['clang++', '-O1', Path(__file__).with_name('test_parent_effect_spans.cpp'),
+         '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
+         '-o', out/'parent-effect-spans', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'parent-effect-spans', out/'parent-effect-spans.btf'])
     run(['clang++', '-O1', Path(__file__).with_name('test_registry_references.cpp'),
          '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
          '-o', out/'registry-references', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])

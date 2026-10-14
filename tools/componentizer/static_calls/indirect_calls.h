@@ -1573,6 +1573,10 @@ struct IndirectAnalysis {
     }
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
     if(!root) {
+      // effectSpanDomains already visited every complete parent and every
+      // additional ordinary view. A contained child is not the parent's
+      // allocation extent; do not reject that same span against it again.
+      if(effectPresent)return true;
       // The same complete, dominating native declaration used to classify
       // data spans can retain unknown code writes on an erased address.
       // All applicable views must fit one actual containing source record.
@@ -1580,7 +1584,6 @@ struct IndirectAnalysis {
       bool ordinaryPresent;
       auto view=enclosingSourceView(base,use,&ordinaryPresent);
       if(!ordinaryPresent) {
-        if(effectPresent)return true;
         if(auto instance=recordInstanceSpan(base,bytes,offset,use,visit))return *instance;
         return false;
       }
@@ -2128,6 +2131,10 @@ struct IndirectAnalysis {
       if(localDataStorage(local,extent))
         return offset>=0 && uint64_t(offset)<=extent && bytes<=extent-uint64_t(offset);
     }
+    // All effect parents and non-contained ordinary views were checked
+    // above. Their complete span is sufficient for an erased native origin;
+    // a smaller contained child's extent must not replace it here.
+    if(effectView)return *effectView;
     bool present=false;
     auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address),&present);
     // A native view also takes precedence for memory effects. Falling back
@@ -2139,7 +2146,6 @@ struct IndirectAnalysis {
         dataSpan(view->first,delta,bytes);
     }
     if(present)return false;
-    if(effectView)return *effectView;
     if(auto instance=recordInstanceSpan(base,bytes,offset,use ? use : dyn_cast<Instruction>(address),
         [&](unsigned type,int64_t at,uint64_t width){return at>=0 && dataSpan(type,at,width);}))return *instance;
     // A no-wrap index can also lack a nominal record identity because its

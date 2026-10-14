@@ -27,3 +27,11 @@ the BTF builder, then create its `ImageTypes`. All 23 final controls pass.
 Failed logs and corrected constructors remain in
 `results/sc-native-global-identities-20261014/evidence.tar.gz`. These are host
 API facts; the three separate KVM caller loads all refuse.
+
+The [native-parent controls/CSV](../../experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
+also expose an incomplete raw BTF control: its eight-byte integer is named
+`word`, so `btf__pointer_size` returns zero and the compiler rejects its ABI.
+Raw BTF carries no pointer-size header; libbpf's
+[size inference](../../kernel/tools/lib/bpf/btf.c:805) uses a native long
+integer. Retaining `unsigned long` makes both paired 16-control runs pass.
+The two failed logs and incomplete BTF files remain in the compressed evidence.
