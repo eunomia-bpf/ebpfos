@@ -1,0 +1,60 @@
+scope,cause,functions
+own body,unresolved_symbol: unresolved extern or call binding,205
+own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,130
+own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,114
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,98
+own body,pointer_provenance: # invalid mem access 'scalar',71
+own body,pointer_provenance: # invalid mem access 'mem_or_null',40
+own body,ownership: # must be referenced or trusted,31
+own body,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",28
+own body,other: # type=scalar expected=fp,20
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg0,20
+own body,pointer_provenance: # invalid mem access '<symbol>',18
+own body,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,16
+closure only,loaded global bodies not admitted,14
+own body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),14
+own body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",13
+own body,loop_bound: infinite loop detected at insn #,8
+own body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,7
+own body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6
+own body,other: pointer store: destination is not writable,6
+own body,types: unmaterialized native function address,5
+own body,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,4
+own body,btf_prototype: arg## fixed memory cannot erase typed write authority,4
+own body,codegen: only small returns supported,4
+own body,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4
+own body,assembly: typed CPU/context storage binding required,3
+own body,memory_alignment: misaligned access off (#; #)+# size #,3
+own body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3
+own body,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3
+own body,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,3
+own body,verifier_limit: The sequence of # jumps is too complex.,3
+own body,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2
+own body,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2
+own body,btf_metadata: pointer store: stored value is not a BTF pointer,2
+own body,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,2
+own body,offset_bounds: value -# makes map_value pointer be out of bounds,2
+own body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,2
+own body,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,2
+closure only,callee closure not complete,1
+own body,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",1
+own body,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1
+own body,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1
+own body,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1
+own body,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1
+own body,"assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1
+own body,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1
+own body,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1
+own body,btf_prototype: arg## scalar exceeds declared global maximum #,1
+own body,codegen: BPF stack limit exceeded,1
+own body,lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],1
+own body,no_diagnostic,1
+own body,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1
+own body,other: # cannot write into rdonly_untrusted_mem,1
+own body,other: # is ptr_rb_node invalid negative access: off=-#,1
+own body,pointer_provenance: # bitwise operator |= on pointer prohibited,1
+own body,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,1
+own body,pointer_provenance: nonzero byte count requires a non-NULL buffer,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (mem),1

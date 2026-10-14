@@ -425,3 +425,14 @@ U’s [typed source caller/CSV](../../experiments/u-imports/trusted-source-calle
 
 
 U’s [source NULL contracts/CSV](../../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) independently admits the original dput under a valid NULL test caller, while the complete 29-function cohort still rejects its byte-buffer callers. A control expected to reject instead loaded and executed an invalid scalar; the native exception remains raw evidence, not a passing differential. The final generic checker rejects nonzero scalar typed inputs and preserves precision when accepting NULL, preventing another scalar branch from reusing that state. Invalid controls subsequently load only. Clean valid execution matches 2,048 separate-native records; source-caller closures and field lifetimes remain open.
+
+## Stricter checker image handoff, 2026-10-14
+
+The [WK image controls/CSV](../history/wk-runs/wk-native-checker-20261014T092314Z.md)
+retain P's physical native exports while replacing the verifier from generic
+kernel pin `215e4ffe8`. The valid nullable fixture loads, the invalid caller
+rejects during loading, and a separate boot readback registers 1,549 IDs. Both
+controls stay load-only; the prior scalar/NULL acceptance bug is not tested
+by executing an invalid program. Older own-body/closure counts remain historical
+under their actual checker and need the stricter-image rerun; an unchanged
+configuration and budget alone cannot make those verdicts transferable.
