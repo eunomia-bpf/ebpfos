@@ -243,3 +243,13 @@ and execution remain real, but do not establish the intended independent
 step contract. No instruction, verifier semantics or budget is changed by
 this visibility repair. Adjacent metadata, symbol and code CSVs retain the
 actual boundary comparison.
+
+## Loader process completion is not its load verdict, 2026-10-14
+
+The [P checker refresh and CSV](../../experiments/p-asm-files/native-strict-frontier-20261014.md)
+retains both loader processes exiting0 while JSON reports valid load0 and
+invalid caller−22. The initial observer assertion mistakes process completion
+for admission; saved JSON and the typed-pointer caller rejection correct the
+readback without another guest. Raw `results/p-native-strict-frontier-20261014/`
+keeps both recipes/results. Read the loader’s reported load result and named
+verifier diagnostic; process completion establishes only transport completion.

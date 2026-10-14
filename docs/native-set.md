@@ -135,6 +135,13 @@ WK next image `.build/p-native-source-frontier-20261014/image-final`, definition
 `experiments/p-asm-files/native-source-frontier-20261014.def`. No per-entry
 execution/differential; V keeps caller ABI/type checks, SC indirect targets.
 
+P’s [current-checker frontier/CSV](../experiments/p-asm-files/native-strict-frontier-20261014.md)
+refreshes the latest1,563-ID image with WK’s committed `215e4ffe8` verifier:
+all prototype graphs unchanged, owned KVM registration0, existing load-only
+controls0 / -22. WK next image `.build/p-native-strict-frontier-20261014/image`,
+definition `native-source-frontier-20261014.def`; availability1420/1480 stays,
+caller admission pending. V keeps caller types and SC indirect target closure.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

@@ -1,0 +1,30 @@
+metric,value
+group,existing open BusyBox boundary
+boundary_provided,1420
+boundary_requested,1480
+unavailable_bindings,60
+native_registry_ids,1563
+native_registration_return,0
+prototype_graphs_checked,1563
+prototype_graphs_changed,0
+new_native_entries,0
+BusyBox_newly_admitted,WK pending
+kernel_pin,215e4ffe8
+image,/workspaces/repository/.build/p-native-strict-frontier-20261014/image
+image_sha256,12caf8e67ab260bb3d89365eafab4aad94f1c534a28dc1c0e28b2d91593c7929
+elf_sha256,ec741deb74e4e8852a72fcbfb0a50d59e2e8f587c018870a445ba6f72c88c98e
+native_definition,experiments/p-asm-files/native-source-frontier-20261014.def
+native_definition_sha256,bde6d8417b4d2c096eecf60623cf7a6ce1ea363553c7ff27116c3f6cd9bf5f46
+archive_members_changed,3
+configuration_delta,{}
+KVM_guests,1
+guest_cpus,4
+guest_memory_mb,1024
+load_only_controls,2
+valid_load_return,0
+invalid_load_return,-22
+valid_loader_process_return,0
+invalid_loader_process_return,0
+programs_executed,0
+host_reclaimed,True
+corrected_from_saved_payloads,True

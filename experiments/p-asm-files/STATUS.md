@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Current-checker frontier/CSV](native-strict-frontier-20261014.md):
+owned KVM registers **1,563 IDs**, all prototype graphs unchanged; existing
+load-only controls **0 / -22**. WK next image
+`.build/p-native-strict-frontier-20261014/image` with
+`native-source-frontier-20261014.def`, checker `215e4ffe8`.
+Availability1420/1480 stays; caller admission pending. V owns caller types,
+SC indirect targets. Earlier image below has the historical checker.
+
 [Remaining native source frontier/CSVs](native-source-frontier-20261014.md):
 all70 unavailable entries examined (129 overlapping BusyBox memberships).
 14 original C providers across11 units add10 usable bindings; availability
