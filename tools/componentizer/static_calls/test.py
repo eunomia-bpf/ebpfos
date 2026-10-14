@@ -87,6 +87,10 @@ def main():
          '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
          '-o', out/'key-span-domains', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'key-span-domains', out/'fixture.bc', out/'fixture.o'])
+    run(['clang++', '-O1', Path(__file__).with_name('test_erased_producers.cpp'),
+         '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
+         '-o', out/'erased-producers', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'erased-producers', out/'erased-producers.btf'])
     run(['clang++', '-O1', Path(__file__).with_name('test_parent_effect_spans.cpp'),
          '-I', Path(__file__).resolve().parents[3]/'kernel/tools/lib',
          '-o', out/'parent-effect-spans', *flags, '-l:libbpf.so.1', '-lelf', '-lz'])

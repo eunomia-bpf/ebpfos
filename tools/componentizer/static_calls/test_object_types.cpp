@@ -3944,7 +3944,10 @@ int main(int argc,char **argv) {
   bool scopedErased=erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedHalf,storageOnly);
   errs()<<"erased_storage_scope="<<scopedErased<<"\n";
   if(!scopedErased || erasedStorageEffects.nonCodeSpan(erasedBytes,4,0,erasedHalf) ||
-     !erasedStorageEffects.fields.empty() || erasedStorageEffects.opaqueWrites ||
+     erasedStorageEffects.fields.size()!=1 ||
+     !erasedStorageEffects.fields.at({unsigned(erasedStorage),0}).unknown.count("missing_btf_prototype") ||
+     !erasedStorageEffects.fields.at({unsigned(erasedStorage),0}).writers.count(erasedFunction) ||
+     erasedStorageEffects.opaqueWrites ||
      !erasedStorageEffects.scopedWrites.front().getAsObject()->getArray("fields")->front().getAsObject()->getBoolean("erased_storage").value_or(false))return 1;
   erasedSource.sourceViews[erasedBytes]={{erasedBytes,0,unsigned(erasedParent),{erasedHalf}}};
   auto overlayWrite=erasedSource.site(erasedOverlay);
@@ -3952,7 +3955,8 @@ int main(int argc,char **argv) {
      erasedStorageEffects.scopedWrites.back().getAsObject()->getArray("fields")->size()!=2 ||
      !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).unknown.count("unresolved_field_write") ||
      !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).writers.count(erasedFunction) ||
-     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) || erasedStorageEffects.opaqueWrites)return 1;
+     !erasedStorageEffects.fields.at({unsigned(erasedStorage),0}).unknown.count("unresolved_field_write") ||
+     erasedStorageEffects.opaqueWrites)return 1;
   auto crossingWrite=erasedSource.site(erasedCrossing),unknownWrite=erasedSource.site(erasedUnknown);
   auto scopesBefore=erasedStorageEffects.scopedWrites.size();
   if(erasedStorageEffects.scopeUnknownWrite(erasedCrossing->getPointerOperand(),2,erasedCrossing,crossingWrite) ||
@@ -3968,7 +3972,7 @@ int main(int argc,char **argv) {
   errs()<<"erased_address_native_view_scope="<<scopedNativeView<<"\n";
   if(!scopedNativeView || erasedSource.objectType(erasedBytes) ||
      erasedStorageEffects.scopedWrites.back().getAsObject()->getArray("fields")->size()!=2 ||
-     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) ||
+     !erasedStorageEffects.fields.at({unsigned(erasedStorage),0}).unknown.count("missing_btf_prototype") ||
      !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).unknown.count("unresolved_field_write"))return 1;
   auto nativeViewScopes=erasedStorageEffects.scopedWrites.size();
   erasedSource.sourceViews[erasedBytes].push_back({erasedBytes,0,unsigned(erasedNative),{erasedHalf}});
@@ -3995,8 +3999,9 @@ int main(int argc,char **argv) {
   erasedSource.sourceViews[erasedBytes]={{erasedBytes,0,unsigned(erasedParent),{erasedHalf}}};
   if(!erasedStorageEffects.clearEffects(fullErasedClear) ||
      erasedStorageEffects.clearEffects(partialErasedClear) ||
-     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) ||
-     erasedStorageEffects.clears.at(fullErasedClear)!=std::set<IndirectAnalysis::Field>{{unsigned(erasedNative),0}})
+     !erasedStorageEffects.fields.at({unsigned(erasedStorage),0}).unknown.count("missing_btf_prototype") ||
+     erasedStorageEffects.clears.at(fullErasedClear)!=std::set<IndirectAnalysis::Field>{
+       {unsigned(erasedNative),0},{unsigned(erasedStorage),0}})
     return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass\n";

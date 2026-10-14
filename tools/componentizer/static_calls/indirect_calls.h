@@ -1761,10 +1761,8 @@ struct IndirectAnalysis {
     json::Array written;
     for(auto field:affected) {
       bool erased=erasedCodeFields.count(field);
-      if(!erased) {
-        auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
-        effect.writers.insert(use->getFunction());
-      }
+      auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
+      effect.writers.insert(use->getFunction());
       auto native=json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}};
       if(erased)native["erased_storage"]=true;
       written.push_back(std::move(native));
@@ -2442,7 +2440,8 @@ struct IndirectAnalysis {
       auto size=btf__resolve_size(a.btf.data,m.type);
       if(btf_member_bitfield_size(t,i) || btf_member_bit_offset(t,i)%8 ||
          size<=0 || offset<start || offset>=start+size)continue;
-      if(offset==start && codePrototype(m.type))return {type,i};
+      if(offset==start && (codePrototype(m.type) ||
+          (size==8 && erasedCodeFields.count({type,i}))))return {type,i};
       return member(m.type,offset-start,depth+1);
     }
     return {0,0};
@@ -2514,6 +2513,10 @@ struct IndirectAnalysis {
   FieldInfo &info(Field field) {
     auto &r=fields[field];
     if(!r.prototype)r.prototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
+    // Erased code storage has producers even without a callable BTF type.
+    // Retain their values; a call signature cannot supply this missing
+    // storage contract, nor certify the field's permitted target set.
+    if(!r.prototype)r.unknown.insert("missing_btf_prototype");
     return r;
   }
   using Slots=std::map<uint64_t,std::set<Field>>;
@@ -2547,12 +2550,9 @@ struct IndirectAnalysis {
         auto extent=btf__resolve_size(a.btf.data,member.type);
         if(extent<0 || uint64_t(extent)>uint64_t(size)-bit/8)return false;
         if(at>=end || at+uint64_t(extent)<=begin)continue;
-        // A full zero clear also clears exact-width erased code bits, but
-        // supplies no callable prototype for that transport field. Copies
-        // and partial clears retain its unknown producer instead.
-        if(erasedCodeFields.count({type,i}) &&
-           (!zero || extent!=8 || at<begin || at+8>end))return false;
-        if(codePrototype(member.type)) {
+        // Exact erased slots carry values and NULL through the same
+        // producer graph. Their absent prototype remains an obligation.
+        if(codePrototype(member.type) || erasedCodeFields.count({type,i})) {
           if(extent!=8 || at<begin || at+8>end)return false;
           slots[at].insert({type,i});
         } else if(!copiedSlots(member.type,at,begin,end,slots,zero,depth+1))return false;
@@ -2588,8 +2588,13 @@ struct IndirectAnalysis {
       if(fields.size()!=1 || found==reads.end() || found->second.size()!=1)return false;
       auto field=*fields.begin(),input=*found->second.begin();
       std::set<std::pair<unsigned,unsigned>> seen;
-      if(!sameType(a.btf,codePrototype(btf_members(a.btf.type(field.first))[field.second].type),
-          codePrototype(btf_members(a.btf.type(input.first))[input.second].type),seen))return false;
+      unsigned outputPrototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
+      unsigned inputPrototype=codePrototype(btf_members(a.btf.type(input.first))[input.second].type);
+      // With no function type, only the identical nominal transport slot
+      // establishes a copy edge. Equal byte layouts are insufficient.
+      if(!outputPrototype || !inputPrototype) {
+        if(field!=input)return false;
+      } else if(!sameType(a.btf,outputPrototype,inputPrototype,seen))return false;
       pairs.push_back({field,input});
     }
     for(auto [field,input]:pairs) {
@@ -2697,6 +2702,9 @@ struct IndirectAnalysis {
     // getter's actual-argument context. Keep the original storage prototypes;
     // different mutable objects/writers do not change this source value.
     if(immutableLoad(load,frame)) {
+      // An exact constant leaf already has ordinary value-flow semantics.
+      // Do not replace that value with the erased field's open summary.
+      for(auto field:fields)if(!info(field).prototype)return false;
       auto address=a.constantAddress(load->getPointerOperand(),frame);
       auto values=a.effectFlow(a.initialAt(address.first,address.second),frame);
       for(auto field:fields)for(auto *target:values.targets) {
@@ -2709,6 +2717,15 @@ struct IndirectAnalysis {
       if(a.recordFlows)flow.origins.push_back(json::Object{{"kind","immutable_field_initializer"},
         {"object",address.first->getName()},{"byte_offset",address.second}});
       return true;
+    }
+    // A nominal erased field supplements ordinary source value flow.
+    // Its incomplete producer index must not discard positive callbacks
+    // already found through registrations or another transport path.
+    if(llvm::any_of(fields,[&](Field field){return !info(field).prototype;})) {
+      auto retained=a.effectFlow(load,frame);
+      flow.targets.insert(retained.targets.begin(),retained.targets.end());
+      flow.unknown.insert(retained.unknown.begin(),retained.unknown.end());
+      flow.null|=retained.null;
     }
     Analysis::ObjectAddresses addresses;
     bool partitioned=false;
@@ -2902,7 +2919,8 @@ struct IndirectAnalysis {
       auto node=*work.begin();work.erase(work.begin());auto &input=effects.at(node);
       for(auto *target:input.targets) {
         std::set<std::pair<unsigned,unsigned>> seen;
-        if(!sameType(a.btf,info(node.first).prototype,a.prototype(target),seen))
+        unsigned prototype=info(node.first).prototype;
+        if(prototype && !sameType(a.btf,prototype,a.prototype(target),seen))
           input.unknown.insert("btf_prototype_mismatch");
       }
       for(auto user:users[node]) {
@@ -2921,7 +2939,8 @@ struct IndirectAnalysis {
       if(r.targets.empty())r.unknown.insert("no_function_targets");
       for(auto *target:r.targets) {
         std::set<std::pair<unsigned,unsigned>> seen;
-        if(!sameType(a.btf,r.prototype,a.prototype(target),seen))r.unknown.insert("btf_prototype_mismatch");
+        if(r.prototype && !sameType(a.btf,r.prototype,a.prototype(target),seen))
+          r.unknown.insert("btf_prototype_mismatch");
       }
     }
   }
@@ -2982,7 +3001,14 @@ struct IndirectAnalysis {
       if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
       if(address) {
         auto field=residence(address,&i);
-        if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
+        if(field.first && !info(field).prototype) {
+          auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
+          if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");
+          // A residence retains positive values; it is not a complete
+          // write-span proof. Keep the ordinary bounds/parent-view checks
+          // before excluding this erased write from unrelated fields.
+        }
+        if(field.first && info(field).prototype){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
           if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");}
         else if(auto *global=a.callbackTable(address);global &&
                 (a.callbackTables.at(global).closedStorage ||
@@ -3093,7 +3119,10 @@ struct IndirectAnalysis {
       auto unknown=values.unknown;
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
       if(load && s.fields.size()==1 && !immutableLoad(load)) {
-        auto &r=info(*s.fields.begin());values.targets=r.targets;unknown=r.unknown;
+        auto &r=info(*s.fields.begin());
+        if(r.prototype){values.targets=r.targets;unknown=r.unknown;}
+        else {values.targets.insert(r.targets.begin(),r.targets.end());
+          unknown.insert(r.unknown.begin(),r.unknown.end());}
       }
       bool opaque=!unknown.empty() || values.targets.empty();
       for(auto *target:values.targets)opaque |= target->isDeclaration();
@@ -3117,8 +3146,12 @@ struct IndirectAnalysis {
       // set. Mixed PHI/select/value flows retain their own unresolved paths.
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
       if(load && s.fields.size()==1 && !immutableLoad(load)) {
-        auto &r=info(*s.fields.begin());s.values.targets=r.targets;s.prototype=r.prototype;
-        s.unknown=r.unknown;s.values.null=r.nullable;
+        auto &r=info(*s.fields.begin());s.prototype=r.prototype;s.unknown=r.unknown;
+        if(r.prototype){s.values.targets=r.targets;s.values.null=r.nullable;}
+        else {
+          s.values.targets.insert(r.targets.begin(),r.targets.end());s.values.null|=r.nullable;
+          s.unknown.insert(s.values.unknown.begin(),s.values.unknown.end());
+        }
       } else {
         s.unknown=s.values.unknown;
         if(load && s.fields.size()==1 && immutableLoad(load))s.prototype=info(*s.fields.begin()).prototype;
