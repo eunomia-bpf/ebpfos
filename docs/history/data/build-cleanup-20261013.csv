@@ -290,3 +290,7 @@ sc-helper-graph-regressions-20261013,2026-10-14T15:03Z
 u-core-loop-progress,2026-10-14T15:03Z
 v-typed-writer-boundary-20261013,2026-10-14T15:03Z
 p-native-apic-registers-20261013,2026-10-14T15:30Z
+p-native-global-reads-20261013,2026-10-14T16:35Z
+p-native-pmu-callers-20261013,2026-10-14T16:35Z
+sc-open-loop-regression-20261013,2026-10-14T16:35Z
+u-allocator-publication,2026-10-14T16:35Z

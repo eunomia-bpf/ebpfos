@@ -1,0 +1,1291 @@
+member,line_in_preview,record,key,value
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,load_instructions,49
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,verifier_log_bytes,5568
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-19228-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,load_instructions,49
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,verifier_log_bytes,5568
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-19228-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13002-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-13002-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-13002-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13002-after.o'
+u-bound-native-callers-20261014/scope-2747-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-6633-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,load_instructions,24
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,verifier_log_bytes,3065
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/negative-6639-scalar-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-2747-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-2747-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-2747-after.load.log.gz,5,observation,text,libbpf: failed to load object '/2747-after.o'
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,load_instructions,20
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,verifier_log_bytes,2608
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13039-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-6633-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-10623-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13039-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/complete-13064-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13064-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13064-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13064-after.o'
+u-bound-native-callers-20261014/complete-13032-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13032-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13032-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13032-after.o'
+u-bound-native-callers-20261014/scope-serial.log.gz,230,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2136977 (timeout)
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13064-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,.length,4
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[0].id,6633-null
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[0].function,futex_exec_release
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[0].arm,after
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[0].kind,null
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[0].object_sha256,6d487abcf624decbd7f5296219e58847538c8f627d24f11b8d6e8d9417860d9d
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[1].id,6633-scalar
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[1].function,futex_exec_release
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[1].arm,after
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[1].kind,scalar
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[1].object_sha256,5ae2dbcdd38bea9e59767f5bae4b59aa35c62889885190ca9d1ceaf1fe8f2b4e
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[2].id,6639-null
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[2].function,futex_exit_release
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[2].arm,after
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[2].kind,null
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[2].object_sha256,3c18b34cb0f7a49cf371f1a1de3f392a69d69953afcf8a6111888ba7d103a76a
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[3].id,6639-scalar
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[3].function,futex_exit_release
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[3].arm,after
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[3].kind,scalar
+u-bound-native-callers-20261014/negative-objects.json.gz,0,json,[3].object_sha256,a122ba4e86fcc44bb9d54ba33cfab466fdbc980221efb670bd6f2c16e0f007d2
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,load_instructions,24
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,verifier_log_bytes,3065
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/negative-6639-null-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13039-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13032-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,load_instructions,303
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,verifier_log_bytes,36356
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-14329-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13032-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,load_instructions,157
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,verifier_log_bytes,16937
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13002-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-19228-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-6639-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-6639-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-6639-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6639-before.o'
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,load_instructions,25
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,verifier_log_bytes,3139
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-6639-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-19228-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-19228-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,load_instructions,157
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,verifier_log_bytes,16937
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13002-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13039-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13039-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13039-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13039-after.o'
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-2747-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-6639-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/scope-initramfs.gz
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/scope-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,load_instructions,82
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,verifier_log_bytes,8892
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13064-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,load_instructions,63
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,verifier_log_bytes,6762
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13032-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13064-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13002-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,load_instructions,62
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,verifier_log_bytes,6562
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-10747-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/execution-bpf-serial.log.gz,38,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2141965 (timeout)
+u-bound-native-callers-20261014/scope-10747-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-13064-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/complete-10747-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-10747-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-10747-before.load.log.gz,5,observation,text,libbpf: failed to load object '/10747-before.o'
+u-bound-native-callers-20261014/scope-6633-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-10623-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,load_instructions,25
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,verifier_log_bytes,3139
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-6633-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,load_instructions,20
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,verifier_log_bytes,2608
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13039-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,load_instructions,82
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,verifier_log_bytes,8892
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13064-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,rc,0
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,errno,0
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,load_instructions,27
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,global_functions,2
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,verifier_log_bytes,6104
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-6639-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13002-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'arch_pick_mmap_layout' [112] section: -2
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,load_instructions,63
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,verifier_log_bytes,6762
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-13032-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-10747-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-2747-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-2747-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-2747-before.load.log.gz,5,observation,text,libbpf: failed to load object '/2747-before.o'
+u-bound-native-callers-20261014/execution-bpf-matching-library-serial.log.gz,248,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2145228 (timeout)
+u-bound-native-callers-20261014/scope-2747-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/identity.json.gz,0,json,image.path,/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/identity.json.gz,0,json,image.sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/identity.json.gz,0,json,btf.path,/workspaces/repository/.build/p-formatted-bindings-20261014/image/vmlinux
+u-bound-native-callers-20261014/identity.json.gz,0,json,btf.sha256,1a161ad8728ae899bfab93f47f0dad97dcece187306461756780939e92182858
+u-bound-native-callers-20261014/identity.json.gz,0,json,native_image.path,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/identity.json.gz,0,json,native_image.sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-bound-native-callers-20261014/identity.json.gz,0,json,baseline_driver.path,/workspaces/repository/.build/v-typed-entry-group-20261014/driver-baseline
+u-bound-native-callers-20261014/identity.json.gz,0,json,baseline_driver.sha256,6693d5a1d2de110bee9832e8e8fcc8f25ad45df69fb82eed5d38604a52fdb1e3
+u-bound-native-callers-20261014/identity.json.gz,0,json,typed_driver.path,/workspaces/repository/.build/v-typed-entry-group-20261014/driver
+u-bound-native-callers-20261014/identity.json.gz,0,json,typed_driver.sha256,b7349d9385f1ff1d7cf430d285ff6b5d6130e73221ad773ed7c4b9ab277bfa15
+u-bound-native-callers-20261014/identity.json.gz,0,json,final_name_plugin.path,/workspaces/repository/.build/u-literal-native-imports-20261014/after.so
+u-bound-native-callers-20261014/identity.json.gz,0,json,final_name_plugin.sha256,7d60732c5d12ca49702f09c45957d8efbc59b4b855c3d1351a8f55b317adf89a
+u-bound-native-callers-20261014/identity.json.gz,0,json,loader.path,/workspaces/repository/.build/wk-busybox-open-scope-20261014T125904Z/loader
+u-bound-native-callers-20261014/identity.json.gz,0,json,loader.sha256,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+u-bound-native-callers-20261014/identity.json.gz,0,json,libbpf.path,/workspaces/repository/.build/p-formatted-bindings-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+u-bound-native-callers-20261014/identity.json.gz,0,json,libbpf.sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/complete-initramfs.gz
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/complete-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/scope-10623-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13039-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-10623-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-10623-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-10623-after.load.log.gz,5,observation,text,libbpf: failed to load object '/10623-after.o'
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,load_instructions,24
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,verifier_log_bytes,3065
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/negative-6633-scalar-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/restored.json.gz,0,json,10623.record,1414ba097ab6cadefd677625449d8749c547b4448e9fdfdd4354f2a6fc201bd4
+u-bound-native-callers-20261014/restored.json.gz,0,json,10623.unit,524e884e66d8b20e7a387ee5256583f33cc9a4e8bf37ab807a19a7a87a917b69
+u-bound-native-callers-20261014/restored.json.gz,0,json,2747.record,3189963aa79e95d2bf4c9e9f82e7df2c5ece6cc95e6ee532f8b6015bdf18d21b
+u-bound-native-callers-20261014/restored.json.gz,0,json,2747.unit,1c327b368c08efead75682e20c6053aad1ab32900221ba609343dab769d7c51a
+u-bound-native-callers-20261014/restored.json.gz,0,json,6639.record,4aa081e93779db74a21d6edce8398fe088696a8866640fc5b477f46df0de3237
+u-bound-native-callers-20261014/restored.json.gz,0,json,6639.unit,23e5582a4532cb9c293ce21422d0237119e516f2d6f008ae0c0ac7c3653e05ab
+u-bound-native-callers-20261014/restored.json.gz,0,json,10747.record,58aba43cf39a14a784d33255d5a393862658eb0b0a71fb8eceebba00d661dfbe
+u-bound-native-callers-20261014/restored.json.gz,0,json,10747.unit,145ae0135be691a3c9b7012ea49a26a43e1c7bc37e09ccf482fd9abe0701d07e
+u-bound-native-callers-20261014/restored.json.gz,0,json,13039.record,620c2018f855ab61245beb48251aaaad50695da82894f4c8b835e83ab361c025
+u-bound-native-callers-20261014/restored.json.gz,0,json,13039.unit,e0958074fe049660507b8377908114305843824d5935c261a703f2f19202b723
+u-bound-native-callers-20261014/restored.json.gz,0,json,13032.record,9a22e8a14e66c1e86b756758e0d6e6601ad42bd19cfe48cee3396568c9c33328
+u-bound-native-callers-20261014/restored.json.gz,0,json,13032.unit,180a92217d5301b46cdd59055f7d8abb990e639c56c7ccfd422e52cebabc7261
+u-bound-native-callers-20261014/restored.json.gz,0,json,19228.record,acb2cb468568d49799937ce5c91038db36bb80782020cdd7c091ea4af47f6b72
+u-bound-native-callers-20261014/restored.json.gz,0,json,19228.unit,ade92ee32e34e3345c41644c72bfc99443e7b302409ec15700dfff475bebb352
+u-bound-native-callers-20261014/restored.json.gz,0,json,14329.record,b7d67c313afea8ba495689b23887116599b8c0ec8f264ec2c9714a6484d2e4a5
+u-bound-native-callers-20261014/restored.json.gz,0,json,14329.unit,579d5922d300d647b5e6c651fea65b1960dace63a87d5131e64d3ff76d86a51b
+u-bound-native-callers-20261014/restored.json.gz,0,json,6633.record,b89651cbd8c9fc9b2b08dd57502048cbfb9b3a0f2692279699ffe93b0e03eb51
+u-bound-native-callers-20261014/restored.json.gz,0,json,6633.unit,2510a658ebcc21ec410c135f19923265d285b74abc1dc295663b88d70a1bfe2e
+u-bound-native-callers-20261014/restored.json.gz,0,json,13002.record,dbdf6c23c9b384d81e22b803fc7e2e042fabed989c47b2d9e058ea65c8431211
+u-bound-native-callers-20261014/restored.json.gz,0,json,13002.unit,c0a8f5e06de6df7d2a140768e586ce66192cff3185b8185958aefd2c10bc9582
+u-bound-native-callers-20261014/restored.json.gz,0,json,13064.record,f08852dd766ac78edb59ae8c75c9a61fcf7ae447eb2a05e1073e42fcdb2a2ccc
+u-bound-native-callers-20261014/restored.json.gz,0,json,13064.unit,bf03742d89d35c39be383136b00cb48a1c2fdcaf778c1cb48854f0272b96da13
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,load_instructions,69
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,verifier_log_bytes,9282
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-2747-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-6633-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,load_instructions,62
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,verifier_log_bytes,6562
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-10747-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/negative-6639-scalar-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/negative-6639-scalar-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/negative-6639-scalar-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6639-scalar-after.o'
+u-bound-native-callers-20261014/scope-13032-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/complete-10747-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-10747-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-10747-after.load.log.gz,5,observation,text,libbpf: failed to load object '/10747-after.o'
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/execution-native-initramfs.gz
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/execution-native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13032-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-6639-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/negative-initramfs.gz
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/negative-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,load_instructions,69
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,verifier_log_bytes,9282
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-2747-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-2747-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-6639-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/scope-14329-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/scope-14329-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/scope-14329-before.load.log.gz,6,observation,text,libbpf: failed to load object '/14329-before.o'
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,rc,0
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,errno,0
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,load_instructions,27
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,global_functions,2
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,verifier_log_bytes,6104
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-6633-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13039-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13039-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13039-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13039-before.o'
+u-bound-native-callers-20261014/complete-14329-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-14329-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-14329-before.load.log.gz,6,observation,text,libbpf: failed to load object '/14329-before.o'
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13064-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13002-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/negative-6633-null-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/negative-6633-null-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/negative-6633-null-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6633-null-after.o'
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/execution-bpf-initramfs.gz
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/execution-bpf-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-6639-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-10747-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/objects.json.gz,0,json,.length,22
+u-bound-native-callers-20261014/objects.json.gz,0,json,[0].id,2747
+u-bound-native-callers-20261014/objects.json.gz,0,json,[0].function,copy_oom_score_adj
+u-bound-native-callers-20261014/objects.json.gz,0,json,[0].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[0].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[0].object_sha256,2c07c114e4905727f689005e59a7540776d91e781c57b1fa9cb0d21868d76d56
+u-bound-native-callers-20261014/objects.json.gz,0,json,[1].id,2747
+u-bound-native-callers-20261014/objects.json.gz,0,json,[1].function,copy_oom_score_adj
+u-bound-native-callers-20261014/objects.json.gz,0,json,[1].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[1].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[1].object_sha256,2c07c114e4905727f689005e59a7540776d91e781c57b1fa9cb0d21868d76d56
+u-bound-native-callers-20261014/objects.json.gz,0,json,[2].id,6633
+u-bound-native-callers-20261014/objects.json.gz,0,json,[2].function,futex_exec_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[2].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[2].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[2].object_sha256,86c519fed00255ebd20afb37b6b5904834fc07235d5ea9255e821153cf8c33f2
+u-bound-native-callers-20261014/objects.json.gz,0,json,[3].id,6633
+u-bound-native-callers-20261014/objects.json.gz,0,json,[3].function,futex_exec_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[3].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[3].typed_producer,true
+u-bound-native-callers-20261014/objects.json.gz,0,json,[3].object_sha256,f37e207b7277b2d08dd068b54db3cf8e548a2e9c381f484a1f8f3fc51aa6689b
+u-bound-native-callers-20261014/objects.json.gz,0,json,[4].id,6639
+u-bound-native-callers-20261014/objects.json.gz,0,json,[4].function,futex_exit_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[4].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[4].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[4].object_sha256,477ae948d6c17b991f28b32adddc566fae30ca3f8eab14ed6111de1fcc5f8da0
+u-bound-native-callers-20261014/objects.json.gz,0,json,[5].id,6639
+u-bound-native-callers-20261014/objects.json.gz,0,json,[5].function,futex_exit_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[5].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[5].typed_producer,true
+u-bound-native-callers-20261014/objects.json.gz,0,json,[5].object_sha256,44b15c81585e776084abea898551ecad71992e8a617ba3ebf75dac28f8d30e6f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[6].id,10623
+u-bound-native-callers-20261014/objects.json.gz,0,json,[6].function,perf_event_exit_task
+u-bound-native-callers-20261014/objects.json.gz,0,json,[6].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[6].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[6].object_sha256,8b7e207b49ebb69bd8885c0892b3a08c83081e20d6f9fa8dd65ec85e4039ca4f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[7].id,10623
+u-bound-native-callers-20261014/objects.json.gz,0,json,[7].function,perf_event_exit_task
+u-bound-native-callers-20261014/objects.json.gz,0,json,[7].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[7].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[7].object_sha256,8b7e207b49ebb69bd8885c0892b3a08c83081e20d6f9fa8dd65ec85e4039ca4f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[8].id,10747
+u-bound-native-callers-20261014/objects.json.gz,0,json,[8].function,uprobe_clear_state
+u-bound-native-callers-20261014/objects.json.gz,0,json,[8].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[8].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[8].object_sha256,1d0716b6f06557e1d554948f619e88607e4ecba83e5fce03a8ea267e9b84c420
+u-bound-native-callers-20261014/objects.json.gz,0,json,[9].id,10747
+u-bound-native-callers-20261014/objects.json.gz,0,json,[9].function,uprobe_clear_state
+u-bound-native-callers-20261014/objects.json.gz,0,json,[9].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[9].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[9].object_sha256,1d0716b6f06557e1d554948f619e88607e4ecba83e5fce03a8ea267e9b84c420
+u-bound-native-callers-20261014/objects.json.gz,0,json,[10].id,13002
+u-bound-native-callers-20261014/objects.json.gz,0,json,[10].function,setup_new_exec
+u-bound-native-callers-20261014/objects.json.gz,0,json,[10].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[10].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[10].object_sha256,0a98f8a1981a642962a476a8aed8e13fb86086387b6bda79611577c95559cd1b
+u-bound-native-callers-20261014/objects.json.gz,0,json,[11].id,13002
+u-bound-native-callers-20261014/objects.json.gz,0,json,[11].function,setup_new_exec
+u-bound-native-callers-20261014/objects.json.gz,0,json,[11].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[11].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[11].object_sha256,0a98f8a1981a642962a476a8aed8e13fb86086387b6bda79611577c95559cd1b
+u-bound-native-callers-20261014/objects.json.gz,0,json,[12].id,13032
+u-bound-native-callers-20261014/objects.json.gz,0,json,[12].function,free_bprm
+u-bound-native-callers-20261014/objects.json.gz,0,json,[12].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[12].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[12].object_sha256,489366074613bb6092f2a926b7058001748ee3789e8603db0edd5a6487254156
+u-bound-native-callers-20261014/objects.json.gz,0,json,[13].id,13032
+u-bound-native-callers-20261014/objects.json.gz,0,json,[13].function,free_bprm
+u-bound-native-callers-20261014/objects.json.gz,0,json,[13].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[13].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[13].object_sha256,489366074613bb6092f2a926b7058001748ee3789e8603db0edd5a6487254156
+u-bound-native-callers-20261014/objects.json.gz,0,json,[14].id,13039
+u-bound-native-callers-20261014/objects.json.gz,0,json,[14].function,pipe_unlock
+u-bound-native-callers-20261014/objects.json.gz,0,json,[14].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[14].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[14].object_sha256,34c7eb7d9059260e6728772e0baa20b1ac6e4e8c9c7c18226991aa614f61a02f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[15].id,13039
+u-bound-native-callers-20261014/objects.json.gz,0,json,[15].function,pipe_unlock
+u-bound-native-callers-20261014/objects.json.gz,0,json,[15].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[15].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[15].object_sha256,34c7eb7d9059260e6728772e0baa20b1ac6e4e8c9c7c18226991aa614f61a02f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[16].id,13064
+u-bound-native-callers-20261014/objects.json.gz,0,json,[16].function,pipe_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[16].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[16].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[16].object_sha256,36faf52bed1909140dcce0edf69db4e3d025b8c80c51095d5082e0681bf78700
+u-bound-native-callers-20261014/objects.json.gz,0,json,[17].id,13064
+u-bound-native-callers-20261014/objects.json.gz,0,json,[17].function,pipe_release
+u-bound-native-callers-20261014/objects.json.gz,0,json,[17].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[17].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[17].object_sha256,36faf52bed1909140dcce0edf69db4e3d025b8c80c51095d5082e0681bf78700
+u-bound-native-callers-20261014/objects.json.gz,0,json,[18].id,14329
+u-bound-native-callers-20261014/objects.json.gz,0,json,[18].function,pidfs_add_pid
+u-bound-native-callers-20261014/objects.json.gz,0,json,[18].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[18].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[18].object_sha256,691a1eef97843762f8ac43995bf6b6be657ac4eceb524475d5f7f94c011b50b9
+u-bound-native-callers-20261014/objects.json.gz,0,json,[19].id,14329
+u-bound-native-callers-20261014/objects.json.gz,0,json,[19].function,pidfs_add_pid
+u-bound-native-callers-20261014/objects.json.gz,0,json,[19].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[19].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[19].object_sha256,691a1eef97843762f8ac43995bf6b6be657ac4eceb524475d5f7f94c011b50b9
+u-bound-native-callers-20261014/objects.json.gz,0,json,[20].id,19228
+u-bound-native-callers-20261014/objects.json.gz,0,json,[20].function,ps2_command
+u-bound-native-callers-20261014/objects.json.gz,0,json,[20].arm,before
+u-bound-native-callers-20261014/objects.json.gz,0,json,[20].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[20].object_sha256,0d6bebf9c15198e4c689bfff10337c12bc5df24010a0a4a564eb3097ccb9918f
+u-bound-native-callers-20261014/objects.json.gz,0,json,[21].id,19228
+u-bound-native-callers-20261014/objects.json.gz,0,json,[21].function,ps2_command
+u-bound-native-callers-20261014/objects.json.gz,0,json,[21].arm,after
+u-bound-native-callers-20261014/objects.json.gz,0,json,[21].typed_producer,false
+u-bound-native-callers-20261014/objects.json.gz,0,json,[21].object_sha256,0d6bebf9c15198e4c689bfff10337c12bc5df24010a0a4a564eb3097ccb9918f
+u-bound-native-callers-20261014/complete-13032-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13032-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13032-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13032-before.o'
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,load_instructions,303
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,verifier_log_bytes,36356
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-14329-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-13002-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-13002-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-13002-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13002-before.o'
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,.length,11
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[0].id,2747
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[0].function,copy_oom_score_adj
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[0].unit,1a0d55775d9def6267d80f83080a64efb89dfae827d3be97f29f6c69e15b6f81
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[1].id,6633
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[1].function,futex_exec_release
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[1].unit,1a8b076384d8ae9ce04b1d126456962d099aaa467ef6842c63d4a1540343c82d
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[2].id,6639
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[2].function,futex_exit_release
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[2].unit,4de6015bbc7b7b092aca95ef0efbfede0ee900f253182f621bdb41a08e65ca02
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[3].id,10623
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[3].function,perf_event_exit_task
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[3].unit,ae406e27e078c12339befc7a5df8d55394adfc35b6059ff591db53335e6f3dc0
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[4].id,10747
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[4].function,uprobe_clear_state
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[4].unit,fee7ce8a09a149e142a7f28a7941bdcd1d0dd29d7ba5c0e352eaf2a8a1f02766
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[5].id,13002
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[5].function,setup_new_exec
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[5].unit,42bc7cab781886e09e84a5e44052c133ece1bb392f6ce9598ff0c0e4685cccb6
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[6].id,13032
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[6].function,free_bprm
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[6].unit,54b56f2744a5435d02819b594f43c8fa33a69240ebbed9bce492755be9c12ef0
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[7].id,13039
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[7].function,pipe_unlock
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[7].unit,213350136beacceb5ea478eee283cd146d423b031904bb96c374ae0a71ca6912
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[8].id,13064
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[8].function,pipe_release
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[8].unit,e42522b476d0b50653747b8c74da05e76497a3997b5db51fe4e373189110c58e
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[9].id,14329
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[9].function,pidfs_add_pid
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[9].unit,be88c78077609f64164f9df09d9b151c891a143b9feb49829b0cce2a8897e797
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[10].id,19228
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[10].function,ps2_command
+u-bound-native-callers-20261014/final-restored.json.gz,0,json,[10].unit,5f89e4948f47f5cf7aa0476dc53aae087e68fd633e581dc80f2d65a974f6cfad
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,load_instructions,53
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,verifier_log_bytes,7034
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-10623-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/execution-bpf-matching-library-initramfs.gz
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/execution-bpf-matching-library-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/scope-14329-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/scope-14329-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/scope-14329-after.load.log.gz,6,observation,text,libbpf: failed to load object '/14329-after.o'
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,load_instructions,53
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,verifier_log_bytes,7034
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-10623-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-10623-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/complete-10623-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/complete-10623-before.load.log.gz,5,observation,text,libbpf: failed to load object '/10623-before.o'
+u-bound-native-callers-20261014/negative-6633-scalar-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/negative-6633-scalar-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/negative-6633-scalar-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6633-scalar-after.o'
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,load_instructions,303
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,verifier_log_bytes,36356
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-14329-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,rc,-13
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,errno,13
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,load_instructions,303
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,verifier_log_bytes,36356
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/complete-14329-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,.length,11
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].function,copy_oom_score_adj
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].id,2747
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].input_ir_hash,67eafbd8edb12fac44bde9ea9f931c511f94127251029c90660824a47db65f76
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].instructions,57
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].load_instructions,8
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted.length,4
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[0],__ebpfos_read_16_a2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[1],__ebpfos_read_16_a4
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[2],copy_oom_score_adj
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[3],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verdict_cache_key,4055dde25793df49aa702260814b445440cc36a73af0c44234247cd81973fe7b
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[0].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].function,futex_exec_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].id,6633
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].input_ir_hash,37afab724a68267219886644fe2de72a1064f2640b2fae461d9ee26671d749ac
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].instructions,20
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[1],futex_exec_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verdict_cache_key,c6552988f5ecbb37fa17112448a5abc61b606033a096bd0921b600d7d82e2c99
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[1].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].function,futex_exit_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].id,6639
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].input_ir_hash,451a6bb0833e1f80351bf4a8afb7ecf6f05b57371e570c365fb2cedc71236c00
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].instructions,20
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted[1],futex_exit_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verdict_cache_key,3663f3d078d8d3164f0299dcfd0b0c745e36061a4fd0db54d64db280831a6564
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[2].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].function,perf_event_exit_task
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].id,10623
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].input_ir_hash,159bd0a0c6a74ff7486b1bf2efea67288f4fe6bf83b934e159c2135a040276c8
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].instructions,48
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].loaded_global_bodies_not_admitted[1],perf_event_exit_task
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verdict_cache_key,e787af588f54058fdb4dabb69ff54b97ace32beafcb9177b1dc333d12717a43c
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[3].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].function,uprobe_clear_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].id,10747
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].input_ir_hash,2cdd58217143b415330e5c5926ba18768871ba970572a1f21a1e91c7f8d96cee
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].instructions,57
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].loaded_global_bodies_not_admitted[1],uprobe_clear_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verdict_cache_key,ba916e2be684ad6b6ab52747fbe96785acae77cb84b3b20ffe0e8579f7475b45
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[4].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].function,setup_new_exec
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].id,13002
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].input_ir_hash,7004c8ba687a7175a910744a744b55baba4e3dffd1b9118bbcb61205e1303c03
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].instructions,44
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].load_instructions,8
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted.length,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[0],__ebpfos_read_64_a8
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[1],arch_pick_mmap_layout
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[2],arch_setup_new_exec
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[3],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[4],setup_new_exec
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verdict_cache_key,56013cd1f990f9872dc4bba6847a2d9b5eef0f782ca8fb31587c375b18bab274
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[5].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].function,free_bprm
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].id,13032
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].input_ir_hash,69586880f49ce1d55805dbcd43084990fd1dddf8ab87856637716b25ac66075a
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].instructions,58
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].loaded_global_bodies_not_admitted[1],free_bprm
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verdict_cache_key,229c80ee6614f01dd6024d6eab5d31e77f0992214d26512b7aa6cc836132ac6d
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[6].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].function,pipe_unlock
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].id,13039
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].input_ir_hash,c0d4c35e19953a82cb79402219336788791666216f364806f04b73a284610f5e
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].instructions,15
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].load_instructions,5
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[1],pipe_unlock
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verdict_cache_key,aefcc2068b5630fcbcc63ced4715deca6c3287841f2fea4df1b3e06728c44d1f
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[7].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].function,pipe_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].id,13064
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].input_ir_hash,4d25732d6604f5e2df0b8826139d6ce4611701b2c7b90a3cbc493712b3c2c728
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].instructions,76
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].load_instructions,7
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].loaded_global_bodies_not_admitted[1],pipe_release
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verdict_cache_key,05446d5f8c5ef266630afae82d9367e159ec164ff84a1d4d655f69d50bb0cca3
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[8].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].function,pidfs_add_pid
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].id,14329
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].input_ir_hash,ff8e033317c4eb5bbe07d4afeaf0aa05979b43fc82afa43be1436e3196e40241
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].instructions,299
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].load_instructions,4
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].loaded_global_bodies_not_admitted.length,1
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].loaded_global_bodies_not_admitted[0],pidfs_add_pid
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verdict_cache_key,c91fd6018e79f90b7b39646b9cd800f5ab3c9054d7c7075499fdb05b12f444e1
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[9].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].admitted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].blocking_callees.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].closure_complete,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].compiled,true
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].compiler_message,
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].compiler_stage,compiled
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].errno,22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].failed_subprogram,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].function,ps2_command
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].global_functions,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].global_root_verified,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].id,19228
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].input_ir_hash,82b57d256e885c5b6080801540d65a1c780548590ae4de46cf115a548fd8ede3
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].instructions,40
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].load_instructions,9
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].load_verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].load_verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].load_verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].load_verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].loaded_global_bodies_not_admitted.length,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].loaded_global_bodies_not_admitted[1],ps2_command
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].normalized_cause,lock_state: libbpf: extern (func ksym) '<symbol>': not found in kernel or module BTFs
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].own_body_verdict,not_checked
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].owner,U
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].rc,-22
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].stage,load
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].stock_verifier_attempted,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].subprogram_verdicts.length,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verdict_cache_key,81414c9fb0d4e959ec20382d8734766305fd5b17721e48b16d1c41eb3859604f
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verification,libbpf_failure
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_class,lock_state
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_instruction,null
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_log_bytes,0
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_log_capacity,8388608
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_log_full,false
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_log_level,2
+u-bound-native-callers-20261014/selection.json.gz,0,json,[10].verifier_message,libbpf: extern (func ksym) '__ebpfos_native_abi___mutex_unlock_slowpath': not found in kernel or module BTFs
+u-bound-native-callers-20261014/scope-13002-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'arch_pick_mmap_layout' [112] section: -2
+u-bound-native-callers-20261014/complete-19228-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-19228-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-19228-before.load.log.gz,5,observation,text,libbpf: failed to load object '/19228-before.o'
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-13039-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-19228-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-19228-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-19228-after.load.log.gz,5,observation,text,libbpf: failed to load object '/19228-after.o'
+u-bound-native-callers-20261014/complete-13064-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-13064-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-13064-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13064-before.o'
+u-bound-native-callers-20261014/scope-10623-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-bound-native-callers-20261014/negative-6639-null-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bound-native-callers-20261014/negative-6639-null-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bound-native-callers-20261014/negative-6639-null-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6639-null-after.o'
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-19228-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,rc,-2
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,errno,2
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,stage,open
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,load_instructions,0
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,verifier_log_bytes,0
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/scope-10747-before.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014/complete-14329-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-14329-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-14329-after.load.log.gz,6,observation,text,libbpf: failed to load object '/14329-after.o'
+u-bound-native-callers-20261014/complete-6633-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-bound-native-callers-20261014/complete-6633-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-bound-native-callers-20261014/complete-6633-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6633-before.o'
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv.length,16
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[2],-cpu
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[3],host
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[4],-smp
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[5],4
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[6],-m
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[7],1024
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[8],-kernel
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[10],-initrd
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bound-native-callers-20261014/guests/execution-bpf-final-initramfs.gz
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[12],-append
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[14],-nographic
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,argv[15],-no-reboot
+u-bound-native-callers-20261014/execution-bpf-final-command.json.gz,0,json,image_sha256,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+u-bound-native-callers-20261014/execution-bpf-final-serial.log.gz,37,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2143431 (timeout)
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,rc,-22
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,errno,22
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,stage,load
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,load_instructions,24
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,global_functions,0
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,verifier_log_bytes,3065
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,verifier_log_full,false
+u-bound-native-callers-20261014/negative-6633-null-after.json.gz,0,json,verifier_log_level,2
+u-bound-native-callers-20261014:artifact-counts,0,json,regular_files,364
+u-bound-native-callers-20261014:artifact-counts,0,json,member_bytes,115551275
+u-bound-native-callers-20261014:artifact-counts,0,json,extensions..gz,364
