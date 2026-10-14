@@ -1,0 +1,2 @@
+phase,latch,cut_edge,header,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,rto_next_cpu.bb.8,source.edge.1,rto_next_cpu.bb.1,8;12,2427,2427,reload cursor field at source header; retain one-time sampled CPU and root-field addresses; prior cursor/generation writes already applied,results/proto-rto-next-20261014-02

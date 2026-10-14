@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,errors
+empty_mask,440,880,0
+equal_generation,2229,4458,0
+exhausted_return,2310,4620,0
+generation_retry,1731,3462,0
+high_mask_bits_ignored,1024,2048,0
+negative_generation,1547,3094,0
+runtime_nr_below_configuration,2016,4032,0
+selected_cpu_return,2330,4660,0
+self_only,452,904,0
+self_skip,610,1220,0
+start_outside_bitmap,1183,2366,0

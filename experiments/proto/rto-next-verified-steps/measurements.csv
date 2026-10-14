@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,volatile_reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,1448,1000000,2,45,45,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 47,results/proto-rto-next-20261014-02
+1,0,444,2206,8224,152,13,1,0,609,1000000,1,47,47,1,0,4640,30802,4041,12839,2427,3,0,,results/proto-rto-next-20261014-02
+16,0,507,2491,8224,152,13,1,0,684,1000000,1,54,54,1,1,4640,30802,4041,12839,0,0,0,,results/proto-rto-next-20261014-02

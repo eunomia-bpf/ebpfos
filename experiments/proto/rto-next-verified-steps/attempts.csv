@@ -1,0 +1,4 @@
+stage,raw,outcome
+preflight,results/proto-rto-next-20261014-preflight/,Focused root and unused bitmap-helper extraction; source loop/layout inspection; no KVM
+first build,results/proto-rto-next-20261014-01/,Existing pass leaves GS load unbound; obsolete helper-154 fixture expectation fails; no KVM
+separate KVM pair,results/proto-rto-next-20261014-02,Existing MC decoder binds original GS MOV32 to private GS-base-zero cell; 4640 original and 9280 compiled matches; unsplit rejects; one-cut forms independently admit

@@ -1,0 +1,20 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-rto-next-20261014-02
+1,8,,,results/proto-rto-next-20261014-02
+2,16,,,results/proto-rto-next-20261014-02
+3,24,,,results/proto-rto-next-20261014-02
+4,32,1;2,,results/proto-rto-next-20261014-02
+5,40,reload word 18,,results/proto-rto-next-20261014-02
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-rto-next-20261014-02
+7,56,%rto_next_cpu.bb.0.v0,"%rto_next_cpu.bb.0.v0 = call i64 @probe_read(i64 4294969344, i64 4, i64 0, i64 0)",results/proto-rto-next-20261014-02
+8,64,%rto_next_cpu.bb.0.v2,"%rto_next_cpu.bb.0.v2 = getelementptr inbounds %struct.root_domain, ptr %5, i64 0, i32 15",results/proto-rto-next-20261014-02
+9,72,%rto_next_cpu.bb.0.v3,"%rto_next_cpu.bb.0.v3 = getelementptr inbounds %struct.root_domain, ptr %8, i64 0, i32 18",results/proto-rto-next-20261014-02
+10,80,%rto_next_cpu.bb.0.v4,"%rto_next_cpu.bb.0.v4 = getelementptr inbounds %struct.root_domain, ptr %11, i64 0, i32 16",results/proto-rto-next-20261014-02
+11,88,%rto_next_cpu.bb.0.v5,"%rto_next_cpu.bb.0.v5 = getelementptr inbounds %struct.root_domain, ptr %14, i64 0, i32 14",results/proto-rto-next-20261014-02
+12,96,%rto_next_cpu.bb.1.v3,"%rto_next_cpu.bb.1.v3 = add i32 %rto_next_cpu.bb.1.v2, 1",results/proto-rto-next-20261014-02
+13,104,%rto_next_cpu.bb.2.v5,"%rto_next_cpu.bb.2.v5 = and i64 %rto_next_cpu.bb.2.v4, %rto_next_cpu.bb.2.v1",results/proto-rto-next-20261014-02
+14,112,%rto_next_cpu.bb.3.v13,"%rto_next_cpu.bb.3.v13 = xor i64 %rto_next_cpu.bb.3.v12, 1",results/proto-rto-next-20261014-02
+15,120,reload word 17,,results/proto-rto-next-20261014-02
+16,128,%rto_next_cpu.bb.6.v3,"%rto_next_cpu.bb.6.v3 = call i64 @probe_read(i64 %rto_next_cpu.bb.6.v2, i64 4, i64 0, i64 1)",results/proto-rto-next-20261014-02
+17,136,8;reload word 14,,results/proto-rto-next-20261014-02
+18,144,4294967295;reload word 15,,results/proto-rto-next-20261014-02
