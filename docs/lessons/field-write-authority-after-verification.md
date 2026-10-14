@@ -187,3 +187,16 @@ the shared memory checker preserves its requested access direction. This
 repairs that route only. Map/raw coverage and finite static-call key domains
 remain separate APIC obligations; absence from the field table cannot yet
 exclude every opaque writer.
+
+## Scoped native extern imports, 2026-10-14
+
+The [BusyBox binding availability/CSV](../../experiments/p-asm-files/binding-availability-20261014.md)
+initially supplied an empty authority table and reached the original
+`x86_pmu_disable` per-CPU stores. That negative correctly rejects and cannot
+stand in for WK's compiler-derived destination contract. The existing field
+tool derives the actual named function/field spans from the seven scoped
+lowered modules; both arms produce the same 382 rows. With that unchanged
+source authority, only the candidate clears extern placement and admits the
+named body. No permissions are handwritten or imported from another global,
+and the initial negative is retained. Raw commands, source writes, identical
+tables and both KVM pairs: `results/p-binding-availability-20261014/`.

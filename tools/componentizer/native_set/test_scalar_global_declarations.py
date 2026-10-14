@@ -25,8 +25,10 @@ def main():
         ('array',partial,'return state.words[1];',True),
         ('nested',partial,'return state.counts.count;',True),
         ('unused_callback_graph',partial.replace('void (*callback)(struct leaf *)','int (*callback)(struct leaf *)'),'return state.flag;',True),
-        ('pointer_load',partial,'return state.pointer!=0;',False),
-        ('mixed_pointer',partial,'return state.flag+(state.pointer!=0);',False),
+        ('pointer_load',partial,'return state.pointer!=0;',True),
+        ('mixed_pointer',partial,'return state.flag+(state.pointer!=0);',True),
+        ('pointer_bits',partial,'return (unsigned long)state.pointer;',False),
+        ('pointer_compare',partial,'return state.pointer==other;',False),
         ('pointer_writer',partial,'state.pointer=0; return state.flag;',False),
         ('scalar_writer',partial,'state.flag=index; return state.flag;',False),
         ('escape',partial,'sink(&state); return state.flag;',False),
@@ -47,7 +49,7 @@ def main():
         run([a.pahole.resolve(),'-J','--btf_features=var,global_var',w/'image'])
         env={**os.environ,'EBPFOS_TYPE_BTF':str(w/'image')}
         for label,record,body,expected in cases:
-            source=w/(label+'.c');source.write_text(record+'\nextern struct record state; extern void sink(void *); unsigned read_state(unsigned index){'+body+'}\n')
+            source=w/(label+'.c');source.write_text(record+'\nextern struct record state; extern void sink(void *); extern struct leaf *other; unsigned read_state(unsigned index){'+body+'}\n')
             inp=w/(label+'.bc');run(['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-emit-llvm','-c',source,'-o',inp])
             verdict={}
             arms=[('candidate',a.plugin)]
@@ -62,7 +64,7 @@ def main():
                 if arm=='candidate':
                     bound=w/(label+'-bound.bc');run(['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-native-global-reads,verify',out,'-o',bound],env)
                     imported=next(x for x in run(['llvm-dis-18',bound,'-o','-']).splitlines() if x.startswith('@state ='))
-                    assert ('section ".ksyms"' in imported)==(expected and not label.startswith('complete_graph')), (label,imported)
+                    assert ('section ".ksyms"' in imported)==(expected and label!='complete_graph_writer'), (label,imported)
             assert verdict['candidate']==expected,(label,verdict)
             if a.baseline:assert verdict['baseline']==label.startswith('complete_graph'),(label,verdict)
             print(label+' PASS '+str(verdict))

@@ -54,6 +54,17 @@ struct flags { unsigned bit:1; }; struct flags flags;
         ('pointer_union_view', 'return mixed.word;', '', False, 'mixed'),
         ('bitfield_cell', 'return flags.bit;', '', False, 'flags'),
         ('real_definition', 'return state.flag;', 'definition', False, 'state'),
+        ('callback_presence_eq', 'return state.callback == 0;', '', True, 'state'),
+        ('callback_presence_ne', 'return state.callback != 0;', '', True, 'state'),
+        ('callback_presence_unread_proto', 'return state.callback == 0;', 'callback_proto', True, 'state'),
+        ('callback_nonnull_comparison', 'return state.callback == target;', '', False, 'state'),
+        ('callback_call', 'if(state.callback) state.callback(1); return 0;', '', False, 'state'),
+        ('callback_escape', 'sink((void *)state.callback); return 0;', '', False, 'state'),
+        ('callback_bits', 'return (unsigned long)state.callback;', '', False, 'state'),
+        ('callback_atomic_presence', 'return __atomic_load_n(&state.callback, __ATOMIC_RELAXED) == 0;', '', False, 'state'),
+        ('callback_presence_bad_member', 'return state.callback == 0;', 'member_name', False, 'state'),
+        ('callback_presence_bad_extent', 'return state.callback == 0;', 'member_width', False, 'state'),
+        ('pointer_union_presence', 'return mixed.pointer == 0;', '', False, 'mixed'),
     ]
     with tempfile.TemporaryDirectory(prefix='native-global-reads-') as temp:
         work = Path(temp)
@@ -71,7 +82,7 @@ struct flags { unsigned bit:1; }; struct flags flags;
             if change == 'member_width':
                 data = data.replace('unsigned flag, words[2]', 'unsigned long flag; unsigned words[2]')
             source, full, before, after = [work / (label + suffix) for suffix in ('.c', '-full.bc', '.bc', '-after.bc')]
-            source.write_text(data + '\nextern void sink(void *);\nunsigned long read_value(unsigned index) { ' + body + ' }\n')
+            source.write_text(data + '\nextern void sink(void *); extern void target(int);\nunsigned long read_value(unsigned index) { ' + body + ' }\n')
             run(['clang-18', '-g', '-O1', '-emit-llvm', '-c', source, '-o', full])
             if change == 'definition':
                 before = full

@@ -6,11 +6,11 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos::native_set {
-// Compare the source layout along a scalar read, including every enclosing
+// Compare the source layout along a scalar/presence read, including every enclosing
 // member's name/offset/extent. Unread pointer fields supply no capability and
-// their pointee prototypes are not part of this scalar storage interface.
+// their pointee prototypes are not part of this read interface.
 inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
-    llvm::DIType *source, uint64_t offset, unsigned bits) {
+    llvm::DIType *source, uint64_t offset, unsigned bits, bool pointerPresence=false) {
   using namespace llvm;
   auto *native=types.image.type(id);
   if(!native || !source || !bits || bits%8)return false;
@@ -24,10 +24,19 @@ inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
         btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
     return derived && derived->getTag()==tag && derived->getAnnotations().empty() &&
         (!btf_is_typedef(native) || derived->getName()==types.image.name(id)) &&
-        scalarReadRegion(types,native->type,derived->getBaseType(),offset,bits);
+        scalarReadRegion(types,native->type,derived->getBaseType(),offset,bits,pointerPresence);
+  }
+  // Reading a complete pointer cell only to compare it with NULL observes
+  // presence, not a callable value or a pointee capability. Preserve the
+  // native pointer type and load; its pointee graph is never imported.
+  if(btf_is_ptr(native)) {
+    auto *pointer=dyn_cast<DIDerivedType>(source);
+    return pointerPresence && !offset && bits==64 && bytes==8 && pointer &&
+        pointer->getTag()==dwarf::DW_TAG_pointer_type && pointer->getSizeInBits()==64 &&
+        !pointer->getDWARFAddressSpace() && pointer->getAnnotations().empty();
   }
   if(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native))
-    return !offset && bits==uint64_t(bytes)*8 && types.describes(id,source);
+    return !pointerPresence && !offset && bits==uint64_t(bytes)*8 && types.describes(id,source);
   auto *record=dyn_cast<DICompositeType>(source);
   if(!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
      record->getSizeInBits()!=uint64_t(bytes)*8)return false;
@@ -39,7 +48,7 @@ inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
     if(!count || !count->getValue().isIntN(32) || count->getZExtValue()!=array->nelems || element<=0)return false;
     while(bits) {
       unsigned part=std::min<uint64_t>(bits,(uint64_t(element)-offset%element)*8);
-      if(!scalarReadRegion(types,array->type,record->getBaseType(),offset%element,part))return false;
+      if(!scalarReadRegion(types,array->type,record->getBaseType(),offset%element,part,pointerPresence))return false;
       offset+=part/8;bits-=part;
     }
     return true;
@@ -61,7 +70,7 @@ inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
          member->getSizeInBits()!=uint64_t(length)*8)return false;
       if(offset>=uint64_t(length))continue;
       if(bits/8>uint64_t(length)-offset ||
-         !scalarReadRegion(types,field.type,member->getBaseType(),offset,bits))return false;
+         !scalarReadRegion(types,field.type,member->getBaseType(),offset,bits,pointerPresence))return false;
       covered=true;
     }
     return covered;
@@ -88,7 +97,7 @@ inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
     selected=i;
   }
   return selected!=members.size() && scalarReadRegion(types,btf_members(native)[selected].type,
-      members[selected]->getBaseType(),offset-members[selected]->getOffsetInBits()/8,bits);
+      members[selected]->getBaseType(),offset-members[selected]->getOffsetInBits()/8,bits,pointerPresence);
 }
 inline llvm::SmallPtrSet<const btf_type *,16> persistentGlobalVariables(
     ebpfos::ImageTypes &types) {
@@ -128,10 +137,10 @@ unsigned nativeGlobalDeclaration(llvm::GlobalVariable &global,
         !expression->getVariable()->getType())return 0;
   return ids[0];
 }
-// Collect a complete fixed-offset scalar read interface. This is shared by
+// Collect complete fixed-offset scalar and NULL-presence reads. Shared by
 // source metadata retention and native read import; an address escape, write,
-// pointer load, atomic read or dynamic index supplies no such interface.
-struct GlobalScalarRead { uint64_t offset; unsigned bits; };
+// other pointer use, atomic read or dynamic index supplies no such interface.
+struct GlobalScalarRead { uint64_t offset; unsigned bits; bool pointerPresence=false; };
 inline bool globalScalarReadUses(llvm::GlobalVariable &global,
     llvm::SmallVectorImpl<GlobalScalarRead> &reads) {
   using namespace llvm;
@@ -149,12 +158,26 @@ inline bool globalScalarReadUses(llvm::GlobalVariable &global,
       }
       auto *load=dyn_cast<LoadInst>(user);
       auto *integer=load ? dyn_cast<IntegerType>(load->getType()) : nullptr;
+      bool presence=load && load->getType()->isPointerTy() &&
+          !load->getType()->getPointerAddressSpace() && layout.getPointerSizeInBits(0)==64 &&
+          !layout.isNonIntegralAddressSpace(0);
       if(!load || load->getPointerOperand()!=pointer || load->isAtomic() ||
-         !integer || (integer->getBitWidth()!=8 && integer->getBitWidth()!=16 &&
-                      integer->getBitWidth()!=32 && integer->getBitWidth()!=64))return false;
+         (!presence && (!integer || (integer->getBitWidth()!=8 && integer->getBitWidth()!=16 &&
+                      integer->getBitWidth()!=32 && integer->getBitWidth()!=64))))return false;
+      if(presence) {
+        bool observed=false;
+        for(User *consumer:load->users()) {
+          if(isa<DbgInfoIntrinsic>(consumer))continue;
+          auto *compare=dyn_cast<ICmpInst>(consumer);
+          if(!compare || !compare->isEquality() ||
+             !isa<ConstantPointerNull>(compare->getOperand(compare->getOperand(0)==load ? 1 : 0)))return false;
+          observed=true;
+        }
+        if(!observed)return false;
+      }
       int64_t offset=0;
       if(GetPointerBaseWithConstantOffset(pointer,offset,layout)!=&global || offset<0)return false;
-      reads.push_back({uint64_t(offset),integer->getBitWidth()});
+      reads.push_back({uint64_t(offset),presence ? 64u : integer->getBitWidth(),presence});
     }
   }
   return !reads.empty();
@@ -163,11 +186,11 @@ inline bool scalarReadDescription(ebpfos::ImageTypes &types,unsigned id,
     llvm::DIType *source,llvm::ArrayRef<GlobalScalarRead> reads) {
   if(reads.empty())return false;
   for(auto read:reads)
-    if(!scalarReadRegion(types,id,source,read.offset,read.bits))return false;
+    if(!scalarReadRegion(types,id,source,read.offset,read.bits,read.pointerPresence))return false;
   return true;
 }
 // Bind an external source declaration to its actual allocated kernel VAR.
-// Only complete scalar reads are supported. A pointer escape, writer, dynamic
+// Only scalar/NULL-presence reads are supported. Pointer escape, writer, dynamic
 // index or mismatching source layout leaves the original declaration intact.
 template<class StorageMatches>
 unsigned importGlobalScalarReads(llvm::Module &module, ebpfos::ImageTypes &types,

@@ -4,6 +4,15 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox binding availability/CSV](binding-availability-20261014.md): **841
+overlapping BusyBox paths each**, seven scoped callers; **one new body
+admission: `x86_pmu_disable`**. Generic native extern import permits complete
+scalar reads and pointer-versus-NULL comparisons only, with no callable or
+pointee capability. 67 host controls pass; paired KVM uses identical real
+compiler-derived write authority and unchanged executable IR. P owns binding
+availability across all 248 greedy_80 targets; SC keeps indirect sets. Same
+182-entry image, no per-entry differential or new KOperation; WK pending.
+
 [BusyBox binding bulk/CSV](native-binding-bulk-20261013.md): **841 overlapping
 BusyBox paths each**, 27 original PMU/APIC declarations → **25 registered**;
 all **241 / 182 / 59**, image `9c2866817e64`, ready for WK. Paired 28-caller
