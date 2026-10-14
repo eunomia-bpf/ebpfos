@@ -21,6 +21,7 @@
 #include "../idioms/native_varargs.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
+#include "../idioms/integer_result_abi.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "../idioms/container_argument_contracts.h"
 #include "../idioms/opaque_record_arguments.h"

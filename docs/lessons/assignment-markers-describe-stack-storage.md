@@ -52,3 +52,5 @@ retains that initial/final distinction. Runtime costs remain unmeasured.
 [Recovered parameter consistency](recovered-parameter-node-consistency.md),
 [debug type recovery](debug-type-recovery.md),
 [typed-memory obligations](typed-memory-model.md).
+
+The [2026-10-14 result-ABI controls](../../experiments/v-verifier/IMPLICIT-RESULT-READERS-20261014.md) repeat this trap: Clang18 describes the caller object with `dbg.assign`, so the declaration-only positive control failed. Both complete forms are now read; value fragments, differing source records, short allocations, escaped functions and absent callers refuse. The separate-native 2,048-pair comparison agrees; all six Linux readers still reject their input prototypes.

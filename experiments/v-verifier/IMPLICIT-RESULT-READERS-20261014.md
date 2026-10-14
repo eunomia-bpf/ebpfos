@@ -1,0 +1,9 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---:|---|
+| Implicit integer-result ABI from exact caller objects; BTF-prototype class 124, affected 6 | **0/6 scoped**; WK delta pending | **2,048 pairs, 0 differences**, 2,029 distinct results |
+
+All six ZSTD readers and their real eight-body caller/callee union were extracted from WK `221458Z` and compared against frozen `7c2c16aff` in one KVM batch. LLVM18.1.3/BPFv3; L1 image `533673dfcfd0`, native oracle `b068d04e3e74`; unchanged budgets. Every candidate still stops at `reference type('UNKNOWN ') size cannot be determined`. The recovered 24-byte constructor layout enables its source read profile; later address copying into a compiler argument packet loses the caller profile. `resource_or_range` remains unaffected; VMA callbacks 151/152 still stop on scalar access.
+
+The rule requires exact complete source bindings and fixed integer-only allocations at every retained direct caller, matching shifted formal bindings and bounded numeric result stores. Five malformed controls refuse; legacy1,031 host pairs and idempotence pass. The existing preparation hook consumes it before extraction. The differential reuses the integer-result fixture, with stock Attributor facts and only the observed SRet marker removed in diagnostic IR; native executes original C-derived IR. It measures result ABI preservation, not Linux ZSTD execution or BusyBox progress.
+
+[Key 124-body data](IMPLICIT-RESULT-READERS-20261014.csv). Compressed raw `results/v-unsized-result-readers-20261014/`: `checks.tar.gz` contains selected sources, frozen compiler, failed/final host controls, recipes and classification; `records.json.gz`, load objects and KVM archive retain 12 verdicts; `differential/` retains both guest logs and comparison. Final classification stays six affected; final source-return output matches the scoped source. No whole-image verification launched.

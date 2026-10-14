@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--linker', type=Path, required=True)
     parser.add_argument('--units', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--implicit-callers-only', action='store_true')
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -38,6 +39,52 @@ def main():
     lower = ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(a.plugin.resolve()),
              '-passes=ebpfos-abi-debug,verify']
     fixture = Path(__file__).parent / 'fixtures/integer_result.c'
+    if a.implicit_callers_only:
+        run('source', ['clang-18', '-DINTEGER_RESULT_CALLER_BINDINGS', '-O2', '-g',
+                       '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', fixture,
+                       '-o', a.out / 'source.bc'])
+        run('attributes', ['opt-18', '-passes=attributor,verify', a.out / 'source.bc',
+                           '-o', a.out / 'attributes.bc'])
+        original = run('attributes-ir', ['llvm-dis-18', a.out / 'attributes.bc', '-o', '-'])
+        # Model the observed LTO marker loss. The actual caller allocation,
+        # source bindings, stores and arguments remain unchanged.
+        assert 'sret(%struct.large_result)' in original
+        before = original.replace('sret(%struct.large_result) ', '')
+        caller = re.search(r'(^define[^\n]*@integer_large_observe\([^\n]*\{)(\n.*?)^}',
+                           before, re.M | re.S)
+        declare = re.search(r'call void @llvm.dbg.assign\(metadata [^,]+, metadata (!\d+), metadata !DIExpression\(\), metadata !\d+, metadata ptr [^,]+, metadata !DIExpression\(\)\)', caller[2])
+        assert declare
+        expression = declare[0]
+        fragment = expression.replace('!DIExpression()', '!DIExpression(DW_OP_LLVM_fragment, 0, 64)', 1)
+        missing = before.replace(expression, fragment)
+        # An equally sized, differently described caller object cannot stand
+        # in for the callee's C result, even though its LLVM stores fit.
+        variable = re.search(r'^'+re.escape(declare[1])+r' = .*type: (!\d+)[^\n]*', before, re.M)
+        assert variable
+        ids = [int(v) for v in re.findall(r'^!(\d+) =', before, re.M)]
+        alternate = max(ids)+1
+        mismatch = before.replace(variable[0], variable[0].replace('type: '+variable[1], 'type: !'+str(alternate)))
+        mismatch += '\n!'+str(alternate)+' = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "other_result", size: 192)\n'
+        # Refuse a short allocation, absent callsites and an escaping callable.
+        short = before[:caller.start(2)]+caller[2].replace('alloca %struct.large_result', 'alloca [2 x i64]')+before[caller.end(2):]
+        escaped = before+'\n@escaped_result = global ptr @integer_large\n'
+        no_calls = before.replace('call fastcc void @integer_large(', 'call fastcc void @unavailable_large(')
+        no_calls += '\ndeclare fastcc void @unavailable_large(ptr, i64, i64)\n'
+        variants = [('complete', before, True), ('fragment', missing, False),
+                    ('different_source', mismatch, False), ('short', short, False),
+                    ('escaped', escaped, False), ('no_calls', no_calls, False)]
+        for name, text, expected in variants:
+            path=a.out/(name+'.ll'); path.write_text(text)
+            run(name, [*lower, path, '-o', a.out/(name+'.bc')])
+            actual='integer_sret_abi integer_large bytes=24' in (a.out/(name+'.log')).read_text()
+            assert actual == expected, name
+            if expected:
+                run('complete-repeat', [*lower, a.out/'complete.bc', '-o', a.out/'complete-twice.bc'])
+                run('complete-idempotent', ['llvm-diff-18', a.out/'complete.bc', a.out/'complete-twice.bc'])
+        summary=dict(recovered=1, refusals=5, idempotent=True,
+                     stock_admission_claim=False, kvm_execution_claim=False)
+        (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+        print(json.dumps(summary)); return
     run('source', ['clang-18', '-O2', '-g', '-fPIC', '-emit-llvm', '-c', fixture,
                    '-o', a.out / 'source.bc'])
     before = run('before', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])

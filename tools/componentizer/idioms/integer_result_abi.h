@@ -2,6 +2,7 @@
 #pragma once
 #include <optional>
 #include "../debug_linkage.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -211,6 +212,51 @@ inline std::optional<uint64_t> implicitIntegerSRetBytes(llvm::Function &function
     for(DPValue &value:instruction.getDbgValueRange())
       if(value.getNumVariableLocationOps()==1)
         observe(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0),value.isDbgDeclare());
+  }
+  if(!resultBinding) {
+    // Optimization may leave only fragments of the returned value in the
+    // callee. Its actual callers still bind the complete C result object.
+    // Require every retained use to pass that exact, caller-owned source
+    // record at offset zero; an equal LLVM layout alone establishes nothing.
+    bool called=false,closed=true;
+    for(Use &use:function.uses()) {
+      auto *call=dyn_cast<CallInst>(use.getUser());
+      if(!call || !call->isCallee(&use) || call->getCalledFunction()!=&function ||
+          call->getFunctionType()!=function.getFunctionType() ||
+          call->getCallingConv()!=function.getCallingConv() || call->isMustTailCall() ||
+          call->hasOperandBundles()) {closed=false;break;}
+      int64_t offset=0;
+      auto *allocation=dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(
+          call->getArgOperand(0),offset,function.getParent()->getDataLayout()));
+      auto *count=allocation ? dyn_cast<ConstantInt>(allocation->getArraySize()) : nullptr;
+      if(!allocation || offset || !count || !count->isOne() ||
+          allocation->getAddressSpace() || !allocation->getAllocatedType()->isSized() ||
+          !integerResultStorage(allocation->getAllocatedType()) ||
+          function.getParent()->getDataLayout().getTypeAllocSize(allocation->getAllocatedType())!=bytes) {
+        closed=false;break;
+      }
+      bool described=false,bad=false;
+      auto binding=[&](DILocalVariable *variable,DIExpression *expression,Value *address) {
+        if(address!=allocation || expression->getNumElements())return;
+        described=true;
+        bad|=!variable->getAnnotations().empty() || strip(variable->getType())!=record;
+      };
+      for(Instruction &instruction:instructions(call->getFunction())) {
+        if(auto *value=dyn_cast<DbgDeclareInst>(&instruction))
+          binding(value->getVariable(),value->getExpression(),value->getAddress());
+        else if(auto *value=dyn_cast<DbgAssignIntrinsic>(&instruction))
+          if(!value->getExpression()->getNumElements())
+            binding(value->getVariable(),value->getAddressExpression(),value->getAddress());
+        for(DPValue &value:instruction.getDbgValueRange())
+          if(value.isDbgDeclare() && value.getNumVariableLocationOps()==1)
+            binding(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0));
+          else if(value.isDbgAssign() && !value.getExpression()->getNumElements())
+            binding(value.getVariable(),value.getAddressExpression(),value.getAddress());
+      }
+      if(!described || bad) {closed=false;break;}
+      called=true;
+    }
+    resultBinding=called && closed;
   }
   if(!resultBinding || conflict || llvm::any_of(ArrayRef<bool>(bound).drop_front(),[](bool value){return !value;}))return {};
   const auto &layout=function.getParent()->getDataLayout();

@@ -10,6 +10,16 @@ struct compact {
   unsigned char mode:3, meta:5;
 };
 struct input { u64 argument[5], result; };
+#ifdef INTEGER_RESULT_CALLER_BINDINGS
+struct large_result { u64 low, high, effect; };
+static __attribute__((noinline)) struct large_result integer_large(u64 a,u64 b) {
+  return (struct large_result){a+b, (a*257)^b, (a<<17)|(b>>47)};
+}
+__attribute__((noinline)) u64 integer_large_observe(u64 a,u64 b) {
+  const struct large_result result=integer_large(a,b);
+  return result.low^(result.high*65537)^(result.effect*8191);
+}
+#endif
 static u64 configured;
 __attribute__((noinline)) void integer_configure(u64 seed) { configured = seed; }
 __attribute__((noinline)) struct pair integer_seed(u64 value) {
@@ -61,5 +71,8 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->argument[3] = result.high;
   p->argument[4] = integer_observe();
   p->result = result.low;
+#ifdef INTEGER_RESULT_CALLER_BINDINGS
+  p->result ^= integer_large_observe(p->argument[0],p->argument[1]);
+#endif
   return 0;
 }
