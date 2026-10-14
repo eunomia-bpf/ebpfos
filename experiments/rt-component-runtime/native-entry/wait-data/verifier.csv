@@ -1,0 +1,4 @@
+program,processed,limit
+manager-verifier.log,4223,1000000
+wait-v1-verifier.log,7112,1000000
+wait-v2-verifier.log,7120,1000000

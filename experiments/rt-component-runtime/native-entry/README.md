@@ -83,3 +83,5 @@ eleven entries keep their independent BusyBox switching tests.
 published component. Twelve original entries run together under BusyBox;
 181 KVM checks and a fresh161-check candidate-cleanup regression pass, with
 eight more held switches and64 native-state matches.
+
+[Process-wait component](wait-README.md): original pid_child_should_wake joins the preceding twelve entries as a fourth component, with two typed programs, eight explicit held-call releases, independent epochs and a synchronous inverse. Separate native/compiled KVM passes 230 checks, including 256 wait-status and single-reaping differentials; fresh preceding mode passes 181. [Analysis and 87 CSVs](wait-analysis.md) retain source, verifier, workload, timing and progress counterexamples.

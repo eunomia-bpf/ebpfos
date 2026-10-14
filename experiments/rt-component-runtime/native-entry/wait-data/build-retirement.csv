@@ -1,0 +1,5 @@
+tree,retained_raw_archive,source_archive,committed_references
+.build/rt-rseq-remove-20261014-01,results/rt-rseq-remove-20261014-01/work.tar.gz,,experiments/rt-component-runtime/rseq-entry/remove-analysis.md;experiments/rt-component-runtime/rseq-entry/remove-attempts.csv
+.build/rt-rseq-remove-20261014-02,results/rt-rseq-remove-20261014-02/work.tar.gz,,experiments/rt-component-runtime/native-entry/run.py;experiments/rt-component-runtime/rseq-entry/remove-README.md;experiments/rt-component-runtime/rseq-entry/remove-analysis.md;experiments/rt-component-runtime/rseq-entry/remove-attempts.csv;experiments/rt-component-runtime/rseq-entry/run_remove.py
+.build/rt-rseq-switch-20261014-01,results/rt-rseq-switch-20261014-01/work.tar.gz,,experiments/rt-component-runtime/rseq-entry/run_switch.py;experiments/rt-component-runtime/rseq-entry/switch-analysis.md;experiments/rt-component-runtime/rseq-entry/switch-attempts.csv
+.build/rt-dcache-tools-20261014,results/rt-busybox-setup-20261014-04/work.tar.gz,results/rt-busybox-setup-20261014-04/fixture-tool-source.tar.gz,experiments/rt-component-runtime/native-entry/setup-analysis.md

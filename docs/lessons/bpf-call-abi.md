@@ -574,3 +574,10 @@ and 93 admitted source controls only this stale identity changes. Eight controls
 and the existing object-type suite pass; one callback field/prototype recovers,
 with no closed target set or admission claim. Raw is compressed in
 `results/sc-live-argument-identities-20261014/`.
+
+The [BusyBox wait component](../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+repeats the C++ tag hiding error in `results/rt-busybox-wait-20261014-01/`:
+`rt_native_state` names both a struct and its extern object. Explicit
+`struct rt_native_state` repairs the controller after all component objects
+were emitted; that attempt ran no KVM guest. The actual source entry still
+passes the existing logical/physical ABI and BTF checks.

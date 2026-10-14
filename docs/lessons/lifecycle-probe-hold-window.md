@@ -23,3 +23,52 @@ Weakening the drain threshold would remove the observed requirement. A longer bl
 ## Notice it early
 
 Run the unchanged control and verify that a call is active when retirement starts. Assert both the observed state and explicit release reason. Preserve early-completion failures and include them in interpreting any candidate result.
+
+## BusyBox wait-entry publication, 2026-10-14
+
+The [four-component runtime check/CSVs](../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+repeats this failure with a bounded BPF diagnostic delay. The preliminary
+pair completes eight switches, but the expanded workload loses overlap in
+`results/rt-busybox-wait-20261014-03/` and `-04/`. The latter's exact failed
+record has successful update, matching version markers, epoch 5 and unchanged
+other journals; `held_in_flight=0`. The old call finished before the publisher
+was scheduled. This is a failed overlap test, not evidence of a mixed call.
+
+The corrected diagnostic starts publication on another thread and releases
+the held call only after observing its compiled journal in UPDATING. The gate
+uses a bounded BPF loop; expiry or an already completed call still fails the
+overlap assertion. It is test instrumentation, not a new ordinary-call
+runtime gate or an unbounded wait. The separate-native selector, child-status
+and single-reaping checks remain. Finite completed trials establish their
+observed overlap, not progress for every schedule.
+
+The first explicit gate attempts also retain their failures: `-05/` correctly
+refuses an external write to owned map storage, `-06/` needs the explicit
+`signal_struct` header from actual BTF, and `-07/` still loses overlap. Source
+review shows the child wake runs under its parent's signal lock, while thread
+creation and signalling that parent can need the same lock. The final test
+pre-creates the publisher and makes each held child belong to a separate
+waiter process. It reads a separate blocked real-time signal bit in the
+controller for each trial. Sending that release and observing the journal
+therefore do not require the held waiting parent's signal lock. The loop
+return distinguishes explicit release from exhaustion. These context dependencies belong in the test's
+progress argument; increasing the blind delay does not remove them.
+
+Attempts `-08/` and `-10/` show why an independent release process alone is
+insufficient: the observer is still the held child's waiting parent. The
+latter's trace records correct task ancestry and mask, pending 0, bound expiry
+and no release observation; `/proc` records the signal only after expiry.
+The final process family separates that waiting parent from the controller.
+The trace itself needs volatile stores: `-09/` loses its store-only static
+record during optimization and the controller cannot locate its map. These
+are diagnostic failures, with no new source-body or verifier rejection.
+
+Attempt `-11/` still lacks CPU isolation, and `-12/` pins the observer to the
+patching thread's CPU: all eight gates reach their bound. The source patching
+path performs cross-CPU text synchronization while the old child callback
+runs with interrupts disabled. The observer therefore needs a CPU separate
+from both. `-13/` passes with publisher 0/child 1/observer 2; `-14/` also pins and
+records the waiting parent on 3. All eight final calls observe their distinct
+release signal and return after 447–1,240 callbacks, below the
+diagnostic bound of 8,388,608, with no expiry counts. The compiled runtime and
+ordinary source predicate need no new gate or kernel rule.

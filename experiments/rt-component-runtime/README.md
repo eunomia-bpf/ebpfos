@@ -2433,3 +2433,5 @@ the replaceable set; separate buffer replay keeps its diagnostic scope.
 simultaneous BusyBox replacement to twelve originals in three components.
 Separate native/eBPF KVM passes181 checks, with eight allocator calls held
 through switching and64 complete native-state replay matches.
+
+The [BusyBox process-wait step](native-entry/wait-README.md) publishes thirteen originals in four independently switched components. Actual child waits exercise both predicate results, eight held switches, 256 matching native status/reaping cases and independent removal. The KVM pair passes 230 checks, with 181 fresh prior-mode checks; [analysis and 87 CSVs](native-entry/wait-analysis.md) retain the failed progress setups and corrected process/CPU roles.

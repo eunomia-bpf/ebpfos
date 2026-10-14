@@ -122,3 +122,18 @@ maps. The retry reuses descriptor102, while a stale epoch refuses to close it.
 Map/BTF descriptors remain separately owned by object preparation; the product
 program journal claims neither complete preparation nor physical reclamation.
 No ownership rule changes and no delay is used as a reclamation proof.
+
+## A live component's test gate refused host writes, 2026-10-14
+
+The [BusyBox wait runtime check/CSVs](../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+loads both new actual-entry programs, then its diagnostic tries to reset a
+release flag through `bpf_map_update_elem`. The first write returns EPERM in
+`results/rt-busybox-wait-20261014-05/`; no wait switch completes. L1 excludes
+external writes once a component owns the map, including a private test flag.
+The ownership check stays. The corrected test reads a blocked release signal
+in the controller, independent of the held child's waiting parent; immutable
+masks are initialized before loading.
+Its two direct negative controls retain EPERM and unchanged observation maps.
+This changes the diagnostic protocol, not component data authority or the
+production call path. Host-writable live gates cannot establish the compiled
+component's ownership contract.

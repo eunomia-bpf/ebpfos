@@ -1,0 +1,48 @@
+check,passed
+native complete workload,1
+native eight wait histories,1
+compiled complete workload,1
+compiled eight wait histories,1
+BusyBox wait result 0,1
+BusyBox wait result 1,1
+BusyBox wait result 2,1
+BusyBox wait result 3,1
+BusyBox wait result 4,1
+BusyBox wait result 5,1
+BusyBox wait result 6,1
+BusyBox wait result 7,1
+wait absence result,1
+whole-call wait publication 0,1
+whole-call wait publication 1,1
+whole-call wait publication 2,1
+whole-call wait publication 3,1
+whole-call wait publication 4,1
+whole-call wait publication 5,1
+whole-call wait publication 6,1
+whole-call wait publication 7,1
+eight explicit independent releases without loop expiry,1
+eight independent observer and publisher CPU records,1
+18 wait observations,1
+both versions execute on actual BusyBox calls,1
+both versions reject unselected child wakeups,1
+wait calls conserved after removal,1
+eight old wait calls complete,1
+two actual typed wait program loads,1
+both owned wait maps refuse external writes,1
+initial wait bind is compiled,1
+eight compiled wait updates,1
+one compiled wait inverse,1
+wait absent at10 preserves three journals,1
+256 child wait state differentials,1
+all three wait selectors are exercised,1
+wait observations retain status until consumption,1
+source.bc unchanged in old three components,1
+secondary-source.bc unchanged in old three components,1
+allocator-original.bc unchanged in old three components,1
+allocator-source.bc unchanged in old three components,1
+fields1.tsv unchanged in old three components,1
+fields2.tsv unchanged in old three components,1
+fields3.tsv unchanged in old three components,1
+fields4.tsv unchanged in old three components,1
+fields5.tsv unchanged in old three components,1
+fields6.tsv unchanged in old three components,1

@@ -8,6 +8,9 @@ struct ebpfos_tracing_set rt_secondary_set=EBPFOS_TRACING_SET_INITIALIZER(RT_SEC
 #ifdef RT_BUSYBOX_ALLOCATOR
 struct ebpfos_tracing_set rt_allocator_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #endif
+#ifdef RT_BUSYBOX_WAIT
+struct ebpfos_tracing_set rt_wait_set=EBPFOS_TRACING_SET_INITIALIZER(1);
+#endif
 #ifdef RT_PREPARE_TEST
 struct ebpfos_program_batch rt_candidates;
 #endif
@@ -16,7 +19,12 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  struct ebpfos_tracing_set *set=&rt_native_set;
 #ifdef RT_MULTIPLE_COMPONENTS
 #ifdef RT_BUSYBOX_ALLOCATOR
+#ifdef RT_BUSYBOX_WAIT
+ if(r->group>3)return -22;
+ if(r->group==3)set=&rt_wait_set;else
+#else
  if(r->group>2)return -22;
+#endif
  if(r->group==2)set=&rt_allocator_set;else
 #else
  if(r->group>1)return -22;

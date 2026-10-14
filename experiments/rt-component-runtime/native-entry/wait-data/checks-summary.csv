@@ -1,0 +1,8 @@
+scope,checks,fresh_execution
+new_wait,47,1
+current_allocator,39,1
+current_filesystem,44,1
+current_primary_and_verifier,100,1
+preceding_allocator,39,1
+preceding_filesystem,44,1
+preceding_primary,98,1

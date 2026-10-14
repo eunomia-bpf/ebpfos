@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,pcpu_block_update,33,52319,350,7,2151,compiled
+2,pcpu_block_update,35,52319,327,7,1997,compiled

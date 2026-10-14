@@ -45,10 +45,20 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "multi_control.h"
 #ifdef RT_BUSYBOX_ALLOCATOR
 #include "allocator_control.h"
+#ifdef RT_BUSYBOX_WAIT
+#include "wait_control.h"
+#endif
 #endif
 #endif
 int main(int argc,char **argv){
- need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
+ need(argc==2,"mode");
+#ifdef RT_BUSYBOX_WAIT
+ // Keep diagnostic release independent of the parent's wait/signal locks.
+ // The launcher performs no experiment operation and waits for this child.
+ sigset_t blocked;sigemptyset(&blocked);for(unsigned i=0;i<8;++i)sigaddset(&blocked,SIGRTMIN+i);need(!pthread_sigmask(SIG_BLOCK,&blocked,nullptr),"block launcher diagnostic signals");
+ pid_t experiment=fork();need(experiment>=0,"wait experiment fork");if(experiment){int status=0;need(waitpid(experiment,&status,0)==experiment,"wait experiment completion");return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
+#endif
+ bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
 #ifdef RT_BUSYBOX_MERGE
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible","__accumulate_pelt_segments","can_vma_merge_left","can_vma_merge_right"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible","rt_pelt","rt_left","rt_right"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible",".data.pelt",".data.left",".data.right"};const char *variables[]={"ops","exec","flags","avg","eligible","pelt","left","right"};
 #elif defined(RT_BUSYBOX_LOAD)
@@ -76,6 +86,9 @@ int main(int argc,char **argv){
 #endif
 #ifdef RT_MULTIPLE_COMPONENTS
 #ifdef RT_BUSYBOX_ALLOCATOR
+#ifdef RT_BUSYBOX_WAIT
+ WaitGroup wait_group(compiled);
+#endif
  AllocatorGroup allocator_group(compiled);
 #endif
  SecondaryGroup secondary(compiled);
@@ -187,6 +200,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_ALLOCATOR
  allocator_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,2);allocator_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';allocator_group.operations.flush();return result;});
 #endif
+#ifdef RT_BUSYBOX_WAIT
+ wait_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,3);wait_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';wait_group.operations.flush();return result;});
+#endif
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";
 #endif
@@ -211,6 +227,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   secondary.switch_version(trial,journal);
 #ifdef RT_BUSYBOX_ALLOCATOR
   allocator_group.switch_version(trial,journal,secondary.journal);
+#ifdef RT_BUSYBOX_WAIT
+  wait_group.switch_version(trial,journal,secondary.journal,allocator_group.journal);
+#endif
 #endif
 #ifdef RT_BUSYBOX_WHEEL
   secondary.terminal_cases(trial);
@@ -349,6 +368,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #else
 #ifdef RT_MULTIPLE_COMPONENTS
 #ifdef RT_BUSYBOX_ALLOCATOR
+#ifdef RT_BUSYBOX_WAIT
+ wait_group.remove(journal,secondary.journal,allocator_group.journal);
+#endif
  allocator_group.remove(journal,secondary.journal);
 #endif
  secondary.remove(journal);

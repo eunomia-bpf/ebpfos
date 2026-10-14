@@ -614,3 +614,5 @@ The [actual allocator entry run](../experiments/rt-component-runtime/native-entr
 instantiates the compiled tracing-set policy for a third component, owning its
 own typed registration and epoch. All three components run under BusyBox,
 with independent synchronous removal and unchanged live data layouts.
+
+The [four-component BusyBox wait step](../experiments/rt-component-runtime/native-entry/wait-analysis.md) adds original pid_child_should_wake as a fourth independent compiled registration set. Thirteen actual entries retain whole-call versions, three other journals and synchronous inverses. Separate native/compiled KVM passes 230 checks; fresh prior mode passes 181. Independent waiters and CPU roles repair observed diagnostic progress failures without weakening map ownership or adding an ordinary-call runtime gate. General source effects and all-user layout migration remain open.

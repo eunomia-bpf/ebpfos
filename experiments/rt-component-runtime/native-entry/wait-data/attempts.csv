@@ -1,0 +1,16 @@
+run,native_rc,compiled_rc,result
+results/rt-busybox-wait-20261014-01,not_run,not_run,host C++ struct tag hidden by extern object; no guest
+results/rt-busybox-wait-20261014-02,0,0,preliminary complete pair: eight held switches; simple positive wait workload
+results/rt-busybox-wait-20261014-03,0,7,expanded pair: native completes; second compiled wait assertion fails
+results/rt-busybox-wait-20261014-04,0,7,"diagnostic isolates lost overlap: successful update and whole-call markers, held=0"
+results/rt-busybox-wait-20261014-05,0,3,host write to live component-owned release map correctly returns EPERM
+results/rt-busybox-wait-20261014-06,not_run,not_run,host header lacks complete signal_struct; no guest
+results/rt-busybox-wait-20261014-07,0,7,same waiting parent used for release/observer; overlap lost
+results/rt-busybox-wait-20261014-08,0,7,independent release ancestor; loop expiry and later lost overlap
+results/rt-busybox-wait-20261014-09,0,3,store-only trace optimized away; missing map stops compiled transport
+results/rt-busybox-wait-20261014-10,0,7,trace records expiry before signal becomes pending
+results/rt-busybox-wait-20261014-11,0,7,separate waiting processes; unassigned CPUs still lose release/progress
+results/rt-busybox-wait-20261014-12,0,7,observer and publisher share CPU0; all eight bounded gates expire
+results/rt-busybox-wait-20261014-13,0,0,split observer2/publisher0/child1 passes full pair; guardian CPU not yet pinned
+results/rt-busybox-wait-20261014-14,0,0,"final four CPU roles, all explicit releases, statuses, inverses pass"
+results/rt-wait-allocator-regression-20261014-01,0,0,fresh preceding twelve-entry mode passes181 current checks
