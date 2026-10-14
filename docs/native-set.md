@@ -68,6 +68,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox binding-target bulk/CSV](../experiments/p-asm-files/binding-target-bulk-20261014.md):
+**245 declared / 186 registered / 59 unavailable**, image `b7928a4c3dfb`.
+Four original PMU/fgraph trampolines borrow exact original FUNC prototypes
+through checked ELF static keys; seven BusyBox callers each block 841 paths.
+Registration succeeds; six native calls are marked, no caller admission run.
+SC keeps indirect sets; V retains explicit NULL argument obligations. WK image:
+`.build/p-binding-target-bulk-20261014/image`; no per-entry differential.
+
 [BusyBox binding bulk/CSV](../experiments/p-asm-files/native-binding-bulk-20261013.md):
 **241 declared / 182 registered / 59 unavailable**, image `9c2866817e64`.
 Twenty-five original PMU/APIC bindings added from callback-member BTF in one
@@ -446,6 +454,10 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `__SCT__x86_pmu_stop_scheduling` | Original x86_pmu.stop_scheduling static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
 | `__SCT__x86_pmu_update` | Original x86_pmu.update static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
 
+| `__SCT__amd_pmu_test_overflow` | Original declared static-call trampoline; typed original C FUNC `amd_pmu_test_overflow_topbit`; 841 WK greedy_80 BusyBox paths | P / SC |
+| `__SCT__fgraph_func` | Original declared static-call trampoline; typed original C FUNC `ftrace_graph_entry_stub`; 841 WK greedy_80 BusyBox paths | P / SC |
+| `__SCT__intel_pmu_set_topdown_event_period` | Original declared static-call trampoline; typed original C FUNC `x86_perf_event_set_period`; 841 WK greedy_80 BusyBox paths | P / SC |
+| `__SCT__intel_pmu_update_topdown_event` | Original declared static-call trampoline; typed original C FUNC `intel_pmu_topdown_event_update`; 841 WK greedy_80 BusyBox paths | P / SC |
 WK extends this table from its ranking, staying within the 200-function target.
 
 The completed-compilation checkpoint `wk-20261013T025513Z` adds only

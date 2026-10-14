@@ -13,6 +13,15 @@ compiler-derived write authority and unchanged executable IR. P owns binding
 availability across all 248 greedy_80 targets; SC keeps indirect sets. Same
 182-entry image, no per-entry differential or new KOperation; WK pending.
 
+[BusyBox binding-target bulk/CSV](binding-target-bulk-20261014.md): **841
+ overlapping BusyBox paths each**, **four newly provided bindings**; all
+ **245 / 186 / 59**, image `b7928a4c3dfb`, ready for WK. Exact original
+FUNC prototypes and ELF keys; 23 generic metadata controls and one bounded
+registration boot pass. Seven source callers pass ABI import (0→6 marked
+calls); own-body admission unmeasured. P owns binding availability, SC keeps
+indirect sets, V retains NULL update-argument contracts. Deleted thin-archive
+inputs recovered in place; current verifier/BTF kept. No entry differential.
+
 [BusyBox binding bulk/CSV](native-binding-bulk-20261013.md): **841 overlapping
 BusyBox paths each**, 27 original PMU/APIC declarations → **25 registered**;
 all **241 / 182 / 59**, image `9c2866817e64`, ready for WK. Paired 28-caller

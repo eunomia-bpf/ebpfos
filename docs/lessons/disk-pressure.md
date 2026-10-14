@@ -274,3 +274,18 @@ and reports 66 matched functions. An unsized source row remains unsized;
 secondary historical candidate flags are not new matches. This repair creates
 no replacement bodies or new verifier verdicts. The sole controller can now
 continue on its already selected image; no canonical input changed.
+
+## Live thin-archive members survived only by name, 2026-10-14
+
+The [BusyBox binding-target bulk/CSV](../../experiments/p-asm-files/binding-target-bulk-20261014.md)
+reuses a live image archive after cleanup deleted `v-container-kernel-check`:
+1,039 transitive object references are dangling. A pushed old analysis does
+not make those members disposable while a live thin archive consumes them.
+Retained original base objects recover the missing Linux inputs; 17 consumers
+of a changed verifier header are rebuilt, keeping the current verifier/BTF
+objects. The first failure and complete path census remain compressed in
+`results/p-binding-target-bulk-20261014/`; the final registration boot passes.
+Rebuilt inputs live under the durable workspace image directory. Moving a
+member also requires building a fresh thin archive: updating the old archive
+first dereferences its now-missing member names. Neither step copies canonical
+IR/BTF/images or changes a verifier rule or budget.

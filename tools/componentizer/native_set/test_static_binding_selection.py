@@ -25,4 +25,14 @@ unsigned data;
    if native=='get':assert 'KF_RET_NULL' in (w/'out.def').read_text()
    if selected:assert 'NATIVE_STATIC_CALL(source_'+str(i)+', '+native+', '+record+', '+field+', ' in (w/'out.def').read_text()
    print(str(i)+' PASS '+native+' '+str(selected))
+  # Original key relationships require a linked ELF, rather than relocatable
+  # zero placeholders. These are generic metadata controls, not entry tests.
+  (w/'key.c').write_text("struct static_call_key {void *func; unsigned long sites;}; struct static_call_key __SCK__run={real_run,0}, __SCK__buffer={real_buffer,0}; asm(\".globl __SCT__run\\n.type __SCT__run,@function\\n.set __SCT__run,real_run\\n.globl __SCT__buffer\\n.type __SCT__buffer,@function\\n.set __SCT__buffer,real_buffer\\n.globl __SCT__missing\\n.type __SCT__missing,@function\\n.set __SCT__missing,real_run\"); int main(void){return 0;}\n")
+  linked=w/'linked.c';linked.write_text(c.read_text()+(w/'key.c').read_text());elf=w/'linked'
+  subprocess.run(['clang-18','-g','-O0','-fno-pie','-no-pie',linked,'-o',elf],check=True);subprocess.run([a.pahole.resolve(),'-J','--btf_features=var,global_var',elf],check=True)
+  for i,(native,target,accepted,reason) in enumerate([('__SCT__run','real_run',True,None),('__SCT__run','mismatch',False,'original static key does not select prototype function'),('__SCT__missing','real_run',False,'original static key does not select prototype function'),('run','real_run',False,'original static key does not select prototype function'),('__SCT__run','missing',False,'missing unique original callback member prototype'),('__SCT__buffer','real_buffer',False,'void-pointer extent has no BTF contract')]):
+   (w/'bindings.tsv').write_text('source\tnative\trecord\tfield\nsource\t'+native+'\tBTF_FUNC\t'+target+'\n')
+   q=subprocess.run([a.selector.resolve(),w/'plan.md',w/'base.def',w/'capture.c',elf,elf,elf,w/'out.def',elf,w/'bindings.tsv'],capture_output=True,text=True,check=True);x=json.loads(q.stdout)['entries'][0];assert (x['status']=='selected')==accepted,(i,x)
+   if reason:assert x['reason']==reason,(i,x)
+   print('function-template '+str(i)+' PASS '+native+' '+str(accepted))
 if __name__=='__main__':main()

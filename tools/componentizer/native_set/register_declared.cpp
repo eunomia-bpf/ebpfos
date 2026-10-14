@@ -48,6 +48,12 @@ static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
 }
 struct StaticBinding { std::string source, native, record, field; };
 static unsigned memberPrototype(const ebpfos::BTF &image,const StaticBinding &entry) {
+ if(entry.record=="BTF_FUNC") {
+  auto functions=image.find(BTF_KIND_FUNC,entry.field);
+  if(functions.size()!=1)return 0;
+  unsigned proto=image.type(functions.front())->type;
+  auto *type=image.type(proto);return type && btf_is_func_proto(type) ? proto : 0;
+ }
  auto ids=image.find(BTF_KIND_STRUCT,entry.record);if(ids.size()!=1)return 0;
  auto *record=image.type(ids.front());unsigned result=0;
  for(unsigned i=0;i<btf_vlen(record);++i) {
@@ -60,6 +66,31 @@ static unsigned memberPrototype(const ebpfos::BTF &image,const StaticBinding &en
   result=proto;
  }
  return result;
+}
+// Linux DECLARE_STATIC_CALL borrows the initial C target's prototype.
+// Require that exact original ELF key relationship before using its FUNC BTF;
+// this says nothing about the mutable target set, which stays native here.
+static bool originalStaticTarget(const object::ObjectFile &object,
+    const StaticBinding &entry) {
+ StringRef native(entry.native);if(!native.consume_front("__SCT__") || object.getBytesInAddress()!=8)return false;
+ std::string key="__SCK__"+native.str();uint64_t target=0,stored=0;unsigned targets=0,keys=0;
+ for(auto symbol:object.symbols()) {
+  auto name=symbol.getName();auto address=symbol.getAddress();auto section=symbol.getSection();
+  if(!name || !address || !section) {
+   if(!name)consumeError(name.takeError());if(!address)consumeError(address.takeError());if(!section)consumeError(section.takeError());continue;
+  }
+  if(*section==object.section_end())continue;
+  if(*name==entry.field){target=*address;++targets;}
+  if(*name!=key)continue;
+  auto contents=(*section)->getContents();if(!contents){consumeError(contents.takeError());return false;}
+  uint64_t base=(*section)->getAddress();
+  if(*address<base || *address-base>contents->size() || contents->size()-(*address-base)<8 ||
+     object::ELFSymbolRef(symbol).getSize()<8 || (*section)->isText())return false;
+  const auto *bytes=reinterpret_cast<const unsigned char *>(contents->data()+*address-base);
+  for(unsigned i=0;i<8;++i)stored|=uint64_t(bytes[i])<<(8*(object.isLittleEndian()?i:7-i));
+  ++keys;
+ }
+ return keys==1 && targets==1 && target && stored==target;
 }
 int main(int argc,char **argv) {
  if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
@@ -110,6 +141,9 @@ int main(int argc,char **argv) {
    else if(!code.count(name))why="missing original executable symbol";
    else if(originals.size()>1 || (originals.size()==1 && image.type(originals.front())->type!=proto))
     why="original FUNC differs from callback member prototype";
+   else if(entry.record=="BTF_FUNC" &&
+       (!code.count(entry.field) || !originalStaticTarget(*object->getBinary(),entry)))
+    why="original static key does not select prototype function";
    else why=unsupported(image,proto);
    row["source"]=entry.source;row["record"]=entry.record;row["field"]=entry.field;
    if(!why.empty()){row["status"]="failed";row["reason"]=why;++failed;}
