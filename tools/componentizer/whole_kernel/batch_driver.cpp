@@ -209,9 +209,71 @@ int main(int argc, char **argv) {
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
+    auto typedInput=[&](Argument &argument)->std::optional<ebpfos::ContainerArgument> {
+      if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+          argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+          argument.hasPreallocatedAttr())return std::nullopt;
+      auto *scope=root->getSubprogram();
+      if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()!=root->arg_size()+1)
+        return std::nullopt;
+      auto *source=dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[argument.getArgNo()+1]);
+      bool observed=false,valid=true;
+      auto inspect=[&](DILocalVariable *variable) {
+        if(!variable || variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
+        if(variable->getType()!=source){valid=false;return;}
+        if(variable->getAnnotations().empty())return;
+        bool typed=false;
+        for(Metadata *metadata:variable->getAnnotations()->operands()) {
+          auto *tuple=dyn_cast<MDTuple>(metadata);
+          auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)) : nullptr;
+          auto *value=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(1)) : nullptr;
+          if(!kind || kind->getString()!="btf_decl_tag" || !value){valid=false;continue;}
+          StringRef tag=value->getString();
+          typed |= tag=="arg:trusted" || tag=="arg:untrusted";
+          if(tag!="arg:trusted" && tag!="arg:untrusted" && tag!="arg:nullable")valid=false;
+        }
+        observed |= typed;
+      };
+      for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);
+      for(Instruction &instruction:instructions(root)) {
+        if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(debug->getVariable());
+        for(DPValue &debug:instruction.getDbgValueRange())inspect(debug.getVariable());
+      }
+      auto unqualified=[](DIType *type)->DIType * {
+        while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+          if(!derived->getAnnotations().empty())return nullptr;
+          unsigned tag=derived->getTag();
+          if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type)break;
+          type=derived->getBaseType();
+        }
+        return type;
+      };
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+      auto *record=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type ?
+          dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType())) : nullptr;
+      if(!valid || !observed || !record || record->isForwardDecl() ||
+          record->getTag()!=dwarf::DW_TAG_structure_type || !record->getAnnotations().empty() ||
+          pointer->getSizeInBits()!=m->getDataLayout().getPointerSizeInBits(0) ||
+          (record->getName()!="task_struct" && record->getName()!="vm_area_struct"))return std::nullopt;
+      bool matched=false;
+      // Pointer-graph recovery can fail while the incoming record's complete
+      // physical layout matches. Compare that pointee directly; the stock
+      // helper supplies its actual pointer type. Field accesses remain checked.
+      for(unsigned id:image.image.find(BTF_KIND_STRUCT,record->getName()))
+        matched |= ebpfos::objectParameterLayout(image,id,record);
+      if(!matched)return std::nullopt;
+      return ebpfos::ContainerArgument{pointer,record,0};
+    };
     if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
       for(Argument &argument:root->args()) {
         auto view=ebpfos::containerArgument(argument);
+        // A plain typed formal has the same stock producer as an enclosing
+        // view at offset zero. Its emitted contract and complete matching
+        // layout remain obligations; no map becomes a kernel object.
+        if(!view)if(auto input=typedInput(argument)) {
+          nativeInputs.insert({&argument,*input});needsVma|=input->record->getName()=="vm_area_struct";
+          continue;
+        }
         auto *sourceType=ebpfos::containerArgumentSource(argument);
         // Type lowering replaces the physical member description with the
         // enclosing pointee and its checked offset. Its trusted/offset tags

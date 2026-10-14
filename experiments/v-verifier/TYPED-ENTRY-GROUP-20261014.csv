@@ -1,0 +1,208 @@
+kind,function,arm,id,load_id,typed_producer,own_verdict,rc,stage,count,message,evidence
+root,user_disable_single_step,baseline,1439,101439,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,user_disable_single_step,candidate,1439,201439,True,rejected,-13,load,,pointer store: field authority missing for func#1 type=56036 off=0 size=8,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,apic_ack_irq,baseline,2142,102142,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,apic_ack_irq,candidate,2142,202142,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__do_wait,baseline,2933,102933,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_raw_read_lock' [45] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__do_wait,candidate,2933,202933,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_raw_read_lock' [45] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,ptrace_may_access,baseline,3120,103120,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,ptrace_may_access,candidate,3120,203120,True,admitted,0,load,,,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,signal_wake_up_state,baseline,3159,103159,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,signal_wake_up_state,candidate,3159,203159,True,admitted,0,load,,,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,zap_other_threads,baseline,3199,103199,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,zap_other_threads,candidate,3199,203199,True,rejected,-13,load,,R1 invalid mem access 'untrusted_ptr_or_null_',results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,find_task_by_pid_ns,baseline,3565,103565,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,find_task_by_pid_ns,candidate,3565,203565,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,copy_namespaces,baseline,3897,103897,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,copy_namespaces,candidate,3897,203897,True,rejected,-13,load,,R1 invalid mem access 'untrusted_ptr_or_null_',results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,task_fork_fair,baseline,4466,104466,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,task_fork_fair,candidate,4466,204466,True,admitted,0,load,,,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,task_dead_fair,baseline,4467,104467,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,task_dead_fair,candidate,4467,204467,True,rejected,-13,load,,Possibly NULL pointer passed to trusted arg0,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,remove_entity_load_avg,baseline,4491,104491,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,remove_entity_load_avg,candidate,4491,204491,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dl_server_update_idle,baseline,4685,104685,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dl_server_update_idle,candidate,4685,204685,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,wakeup_preempt_idle,baseline,4739,104739,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,wakeup_preempt_idle,candidate,4739,204739,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,swake_up_one,baseline,4774,104774,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,swake_up_one,candidate,4774,204774,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,handle_irq_event_percpu,baseline,5348,105348,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,handle_irq_event_percpu,candidate,5348,205348,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,handle_irq_event,baseline,5349,105349,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,handle_irq_event,candidate,5349,205349,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,rcu_accelerate_cbs,baseline,5808,105808,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_segcblist_accelerate' [103] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,rcu_accelerate_cbs,candidate,5808,205808,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_segcblist_accelerate' [103] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__note_gp_changes,baseline,5809,105809,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_gpnum_ovf' [257] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__note_gp_changes,candidate,5809,205809,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_gpnum_ovf' [257] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,rcu_advance_cbs,baseline,5810,105810,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_segcblist_advance' [103] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,rcu_advance_cbs,candidate,5810,205810,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rcu_segcblist_advance' [103] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__try_to_del_timer_sync,baseline,6286,106286,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__try_to_del_timer_sync,candidate,6286,206286,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,internal_add_timer,baseline,6296,106296,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'calc_wheel_index' [42] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,internal_add_timer,candidate,6296,206296,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'calc_wheel_index' [42] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__remove_hrtimer,baseline,6328,106328,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'hrtimer_update_next_event' [93] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__remove_hrtimer,candidate,6328,206328,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'hrtimer_update_next_event' [93] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,futex_cleanup,baseline,6635,106635,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,futex_cleanup,candidate,6635,206635,True,admitted,0,load,,,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_pin_task_context,baseline,10562,110562,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_pin_task_context,candidate,10562,210562,True,rejected,-13,load,,pointer store: field authority missing for func#1 type=49814 off=208 size=4,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_event_fork,baseline,10563,110563,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_event_fork,candidate,10563,210563,True,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_event_init_task,baseline,10630,110630,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,perf_event_init_task,candidate,10630,210630,True,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,next_uptodate_folio,baseline,10870,110870,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,next_uptodate_folio,candidate,10870,210870,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,folio_mark_accessed,baseline,11143,111143,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'workingset_activation' [174] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,folio_mark_accessed,candidate,11143,211143,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'workingset_activation' [174] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,truncate_setsize,baseline,11174,111174,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,truncate_setsize,candidate,11174,211174,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,shmem_fault,baseline,11370,111370,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,shmem_fault,candidate,11370,211370,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mmap_action_prepare,baseline,11440,111440,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'simple_ioremap_prepare' [355] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mmap_action_prepare,candidate,11440,211440,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'simple_ioremap_prepare' [355] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pcpu_alloc_area,baseline,11653,111653,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_find_next_zero_bit' [25] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pcpu_alloc_area,candidate,11653,211653,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_find_next_zero_bit' [25] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pcpu_free_area,baseline,11658,111658,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_find_next_bit' [22] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pcpu_free_area,candidate,11658,211658,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '_find_next_bit' [22] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__pte_alloc,baseline,11932,111932,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '___free_pages' [325] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__pte_alloc,candidate,11932,211932,False,not_checked,-2,open,,libbpf: failed to find BTF for extern '___free_pages' [325] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,map_anon_folio_pte_nopf,baseline,11972,111972,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,map_anon_folio_pte_nopf,candidate,11972,211972,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tear_down_vmas,baseline,12074,112074,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tear_down_vmas,candidate,12074,212074,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tlb_finish_mmu,baseline,12105,112105,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tlb_finish_mmu,candidate,12105,212105,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,alloc_new_pud,baseline,12121,112121,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,alloc_new_pud,candidate,12121,212121,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,anon_vma_fork,baseline,12194,112194,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,anon_vma_fork,candidate,12194,212194,True,rejected,-13,load,,R7 invalid mem access 'mem_or_null',results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,flush_tlb_batched_pending,baseline,12202,112202,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,flush_tlb_batched_pending,candidate,12202,212202,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_merge_new_range,baseline,12346,112346,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'can_vma_merge_left' [43] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_merge_new_range,candidate,12346,212346,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'can_vma_merge_left' [43] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_expand,baseline,12349,112349,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_expand,candidate,12349,212349,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_modify,baseline,12365,112365,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'can_vma_merge_left' [43] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_modify,candidate,12365,212365,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'can_vma_merge_left' [43] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_link_file,baseline,12376,112376,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vma_link_file,candidate,12376,212376,True,rejected,-13,load,,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__mmap_complete,baseline,12385,112385,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'vm_stat_account' [326] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__mmap_complete,candidate,12385,212385,True,not_checked,-2,open,,libbpf: failed to find BTF for extern 'vm_stat_account' [326] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,expand_downwards,baseline,12389,112389,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'mas_prev' [52] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,expand_downwards,candidate,12389,212389,True,not_checked,-2,open,,libbpf: failed to find BTF for extern 'mas_prev' [52] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,prep_new_page,baseline,12427,112427,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,prep_new_page,candidate,12427,212427,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,kmem_cache_return_sheaf,baseline,12650,112650,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,kmem_cache_return_sheaf,candidate,12650,212650,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,alloc_file_clone,baseline,12879,112879,False,not_checked,-13,load,,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,alloc_file_clone,candidate,12879,212879,False,not_checked,-13,load,,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,deactivate_super,baseline,12925,112925,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,deactivate_super,candidate,12925,212925,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vfs_statx_path,baseline,12983,112983,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,vfs_statx_path,candidate,12983,212983,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pipe_lock,baseline,13040,113040,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,pipe_lock,candidate,13040,213040,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,anon_pipe_buf_release,baseline,13068,113068,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,anon_pipe_buf_release,candidate,13068,213068,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,path_parentat,baseline,13096,113096,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'terminate_walk' [106] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,path_parentat,candidate,13096,213096,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'terminate_walk' [106] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,lookup_slow,baseline,13110,113110,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,lookup_slow,candidate,13110,213110,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,nd_jump_root,baseline,13118,113118,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,nd_jump_root,candidate,13118,213118,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,path_lookupat,baseline,13128,113128,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'terminate_walk' [184] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,path_lookupat,candidate,13128,213128,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'terminate_walk' [184] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,user_path_at,baseline,13137,113137,False,not_checked,-13,load,,"R4 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,user_path_at,candidate,13137,213137,False,not_checked,-13,load,,"R4 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__start_dirop,baseline,13155,113155,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__start_dirop,candidate,13155,213155,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,end_creating_path,baseline,13190,113190,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,end_creating_path,candidate,13190,213190,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,to_shrink_list,baseline,13309,113309,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,to_shrink_list,candidate,13309,213309,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dput,baseline,13315,113315,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dput,candidate,13315,213315,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,d_instantiate,baseline,13322,113322,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,d_instantiate,candidate,13322,213322,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,d_make_persistent,baseline,13346,113346,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,d_make_persistent,candidate,13346,213346,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__d_lookup,baseline,13349,113349,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__d_lookup,candidate,13349,213349,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__d_lookup_rcu,baseline,13358,113358,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,__d_lookup_rcu,candidate,13358,213358,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dput_to_list,baseline,13370,113370,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dput_to_list,candidate,13370,213370,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,new_inode,baseline,13421,113421,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,new_inode,candidate,13421,213421,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dentry_needs_remove_privs,baseline,13431,113431,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,dentry_needs_remove_privs,candidate,13431,213431,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,setattr_should_drop_suidgid,baseline,13499,113499,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,setattr_should_drop_suidgid,candidate,13499,213499,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,fc_mount,baseline,13593,113593,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,fc_mount,candidate,13593,213593,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,maybe_free_mountpoint,baseline,13611,113611,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,maybe_free_mountpoint,candidate,13611,213611,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mnt_want_write,baseline,13629,113629,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mnt_want_write,candidate,13629,213629,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mnt_drop_write,baseline,13633,113633,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mnt_drop_write,candidate,13633,213633,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,get_mountpoint,baseline,13682,113682,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,get_mountpoint,candidate,13682,213682,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,do_add_mount,baseline,13684,113684,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,do_add_mount,candidate,13684,213684,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,graft_tree,baseline,13685,113685,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,graft_tree,candidate,13685,213685,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,do_lock_mount,baseline,13693,113693,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,do_lock_mount,candidate,13693,213693,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,simple_setattr,baseline,13863,113863,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,simple_setattr,candidate,13863,213863,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,simple_lookup,baseline,13877,113877,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,simple_lookup,candidate,13877,213877,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,splice_file_to_pipe,baseline,14143,114143,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,splice_file_to_pipe,candidate,14143,214143,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,wait_for_space,baseline,14144,114144,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,wait_for_space,candidate,14144,214144,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,prepend_name,baseline,14185,114185,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,prepend_name,candidate,14185,214185,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,load_script,baseline,14407,114407,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,load_script,candidate,14407,214407,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_root_lookup,baseline,14498,114498,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_root_lookup,candidate,14498,214498,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pident_instantiate,baseline,14515,114515,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'pid_revalidate': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pident_instantiate,candidate,14515,214515,True,not_checked,-2,open,,libbpf: failed to find BTF for extern 'pid_revalidate': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_exe_link,baseline,14522,114522,False,not_checked,-13,load,,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_exe_link,candidate,14522,214522,True,rejected,-13,load,,R7 invalid mem access 'mem_or_null',results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_get_link,baseline,14536,114536,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_get_link,candidate,14536,214536,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_readlink,baseline,14537,114537,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_readlink,candidate,14537,214537,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_make_base_inode,baseline,14568,114568,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,proc_pid_make_base_inode,candidate,14568,214568,True,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tracefs_permission,baseline,14979,114979,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'set_tracefs_inode_owner' [114] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tracefs_permission,candidate,14979,214979,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'set_tracefs_inode_owner' [114] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tracefs_setattr,baseline,14980,114980,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tracefs_setattr,candidate,14980,214980,False,not_checked,-13,load,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tty_port_default_wakeup,baseline,17754,117754,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,tty_port_default_wakeup,candidate,17754,217754,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,uart_flush_chars,baseline,18117,118117,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,uart_flush_chars,candidate,18117,218117,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,devtmpfs_init_fs_context,baseline,19107,119107,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,devtmpfs_init_fs_context,candidate,19107,219107,False,not_checked,-13,load,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mm_init,baseline,21421,121421,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'mm_free_global_asid' [302] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+root,mm_init,candidate,21421,221421,False,not_checked,-2,open,,libbpf: failed to find BTF for extern 'mm_free_global_asid' [302] section: -2,results/v-typed-entry-group-20261014/kvm/2.tar.gz
+count,group,,,,,,,,96,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,restored-exact-WK-units,,,,,,,,96,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,paired-final-KVM-loads,,,,,,,,192,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,candidate-typed-inputs,,,,,,,,18,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,newly-admitted-bodies,,,,,,,,4,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,new-full-loads,,,,,,,,4,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,layout-and-contract-controls,,,,,,,,7,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,separate-native-same-task-records,,,,,,,,4096,,results/v-typed-entry-group-20261014/checks.tar.gz
+count,earlier-admission-regressions-unresolved,,,,,,,,4,,results/v-typed-entry-group-20261014/checks.tar.gz
+invalid-caller-load-only,NULL,,,,,,-22,load,,Caller passes invalid args into func#1 ('__wk_btf_7074726163655f6d61795f616363657373'),results/v-typed-entry-group-20261014/negative/kvm/1.tar.gz
+invalid-caller-load-only,scalar,,,,,,-22,load,,Caller passes invalid args into func#1 ('__wk_btf_7074726163655f6d61795f616363657373'),results/v-typed-entry-group-20261014/negative/kvm/1.tar.gz
+identity,execution-image,,,,,,,,,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b,results/v-typed-entry-group-20261014/checks.tar.gz
+identity,body-field-authority,,,,,,,,,ade65a9eb722f8a3d21605350b8561015c65a11431b52691378305ab6b36f93f,results/v-typed-entry-group-20261014/checks.tar.gz
+identity,driver-baseline,,,,,,,,,6693d5a1d2de110bee9832e8e8fcc8f25ad45df69fb82eed5d38604a52fdb1e3,results/v-typed-entry-group-20261014/checks.tar.gz
+identity,driver-candidate,,,,,,,,,b7349d9385f1ff1d7cf430d285ff6b5d6130e73221ad773ed7c4b9ab277bfa15,results/v-typed-entry-group-20261014/checks.tar.gz

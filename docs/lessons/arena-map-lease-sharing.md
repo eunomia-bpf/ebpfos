@@ -104,3 +104,5 @@ internal map's `BPF_F_MMAPABLE` request admits the same component in run `06`
 and preserves ownership checks. Run `07` then matches 16,384 complete min/max
 observations with separate native execution; the intervening SYSCALL
 `repeat=1` diagnostic admits code but executes no compiled call.
+
+The [typed entry differential/CSV](../../experiments/v-verifier/TYPED-ENTRY-GROUP-20261014.md) loads its actual source body, then the initial private-input map update fails (guest return11) before source calls. Guessing an eight-byte map next fails selection (return10); the emitted scalar is four bytes. Pre-load initialization of that actual input completes 4,096 separate-native same-task comparisons without changing map ownership. Raw failed/final guests remain under `results/v-typed-entry-group-20261014/differential/`; no errno beyond those observed returns is inferred.

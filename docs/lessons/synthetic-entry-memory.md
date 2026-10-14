@@ -457,3 +457,5 @@ establish the new image's handoff, not BusyBox admission or source execution;
 the active scoped run keeps its inputs, and the next cohort waits for its
 audited publication. Commands and both terminal triplets stay compressed in
 the cited raw directory.
+
+The [typed entry group/CSV](../../experiments/v-verifier/TYPED-ENTRY-GROUP-20261014.md) reuses all 96 WK125904 bodies and the exact field table: byte maps cannot satisfy their emitted kernel-object contracts. Stock task/VMA producers for plain typed formals add four body/full admissions while eight bodies expose later refusals. Full pointer-debug lookup initially returns zero for the task argument although complete incoming-record layout comparison succeeds; compare that physical pointee and preserve call checks. Matching 4,096 same-task records does not establish original caller closure or runtime context for the other bodies.
