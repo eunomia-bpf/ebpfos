@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+rt-fair-layout-20261014-01/generator.log.gz,1,observation,text,"{""argv"": [""results/rt-fair-layout-20261014-01/work/contained-graph"", ""results/rt-fair-layout-20261014-01/work/schema.o"", ""rt_fair_record"", ""results/rt-fair-layout-20261014-01/work/schema.o"", ""rt_fair_record_v2"", ""fair_layout_types.h"", ""reserved=0"", ""results/rt-fair-layout-20261014-01/work/generated.c"", ""results/rt-fair-layout-20261014-01/work/migration.json""], ""rc"": -6}"
+rt-fair-layout-20261014-01/generator.log.gz,1,json_log_field,rc,-6
+rt-fair-layout-20261014-01/generator.log.gz,1,field,reserved,"0"","
+rt-fair-layout-20261014-01/generator.log.gz,2,observation,text,LLVM ERROR: expected one BTF layout for (anon)
+rt-fair-layout-20261014-01:artifact-counts,0,json,regular_files,6
+rt-fair-layout-20261014-01:artifact-counts,0,json,member_bytes,820912
+rt-fair-layout-20261014-01:artifact-counts,0,json,extensions..gz,6

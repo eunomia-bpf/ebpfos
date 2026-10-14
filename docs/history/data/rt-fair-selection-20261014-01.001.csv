@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+rt-fair-selection-20261014-01/btf-model-test.cpp-fixture-correction.json.gz,0,json,reason,Review found Clang omitted unused complete pointees; original three nominal controls all had only forward declarations. Retain a backing object and assert actual complete target sizes 4 and 24.
+rt-fair-selection-20261014-01/btf-model-test.cpp-fixture-correction.json.gz,0,json,guest_replay,false
+rt-fair-selection-20261014-01/btf-model-test.cpp-fixture-correction.json.gz,0,json,model_changed,false
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,.length,3
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].function,avg_vruntime
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].compiled,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].admitted,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].closure_complete,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].own_body_verdict,admitted
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].function,vruntime_eligible
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].compiled,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].admitted,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].closure_complete,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].own_body_verdict,admitted
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].function,entity_lag
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].compiled,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].admitted,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].closure_complete,true
+rt-fair-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].own_body_verdict,admitted
+rt-fair-selection-20261014-01/diagnostic-model-initial-build-replay.log.gz,1,observation,text,results/rt-fair-selection-20261014-01/diagnostic-model-initial.cpp:3:262: error: no viable conversion from 'llvm::json::Object' to 'const Json' (aka 'const llvm::json::Value')
+rt-fair-selection-20261014-01/diagnostic-model-initial-build-replay.log.gz,64,observation,text,1 error generated.
+rt-fair-selection-20261014-01:artifact-counts,0,json,regular_files,10
+rt-fair-selection-20261014-01:artifact-counts,0,json,member_bytes,1760956
+rt-fair-selection-20261014-01:artifact-counts,0,json,extensions..gz,10
