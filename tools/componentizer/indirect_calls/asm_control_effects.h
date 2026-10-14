@@ -3,6 +3,7 @@
 #include "../plan/asm_object_assembler.h"
 #include "../plan/asm_sections.h"
 #include "llvm/MC/MCSectionELF.h"
+#include "llvm/MC/MCRegisterInfo.h"
 
 namespace ebpfos {
 inline bool assemblyAddresslessState(llvm::StringRef opcode) {
@@ -62,10 +63,15 @@ struct AssemblyControlStreamer final : llvm::MCStreamer {
   void emitFill(const llvm::MCExpr &,int64_t size,int64_t value,llvm::SMLoc) override {
     valid &= !executable() || (size==1 && value==0x90);
   }
-  void emitValueToAlignment(llvm::Align,int64_t value,unsigned,unsigned) override {
-    valid &= !executable() || value==0x90;
-  }
   void emitCodeAlignment(llvm::Align,const llvm::MCSubtargetInfo *,unsigned) override {}
+  void emitValueToAlignment(llvm::Align,int64_t value,unsigned size,unsigned) override {
+    // Explicit fill can emit different bytes when this inline stream starts
+    // at another code offset. Only all-NOP fill is independent of that offset.
+    bool nops=size && size<=8;
+    for(unsigned byte=0;byte<size && byte<8;++byte)
+      nops &= (uint64_t(value)>>(byte*8) & 255)==0x90;
+    valid &= !executable() || nops;
+  }
   void emitNops(int64_t,int64_t,llvm::SMLoc,const llvm::MCSubtargetInfo &) override {}
   void emitValueToOffset(const llvm::MCExpr *,unsigned char,llvm::SMLoc) override {valid=false;}
   void emitULEB128Value(const llvm::MCExpr *) override {valid &= !executable();}
@@ -102,7 +108,10 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
   auto &object=*assembled->getBinary();
   auto records=asm_lifter::readLinuxSections(object);
   if(!records){consumeError(records.takeError());return false;}
-  if(records->empty() && !exitLabels && !streamer.literalExecutable)return false;
+  // Ordinary local control flow needs the same complete object proof as
+  // annotated Linux assembly. Annotation records are optional: every decoded
+  // instruction, relocation and branch destination is checked below.
+  bool ordinaryControl=records->empty() && !exitLabels && !streamer.literalExecutable;
   // Linux's safe MSR handlers only change the saved register results and
   // continuation (arch/x86/mm/extable.c: ex_handler_msr, safe=true).
   // Unchecked and MCE handlers can log or invoke other code: retain their
@@ -119,6 +128,7 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
   std::vector<Instruction> instructions;
   std::map<object::SectionRef,std::set<uint64_t>> boundaries;
   std::optional<object::SectionRef> textSection,annotationSection;
+  bool localBranches=false;
   for(auto section:object.sections()) {
     auto name=section.getName();if(!name){consumeError(name.takeError());return false;}
     auto flags=object::ELFSectionRef(section).getFlags();
@@ -131,6 +141,20 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
         MCInst code;uint64_t size=0;
         if(!decoder.decode(bytes.drop_front(offset),offset,code,size) || size>bytes.size()-offset)return false;
         auto &desc=decoder.opcodes->get(code.getOpcode());auto opcode=decoder.opcodes->getName(code.getOpcode());
+        localBranches |= desc.isBranch();
+        if(ordinaryControl) {
+          auto changesStack=[&](unsigned number) {
+            if(!number)return false;
+            // x86-64 DWARF register 7 is RSP. Include definitions of its
+            // subregisters without depending on the lifter's register parser.
+            for(MCRegAliasIterator alias(number,decoder.registers.get(),true);alias.isValid();++alias)
+              if(decoder.registers->getDwarfRegNum(*alias,true)==7)return true;
+            return false;
+          };
+          for(unsigned index=0;index<desc.getNumDefs() && index<code.getNumOperands();++index)
+            if(code.getOperand(index).isReg() && changesStack(code.getOperand(index).getReg()))return false;
+          for(auto number:desc.implicit_defs())if(changesStack(number))return false;
+        }
         auto fault=safeMsrSites.find({section,offset});
         bool safeMsr=fault!=safeMsrSites.end() &&
           opcode==(fault->second==10 ? "WRMSR" : "RDMSR");
@@ -153,6 +177,7 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
     } else if(section.getSize() && (flags & (ELF::SHF_ALLOC|ELF::SHF_EXECINSTR)))return false;
   }
   if(!textSection)return false;
+  if(ordinaryControl && !localBranches)return false;
   // An executable byte directive can encode one architectural register
   // instruction. Decode the complete emitted object, never the source text
   // or separated instruction/byte buffers. Other literal code stays opaque.

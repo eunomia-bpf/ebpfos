@@ -69,3 +69,7 @@ scalar driver first lacks execute mode, then rejects the nonleaf callback
 unit. Both failures remain in `results/sc-native-callback-effects-20261013/`;
 no KVM differential or original admission is claimed, and no stand-in callee
 is supplied. WK alone measures the next full run.
+
+## Unannotated local branches, 2026-10-14
+
+The [SC group check/CSV](../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md) finds a false writer in `delay_loop`: the complete-object checker demanded a Linux annotation record or asm-goto exit before considering ordinary local branches. The generic rule now checks their decoded instructions, relocations and destinations too, retaining stack/layout and actual-write refusals. All 1,736 requested writer bodies are available; 10,335 assembly calls yield one new no-memory summary and no lost summaries. Operands and ordering attributes stay identical. The MC suite passes; other source writers keep target sets open, so no admission or differential execution is claimed. Raw: `results/sc-local-control-effects-20261014/evidence.tar.gz`.

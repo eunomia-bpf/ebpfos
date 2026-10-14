@@ -16,6 +16,25 @@ int main() {
   for(StringRef text:{"","# compiler barrier\n","nop","nop; nop"}) {
     auto value=effects(text);assert(value && !value->reads && !value->writes);
   }
+  // Local branches and cycles have no hidden memory effect. They still use
+  // the complete emitted object, including padding and instruction boundaries.
+  for(StringRef text:{"testl %eax,%eax; jz 2f; 1: decl %eax; jnz 1b; 2: nop",
+      "jmp 1f; .p2align 4; 1: nop; jmp 2f; .p2align 4; 2: decl %eax; jnz 2b",
+      ".balignw 4,0x9090; 1: decl %eax; jnz 1b",
+      "1: pause; jmp 1b"}) {
+    auto value=effects(text);
+    assert(value && !value->reads && !value->writes && !value->requiresNoRedZone);
+  }
+  auto localRead=effects("testl %eax,%eax; jz 1f; movq (%rbx),%rax; 1: nop");
+  assert(localRead && localRead->reads && !localRead->writes);
+  for(StringRef text:{"testl %eax,%eax; jz 1f; movq %rax,(%rbx); 1: nop",
+      "1: pushq %rax; popq %rax; jmp 1b", "1: callq target; jmp 1b",
+      "1: movq %rax,%rsp; jmp 1b", "1: movl %eax,%esp; jmp 1b",
+      ".p2align 4,0; 1: decl %eax; jnz 1b",
+      ".balignw 4,0x90; 1: decl %eax; jnz 1b",
+      "jmp 1f+1; 1: movabsq $$0,%rax", "jmp target", "jmp *%rax",
+      ".byte 0x90; jmp 1f; 1: nop"})
+    assert(!effects(text));
   for(StringRef text:{"cli","sti","stac","clac","pause","lfence","mfence","sfence"}) {
     auto value=effects(text);assert(value && !value->reads && !value->writes && !value->requiresNoRedZone);
   }

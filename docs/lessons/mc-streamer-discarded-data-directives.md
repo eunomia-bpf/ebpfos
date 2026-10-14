@@ -37,3 +37,7 @@ now retains MCContext's parsed symbols, including assembler-local names when
 checking storage. Both alias controls retain the marker; 31 existing/extended
 caller-reference controls pass. No opcode semantics or admission is granted.
 Initial outputs remain in `results/sc-retention-symbols-20261013/evidence.tar.gz`.
+
+## Local-control effect proof, 2026-10-14
+
+The [SC local-control check/CSV](../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md) initially drops the annotation prerequisite too broadly: an existing padding-only negative then gains an effect proof. The final case requires actual decoded branches and checks every explicit alignment-fill byte; the MC suite retains padding, byte, store, invalid-target and stack refusals. NOP alignment must be safe at every source placement, not merely emit no bytes when the diagnostic object starts at offset zero. Initial candidate, failed builds, corrected source and successful controls are retained in `results/sc-local-control-effects-20261014/evidence.tar.gz`. This is an effect classification, with no new instruction lowering or KVM.
