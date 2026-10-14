@@ -1,0 +1,15 @@
+metric,value
+selected_roots,64
+compiled,64
+own_body_admitted,10
+closure_complete,unmeasured
+terminal_triplets,64
+exact_cache_receipts,64
+compiler_calls,0
+parent_keys_match,64
+KVM_batches,1
+cache_hits,0
+new_guest_loads,64
+previous_same_names_admitted,10
+admission_gains,0
+admission_losses,0

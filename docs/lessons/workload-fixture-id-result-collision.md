@@ -50,3 +50,17 @@ the complete earlier/final histories and checks a separate retained log for
 each loaded program. This repeats the existing result-path collision trap.
 It changes diagnostic output naming, not publication policy, verification or
 an ordinary call path. Both compressed raw roots remain retained.
+
+## Launcher files occupied the guest workspace, October 14
+
+The [prepared-batch setup failure/CSV](../history/wk-runs/wk-busybox-prepared-20261014T103027Z/analysis.md)
+uses one run name for a launcher's controller/log directory and the verifier
+helper's fresh guest workspace. The launcher creates it first; the helper
+then raises `FileExistsError` before writing its pending analysis or starting
+KVM. The partially allocated raw root contains no verdict. Its controller,
+traceback and zero-execution extract are retained rather than discarded.
+The retry places launcher files in a distinct `-control` directory, leaving
+guest-workspace allocation to the helper. This fixes naming ownership without
+relaxing the fresh-run check or changing any compiled body, verifier rule or
+limit. A directory's presence is neither a completed guest nor permission to
+overwrite its existing contents.

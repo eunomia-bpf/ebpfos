@@ -1,0 +1,65 @@
+function,compiled,own_body_admitted,own_body_verdict,cause,owner
+__x64_sys_mmap,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_arch_prctl,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+__default_send_IPI_dest_field,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__cleanup_sighand,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_clone,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_exit_group,True,False,not_checked,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U
+__do_wait,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__x64_sys_wait4,True,False,rejected,other: # type=scalar expected=fp,V
+__local_bh_enable_ip,True,True,admitted,,
+__ptrace_may_access,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+__set_current_blocked,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+__sigqueue_free,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__dequeue_signal,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__x64_sys_rt_sigaction,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_getppid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_newuname,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__task_pid_nr_ns,True,False,rejected,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V
+__x64_sys_rseq,True,True,admitted,,
+___task_rq_lock,True,False,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V
+__sched_fork,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__dequeue_entity,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+__accumulate_pelt_segments,True,True,admitted,,
+__wake_up_bit,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__wake_up_common_lock,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+_raw_write_unlock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_write_lock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock_irqrestore,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_trylock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock_irqsave,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_read_unlock,True,True,admitted,,
+_raw_read_lock,True,True,admitted,,
+__note_gp_changes,True,False,rejected,ownership: # must be referenced or trusted,U
+__try_to_del_timer_sync,True,False,not_checked,lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U
+__remove_hrtimer,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__hrtimer_get_next_event,True,True,admitted,,
+__hrtimer_setup,True,False,rejected,no_diagnostic,V
+__page_cache_release,True,False,rejected,other: # type=scalar expected=fp,V
+__folio_batch_add_and_move,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+__mod_zone_page_state,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+__anon_vma_interval_tree_augment_rotate,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+__vma_start_write,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__pte_alloc,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__tlb_remove_folio_pages_size,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__tlb_gather_mmu,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__pte_offset_map,True,True,admitted,,
+__anon_vma_prepare,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__put_anon_vma,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__remove_shared_vm_struct,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__vma_link_file,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__mmap_complete,True,False,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V
+__zone_watermark_ok,True,True,admitted,,
+__get_pfnblock_flags_mask,True,True,admitted,,
+___free_pages,True,True,admitted,,
+__free_slab,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V
+___slab_alloc,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__kmem_cache_free_bulk,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_openat,True,False,rejected,other: # type=scalar expected=fp,V
+__x64_sys_close,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V
+__x64_sys_sendfile64,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V
+____fput,True,False,rejected,ownership: # must be referenced or trusted,U

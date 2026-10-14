@@ -1,0 +1,7 @@
+metric,value
+requested_roots,64
+compiled_by_attempt,0
+KVM_calls,0
+own_body_verdicts,0
+closure_complete,unmeasured
+stop,guest-build directory already created by launcher
