@@ -4,6 +4,8 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [native argument register readback/CSV](../../experiments/v-verifier/NATIVE-ARGUMENT-REGISTERS-20261014.md) finds six producer states behind the same 70 scalar-only-pointee errors: scalar 30, bounded memory 20, stack 14, map value 3 and qualified untrusted memory 3. Read the actual argument state immediately before the rejected kfunc call. A nominal struct description cannot recover a pointer loaded as scalar from map storage, and a typed incoming-object contract does not describe a stack constructor. An unrelated atomic differential supplies no validation of these producer repairs; defer differential work until the group gains admissions. No new execution or admission gain follows from this saved-log audit.
+
 The [stricter-image prepared batch/CSV](../history/wk-runs/wk-busybox-prepared-20261014T103220Z/analysis.md)
 contains one `no_diagnostic` row whose actual tail says `callback function not
 static` after instruction48 in `__hrtimer_setup`. The generic reader now
