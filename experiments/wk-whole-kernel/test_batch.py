@@ -444,6 +444,35 @@ processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
             self.assertEqual(classify(verifier_failure(raw + '37: (95) exit\n')[0]),
                              'no_diagnostic')
 
+    def test_native_pointee_and_buffer_contract_diagnostics(self):
+        # Open-boundary KVM: __d_free 13300 and memdup_user. These are
+        # terminating call failures, although the older whitelist missed them.
+        messages = [
+            ('arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar', 'btf_prototype'),
+            ('arg#1 nonzero byte count requires a non-NULL buffer', 'pointer_provenance'),
+        ]
+        for message, category in messages:
+            raw = ('Validating source() func#1...\n10: (85) call native#45685\n' +
+                   message + '\nprocessed 9 insns (limit 1000000)\n')
+            self.assertEqual(verifier_failure(raw), (message, 10))
+            self.assertEqual(classify(message), category)
+            row = dict(function='source', id=0, compiled=True)
+            apply_verdict(row, dict(rc=-22), raw, '')
+            self.assertEqual(row['own_body_verdict'], 'rejected')
+            self.assertEqual(row['verifier_message'], message)
+            self.assertEqual(owner(cause(row), []), 'V')
+            continued = raw + '11: (95) exit\n'
+            self.assertEqual(classify(verifier_failure(continued)[0]), 'no_diagnostic')
+
+    def test_native_pointee_cause_does_not_split_by_record_spelling(self):
+        keys = set()
+        for index, kind, name in [(0, 'STRUCT', 'kmem_cache'), (1, 'STRUCT', 'dentry'), (2, 'UNKNOWN', '')]:
+            text = f'arg#{index} pointer type {kind} {name} must point to scalar, or struct with scalar'
+            row = dict(compiled=True, verification='verifier_failure',
+                       verifier_class=classify(text), verifier_message=text)
+            keys.add(cause(row))
+        self.assertEqual(keys, {'btf_prototype: native argument pointee must be scalar or a scalar-only struct'})
+
     def test_unregistered_koperation_is_not_a_budget_or_body_rejection(self):
         # Actual wk-20261011T081925Z loads 1256/1309/1606/1611.
         diagnostic = 'kfunc btf_id 28090 is not registered as a KOperation'

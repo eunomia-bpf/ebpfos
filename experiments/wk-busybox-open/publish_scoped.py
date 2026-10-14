@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 from busybox_coverage import measure, trace_names
 from publication import digest, published, submit
-from report import cause as body_cause, enrich_compiler_failures, owner as cause_owner, page_clusters
+from report import (cause as body_cause, enrich_compiler_failures, owner as cause_owner,
+                    page_clusters, refresh_failure_diagnostics)
 
 
 def read(path):
@@ -29,6 +30,19 @@ def table(path, fields, rows):
         writer.writerows(rows)
     if path.stat().st_size > 1_000_000:
         raise ValueError('extract exceeds 1 MB: ' + str(path))
+
+
+def refresh_verifier_causes(raw, rows):
+    """Read actual named checks; changing a parser must preserve admission."""
+    before = {r['function']: tuple(r.get(k) for k in
+              ('compiled', 'admitted', 'closure_complete')) for r in rows}
+    # Metadata-only dependencies have no compile attempt or object. The
+    # full-run refresher's failed-compilation default does not apply to them.
+    refresh_failure_diagnostics(raw, [r for r in rows if r.get('compilation_attempted', True)])
+    after = {r['function']: tuple(r.get(k) for k in
+             ('compiled', 'admitted', 'closure_complete')) for r in rows}
+    if before != after:
+        raise ValueError('diagnostic refresh changed measured admission flags')
 
 
 def retire_intermediates(raw, evidence, build=None, wait=False):
@@ -80,6 +94,7 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False):
     # Re-read named diagnostics with the current reporting normalizer. This
     # changes clusters only; the frozen controller's KVM flags remain intact.
     enrich_compiler_failures(raw, [r for r in rows if r.get('compilation_attempted', True)])
+    refresh_verifier_causes(raw, rows)
     by_name = {r['function']: r for r in rows}
     for root in roots:
         if not root['admitted']:

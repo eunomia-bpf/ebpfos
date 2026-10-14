@@ -4,6 +4,21 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [October 14 scoped BusyBox terminal readback/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-result/analysis.md)
+recurs with 86 `no_diagnostic` roots. Actual retained KVM tails contain 85
+`arg#... pointer type ... must point to scalar, or struct with scalar`
+refusals and one nonzero-count/non-NULL-buffer refusal; the whitelist missed
+both. Match those terminal messages after the last instruction, retain named
+load/subprogram evidence, and group the scalar-pointee requirement independently
+of BTF record spelling. Earlier notes followed by later instructions remain
+nonterminal. All admission/closure flags and 86 evidence positions agree;
+no compiler or KVM replay occurred. The first observer also detects the
+full-run refresher's `not_compiled` default applied to 6,272 metadata-only
+dependencies. Excluding unattempted dependencies preserves their unchecked
+state rather than inventing compilation failures. The original observer
+refusal, prior extracts and corrected readback remain compressed under
+`results/wk-busybox-open-scope-20261014/terminal-diagnostics/`.
+
 The [October 14 whole-image compiler regression triage/CSV](../history/wk-runs/wk-20261014T025937Z-compiler-regressions.md)
 finds eleven losses with `llvm::SplitEdge` under
 `ebpfos::FiniteMemoryLoopIterators::lower`. Progress-log preambles split this

@@ -2,7 +2,7 @@ scope,cause,functions
 own body,unresolved_symbol: unresolved extern or call binding,222
 own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,117
 own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,105
-own body,no_diagnostic,86
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,85
 own body,pointer_provenance: # invalid mem access 'scalar',56
 own body,pointer_provenance: # invalid mem access 'mem_or_null',55
 own body,ownership: # must be referenced or trusted,29
@@ -56,4 +56,5 @@ own body,other: # is ptr_rb_node invalid negative access: off=-#,1
 own body,other: # is ptr_sched_entity invalid negative access: off=-#,1
 own body,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1
 own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,1
+own body,pointer_provenance: nonzero byte count requires a non-NULL buffer,1
 own body,return_abi: At subprogram exit the register # is not a scalar value (mem),1

@@ -175,6 +175,10 @@ def cause(row):
     elif stage == 'elf_section': text = 'function or data section cannot be linked by libbpf'
     elif stage == 'unresolved_symbol': text = 'unresolved extern or call binding'
     elif stage == 'call_structure' and text.startswith('recursive call from '): text = 'recursive call'
+    elif stage == 'btf_prototype' and 'must point to scalar, or struct with scalar' in text:
+        text = 'native argument pointee must be scalar or a scalar-only struct'
+    elif stage == 'pointer_provenance' and 'nonzero byte count requires a non-NULL buffer' in text:
+        text = 'nonzero byte count requires a non-NULL buffer'
     else:
         # Stock messages include our encoded body name (or a legacy debug
         # name). It identifies evidence, not a different prototype failure.

@@ -105,8 +105,8 @@ clear_inode,own_body_admitted,gained,False,True,,,callee closure not complete
 current_save_fsgs,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
 current_time,own_body_admitted,gained,False,True,,,
 d_flags_for_inode,own_body_admitted,gained,False,True,,,
-find_mergeable_anon_vma,own_body_admitted,lost,True,False,no_diagnostic,V,
-find_task_by_pid_ns,own_body_admitted,lost,True,False,no_diagnostic,V,
+find_mergeable_anon_vma,own_body_admitted,lost,True,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+find_task_by_pid_ns,own_body_admitted,lost,True,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
 flush_smp_call_function_queue,own_body_admitted,gained,False,True,,,
 flush_tlb_one_user,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,SC,
 get_next_ino,own_body_admitted,gained,False,True,,,
@@ -118,8 +118,8 @@ kernfs_active,own_body_admitted,gained,False,True,,,
 legitimize_links,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
 lru_add_drain,own_body_admitted,gained,False,True,,,
 memalloc_apply_gfp_scope,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
-mmap_action_prepare,own_body_admitted,lost,True,False,no_diagnostic,V,
-prep_new_page,own_body_admitted,lost,True,False,no_diagnostic,V,
+mmap_action_prepare,own_body_admitted,lost,True,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
+prep_new_page,own_body_admitted,lost,True,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,
 randomize_page,own_body_admitted,gained,False,True,,,
 randomize_stack_top,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
 raw_irqentry_exit_cond_resched,own_body_admitted,gained,False,True,,,loaded global bodies not admitted

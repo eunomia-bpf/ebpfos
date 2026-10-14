@@ -1,4 +1,4 @@
-"""Publication-order controls for destructive scoped intermediate retirement."""
+"""Saved-diagnostic and publication-order controls for scoped results."""
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -9,6 +9,26 @@ spec = importlib.util.spec_from_file_location('scoped_publisher',
     Path(__file__).with_name('publish_scoped.py'))
 publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
+
+
+class DiagnosticRefreshTests(unittest.TestCase):
+    def test_metadata_only_dependencies_remain_unchecked_without_compilation(self):
+        metadata = dict(function='beyond_failed_body', compiled=False, admitted=False,
+                        closure_complete=False, compilation_attempted=False,
+                        own_body_verdict='not_checked')
+        measured = dict(function='measured', compiled=True, admitted=False, closure_complete=False)
+        with patch.object(publisher, 'refresh_failure_diagnostics') as refresh:
+            publisher.refresh_verifier_causes(Path('/saved'), [metadata, measured])
+        refresh.assert_called_once_with(Path('/saved'), [measured])
+        self.assertEqual(metadata['own_body_verdict'], 'not_checked')
+
+    def test_parser_refresh_cannot_silently_change_measured_admission(self):
+        row = dict(function='measured', compiled=True, admitted=True, closure_complete=True)
+        def drift(raw, rows):
+            rows[0]['admitted'] = False
+        with patch.object(publisher, 'refresh_failure_diagnostics', side_effect=drift):
+            with self.assertRaisesRegex(ValueError, 'changed measured admission'):
+                publisher.refresh_verifier_causes(Path('/saved'), [row])
 
 
 class RetirementTests(unittest.TestCase):
