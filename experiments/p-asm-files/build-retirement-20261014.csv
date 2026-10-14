@@ -1,0 +1,18 @@
+tree,action,retained,retained_files,old_allocated_bytes,inputs_unchanged
+p-formatted-bindings-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-formatted-bindings-20261014,4,413249536,True
+p-formatted-prefix-20261014,deleted obsolete build,,0,418512896,True
+p-native-adapter-compose-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-adapter-compose-20261014,4,423133184,True
+p-native-assembly-frontier-20261014,deleted obsolete build,,0,8392704,True
+p-native-hardware-bulk-20261014,deleted obsolete build,,0,415965184,True
+p-native-live-retain-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-live-retain-20261014,4,420823040,True
+p-native-next-layer-bulk-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-next-layer-bulk-20261014,4,418234368,True
+p-native-retain-frontier-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-retain-frontier-20261014,4,1395003392,True
+p-native-retained-aliases-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-retained-aliases-20261014,4,424390656,True
+p-native-source-alias-bulk-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-source-alias-bulk-20261014,4,434700288,True
+p-native-source-frontier-20261014,deleted obsolete build,,0,807718912,True
+p-native-strict-frontier-20261014,deleted obsolete build,,0,397791232,True
+p-native-unused-bulk-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-native-unused-bulk-20261014,4,420950016,True
+p-native-unused-followup-20261014,deleted obsolete build,,0,398204928,True
+p-remaining-bindings-bulk-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-remaining-bindings-bulk-20261014,4,410595328,True
+p-trace-bindings-bulk-20261014,retired build; WK input alias,.build/wk-whole-kernel/native-inputs/p-trace-bindings-bulk-20261014,4,414117888,True
+p-unified-native-20261014,deleted obsolete build,,0,404361216,True

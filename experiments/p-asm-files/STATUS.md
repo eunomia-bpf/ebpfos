@@ -4,6 +4,11 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Build retirement/CSVs](build-retirement-20261014.md):19→2 P build trees.
+Ten queued image inputs retain four files each through WK-owned filesystem
+links; old paths and queued hashes remain valid. No canonical data copies,
+raw deletion, compiler/KVM run or admission change.
+
 [Remaining original native bindings/CSVs](native-binding-bulk-20261014.md):
 27 missing original functions register in bulk,44 affected roots; leading
 worklist dependency370 overlapping BusyBox paths. KVM5,622 IDs (5,594+1+27),

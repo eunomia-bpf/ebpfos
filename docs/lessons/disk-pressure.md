@@ -403,6 +403,13 @@ Linux final link, complete5,594 old BTF-graph comparisons and KVM registration
 original-body rewrite. Compressed `missing-native-members.json.gz` and final
 commands remain under `results/p-native-record-abi-20261014/`.
 
+P's [published-build retirement/CSVs](../../experiments/p-asm-files/build-retirement-20261014.md)
+reduces19 build trees to2 while ten WK queues still need their images. Preserve
+only the four consumed files via same-filesystem links, atomically exchange
+the old build root for its WK input alias, then remove intermediates. Actual
+queued paths and hashes stay valid; no image/IR/BTF bytes copied or raw deleted.
+Compressed commands/readback: `results/p-build-retirement-20261014/`.
+
 ## Graph payload mistaken for a command log, 2026-10-14
 
 The [WK preparation recovery and CSV](../history/wk-runs/wk-20261014T114931Z-load-preparation-recovery.md) reproduce `KeyError: rc` on real unit 597: the cache saver inspected the retained native source graph as a command receipt. The join stopped reporting after 100 preparations while its executor continued queued work, retaining 149 scratch directories and 9.44 GB. Retain auxiliary JSON unchanged, inspect exits only in command logs, and require command evidence; 23 preparation controls pass. Stop the affected controller before disk exhaustion, publish the inventory/compressed preparation outcomes before scratch retirement, then resume its frozen compilation and saved objects. A reproduction supports this diagnosis without pretending the unavailable live traceback was captured. No KVM admission follows from successful host preparation.

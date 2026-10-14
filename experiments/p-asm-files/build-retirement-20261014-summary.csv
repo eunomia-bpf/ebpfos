@@ -1,0 +1,9 @@
+metric,value
+before,19
+retired,17
+remaining,p-native-binding-bulk-20261014;p-native-record-abi-20261014
+queued_file_reads,120
+new_compiler_calls,0
+new_kvm_calls,0
+canonical_data_copied,False
+raw_deleted,False
