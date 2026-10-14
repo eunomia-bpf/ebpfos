@@ -1,5 +1,5 @@
 metric,value
-revision,b9fdf7592da01ecbe1b7690d05b477b0e79454e8
+revision,bad0f597176b4e95f7671988cf7a4bb881e048aa
 entries,1549
 sources,1593
 contracts,69
@@ -30,4 +30,15 @@ preceding_published_scoped_admitted_bodies,97
 new_support_candidates_vs_original_baseline,31
 newly_admitted_available_native_candidate_count,27
 next_boundary_support,"latest audited predecessor admissions, selected after predecessor publication"
-queue_controller_pid,1534189
+queue_controller_pid,1559216
+queued_compiler_change,ca6cc33e9
+U_focused_own_body_gain,0
+U_focused_full_load_gain,0
+SC_prior_image_focused_admitted_gain,2
+active_scope_compiler_unchanged,e88632190
+compiler_workers,2
+load_preparation_workers,6
+KVM_workers,1
+guest_cpus,4
+guest_memory_mb,4096
+verifier_limits_changed,False

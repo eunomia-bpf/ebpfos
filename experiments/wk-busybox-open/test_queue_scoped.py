@@ -75,7 +75,7 @@ class SerializedRerun(unittest.TestCase):
             plan = dict(previous_raw=str(root / 'previous'), inputs={str(metadata):
                 hashlib.sha256(metadata.read_bytes()).hexdigest()}, definition_json=str(metadata),
                 kernel_build='image', native_set='native.def', revision='committed compiler',
-                jobs=2, inventory_reader='metadata-only reader')
+                jobs=2, load_jobs=6, inventory_reader='metadata-only reader')
             with patch.object(queue_scoped, 'ready', return_value=True), \
                     patch.object(queue_scoped, 'submit') as publish, \
                     patch.object(queue_scoped.subprocess, 'Popen') as start:
@@ -85,6 +85,8 @@ class SerializedRerun(unittest.TestCase):
                 compiler_argv = start.call_args_list[0].args[0]
                 self.assertEqual(compiler_argv[compiler_argv.index('--revision') + 1], plan['revision'])
                 self.assertEqual(compiler_argv[compiler_argv.index('--admitted-baseline') + 1], plan['previous_raw'])
+                self.assertEqual(compiler_argv[compiler_argv.index('--jobs') + 1], '2')
+                self.assertEqual(compiler_argv[compiler_argv.index('--load-jobs') + 1], '6')
                 publisher_argv = start.call_args_list[1].args[0]
                 self.assertEqual(publisher_argv[publisher_argv.index('--previous-scoped') + 1], plan['previous_raw'])
                 self.assertEqual(record['compiled'], 'pending')

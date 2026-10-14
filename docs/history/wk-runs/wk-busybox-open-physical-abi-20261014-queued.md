@@ -8,8 +8,8 @@ budgets stay unchanged. [Key inputs and controls](wk-busybox-open-physical-abi-2
 
 The existing `065004Z` controller keeps its compiler, image and boundary.
 A serialized launcher waits for its real result/audit and pushed analysis/CSV
-receipt before starting the next scoped run. It pins compiler `b9fdf7592`
-(including P's committed ABI exporter), consumes canonical assets in place,
+receipt before starting the next scoped run. It pins compiler `bad0f5971`
+(including P's ABI exporter and U's checked-forwarder contracts), consumes canonical assets in place,
 uses P9 caches, keeps newly admitted predecessor bodies as eBPF support,
 and compares all named compiled/own-body/closure gains and
 losses against the preceding scoped cohort. Admission remains **unmeasured**.
@@ -41,3 +41,24 @@ roots. The next selector supplements the existing admitted support set from
 its own audited predecessor, so these names keep real bodies and are checked
 again on the new image. The active controller uses its already loaded recipe.
 Actual membership readback and six controls remain in the compressed handoff.
+
+
+The queued compiler refresh includes U `ca6cc33e9`, whose focused 29-function
+comparison reported zero own-body or full-load gains: eleven objects gained
+fourteen required contracts and rejected untyped measurement callers.
+[U's evidence/CSV](../../../experiments/u-imports/native-trust-contracts-20261014/analysis.md).
+SC's completed 222-root symbol readback reports two admissions against the
+older WK scope on another image; its initializer repair is already in the
+active compiler. [SC's evidence/CSV](../../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md).
+Neither focused result becomes a WK gain. The active `065004Z` inputs and
+whole-image resume checkpoint remain fixed. Compressed refresh receipt is
+`results/wk-busybox-open-scope-20261014T065004Z/next-physical-abi/compiler-refresh.json.gz`.
+
+
+The next controller separates host load preparation from compilation: two
+compiler workers, six preparation workers (the existing full-run setting),
+and one KVM worker. The current two-worker preparation stays unchanged.
+Guest four-CPU/4,096-MiB configuration and verifier limits do not change.
+Six host controls pass, including the serialized launch's independent worker
+arguments and captured controller source. No preparation speedup is claimed;
+actual controls and scheduling receipt are compressed under the same handoff.

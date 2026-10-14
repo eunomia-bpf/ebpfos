@@ -52,6 +52,7 @@ def launch(plan, repository=ROOT):
             '--build', str(build), '--raw', str(raw), '--kernel-build', plan['kernel_build'],
             '--native-set', plan['native_set'], '--definition-json', str(definition),
             '--revision', plan['revision'], '--jobs', str(plan['jobs']),
+            '--load-jobs', str(plan.get('load_jobs', plan['jobs'])),
             '--inventory-reader', plan['inventory_reader'],
             '--admitted-baseline', plan['previous_raw']]
     record = dict(plan, raw=str(raw.relative_to(repository)), build=str(build),

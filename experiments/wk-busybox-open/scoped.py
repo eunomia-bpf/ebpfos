@@ -167,6 +167,8 @@ def measure(args):
     identity=dict(scope='1012 original BusyBox roots and necessary real callee units',git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    load_jobs=args.load_jobs or args.jobs
+    identity['load_preparation_workers']=load_jobs
     if args.admitted_baseline:
         identity['admitted_baseline']=str(args.admitted_baseline.resolve())
         identity['retained_ebpf_support_bodies']=len(admitted)
@@ -327,7 +329,7 @@ def measure(args):
                 compiler_message='uncompiled dependency beyond a failed body; no compile attempt',
                 dependency_status='dependency not compiled',own_body_verdict='not_checked',
                 verification='dependency_not_compiled')
-        runner.assemble_all(build,raw,prepared,inventory,rows,args.jobs,indices=root_ids)
+        runner.assemble_all(build,raw,prepared,inventory,rows,load_jobs,indices=root_ids)
         refresh_preparation_failures(raw,list(rows.values()))
         ready=[i for i in root_ids if rows[i]['verification']=='ready']
         print('scoped roots',len(root_ids),'compiled',sum(rows[i]['compiled'] for i in root_ids),'loads',len(ready),flush=True)
@@ -399,6 +401,8 @@ if __name__=='__main__':
     for name in ['build','raw','kernel-build','native-set','definition-json']:
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--revision',required=True);parser.add_argument('--jobs',type=int,default=2)
+    parser.add_argument('--load-jobs',type=int,
+        help='host load-preparation workers; compiler workers and KVM configuration are unchanged')
     parser.add_argument('--inventory-reader',type=Path)
     parser.add_argument('--admitted-baseline',type=Path,
         help='keep audited own-body admissions from the preceding scoped run as real eBPF support')
