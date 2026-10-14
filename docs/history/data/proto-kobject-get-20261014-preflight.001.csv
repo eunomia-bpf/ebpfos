@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+proto-kobject-get-20261014-preflight/build.log.gz,1,observation,text,In file included from experiments/proto/kobject-get-verified-steps/shape.cpp:3:
+proto-kobject-get-20261014-preflight/build.log.gz,2,observation,text,experiments/proto/kobject-get-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,rows,1
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,1
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,1
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],kobject_get_unless_zero
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],?
+proto-kobject-get-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+proto-kobject-get-20261014-preflight:artifact-counts,0,json,regular_files,8
+proto-kobject-get-20261014-preflight:artifact-counts,0,json,member_bytes,63753
+proto-kobject-get-20261014-preflight:artifact-counts,0,json,extensions..gz,8

@@ -1,0 +1,53 @@
+# rt-vma-dentry-regression-20261014-01
+
+Recorded 2026-10-10 from `results/rt-vma-dentry-regression-20261014-01`. Run date 2026-10-14 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is rt vma dentry regression 20261014 01. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `rt-vma-dentry-regression-20261014-01/component2-ir.log.gz`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !266, globals: !847, splitDebugInlining: false, nameTableKind: None)
+- `rt-vma-dentry-regression-20261014-01/component2-ir.log.gz`: !864 = distinct !DICompileUnit(language: DW_LANG_C11, file: !865, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+- `rt-vma-dentry-regression-20261014-01/component2-ir.log.gz`: !866 = distinct !DICompileUnit(language: DW_LANG_C11, file: !867, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+
+Observed results (source statements, including failed attempts):
+
+- `rt-vma-dentry-regression-20261014-01/component2-ir.log.gz`: !3611 = !DIDerivedType(tag: DW_TAG_member, name: "memory_failure", scope: !3604, file: !3557, line: 100, baseType: !3612, size: 64, offset: 128)
+- `rt-vma-dentry-regression-20261014-01/component2-ir.log.gz`: !7286 = !DIEnumerator(name: "FS_CONTEXT_FAILED", value: 6)
+- `rt-vma-dentry-regression-20261014-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/runtime-compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/runtime-compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/runtime-compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/runtime-compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/runtime-compiler/identities.so", "-
+- `rt-vma-dentry-regression-20261014-01/closure1-memory-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/compiler/assembly.so", "-passes=p-x86-memory-lower", "/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/closure1-optimize.bc", "-o", "/workspaces/repository/results/rt-vma-dentry-regression-20261014-01/work/closure1-memory-lowering.bc"], "rc": 0}
+- `rt-vma-dentry-regression-20261014-01/compiler-record.json.gz`: compiler.loop-counts.so=bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
+- `rt-vma-dentry-regression-20261014-01/native/component-8-verifier.log.gz`: processed 708 insns (limit 1000000) max_states_per_insn 5 total_states 67 peak_states 68 mark_read 0
+- `rt-vma-dentry-regression-20261014-01/native/component-5-verifier.log.gz`: processed 735 insns (limit 1000000) max_states_per_insn 7 total_states 67 peak_states 68 mark_read 0
+- `rt-vma-dentry-regression-20261014-01/native/component-1-verifier.log.gz`: processed 735 insns (limit 1000000) max_states_per_insn 7 total_states 67 peak_states 68 mark_read 0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 226 regular files and read 153 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- rt-vma-dentry-regression-20261014-01/compiled/held.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/ownership.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/timings.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/programs.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/compiled/ordinary.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-vma-dentry-regression-20261014-01/native/held.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+
+14 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [rt-vma-dentry-regression-20261014-01.001.csv](rt-vma-dentry-regression-20261014-01.001.csv), [rt-vma-dentry-regression-20261014-01.002.csv](rt-vma-dentry-regression-20261014-01.002.csv).
