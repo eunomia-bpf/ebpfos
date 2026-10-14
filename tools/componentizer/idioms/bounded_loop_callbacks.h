@@ -161,7 +161,8 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // Moving an address-observed source local into repeated callback stacks
     // needs its own identity/lifetime proof. Keep such functions unchanged.
     for (Instruction &inst : instructions(source))
-      if (isa<AllocaInst>(inst)) return false;
+      if (auto *allocation=dyn_cast<AllocaInst>(&inst);
+          allocation && !returning_steps::stepLocalPacket(*allocation)) return false;
     // The wrapper saves arguments instead of accessing their original output
     // buffers. Preserve the source's checked writable extent while those
     // accesses are still visible; the step and wrapper keep the same contract.

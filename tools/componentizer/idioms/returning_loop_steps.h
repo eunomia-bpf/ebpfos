@@ -108,6 +108,11 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       return refuse("musttail");
     if (auto *allocation = dyn_cast<AllocaInst>(&inst)) {
       if (allocation->getAlign().value() > 8) return refuse("unsupported_local_alignment");
+      if (stepLocalPacket(*allocation)) {
+        prefixLocals.insert(allocation);
+        prefixOrder.push_back(allocation);
+        continue;
+      }
       auto *count = dyn_cast<ConstantInt>(allocation->getArraySize());
       if (!count || !count->isOne() || !carried(allocation->getAllocatedType()))
         return refuse("unsupported_local_storage");
@@ -308,9 +313,9 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   IRBuilder<> guard(entry);
   guard.CreateCondBr(guard.CreateICmpEQ(&record,
       ConstantPointerNull::get(cast<PointerType>(record.getType()))), invalid, dispatchBlock);
-  // Keep source objects as fixed stack objects. Only their allocation moves
-  // to the physical entry; all lifetime, initialization and address effects
-  // remain on the original initial path and cannot replay on a pending call.
+  // Keep fixed stack objects at the physical entry. Prefix objects retain
+  // their initial-path effects; a step-local packet retains its complete
+  // initialization/call/lifetime span in its original block on every visit.
   for (AllocaInst *allocation : prefixOrder)
     allocation->moveBefore(entry->getTerminator());
   IRBuilder<> builder(dispatchBlock);

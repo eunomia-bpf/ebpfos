@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[Step-local packets/CSV](step-local-packets-20261014/analysis.md): the five remaining U regressions gain two named bodies, zero full loads. BTF argument indexing and trace argument-type comparison now reach callee loops; three other loads stop before instruction analysis without a terminal diagnostic. All sixteen controls retain admission; 2,048 complete packet-loop calls match separate native Linux. All authority tables stay exact. Both allocator closures remain blocked by nullable metadata pointers. WK pending; annotations +0, total 1.
+
 [Read-loop regressions/CSV](loop-reader-regressions-20261014/analysis.md): the complete 16-function U loss group gains ten full KVM loads; all ten bitmap scans recover after ordinary-reader inspection. Five V controls retain admission, and 2,048 bitmap/clump executions match separate native Linux. Five U losses remain at jump/instruction limits; parameqn already admits with preceding U changes. Both allocator closures still stop on nullable metadata arithmetic. Containing WK pending. Annotations +0, total 1.
 
 [Core registration diagnostic/CSV](core-registration-20261014/analysis.md): P kernel `00643093e` supersedes U's uncommitted hook change, which has been removed. The 38-function comparison has stale embedded call IDs and claims zero admissions. Latest WK lists 14 U loop-related losses for triage; both allocator closures still stop on nullable metadata pointers. New annotations 0; existing total 1.

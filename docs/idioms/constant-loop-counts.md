@@ -30,6 +30,15 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Step-local argument arrays](../../experiments/u-imports/step-local-packets-20261014/analysis.md)
+retain their physical stack storage when their complete initialization,
+single checked read call and full-object lifetime fit in one basic block.
+Both caller and callee uses must exclude address observation, capture and
+mutation. The allocation dominates every resumed path; its original effects
+stay in that block and no array state crosses a backedge cut. Larger or
+unproved objects retain the existing restrictions. This adds no source cap
+or pointer/field contract.
+
 [Separate source loops](../../experiments/u-imports/sequential-loop-group-20261014/analysis.md)
 are planned together before generated calls change source memory attributes.
 Every unbounded loop must have its own complete-state bound; nested or

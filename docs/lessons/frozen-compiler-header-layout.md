@@ -1,5 +1,7 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The October14 [step-local packet comparison/CSV](../../experiments/u-imports/step-local-packets-20261014/analysis.md) exposed another mixed-header comparison: replacing three old frozen headers with current files also imported previously committed read-address changes. All control objects changed, so that arm could not isolate the scratch-array rule. Rebuilding both arms from one committed source archive restores six changed objects and preserves every authority table. A new diagnostic field in a shared C++ plan was removed too; keep shared layouts stable when other frozen plugins consume them. The mixed comparisons remain compressed and receive no causal admission credit.
+
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
 The [APIC hardware binding check/CSV](../../experiments/sc-static-calls/NATIVE-APIC-20261013.md)
