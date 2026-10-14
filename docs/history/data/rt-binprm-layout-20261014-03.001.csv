@@ -1,0 +1,970 @@
+member,line_in_preview,record,key,value
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/migration-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/migration-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry1-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-types.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry1-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution_effects-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/execution_effects-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-DRT_TIME_VARIANT=1"", ""-DRT_BINPRM_SOURCE=bprm_stack_limits"", ""-Drt_binprm_entry=native_binprm_entry_1"", ""-Drt_binprm_owned=native_binprm_owned"", ""-Drt_binprm_hold=native_binprm_hold"", ""-Drt_binprm_license=native_binprm_license_1"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_component.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,DRT_TIME_VARIANT,"1"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,DRT_BINPRM_SOURCE,"bprm_stack_limits"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_entry,"native_binprm_entry_1"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_owned,"native_binprm_owned"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_license,"native_binprm_license_1"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/entry1-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-refine.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"","
+rt-binprm-layout-20261014-03/manager-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-refine.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"","
+rt-binprm-layout-20261014-03/entry1-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-binprm-layout-20261014-03/build-typed-migration.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/migrate/typed_migration.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/typed-migration""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-typed-migration.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-typed-migration.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-typed-migration.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !73, globals: !152, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,351,observation,text,"!178 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,694,observation,text,"!521 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !518, file: !418, line: 625, baseType: !78, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,1588,observation,text,"!1415 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1294, file: !1229, line: 100, baseType: !1416, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,3626,observation,text,"!3453 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3450, file: !3043, line: 1797, baseType: !151, size: 64, offset: 64)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,3774,observation,text,"!3601 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3592, file: !3073, line: 1720, baseType: !428, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,5233,observation,text,"!5060 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5047, file: !3043, line: 1318, baseType: !581, size: 8, offset: 392)"
+rt-binprm-layout-20261014-03/entry2-ir.log.gz,5250,observation,text,"!5077 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5072, file: !3043, line: 1787, baseType: !581, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-binprm-layout-20261014-03/v2-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-assembly.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-assembly.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"","
+rt-binprm-layout-20261014-03/v2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v2-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-idioms.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"","
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"","
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/entry2-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-binprm-layout-20261014-03/entry2-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-memory-lowering.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry2-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-binprm-layout-20261014-03/link-component2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/elf-link"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/component2.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/link-component2.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,stock_baseline,null
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-binprm-layout-20261014-03/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-vm-registered-direct-20261013-02/work.tar.gz
+rt-binprm-layout-20261014-03/layout-schema.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_layout_schema.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/schema.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/layout-schema.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/link-component1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/elf-link"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/component1.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/link-component1.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/assemble-manager.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/load.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/drain.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/link.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/effects.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution_effects.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_effects.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/registered_entry.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/migration.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_migration.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/owner.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/binprm-layout-storage.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/assemble-manager.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-refine.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"","
+rt-binprm-layout-20261014-03/v2-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-optimize.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/entry2-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-binprm-layout-20261014-03/work-archive-verified.json.gz,0,json,files,132
+rt-binprm-layout-20261014-03/work-archive-verified.json.gz,0,json,scope,Complete failed preparation archived and regular-file bytes verified; expanded work retained until analysis/CSV push.
+rt-binprm-layout-20261014-03/wheel-source-c-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/export-abi"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source-export.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/wheel-source-c-abi.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-types.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v2-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-types.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,observation,text,"{""call_parameters"":55,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":123,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,call_parameters,55
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,container_relations,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,field_accesses,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,forward_enums,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,import_prototypes,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,pointer_values,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,prototypes,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,read_chain_loads,123
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-binprm-layout-20261014-03/manager-types.log.gz,3,json_log_field,user_address_copies,0
+rt-binprm-layout-20261014-03/v1-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-assembly.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-assembly.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"","
+rt-binprm-layout-20261014-03/v1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v1-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-binprm-layout-20261014-03/entry1-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-emit.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-emit.log.gz,1,field,mtriple,"bpf"","
+rt-binprm-layout-20261014-03/entry1-emit.log.gz,1,field,mcpu,"v3"","
+rt-binprm-layout-20261014-03/entry1-emit.log.gz,1,field,filetype,"obj"","
+rt-binprm-layout-20261014-03/entry1-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DRT_TIME_VARIANT=1"", ""-DRT_BINPRM_SOURCE=v1_bprm_stack_limits"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_component.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-source.log.gz,1,field,DRT_TIME_VARIANT,"1"","
+rt-binprm-layout-20261014-03/entry1-source.log.gz,1,field,DRT_BINPRM_SOURCE,"v1_bprm_stack_limits"","
+rt-binprm-layout-20261014-03/link-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/link.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/link-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/program_effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_effects-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/program_effects-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/owner-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_runtime.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/owner.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/owner-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-prepared.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"","
+rt-binprm-layout-20261014-03/manager-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-binprm-layout-20261014-03/program-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-memory-lowering.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/manager-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-binprm-layout-20261014-03/linux-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-ffunction-sections"", ""-fdata-sections"", ""-c"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/linux-time-native.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/linux-time-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/linux-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/binprm-layout-storage-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_layout_storage.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/binprm-layout-storage.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/binprm-layout-storage-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-refine.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"","
+rt-binprm-layout-20261014-03/entry2-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-binprm-layout-20261014-03/link-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/link-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/link-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/link-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/link-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/link-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/link-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/link-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-DRT_TIME_VARIANT=2"", ""-DRT_BINPRM_SOURCE=bprm_stack_limits"", ""-Drt_binprm_entry=native_binprm_entry_2"", ""-Drt_binprm_owned=native_binprm_owned"", ""-Drt_binprm_hold=native_binprm_hold"", ""-Drt_binprm_license=native_binprm_license_2"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_component.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,DRT_TIME_VARIANT,"2"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,DRT_BINPRM_SOURCE,"bprm_stack_limits"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_entry,"native_binprm_entry_2"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_owned,"native_binprm_owned"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_license,"native_binprm_license_2"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/entry2-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/work-retired.json.gz,0,json,files,132
+rt-binprm-layout-20261014-03/work-retired.json.gz,0,json,expanded_bytes,23919819
+rt-binprm-layout-20261014-03/work-retired.json.gz,0,json,analysis_commit,64fc8d7021fe36ae7514ada476a84a72a2819583
+rt-binprm-layout-20261014-03/work-retired.json.gz,0,json,archive,work.tar.gz
+rt-binprm-layout-20261014-03/work-retired.json.gz,0,json,scope,Own failed preparation only; byte-verified compressed archive retained after analysis/CSV push.
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,added,reserved
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,converted_leaves,0
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,copied,1
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,default,0
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,from,bf167f596b2117feb25b3e483a10a15e1483807229b48ba32866196a9e747d43
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,guarded_leaves,28
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,inverse_requires_current_default,true
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,new_size,416
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,new_type,rt_binprm_record_v2
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,old_size,408
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,old_type,rt_binprm_record
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,requires_null_pointers,true
+rt-binprm-layout-20261014-03/migration.json.gz,0,json,to,98df159ebfe4d9d620c9f9d0d4b7268639472ae55f3ccaba32c6d0f2c7f40a0a
+rt-binprm-layout-20261014-03/build-prepare.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fPIC"", ""-shared"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-prepare.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-prepare.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/drain.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/drain-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_runtime.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/owner-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/owner-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry2-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DRT_TIME_VARIANT=2"", ""-DRT_BINPRM_SOURCE=v2_bprm_stack_limits"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_component.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-source.log.gz,1,field,DRT_TIME_VARIANT,"2"","
+rt-binprm-layout-20261014-03/entry2-source.log.gz,1,field,DRT_BINPRM_SOURCE,"v2_bprm_stack_limits"","
+rt-binprm-layout-20261014-03/build-imports.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/compiled_imports.cpp"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/imports""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-imports.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-imports.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-imports.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-types.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,call_parameters,1
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,container_relations,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,field_accesses,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,forward_enums,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,import_prototypes,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,pointer_values,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,prototypes,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,read_chain_loads,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-binprm-layout-20261014-03/v1-types.log.gz,3,json_log_field,user_address_copies,0
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-source.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-idioms.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"","
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"","
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/v1-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-binprm-layout-20261014-03/execution_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution_effects.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/execution_effects-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-memory-lowering.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v1-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-binprm-layout-20261014-03/execution-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/execution-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,btf_name,rt_binprm_entry
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct rt_binprm_request)""]]"
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,layouts_hash,def7f1757b5a1acadd904e895b2042f441ca5e939e7af3ccedf77a5dbdccd5b5
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,prototype_hash,ff9545ecf93ca246bc3231c2d8b23b6f9841433663f0d741bfbcc06466964bbd
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,symbol,rt_binprm_entry
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,symbol_hash,49e31f74b445e6e41cb8b01e523e6f07d6ad06539336a9649a927198c436714a
+rt-binprm-layout-20261014-03/contract2.json.gz,0,json,type_versions,"{""rt_binprm_hold"":""4fd32249b84ff299b56412e698990ac401db7a7f49756df54b0ba4005ea1d4e1"",""rt_binprm_record_v2"":""dcfbed774e6b293214b5ba265fae5f6182f2e83321b29a6e8df5a73fc362a358"",""rt_binprm_request"":""c2ce7f91b05480e15ce283b37e84c67b946c923f189e93165689685203f4267e""}"
+rt-binprm-layout-20261014-03/v2-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-emit.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-emit.log.gz,1,field,mtriple,"bpf"","
+rt-binprm-layout-20261014-03/v2-emit.log.gz,1,field,mcpu,"v3"","
+rt-binprm-layout-20261014-03/v2-emit.log.gz,1,field,filetype,"obj"","
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,rows,0
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns.length,12
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[0],function
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[1],argument
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[2],type
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[3],field
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[4],offset
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[5],bytes
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[6],volatile
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[7],atomic
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[8],stride
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[9],count
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[10],pointer_clear
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,columns[11],pointer_argument
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,malformed_rows,0
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,header_recognized,true
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,preface.length,0
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,schema_known,true
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,schema_source,named header
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,outcomes.length,0
+rt-binprm-layout-20261014-03/writes.tsv.gz,0,json,small_rows.length,0
+rt-binprm-layout-20261014-03/registered_entry-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/registered_entry.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/registered_entry.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/registered_entry-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/report-archive-not-ready.log.gz,6,observation,text,"failed=retained_work_members(a.attempts[-1],objects)"
+rt-binprm-layout-20261014-03/report-archive-not-ready.log.gz,6,field,failed,"retained_work_members(a.attempts[-1],objects)"
+rt-binprm-layout-20261014-03/report-archive-not-ready.log.gz,20,observation,text,FileNotFoundError: [Errno 2] No such file or directory: 'results/rt-binprm-layout-20261014-03.tar.gz'
+rt-binprm-layout-20261014-03/migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/migration.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/migration-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-imports.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/imports"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-assembly-requirements.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-bound.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-imports.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-fixture-types.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/idioms/write_contract.cpp"", ""/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/write-contract""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-fixture-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-fixture-types.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-fixture-types.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-idioms.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"","
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"","
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/manager-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-binprm-layout-20261014-03/entry2-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-bound.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-prepared.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"","
+rt-binprm-layout-20261014-03/entry2-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/effects-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/effects-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/build-export-abi.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/export_abi.cpp"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/export-abi""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-export-abi.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-export-abi.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-export-abi.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/v1-names.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/version"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-source.bc"", ""v1_""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-names.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-types.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,call_parameters,1
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,container_relations,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,field_accesses,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,forward_enums,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,import_prototypes,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,pointer_values,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,prototypes,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,read_chain_loads,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-binprm-layout-20261014-03/v2-types.log.gz,3,json_log_field,user_address_copies,0
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/execution-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/v2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-ir.log.gz,118,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,378,observation,text,"!271 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !268, file: !166, line: 625, baseType: !34, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,1276,observation,text,"!1169 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1048, file: !983, line: 100, baseType: !1170, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,3316,observation,text,"!3209 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3206, file: !2799, line: 1797, baseType: !181, size: 64, offset: 64)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,3464,observation,text,"!3357 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3348, file: !2829, line: 1720, baseType: !176, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,4923,observation,text,"!4816 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !4803, file: !2799, line: 1318, baseType: !331, size: 8, offset: 392)"
+rt-binprm-layout-20261014-03/v2-ir.log.gz,4940,observation,text,"!4833 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !4828, file: !2799, line: 1787, baseType: !331, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-binprm-layout-20261014-03/program-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/program-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/program-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/program-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/program-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/program-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !73, globals: !152, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,351,observation,text,"!178 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,694,observation,text,"!521 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !518, file: !418, line: 625, baseType: !78, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,1588,observation,text,"!1415 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1294, file: !1229, line: 100, baseType: !1416, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,3626,observation,text,"!3453 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3450, file: !3043, line: 1797, baseType: !151, size: 64, offset: 64)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,3774,observation,text,"!3601 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3592, file: !3073, line: 1720, baseType: !428, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,5233,observation,text,"!5060 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5047, file: !3043, line: 1318, baseType: !581, size: 8, offset: 392)"
+rt-binprm-layout-20261014-03/entry1-ir.log.gz,5250,observation,text,"!5077 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5072, file: !3043, line: 1787, baseType: !581, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-binprm-layout-20261014-03/entry1-imports.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/imports"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-assembly-requirements.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-bound.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-imports.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-assembly.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-assembly.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"","
+rt-binprm-layout-20261014-03/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/manager-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-binprm-layout-20261014-03/v1-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-emit.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-emit.log.gz,1,field,mtriple,"bpf"","
+rt-binprm-layout-20261014-03/v1-emit.log.gz,1,field,mcpu,"v3"","
+rt-binprm-layout-20261014-03/v1-emit.log.gz,1,field,filetype,"obj"","
+rt-binprm-layout-20261014-03/manager-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-ir.log.gz,6697,observation,text,"!9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !10, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !11, retainedTypes: !875, globals: !2225, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7332,observation,text,"!644 = !DIEnumerator(name: ""TCX_PASS"", value: 0)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7339,observation,text,"!651 = !DIEnumerator(name: ""XDP_PASS"", value: 2)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7345,observation,text,"!657 = !DIEnumerator(name: ""SK_PASS"", value: 1)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7367,observation,text,"!679 = !DIEnumerator(name: ""BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB"", value: 5)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7410,observation,text,"!722 = !DIEnumerator(name: ""SK_BPF_BYPASS_PROT_MEM"", value: 1010)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7579,observation,text,"!891 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !885, file: !877, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,7795,observation,text,"!1107 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !1098, file: !13, line: 1714, baseType: !903, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,8568,observation,text,"!1880 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !1877, file: !13, line: 7354, baseType: !900, size: 16)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,8757,observation,text,"!2069 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2061, file: !809, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,8841,observation,text,"!2153 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2145, file: !845, line: 11, baseType: !552, size: 32, offset: 352)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,8898,observation,text,"!2210 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !2169, file: !855, line: 55, baseType: !905, size: 64, offset: 551744)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,8919,observation,text,"!2231 = distinct !DICompileUnit(language: DW_LANG_C11, file: !2232, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !2233, retainedTypes: !2301, globals: !2375, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,9070,observation,text,"!2382 = distinct !DICompileUnit(language: DW_LANG_C11, file: !2383, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !2384, retainedTypes: !2385, globals: !3506, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,9088,observation,text,"!2400 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !2394, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,9269,observation,text,"!2581 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !2572, file: !13, line: 1714, baseType: !903, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,10032,observation,text,"!3344 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !3341, file: !13, line: 7354, baseType: !900, size: 16)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,10206,observation,text,"!3518 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3519, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !3520, retainedTypes: !3526, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,10226,observation,text,"!3538 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !3532, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,10407,observation,text,"!3719 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3710, file: !13, line: 1714, baseType: !903, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11170,observation,text,"!4482 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !4479, file: !13, line: 7354, baseType: !900, size: 16)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11344,observation,text,"!4656 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4648, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11366,observation,text,"!4678 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4679, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4680, retainedTypes: !4681, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11381,observation,text,"!4693 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4687, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11396,observation,text,"!4708 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4700, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11409,observation,text,"!4721 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4722, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4680, retainedTypes: !4723, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11423,observation,text,"!4735 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4729, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11438,observation,text,"!4750 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4742, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11439,observation,text,"!4751 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4752, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4753, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11453,observation,text,"!4765 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4759, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11455,observation,text,"!4767 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4768, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4769, retainedTypes: !4773, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11473,observation,text,"!4785 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4779, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11488,observation,text,"!4800 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4792, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11526,observation,text,"!4838 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4839, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4769, retainedTypes: !4840, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11540,observation,text,"!4852 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4846, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11555,observation,text,"!4867 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4859, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11593,observation,text,"!4905 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4906, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4907, retainedTypes: !4908, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11608,observation,text,"!4920 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !4914, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,11789,observation,text,"!5101 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !5092, file: !13, line: 1714, baseType: !903, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12552,observation,text,"!5864 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !5861, file: !13, line: 7354, baseType: !900, size: 16)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12726,observation,text,"!6038 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6030, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12781,observation,text,"!6093 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6094, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4769, retainedTypes: !6095, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12795,observation,text,"!6107 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6101, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12810,observation,text,"!6122 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6114, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12855,observation,text,"!6167 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6168, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !6169, retainedTypes: !6172, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12872,observation,text,"!6184 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6178, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12887,observation,text,"!6199 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6191, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12933,observation,text,"!6245 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6237, file: !6171, line: 11, baseType: !552, size: 32, offset: 352)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12944,observation,text,"!6256 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6257, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !6258, retainedTypes: !6259, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,12959,observation,text,"!6271 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !6265, file: !2387, line: 17, baseType: !552, size: 32, offset: 896)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,13140,observation,text,"!6452 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !6443, file: !13, line: 1714, baseType: !903, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,13903,observation,text,"!7215 = !DIDerivedType(tag: DW_TAG_member, name: ""mtu_result"", scope: !7212, file: !13, line: 7354, baseType: !900, size: 16)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14077,observation,text,"!7389 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7381, file: !3522, line: 23, baseType: !552, size: 32, offset: 320)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14139,observation,text,"!7451 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !7443, file: !6171, line: 11, baseType: !552, size: 32, offset: 352)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14155,observation,text,"!7467 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7468, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !2233, retainedTypes: !7469, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14219,observation,text,"!7531 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14451,observation,text,"!7763 = !DILocalVariable(name: ""error"", scope: !7748, file: !7629, line: 21, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14489,observation,text,"!7801 = !DILocalVariable(name: ""error"", scope: !7786, file: !7787, line: 90, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14595,observation,text,"!7907 = !DILocalVariable(name: ""error"", scope: !7897, file: !7629, line: 29, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14700,observation,text,"!8012 = !DILocalVariable(name: ""error"", scope: !8002, file: !7629, line: 48, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14806,observation,text,"!8118 = !DILocalVariable(name: ""error"", scope: !8108, file: !7787, line: 19, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14807,observation,text,"!8119 = !DILocalVariable(name: ""result"", scope: !8108, file: !7787, line: 21, type: !905)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14870,observation,text,"!8182 = !DILocalVariable(name: ""error"", scope: !8173, file: !7787, line: 34, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14871,observation,text,"!8183 = !DILocalVariable(name: ""result"", scope: !8173, file: !7787, line: 36, type: !905)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14926,observation,text,"!8238 = !DILocalVariable(name: ""error"", scope: !8231, file: !7787, line: 47, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,14961,observation,text,"!8273 = !DILocalVariable(name: ""error"", scope: !8265, file: !7787, line: 58, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,15001,observation,text,"!8313 = !DILocalVariable(name: ""error"", scope: !8303, file: !7787, line: 73, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,15053,observation,text,"!8365 = !DILocalVariable(name: ""error"", scope: !8356, file: !7787, line: 90, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,15147,observation,text,"!8459 = !DILocalVariable(name: ""error"", arg: 5, scope: !8452, file: !8440, line: 7, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,15835,observation,text,"!9147 = !DILocalVariable(name: ""error"", scope: !9130, file: !9131, line: 43, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,15950,observation,text,"!9262 = !DILocalVariable(name: ""error"", scope: !9243, file: !9244, line: 12, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16000,observation,text,"!9312 = !DILocalVariable(name: ""error"", scope: !9301, file: !9244, line: 35, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16093,observation,text,"!9405 = !DILocalVariable(name: ""error"", scope: !9401, file: !9244, line: 25, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16154,observation,text,"!9466 = !DILocalVariable(name: ""error"", scope: !9457, file: !9244, line: 56, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16241,observation,text,"!9553 = !DILocalVariable(name: ""error"", scope: !9534, file: !9535, line: 17, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16242,observation,text,"!9554 = !DILocalVariable(name: ""result"", scope: !9534, file: !9535, line: 18, type: !905)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16389,observation,text,"!9701 = !DILocalVariable(name: ""error"", scope: !9683, file: !9684, line: 16, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16604,observation,text,"!9916 = !DILocalVariable(name: ""error"", scope: !9906, file: !9684, line: 71, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16619,observation,text,"!9931 = !DILocalVariable(name: ""error"", scope: !9922, file: !9684, line: 62, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16687,observation,text,"!9999 = !DILocalVariable(name: ""error"", arg: 4, scope: !9992, file: !9684, line: 78, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16726,observation,text,"!10038 = !DILocalVariable(name: ""error"", arg: 5, scope: !10030, file: !9684, line: 99, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16765,observation,text,"!10077 = !DILocalVariable(name: ""error"", arg: 3, scope: !10072, file: !9684, line: 86, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16809,observation,text,"!10121 = !DILocalVariable(name: ""error"", scope: !10111, file: !9684, line: 115, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16898,observation,text,"!10210 = !DILocalVariable(name: ""error"", scope: !10200, file: !9684, line: 132, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16966,observation,text,"!10278 = !DILocalVariable(name: ""error"", arg: 5, scope: !10270, file: !9684, line: 146, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,16975,observation,text,"!10287 = !DILocalVariable(name: ""error"", arg: 5, scope: !10282, file: !9684, line: 99, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17034,observation,text,"!10346 = !DILocalVariable(name: ""error"", scope: !10339, file: !9684, line: 132, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17219,observation,text,"!10531 = !DILocalVariable(name: ""error"", scope: !10523, file: !10471, line: 36, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17258,observation,text,"!10570 = distinct !DISubprogram(name: ""retain_result"", scope: !10471, file: !10471, line: 22, type: !10571, scopeLine: 23, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !6256, retainedNodes: !10573)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17329,observation,text,"!10641 = !DILocalVariable(name: ""error"", arg: 5, scope: !10633, file: !10471, line: 44, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17468,observation,text,"!10780 = !DILocalVariable(name: ""result"", scope: !10768, file: !2228, line: 51, type: !905)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17755,observation,text,"!11067 = !DILocalVariable(name: ""error"", scope: !11062, file: !7787, line: 47, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17790,observation,text,"!11102 = !DILocalVariable(name: ""error"", scope: !11096, file: !7787, line: 58, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17908,observation,text,"!11220 = !DILocalVariable(name: ""error"", scope: !11211, file: !9535, line: 17, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17909,observation,text,"!11221 = !DILocalVariable(name: ""result"", scope: !11211, file: !9535, line: 18, type: !905)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,17988,observation,text,"!11300 = !DILocalVariable(name: ""error"", scope: !11292, file: !7787, line: 73, type: !552)"
+rt-binprm-layout-20261014-03/manager-ir.log.gz,18258,observation,text,"!11570 = !DILocalVariable(name: ""error"", scope: !11551, file: !9131, line: 11, type: !552)"
+rt-binprm-layout-20261014-03/contract1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/component1.o"", ""rt_binprm_entry"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract1.bin"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract1.json"", ""--storage-type"", ""rt_binprm_record"", ""--storage-type"", ""rt_binprm_hold""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/contract1.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-emit.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-emit.log.gz,1,field,mtriple,"bpf"","
+rt-binprm-layout-20261014-03/manager-emit.log.gz,1,field,mcpu,"v3"","
+rt-binprm-layout-20261014-03/manager-emit.log.gz,1,field,filetype,"obj"","
+rt-binprm-layout-20261014-03/v1-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-prepared.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"","
+rt-binprm-layout-20261014-03/v1-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-idioms.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"","
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"","
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/entry1-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-binprm-layout-20261014-03/load-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/load-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/load-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/load-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/load-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/load-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/load-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/load-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry1-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-assembly.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-assembly.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"","
+rt-binprm-layout-20261014-03/entry1-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry1-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-optimize.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/entry1-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-binprm-layout-20261014-03/contract2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/component2.o"", ""rt_binprm_entry"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract2.bin"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract2.json"", ""--storage-type"", ""rt_binprm_record_v2"", ""--storage-type"", ""rt_binprm_hold""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/contract2.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_layout_storage.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/binprm-layout-storage-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/binprm-layout-storage-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-optimize.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/manager-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/registered_entry.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/registered_entry-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/registered_entry-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/effects.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/effects-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/fixture-types.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/write-contract"", ""--audit-only"", ""--input"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source.bc"", ""--out"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/audit.bc"", ""--report"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/writes.tsv"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--header"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/binprm_types.h"", ""--type"", ""linux_binprm""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/fixture-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/drain-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/drain-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/v1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-ir.log.gz,118,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,378,observation,text,"!271 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !268, file: !166, line: 625, baseType: !34, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,1276,observation,text,"!1169 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1048, file: !983, line: 100, baseType: !1170, size: 64, offset: 128)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,3316,observation,text,"!3209 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !3206, file: !2799, line: 1797, baseType: !181, size: 64, offset: 64)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,3464,observation,text,"!3357 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !3348, file: !2829, line: 1720, baseType: !176, size: 32, offset: 288)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,4923,observation,text,"!4816 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !4803, file: !2799, line: 1318, baseType: !331, size: 8, offset: 392)"
+rt-binprm-layout-20261014-03/v1-ir.log.gz,4940,observation,text,"!4833 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !4828, file: !2799, line: 1787, baseType: !331, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-binprm-layout-20261014-03/v2-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-prepared.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"","
+rt-binprm-layout-20261014-03/v2-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-binprm-layout-20261014-03/build-contract.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/runtime_contract.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/contract""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-contract.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-contract.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-contract.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/wheel-native-c-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/export-abi"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/native-selected/13065.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/linux-time-native.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/wheel-native-c-abi.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-version.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/version_object.cpp"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/version""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-version.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-version.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-version.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/v1-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-types.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v1-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-binprm-layout-20261014-03/manager-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-types.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/manager-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/manager-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/manager-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/manager-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-binprm-layout-20261014-03/load-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/load.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/load-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-refine.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/induction.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scaled.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/rounded.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/identities.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/roundtrips.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/tables.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/scalar-switches.so"","
+rt-binprm-layout-20261014-03/v1-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-source.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-idioms.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/sections.so"","
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/clamp.so"","
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/v2-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v1-optimize.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/v1-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/runtime/compiled/program_migration.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_migration-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/program_migration-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/program_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program_effects.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_effects.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program_effects-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-memory-lowering.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/v2-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-binprm-layout-20261014-03/entry2-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-assembly.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-assembly.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/kop-bindings.so"","
+rt-binprm-layout-20261014-03/entry2-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry2-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-binprm-layout-20261014-03/v2-names.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/version"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source2.bc"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-source.bc"", ""v2_""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-names.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-emit.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-emit.log.gz,1,field,mtriple,"bpf"","
+rt-binprm-layout-20261014-03/entry2-emit.log.gz,1,field,mcpu,"v3"","
+rt-binprm-layout-20261014-03/entry2-emit.log.gz,1,field,filetype,"obj"","
+rt-binprm-layout-20261014-03/generate-migration.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/typed-migration"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/schema.o"", ""rt_binprm_record"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/schema.o"", ""rt_binprm_record_v2"", ""binprm_layout_types.h"", ""reserved=0"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated.c"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/migration.json"", ""--require-null-pointers""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/generate-migration.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/generate-migration.log.gz,1,field,reserved,"0"","
+rt-binprm-layout-20261014-03/linux-native-select.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/units"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--out"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/native-selected"", ""--select-function=bprm_stack_limits""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/linux-native-select.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/linux-native-select.log.gz,1,field,select-function,"bprm_stack_limits""],"
+rt-binprm-layout-20261014-03/entry1-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-memory-lowering.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry1-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-binprm-layout-20261014-03/build-elf-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/elf_link.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/elf-link""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/build-elf-link.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-elf-link.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/build-elf-link.log.gz,1,field,std,"c++17"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-types.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,call_parameters,1
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,container_relations,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,field_accesses,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,forward_enums,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,import_prototypes,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,pointer_values,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,prototypes,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,read_chain_loads,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-binprm-layout-20261014-03/entry1-types.log.gz,3,json_log_field,user_address_copies,0
+rt-binprm-layout-20261014-03/program_migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program_migration.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_migration.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/program_migration-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_binprm_owner"", ""-Drt_runtime_manager=native_binprm_manager"", ""-Drt_binprm_layout_old=native_binprm_layout_old"", ""-Drt_binprm_layout_new=native_binprm_layout_new"", ""-Drt_binprm_hold=native_binprm_hold"", ""-c"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated-native.o""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,field,Drt_runtime_owner,"native_binprm_owner"","
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,field,Drt_runtime_manager,"native_binprm_manager"","
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,field,Drt_binprm_layout_old,"native_binprm_layout_old"","
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,field,Drt_binprm_layout_new,"native_binprm_layout_new"","
+rt-binprm-layout-20261014-03/generated-native.log.gz,1,field,Drt_binprm_hold,"native_binprm_hold"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-refine.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-types.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/types.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/abi.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/arg-packets.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/subprograms.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/fences.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/wide-integers.so"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,call_parameters,1
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,container_relations,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,field_accesses,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,forward_enums,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,import_prototypes,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,pointer_values,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,prototypes,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,read_chain_loads,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-binprm-layout-20261014-03/entry2-types.log.gz,3,json_log_field,user_address_copies,0
+rt-binprm-layout-20261014-03/entry2-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-types.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-assembly-requirements.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry2-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry2-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/assembly.so"","
+rt-binprm-layout-20261014-03/entry2-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,btf_name,rt_binprm_entry
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct rt_binprm_request)""]]"
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,layouts_hash,8237b0d1acf4eb75a4256ea4519208d9f61e638dc6ce3754be9364be378ed0bc
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,prototype_hash,ff9545ecf93ca246bc3231c2d8b23b6f9841433663f0d741bfbcc06466964bbd
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,symbol,rt_binprm_entry
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,symbol_hash,49e31f74b445e6e41cb8b01e523e6f07d6ad06539336a9649a927198c436714a
+rt-binprm-layout-20261014-03/contract1.json.gz,0,json,type_versions,"{""rt_binprm_hold"":""4fd32249b84ff299b56412e698990ac401db7a7f49756df54b0ba4005ea1d4e1"",""rt_binprm_record"":""f2c094d447b0155fc87f9f6d68940843377673fb687f639ab91ad49fa5dd930c"",""rt_binprm_request"":""c2ce7f91b05480e15ce283b37e84c67b946c923f189e93165689685203f4267e""}"
+rt-binprm-layout-20261014-03/failure.log.gz,3,observation,text,"command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-Wl,--gc-sections','-I',HERE,*(['-I',work] if a.binprm else []),*(['-DRT_OWNER_EFFECTS'] if a.effects else []),*(['-DRT_OWNER_MIGRATION','-DRT_'+component.upper()+'_LAYOUT'] if a.layout else []),*(['-DRT_OWNER_ARRIVALS'] if a.arrivals else []),*(['-DRT_'+component.upper()+'_LOAD_FAILURE'] if a.load_failure else []),*(['-DRT_'+component.upper()+'_PREPARED_ABORT'] if a.prepared_abort else []),*includes,HERE/(component+'_control.cpp'),*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')"
+rt-binprm-layout-20261014-03/failure.log.gz,6,observation,text,RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/binprm_control.cpp:87:200: error: must use 'struct' tag to refer to type 'rt_runtime_owner' in this scope
+rt-binprm-layout-20261014-03/failure.log.gz,7,observation,text,"87 |  expect(invoke(RT_RUNTIME_REMOVE,current,data.references[current].handle),-ESTALE,""inverse mismatch retains entries and code"");++refusals;++inverse_refusals;failures+=memcmp(&expected,&data,offsetof(rt_runtime_owner,description)) || fcntl(fd,F_GETFD)<0;auto retained=value();failures+=memcmp(&state,&retained,sizeof(state));observe(trial,""inverse_refused"");data.references[current].ledger.records[1].after.target=saved;write();};"
+rt-binprm-layout-20261014-03/failure.log.gz,7,field,retained,"value();failures+=memcmp(&state,&retained,sizeof(state));observe(trial,""inverse_refused"");data.references[current].ledger.records[1].after.target=saved;write();};"
+rt-binprm-layout-20261014-03/failure.log.gz,16,observation,text,1 error generated.
+rt-binprm-layout-20261014-03/generated-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/generated-source.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/build-control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-pthread"", ""-Wl,--gc-sections"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_BINPRM_LAYOUT"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/binprm_control.cpp"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/load-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/drain-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/link-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/effects-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/execution_effects-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_effects-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/registered_entry-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/migration-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/program_migration-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/owner-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/generated-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/binprm-layout-storage-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/linux-time-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-native.o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry2-native.o"", ""/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/control""], ""rc"": 1}"
+rt-binprm-layout-20261014-03/build-control.log.gz,1,json_log_field,rc,1
+rt-binprm-layout-20261014-03/build-control.log.gz,2,observation,text,/workspaces/repository/experiments/rt-component-runtime/binprm_control.cpp:87:200: error: must use 'struct' tag to refer to type 'rt_runtime_owner' in this scope
+rt-binprm-layout-20261014-03/build-control.log.gz,3,observation,text,"87 |  expect(invoke(RT_RUNTIME_REMOVE,current,data.references[current].handle),-ESTALE,""inverse mismatch retains entries and code"");++refusals;++inverse_refusals;failures+=memcmp(&expected,&data,offsetof(rt_runtime_owner,description)) || fcntl(fd,F_GETFD)<0;auto retained=value();failures+=memcmp(&state,&retained,sizeof(state));observe(trial,""inverse_refused"");data.references[current].ledger.records[1].after.target=saved;write();};"
+rt-binprm-layout-20261014-03/build-control.log.gz,3,field,retained,"value();failures+=memcmp(&state,&retained,sizeof(state));observe(trial,""inverse_refused"");data.references[current].ledger.records[1].after.target=saved;write();};"
+rt-binprm-layout-20261014-03/build-control.log.gz,12,observation,text,1 error generated.
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/v2-optimize.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/memory.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/bounds.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/cttz.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/returns.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/offsets.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/compiler/loop-counts.so"","
+rt-binprm-layout-20261014-03/v2-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-binprm-layout-20261014-03/entry1-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-bound.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/entry1-prepared.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/entry1-prepare.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/entry1-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-binprm-layout-20261014-03/work/prepare.so"","
+rt-binprm-layout-20261014-03/entry1-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-binprm-layout-20261014-03/source2-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=default<O3>,verify"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source.bc"", ""-o"", ""/workspaces/repository/results/rt-binprm-layout-20261014-03/work/source2.bc""], ""rc"": 0}"
+rt-binprm-layout-20261014-03/source2-optimize.log.gz,1,json_log_field,rc,0
+rt-binprm-layout-20261014-03/source2-optimize.log.gz,1,field,passes,"default<O3>,verify"","
+rt-binprm-layout-20261014-03:artifact-counts,0,json,regular_files,189
+rt-binprm-layout-20261014-03:artifact-counts,0,json,member_bytes,13240658
+rt-binprm-layout-20261014-03:artifact-counts,0,json,extensions..gz,189

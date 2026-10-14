@@ -1,0 +1,60 @@
+member,line_in_preview,record,key,value
+sc-array-storage-20261014/csv-whitespace-reproduction.log.gz,375,observation,text,"+control,array storage,passed,13,,array-controls.log"
+sc-array-storage-20261014/csv-whitespace-reproduction.log.gz,377,observation,text,"+control,native imports,PASS groups,106,,native-controls.log"
+sc-array-storage-20261014/csv-whitespace-reproduction.log.gz,379,observation,text,"+control,BTF suite,baseline and candidate fail,object inspection,,btf-types-*-system-library.log"
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,parsed_rows_equal,true
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,rows,196
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,CRLF_sha256,46fcb9afd7100e963a9c06238cd178257e19aadf95251d309b181e48dd2f58c5
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,LF_sha256,0c289492606652b7a354f971019e81529cd5a3060519fa63adcf57d8ffd0f968
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,reproduced_whitespace_exit,2
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,corrected_commit,5b25f1edd6ecaa72aae2d4e21c614bf56c2cf334
+sc-array-storage-20261014/csv-whitespace.json.gz,0,json,source_or_verdict_change,false
+sc-array-storage-20261014/rule-parent-push.json.gz,0,json,rc,0
+sc-array-storage-20261014/rule-parent-push.json.gz,0,json,stdout,
+sc-array-storage-20261014/rule-parent-push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   ae9441494..5b25f1edd  main -> main
+"
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,commit,5b25f1edd6ecaa72aae2d4e21c614bf56c2cf334
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,prior_head,ae94414942bcde04b41bfeb454915852860cf65e
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths.length,7
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[1],docs/lessons/btf-flexible-array-representation.md
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[2],docs/lessons/raw-btf-pointer-width-inference.md
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/ARRAY-STORAGE-20261014.md
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/array-storage-20261014.csv
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[5],tools/componentizer/btf_storage_types.h
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,paths[6],tools/componentizer/test_btf_storage_arrays.cpp
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_storage_types.h,3047a1896c8b26f4958458779d8bb8c275957f9bd101515288457f36d894b47b
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.tools/componentizer/test_btf_storage_arrays.cpp,4cc07088459e135eb1ae1ae8b8df63ebfedc39b7d5f58ab68a5ef971ebe573d7
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/ARRAY-STORAGE-20261014.md,66dd0baa7c3e6b6ff2ecd558a5b76edfebf260fec70ae30ea8105f10e5d8caca
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/array-storage-20261014.csv,0c289492606652b7a354f971019e81529cd5a3060519fa63adcf57d8ffd0f968
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.docs/lessons/btf-flexible-array-representation.md,8cb1706ffa375c240646164c09f4000e6d099487715700ea8f717c6e4ac070d6
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.docs/lessons/raw-btf-pointer-width-inference.md,a16490262d365ce5fbf257df46fd73fd4fa55682f82993cfc498e8e60cd59a5a
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,da5d0ca896071d864bab5a24fabb85fa65e1a956c0bad9b65d5d8f6c12052ee9
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-array-storage-20261014/rule-parent-publication.json.gz,0,json,kernel_gitlink,d351b1e79da1bb834e628de3b263419dd8f0908f
+sc-array-storage-20261014/parent-push.json.gz,0,json,rc,0
+sc-array-storage-20261014/parent-push.json.gz,0,json,stdout,
+sc-array-storage-20261014/parent-push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   5b25f1edd..ffb4e3818  main -> main
+"
+sc-array-storage-20261014/parent-publication.json.gz,0,json,commit,ffb4e381818131bcc00467d75ad514046c7acb82
+sc-array-storage-20261014/parent-publication.json.gz,0,json,prior_head,5b25f1edd6ecaa72aae2d4e21c614bf56c2cf334
+sc-array-storage-20261014/parent-publication.json.gz,0,json,paths.length,3
+sc-array-storage-20261014/parent-publication.json.gz,0,json,paths[0],docs/lessons/shared-checkout-commits.md
+sc-array-storage-20261014/parent-publication.json.gz,0,json,paths[1],experiments/sc-static-calls/ARRAY-STORAGE-20261014.md
+sc-array-storage-20261014/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/array-storage-20261014.csv
+sc-array-storage-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/shared-checkout-commits.md,76689391ba43e0826120766844a0dc0d8a25fead136bf37fa0d39b0b18a612b7
+sc-array-storage-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/array-storage-20261014.csv,90fdcca038c38f17c0fd5e5d7d3e4b5975dc35f894fe58319cc9725b2d9218f2
+sc-array-storage-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/ARRAY-STORAGE-20261014.md,a93875bac0e3c38a1fd605e19b134717bb569cf062b17023f871c1785f0ca204
+sc-array-storage-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-array-storage-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-array-storage-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-array-storage-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-array-storage-20261014/parent-publication.json.gz,0,json,kernel_gitlink,d351b1e79da1bb834e628de3b263419dd8f0908f
+sc-array-storage-20261014:artifact-counts,0,json,regular_files,9
+sc-array-storage-20261014:artifact-counts,0,json,member_bytes,104500
+sc-array-storage-20261014:artifact-counts,0,json,extensions..gz,9

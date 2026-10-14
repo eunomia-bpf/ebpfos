@@ -1,0 +1,475 @@
+member,line_in_preview,record,key,value
+proto-perf-skip-20261014-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/1.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-perf-skip-20261014-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-perf-skip-20261014-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-perf-skip-20261014-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-perf-skip-20261014-02/qemu.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/0.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/reduced.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/0.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,first_pair,results/proto-perf-skip-20261014-01
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,final_pair,results/proto-perf-skip-20261014-02
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects.length,3
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].quantum,0
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].different_file_sections.length,3
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].different_file_sections[0],.debug_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].different_file_sections[1],.BTF
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].different_file_sections[2],.debug_line_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[0].code_sections_and_relocations_equal,true
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].quantum,1
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].different_file_sections.length,3
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].different_file_sections[0],.debug_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].different_file_sections[1],.BTF
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].different_file_sections[2],.debug_line_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[1].code_sections_and_relocations_equal,true
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].quantum,16
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].different_file_sections.length,3
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].different_file_sections[0],.debug_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].different_file_sections[1],.BTF
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].different_file_sections[2],.debug_line_str
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,objects[2].code_sections_and_relocations_equal,true
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,native_case_and_trace_streams_identical,true
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,compiled_cases_and_verdict_identical,true
+proto-perf-skip-20261014-02/repeat-audit.json.gz,0,json,change,negative load log level 6 to 4; code sections and relocations unchanged; debug paths change with run directory
+proto-perf-skip-20261014-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/clean.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-perf-skip-20261014-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-skip-20261014-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/native-ir.log.gz,158,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-skip-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/control""], ""rc"": 0}"
+proto-perf-skip-20261014-02/control-build.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/control-build.log.gz,1,field,std,"c++17"","
+proto-perf-skip-20261014-02/report-scope-correction.json.gz,0,json,host_audit,An initial whole-bitcode equality assertion failed before any README or analysis was written.
+proto-perf-skip-20261014-02/report-scope-correction.json.gz,0,json,correction,Rebuild directories appear in diagnostic strings. Compare actual ELF sections and guest streams; do not claim entire-object identity.
+proto-perf-skip-20261014-02/report-scope-correction.json.gz,0,json,new_guests,0
+proto-perf-skip-20261014-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-skip-20261014-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/ir-16.log.gz,226,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-skip-20261014-02/ir-16.log.gz,403,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-skip-20261014-02/ir-16.log.gz,558,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-skip-20261014-02/ir-16.log.gz,559,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-16.log.gz,562,observation,text,"!6 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""900594ce065dbd1f375d100cae228741"")"
+proto-perf-skip-20261014-02/ir-16.log.gz,567,observation,text,"!11 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-16.log.gz,592,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-skip-20261014-02/ir-16.log.gz,605,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-skip-20261014-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/1.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-perf-skip-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-perf-skip-20261014-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-skip-20261014-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/ir-1.log.gz,226,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-perf-skip-20261014-02/ir-1.log.gz,403,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-perf-skip-20261014-02/ir-1.log.gz,431,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-skip-20261014-02/ir-1.log.gz,432,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-1.log.gz,435,observation,text,"!6 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""900594ce065dbd1f375d100cae228741"")"
+proto-perf-skip-20261014-02/ir-1.log.gz,440,observation,text,"!11 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-1.log.gz,465,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-skip-20261014-02/ir-1.log.gz,478,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-skip-20261014-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/16.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-perf-skip-20261014-02/compiler.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-skip-20261014-02/work/compiled-guest/initramfs.gz
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-skip-20261014-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-skip-20261014-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/reader.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,original_calls,960
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,compiled_comparisons,1920
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,events,205560
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,writes,122136
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,backedges,9678
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,errors,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements.length,3
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].quantum,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].load_rc,-7
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].instructions,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].jit_bytes,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].map_bytes,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].record_bytes,48
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].spills,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].source_loops,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].remaining_loops,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].cuts,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].processed,1000001
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].limit,1000000
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].total_states,10026
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].peak_states,10026
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].max_states_per_insn,4
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].independently_verified_step,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].independently_verified_group,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].cases,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].events,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].writes,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].pending,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].maximum_pending,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].errors,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].rejection,BPF program is too large. Processed 1000001 insn
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[0].raw,results/proto-perf-skip-20261014-02
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].quantum,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].load_rc,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].instructions,257
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].jit_bytes,1308
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].map_bytes,107552
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].record_bytes,192
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].spills,18
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].source_loops,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].remaining_loops,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].cuts,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].processed,440
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].limit,1000000
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].total_states,30
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].peak_states,30
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].max_states_per_insn,3
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].independently_verified_step,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].independently_verified_group,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].cases,960
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].events,102780
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].writes,61068
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].pending,9678
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].maximum_pending,66
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].errors,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].rejection,
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[1].raw,results/proto-perf-skip-20261014-02
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].quantum,16
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].load_rc,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].instructions,320
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].jit_bytes,1593
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].map_bytes,107552
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].record_bytes,192
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].spills,18
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].source_loops,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].remaining_loops,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].cuts,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].processed,498
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].limit,1000000
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].total_states,36
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].peak_states,36
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].max_states_per_insn,3
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].independently_verified_step,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].independently_verified_group,1
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].cases,960
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].events,102780
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].writes,61068
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].pending,522
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].maximum_pending,4
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].errors,0
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].rejection,
+proto-perf-skip-20261014-02/extract-report.json.gz,0,json,measurements[2].raw,results/proto-perf-skip-20261014-02
+proto-perf-skip-20261014-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-skip-20261014-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/ir-0.log.gz,197,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !171"
+proto-perf-skip-20261014-02/ir-0.log.gz,282,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-perf-skip-20261014-02/ir-0.log.gz,288,observation,text,"switch i64 %4, label %invalid ["
+proto-perf-skip-20261014-02/ir-0.log.gz,316,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-perf-skip-20261014-02/ir-0.log.gz,317,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-0.log.gz,320,observation,text,"!6 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""900594ce065dbd1f375d100cae228741"")"
+proto-perf-skip-20261014-02/ir-0.log.gz,325,observation,text,"!11 = !DIFile(filename: ""results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e501464e4e66fb67d99f59cc11d4db11"")"
+proto-perf-skip-20261014-02/ir-0.log.gz,350,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-skip-20261014-02/ir-0.log.gz,363,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-perf-skip-20261014-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/0.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-perf-skip-20261014-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-perf-skip-20261014-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[3],1082672
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-skip-20261014-02/work/native-guest/initramfs.gz
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-skip-20261014-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],1082672
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-perf-skip-20261014-02/work/compiled-guest/initramfs.gz
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-perf-skip-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-perf-skip-20261014-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/native.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-perf-skip-20261014-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-perf-skip-20261014-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-skip-20261014-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-skip-20261014-02/context.json.gz,0,json,source,results/proto-perf-skip-20261013-preflight/source.bc.gz
+proto-perf-skip-20261014-02/context.json.gz,0,json,function,perf_output_skip
+proto-perf-skip-20261014-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-perf-skip-20261014-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-perf-skip-20261014-02/context.json.gz,0,json,scope,"Original page-cursor advancement; private eligible-instance chains and source flag gate, no whole-image batch"
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv.length,16
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[3],host
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[4],-smp
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[5],4
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[6],-m
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[7],1024
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-perf-skip-20261014-02/work/native-guest/initramfs.gz
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[12],-append
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-perf-skip-20261014-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-perf-skip-20261014-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/source.bc"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/combined.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-perf-skip-20261014-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/source-ir.log.gz,82,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-perf-skip-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape""], ""rc"": 0}"
+proto-perf-skip-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-skip-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-perf-skip-20261014-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/shape.cpp:3:
+proto-perf-skip-20261014-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-perf-skip-20261014-02/work/sources/perf-skip-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-perf-skip-20261014-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/16.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-perf-skip-20261014-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-perf-skip-20261014-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-perf-skip-20261014-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-skip-20261014-02/native-serial.log.gz,626,observation,text,PROTO_RESULTS_END
+proto-perf-skip-20261014-02/native-host-guest.json.gz,0,json,returncode,0
+proto-perf-skip-20261014-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-perf-skip-20261014-02/context-scope-correction.json.gz,0,json,retained_record,context.json.gz
+proto-perf-skip-20261014-02/context-scope-correction.json.gz,0,json,correction,"Its free-text scope carried stale tracer-fixture words from the previous runner. Actual function, source IR, compiler output and guest case tables are perf_output_skip; handle and page-table fixtures only."
+proto-perf-skip-20261014-02/context-scope-correction.json.gz,0,json,function,perf_output_skip
+proto-perf-skip-20261014-02/context-scope-correction.json.gz,0,json,source_and_execution_changed,false
+proto-perf-skip-20261014-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-perf-skip-20261014-02/compiled-serial.log.gz,689,observation,text,PROTO_RESULTS_END
+proto-perf-skip-20261014-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/16.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.function,perf_output_skip
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.compiled,true
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.admitted,false
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.failure_cause,verifier_limit: BPF program is too large. Processed # insn
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.failure_owner,U
+proto-perf-skip-20261014-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-perf-skip-20261014-02/selection.json.gz,0,json,blocker.callee,perf_output_skip
+proto-perf-skip-20261014-02/selection.json.gz,0,json,blocker.functions,841
+proto-perf-skip-20261014-02/selection.json.gz,0,json,blocker.state,rejected
+proto-perf-skip-20261014-02/selection.json.gz,0,json,blocker.cause,verifier_limit: BPF program is too large. Processed # insn
+proto-perf-skip-20261014-02/selection.json.gz,0,json,blocker.owner,U
+proto-perf-skip-20261014-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-perf-skip-20261014-02/selection.json.gz,0,json,new_operations,0
+proto-perf-skip-20261014-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-perf-skip-20261014-02/work/shape"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/native.bc""], ""rc"": 0}"
+proto-perf-skip-20261014-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-perf-skip-20261014-02/work/1.o""], ""rc"": 0}"
+proto-perf-skip-20261014-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-perf-skip-20261014-02/compiled/1-verifier.log.gz,1578,observation,text,stack depth 0+0+0+0+0
+proto-perf-skip-20261014-02/compiled/1-verifier.log.gz,1579,observation,text,processed 440 insns (limit 1000000) max_states_per_insn 3 total_states 30 peak_states 30 mark_read 0
+proto-perf-skip-20261014-02/compiled/0-verifier.log.gz,1,observation,text,BPF program is too large. Processed 1000001 insn
+proto-perf-skip-20261014-02/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+56+0+0+0
+proto-perf-skip-20261014-02/compiled/0-verifier.log.gz,4,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 10026 peak_states 10026 mark_read 0
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,rows,1921
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns.length,23
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-perf-skip-20261014-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-perf-skip-20261014-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-perf-skip-20261014-02/compiled/kernel.log.gz,341,observation,text,[    1.515846] kwatchdog (67) used greatest stack depth: 15208 bytes left
+proto-perf-skip-20261014-02/compiled/kernel.log.gz,350,observation,text,"[    1.724669] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-perf-skip-20261014-02/compiled/kernel.log.gz,357,observation,text,[    1.738784] busybox (69) used greatest stack depth: 13848 bytes left
+proto-perf-skip-20261014-02/compiled/kernel.log.gz,362,observation,text,[    5.728213] control (74) used greatest stack depth: 12904 bytes left
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,rows,4
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][3],257
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1308
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[2][5],107552
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][3],320
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1593
+proto-perf-skip-20261014-02/compiled/admission.csv.gz,0,json,small_rows[3][5],107552
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],1920
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-perf-skip-20261014-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-perf-skip-20261014-02/compiled/control.log.gz,68,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-skip-20261014-02/compiled/control.log.gz,89,observation,text,libbpf: prog 'perf_skip_entry': BPF program load failed: -E2BIG
+proto-perf-skip-20261014-02/compiled/control.log.gz,90,observation,text,libbpf: prog 'perf_skip_entry': failed to load: -E2BIG
+proto-perf-skip-20261014-02/compiled/control.log.gz,91,observation,text,libbpf: failed to load object '/0.o'
+proto-perf-skip-20261014-02/compiled/control.log.gz,159,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-skip-20261014-02/compiled/control.log.gz,264,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-perf-skip-20261014-02/compiled/16-verifier.log.gz,1908,observation,text,stack depth 0+0+0+0+0+0
+proto-perf-skip-20261014-02/compiled/16-verifier.log.gz,1909,observation,text,processed 498 insns (limit 1000000) max_states_per_insn 3 total_states 36 peak_states 36 mark_read 0
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,rows,960
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns.length,14
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[0],id
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[1],pages
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[2],start
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[3],offset
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[4],order
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[5],length
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[6],result
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[7],expected
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[8],events
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[9],backedges
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[10],model_errors
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[11],trace_errors
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[12],access_errors
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,columns[13],errors
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,preface.length,0
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,schema_known,true
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,counts.result.0,960
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,outcomes.length,960
+proto-perf-skip-20261014-02/native/cases.csv.gz,0,json,small_rows.length,960
+proto-perf-skip-20261014-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-perf-skip-20261014-02/native/kernel.log.gz,349,observation,text,"[    1.892094] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-perf-skip-20261014-02/native/kernel.log.gz,356,observation,text,[    1.908100] busybox (69) used greatest stack depth: 13848 bytes left
+proto-perf-skip-20261014-02/native/kernel.log.gz,358,observation,text,[    2.113242] control (74) used greatest stack depth: 12632 bytes left
+proto-perf-skip-20261014-02:artifact-counts,0,json,regular_files,84
+proto-perf-skip-20261014-02:artifact-counts,0,json,member_bytes,2488231
+proto-perf-skip-20261014-02:artifact-counts,0,json,extensions..gz,84
