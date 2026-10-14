@@ -1,0 +1,776 @@
+member,line_in_preview,record,key,value
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/migration-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/migration-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution_effects-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/execution_effects-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-refine.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/induction.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/loop-counts.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/scaled.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/rounded.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/identities.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/roundtrips.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/tables.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/scalar-switches.so"","
+rt-loadavg-layout-20261014-01/manager-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,copies,128
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,pre_store_refusals,256
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,empty_records,1
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,bitfields,5
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,previous_tool_refused,true
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,previous_refusal,anonymous numeric union needs a complete addressable alternative
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,qualified_pointer_nonnull_refused,true
+rt-loadavg-layout-20261014-01/host-bitfield.json.gz,0,json,scope,host diagnostics only
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.abi.so,fdcd5dd7b4d99c770086b3a357a5f889d9a0f3fab83cec057c0c4a433aefd738
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.asm-files.so,3c124fa72dea5e28dc12e2925b4362553aaf8d30a7af3203a32e9e700adc2771
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.assembly.so,76e2fff09faf1dac82d358cb15572bf2f9b1c2285233dd99845acf6d0f1e2cda
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.bindings.so,58749594826c252b7c00bdc4211aba8322d72e6b7ac57b1294dd0e342d5176b8
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.compiled-calls,d87ea351f9a885aa6db98f4ba1e6fb1d8e8094a549a12f2337d1fcc11a00f107
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.driver,7da38c3cb997eefb8655993babe44cb585955654a5847820ec73fba1e0241aa6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.field-tool,40bbf430d8336c206f1095e528fa2df34cf5e5cc4f57359bdbf1873c6eb621f6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.inventory-reader,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.kop-bindings.so,ecd519ce016ee632479fc16f5f87933f2183d9d781e95bc7c0850a1f5d947f40
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.linker,146fa8d645f0bfada879d9bd10b3872fb04b9b0b88a7a3aff8991059a556e6fe
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.loop-counts.so,bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.types.so,a57c00d5a5d1e559fca19ef13867e5cbd49abcd7dff0f315b752a24a8c53d1b1
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.units,b0afb7e8050c604e83bf7f8c1b91b863c4c22b16234f0ff977416a1cab11d8ef
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,entries_executed,false
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,git,bd50987d7b379309b147975c57983934649b2d8e
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,guest_cpus,4
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,guest_memory_mb,4096
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.image,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.image.bzImage,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.libbpf,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.native-inline.bc,82ea9a9534c1b78b16807ae86f4ee4450ce2cd62a10c161fafb3282850d00edb
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.native_set,f1d3eeea7e9790e0737ffa8552aaa502a8c87108c8ea75ab8925fc1aac47f314
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.preparation_native_set,2fb0a210b487d19047c6143452950733130b995f584cff3a64d7acea47b225e3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,input.vmlinux.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,inventory_reader.path,/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,inventory_reader.sha256,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/p-busybox-open-20261014/image
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1].length,4
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][0],loop-counts
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][1],sections
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][2],clamp
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][3],fences
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][2],"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1].length,9
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][8],arg-packets
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,native_set,/workspaces/repository/.build/p-busybox-open-20261014/image/native-list/linux/ebpfos_native_set.def
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,scope,1012 original BusyBox roots and necessary real callee units
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,source_key,695fcacdc83236e6f1268343912483c2d7f8ae616064b4302ccb1e66ecc3472d
+rt-loadavg-layout-20261014-01/compiler-record.json.gz,0,json,runtime_scope,"Actual ELF binaries from WK open-boundary build with its recorded seven-stage recipe. Build/*.gz are command logs, not binary archives; the preceding bundle construction failure is retained."
+rt-loadavg-layout-20261014-01/layout-schema.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/loadavg_layout_schema.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/schema.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/layout-schema.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-enum-test.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/ownership/test_btf_c_enums.py"", ""--write-contract"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/write-contract"", ""--imports"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/imports""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-enum-test.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/assemble-manager.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/load.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/drain.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/link.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/effects.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution_effects.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_effects.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/registered_entry.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/migration.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_migration.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/owner.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/layout-storage.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/assemble-manager.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c.length,6
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[0],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[1],24
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[2],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[3],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[4],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c[5],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++.length,6
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[0],1
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[1],24
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[2],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[3],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[4],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.previous_c++[5],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c.length,6
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[0],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[1],24
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[2],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[3],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[4],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c[5],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++.length,6
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[0],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[1],24
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[2],0
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[3],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[4],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,layouts.current_c++[5],4
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,observed_c_cpp_drift_reproduced,true
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,source_flexible_bound_roundtrip,true
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,previous_zero_bound_refused,true
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,explicit_zero_bound_retained,true
+rt-loadavg-layout-20261014-01/host-c-layout.json.gz,0,json,scope,host header and import diagnostics; no KVM claim
+rt-loadavg-layout-20261014-01/link-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/link.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/link-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/program_effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_effects-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/program_effects-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/owner-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_runtime.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/owner.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/owner-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/program-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-memory-lowering.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/manager-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/assembly.so"","
+rt-loadavg-layout-20261014-01/manager-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-loadavg-layout-20261014-01/host-contained-graph.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/migrate/test_contained_graph.py"", ""--tool"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contained-graph""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-contained-graph.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/native-c-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/export-abi"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/native-input.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/native.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/native-c-abi.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/link-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/link-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,added,reserved
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,bitfield_leaves,10
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,copy_helper_leaf_limit,16
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,default,0
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,empty_flexible_tails,0
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,empty_records,0
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,empty_union_leaves,2
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,empty_union_views,1
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,external_references_refuse_before_stores,true
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,from,be667a3fcb7b98ad4ffc7bd60669bfb37a342f6ff6b80f172676f00b5279b6e7
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,inverse_requires_current_default,true
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,new_size,3136
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,new_type,rt_loadavg_record_v2
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,numeric_storage_bytes,8
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,numeric_storage_leaves,2
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,old_size,3072
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,old_type,rt_loadavg_record
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,pointer_leaves,251
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,readonly_leaves,0
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,references.length,249
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,scalar_leaves,139
+rt-loadavg-layout-20261014-01/migration.json.gz,0,json,to,5e53b43e36a22c22d939c44a9a8befa2607f6991a3c298b85ba354eabc819632
+rt-loadavg-layout-20261014-01/layout-storage-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/loadavg_layout_storage.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/layout-storage.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/layout-storage-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-prepare.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fPIC"", ""-shared"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/prepare.so""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-prepare.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-prepare.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-prepare.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/drain.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/drain-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-contained-graph.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/migrate/contained_graph.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contained-graph""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-contained-graph.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-contained-graph.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-contained-graph.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/entry_set_runtime.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/owner-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/owner-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/source-c-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/export-abi"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/source-input.bc"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/source.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/source-c-abi.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,.length,2
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].admitted,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].blocking_callees.length,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].closure_complete,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].compiled,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].compiler_message,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].compiler_stage,compiled
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].errno,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].failed_subprogram,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].function,calc_global_load
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].global_functions,2
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].global_root_verified,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].id,4877
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].input_ir_hash,85a9f6d8f791db1f122d01550f63822292f728cfa457826e49d0b0476d17535d
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].instructions,53
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].load_instructions,56
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].load_verification,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].load_verifier_class,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].load_verifier_instruction,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].load_verifier_message,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].normalized_cause,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_evidence.function,calc_global_load
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_evidence.load_id,4877
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_evidence.raw_function,__wk_btf_63616c635f676c6f62616c5f6c6f6164
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_evidence.subprogram,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_evidence.verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].own_body_verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].owner,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].rc,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].stage,load
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].stock_verifier_attempted,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].subprogram_verdicts.length,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].subprogram_verdicts[0].function,calc_global_load
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_63616c635f676c6f62616c5f6c6f6164
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].subprogram_verdicts[0].verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verdict_cache_key,15f305709d026f6027090900b4968c57d41dbef1df508907c2ee975389619428
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verdict_cache_origin.archive,0.tar.gz
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verdict_cache_origin.load_id,4877
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T082624Z
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verdict_cached,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verification,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_class,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_instruction,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_log_bytes,13713
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_log_capacity,8388608
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_log_full,false
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_log_level,2
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[0].verifier_message,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].admitted,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].blocking_callees.length,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].closure_complete,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].compiled,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].compiler_message,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].compiler_stage,compiled
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].errno,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].failed_subprogram,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].function,calc_global_load_tick
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].global_functions,2
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].global_root_verified,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].id,4878
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].input_ir_hash,bc005db38a0af27e380c35c5f99c609725fab727a8b61bf848aa4723f1c26000
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].instructions,20
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].load_instructions,25
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].load_verification,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].load_verifier_class,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].load_verifier_instruction,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].load_verifier_message,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].normalized_cause,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_evidence.function,calc_global_load_tick
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_evidence.load_id,4878
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_evidence.raw_function,__wk_btf_63616c635f676c6f62616c5f6c6f61645f7469636b
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_evidence.subprogram,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_evidence.verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].own_body_verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].owner,
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].rc,0
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].stage,load
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].stock_verifier_attempted,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].subprogram_verdicts.length,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].subprogram_verdicts[0].function,calc_global_load_tick
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_63616c635f676c6f62616c5f6c6f61645f7469636b
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].subprogram_verdicts[0].verdict,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verdict_cache_key,8606973c65444f10665f0d42af47f721034e97a6413af98e567f623a93801d26
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verdict_cache_origin.archive,0.tar.gz
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verdict_cache_origin.load_id,4878
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T082624Z
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verdict_cached,true
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verification,admitted
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_class,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_instruction,null
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_log_bytes,4853
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_log_capacity,8388608
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_log_full,false
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_log_level,2
+rt-loadavg-layout-20261014-01/open-selection.json.gz,0,json,[1].verifier_message,
+rt-loadavg-layout-20261014-01/build-imports.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/compiled_imports.cpp"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/imports""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-imports.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-imports.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-imports.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/execution_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution_effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution_effects.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/execution_effects-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/execution-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/execution-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/component_link/test_elf_unwind.py"", ""--prepare"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/prepare.so"", ""--previous-prepare"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/legacy-prepare.so"", ""--linker"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/elf-link""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,observation,text,"{""executable_sections_unchanged"": 2, ""legacy_link_refusal_reproduced"": true, ""ordinary_link_passes"": true, ""actual_exception_path_refused"": true, ""scope"": ""host LLVM/BTF/ELF checks; no KVM claim""}"
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,json_log_field,executable_sections_unchanged,2
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,json_log_field,legacy_link_refusal_reproduced,true
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,json_log_field,ordinary_link_passes,true
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,json_log_field,actual_exception_path_refused,true
+rt-loadavg-layout-20261014-01/host-unwind-test.log.gz,2,json_log_field,scope,host LLVM/BTF/ELF checks; no KVM claim
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,rows,0
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns.length,12
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[0],function
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[1],argument
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[2],type
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[3],field
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[4],offset
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[5],bytes
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[6],volatile
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[7],atomic
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[8],stride
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[9],count
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[10],pointer_clear
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,columns[11],pointer_argument
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,malformed_rows,0
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,header_recognized,true
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,preface.length,0
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,schema_known,true
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,schema_source,named header
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,outcomes.length,0
+rt-loadavg-layout-20261014-01/writes.tsv.gz,0,json,small_rows.length,0
+rt-loadavg-layout-20261014-01/registered_entry-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/registered_entry.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/registered_entry.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/registered_entry-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/migration.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/migration.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/migration-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,successful_copies,128
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,pre_store_refusals,512
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,empty_union_views,3
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,empty_flexible_tails,1
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,default_policy_refuses,true
+rt-loadavg-layout-20261014-01/host-empty-union.json.gz,0,json,scope,host diagnostics; no KVM claim
+rt-loadavg-layout-20261014-01/build-fixture-types.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/idioms/write_contract.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/write-contract""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-fixture-types.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-fixture-types.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-fixture-types.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-idioms.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/sections.so"","
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/clamp.so"","
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/fences.so"","
+rt-loadavg-layout-20261014-01/manager-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/effects-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/effects-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/build-export-abi.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/export_abi.cpp"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/export-abi""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-export-abi.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-export-abi.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-export-abi.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/host-unwind-test.json.gz,0,json,executable_sections_unchanged,2
+rt-loadavg-layout-20261014-01/host-unwind-test.json.gz,0,json,legacy_link_refusal_reproduced,true
+rt-loadavg-layout-20261014-01/host-unwind-test.json.gz,0,json,ordinary_link_passes,true
+rt-loadavg-layout-20261014-01/host-unwind-test.json.gz,0,json,actual_exception_path_refused,true
+rt-loadavg-layout-20261014-01/host-unwind-test.json.gz,0,json,scope,host LLVM/BTF/ELF checks; no KVM claim
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,named_enum_width_sign_cases,8
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,complete_source_prototype_roundtrips,1
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused.length,6
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[0],u8_sign
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[1],u16_sign
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[2],u64_sign
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[3],enum_value
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[4],negative_vs_unsigned_all_ones
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,incompatible_prototypes_refused[5],packed_argument_role
+rt-loadavg-layout-20261014-01/host-enum-test.json.gz,0,json,scope,host Clang/BTF/declaration checks; no KVM execution claim
+rt-loadavg-layout-20261014-01/build-btf-report.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/ownership/btf_versions.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/btf-versions""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-btf-report.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-btf-report.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-btf-report.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/execution-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/execution-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/program.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/program-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,stock_baseline,null
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-loadavg-layout-20261014-01/runtime-compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-vm-registered-direct-20261013-02/work.tar.gz
+rt-loadavg-layout-20261014-01/manager-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-assembly.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/manager-assembly.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/kop-bindings.so"","
+rt-loadavg-layout-20261014-01/manager-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/assembly.so"","
+rt-loadavg-layout-20261014-01/manager-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-loadavg-layout-20261014-01/host-bitfield.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/migrate/test_bitfield_graph.py"", ""--tool"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contained-graph"", ""--previous-tool"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/previous-contained-graph""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-bitfield.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-c-layout.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/ownership/test_btf_c_layouts.py"", ""--write-contract"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/write-contract"", ""--previous-write-contract"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/previous-write-contract"", ""--imports"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/imports""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-c-layout.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/load-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/load-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/host-empty-union.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/migrate/test_empty_union_graph.py"", ""--tool"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contained-graph""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/host-empty-union.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/manager-optimize.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/memory.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/bounds.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/cttz.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/returns.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/offsets.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/runtime-compiler/loop-counts.so"","
+rt-loadavg-layout-20261014-01/manager-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/registered_entry.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/registered_entry-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/registered_entry-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/effects.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/effects-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/fixture-types.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/write-contract"", ""--audit-only"", ""--oracle-abi"", ""--input"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/source.bc"", ""--out"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/audit.bc"", ""--report"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/writes.tsv"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--header"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/loadavg_types.h"", ""--type"", ""rq"", ""--type"", ""atomic64_t"", ""--global"", ""calc_load_update"", ""--global"", ""calc_load_tasks"", ""--global"", ""jiffies_64"", ""--global"", ""avenrun""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/fixture-types.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/drain-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/drain-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/build-contract.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/runtime_contract.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contract""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-contract.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-contract.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-contract.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-version.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/version_object.cpp"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/version""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-version.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-version.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-version.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/loadavg_layout_storage.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/layout-storage-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/layout-storage-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/load-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/load.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/load.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/load-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,successful_copies,160
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,pre_store_refusals,320
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,const_copies,128
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,const_pre_store_refusals,128
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,unsupported_layouts_refused,5
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,numeric_storage_copies,128
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,numeric_storage_bytes,12
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,large_graph_copies,32
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,large_graph_pre_store_refusals,16
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,null_root_refusals,64
+rt-loadavg-layout-20261014-01/host-contained-graph.json.gz,0,json,scope,host generator diagnostics; no KVM admission claim
+rt-loadavg-layout-20261014-01/build-select-group.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/link.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/select-group""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-select-group.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-select-group.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-select-group.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/runtime/compiled/program_migration.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_migration-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/program_migration-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/program_effects-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program_effects.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_effects.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program_effects-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-context.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""/workspaces/repository/tools/componentizer/component_link/context_object.cpp"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/context""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-context.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-context.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-context.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/generate-migration.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/contained-graph"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/schema.o"", ""rt_loadavg_record"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/schema.o"", ""rt_loadavg_record_v2"", ""loadavg_layout_types.h"", ""reserved=0"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated.c"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/migration.json"", ""--empty-unions""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/generate-migration.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/generate-migration.log.gz,1,field,reserved,"0"","
+rt-loadavg-layout-20261014-01/build-elf-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/elf_link.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/elf-link""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/build-elf-link.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/build-elf-link.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/build-elf-link.log.gz,1,field,std,"c++17"","
+rt-loadavg-layout-20261014-01/program_migration-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/program_migration.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/program_migration.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/program_migration-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-DEBPFOS_LOAD_NATIVE_ORACLE"", ""-Drt_runtime_owner=native_loadavg_owner"", ""-Drt_runtime_manager=native_loadavg_manager"", ""-Drt_loadavg_hold=native_loadavg_hold"", ""-Drt_loadavg_layout_old=native_loadavg_layout_old"", ""-Drt_loadavg_layout_new=native_loadavg_layout_new"", ""-c"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated-native.o""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,field,Drt_runtime_owner,"native_loadavg_owner"","
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,field,Drt_runtime_manager,"native_loadavg_manager"","
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,field,Drt_loadavg_hold,"native_loadavg_hold"","
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,field,Drt_loadavg_layout_old,"native_loadavg_layout_old"","
+rt-loadavg-layout-20261014-01/generated-native.log.gz,1,field,Drt_loadavg_layout_new,"native_loadavg_layout_new"","
+rt-loadavg-layout-20261014-01/generated-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/experiments/rt-component-runtime"", ""-I"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRT_OWNER_EFFECTS"", ""-DRT_OWNER_MIGRATION"", ""-DRT_LOADAVG_LAYOUT"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated.c"", ""-o"", ""/workspaces/repository/results/rt-loadavg-layout-20261014-01/work/generated.bc""], ""rc"": 0}"
+rt-loadavg-layout-20261014-01/generated-source.log.gz,1,json_log_field,rc,0
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,added,reserved
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,bitfield_leaves,10
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,copy_helper_leaf_limit,16
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,default,0
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,empty_flexible_tails,0
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,empty_records,0
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,empty_union_leaves,2
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,empty_union_views,1
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,external_references_refuse_before_stores,true
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,from,be667a3fcb7b98ad4ffc7bd60669bfb37a342f6ff6b80f172676f00b5279b6e7
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,inverse_requires_current_default,true
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,new_size,3136
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,new_type,rt_loadavg_record_v2
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,numeric_storage_bytes,8
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,numeric_storage_leaves,2
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,old_size,3072
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,old_type,rt_loadavg_record
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,pointer_leaves,251
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,readonly_leaves,0
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,references.length,249
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,scalar_leaves,139
+rt-loadavg-layout-20261014-01/work/migration.json,0,json,to,5e53b43e36a22c22d939c44a9a8befa2607f6991a3c298b85ba354eabc819632
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,rows,0
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns.length,12
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[0],function
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[1],argument
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[2],type
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[3],field
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[4],offset
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[5],bytes
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[6],volatile
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[7],atomic
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[8],stride
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[9],count
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[10],pointer_clear
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,columns[11],pointer_argument
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,malformed_rows,0
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,header_recognized,true
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,preface.length,0
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,schema_known,true
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,schema_source,named header
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,outcomes.length,0
+rt-loadavg-layout-20261014-01/work/writes.tsv,0,json,small_rows.length,0
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,regular_files,242
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,member_bytes,114231902
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..gz,136
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..bc,26
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..o,15
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions.[no suffix],13
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..json,1
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..h,1
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..so,48
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..tsv,1
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,extensions..c,1
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,14
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
+rt-loadavg-layout-20261014-01:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,48

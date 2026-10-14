@@ -263,3 +263,8 @@ sc-effect-cache-20261013,2026-10-14T09:42Z
 sc-target-barriers-20261013,2026-10-14T09:42Z
 sc-target-barriers-static-join-20261013,2026-10-14T09:42Z
 v-losses-20261013,2026-10-14T09:42Z
+sc-core-targets-20261013,2026-10-14T10:46Z
+sc-helper-graph-20261013,2026-10-14T10:46Z
+u-loop-caller-ranges,2026-10-14T10:46Z
+v-container-reader-calls-20261013,2026-10-14T10:46Z
+v-enclosing-regressions-20261013,2026-10-14T10:46Z
