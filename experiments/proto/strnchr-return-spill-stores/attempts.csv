@@ -1,0 +1,3 @@
+attempt,raw,outcome
+preflight,results/proto-strnchr-return-stores-20261014-preflight,Three predecessor stores become two publication stores; all forms emit; no KVM
+01,results/proto-strnchr-return-stores-20261014-01,Exclude publication-block definitions from eligibility; emitted code unchanged; separate native/BPF KVM passes

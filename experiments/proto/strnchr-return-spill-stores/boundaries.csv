@@ -1,0 +1,3 @@
+variant,phase,latch,header,latch_stores,header_loaded_words,pending,zero_count_pending,raw
+1,1,strnchr.bb.3,strnchr.bb.1,12 <- %strnchr.bb.3.v0; 13 <- %strnchr.bb.3.v0; 14 <- %strnchr.bb.1.v2; 15 <- 0,,95352,120,results/proto-strnchr-return-stores-20261014-01
+2,1,strnchr.bb.3,strnchr.bb.1,12 <- %strnchr.bb.3.v0; 13 <- %strnchr.bb.3.v0; 14 <- %strnchr.bb.1.v2,,95352,120,results/proto-strnchr-return-stores-20261014-01

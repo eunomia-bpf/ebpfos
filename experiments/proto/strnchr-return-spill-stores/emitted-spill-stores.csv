@@ -1,0 +1,6 @@
+variant,instruction,word,byte_offset,operation,raw
+1,60,15,120,*(u64 *)(r1 + 0x78) = r3,results/proto-strnchr-return-stores-20261014-01
+1,70,15,120,*(u64 *)(r1 + 0x78) = r6,results/proto-strnchr-return-stores-20261014-01
+1,83,15,120,*(u64 *)(r1 + 0x78) = r3,results/proto-strnchr-return-stores-20261014-01
+2,83,15,120,*(u64 *)(r1 + 0x78) = r3,results/proto-strnchr-return-stores-20261014-01
+2,91,15,120,*(u64 *)(r1 + 0x78) = r2,results/proto-strnchr-return-stores-20261014-01

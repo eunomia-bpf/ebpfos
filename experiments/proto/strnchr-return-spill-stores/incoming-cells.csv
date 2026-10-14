@@ -1,0 +1,12 @@
+word,needed_phase_mask,phase0_load,phase1_load,phase2_load,record_store_retained,raw
+6,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+7,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+8,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+9,2,0,1,0,1,results/proto-strnchr-return-stores-20261014-01
+10,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+11,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+12,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
+13,2,0,1,0,1,results/proto-strnchr-return-stores-20261014-01
+14,2,0,1,0,1,results/proto-strnchr-return-stores-20261014-01
+15,0,0,0,0,0,results/proto-strnchr-return-stores-20261014-01
+16,0,0,0,0,1,results/proto-strnchr-return-stores-20261014-01
