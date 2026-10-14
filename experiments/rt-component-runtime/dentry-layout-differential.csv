@@ -1,0 +1,27 @@
+check,rows,result
+cases.csv,152,equal complete separate native/eBPF histories
+ownership.csv,142,equal complete separate native/eBPF histories
+held.csv,8,equal complete separate native/eBPF histories
+verdict.csv,1,equal complete separate native/eBPF histories
+migrations.csv,142,equal complete separate native/eBPF histories
+native complete source state,152,"every normalized byte reconstructed from actual BTF; 304 calls, 40 batches and 10 cache updates"
+native migration rollback,142,"24 copies, eight cancellations, eight external and eight union refusals, four reverse-default refusals; 72 complete-record unchanged checks"
+compiled complete source state,152,"every normalized byte reconstructed from actual BTF; 304 calls, 40 batches and 10 cache updates"
+compiled migration rollback,142,"24 copies, eight cancellations, eight external and eight union refusals, four reverse-default refusals; 72 complete-record unchanged checks"
+actual BTF contracts,2,same callable ABI; both exact owned layouts match generated plan; const operations-table reference has a typed target
+code-only regression cases.csv,144,both new guest histories equal the complete preceding dentry group
+code-only regression ownership.csv,34,both new guest histories equal the complete preceding dentry group
+code-only regression held.csv,8,both new guest histories equal the complete preceding dentry group
+code-only regression verdict.csv,1,both new guest histories equal the complete preceding dentry group
+code-only executable component1.o,1,all executable sections unchanged from preceding verified group
+code-only executable component2.o,1,all executable sections unchanged from preceding verified group
+code-only executable manager.o,1,all executable sections unchanged from preceding verified group
+retained source subprograms 1,1,"all .text executable bytes, including both original entries, unchanged; only the version-two syscall entry changes storage offsets"
+retained source subprograms 2,1,"all .text executable bytes, including both original entries, unchanged; only the version-two syscall entry changes storage offsets"
+final generator input equality,2,final tool emits byte-identical C and plan to both actual KVM inputs
+earlier generator outputs,3,"fair, timer and placement generated C remain byte-identical under final generator"
+anonymous numeric aggregate counterexample,1,"earlier tool drops a nested numeric aggregate; stronger host case refuses, final generator preserves it; actual dentry C unchanged"
+verifier log capacity retry,3,"all manager/component executable sections unchanged from ENOSPC attempt; final manager loads and executes at level one, source logs retain level two"
+host-contained-graph,1,host generator diagnostics; no KVM admission claim
+host-empty-union,1,host diagnostics; no KVM claim
+WK selected originals,2,same two admitted open-boundary functions; no additional source admission or live Linux route claimed

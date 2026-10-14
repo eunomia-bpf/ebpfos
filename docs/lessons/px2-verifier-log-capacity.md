@@ -342,3 +342,15 @@ one-million limit and matches the complete separate-native differential.
 Both original Linux provider objects remain unchanged. Preserve the failed
 load and successful extended workload as separate attempts; larger diagnostic
 storage is not a verifier budget change or a source-completion workaround.
+
+
+The [RT inode/dentry layout check/CSVs](../../experiments/rt-component-runtime/dentry-layout-analysis.md)
+recurs in `results/rt-dentry-layout-20261014-03/`: the compiled manager returns
+ENOSPC with a 16,777,215-byte level-two log whose tail reports 78,953 processed
+instructions at the unchanged million-instruction limit. The native guest
+passes, but no compiled source request executes through that failed manager.
+The `-04/` manager uses level one and executes all 152 requests; both component
+logs retain level two and both independently checked original entries. All
+three executable objects are byte-identical across the retry. Log capacity is
+not an instruction-budget rejection, and reducing verbosity does not change
+the program or relax verification.

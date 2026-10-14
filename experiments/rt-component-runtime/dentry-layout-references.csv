@@ -1,0 +1,81 @@
+destination_offset,field,source_offset,targets
+64,.state.proc.pid,0,['.state.pid']
+88,.state.proc.pde,24,[]
+96,.state.proc.sysctl,32,[]
+104,.state.proc.sysctl_entry,40,[]
+112,.state.proc.sibling_inodes.next,48,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+120,.state.proc.sibling_inodes.pprev,56,"['.state.proc.sibling_inodes.next', '.state.proc.vfs_inode.i_hash.next', '.state.dentry.d_sib.next', '.state.dentry.d_children.first', '.state.pid.tasks[0].first', '.state.pid.tasks[1].first', '.state.pid.tasks[2].first', '.state.pid.tasks[3].first', '.state.pid.inodes.first', '.state.task.next']"
+128,.state.proc.ns_ops,64,[]
+152,.state.proc.vfs_inode.i_op,88,['.state.operations']
+160,.state.proc.vfs_inode.i_sb,96,[]
+168,.state.proc.vfs_inode.i_mapping,104,['.state.proc.vfs_inode.i_data']
+288,.state.proc.vfs_inode.i_rwsem.first_waiter,224,[]
+312,.state.proc.vfs_inode.i_hash.next,248,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+320,.state.proc.vfs_inode.i_hash.pprev,256,"['.state.proc.sibling_inodes.next', '.state.proc.vfs_inode.i_hash.next', '.state.dentry.d_sib.next', '.state.dentry.d_children.first', '.state.pid.tasks[0].first', '.state.pid.tasks[1].first', '.state.pid.tasks[2].first', '.state.pid.tasks[3].first', '.state.pid.inodes.first', '.state.task.next']"
+328,.state.proc.vfs_inode.i_io_list.next,264,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+336,.state.proc.vfs_inode.i_io_list.prev,272,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+344,.state.proc.vfs_inode.i_lru.next,280,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+352,.state.proc.vfs_inode.i_lru.prev,288,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+360,.state.proc.vfs_inode.i_sb_list.next,296,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+368,.state.proc.vfs_inode.i_sb_list.prev,304,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+376,.state.proc.vfs_inode.i_wb_list.next,312,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+384,.state.proc.vfs_inode.i_wb_list.prev,320,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+448,.state.proc.vfs_inode.i_flctx,384,[]
+456,.state.proc.vfs_inode.i_data.host,392,['.state.proc.vfs_inode']
+472,.state.proc.vfs_inode.i_data.i_pages.xa_head,408,[]
+504,.state.proc.vfs_inode.i_data.invalidate_lock.first_waiter,440,[]
+520,.state.proc.vfs_inode.i_data.i_mmap.rb_root.rb_node,456,[]
+528,.state.proc.vfs_inode.i_data.i_mmap.rb_leftmost,464,[]
+552,.state.proc.vfs_inode.i_data.a_ops,488,[]
+600,.state.proc.vfs_inode.i_data.i_mmap_rwsem.first_waiter,536,[]
+632,.state.proc.vfs_inode.i_private,568,[]
+640,.state.operations.lookup,576,[]
+648,.state.operations.get_link,584,[]
+656,.state.operations.permission,592,[]
+664,.state.operations.get_inode_acl,600,[]
+672,.state.operations.readlink,608,[]
+680,.state.operations.create,616,[]
+688,.state.operations.link,624,[]
+696,.state.operations.unlink,632,[]
+704,.state.operations.symlink,640,[]
+712,.state.operations.mkdir,648,[]
+720,.state.operations.rmdir,656,[]
+728,.state.operations.mknod,664,[]
+736,.state.operations.rename,672,[]
+744,.state.operations.setattr,680,[]
+752,.state.operations.getattr,688,[]
+760,.state.operations.listxattr,696,[]
+768,.state.operations.fiemap,704,[]
+776,.state.operations.update_time,712,[]
+784,.state.operations.sync_lazytime,720,[]
+792,.state.operations.atomic_open,728,[]
+800,.state.operations.tmpfile,736,[]
+808,.state.operations.get_acl,744,[]
+816,.state.operations.set_acl,752,[]
+824,.state.operations.fileattr_set,760,[]
+832,.state.operations.fileattr_get,768,[]
+840,.state.operations.get_offset_ctx,776,[]
+904,.state.dentry.d_hash.next,840,['.state.dentry.d_hash']
+912,.state.dentry.d_hash.pprev,848,['.state.dentry.d_hash.next']
+920,.state.dentry.d_parent,856,['.state.dentry']
+944,.state.dentry.d_inode,880,['.state.proc.vfs_inode']
+992,.state.dentry.d_op,928,[]
+1000,.state.dentry.d_sb,936,[]
+1016,.state.dentry.d_fsdata,952,[]
+1048,.state.dentry.d_sib.next,984,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1056,.state.dentry.d_sib.pprev,992,"['.state.proc.sibling_inodes.next', '.state.proc.vfs_inode.i_hash.next', '.state.dentry.d_sib.next', '.state.dentry.d_children.first', '.state.pid.tasks[0].first', '.state.pid.tasks[1].first', '.state.pid.tasks[2].first', '.state.pid.tasks[3].first', '.state.pid.inodes.first', '.state.task.next']"
+1064,.state.dentry.d_children.first,1000,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1112,.state.pid.pidfs_hash.next,1048,[]
+1120,.state.pid.stashed,1056,['.state.dentry']
+1128,.state.pid.attr,1064,[]
+1136,.state.pid.tasks[0].first,1072,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1144,.state.pid.tasks[1].first,1080,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1152,.state.pid.tasks[2].first,1088,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1160,.state.pid.tasks[3].first,1096,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1168,.state.pid.inodes.first,1104,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1184,.state.pid.wait_pidfd.head.next,1120,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+1192,.state.pid.wait_pidfd.head.prev,1128,"['.state.proc.vfs_inode.i_io_list', '.state.proc.vfs_inode.i_lru', '.state.proc.vfs_inode.i_sb_list', '.state.proc.vfs_inode.i_wb_list', '.state.pid.wait_pidfd.head']"
+1200,.state.pid.rcu.next,1136,['.state.pid.rcu']
+1208,.state.pid.rcu.func,1144,[]
+1216,.state.task.next,1152,"['.state.proc.sibling_inodes', '.state.proc.vfs_inode.i_hash', '.state.dentry.d_sib', '.state.task']"
+1224,.state.task.pprev,1160,"['.state.proc.sibling_inodes.next', '.state.proc.vfs_inode.i_hash.next', '.state.dentry.d_sib.next', '.state.dentry.d_children.first', '.state.pid.tasks[0].first', '.state.pid.tasks[1].first', '.state.pid.tasks[2].first', '.state.pid.tasks[3].first', '.state.pid.inodes.first', '.state.task.next']"

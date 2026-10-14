@@ -1,0 +1,9 @@
+run,mode,control_rc,requests,result
+rt-dentry-layout-20261014-01,host,,0,owned BTF absent at packaging; no KVM
+rt-dentry-layout-20261014-02,native,10,18,const operations-table reference refuses copy; no switch
+rt-dentry-layout-20261014-03,native,0,152,native passes; compiled manager ENOSPC at level-two log capacity
+rt-dentry-layout-20261014-03,compiled,4,0,native passes; compiled manager ENOSPC at level-two log capacity
+rt-dentry-layout-20261014-04,native,0,152,both final guests pass
+rt-dentry-layout-20261014-04,compiled,0,152,both final guests pass
+rt-dentry-layout-regression-20261014-01,native,0,144,both preceding-group regression guests pass
+rt-dentry-layout-regression-20261014-01,compiled,0,144,both preceding-group regression guests pass

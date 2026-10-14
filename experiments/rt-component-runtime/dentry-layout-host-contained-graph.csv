@@ -1,0 +1,2 @@
+successful_copies,pre_store_refusals,const_copies,const_pre_store_refusals,unsupported_layouts_refused,numeric_storage_copies,numeric_storage_bytes,large_graph_copies,large_graph_pre_store_refusals,null_root_refusals,scope
+160,320,128,128,6,128,12,32,16,64,host generator diagnostics; no KVM admission claim

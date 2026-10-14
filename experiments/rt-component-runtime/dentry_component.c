@@ -2,12 +2,30 @@
 #include "dentry_component.h"
 extern unsigned RT_DENTRY_CLASSIFY(struct inode *);
 extern int RT_DENTRY_DELETE(const struct dentry *);
+#ifdef RT_DENTRY_LAYOUT
+#include "dentry_layout_types.h"
+#if RT_DENTRY_VARIANT==2
+#define rt_dentry_owned rt_dentry_layout_new.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_dentry_record_v2 rt_dentry_layout_new __attribute__((section(".data.dentry.new")))={.state={.marker=0x44454e54}};
+#endif
+#else
+#define rt_dentry_owned rt_dentry_layout_old.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_dentry_record rt_dentry_layout_old __attribute__((section(".data.dentry.old")))={.state={.marker=0x44454e54}};
+#endif
+#endif
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+volatile struct rt_dentry_hold rt_dentry_hold __attribute__((section(".data.dentry.hold")))={0};
+#endif
+#else
 #if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_DENTRY_VARIANT==2
 extern struct rt_dentry_storage rt_dentry_owned;
 extern volatile struct rt_dentry_hold rt_dentry_hold;
 #else
 struct rt_dentry_storage rt_dentry_owned __attribute__((section(".data.dentry")))={.marker=0x44454e54};
 volatile struct rt_dentry_hold rt_dentry_hold __attribute__((section(".data.dentry.hold")))={0};
+#endif
 #endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_dentry_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);

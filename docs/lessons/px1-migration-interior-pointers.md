@@ -148,3 +148,31 @@ for an empty queue; a timer/base link into the other allocation supplies a
 real negative case. These finite private-graph results leave live aliases,
 callback producers and physical storage retirement open. Prior fair/RCU
 generated C remains byte-identical.
+
+
+## Empty pointer unions and qualified addresses, October 14
+
+[RT's inode/dentry layout analysis/CSVs](../../experiments/rt-component-runtime/dentry-layout-analysis.md)
+reaches pointer unions, a const dentry name view and an empty PID array tail.
+An explicit empty-value policy validates every addressable union alternative
+before stores; it neither chooses an active member nor makes union interiors
+pointer targets. Populated unions refuse. Any const alternative makes the
+whole union read-only: destination values must already agree, and no enclosing
+clear or alternate mutable-view write is emitted. A zero-element array exactly
+at its fixed BTF end contributes no payload; this supplies no dynamic extent.
+
+An actual KVM copy refusal found that exact qualifier spelling excluded the
+inode's pointer to the owned operations table. A typed address may add outer
+const, while nested qualifiers/tags and the prohibition on dropping const stay
+checked. Eight actual pointers into another allocation and eight populated
+unions refuse before writes in both final guests; 152 requests, 24 copies and
+eight cancellation/rollback cycles preserve the supplied graph. This does not
+supply all Linux aliases or an active-member policy for populated unions.
+
+A stronger host case also catches losing an anonymous numeric aggregate when
+an unnamed walk container is removed. Preserve its addressable leaves instead
+of deleting its sole representation. The initial tool fails the checkpoint;
+the final tool passes, with exactly the same dentry generated C/plan and the
+same preceding fair/timer/placement generated C. Final host controls include
+const-address rebasing and refusal of qualifier removal. The two final KVM
+inputs remain identified separately from this later host-only repair.

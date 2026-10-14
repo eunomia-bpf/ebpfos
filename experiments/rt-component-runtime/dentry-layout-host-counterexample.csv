@@ -1,0 +1,2 @@
+returncode,initial_generator_refused_stronger_host_test,final_generator_passes,actual_dentry_generated_input_unchanged,scope
+1,True,True,True,host generator counterexample: anonymous numeric aggregate omitted; no KVM failure attributed

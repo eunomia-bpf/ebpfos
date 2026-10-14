@@ -2034,3 +2034,28 @@ python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-PLAC
 python3 experiments/rt-component-runtime/extract_dentry.py \
   --run results/NEW-RUN --regression results/NEW-PLACEMENT-REGRESSION
 ```
+
+
+## Inode/dentry owned layout, October 14
+
+[Analysis](dentry-layout-analysis.md) and the `dentry-layout-*.csv` extracts
+record migration of the same two BusyBox-path originals from a 1280-byte owned
+record to 1344 bytes, with state shifted 64 bytes. Separate native/eBPF KVM
+matches 152 requests, 304 original calls, eight layout switches, 24 copies,
+eight cancellations and eight registration rollbacks, with zero failures.
+The BTF generator checks empty pointer unions and immutable views before any
+writes; populated unions and outside references refuse. The original source
+subprogram bytes stay unchanged. A separate code-only KVM regression matches
+the preceding complete histories and objects. Private coverage stays sixteen
+originals; live Linux routes replaced stays zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_dentry.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_dentry.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_dentry_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```
+
+The extractor also checks the retained log-capacity and older-generator
+counterexamples recorded in the analysis. The final generic anonymous-storage
+repair emits the same dentry C and plan as the passing KVM inputs; supplementary
+host checks retain that comparison. No new native import or KOperation.
