@@ -1,0 +1,17 @@
+metric,value
+selected_roots,467
+compiled,467
+own_body_admitted,78
+closure_complete,unmeasured
+terminal_triplets,467
+exact_cache_receipts,467
+compiler_calls,0
+previous_selected_own_body_admitted,77
+own_body_gained,4
+own_body_lost,3
+prior_receipts_reused,256
+new_guest_loads,211
+new_KVM_batches,1
+parent_receipts_available,467
+own_body_not_checked,79
+own_body_rejected,310

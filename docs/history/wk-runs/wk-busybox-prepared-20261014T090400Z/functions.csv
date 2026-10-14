@@ -1,0 +1,468 @@
+function,compiled,own_body_admitted,own_body_verdict,cause,owner
+current_save_fsgs,True,True,admitted,,
+arch_do_signal_or_restart,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_mmap,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+arch_get_unmapped_area_topdown,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+flush_thread,True,False,rejected,ownership: # must be referenced or trusted,U
+arch_setup_new_exec,True,True,admitted,,
+arch_align_stack,True,True,admitted,,
+__x64_sys_arch_prctl,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+kernel_fpu_end,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+irq_fpu_usable,True,True,admitted,,
+fpstate_reset,True,True,admitted,,
+fpu_flush_thread,True,False,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V
+lapic_next_deadline,True,True,admitted,,
+native_smp_send_reschedule,True,True,admitted,,
+native_send_call_func_single_ipi,True,True,admitted,,
+__default_send_IPI_dest_field,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+default_send_IPI_single_phys,True,False,not_checked,btf_prototype: arg## scalar exceeds declared global maximum #,V
+apic_ack_edge,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+apic_ack_irq,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+arch_uprobe_clear_state,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+fault_in_kernel_space,True,True,admitted,,
+arch_pick_mmap_layout,True,True,admitted,,
+pte_alloc_one,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pgd_alloc,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+choose_new_asid,True,True,admitted,,
+mm_free_global_asid,True,True,admitted,,
+flush_tlb_one_user,True,True,admitted,,
+copy_from_kernel_nofault_allowed,True,True,admitted,,
+put_task_stack,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+get_mm_exe_file,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+get_task_exe_file,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+mm_release,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__cleanup_sighand,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+copy_files,True,False,rejected,other: pointer store: destination is not writable,V
+copy_fs,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+copy_sighand,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+copy_signal,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_clone,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+kill_orphaned_pgrp,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+do_group_exit,True,False,not_checked,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U
+__x64_sys_exit_group,True,False,not_checked,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U
+pid_child_should_wake,True,True,admitted,,
+__do_wait,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+child_wait_callback,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+kernel_wait4,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_wait4,True,False,rejected,other: # type=scalar expected=fp,V
+__local_bh_enable_ip,True,True,admitted,,
+irq_enter_rcu,True,True,admitted,,
+irq_exit_rcu,True,False,rejected,ownership: # must be referenced or trusted,U
+ptrace_may_access,True,False,rejected,ownership: # must be referenced or trusted,U
+__ptrace_may_access,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+free_uid,True,False,rejected,ownership: # must be referenced or trusted,U
+__set_current_blocked,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+recalc_sigpending,True,False,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V
+recalc_sigpending_tsk,True,True,admitted,,
+flush_sigqueue_mask,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__sigqueue_free,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+flush_sigqueue,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__dequeue_signal,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+calculate_sigpending,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+do_notify_parent,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+do_sigaltstack,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+__x64_sys_rt_sigaction,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_getppid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_newuname,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+do_prlimit,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+put_pid,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V
+pid_vnr,True,False,rejected,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V
+get_task_pid,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+get_pid_task,True,False,rejected,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V
+__task_pid_nr_ns,True,False,rejected,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V
+free_pid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+delayed_put_pid,True,False,rejected,ownership: # must be referenced or trusted,U
+alloc_pid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+find_task_by_pid_ns,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__x64_sys_rseq,True,True,admitted,,
+copy_namespaces,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+exec_task_namespaces,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+prepare_creds,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+copy_creds,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+put_ucounts,True,False,rejected,other: pointer store: destination is not writable,V
+do_dec_rlimit_put_ucounts,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+inc_rlimit_get_ucounts,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+in_group_p,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+___task_rq_lock,True,False,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V
+dup_user_cpus_ptr,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__sched_fork,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+avg_vruntime,True,True,admitted,,
+pick_task_fair,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+migrate_task_rq_fair,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+entity_lag,True,True,admitted,,
+__dequeue_entity,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+remove_entity_load_avg,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V
+choose_idle_cpu,True,False,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V
+cpu_util,True,False,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V
+pick_next_entity,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+place_entity,True,True,admitted,,
+cputime_adjust,True,True,admitted,,
+arch_cpu_idle_exit,True,True,admitted,,
+__accumulate_pelt_segments,True,True,admitted,,
+account_system_time,True,True,admitted,,
+account_process_tick,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+dl_server_update_idle,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+put_prev_task_idle,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__wake_up_bit,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__wake_up_common_lock,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+autoremove_wake_function,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+add_wait_queue,True,False,rejected,ownership: # must be referenced or trusted,U
+calc_global_load,True,True,admitted,,
+calc_global_load_tick,True,True,admitted,,
+mutex_trylock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+downgrade_write,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+down_write_killable,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+down_write,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+down_read_trylock,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+down_read_killable,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+down_read,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+_raw_write_unlock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_write_lock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock_irqrestore,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_unlock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_trylock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock_irqsave,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock_irq,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_spin_lock,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+_raw_read_unlock,True,True,admitted,,
+_raw_read_lock,True,True,admitted,,
+handle_irq_event_percpu,True,False,rejected,ownership: # must be referenced or trusted,U
+handle_irq_event,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+rcu_is_cpu_rrupt_from_idle,True,True,admitted,,
+rcu_start_this_gp,True,False,rejected,other: # type=scalar expected=fp,V
+rcu_gp_kthread_wake,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+call_rcu,True,False,rejected,other: pointer store: destination is not writable,V
+invoke_rcu_core,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+note_gp_changes,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+rcu_accelerate_cbs,True,False,rejected,ownership: # must be referenced or trusted,U
+__note_gp_changes,True,False,rejected,ownership: # must be referenced or trusted,U
+rcu_advance_cbs,True,False,rejected,ownership: # must be referenced or trusted,U
+rcu_gpnum_ovf,True,True,admitted,,
+rcu_report_qs_rdp,True,False,rejected,other: # type=scalar expected=fp,V
+rcu_report_qs_rnp,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+rcu_qs,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+rcu_gp_init,True,False,rejected,offset_bounds: value -# makes map_value pointer be out of bounds,V
+rcu_gp_cleanup,True,False,rejected,offset_bounds: value -# makes map_value pointer be out of bounds,V
+rcu_gp_slow,True,True,admitted,,
+rcu_watching_snap_save,True,False,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V
+rcu_stall_kick_kthreads,True,False,rejected,other: # type=scalar expected=fp,V
+rcu_core_si,True,True,admitted,,
+rcu_segcblist_extract_done_cbs,True,False,rejected,other: pointer store: destination is not writable,V
+rcu_segcblist_advance,True,True,admitted,,
+rcu_segcblist_accelerate,True,True,admitted,,
+raw_irqentry_exit_cond_resched,True,True,admitted,,
+__try_to_del_timer_sync,True,False,not_checked,lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U
+lock_timer_base,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+calc_wheel_index,True,True,admitted,,
+internal_add_timer,True,False,rejected,ownership: # must be referenced or trusted,U
+hrtimer_active,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+lock_hrtimer_base,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+__remove_hrtimer,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+hrtimer_update_next_event,True,True,admitted,,
+__hrtimer_get_next_event,True,True,admitted,,
+hrtimer_reprogram,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__hrtimer_setup,True,False,rejected,no_diagnostic,V
+process_timeout,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+ktime_expiry_to_cycles,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+ktime_get_coarse_real_ts64_mg,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+futex_cleanup_begin,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+futex_cleanup,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+futex_hash_free,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+flush_smp_call_function_queue,True,True,admitted,,
+detach_task_ctx_data,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+perf_lock_task_context,True,False,rejected,other: # type=scalar expected=fp,V
+perf_event_task_tick,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+perf_pin_task_context,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+perf_event_fork,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+delayed_uprobe_remove,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+filemap_get_entry,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+next_uptodate_folio,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+copy_from_kernel_nofault,True,False,rejected,verifier_limit: The sequence of # jumps is too complex.,U
+release_pages,True,False,not_checked,btf_prototype: Arg## type UNION in <function>() is not supported yet.,V
+folios_put_refs,True,False,rejected,memory_alignment: misaligned access off (#; #)+# size #,V
+__page_cache_release,True,False,rejected,other: # type=scalar expected=fp,V
+folio_mark_accessed,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__folio_batch_add_and_move,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+lru_add_drain,True,True,admitted,,
+memdup_user,True,False,rejected,pointer_provenance: nonzero byte count requires a non-NULL buffer,V
+mmap_action_prepare,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+kstrdup,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+randomize_stack_top,True,True,admitted,,
+randomize_page,True,True,admitted,,
+mod_node_page_state,True,False,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V
+__mod_zone_page_state,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+pcpu_find_block_fit,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pcpu_alloc_area,True,False,rejected,other: # type=scalar expected=fp,V
+pcpu_chunk_relocate,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+pcpu_free_area,True,False,rejected,other: # type=scalar expected=fp,V
+pcpu_block_update,True,True,admitted,,
+pcpu_chunk_refresh_hint,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pcpu_next_md_free_region,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+pcpu_block_refresh_hint,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+pcpu_next_fit_region,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+anon_vma_interval_tree_insert,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__anon_vma_interval_tree_augment_rotate,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+anon_vma_interval_tree_remove,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+list_lru_del,True,False,rejected,other: # type=scalar expected=fp,V
+list_lru_add,True,False,rejected,other: # type=scalar expected=fp,V
+check_vma_flags,True,True,admitted,,
+is_valid_gup_args,True,True,admitted,,
+__vma_start_write,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+lock_vma_under_rcu,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__pte_alloc,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+pmd_install,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+map_anon_folio_pte_nopf,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+free_pgtables,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+mlock_drain_local,True,False,rejected,ownership: # must be referenced or trusted,U
+mm_get_unmapped_area_vmflags,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+check_brk_limits,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+mlock_future_ok,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+do_mmap,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+ksys_mmap_pgoff,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+find_extend_vma_locked,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__tlb_remove_folio_pages_size,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__tlb_gather_mmu,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+mprotect_folio_pte_batch,True,False,rejected,verifier_limit: The sequence of # jumps is too complex.,U
+mprotect_fixup,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+get_old_pud,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+alloc_new_pud,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+ptep_clear_flush,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__pte_offset_map,True,True,admitted,,
+pte_offset_map_rw_nolock,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+pte_offset_map_lock,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+__anon_vma_prepare,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__put_anon_vma,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+anon_vma_clone,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+anon_vma_fork,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+flush_tlb_batched_pending,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+folio_add_file_rmap_ptes,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+folio_remove_rmap_ptes,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+memalloc_apply_gfp_scope,True,True,admitted,,
+free_vmap_area_rb_augment_cb_rotate,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+insert_vmap_area,True,False,rejected,other: # is ptr_rb_node invalid negative access: off=-#,V
+insert_vmap_area_augment,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V
+find_vmap_area,True,False,rejected,other: # type=scalar expected=fp,V
+can_vma_merge_left,True,True,admitted,,
+can_vma_merge_right,True,True,admitted,,
+commit_merge,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+__remove_shared_vm_struct,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+__vma_link_file,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+is_mergeable_anon_vma,True,True,admitted,,
+do_vmi_align_munmap,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+find_mergeable_anon_vma,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+reusable_anon_vma,True,True,admitted,,
+__mmap_complete,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+do_brk_flags,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+expand_downwards,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+get_free_pages_noprof,True,False,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U
+__zone_watermark_ok,True,True,admitted,,
+__get_pfnblock_flags_mask,True,True,admitted,,
+prep_new_page,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+kernel_init_pages,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+prep_compound_page,True,False,rejected,pointer_provenance: # bitwise operator |= on pointer prohibited,V
+___free_pages,True,True,admitted,,
+free_tail_page_prepare,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+free_frozen_page_commit,True,False,rejected,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V
+free_pages,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+free_to_pcs,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+__free_slab,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V
+alloc_from_pcs,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+kvfree,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+kmem_cache_prefill_sheaf,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+kmem_cache_return_sheaf,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+do_truncate,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+do_sys_open,True,False,rejected,other: # type=scalar expected=fp,V
+__x64_sys_openat,True,False,rejected,other: # type=scalar expected=fp,V
+__x64_sys_close,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V
+rw_verify_area,True,True,admitted,,
+kernel_read,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__x64_sys_sendfile64,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V
+fput,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+____fput,True,False,rejected,ownership: # must be referenced or trusted,U
+file_init_path,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+init_file,True,True,admitted,,
+alloc_file_pseudo,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+alloc_file,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V
+alloc_file_clone,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+fput_close_sync,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+fput_close,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+deactivate_super,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+mount_capable,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+exact_match,True,True,admitted,,
+exact_lock,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+generic_fillattr,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+cp_new_stat,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+__x64_sys_newfstatat,True,False,rejected,other: # type=scalar expected=fp,V
+put_arg_page,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+do_open_execat,True,False,rejected,ownership: # must be referenced or trusted,U
+finalize_exec,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+copy_string_kernel,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+bprm_stack_limits,True,True,admitted,,
+pipe_lock,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+alloc_pipe_info,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+put_pipe_info,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+anon_pipe_put_page,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+anon_pipe_buf_release,True,False,rejected,ownership: # must be referenced or trusted,U
+__do_pipe_flags,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+do_pipe2,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+may_create_dentry,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+__filename_parentat,True,False,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,V
+path_parentat,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+restore_nameidata,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+legitimize_links,True,True,admitted,,
+__legitimize_path,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+legitimize_root,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+handle_dots,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+lookup_slow,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+path_put,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+nd_jump_root,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+path_get,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+filename_lookup,True,False,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,V
+putname,True,False,rejected,other: pointer store: destination is not writable,V
+path_lookupat,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+end_dirop,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+do_getname,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__start_dirop,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+filename_create,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+may_open,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+end_creating_path,True,False,rejected,ownership: # must be referenced or trusted,U
+nd_jump_link,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+do_file_open,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+file_f_owner_release,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+lock_for_kill,True,False,rejected,other: # type=scalar expected=fp,V
+dentry_free,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+d_lru_del,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+___d_drop,True,False,rejected,memory_alignment: misaligned access off (#; #)+# size #,V
+__d_free,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+d_op_flags,True,True,admitted,,
+dput,True,False,rejected,ownership: # must be referenced or trusted,U
+d_lru_add,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+__d_instantiate,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+d_flags_for_inode,True,True,admitted,,
+__d_lookup_unhash,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__d_rehash,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+d_find_any_alias,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+d_make_persistent,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+d_lookup,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+__d_lookup,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+d_invalidate,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+find_submount,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+__d_lookup_rcu,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+d_alloc,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+d_add,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+dput_to_list,True,False,rejected,ownership: # must be referenced or trusted,U
+d_set_mounted,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+generic_update_time,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+current_time,True,True,admitted,,
+new_inode,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+inode_init_always_gfp,True,True,admitted,,
+dentry_needs_remove_privs,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+inode_just_drop,True,True,admitted,,
+inode_init_owner,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+igrab,True,False,rejected,return_abi: At subprogram exit the register # is not a scalar value (mem),V
+get_next_ino,True,True,admitted,,
+free_inode_nonrcu,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+inode_newsize_ok,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+may_setattr,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+alloc_fd,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+fd_install,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+__put_unused_fd,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__get_file_rcu,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+fdget,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+file_close_fd_locked,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+__file_ref_put,True,True,admitted,,
+dup_fd,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+sane_fdtable_size,True,True,admitted,,
+put_files_struct,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+exit_files,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+file_close_fd,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+do_close_on_exec,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+fdget_raw,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+do_dup2,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+ksys_dup3,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+f_dupfd,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+find_filesystem,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+get_fs_type,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+fc_mount,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+__lookup_mnt,True,False,rejected,loop_bound: infinite loop detected at insn #,U
+mntput_no_expire,True,False,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V
+mnt_add_to_ns,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+namespace_unlock,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+maybe_free_mountpoint,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+mnt_get_write_access,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+mnt_want_write,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+mnt_put_write_access,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+mnt_drop_write,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+__legitimize_mnt,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+lookup_mnt,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+make_visible,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+count_mounts,True,False,rejected,verifier_limit: The sequence of # jumps is too complex.,U
+__unlock_mount,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+get_mountpoint,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+do_add_mount,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+graft_tree,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+do_lock_mount,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+do_mount,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+kfree_link,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+inode_io_list_del,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+page_cache_pipe_buf_release,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+page_cache_pipe_buf_confirm,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+prepend_name,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+prepend,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+prepend_path,True,False,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V
+copy_fs_struct,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+free_fs_struct,True,False,rejected,ownership: # must be referenced or trusted,U
+exit_fs,True,False,rejected,other: # type=scalar expected=fp,V
+lookup_constant,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pidfs_add_pid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pidfs_remove_pid,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+pidfs_free_pid,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+pidfs_exit,True,False,rejected,other: # type=scalar expected=fp,V
+load_script,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+load_elf_phdrs,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+init_once.15498,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+proc_invalidate_siblings_dcache,True,False,rejected,ownership: # must be referenced or trusted,U
+proc_alloc_inode,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+proc_free_inode,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+proc_evict_inode,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+proc_root_lookup,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+proc_pid_evict_inode,True,False,rejected,other: # type=scalar expected=fp,V
+pid_delete_dentry,True,True,admitted,,
+proc_pident_instantiate,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+pid_revalidate,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+proc_exe_link,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+proc_pid_get_link,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+proc_pid_readlink,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+proc_pid_make_base_inode,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+name_to_int,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+kernfs_iop_permission,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+kernfs_active,True,True,admitted,,
+get_vfs_caps_from_disk,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+cap_task_prctl,True,False,rejected,pointer_provenance: # invalid mem access '<symbol>',V
+cap_mmap_addr,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+blake2s_update,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
+blake2s_compress,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+chacha_permute,True,True,admitted,,
+chacha_block_generic,True,True,admitted,,
+disassociate_ctty,True,False,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V
+io_serial_in,True,True,admitted,,
+io_serial_out,True,True,admitted,,
+_get_random_bytes,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+get_random_u64,True,False,rejected,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V
+get_random_u32,True,False,rejected,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V
+get_random_u16,True,False,rejected,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V
+add_interrupt_randomness,True,False,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,V
+fast_mix,True,True,admitted,,
+add_device_randomness,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
+__x64_sys_getrandom,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+get_random_bytes_user,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
+devtmpfs_get_tree,True,False,rejected,pointer_provenance: # invalid mem access 'scalar',V
+devtmpfs_init_fs_context,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+i8042_command,True,False,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V
+i8042_wait_write,True,True,admitted,,
+i8042_aux_write,True,True,admitted,,
+__ps2_command,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
+ps2_handle_response,True,False,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V
+genius_detect,True,False,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V
+mm_init,True,False,not_checked,unresolved_symbol: unresolved extern or call binding,SC
