@@ -112,6 +112,8 @@ final separate guests. This repairs a compiler construction, not the checker
 or backend. SSA validity and admission still require an independent source
 comparison; canonicalize selected loops without disturbing unrelated ones.
 
+The October14 [UTF character bounds prototype/CSV](../../experiments/proto/utf16-character-source-bounds/analysis.md) also exposes predecessor placement in its saved-state report. Its first model assigns ASCII exit-PHI cells only on the ASCII edge; case81 instead observes their stores before the predecessor branches to multibyte conversion (words39–41, after three retained events). The compiler and both separate KVM pairs already match native. Modeling all predecessor PHI stores, including conservative cells for an exit not taken, repairs the report without a compiler or guest change. All128 captured words at32,012 pending returns then match. Raw `results/proto-utf16-character-20261014-02/report-note.json.gz` records this report-only mismatch. Exact continuation audits must distinguish source effects from the private spill stores introduced by demotion.
+
 ## Nested-header resumption needs the outer PHI's loaded value, 2026-10-11
 
 The [compiled strcspn step](../../experiments/proto/strcspn-compiled-steps/analysis.md)

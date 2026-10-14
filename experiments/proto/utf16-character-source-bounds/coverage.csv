@@ -1,0 +1,12 @@
+category,original_cases,compiled_comparisons,source_reads,writes,outer_cuts,errors
+guard,448,1344,0,0,0,0
+nul,192,576,612,184,240,0
+output_overflow,288,864,2544,860,404,0
+incomplete_pair,152,456,16908,7436,4560,0
+ignored_low,248,744,9492,2332,6952,0
+invalid_high,328,984,10064,2464,7016,0
+valid_pair,344,1032,46732,23168,7388,0
+big_endian,494,1482,31927,15251,8003,0
+257_units,192,576,89640,43304,22472,0
+large_input_count,416,1248,1232,364,312,0
+large_output_count,224,672,58576,28360,14412,0

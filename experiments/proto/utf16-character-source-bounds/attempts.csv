@@ -1,0 +1,5 @@
+raw,result
+results/proto-utf16-character-20261014-preflight/,C++ debug name needs Twine materialization;no guest
+results/proto-utf16-character-20261014-preflight-02/,Successful source maximum bounds6/3 and code emission;no guest
+results/proto-utf16-character-20261014-01/,Separate native/BPF KVM passes1976 originals/5928 comparisons;unnamed SSA
+results/proto-utf16-character-20261014-02,Stable SSA names for exact state handoff;same BPF code and outputs;all128 words of separate-helper pending state audited

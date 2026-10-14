@@ -1,0 +1,8 @@
+row,cmask,cval,shift,lmask,lval,raw
+0,128,0,0,127,0,results/proto-utf16-character-20261014-02
+1,224,192,6,2047,128,results/proto-utf16-character-20261014-02
+2,240,224,12,65535,2048,results/proto-utf16-character-20261014-02
+3,248,240,18,2097151,65536,results/proto-utf16-character-20261014-02
+4,252,248,24,67108863,2097152,results/proto-utf16-character-20261014-02
+5,254,252,30,2147483647,67108864,results/proto-utf16-character-20261014-02
+6,0,0,0,0,0,results/proto-utf16-character-20261014-02

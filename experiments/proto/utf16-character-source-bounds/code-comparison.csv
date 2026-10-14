@@ -1,0 +1,9 @@
+variant,section,bytes,identical,before,after
+0,.text,2792,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+0,syscall,32,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+1,.text,4360,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+1,syscall,32,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+2,.text,4624,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+2,syscall,32,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+3,.text,4104,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02
+3,syscall,32,1,results/proto-utf16-character-20261014-01,results/proto-utf16-character-20261014-02

@@ -1,0 +1,5 @@
+variant,load_rc,processed,limit,total_states,peak_states,BPF_slots,JIT_bytes,map_bytes,record_words,record_bytes,spills,remaining_loops,cuts,cases,events,pending,maximum_pending,independent_character,errors,rejection,raw
+0,-7,49197,1000000,740,740,0,0,0,6,48,0,4,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-utf16-character-20261014-02
+1,0,804,1000000,46,46,549,3064,200800,68,544,62,0,4,1976,188712,80160,1027,0,0,,results/proto-utf16-character-20261014-02
+2,0,888,1000000,46,46,582,3286,200800,66,528,60,0,2,1976,101096,32012,256,0,0,,results/proto-utf16-character-20261014-02
+3,0,793,1000000,52,52,516,2867,200800,53,424,47,0,2,1976,101096,32012,256,1,0,,results/proto-utf16-character-20261014-02

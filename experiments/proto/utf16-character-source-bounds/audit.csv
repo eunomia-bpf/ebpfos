@@ -1,0 +1,2 @@
+original_cases,compiled_comparisons,generic_events,expanded_inline_events,expanded_separate_events,pending_records,words_per_pending_record,bytes_per_pending_input,all_separate_pending_words_checked,errors,raw
+1976,5928,188712,101096,101096,32012,128,3144,1,0,results/proto-utf16-character-20261014-02
