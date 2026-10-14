@@ -1159,3 +1159,42 @@ new host Boolean comparisons pass. Owned KVM1549-ID registration succeeds;
 **admission WK pending**. Image `.build/p-native-unused-followup-20261014/image`,
 `native-unused-followup-20261014.def`; prior exports stay. V keeps live pointer
 contracts; SC keeps indirect sets.
+
+## Archived narrative (before the 2026-10-14 fifth p-asm-files condense)
+
+[Bulk unused native formals/CSVs](native-unused-bulk-20261014.md): 56 native
+interfaces on79 BusyBox roots examined;2 exports affect3 roots, compilation0→1,
+no losses. Linux admission WK pending; no per-entry tests or new rule.
+KVM1,595 IDs/register0, existing load controls pass. WK next
+`.build/p-native-unused-bulk-20261014/image`, `native-unused-bulk-20261014.def`.
+P takes native addresses in fair_sched_class; V keeps perf_event_stop/live ABI;
+SC keeps indirect target sets. All54 export refusals and later stops are listed.
+
+[Fixed-prefix formatted calls/CSVs](formatted-prefix-20261014.md): 11 BusyBox
+roots censused,3 affected;7 new native bindings, compilation1→1/losses0,
+admission WK pending. Generic8,192 host pairs match; KVM1,595 IDs/register0,
+existing load controls0/−13 and0/−22. WK next
+`.build/p-formatted-prefix-20261014/image-final`, `formatted-prefix-20261014.def`.
+V keeps nullable string prefixes and ps2pp_cmd/trackpoint_sync ABI; SC indirects.
+
+[Unified P/V native bindings/CSVs](unified-native-20261014.md): 37 affected
+BusyBox callers;11 scalar-record exports and25 format bindings in one image.
+Paired compilation13→28, gain15/loss0; Linux admission WK pending. KVM1,588
+IDs/register0, string loads0/−13, typed-store loads0/−22; no entry executes.
+WK next `.build/p-unified-native-20261014/image`, `unified-native-20261014.def`,
+checker215e4ffe8. SC keeps indirect targets; V keeps caller type/provenance.
+
+[Formatted native bindings/CSVs](formatted-bindings-20261014.md): 40 BusyBox
+roots /58 calls;25 new call bindings on21 roots. Guarded literal formats and
+stock `__str`; 4096 host pairs match. Owned KVM1588 IDs; string load0/−13.
+40-root compilation23→23, no losses; admission WK pending. Next image
+`.build/p-formatted-bindings-20261014/image`, `formatted-bindings-20261014.def`.
+SC retains callbacks/indirect targets; V caller types and pointer profiles.
+
+[Current-checker frontier/CSV](native-strict-frontier-20261014.md):
+owned KVM registers **1,563 IDs**, all prototype graphs unchanged; existing
+load-only controls **0 / -22**. WK next image
+`.build/p-native-strict-frontier-20261014/image` with
+`native-source-frontier-20261014.def`, checker `215e4ffe8`.
+Availability1420/1480 stays; caller admission pending. V owns caller types,
+SC indirect targets. Earlier image below has the historical checker.
