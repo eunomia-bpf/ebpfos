@@ -45,6 +45,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/KnownBits.h"
 #include "llvm/Support/raw_ostream.h"
 #include <cstdlib>
 #include <array>
@@ -945,7 +946,19 @@ struct Analysis {
        indices.front().second!=APInt(64,extent.getFixedValue()))return false;
     auto *index=indices.front().first;
     if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return false;
-    auto values=(range ? range(index) : computeConstantRange(index,true)).sextOrTrunc(64);
+    // Constant ranges alone can lose the zero/sign extension of a source
+    // index. Known bits constrain the same defined value; they grant no
+    // allocation bounds or pointer authority.
+    auto values=(range ? range(index) : computeConstantRange(index,true)).intersectWith(
+      ConstantRange::fromKnownBits(computeKnownBits(index,layout),true));
+    // Sign extension correlates the high bits with the sign bit; an
+    // unconstrained KnownBits pair cannot encode that finite signed span.
+    if(auto *cast=dyn_cast<CastInst>(index);cast &&
+       (cast->getOpcode()==Instruction::ZExt || cast->getOpcode()==Instruction::SExt))
+      values=values.intersectWith(ConstantRange::getFull(
+        cast->getOperand(0)->getType()->getIntegerBitWidth()).castOp(
+          cast->getOpcode(),index->getType()->getIntegerBitWidth()));
+    values=values.sextOrTrunc(64);
     if(values.isEmptySet())return false;
     auto stride=APInt(128,extent.getFixedValue());
     auto at=constant.sext(128)+APInt(64,offset).sext(128)+APInt(64,displacement).sext(128);

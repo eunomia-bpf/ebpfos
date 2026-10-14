@@ -68,3 +68,18 @@ The callback/effect recurrence is dated 2026-10-10, [216097f8](https://github.co
 
 
 SC's [constant-instance check/CSV](../../experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) extends effect coordinates to positive constant record indices with proved non-wrapping stride arithmetic. The first candidate fails a retained-parent control: a nominal record can hide a shorter incompatible declaration. Every source view now constrains the complete indexing schema; unsupported schemas retain the existing whole-data fallback without supplying fields. Native field identities and all 300 selected stores stay unchanged; 85 data and 43 scoped classifications gain, with other writes and WK admission still open.
+
+## Source index representations, 2026-10-14
+
+The [942-body SC check/CSV](../../experiments/sc-static-calls/INDEX-RANGES-20261014.md)
+finds a 40-byte record indexed by a zero-extended 32-bit value. LLVM 18's
+plain constant-range query leaves that value unbounded. Intersecting known
+bits and the integer extension's full source-width range preserves the
+existing complete-offset proof. Eight call-field identities return in seven
+bodies, five executed by BusyBox; all operands remain unchanged. Thirteen
+arithmetic controls retain wide-index overflow, frozen undef/poison and
+unproved correlated-select refusals; 86 existing groups pass. The first
+control expectations exposed the separate signed-extension correlation and
+the still-unproved mixed select, both retained in raw. This grants no pointer
+or allocation authority; unknown producer writes and WK admission remain.
+Compressed evidence: `results/sc-index-ranges-20261014/evidence.tar.gz`.

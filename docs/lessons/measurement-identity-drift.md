@@ -499,3 +499,12 @@ The generic reader test also had stale exclusions: three decoded integer reads
 already outline while their original numeric stores/calls remain. Corrected
 controls inspect those effects and refuse two global decoders without source
 descriptions; the product reader rule is unchanged.
+
+The [SC grouped-index report/CSV](../../experiments/sc-static-calls/INDEX-RANGES-20261014.md)
+uses all 1,928 frozen CORE image members as graph roots. The same source group
+reaches 1,613 of those, versus 1,611 when restricted to the 1,924 members in
+WK's current original-body inventory. The difference is the two native
+preemption thunks, confirmed by independent traversal of every CORE root.
+Membership and the source group do not change; this is a root-cohort
+correction, not an admission gain. Image-body reach explicitly uses the
+20,965-body inventory. Compressed checks: `results/sc-index-ranges-20261014/`.

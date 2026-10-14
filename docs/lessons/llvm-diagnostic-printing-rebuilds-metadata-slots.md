@@ -93,3 +93,13 @@ metadata inspection. The explicit `Module.h` include repairs that diagnostic;
 its failed build and completed query remain compressed under
 `results/sc-static-target-references-20261013/`. This is host preparation,
 with no guest or admission result.
+
+The [942-body SC index query/CSV](../../experiments/sc-static-calls/INDEX-RANGES-20261014.md)
+repeats the uncached instruction-printer trap: attempts are explicitly stopped
+at 304.179 and 251.118 seconds, each exit -15 and with no completed JSON.
+Sharing ModuleSlotTracker and incorporating each selected function completes
+the final 942 bodies / 1,398 sites in 49.804 seconds. These are diagnostic
+completion records, not a controlled speedup or kernel timing. The initial
+small census also required explicit Module/Dwarf headers. Interrupted recipes,
+control failures and completed output remain compressed in
+`results/sc-index-ranges-20261014/evidence.tar.gz`.
