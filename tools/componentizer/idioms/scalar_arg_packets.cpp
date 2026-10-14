@@ -176,7 +176,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     unsigned parameters = 0;
     component_link::PointerSourceDescriptions pointers(module);
     for (Function &f : module)
-      if (!f.isIntrinsic() && eligible(f.getFunctionType()))
+      if (!f.isIntrinsic() && !(f.isDeclaration() && f.getSection() == ".ksyms") && eligible(f.getFunctionType()))
         parameters += component_link::normalizePrivateParameters(f, &pointers, true);
     unsigned addressValues = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(module)) addressValues += count;
@@ -187,6 +187,13 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     SmallPtrSet<Function *, 16> badPrototypes;
     SmallPtrSet<FunctionType *, 8> badPrototypeTypes;
     for (Function &f : module) {
+      // A native C import has an image-checked prototype and no compiled
+      // body to decode a scalar packet. Keep its actual registers intact.
+      if (f.isDeclaration() && f.getSection() == ".ksyms") {
+        badPrototypes.insert(&f);
+        badPrototypeTypes.insert(f.getFunctionType());
+        continue;
+      }
       auto *scope = f.getSubprogram();
       if (f.hasFnAttribute(Attribute::Naked))
         excluded.insert(f.getFunctionType());

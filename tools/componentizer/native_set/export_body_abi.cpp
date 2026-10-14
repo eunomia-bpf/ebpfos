@@ -62,6 +62,99 @@ static bool registerType(DIType *source, Type *physical) {
        (physical->isIntegerTy(1) && basic->getEncoding() == dwarf::DW_ATE_boolean));
 }
 
+// A scalar-only C value record can be passed in one machine integer register.
+// Describe that actual optimized register at the native entry, without
+// reconstructing a record or erasing any pointer-valued member capability.
+static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
+  if (!source || !seen.insert(source).second) return false;
+  if (auto *derived = dyn_cast<DIDerivedType>(source); derived && !derived->getAnnotations().empty()) return false;
+  if (auto *record = dyn_cast<DICompositeType>(source); record && !record->getAnnotations().empty()) return false;
+  if (scalar(source)) return true;
+  if (auto *derived = dyn_cast<DIDerivedType>(source)) {
+    unsigned tag = derived->getTag();
+    return (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
+            tag == dwarf::DW_TAG_volatile_type) && scalarRecord(derived->getBaseType(), seen);
+  }
+  auto *record = dyn_cast<DICompositeType>(source);
+  if (!record || record->isForwardDecl() || !record->getSizeInBits() ||
+      record->getSizeInBits() > 64 || record->getTag() != dwarf::DW_TAG_structure_type) return false;
+  bool memberSeen = false;
+  for (DINode *node : record->getElements()) {
+    auto *member = dyn_cast<DIDerivedType>(node);
+    if (!member || member->getTag() != dwarf::DW_TAG_member || member->isStaticMember() ||
+        member->isBitField() || !member->getAnnotations().empty() ||
+        member->getOffsetInBits() > record->getSizeInBits() ||
+        member->getSizeInBits() > record->getSizeInBits() - member->getOffsetInBits()) return false;
+    auto branch = seen;
+    if (!scalarRecord(member->getBaseType(), branch)) return false;
+    memberSeen = true;
+  }
+  return memberSeen;
+}
+
+static DIType *physicalDescription(DIBuilder &debug, DIType *source, Type *physical, bool &adapted) {
+  if (registerType(source, physical)) return source;
+  DIType *storage = source;
+  std::set<DIType *> qualifiers;
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(storage)) {
+    unsigned tag = derived->getTag();
+    if (!qualifiers.insert(storage).second || (tag != dwarf::DW_TAG_typedef &&
+        tag != dwarf::DW_TAG_const_type && tag != dwarf::DW_TAG_volatile_type)) return nullptr;
+    storage = derived->getBaseType();
+  }
+  std::set<DIType *> seen;
+  if (!physical->isIntegerTy() || physical->getIntegerBitWidth() > 64 || !source ||
+      !storage || storage->getSizeInBits() != physical->getIntegerBitWidth() || !scalarRecord(source, seen)) return nullptr;
+  adapted = true;
+  return debug.createBasicType("__ebpfos_value_u" + std::to_string(physical->getIntegerBitWidth()),
+      physical->getIntegerBitWidth(), dwarf::DW_ATE_unsigned);
+}
+
+// Debug fragments must cover a complete source value in the same register
+// bit positions. A fragment is not a license to recover an omitted field.
+static Argument *registerSlice(Value *value, unsigned &offset, unsigned &width, unsigned depth = 0) {
+  if (depth > 16 || !value->getType()->isIntegerTy()) return nullptr;
+  width = value->getType()->getIntegerBitWidth();
+  if (auto *arg = dyn_cast<Argument>(value)) { offset = 0; return arg; }
+  if (auto *shift = dyn_cast<BinaryOperator>(value); shift && shift->getOpcode() == Instruction::LShr) {
+    auto *count = dyn_cast<ConstantInt>(shift->getOperand(1)); unsigned prior;
+    auto *arg = count ? registerSlice(shift->getOperand(0), offset, prior, depth + 1) : nullptr;
+    if (!arg || count->getValue().uge(prior)) return nullptr;
+    offset += count->getZExtValue(); width = prior - count->getZExtValue(); return arg;
+  }
+  if (auto *cast = dyn_cast<CastInst>(value); cast && cast->getOpcode() == Instruction::Trunc) {
+    unsigned prior; auto *arg = registerSlice(cast->getOperand(0), offset, prior, depth + 1);
+    if (!arg || width > prior) return nullptr;
+    return arg;
+  }
+  return nullptr;
+}
+
+static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t &mask) {
+  auto *expression = value.getExpression();
+  auto fragment = expression->getFragmentInfo();
+  if (!fragment || !fragment->SizeInBits || fragment->OffsetInBits >= 64 ||
+      fragment->SizeInBits > 64 - fragment->OffsetInBits) return false;
+  auto operations = expression->getElements();
+  // LLVM emits unsigned truncation conversions for scalar record fields.
+  // Accept only that exact value-preserving low-bit extraction plus fragment.
+  unsigned offset = 0, width = 0;
+  argument = registerSlice(value.getValue(), offset, width);
+  if (!argument || offset != fragment->OffsetInBits || width < fragment->SizeInBits) return false;
+  if (operations.size() == 10) {
+    if (operations[0] != dwarf::DW_OP_LLVM_convert || operations[1] != value.getValue()->getType()->getIntegerBitWidth() ||
+        operations[2] != dwarf::DW_ATE_unsigned || operations[3] != dwarf::DW_OP_LLVM_convert ||
+        operations[4] != fragment->SizeInBits || operations[5] != dwarf::DW_ATE_unsigned ||
+        operations[6] != dwarf::DW_OP_stack_value) return false;
+  } else if (operations.size() != 3) return false;
+  unsigned end = operations.size() - 3;
+  if (operations[end] != dwarf::DW_OP_LLVM_fragment || operations[end + 1] != fragment->OffsetInBits ||
+      operations[end + 2] != fragment->SizeInBits) return false;
+  mask = fragment->SizeInBits == 64 ? ~uint64_t(0) :
+      ((uint64_t(1) << fragment->SizeInBits) - 1) << fragment->OffsetInBits;
+  return true;
+}
+
 int main(int argc, char **argv) {
   if (argc != 6) {
     errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS OUTPUT_BC DEFINITION_FRAGMENT\n";
@@ -89,17 +182,21 @@ int main(int argc, char **argv) {
     auto refuse = [&](StringRef reason) { row["status"] = "refused"; row["reason"] = reason.str(); };
     auto *scope = body->getSubprogram();
     SmallVector<DILocalVariable *, 8> variables(body->arg_size(), nullptr);
+    SmallVector<uint64_t, 8> fragments(body->arg_size(), 0);
     bool mapping = scope && scope->getType();
     if (mapping) for (Instruction &instruction : instructions(*body))
       if (auto *value = dyn_cast<DbgValueInst>(&instruction)) {
         auto *variable = value->getVariable();
-        if (variable->getScope() != scope || !variable->getArg() ||
-            !value->getExpression()->getElements().empty() || value->getNumVariableLocationOps() != 1) continue;
-        auto *argument = dyn_cast<Argument>(value->getValue());
+        if (variable->getScope() != scope || !variable->getArg() || value->getNumVariableLocationOps() != 1) continue;
+        auto *argument = dyn_cast<Argument>(value->getValue()); uint64_t mask = ~uint64_t(0);
+        if (!value->getExpression()->getElements().empty()) {
+          if (!native->getDataLayout().isLittleEndian() || !registerFragment(*value, argument, mask)) continue;
+        }
         if (!argument || argument->getParent() != body) continue;
         auto *&previous = variables[argument->getArgNo()];
         if (previous && previous->getArg() != variable->getArg()) mapping = false;
         previous = variable;
+        fragments[argument->getArgNo()] |= mask;
       }
     auto signature = mapping ? scope->getType()->getTypeArray() : DITypeRefArray();
     std::set<unsigned> live;
@@ -111,24 +208,49 @@ int main(int argc, char **argv) {
             !live.insert(variable->getArg() - 1).second) { mapping = false; break; }
         types.push_back(signature[variable->getArg()]);
       }
+      for (Argument &argument : body->args()) if (argument.getType()->isIntegerTy()) {
+        unsigned bits = argument.getType()->getIntegerBitWidth();
+        uint64_t mask = bits >= 64 ? ~uint64_t(0) : (uint64_t(1) << bits) - 1;
+        mapping &= (fragments[argument.getArgNo()] & mask) == mask;
+      }
     } else mapping = false;
-    bool droppedScalar = mapping && signature.size() > body->arg_size() + 1;
+    bool droppedScalar = mapping && signature.size() >= body->arg_size() + 1;
     if (droppedScalar) for (unsigned i = 1; i < signature.size(); ++i)
       if (!live.count(i - 1) && !scalar(dyn_cast_or_null<DIType>(signature[i]))) droppedScalar = false;
-    bool abi = !body->isVarArg() && body->getCallingConv() == CallingConv::Fast &&
+    bool abi = !body->isVarArg() && (body->getCallingConv() == CallingConv::Fast ||
+        body->getCallingConv() == CallingConv::C) &&
         body->arg_size() <= 5 && registers(body->getReturnType(), true);
     for (Argument &arg : body->args()) abi &= registers(arg.getType());
+    bool adapted = false;
+    std::set<unsigned> adaptedArguments;
     if (mapping) {
-      abi &= registerType(dyn_cast_or_null<DIType>(types[0]), body->getReturnType());
-      for (Argument &arg : body->args())
-        abi &= registerType(dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]), arg.getType());
+      auto *result = physicalDescription(debug, dyn_cast_or_null<DIType>(types[0]), body->getReturnType(), adapted);
+      abi &= body->getReturnType()->isVoidTy() || result;
+      types[0] = result;
+      for (Argument &arg : body->args()) {
+        bool changed = false;
+        auto *type = physicalDescription(debug, dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]), arg.getType(), changed);
+        abi &= type != nullptr;
+        if (changed) {
+          abi &= variables[arg.getArgNo()]->getAnnotations().empty();
+          adaptedArguments.insert(variables[arg.getArgNo()]->getArg() - 1);
+        }
+        adapted |= changed;
+        types[arg.getArgNo() + 1] = type;
+      }
     }
+    // Ordinary C bodies already have their complete source argument list;
+    // only their scalar-record register description needs adaptation.
+    if (body->getCallingConv() == CallingConv::C)
+      abi &= adapted && signature.size() == body->arg_size() + 1;
     bool contracts = true;
     for (const auto &contract : list.contracts) if (contract.arguments[0] == binding->second) {
       unsigned index;
-      if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !live.count(index)) contracts = false;
+      if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !live.count(index) ||
+          adaptedArguments.count(index)) contracts = false;
     }
-    if (!mapping || !droppedScalar) refuse("no complete live-formal mapping with only erased scalar formals");
+    if (!mapping || !droppedScalar || (!adapted && signature.size() == body->arg_size() + 1))
+      refuse("no complete live-formal mapping with only erased scalar formals");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
     else {
@@ -172,6 +294,7 @@ int main(int argc, char **argv) {
         definition << ")\n";
       }
       row["status"] = "exported"; row["native_symbol"] = exportedName;
+      row["scalar_record_registers"] = adapted;
       row["physical_arguments"] = body->arg_size(); row["source_arguments"] = signature.size() - 1; ++exported;
     }
     rows.push_back(std::move(row));

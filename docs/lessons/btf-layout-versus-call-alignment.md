@@ -29,3 +29,18 @@ Include nested over-aligned aggregates, packed bitfield containers and hidden-re
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [stale pointee layouts](stale-pointee-layouts.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
+
+
+## Actual scalar record registers, 2026-10-14
+
+The [native value-register report/CSV](../../experiments/v-verifier/NATIVE-VALUE-REGISTERS-20261014.md)
+finds 11 actual optimized entries in the 55-callee census whose scalar-only
+records occupy integer registers. Full unsigned debug fragments must cover
+those same bit positions; pointer members, incomplete fragments and unsupported
+physical shapes remain refused. The entry calls the unchanged actual body;
+534 original definitions compare equal. Source BTF alone did not describe
+this native call ABI. The subsequent compiled-global address/packet passes
+also rewrote two native import prototypes: `.ksyms` declarations must keep
+their matching-image C interface. The corrected family matches 4,096 separate
+native records, but all 21 scoped roots retain blockers; containing WK gains
+remain pending.

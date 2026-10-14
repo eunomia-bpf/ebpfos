@@ -6,14 +6,18 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from contextlib import nullcontext
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
+    parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     tool = args.tool.resolve()
-    with tempfile.TemporaryDirectory() as directory:
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
+    with (nullcontext(str(args.out)) if args.out else tempfile.TemporaryDirectory()) as directory:
         work = Path(directory)
         source = '''struct box { unsigned long value; };
 static __attribute__((noinline)) unsigned long helper(unsigned long unused, struct box *b) {
@@ -79,7 +83,90 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         compile_body(source.replace('unsigned long unused', 'struct box *unused').replace('helper(42, b)', 'helper(0, b)'))
         pointer = subprocess.check_output(['llvm-dis-18', work / 'body.bc', '-o', '-']).decode()
         check('erased pointer capability refuses', body=pointer)
-        print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'status': 'PASS', 'checks': checks}, indent=2))
+        aggregate = '''typedef struct { unsigned low, high; } value_record;
+struct box { unsigned long value; };
+static __attribute__((noinline)) value_record aggregate_helper(value_record v, struct box *b) {
+ b->value = b->value * 13 + v.low + ((unsigned long)v.high << 17);
+ return (value_record){v.high ^ (unsigned)b->value, v.low + (unsigned)(b->value >> 32)};
+}
+value_record aggregate_original(unsigned long bits, struct box *b) {
+ return aggregate_helper((value_record){(unsigned)bits,(unsigned)(bits >> 32)}, b);
+}
+struct request { unsigned long argument[5], result; };
+#ifdef PHYSICAL_CONTROL
+extern unsigned long __ebpfos_native_abi_aggregate_helper(unsigned long,struct box *);
+#endif
+__attribute__((noinline)) int aggregate_observe(struct request *r) {
+ struct box b={r->argument[1]}; unsigned long bits=r->argument[0] ^ (r->argument[2] << 32);
+#ifdef PHYSICAL_CONTROL
+ unsigned long result=__ebpfos_native_abi_aggregate_helper(bits,&b);
+ unsigned low=(unsigned)result, high=(unsigned)(result >> 32);
+#else
+ value_record result=aggregate_original(bits,&b);
+ unsigned low=result.low, high=result.high;
+#endif
+ r->argument[0]=low; r->argument[1]=high; r->argument[2]=b.value;
+ r->argument[3]=bits; r->argument[4]=(unsigned long)low ^ ((unsigned long)high << 32);
+ r->result=b.value ^ r->argument[4]; return 0;
+}
+__attribute__((section("syscall"),noinline)) int __v_scalar_driver(struct request *r) {
+ return aggregate_observe(r);
+}
+'''
+        compile_body(aggregate)
+        aggregate_ir = subprocess.check_output(['llvm-dis-18', work/'body.bc','-o','-']).decode()
+        aggregate_base='NATIVE_FUNCTION(aggregate_helper, aggregate_helper, 0)\n'
+        check('complete ordinary C scalar record register ABI', body=aggregate_ir.replace('fastcc','ccc'),
+              definition=aggregate_base, requested='aggregate_helper', exported=True)
+        check('scalar-only record argument and result C registers', body=aggregate_ir,
+              definition=aggregate_base, requested='aggregate_helper', exported=True)
+        subprocess.run(['llvm-dis-18',work/'output.bc','-o',work/'aggregate-exported.ll'],check=True)
+        subprocess.run(['llvm-link-18',work/'output.bc','-o',work/'aggregate-exported.bc'],check=True)
+        (work/'aggregate-source.c').write_text(aggregate)
+        (work/'aggregate-source.bc').write_bytes((work/'body.bc').read_bytes())
+        subprocess.run(['clang-18','-O2','-g','-emit-llvm','-DPHYSICAL_CONTROL','-c',
+                        work/'aggregate-source.c','-o',work/'aggregate-caller.bc'],check=True,capture_output=True)
+        subprocess.run(['llvm-link-18',work/'aggregate-exported.bc','--override='+str(work/'aggregate-caller.bc'),
+                        '-o',work/'aggregate-control.bc'],check=True,capture_output=True)
+        (work/'aggregate-driver.c').write_text('''struct box { unsigned long value; };
+typedef struct { unsigned low,high; } value_record;
+extern value_record aggregate_original(unsigned long, struct box *);
+extern unsigned long __ebpfos_native_abi_aggregate_helper(unsigned long, struct box *);
+int main(void) { for(unsigned long i=0;i<4096;i++) {
+ unsigned long bits=(i*0x12345678UL)<<32 | (i*7919); struct box a={i},b={i};
+ value_record x=aggregate_original(bits,&a); unsigned long y=__ebpfos_native_abi_aggregate_helper(bits,&b);
+ if(x.low!=(unsigned)y || x.high!=(unsigned)(y>>32) || a.value!=b.value)return 1;
+} return 0; }
+''')
+        subprocess.run(['clang-18',work/'aggregate-exported.bc',work/'aggregate-driver.c',
+                        '-o',work/'aggregate-differential'],check=True,capture_output=True)
+        subprocess.run([work/'aggregate-differential'],check=True)
+        checks.append('4096 scalar-record argument, result and store host comparisons')
+        check('scalar record parameter contract refuses', body=aggregate_ir,
+              definition=aggregate_base+'NATIVE_ARG(aggregate_helper, 0, "__nonnull")\n',requested='aggregate_helper')
+        check('scalar record physical width mismatch refuses', body=aggregate_ir.replace('size: 64,', 'size: 32,'),
+              definition=aggregate_base,requested='aggregate_helper')
+        incomplete='\n'.join(line for line in aggregate_ir.splitlines()
+                             if 'metadata !DIExpression' not in line or 'DW_OP_LLVM_fragment, 32, 32)' not in line)
+        check('incomplete physical register fragments refuse', body=incomplete,
+              definition=aggregate_base,requested='aggregate_helper')
+        check('shifted physical register fragment refuses',
+              body=aggregate_ir.replace('DW_OP_LLVM_fragment, 32, 32)', 'DW_OP_LLVM_fragment, 16, 32)'),
+              definition=aggregate_base,requested='aggregate_helper')
+        # A record with pointers must not acquire a scalar native description,
+        # including where its source pointer has the same storage width.
+        pointer_record='''struct pointer_record { void *p; };
+static __attribute__((noinline)) unsigned long pointer_helper(struct pointer_record v) {
+ return (unsigned long)v.p;
+}
+unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_record){p}); }
+'''
+        compile_body(pointer_record)
+        pointer_ir=subprocess.check_output(['llvm-dis-18',work/'body.bc','-o','-']).decode()
+        check('pointer-bearing value record refuses', body=pointer_ir,
+              definition='NATIVE_FUNCTION(pointer_helper, pointer_helper, 0)\n',requested='pointer_helper')
+        print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'aggregate_host_cases': 4096,
+                          'status': 'PASS', 'checks': checks}, indent=2))
 
 
 if __name__ == '__main__':

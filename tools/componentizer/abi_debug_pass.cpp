@@ -46,6 +46,9 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
             }
         }
     for (Function &function : module) {
+      // Native kfunc BTF describes the registered C interface. Compiled
+      // global ABI descriptions must not retarget that import prototype.
+      if (function.isDeclaration() && function.getSection() == ".ksyms") continue;
       if (Triple(module.getTargetTriple()).isBPF())
         if (unsigned reads = ebpfos::lowerFiniteStackLoads(function)) {
           errs() << "finite_stack_reads " << function.getName() << " reads=" << reads << '\n';

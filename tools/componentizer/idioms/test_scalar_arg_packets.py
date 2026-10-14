@@ -83,6 +83,23 @@ def main():
     run('unsupported-after', [*opt, unsupported, '-o', a.out / 'unsupported-after.bc'])
     assert (a.out / 'unsupported-before.bc').read_bytes() == (a.out / 'unsupported-after.bc').read_bytes()
 
+    # Native imports have no compiled body that can decode a scalar packet.
+    # An ordinary direct global with the same LLVM shape still gets packed.
+    imports = a.out / 'imports.ll'
+    imports.write_text('target triple = "bpf"\n' +
+        'declare i64 @native_seven(i64, i64, i64, i64, i64, i64, i64) section ".ksyms"\n' +
+        'define i64 @ordinary_seven(' + arguments + ') { ret i64 %a0 }\n' +
+        'define i64 @import_caller() {\n' +
+        ' %n = call i64 @native_seven(i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7)\n' +
+        ' %b = call i64 @ordinary_seven(i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7)\n' +
+        ' %r = add i64 %n, %b\n ret i64 %r\n}\n')
+    run('imports-lower', [*opt, imports, '-o', a.out / 'imports.bc'])
+    native_ir = run('imports-ir', ['llvm-dis-18', a.out / 'imports.bc', '-o', '-'])
+    assert 'declare i64 @native_seven(i64, i64, i64, i64, i64, i64, i64) section ".ksyms"' in native_ir
+    assert 'call i64 @native_seven(i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7)' in native_ir
+    ordinary = next(line for line in native_ir.splitlines() if line.startswith('define') and '@ordinary_seven(' in line)
+    assert ordinary.count(',') == 4 and 'ptr nocapture readonly %scalar_tail' in ordinary
+
     pointer_source, pointer_fixed = a.out / 'pointers.bc', a.out / 'pointers-fixed.bc'
     run('pointer-source', ['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
         HERE / 'fixtures/scalar_arg_pointer_tail.c', '-o', pointer_source])
@@ -238,7 +255,7 @@ define i64 @root(i64 %x) {
     summary = {'mixed_width_tail': True, 'nullable_packet_guard': True,
         'late_pointers_retained_in_registers': True,
         'idempotent': True, 'unsupported_shapes_unchanged': True,
-        'native_unchanged': True, 'declaration_debug_scope': True,
+        'native_unchanged': True, 'native_import_registers_preserved': True, 'declaration_debug_scope': True,
         'public_empty_record': True, 'incomplete_public_bindings_refused': True,
         'typed_linker_refuses_tail_width_and_extension_mismatches': True,
         'sequential_and_nested_packets_fit_stock_stack': True,

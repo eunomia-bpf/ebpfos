@@ -417,7 +417,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     // The caller-owned tail already has its complete memory ABI. Its address
     // is not another source address input to transport in a nested record.
     if(old->hasFnAttribute("ebpfos.scalar-tail"))continue;
-    if ((describeOnly && old->isDeclaration()) || old->isVarArg() ||
+    if ((old->isDeclaration() && old->getSection() == ".ksyms") ||
+        (describeOnly && old->isDeclaration()) || old->isVarArg() ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = old->getReturnType();
     if (!result->isVoidTy() &&

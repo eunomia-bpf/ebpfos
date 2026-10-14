@@ -21,3 +21,12 @@ The historical consumers used the C++ filtered inventory and preserved the raw d
 ## Notice it early
 
 Inspect symbol kind and all definitions of a name before binding. Include an absolute assembly constant and a duplicated name in input controls, and distinguish symbols from LLVM function definitions. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+
+
+The 2026-10-14 [value-register census/CSV](../../experiments/v-verifier/NATIVE-VALUE-REGISTERS-20261014.md)
+also caught quoted source names in the native X-macro list. Text matching
+missed the old quoted entries while appending replacements, producing duplicate
+compiler bindings even though image linking completed. Regenerating metadata
+through the existing C++ declaration parser preserves aliases/contracts and
+keeps the 1,549-entry registry. The failed image/list and its parser refusal
+remain diagnostic evidence; no load from that duplicate list is credited.
