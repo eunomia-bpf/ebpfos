@@ -20,7 +20,7 @@ Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `533673dfcfd0` KVM, li
 
 Content-addressed rerun: 11956.6s before reporting/audit; load cache lookups (including recovery): 16495 hits / 747 misses. Cached logs receive the same named-body/closure audit.
 
-Active `221458Z`: joined compilation **18,447/20,965 originals +531 auxiliaries**, **+3 (3 gains/0 losses)**: `acpi_ds_init_aml_walk`, `init_header`, `sha256_finup_2x_sequential`. All three previous argument-ABI failures now emit. Load preparation is running; admission/closure and cache-hit deltas remain pending. [Named changes/CSV](../../docs/history/wk-runs/wk-20261013T221458Z-compile-delta.md).
+Active `221458Z`: compiled **18,447/20,965 originals +531 auxiliaries**, **+3 (3 gains/0 losses)**. [Three named ABI recoveries/CSV](../../docs/history/wk-runs/wk-20261013T221458Z-compile-delta.md). Preparation joined: **17,251 ready (+9), 1,726 dependency refusals (−6), one linked ABI failure**. Verdict cache: **9,118 hits /8,133 misses**; fresh KVM batches are running. Own-body, closure and BusyBox deltas remain pending. [Preparation partition/blockers/CSV](../../docs/history/wk-runs/wk-20261013T221458Z-load-preparation.md).
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|

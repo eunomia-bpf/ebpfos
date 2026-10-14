@@ -1,0 +1,43 @@
+kind,name,total,original,auxiliary,owner,cause,diagnostic
+count,inventory,21625,20965,660,,,
+count,compiled,18978,18447,531,,,
+count,ready,17251,16796,455,,,
+count,dependency_not_compiled,1726,1650,76,,dependency not compiled,
+count,linked_failure,1,1,0,,,
+load_cache,hits,9118,,,,,actual controller cache lookups; cached verdicts await whole-run audit
+load_cache,misses,8133,,,,,actual controller cache lookups; scheduled KVM loads
+cache_clock,preparation_boundary_seconds,12101.3436946515,,,,,setup/compile/preparation/cache lookup snapshot; excludes final verification/report/audit/publication
+blocking_callee,kobject_put,190,165,25,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,bpf_trace_run1,58,58,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,bpf_trace_run2,57,57,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,bpf_trace_run3,48,48,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,try_to_wake_up,40,40,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,klist_put,33,13,20,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,klist_next,29,10,19,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,bpf_trace_run4,27,27,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,__btf_verifier_log_type,25,25,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,device_add,24,22,2,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,device_del,23,23,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,iput,18,17,1,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,kobject_uevent_env,18,18,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,internal_create_group,17,17,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+blocking_callee,acpi_get_data_full,16,16,0,SC,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,overlapping emitted-call refusals; no predicted admission gain
+linked_failure,ebpfos_kprog_component_filter,1,1,0,V,codegen: unsupported argument ABI,"error: <unknown>:0:0: in function ebpfos_kop_cmp_mask_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_current_task_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_load32_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_tzcnt64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_compiler_barrier_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_bit64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_atomic32_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_atomic64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+error: <unknown>:0:0: in function ebpfos_kop_xadd64_emit_x86 i32 (ptr, ptr, i1, i64, ptr, ptr): stack arguments are not supported
+
+"
