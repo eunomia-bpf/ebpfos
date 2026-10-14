@@ -1,0 +1,16 @@
+variant,function,backend_stack_bytes,raw
+0,probe_read,0,results/proto-keyboard-guard-20261014-01
+0,event,0,results/proto-keyboard-guard-20261014-01
+0,probe_write,0,results/proto-keyboard-guard-20261014-01
+0,shift_compute_step,24,results/proto-keyboard-guard-20261014-01
+0,shift_compute_entry,0,results/proto-keyboard-guard-20261014-01
+1,probe_read,0,results/proto-keyboard-guard-20261014-01
+1,event,0,results/proto-keyboard-guard-20261014-01
+1,probe_write,0,results/proto-keyboard-guard-20261014-01
+1,shift_compute_step,24,results/proto-keyboard-guard-20261014-01
+1,shift_compute_entry,0,results/proto-keyboard-guard-20261014-01
+2,probe_read,0,results/proto-keyboard-guard-20261014-01
+2,event,0,results/proto-keyboard-guard-20261014-01
+2,probe_write,0,results/proto-keyboard-guard-20261014-01
+2,shift_compute_step,24,results/proto-keyboard-guard-20261014-01
+2,shift_compute_entry,0,results/proto-keyboard-guard-20261014-01

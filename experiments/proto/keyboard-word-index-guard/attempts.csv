@@ -1,0 +1,3 @@
+attempt,raw,outcome
+preflight,results/proto-keyboard-guard-20261014-preflight,"LLVM infers entry range[0,4); one guard changes; all objects emit; no guest"
+01,results/proto-keyboard-guard-20261014-01,First separate native/BPF KVM pair; same cut/state/source events; guard comparison only

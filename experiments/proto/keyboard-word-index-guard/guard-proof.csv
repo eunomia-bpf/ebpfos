@@ -1,0 +1,2 @@
+header,width,shift,scaled_limit,word_limit,entry_min,entry_max,guard,proof,raw
+_find_next_bit.bb.3.i,64,6,256,4,0,3,replace (next<<6)<256 by next<4; no new predicate,initial phi in0..3; next in1..4; shift <=256 without wrap; true edge restores phi<4; every backedge traverses true edge,results/proto-keyboard-guard-20261014-01
