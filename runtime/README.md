@@ -559,3 +559,11 @@ state on inverse failure. Old incarnation commands cannot operate on rebound
 entries. The actual BusyBox group tests partial removal, duplicate-target
 activation refusal and open-file progress across absence, with unchanged
 source bitcode and field authority.
+
+The same compiled load/publication/inverse code now serves the
+[BusyBox directory/accounting group](../experiments/rt-component-runtime/native-entry/setup-analysis.md).
+Its two original entries use separate per-function authority; mapping
+accounting writes actual mm totals and returns through a void native ABI.
+Actual BusyBox calls reach both compiled versions. A candidate that dereferences
+a nullable inode operations pointer still refuses in its real entry context.
+No runtime algorithm or verifier rule changes for this additional group.

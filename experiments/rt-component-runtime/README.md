@@ -2377,3 +2377,12 @@ eight reactivations/eight partial-bind reversals and eight retained open files
 pass. Separate KVM matches512 file cases and24 BusyBox outputs with119
 extracted checks. Absent windows stay native and receive no compiled credit;
 all-user layout ownership and general source effect discovery remain open.
+
+The [BusyBox setup group](native-entry/setup-README.md) adds original
+`d_op_flags` and `vm_stat_account` execution in both versions. Eight held
+switches/eight reversals,256 file cases,256 type cases and eight BusyBox
+outputs match separate native KVM. BusyBox-attributed counters are positive
+for both originals/versions, and live total_vm updates read back correctly.
+The earlier filesystem lifecycle freshly passes119 checks. The actual inode
+classifier candidate retains its nullable-pointer rejection; layouts and
+WK census remain unchanged.

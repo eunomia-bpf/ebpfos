@@ -25,3 +25,12 @@ For any permission, identify the function’s actual source writes; for layout c
 ## Related lessons
 
 [typed memory model](typed-memory-model.md), [live object ownership](live-object-ownership.md), [stale pointee layouts](stale-pointee-layouts.md).
+
+The October14 [RT directory/accounting analysis/CSVs](../../experiments/rt-component-runtime/native-entry/setup-analysis.md)
+retains a combined-header refusal for two inode BTF records: identical tags
+and504-byte sizes do not merge their different complete graphs, including
+after libbpf structural deduplication. Using original source function names
+for C ABI normalization repairs an earlier adapter-name write-contract stop,
+without granting an inode writer extra fields or non-null pointers. The final
+new group keeps exact source contexts and per-function mm authority; neither
+its grouping nor WK own-body admission supplies missing entry pointer facts.

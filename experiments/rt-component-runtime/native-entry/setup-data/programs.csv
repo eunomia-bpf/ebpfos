@@ -1,0 +1,5 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,d_op_flags,6,41349,117,6,693,compiled
+1,vm_stat_account,7,63527,173,3,1122,compiled
+2,d_op_flags,9,41349,117,6,693,compiled
+2,vm_stat_account,10,63527,175,3,1132,compiled

@@ -38,3 +38,7 @@ publication/recovery policy is `runtime/compiled/tracing_set.c`.
 [Complete registration removal/reactivation](lifecycle-README.md) adds a
 compiled inverse cursor, per-set lifecycle epochs and partial-bind reversal
 to this same filesystem group, measured under BusyBox in separate KVM guests.
+
+[Directory flags and mapping accounting](setup-README.md) apply the same
+compiled runtime to two more WK-admitted originals, with actual BusyBox
+attribution, live mm counter readbacks and the previous lifecycle retained.

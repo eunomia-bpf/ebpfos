@@ -1,0 +1,11 @@
+raw_root,native_return,compiled_return,observation
+results/rt-dcache-group-20261014-01/,not run,not run,ABI wrapper implementation name prevents writer contract
+results/rt-dcache-group-20261014-02/,not run,not run,direct C ABI normalization; combined inode BTF layouts conflict
+results/rt-dcache-group-20261014-03/,not run,not run,frozen current fixture tool also refuses distinct inode graphs
+results/rt-dcache-group-20261014-04/,0,7,separate dentry group: d_op_flags loads; actual inode writer refuses nullable i_op at131; no entries attached
+results/rt-busybox-setup-20261014-01/,0,1,full new pair executes; one hold-count failure includes cleanup accounting
+results/rt-busybox-setup-20261014-02/,0,1,retaining worker mappings still permits thread-stack cleanup accounting; one hold-count failure
+results/rt-busybox-setup-20261014-03/,0,0,one-page allocation holds; full pair passes before BusyBox attribution
+results/rt-busybox-setup-20261014-04/,0,0,final pair with actual BusyBox attribution;48 extracts pass
+results/rt-setup-filesystem-regression-20261014-01/,0,0,earlier three-entry lifecycle passes before conditional attribution addition
+results/rt-setup-filesystem-regression-20261014-02/,0,0,final shared-harness filesystem lifecycle replay;119 extracts pass

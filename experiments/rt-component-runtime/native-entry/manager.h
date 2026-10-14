@@ -2,6 +2,11 @@
 #ifndef RT_NATIVE_MANAGER_H
 #define RT_NATIVE_MANAGER_H
 #include "../../../runtime/compiled/tracing_set.h"
+#ifdef RT_BUSYBOX_SETUP
+#define RT_ENTRY_COUNT 2
+#else
+#define RT_ENTRY_COUNT 3
+#endif
 struct rt_native_state {
  struct ebpfos_program_description description;
  struct ebpfos_program_attachment attachment;

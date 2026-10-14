@@ -14,13 +14,19 @@
 #include <thread>
 #include <vector>
 #include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/mman.h>
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <sys/wait.h>
 #include "manager.h"
 #include "../../../tools/componentizer/idioms/field_authority.h"
 #include "../time_transport.h"
-struct Observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;};
+struct Observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;
+#ifdef RT_BUSYBOX_SETUP
+ unsigned long long busybox;
+#endif
+};
 #ifdef RT_LIFECYCLE
 static constexpr unsigned WORKERS=16;
 #else
@@ -31,15 +37,26 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
+#ifdef RT_BUSYBOX_SETUP
+ const char *symbols[]={"d_op_flags","vm_stat_account"};const char *entries[]={"rt_ops","rt_flags"};const char *sections[]={".data.ops",".data.flags"};const char *variables[]={"ops","flags"};
+#else
  const char *symbols[]={"inode_just_drop","pid_delete_dentry","shmem_file_open"};const char *entries[]={"rt_drop","rt_delete","rt_open"};const char *sections[]={".data.drop",".data.del",".data.open"};const char *variables[]={"drop","del","open"};
- std::atomic<unsigned> tids[WORKERS]={};std::atomic<bool> go[WORKERS]={},done[WORKERS]={};std::thread workers[WORKERS];int held_results[WORKERS]={};
- for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){tids[i].store(syscall(__NR_gettid));while(!go[i].load())std::this_thread::yield();int fd=open("/tmp/rt-fs/hold",O_CREAT|O_RDWR,0600);held_results[i]=fd<0?-errno:0;if(fd>=0)close(fd);done[i].store(true);});
+#endif
+ constexpr unsigned HELD_ENTRY=RT_ENTRY_COUNT-1;
+ std::atomic<unsigned> tids[WORKERS]={};std::atomic<bool> go[WORKERS]={},done[WORKERS]={};std::thread workers[WORKERS];int held_results[WORKERS]={};[[maybe_unused]] void *held_areas[WORKERS]={};
+ for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){tids[i].store(syscall(__NR_gettid));while(!go[i].load())std::this_thread::yield();
+#ifdef RT_BUSYBOX_SETUP
+void *area=mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);held_results[i]=area==MAP_FAILED?-errno:0;if(area!=MAP_FAILED){held_areas[i]=area;*(volatile char *)area=1;}
+#else
+std::string hold="/tmp/rt-fs/hold-"+std::to_string(i);int fd=open(hold.c_str(),O_CREAT|O_RDWR,0600);held_results[i]=fd<0?-errno:0;if(fd>=0)close(fd);
+#endif
+done[i].store(true);});
  for(unsigned i=0;i<WORKERS;++i)while(!tids[i].load())std::this_thread::yield();
- bpf_object *manager=nullptr,*objects[2]={};int manager_fd=-1,fds[2][3]={};Blob memory,journal,obs[2][3];struct rt_native_state state={};std::vector<char> log(16<<20);
+ bpf_object *manager=nullptr,*objects[2]={};int manager_fd=-1,fds[2][RT_ENTRY_COUNT]={};Blob memory,journal,obs[2][RT_ENTRY_COUNT];struct rt_native_state state={};std::vector<char> log(16<<20);
  std::ofstream operations("/output/operations.csv"),counts("/output/counts.csv"),trials("/output/trials.csv"),cases("/output/cases.csv"),programs("/output/programs.csv"),controls("/output/controls.csv"),call_times("/output/call-times.csv");
  controls<<"name,result,expected,passed\n";
  call_times<<"trial,calls,elapsed_ns\n";
- operations<<"trial,operation,result,elapsed_ns\n";counts<<"trial,version,entry,entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last\n";trials<<"trial,old_version,new_version,held_in_flight,update_result,update_ns,epoch,state,rollback_result,rollback_epoch,rollback_applied,held_first,held_last\n";cases<<"trial,index,write_count,read_count,content_equal,open_error\n";programs<<"version,entry,id,btf_target,slots,functions,jit_bytes\n";
+ operations<<"trial,operation,result,elapsed_ns\n";counts<<"trial,version,entry,entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work,busybox\n";trials<<"trial,old_version,new_version,held_in_flight,update_result,update_ns,epoch,state,rollback_result,rollback_epoch,rollback_applied,held_first,held_last\n";cases<<"trial,index,write_count,read_count,content_equal,open_error\n";programs<<"version,entry,id,btf_target,slots,functions,jit_bytes\n";
  if(compiled){manager=bpf_object__open_file("/manager.o",nullptr);need(!libbpf_get_error(manager),"manager open");auto *p=bpf_object__find_program_by_name(manager,"rt_native_manager");need(p,"manager program");bpf_program__set_log_buf(p,log.data(),log.size());bpf_program__set_log_level(p,2);int r=bpf_object__load(manager);std::ofstream("/output/manager-verifier.log")<<log.data();need(!r,"manager load");bpf_program__set_log_buf(p,nullptr,0);manager_fd=bpf_program__fd(p);memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_native_state",sizeof(state));journal.locate(manager,bpf_object__find_map_by_name(manager,".data"),".data","rt_native_set",sizeof(ebpfos_tracing_set));}
  auto write=[&](){if(compiled)memory.write(&state,sizeof(state));};
  auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0){rt_native_request req={operation,index,fd,epoch,0};bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req.result;};
@@ -50,20 +67,20 @@ int main(int argc,char **argv){
   std::string path="/component"+std::to_string(v+1)+".o";objects[v]=bpf_object__open_file(path.c_str(),nullptr);need(!libbpf_get_error(objects[v]),"component open");need(!bpf_object__prepare(objects[v]),"component prepare");
   Blob config;config.locate(objects[v],bpf_object__find_map_by_name(objects[v],".data.setting"),".data.setting","setting",WORKERS*8);unsigned long long ids[WORKERS];for(unsigned i=0;i<WORKERS;++i)ids[i]=tids[i].load();config.write(ids,sizeof(ids));
   std::string table="/fields"+std::to_string(v+1)+".tsv";ebpfos_field_authority *authority=nullptr;need(!ebpfos_field_authority_open(table.c_str(),&authority),"source write table");
-  for(unsigned e=0;e<3;++e){
+  for(unsigned e=0;e<RT_ENTRY_COUNT;++e){
    auto *p=bpf_object__find_program_by_name(objects[v],entries[e]);need(p,"entry program");int target=btf__find_by_name_kind(types,symbols[e],BTF_KIND_FUNC);need(target>0,"target BTF");
    state.description={(unsigned)BPF_PROG_TYPE_TRACING,BPF_F_EBPFOS_COMPONENT,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[v])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};state.attachment={BPF_TRACE_REPLACE,(unsigned)target,0};need(state.description.instructions<=2048&&state.description.functions<=64,"prepared size");
    memcpy(state.instructions,bpf_program__insns(p),state.description.instructions*sizeof(bpf_insn));memcpy(state.functions,bpf_program__func_info(p),state.description.functions*sizeof(bpf_func_info));
    bpf_prog_load_opts auth={};auth.sz=sizeof(auth);auth.func_info=bpf_program__func_info(p);auth.func_info_cnt=bpf_program__func_info_cnt(p);auth.func_info_rec_size=sizeof(bpf_func_info);need(!ebpfos_field_authority_prepare(bpf_object__btf(objects[v]),&auth,authority),"bind source write authority");state.count=auth.ebpfos_field_access_cnt;need(state.count<=128,"field count");if(state.count)memcpy(state.fields,auth.ebpfos_field_accesses,state.count*sizeof(state.fields[0]));write();
    if(v==0){
-    auto deny=[&](const char *name,int expected){write();memset(log.data(),0,log.size());int r=operation(-2,1,e);std::ofstream(std::string("/output/control-")+name+".log")<<log.data();controls<<name<<','<<r<<','<<expected<<','<<(r==expected)<<'\n';controls.flush();need(r==expected,name);};
+    auto deny=[&](const char *label,int expected){std::string full=std::string(label)+(RT_ENTRY_COUNT==2 && e==1?"-accounting":"");const char *name=full.c_str();write();memset(log.data(),0,log.size());int r=operation(-2,1,e);std::ofstream(std::string("/output/control-")+name+".log")<<log.data();controls<<name<<','<<r<<','<<expected<<','<<(r==expected)<<'\n';controls.flush();need(r==expected,name);};
     if(e==0){
      state.description.flags=0;deny("missing-component-contract",-EPERM);state.description.flags=BPF_F_EBPFOS_COMPONENT|BPF_F_SLEEPABLE;deny("sleepable-entry",-EINVAL);state.description.flags=BPF_F_EBPFOS_COMPONENT;
      state.attachment.btf_id=btf__find_by_name_kind(types,"inode",BTF_KIND_STRUCT);deny("nonfunction-target",-EINVAL);
      state.attachment.btf_id=btf__find_by_name_kind(types,"dget_parent",BTF_KIND_FUNC);need(state.attachment.btf_id>0,"pointer-return control target");deny("pointer-return-target",-EINVAL);
      state.attachment.btf_id=target;state.attachment.expected_type=BPF_MODIFY_RETURN;state.description.flags=0;deny("legacy-modification-policy",-EINVAL);state.attachment.expected_type=BPF_TRACE_REPLACE;state.description.flags=BPF_F_EBPFOS_COMPONENT;
     }
-    if(e==2){unsigned n=state.count;need(n>0,"actual source write declaration");state.count=0;deny("missing-field-authority",-EACCES);state.count=n;unsigned owner=state.fields[0].func_info_idx;state.fields[0].func_info_idx=0;deny("wrong-function-field-authority",-EACCES);state.fields[0].func_info_idx=owner;}
+    if(e==HELD_ENTRY){unsigned n=state.count;need(n>0,"actual source write declaration");state.count=0;deny("missing-field-authority",-EACCES);state.count=n;unsigned owner=state.fields[0].func_info_idx;state.fields[0].func_info_idx=0;deny("wrong-function-field-authority",-EACCES);state.fields[0].func_info_idx=owner;}
    }
    write();memset(log.data(),0,log.size());fds[v][e]=operation(-1,1,e);std::ofstream("/output/v"+std::to_string(v+1)+"-"+symbols[e]+"-verifier.log")<<log.data();need(fds[v][e]>=0,"compiled original entry load");
    obs[v][e].locate(objects[v],bpf_object__find_map_by_name(objects[v],sections[e]),sections[e],variables[e],sizeof(Observation));bpf_prog_info info={};unsigned size=sizeof(info);need(!bpf_prog_get_info_by_fd(fds[v][e],&info,&size),"program readback");programs<<v+1<<','<<symbols[e]<<','<<info.id<<','<<info.attach_btf_id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
@@ -80,27 +97,45 @@ int main(int argc,char **argv){
   auto probe=[&](const char *name,long expected){errno=0;long result=syscall(__NR_rseq,0,32,0,0);long observed=result<0?-errno:result;controls<<name<<','<<observed<<','<<expected<<','<<(observed==expected)<<'\n';controls.flush();need(observed==expected,name);};
   probe("native-return-before-control",-ENOSYS);int registration=operation(-2,8,0,fd);need(registration>=0,"zero control registration");probe("zero-return-replaces-native",0);need(!operation(-2,9,0,registration),"zero control inverse");need(!operation(-2,5,0,registration),"zero control link close");probe("native-return-after-control",-ENOSYS);need(!operation(-2,5,0,fd),"zero control descriptor close");state=source;write();
  }
- if(compiled)for(unsigned e=0;e<3;++e)need(operation(-1,2,e,fds[0][e])>=0,"initial original entry binding");
+ if(compiled)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(operation(-1,2,e,fds[0][e])>=0,"initial original entry binding");
  if(compiled){int result=operation(-2,8,0,fds[1][0]);controls<<"exclusive-replacement-binding,"<<result<<','<<-EBUSY<<','<<(result==-EBUSY)<<'\n';controls.flush();need(result==-EBUSY,"exclusive replacement binding");}
+#ifdef RT_BUSYBOX_SETUP
+ std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";
+#endif
  unsigned current=0;
  for(unsigned trial=0;trial<8;++trial){unsigned next=current^1;int rollback=0;ebpfos_tracing_set rolled={};
   if(compiled){ebpfos_tracing_set before={},after={};journal.read(&before,sizeof(before));int stale=operation(trial,6,0,0,0);journal.read(&after,sizeof(after));bool same=!memcmp(&before,&after,sizeof(before));controls<<"stale-group-epoch-"<<trial<<','<<stale<<','<<-ESTALE<<','<<(stale==-ESTALE&&same)<<'\n';failures+=stale!=-ESTALE||!same;}
-  if(compiled){for(unsigned e=0;e<3;++e)state.next[e]=fds[next][e];state.next[1]=fds[next][0];write();rollback=operation(trial,6,0,0,trial+1);failures+=rollback!=-EINVAL;journal.read(&rolled,sizeof(rolled));failures+=rolled.epoch!=trial+1||rolled.state!=EBPFOS_TRACING_SET_IDLE||rolled.applied!=0;for(unsigned e=0;e<3;++e)failures+=rolled.bindings[e].program_fd!=(unsigned)fds[current][e];for(unsigned e=0;e<3;++e)state.next[e]=fds[next][e];write();}
-  auto held_before=read(current,2);go[trial].store(true);
-  if(compiled){auto deadline=Clock::now()+std::chrono::seconds(5);while(read(current,2).held_entered==held_before.held_entered&&Clock::now()<deadline)std::this_thread::yield();need(read(current,2).held_entered>held_before.held_entered,"old original call held");}
+  if(compiled){for(unsigned e=0;e<RT_ENTRY_COUNT;++e)state.next[e]=fds[next][e];state.next[1]=fds[next][0];write();rollback=operation(trial,6,0,0,trial+1);failures+=rollback!=-EINVAL;journal.read(&rolled,sizeof(rolled));failures+=rolled.epoch!=trial+1||rolled.state!=EBPFOS_TRACING_SET_IDLE||rolled.applied!=0;for(unsigned e=0;e<RT_ENTRY_COUNT;++e)failures+=rolled.bindings[e].program_fd!=(unsigned)fds[current][e];for(unsigned e=0;e<RT_ENTRY_COUNT;++e)state.next[e]=fds[next][e];write();}
   pid_t child=fork();need(child>=0,"BusyBox fork");if(!child){std::string output="/output/busybox-"+std::to_string(trial)+".stdout";if(!freopen(output.c_str(),"w",stdout))_exit(3);execl("/bin/busybox","busybox","sh","/workload",(char *)nullptr);_exit(3);}
+  auto held_before=read(current,HELD_ENTRY);go[trial].store(true);
+  if(compiled){auto deadline=Clock::now()+std::chrono::seconds(5);while(read(current,HELD_ENTRY).held_entered==held_before.held_entered&&Clock::now()<deadline)std::this_thread::yield();need(read(current,HELD_ENTRY).held_entered>held_before.held_entered,"old original call held");}
   auto start=Clock::now();int update=0;bool in_flight=compiled&&!done[trial].load();if(compiled)update=operation(trial,6,0,0,trial+1);long long update_ns=ns(start);workers[trial].join();failures+=held_results[trial]!=0||update!=0;
-  auto held_after=read(current,2);if(compiled)failures+=!in_flight||held_after.held_entered!=held_before.held_entered+1||held_after.held_completed!=held_before.held_completed+1||held_after.first!=current+1||held_after.last!=current+1;
+  auto held_after=read(current,HELD_ENTRY);if(compiled)failures+=!in_flight||held_after.held_entered!=held_before.held_entered+1||held_after.held_completed!=held_before.held_completed+1||held_after.first!=current+1||held_after.last!=current+1;
   int status=0;need(waitpid(child,&status,0)==child,"BusyBox wait");failures+=status!=0;
   for(unsigned i=0;i<32;++i){std::string path="/tmp/rt-fs/case-"+std::to_string(i);errno=0;int fd=open(path.c_str(),O_CREAT|O_RDWR|O_TRUNC,0600),error=fd<0?errno:0;char value[32],actual[32]={};int size=snprintf(value,sizeof(value),"trial %u item %u",trial,i);long written=fd<0 ? -1 : ::write(fd,value,size),got=-1;if(fd>=0){lseek(fd,0,SEEK_SET);got=::read(fd,actual,sizeof(actual));close(fd);unlink(path.c_str());}bool same=got==size&&!memcmp(value,actual,size);failures+=written!=size||!same;cases<<trial<<','<<i<<','<<written<<','<<got<<','<<same<<','<<error<<'\n';}
-  Observation retired[3]={read(current,0),read(current,1),read(current,2)};
+#ifdef RT_BUSYBOX_SETUP
+  for(unsigned i=0;i<32;++i){std::string dir="/tmp/rt-fs/type-"+std::to_string(i),link=dir+"-link";int md=mkdir(dir.c_str(),0700),sl=symlink("input",link.c_str());struct stat ds={},ls={},ts={};need(!lstat(dir.c_str(),&ds)&&!lstat(link.c_str(),&ls)&&!stat(link.c_str(),&ts),"live inode types");failures+=md||sl||!S_ISDIR(ds.st_mode)||!S_ISLNK(ls.st_mode)||!S_ISREG(ts.st_mode);type_cases<<trial<<','<<i<<','<<md<<','<<sl<<','<<(ds.st_mode&S_IFMT)<<','<<(ls.st_mode&S_IFMT)<<','<<(ts.st_mode&S_IFMT)<<'\n';need(!unlink(link.c_str())&&!rmdir(dir.c_str()),"type cleanup");}type_cases.flush();
+#endif
+  Observation retired[RT_ENTRY_COUNT];for(unsigned e=0;e<RT_ENTRY_COUNT;++e)retired[e]=read(current,e);
   auto ordinary_start=Clock::now();
-  for(unsigned i=0;i<256;++i){int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open");close(fd);}
+  for(unsigned i=0;i<256;++i){
+#ifdef RT_BUSYBOX_SETUP
+void *area=mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);need(area!=MAP_FAILED,"ordinary mmap");*(volatile char *)area=1;need(!munmap(area,4096),"ordinary munmap");
+#else
+int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open");close(fd);
+#endif
+}
   call_times<<trial<<",256,"<<ns(ordinary_start)<<'\n';call_times.flush();
-  if(compiled)for(unsigned e=0;e<3;++e){auto now=read(current,e);failures+=memcmp(&now,&retired[e],sizeof(now))!=0;}
+  if(compiled)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto now=read(current,e);failures+=memcmp(&now,&retired[e],sizeof(now))!=0;}
   ebpfos_tracing_set final={};if(compiled){journal.read(&final,sizeof(final));failures+=final.epoch!=trial+2||final.state!=EBPFOS_TRACING_SET_IDLE;}
   trials<<trial<<','<<current+1<<','<<next+1<<','<<in_flight<<','<<update<<','<<update_ns<<','<<final.epoch<<','<<final.state<<','<<rollback<<','<<rolled.epoch<<','<<rolled.applied<<','<<held_after.first<<','<<held_after.last<<'\n';trials.flush();
-  for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e){auto x=read(v,e);counts<<trial<<','<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.zero<<','<<x.nonzero<<','<<x.bad<<','<<x.held_entered<<','<<x.held_completed<<','<<x.first<<','<<x.last<<'\n';if(compiled)failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}
+  for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto x=read(v,e);counts<<trial<<','<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.zero<<','<<x.nonzero<<','<<x.bad<<','<<x.held_entered<<','<<x.held_completed<<','<<x.first<<','<<x.last<<','<<x.work
+#ifdef RT_BUSYBOX_SETUP
+ <<','<<x.busybox
+#else
+ <<','<<0
+#endif
+ <<'\n';if(compiled)failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}
   counts.flush();current=next;
  }
 #ifdef RT_LIFECYCLE
@@ -109,7 +144,7 @@ int main(int argc,char **argv){
  lifecycle_cases<<"trial,index,write_count,read_count,content_equal,open_error\n";
  lifecycle_counts<<"trial,phase,version,entry,entered,completed,bad\n";
  guards<<"trial,name,result,expected,unchanged\n";
- auto capture=[&](unsigned trial,const char *phase){for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e){auto x=read(v,e);lifecycle_counts<<trial<<','<<phase<<','<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.bad<<'\n';failures+=compiled&&(x.entered!=x.completed||x.bad);}};
+ auto capture=[&](unsigned trial,const char *phase){for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto x=read(v,e);lifecycle_counts<<trial<<','<<phase<<','<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.bad<<'\n';failures+=compiled&&(x.entered!=x.completed||x.bad);}};
  auto guarded=[&](unsigned trial,const char *name,unsigned op,unsigned epoch,int expected){ebpfos_tracing_set before={},after={};journal.read(&before,sizeof(before));int r=operation(100+trial,op,0,0,epoch);journal.read(&after,sizeof(after));bool same=!memcmp(&before,&after,sizeof(before));guards<<trial<<','<<name<<','<<r<<','<<expected<<','<<same<<'\n';guards.flush();failures+=r!=expected||!same;};
  for(unsigned trial=0;trial<8;++trial){
   unsigned wi=8+trial,next=current^1;ebpfos_tracing_set before={},partial={},absent={},rolled={},rebound={};
@@ -117,15 +152,15 @@ int main(int argc,char **argv){
   // Retain one actual open file across removal and reactivation. Its source
   // mode update has completed; neither inverse may restore an older file.
   int live=open("/tmp/rt-fs/live",O_CREAT|O_RDWR|O_TRUNC,0600);need(live>=0,"live file open");const char initial[]="before removal";need(::write(live,initial,sizeof(initial))==(long)sizeof(initial),"live initial write");
-  auto held_before=read(current,2);go[wi].store(true);
-  if(compiled){auto deadline=Clock::now()+std::chrono::seconds(5);while(read(current,2).held_entered==held_before.held_entered&&Clock::now()<deadline)std::this_thread::yield();need(read(current,2).held_entered==held_before.held_entered+1,"inverse old callback entered");}
+  auto held_before=read(current,HELD_ENTRY);go[wi].store(true);
+  if(compiled){auto deadline=Clock::now()+std::chrono::seconds(5);while(read(current,HELD_ENTRY).held_entered==held_before.held_entered&&Clock::now()<deadline)std::this_thread::yield();need(read(current,HELD_ENTRY).held_entered==held_before.held_entered+1,"inverse old callback entered");}
   bool in_flight=compiled&&!done[wi].load(),removed_while_held=false;long long inverse_ns=0,remove_ns=0;int failed_bind=0;
   if(compiled){
    need(!operation(100+trial,10,0,0,before.epoch),"group inverse begin");auto start=Clock::now();int result=-1;
    std::thread inverse([&](){result=operation(100+trial,11,0,0,before.epoch);});
    auto deadline=Clock::now()+std::chrono::seconds(5);
    while(Clock::now()<deadline){
-    auto a=read(current,2);int fd=open("/tmp/rt-fs/probe",O_CREAT|O_RDWR,0600);need(fd>=0,"inverse entry probe");close(fd);auto b=read(current,2);
+    auto a=read(current,HELD_ENTRY);int fd=open("/tmp/rt-fs/probe",O_CREAT|O_RDWR,0600);need(fd>=0,"inverse entry probe");close(fd);auto b=read(current,HELD_ENTRY);
     if(a.entered==b.entered){removed_while_held=!done[wi].load();break;}
     std::this_thread::yield();
    }
@@ -138,39 +173,48 @@ int main(int argc,char **argv){
    guarded(trial,"stale-remove-step",11,before.epoch-1,-ESTALE);
    need(!operation(100+trial,11,0,0,before.epoch),"second registration inverse");need(!operation(100+trial,11,0,0,before.epoch),"third registration inverse");remove_ns=ns(start);
    journal.read(&absent,sizeof(absent));failures+=absent.state!=EBPFOS_TRACING_SET_ABSENT||absent.applied||absent.epoch!=before.epoch+1;
-   for(unsigned e=0;e<3;++e)failures+=absent.bindings[e].state!=EBPFOS_TRACING_EMPTY||absent.bindings[e].link_fd||absent.bindings[e].program_fd;
+   for(unsigned e=0;e<RT_ENTRY_COUNT;++e)failures+=absent.bindings[e].state!=EBPFOS_TRACING_EMPTY||absent.bindings[e].link_fd||absent.bindings[e].program_fd;
    guarded(trial,"delayed-finished-step",11,before.epoch,-ESTALE);
   }
-  workers[wi].join();auto held_after=read(current,2);failures+=held_results[wi]!=0;
+  workers[wi].join();auto held_after=read(current,HELD_ENTRY);failures+=held_results[wi]!=0;
   if(compiled)failures+=!in_flight||!removed_while_held||held_after.first!=current+1||held_after.last!=current+1||held_after.held_completed!=held_before.held_completed+1;
-  capture(trial,"absent-before");Observation stopped[2][3];for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e)stopped[v][e]=read(v,e);
+  capture(trial,"absent-before");Observation stopped[2][RT_ENTRY_COUNT];for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)stopped[v][e]=read(v,e);
   pid_t child=fork();need(child>=0,"absent BusyBox fork");if(!child){std::string output="/output/lifecycle-busybox-"+std::to_string(trial)+".stdout";if(!freopen(output.c_str(),"w",stdout))_exit(3);execl("/bin/busybox","busybox","sh","/workload",(char *)nullptr);_exit(3);}
   int status=0;need(waitpid(child,&status,0)==child,"absent BusyBox wait");failures+=status!=0;
   for(unsigned i=0;i<32;++i){std::string path="/tmp/rt-fs/removed-"+std::to_string(i);errno=0;int fd=open(path.c_str(),O_CREAT|O_RDWR|O_TRUNC,0600),error=fd<0?errno:0;char value[32],actual[32]={};int size=snprintf(value,sizeof(value),"absent %u item %u",trial,i);long written=fd<0 ? -1 : ::write(fd,value,size),got=-1;if(fd>=0){lseek(fd,0,SEEK_SET);got=::read(fd,actual,sizeof(actual));close(fd);unlink(path.c_str());}bool same=got==size&&!memcmp(value,actual,size);failures+=written!=size||!same;lifecycle_cases<<trial<<','<<i<<','<<written<<','<<got<<','<<same<<','<<error<<'\n';}
   // Completed I/O during absence must survive reactivation.
   const char later[]="after removal";need(lseek(live,0,SEEK_SET)==0,"live file rewind");need(::write(live,later,sizeof(later))==(long)sizeof(later),"live progress write");
-  if(compiled)for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e){auto now=read(v,e);failures+=memcmp(&now,&stopped[v][e],sizeof(now))!=0;}
+  if(compiled)for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto now=read(v,e);failures+=memcmp(&now,&stopped[v][e],sizeof(now))!=0;}
   capture(trial,"absent-after");
   pid_t rollback_child=fork();need(rollback_child>=0,"rollback BusyBox fork");if(!rollback_child){std::string output="/output/lifecycle-rollback-busybox-"+std::to_string(trial)+".stdout";if(!freopen(output.c_str(),"w",stdout))_exit(3);execl("/bin/busybox","busybox","sh","/workload",(char *)nullptr);_exit(3);}
   if(compiled){
-   for(unsigned e=0;e<3;++e)state.next[e]=fds[next][e];state.next[1]=fds[next][0];write();
+   for(unsigned e=0;e<RT_ENTRY_COUNT;++e)state.next[e]=fds[next][e];state.next[1]=fds[next][0];write();
    failed_bind=operation(100+trial,12,0,0,absent.epoch);journal.read(&rolled,sizeof(rolled));failures+=failed_bind!=-EBUSY||rolled.state!=EBPFOS_TRACING_SET_ABSENT||rolled.applied||rolled.epoch!=absent.epoch;
-   for(unsigned e=0;e<3;++e)failures+=rolled.bindings[e].state!=EBPFOS_TRACING_EMPTY||rolled.bindings[e].link_fd||rolled.bindings[e].program_fd;
-   for(unsigned e=0;e<3;++e)state.next[e]=fds[next][e];write();need(!operation(100+trial,12,0,0,absent.epoch),"whole group reactivation");journal.read(&rebound,sizeof(rebound));
+   for(unsigned e=0;e<RT_ENTRY_COUNT;++e)failures+=rolled.bindings[e].state!=EBPFOS_TRACING_EMPTY||rolled.bindings[e].link_fd||rolled.bindings[e].program_fd;
+   for(unsigned e=0;e<RT_ENTRY_COUNT;++e)state.next[e]=fds[next][e];write();need(!operation(100+trial,12,0,0,absent.epoch),"whole group reactivation");journal.read(&rebound,sizeof(rebound));
    failures+=rebound.state!=EBPFOS_TRACING_SET_IDLE||rebound.epoch!=before.epoch+2;
-   for(unsigned e=0;e<3;++e)failures+=rebound.bindings[e].state!=EBPFOS_TRACING_BOUND||rebound.bindings[e].program_fd!=(unsigned)fds[next][e]||rebound.bindings[e].epoch<=before.bindings[e].epoch;
+   for(unsigned e=0;e<RT_ENTRY_COUNT;++e)failures+=rebound.bindings[e].state!=EBPFOS_TRACING_BOUND||rebound.bindings[e].program_fd!=(unsigned)fds[next][e]||rebound.bindings[e].epoch<=before.bindings[e].epoch;
    guarded(trial,"old-incarnation-remove",10,before.epoch,-ESTALE);guarded(trial,"absent-incarnation-remove",10,absent.epoch,-ESTALE);guarded(trial,"old-incarnation-bind",12,absent.epoch,-ESTALE);
   }
   need(waitpid(rollback_child,&status,0)==rollback_child,"rollback BusyBox wait");failures+=status!=0;capture(trial,"reactivated");
   char actual[sizeof(later)]={};need(lseek(live,0,SEEK_SET)==0,"live file final rewind");bool live_equal=::read(live,actual,sizeof(actual))==(long)sizeof(actual)&&!memcmp(actual,later,sizeof(later));failures+=!live_equal;close(live);unlink("/tmp/rt-fs/live");
-  auto active=read(next,2);int fd=open("/tmp/rt-fs/reactivated",O_CREAT|O_RDWR,0600);need(fd>=0,"reactivated source open");close(fd);if(compiled)failures+=read(next,2).completed!=active.completed+1;
+  auto active=read(next,HELD_ENTRY);int fd=open("/tmp/rt-fs/reactivated",O_CREAT|O_RDWR,0600);need(fd>=0,"reactivated source open");close(fd);if(compiled)failures+=read(next,HELD_ENTRY).completed!=active.completed+1;
   lifecycles<<trial<<','<<current+1<<','<<next+1<<','<<in_flight<<','<<removed_while_held<<','<<inverse_ns<<','<<remove_ns<<','<<before.epoch<<','<<absent.epoch<<','<<rebound.epoch<<','<<partial.applied<<','<<failed_bind<<','<<rolled.state<<','<<rolled.epoch<<','<<held_after.first<<','<<held_after.last<<','<<live_equal<<'\n';lifecycles.flush();lifecycle_cases.flush();lifecycle_counts.flush();current=next;
  }
- if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));need(!operation(108,10,0,0,last.epoch),"final group inverse begin");for(unsigned e=0;e<3;++e)need(!operation(108,11,0,0,last.epoch),"final group inverse step");for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e)need(!operation(108,5,e,fds[v][e]),"source descriptor close");}
+ if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));need(!operation(108,10,0,0,last.epoch),"final group inverse begin");for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(108,11,0,0,last.epoch),"final group inverse step");for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(108,5,e,fds[v][e]),"source descriptor close");}
  std::ofstream("/output/lifecycle-verdict.csv")<<"implementation,removals,reactivations,partial_bind_rollbacks,absent_cases,absent_workloads,failures\n"<<(compiled?"compiled":"native")<<','<<(compiled?9:0)<<','<<(compiled?8:0)<<','<<(compiled?8:0)<<",256,8,"<<failures<<'\n';
 
 #else
- if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));for(unsigned e=0;e<3;++e)need(!operation(8,4,e,0,last.bindings[e].epoch),"registration inverse");for(unsigned v=0;v<2;++v)for(unsigned e=0;e<3;++e)need(!operation(8,5,e,fds[v][e]),"source descriptor close");}
+ if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));
+#ifdef RT_BUSYBOX_SETUP
+ need(!operation(8,10,0,0,last.epoch),"group inverse begin");for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,11,0,0,last.epoch),"group inverse step");
+#else
+ for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,4,e,0,last.bindings[e].epoch),"registration inverse");
+#endif
+for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,5,e,fds[v][e]),"source descriptor close");}
  #endif
+#ifdef RT_BUSYBOX_SETUP
+ for(unsigned i=0;i<WORKERS;++i)if(held_areas[i])need(!munmap(held_areas[i],4096),"retained mapping cleanup");
+#endif
  std::ofstream("/output/verdict.csv")<<"implementation,explicit_cases,workloads,switches,rollbacks,failures\n"<<(compiled?"compiled":"native")<<",256,8,"<<(compiled?8:0)<<','<<(compiled?8:0)<<','<<failures<<'\n';btf__free(types);for(auto *o:objects)bpf_object__close(o);bpf_object__close(manager);return failures?1:0;
 }

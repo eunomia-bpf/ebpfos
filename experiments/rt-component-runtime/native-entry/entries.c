@@ -1,34 +1,55 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Typed entry adapters and observations; Linux bodies are linked unchanged. */
 #include "fs_types.h"
-#define RT_DROP inode_just_drop
-#define RT_DELETE pid_delete_dentry
-#define RT_OPEN shmem_file_open
 #ifndef RT_VERSION
 #define RT_VERSION 1
 #endif
-extern int RT_DROP(struct inode *);
-extern int RT_DELETE(const struct dentry *);
-extern int RT_OPEN(struct inode *,struct file *);
-struct observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;};
+#ifndef RT_BUSYBOX_SETUP
+extern int inode_just_drop(struct inode *);
+extern int pid_delete_dentry(const struct dentry *);
+extern int shmem_file_open(struct inode *,struct file *);
+#define RT_DROP inode_just_drop
+#define RT_DELETE pid_delete_dentry
+#define RT_OPEN shmem_file_open
+#endif
+struct observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;
+#ifdef RT_BUSYBOX_SETUP
+ unsigned long long busybox;
+#endif
+};
 #ifdef RT_LIFECYCLE
 #define RT_WORKERS 16
 #else
 #define RT_WORKERS 8
 #endif
 struct setting {unsigned long long tids[RT_WORKERS];};
+#ifndef RT_BUSYBOX_SETUP
 static struct observation drop __attribute__((section(".data.drop")))={0};
 static struct observation del __attribute__((section(".data.del")))={0};
 static struct observation open __attribute__((section(".data.open")))={0};
+#else
+static struct observation ops __attribute__((section(".data.ops")))={0};
+static struct observation flags __attribute__((section(".data.flags")))={0};
+static unsigned long long spin_work __attribute__((section(".data.hold")))=0;
+#endif
 static const volatile struct setting setting __attribute__((section(".data.setting")))={0};
+#ifdef RT_BUSYBOX_SETUP
+static long (*get_comm)(void *,unsigned)=(void *)16;
+#define RECORD_BUSYBOX(o) do {char comm[16]={0};get_comm(comm,16);if(__builtin_memcmp(comm,"busybox",8)==0)__sync_fetch_and_add(&(o).busybox,1);}while(0)
+#endif
 static unsigned long long (*task_id)(void)=(void *)14;
 static long (*loop)(unsigned,long (*)(unsigned,void *),void *,unsigned long long)=(void *)181;
 static long delay(unsigned ordinal,void *unused)
 {
  (void)ordinal;(void)unused;
+#ifdef RT_BUSYBOX_SETUP
+ for(unsigned i=0;i<16;++i)__sync_fetch_and_add(&spin_work,1);
+#else
  for(unsigned i=0;i<16;++i)__sync_fetch_and_add(&open.work,1);
+#endif
  return 0;
 }
+#ifndef RT_BUSYBOX_SETUP
 __attribute__((section("fentry/inode_just_drop"),used)) long rt_drop(unsigned long long *ctx)
 {
  __sync_fetch_and_add(&drop.entered,1);int r=RT_DROP((struct inode *)ctx[0]);
@@ -54,6 +75,32 @@ __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned lo
  if(held){open.last=RT_VERSION;__sync_fetch_and_add(&open.held_completed,1);}
  __sync_fetch_and_add(&open.completed,1);return r;
 }
+#else
+extern unsigned d_op_flags(const struct dentry_operations *);
+extern void vm_stat_account(struct mm_struct *,unsigned long,long);
+__attribute__((section("fentry/d_op_flags"),used)) long rt_ops(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(ops);__sync_fetch_and_add(&ops.entered,1);
+ unsigned r=d_op_flags((const struct dentry_operations *)ctx[0]);
+ if(r)__sync_fetch_and_add(&ops.nonzero,1);else __sync_fetch_and_add(&ops.zero,1);
+ __sync_fetch_and_add(&ops.completed,1);return r;
+}
+__attribute__((section("fentry/vm_stat_account"),used)) long rt_flags(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(flags);__sync_fetch_and_add(&flags.entered,1);unsigned tid=(unsigned)task_id();int held=0;
+ if(ctx[2]==1)for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
+ if(held){flags.first=RT_VERSION;__sync_fetch_and_add(&flags.held_entered,1);loop(1048576,delay,(void *)0,0);}
+ struct mm_struct *mm=(struct mm_struct *)ctx[0];
+ unsigned long old=mm->total_vm;
+ vm_stat_account(mm,ctx[1],(long)ctx[2]);
+ if(mm->total_vm!=old+ctx[2])__sync_fetch_and_add(&flags.bad,1);
+ if(ctx[2])__sync_fetch_and_add(&flags.work,1);
+ unsigned r=0;
+ if(r)__sync_fetch_and_add(&flags.nonzero,1);else __sync_fetch_and_add(&flags.zero,1);
+ if(held){flags.last=RT_VERSION;__sync_fetch_and_add(&flags.held_completed,1);}
+ __sync_fetch_and_add(&flags.completed,1);return r;
+}
+#endif
 char rt_license[] __attribute__((section("license"),used))="GPL";
 
 /* Deliberately distinct from Linux; attachment ABI diagnostic only. */

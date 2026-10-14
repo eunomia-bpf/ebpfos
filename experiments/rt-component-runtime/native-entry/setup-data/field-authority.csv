@@ -1,0 +1,9 @@
+version,function,btf_id,offset,size
+1,vm_stat_account,50800,296,8
+1,vm_stat_account,50800,320,8
+1,vm_stat_account,50800,328,8
+1,vm_stat_account,50800,336,8
+2,vm_stat_account,50800,296,8
+2,vm_stat_account,50800,320,8
+2,vm_stat_account,50800,328,8
+2,vm_stat_account,50800,336,8

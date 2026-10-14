@@ -1,0 +1,17 @@
+trial,calls,elapsed_ns,implementation
+0,256,142995,native
+1,256,140144,native
+2,256,135142,native
+3,256,134053,native
+4,256,134273,native
+5,256,144453,native
+6,256,134193,native
+7,256,142883,native
+0,256,185230,compiled
+1,256,184890,compiled
+2,256,185330,compiled
+3,256,188580,compiled
+4,256,184500,compiled
+5,256,188960,compiled
+6,256,189180,compiled
+7,256,185550,compiled

@@ -459,3 +459,12 @@ audited publication. Commands and both terminal triplets stay compressed in
 the cited raw directory.
 
 The [typed entry group/CSV](../../experiments/v-verifier/TYPED-ENTRY-GROUP-20261014.md) reuses all 96 WK125904 bodies and the exact field table: byte maps cannot satisfy their emitted kernel-object contracts. Stock task/VMA producers for plain typed formals add four body/full admissions while eight bodies expose later refusals. Full pointer-debug lookup initially returns zero for the task argument although complete incoming-record layout comparison succeeds; compare that physical pointee and preserve call checks. Matching 4,096 same-task records does not establish original caller closure or runtime context for the other bodies.
+
+The [RT BusyBox setup group/CSVs](../../experiments/rt-component-runtime/native-entry/setup-analysis.md)
+finds an actual-context counterpart on October14: WK's admitted original
+`d_flags_for_inode` reaches a ptr_or_null inode_operations dereference at131
+instructions when entered from its real native BTF context. Exact two-byte
+write authority does not establish that loaded pointer's non-null invariant.
+The rejection stays; no source check or erased pointer is introduced. Two
+other closed originals execute in both versions with actual BusyBox counters
+and live mm-total readbacks. The failed candidate receives no execution credit.

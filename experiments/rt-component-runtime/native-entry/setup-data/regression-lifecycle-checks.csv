@@ -1,0 +1,72 @@
+check,passed
+native complete lifecycle,1
+native 256 absent cases,1
+native eight retained files preserve completed writes,1
+compiled complete lifecycle,1
+compiled 256 absent cases,1
+compiled eight retained files preserve completed writes,1
+absence I/O differential,1
+lifecycle-busybox output 0,1
+lifecycle-rollback-busybox output 0,1
+lifecycle-busybox output 1,1
+lifecycle-rollback-busybox output 1,1
+lifecycle-busybox output 2,1
+lifecycle-rollback-busybox output 2,1
+lifecycle-busybox output 3,1
+lifecycle-rollback-busybox output 3,1
+lifecycle-busybox output 4,1
+lifecycle-rollback-busybox output 4,1
+lifecycle-busybox output 5,1
+lifecycle-rollback-busybox output 5,1
+lifecycle-busybox output 6,1
+lifecycle-rollback-busybox output 6,1
+lifecycle-busybox output 7,1
+lifecycle-rollback-busybox output 7,1
+nine complete removals and eight successful/failed activations,1
+inverse 0 closes entry before old callback finishes,1
+inverse 0 retains cursor and advances lifecycle epochs,1
+activation 0 reverses its partial registration,1
+inverse 1 closes entry before old callback finishes,1
+inverse 1 retains cursor and advances lifecycle epochs,1
+activation 1 reverses its partial registration,1
+inverse 2 closes entry before old callback finishes,1
+inverse 2 retains cursor and advances lifecycle epochs,1
+activation 2 reverses its partial registration,1
+inverse 3 closes entry before old callback finishes,1
+inverse 3 retains cursor and advances lifecycle epochs,1
+activation 3 reverses its partial registration,1
+inverse 4 closes entry before old callback finishes,1
+inverse 4 retains cursor and advances lifecycle epochs,1
+activation 4 reverses its partial registration,1
+inverse 5 closes entry before old callback finishes,1
+inverse 5 retains cursor and advances lifecycle epochs,1
+activation 5 reverses its partial registration,1
+inverse 6 closes entry before old callback finishes,1
+inverse 6 retains cursor and advances lifecycle epochs,1
+activation 6 reverses its partial registration,1
+inverse 7 closes entry before old callback finishes,1
+inverse 7 retains cursor and advances lifecycle epochs,1
+activation 7 reverses its partial registration,1
+64 partial-state and stale-command guards,1
+144 conserved entry observations,1
+absence 0 executes no retired BPF entry,1
+absence 1 executes no retired BPF entry,1
+absence 2 executes no retired BPF entry,1
+absence 3 executes no retired BPF entry,1
+absence 4 executes no retired BPF entry,1
+absence 5 executes no retired BPF entry,1
+absence 6 executes no retired BPF entry,1
+absence 7 executes no retired BPF entry,1
+all27 group inverse steps complete,1
+activation 0 follows its busy-state control,1
+activation 1 follows its busy-state control,1
+activation 2 follows its busy-state control,1
+activation 3 follows its busy-state control,1
+activation 4 follows its busy-state control,1
+activation 5 follows its busy-state control,1
+activation 6 follows its busy-state control,1
+activation 7 follows its busy-state control,1
+all8 actual partial activation refusals,1
+source.bc preceding Linux source/authority unchanged,1
+fields1.tsv preceding Linux source/authority unchanged,1
+fields2.tsv preceding Linux source/authority unchanged,1

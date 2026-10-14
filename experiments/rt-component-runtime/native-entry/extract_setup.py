@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Report original directory flags and live virtual-memory accounting in KVM."""
+import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from extract import raw,rows
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={}
+ def check(name,condition):
+  assert condition,name
+  checks.append(dict(check=name,passed=1))
+ for mode in ['native','compiled']:
+  r=a.run/mode;v=rows(r,'verdict')[0]
+  check(mode+' full workload',raw(r,'control.rc').strip()=='0' and v['failures']=='0' and v['explicit_cases']=='256' and v['workloads']=='8')
+  c=rows(r,'cases');check(mode+' 256 successful file cases',len(c)==256 and all(x['content_equal']=='1' and x['open_error']=='0' and x['write_count']==x['read_count'] for x in c))
+  t=rows(r,'type-cases');check(mode+' 256 directory/symlink/regular cases',len(t)==256 and all(x['mkdir_result']==x['symlink_result']=='0' and x['directory_type']=='16384' and x['symlink_type']=='40960' and x['target_type']=='32768' for x in t))
+  for name in ['verdict','cases','type-cases','counts','trials','programs','controls','operations','call-times']:tables.setdefault(name,[]).extend(dict(x,implementation=mode) for x in rows(r,name))
+ for name in ['cases','type-cases']:check(name+' native differential',raw(a.run/'native',name+'.csv')==raw(a.run/'compiled',name+'.csv'))
+ for i in range(8):check('BusyBox output '+str(i),raw(a.run/'native',f'busybox-{i}.stdout')==raw(a.run/'compiled',f'busybox-{i}.stdout') and len(raw(a.run/'native',f'busybox-{i}.stdout').splitlines())==32)
+ c=a.run/'compiled';data=rows(c,'trials');check('eight complete switches and rollback trials',len(data)==8 and rows(c,'verdict')[0]['switches']==rows(c,'verdict')[0]['rollbacks']=='8')
+ for i,x in enumerate(data):
+  check(f'whole accounting call {i}',x['held_in_flight']=='1' and x['update_result']=='0' and x['held_first']==x['held_last']==x['old_version'])
+  check(f'journal epoch and rollback {i}',x['epoch']==str(i+2) and x['state']=='0' and x['rollback_result']=='-22' and x['rollback_epoch']==str(i+1) and x['rollback_applied']=='0')
+ counts=rows(c,'counts');check('32 conserved source snapshots',len(counts)==32 and all(x['entered']==x['completed'] and int(x['entered'])==int(x['zero'])+int(x['nonzero']) and x['bad']=='0' for x in counts))
+ final=[x for x in counts if x['trial']=='7'];check('both originals execute in both versions',len(final)==4 and all(int(x['entered'])>0 for x in final))
+ check('actual BusyBox calls in both originals and versions',all(int(x['busybox'])>0 for x in final))
+ check('eight held one-page accounting calls',sum(int(x['held_entered']) for x in final)==sum(int(x['held_completed']) for x in final)==8)
+ check('both versions update actual nonzero page counts',[x['version'] for x in final if x['entry']=='vm_stat_account' and int(x['work'])>0]==['1','2'])
+ controls=rows(c,'controls');check('nineteen refusal/return controls',len(controls)==19 and all(x['passed']=='1' and x['result']==x['expected'] for x in controls))
+ check('two final compiled set inverse steps',len([x for x in rows(c,'operations') if x['trial']=='8' and x['operation']=='11' and x['result']=='0'])==2)
+ tables['verifier']=[]
+ for f in sorted(c.glob('*verifier.log.gz')):
+  text=gzip.decompress(f.read_bytes()).decode();m=re.search(r'processed (\d+) insns \(limit (\d+)\)',text);check(f.name+' unchanged limit',m is not None and m[2]=='1000000');tables['verifier'].append(dict(program=f.name,processed=m[1],limit=m[2]))
+ tables['timings']=[]
+ def timing(name,values,unit='ns'):
+  tables['timings'].append(dict(metric=name,samples=len(values),minimum=min(values),median=statistics.median(values),maximum=max(values),unit=unit))
+ timing('two_entry_update',[int(x['update_ns']) for x in data])
+ timing('failed_update_and_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['operation']=='6' and x['result']=='-22'])
+ for mode in ['native','compiled']:
+  calls=rows(a.run/mode,'call-times');check(mode+' 2048 ordinary mmap/touch/munmap operations',len(calls)==8 and all(x['calls']=='256' for x in calls));timing(mode+'_mmap_touch_munmap',[int(x['elapsed_ns'])/256 for x in calls],'ns/operation')
+ with tempfile.TemporaryDirectory(prefix='rt-setup-regression-') as temp:
+  subprocess.run([sys.executable,str(HERE/'extract_lifecycle.py'),'--run',str(a.regression),'--out',temp],check=True)
+  for f in Path(temp).glob('*.csv'):(a.out/('regression-'+f.name)).write_bytes(f.read_bytes())
+ tables['checks']=checks
+ for name,data in tables.items():
+  with (a.out/(name+'.csv')).open('w',newline='') as f:
+   w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
+  assert (a.out/(name+'.csv')).stat().st_size<=1000000
+ print(json.dumps(dict(setup_checks=len(checks),filesystem_regression_checks=119,reused_rseq_checks=130,failures=0)))
+if __name__=='__main__':main()

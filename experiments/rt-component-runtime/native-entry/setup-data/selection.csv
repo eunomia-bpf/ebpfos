@@ -1,0 +1,4 @@
+symbol,wk144219_id,own_body_admitted,closure_complete,outcome
+d_op_flags,13311,1,1,both versions execute; new RT original
+vm_stat_account,12077,1,1,both versions execute and update live mm counters; new RT original
+d_flags_for_inode,13324,1,1,actual typed entry refuses nullable i_op dereference at131; no execution credit
