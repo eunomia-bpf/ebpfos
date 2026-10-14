@@ -734,6 +734,21 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                    'native bodies receive no eBPF admission credit.\n\n')
     if 'busybox' in summary:
         header += busybox_line(summary['busybox'])+'\n\n'
+    # This is a published historical repair plan, not a current-run verdict.
+    # Reconstruct its requested one-line worklist from the durable extract so
+    # a fresh full summary cannot erase it or reuse an unrelated live paragraph.
+    worklist = ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/counts-01.csv'
+    if worklist.is_file():
+        with worklist.open() as stream:
+            counts = {row['metric']: row['value'] for row in csv.DictReader(stream)}
+        owners = json.loads(counts['body_failures_by_owner'])
+        header += (f'BusyBox worklist (`184705Z`): **{int(counts["union_bodies"]):,} bodies '
+            f'+{counts["external_targets"]} open targets; {counts["own_body_admitted"]} own-body admitted**. '
+            f'Missing admission: **{int(counts["non_native_own_not_admitted"]):,}** ('+
+            '; '.join(f'{lane} {number:,}' for lane, number in sorted(owners.items(), key=lambda item: -item[1]))+
+            f'), plus {counts["native_provided"]} provided native bodies. Recorded-graph 80% minimum: '
+            f'**{int(counts["minimum_functions"]):,} function repairs +{counts["mandatory_external"]} bindings**. '
+            '[Complete list/cause groups and greedy proof](../../docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md).\n\n')
     native_line = native_failure_line(summary['native_dependencies'])
     if native_line:
         header += native_line+'\n\n'

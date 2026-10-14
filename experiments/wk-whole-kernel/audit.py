@@ -101,9 +101,20 @@ def audit(run):
                 incomplete_records.append(dict(archive=path.name, load_id=index,
                     function=byid[index]['function'], present=sorted(log)))
                 continue
+            try:
+                measured = json.loads(log['json'])
+            except json.JSONDecodeError:
+                # Redirection can leave an empty JSON member. Three filenames
+                # alone are not a completed verdict; require a valid retry
+                # below as for a missing member. A nonempty corrupt verdict
+                # remains an audit failure, and original attempts stay intact.
+                assert index in byid and not log['json'].strip()
+                incomplete_records.append(dict(archive=path.name, load_id=index,
+                    function=byid[index]['function'], present=sorted(log),
+                    reason='empty JSON; no verdict', json_bytes=len(log['json'])))
+                continue
             assert index not in loadids and index in byid
             loadids.add(index)
-            measured = json.loads(log['json'])
             text = log['verifier'].decode(errors='replace')
             successes = {decode(match[2]) for match in safe_rx.finditer(text)} - {None}
             safe.update(successes)

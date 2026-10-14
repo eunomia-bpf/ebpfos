@@ -29,6 +29,15 @@ recorded control; live and external archive paths preserve all flags after raw
 retirement, without enlarging the original-function denominator or claiming
 new admission. Raw: `results/wk-busybox-open-20261014/auxiliary-retention-control/`.
 
+The [empty-JSON replay repair/CSV](../history/wk-runs/wk-20261013T221458Z-audit-recovery.md)
+finds another distinction between retained artifacts and evidence: three load
+filenames can include an empty JSON member and therefore contain no verdict.
+Two earlier attempts for IDs 9223/9236 have later valid retries among 17,251
+complete distinct loads. Their libbpf output has no `Killed` marker, so a kill
+cause is not inferred. The audit withholds the summary, then requires a valid
+retry for every empty attempt; nonempty corrupt JSON still fails. Replaying
+saved output adds no compilation or KVM execution and changes no limits.
+
 The [October 13 focused type query/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
 initially adds `noinline` to an `alwaysinline` definition (`decode_bug`); LLVM
 refuses the contradictory attributes before emitting its scoped module. The
