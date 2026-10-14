@@ -1,0 +1,30 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-constant-table-peeling-20261014-02
+1,8,,,results/proto-constant-table-peeling-20261014-02
+2,16,,,results/proto-constant-table-peeling-20261014-02
+3,24,,,results/proto-constant-table-peeling-20261014-02
+4,32,1;2;3,,results/proto-constant-table-peeling-20261014-02
+5,40,reload word 24,,results/proto-constant-table-peeling-20261014-02
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-constant-table-peeling-20261014-02
+7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-constant-table-peeling-20261014-02
+8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-constant-table-peeling-20261014-02
+9,72,%lookup_constant.bb.0.v1,"%lookup_constant.bb.0.v1 = call i64 @probe_read(i64 %lookup_constant.bb.0.v0, i64 8, i64 1)",results/proto-constant-table-peeling-20261014-02
+10,80,%linux_constant_strcmp.bb.1.i.v3,"%linux_constant_strcmp.bb.1.i.v3 = call i64 @probe_read(i64 %linux_constant_strcmp.bb.1.i.v2, i64 1, i64 0)",results/proto-constant-table-peeling-20261014-02
+11,88,%linux_constant_strcmp.bb.1.i.v6,"%linux_constant_strcmp.bb.1.i.v6 = call i64 @probe_read(i64 %linux_constant_strcmp.bb.1.i.v5, i64 1, i64 0)",results/proto-constant-table-peeling-20261014-02
+12,96,%linux_constant_strcmp.bb.2.i.v1,"%linux_constant_strcmp.bb.2.i.v1 = select i1 %linux_constant_strcmp.bb.2.i.v0, i32 -1, i32 1",results/proto-constant-table-peeling-20261014-02
+13,104,%linux_constant_strcmp.bb.3.i.v0,"%linux_constant_strcmp.bb.3.i.v0 = getelementptr i8, ptr %linux_constant_strcmp.bb.1.i.v1, i64 1",results/proto-constant-table-peeling-20261014-02
+14,112,%linux_constant_strcmp.bb.3.i.v1,"%linux_constant_strcmp.bb.3.i.v1 = getelementptr i8, ptr %linux_constant_strcmp.bb.1.i.v0, i64 1",results/proto-constant-table-peeling-20261014-02
+15,120,%lookup_constant.bb.2.v0,"%lookup_constant.bb.2.v0 = getelementptr %struct.pt_regs_offset, ptr %lookup_constant.bb.1.v1, i64 1",results/proto-constant-table-peeling-20261014-02
+16,128,%lookup_constant.bb.2.v2,"%lookup_constant.bb.2.v2 = call i64 @probe_read(i64 %lookup_constant.bb.2.v1, i64 8, i64 1)",results/proto-constant-table-peeling-20261014-02
+17,136,%lookup_constant.bb.4.v2,"%lookup_constant.bb.4.v2 = call i64 @probe_read(i64 %lookup_constant.bb.4.v1, i64 4, i64 0)",results/proto-constant-table-peeling-20261014-02
+18,144,reload word 16;reload word 9,,results/proto-constant-table-peeling-20261014-02
+19,152,reload word 15;reload word 6,,results/proto-constant-table-peeling-20261014-02
+20,160,reload word 14;reload word 7,,results/proto-constant-table-peeling-20261014-02
+21,168,reload word 13;reload word 18,,results/proto-constant-table-peeling-20261014-02
+22,176,0;reload word 12,,results/proto-constant-table-peeling-20261014-02
+23,184,reload word 25,,results/proto-constant-table-peeling-20261014-02
+24,192,reload word 17;reload word 8,,results/proto-constant-table-peeling-20261014-02
+25,200,reload word 19,,results/proto-constant-table-peeling-20261014-02
+26,208,reload word 21,,results/proto-constant-table-peeling-20261014-02
+27,216,reload word 20,,results/proto-constant-table-peeling-20261014-02
+28,224,reload word 23,,results/proto-constant-table-peeling-20261014-02

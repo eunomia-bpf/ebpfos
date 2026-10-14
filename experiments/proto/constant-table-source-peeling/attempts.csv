@@ -1,0 +1,8 @@
+raw,outcome
+results/proto-constant-table-peeling-20261014-preflight/,Shape build names nonexistent debug cleanup utility;no extraction or KVM
+results/proto-constant-table-peeling-20261014-preflight-02/,Focused source extraction succeeds;C header needs struct tag;no KVM
+results/proto-constant-table-peeling-20261014-preflight-03/,Original/cut forms emit;literal peel refuses required loop form;no KVM
+results/proto-constant-table-peeling-20261014-preflight-04/,Stage table peeling before comparison inlining;later loop form still refuses;no KVM
+results/proto-constant-table-peeling-20261014-preflight-05/,Recanonicalize after cleanup;all loops disappear;selected-value load through constant pointer PHI remains;no KVM
+results/proto-constant-table-peeling-20261014-01/,Constant-join value fold;2184 native/4368 compiled matches;adapter inherits hidden visibility and is caller-context checked
+results/proto-constant-table-peeling-20261014-02,Default adapter visibility with actual record contract;named independent globals;2184 native/4368 compiled comparisons match

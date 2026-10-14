@@ -1,0 +1,6 @@
+variant,table,load_rc,processed,limit,total_states,peak_states,instructions,jit_bytes,map_bytes,record_words,record_bytes,spills,remaining_loops,cuts,cases,events,pending,maximum_pending,errors,rejection,raw
+0,-1,-7,73747,1000000,1376,1376,0,0,0,6,48,0,2,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-constant-table-peeling-20261014-02
+1,-1,0,301,1000000,20,20,204,1097,15392,29,232,23,0,2,2184,47168,15140,15,0,,results/proto-constant-table-peeling-20261014-02
+2,0,0,424,1000000,36,36,242,1202,15392,6,48,0,0,0,640,4720,0,0,0,,results/proto-constant-table-peeling-20261014-02
+2,1,0,474,1000000,41,41,298,1487,15392,6,48,0,0,0,816,6408,0,0,0,,results/proto-constant-table-peeling-20261014-02
+2,2,0,440,1000000,38,38,277,1390,15392,6,48,0,0,0,728,6196,0,0,0,,results/proto-constant-table-peeling-20261014-02

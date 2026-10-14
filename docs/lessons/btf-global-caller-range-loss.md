@@ -19,6 +19,25 @@ and `-03/` retain actual logs and byte comparisons. Source symbol visibility
 is not automatically the new adapter's verification contract. This establishes
 no live BPF port operation, device authority or whole-image gain.
 
+The [literal-table comparison/CSVs](../../experiments/proto/constant-table-source-peeling/analysis.md)
+reencounters the hidden-visibility clone in `lookup_constant` adapters.
+The first native/BPF pair completes 2,184/4,368 comparisons correctly, but
+its steps have no named independent success. Restoring default visibility
+on each new adapter and retaining its actual record prototype gives all
+four named step successes, with the same comparisons passing. BPF text and
+entry bytes are identical across all five objects, including the rejected
+uncut control. Raw `results/proto-constant-table-peeling-20261014-01/` and
+`-02/` retain both pairs; the code-comparison CSV keeps the scopes separate.
+
+The on-disk BTF FUNC linkage is global in both pairs. ELF symbol visibility
+is hidden/default; libbpf's hidden-global handling changes how that function
+is presented for verification. Inspecting BTF linkage alone therefore missed
+the relevant input to loading. Actual named verifier logs establish the final
+independent checks: generic step work301; three acyclic specializations
+424/474/440, unchanged1,000,000 limit. Constant specialization removes saved
+cursors at these known literal calls, not the generic original's missing
+proof or the query's live pointer/lifetime obligations.
+
 On October 4 [5ad06bb3](https://github.com/eunomia-bpf/ebpfos/commit/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04) corrected the design to keep members global only where they verify independently, otherwise static in caller context. The [11276922 LK report](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md) records the actual pair: `native_send_call_func_single_ipi` and `native_smp_send_reschedule` emitted together, but zero of two admitted as global members versus two of two in their per-function synthetic baseline. Independent checking of the latter received an unconstrained CPU scalar and rejected `value_size=8 off=536870904 size=8` / `R4 max value is outside of the allowed memory range`. The first pinned probe rejected in 140 microseconds; a later two-entry retry still admitted zero and recorded 390 microseconds. Raw `results/lk-component-linker-20261004/{task-global,pinned-final-census,multi-entry-cohort,multi-entry-generic-stubs-pinned}/`. These were an explicit two-member subset under the historical L1 image/flags, not the complete task component, a full cohort census or source execution. [Whole LK global-member and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [whole corrected design](https://github.com/eunomia-bpf/ebpfos/blob/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04/docs/design.md).
 
 On October 5 [22e36a0b9](https://github.com/eunomia-bpf/ebpfos/commit/22e36a0b9f2d9724b518547e69d4ffc8531f0faa) moved the retry into C++: two syscall entries call `picked` with fixed array indices, and only that existing member's LLVM/BTF linkage changes from global to static. Roots, imports, already-static members and typed publication boundaries refuse; prototypes, source cache and executable sections remain unchanged. In four-vCPU KVM on GCC 13.3.0/GNU ld 2.42 Linux `7.1.8-00303-g48cdc9785170 #108`, libbpf 1.8 and loader flags zero, the global object rejected with `R2 unbounded memory access`, loading zero of two programs. The static object loaded both programs, reported three admitted source functions and matched 48 fixture test-run comparisons on CPUs 0–3. Its four member copies describe caller-context checking, not four independent source implementations; per-call cost and composed Linux count were unmeasured/zero. [Recovered analysis](../history/data/lk-caller-context-cpp-20261005.tar.gz.md), [guest verdicts](../history/data/lk-caller-context-cpp-20261005.tar.gz.guest-verdicts.csv), [verifier work](../history/data/lk-caller-context-cpp-20261005.tar.gz.verifier-work.csv).
