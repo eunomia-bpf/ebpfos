@@ -206,3 +206,34 @@ the complete compiled runtime admits at156,782 processed instructions. These
 are private, quiesced roots with qualified pointers NULL, not a live Linux
 alias, lock-transfer or callback-discovery proof. Earlier host and orchestration
 failures remain distinguished from the four completed final/regression guests.
+
+## Repeated pointer domains exceed stack and verifier work, October 14
+
+[RT's load-average layout analysis/51 CSVs](../../experiments/rt-component-runtime/loadavg-layout-analysis.md)
+reaches a larger runqueue graph: 251 pointer leaves, many with the same large
+list-subobject target set. Repeating every target test in each copy helper
+produces LLVM BPF stack and branch-range failures before KVM. Factoring typed
+membership/translation emits, but returning many possible pointers preserves
+too many caller states and rejects at 1000001 processed instructions. Making
+stores independently checked scalar-returning functions then exposes the
+same repeated work in preflight.
+
+The C++ generator factors both checking and storing by complete BTF field
+selectors into scalar-returning global functions. Every comparison/store stays
+in generated C and is verified; all preflight still finishes before stores.
+The complete plan and pointer target sets equal the first plan. No integer
+address becomes a pointer and no target or verifier budget is removed. The
+final compiled runtime admits at422228 processed instructions. Host tests
+exercise non-NULL contained rebasing and final-pointer refusals; KVM's unused
+runqueue pointers are NULL, with an external task-pointer refusal. Both final
+guests retain24 copies, eight cancellations and eight registration rollbacks
+over152 requests, while prior VMA/dentry generated C remains byte-identical.
+
+Raw `results/rt-loadavg-layout-20261014-{01,02,03,04,05}/` separates the host
+failure, two actual verifier-limit rejections, first passing pair and final
+statistics-log pair. A report assertion incorrectly expected all global
+success messages at level1: the kernel resets successful function logs there.
+Remove that redundant receipt requirement and retain ordinary admission
+statistics; detailed original-component logs remain. All three executable
+objects and complete histories are unchanged by this observer correction.
+Live Linux aliases, lock transfer and physical retirement remain open.

@@ -2154,3 +2154,24 @@ runner selects that retained strict-checker provider if the prepared image is
 absent. This changes input availability; the regression retains identical
 component and manager executable sections. Live user routing, source effect
 inventory and this new group's layout migration remain open.
+
+### Load-average layout migration
+
+The two-function group now migrates its owned enclosing record from 3072 to
+3136 bytes and back, while original globals remain shared. The C++ BTF
+generator shares large typed pointer target sets and emits scalar-returning
+global checks/stores; this fixes actual LLVM stack/branch failures and two
+verifier-limit rejections without changing budgets or the migration domain.
+The complete compiled runtime admits at 422228 processed instructions.
+
+Final separate native/eBPF KVM matches 152 requests, 456 calls, 24 copies,
+eight cancellations and eight registration rollbacks per guest. All 33 checks
+pass, including complete state reconstruction, unchanged preceding generated
+VMA/dentry migrations and an unchanged code-only KVM regression. Compiled
+publication median is 13.956 µs, final copy 49.941 µs and final closed interval
+1129.842 µs; these include test transport and recovery. Historical private
+coverage remains 22 originals, six on the current checker, with zero live
+Linux routes replaced. [Analysis and 51 CSVs](loadavg-layout-analysis.md)
+retain failures, logging correction, actual scope and reproduction commands.
+Use `run_loadavg.py --layout`, then a code-only run and
+`extract_loadavg_layout.py` with the same retained selected inputs above.

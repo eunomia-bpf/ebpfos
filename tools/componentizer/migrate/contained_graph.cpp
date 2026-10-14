@@ -268,6 +268,52 @@ int main(int argc,char **argv) {
    auto &model=reverse?next:old;auto &sourceNodes=reverse?after:before;auto &targetNodes=reverse?before:after;
    std::string direction=reverse?"reverse":"forward";
    std::string signature="(const struct "+(reverse?z.name:a.name)+" *restrict source,struct "+(reverse?a.name:z.name)+" *restrict target)";
+   // Large repeated target sets otherwise produce a cross product of pointer
+   // fields and comparisons in every copy helper. Share the typed membership
+   // and translation functions. This changes neither the accepted subobjects
+   // nor preflight-before-store ordering; no pointer bits become an index.
+   auto candidates=[&](const Node &leaf) {
+    std::vector<const Node *> result;
+    for(auto &n:sourceNodes)if(n.addressable && !n.path.empty() && pointerTarget(model,leaf.id,n) &&
+      std::any_of(targetNodes.begin(),targetNodes.end(),[&](const auto &m){return m.path==n.path;}))result.push_back(&n);
+    return result;
+   };
+   std::map<std::string,unsigned> pointerHelpers;
+   for(auto &pair:leaves)if(pair.first.pointer && !pair.first.zero && !pair.first.readonly) {
+    const auto &leaf=reverse?pair.second:pair.first;auto targets=candidates(leaf);
+    if(!split || targets.size()<=32)continue;
+    auto key=model.shape(leaf.id);if(pointerHelpers.count(key))continue;
+    unsigned index=pointerHelpers.size();pointerHelpers.emplace(key,index);
+    std::string suffix=direction+"_"+std::to_string(index);
+    std::string sourceType=reverse?z.name:a.name,targetType=reverse?a.name:z.name;
+    std::string pointerType="__typeof__(((struct "+sourceType+" *)0)->"+leaf.path.substr(1)+")";
+    std::string resultType="__typeof__(((struct "+targetType+" *)0)->"+leaf.path.substr(1)+")";
+    output<<"static __attribute__((noinline)) int rt_valid_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,"<<pointerType<<" value) {\n if(!value)return 0;\n";
+    for(auto *n:targets)output<<" if(value==&"<<access("source",n->path)<<")return 0;\n";
+    output<<" return -34;\n}\n";
+    output<<"static __attribute__((noinline)) "<<resultType<<" rt_translate_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,struct "<<targetType<<" *target,"<<pointerType<<" value) {\n";
+    for(auto *n:targets)output<<" if(value==&"<<access("source",n->path)<<")return &"<<access("target",n->path)<<";\n";
+    output<<" return 0;\n}\n";
+    output<<"__attribute__((noinline)) int rt_check_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,unsigned field) {\n if(!source)return -22;\n switch(field) {\n";
+    unsigned checkedField=0;
+    for(auto &other:leaves)if(other.first.pointer && !other.first.zero && !other.first.readonly) {
+     const auto &member=reverse?other.second:other.first;
+     if(model.shape(member.id)!=key)continue;
+     output<<" case "<<checkedField++<<":return rt_valid_pointer_"<<suffix<<"(source,"<<access("source",member.path)<<");\n";
+    }
+    output<<" default:return -22;\n }\n}\n";
+    // A pointer result retains one caller state per possible address. Store
+    // within a real independently verified scalar-returning function instead.
+    // The selector chooses a complete BTF field, never an arbitrary byte offset.
+    output<<"__attribute__((noinline)) int rt_store_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,struct "<<targetType<<" *target,unsigned field) {\n if(!source || !target)return -22;\n switch(field) {\n";
+    unsigned field=0;
+    for(auto &other:leaves)if(other.first.pointer && !other.first.zero && !other.first.readonly) {
+     const auto &member=reverse?other.second:other.first;
+     if(model.shape(member.id)!=key)continue;
+     output<<" case "<<field++<<": "<<access("target",member.path)<<"=rt_translate_pointer_"<<suffix<<"(source,target,"<<access("source",member.path)<<");return 0;\n";
+    }
+    output<<" default:return -22;\n }\n}\n";
+   }
    if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
    else output<<"int rt_migrate_"<<direction<<signature;
    output<<" {\n if(!source || !target)return -22;\n";
@@ -287,6 +333,20 @@ int main(int argc,char **argv) {
    // addresses have no corresponding contained subobject and refuse first.
    for(auto &pair:leaves)if(pair.first.pointer && !pair.first.zero) {
     const auto &leaf=reverse?pair.second:pair.first;llvm::json::Array targets;
+    auto helper=pointerHelpers.find(model.shape(leaf.id));
+    if(!leaf.readonly && helper!=pointerHelpers.end()) {
+     unsigned field=0;
+     for(auto &other:leaves)if(other.first.pointer && !other.first.zero && !other.first.readonly) {
+      const auto &member=reverse?other.second:other.first;
+      if(model.shape(member.id)!=model.shape(leaf.id))continue;
+      if(member.path==leaf.path)break;
+      ++field;
+     }
+     output<<" if(rt_check_pointer_"<<direction<<"_"<<helper->second<<"(source,"<<field<<"))return -34;\n";
+     for(auto *n:candidates(leaf))targets.push_back(n->path);
+     if(!reverse)references.push_back(llvm::json::Object{{"field",leaf.path},{"source_offset",leaf.offset},{"destination_offset",pair.second.offset},{"targets",std::move(targets)}});
+     continue;
+    }
     output<<" if("<<access("source",leaf.path);
     for(auto &n:sourceNodes)if(n.addressable && !n.path.empty() && pointerTarget(model,leaf.id,n) &&
       std::any_of(targetNodes.begin(),targetNodes.end(),[&](const auto &m){return m.path==n.path;})) {
@@ -312,6 +372,18 @@ int main(int argc,char **argv) {
       else output<<" "<<access("target",leaf.path)<<"=0;\n";return;}
     if(leaf.representation){output<<" __builtin_memcpy(&"<<access("target",leaf.path)<<",&"<<access("source",leaf.path)<<","<<model.size(leaf.id)<<");\n";return;}
     if(!leaf.pointer){output<<" "<<access("target",leaf.path)<<"="<<access("source",leaf.path)<<";\n";return;}
+
+    auto helper=pointerHelpers.find(model.shape(leaf.id));
+    if(helper!=pointerHelpers.end()) {
+     unsigned field=0;
+     for(auto &other:leaves)if(other.first.pointer && !other.first.zero && !other.first.readonly) {
+      const auto &member=reverse?other.second:other.first;
+      if(model.shape(member.id)!=model.shape(leaf.id))continue;
+      if(member.path==leaf.path)break;
+      ++field;
+     }
+     output<<" (void)rt_store_pointer_"<<direction<<"_"<<helper->second<<"(source,target,"<<field<<");\n";return;
+    }
 
     if(preserve)output<<" "<<access("target",leaf.path)<<"=0;\n";
     for(auto &n:sourceNodes)if(n.addressable && !n.path.empty() && pointerTarget(model,leaf.id,n) &&

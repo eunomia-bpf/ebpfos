@@ -1,0 +1,2 @@
+copies,pre_store_refusals,empty_records,bitfields,previous_tool_refused,previous_refusal,qualified_pointer_nonnull_refused,scope
+128,256,1,5,True,anonymous numeric union needs a complete addressable alternative,True,host diagnostics only

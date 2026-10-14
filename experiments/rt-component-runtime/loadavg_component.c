@@ -2,12 +2,30 @@
 #include "loadavg_component.h"
 extern void RT_LOADAVG_GLOBAL(void);
 extern void RT_LOADAVG_TICK(struct rq *);
+#ifdef RT_LOADAVG_LAYOUT
+#include "loadavg_layout_types.h"
+#if RT_LOADAVG_VARIANT==2
+#define rt_loadavg_owned rt_loadavg_layout_new.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_loadavg_record_v2 rt_loadavg_layout_new __attribute__((section(".data.loadavg.new")))={.state={.marker=0x4c4f4144}};
+#endif
+#else
+#define rt_loadavg_owned rt_loadavg_layout_old.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_loadavg_record rt_loadavg_layout_old __attribute__((section(".data.loadavg.old")))={.state={.marker=0x4c4f4144}};
+#endif
+#endif
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+volatile struct rt_loadavg_hold rt_loadavg_hold __attribute__((section(".data.loadavg.hold")))={0};
+#endif
+#else
 #if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_LOADAVG_VARIANT==2
 extern struct rt_loadavg_storage rt_loadavg_owned;
 extern volatile struct rt_loadavg_hold rt_loadavg_hold;
 #else
 struct rt_loadavg_storage rt_loadavg_owned __attribute__((section(".data.loadavg")))={.marker=0x4c4f4144};
 volatile struct rt_loadavg_hold rt_loadavg_hold __attribute__((section(".data.loadavg.hold")))={0};
+#endif
 #endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_loadavg_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);

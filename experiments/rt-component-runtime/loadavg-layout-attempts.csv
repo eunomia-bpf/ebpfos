@@ -1,0 +1,7 @@
+run,stage,guests,result
+rt-loadavg-layout-20261014-01,host code generation,0,BPF stack limit and branch target range failure; repeated pointer targets factored into typed functions
+rt-loadavg-layout-20261014-02,separate native and compiled KVM,2,native152 requests passes; compiled manager rejects at1000001 instructions; no compiled component requests
+rt-loadavg-layout-20261014-03,separate native and compiled KVM,2,scalar-returning global stores move remaining1000001 rejection into preflight; native152 requests passes; no compiled component requests
+rt-loadavg-layout-20261014-04,separate native and compiled KVM,2,both152 requests456 calls24 copies8 cancellations8 rollbacks117 refusals0 failures; observer initially wrongly requires all global success messages at log level1
+rt-loadavg-layout-20261014-05,final separate native and compiled KVM,2,statistics-only manager log;33 comparisons; all preceding layout executable code and histories unchanged;152 requests456 calls24 copies8 cancellations8 rollbacks117 refusals0 failures per guest
+rt-loadavg-layout-regression-20261014-01,code-only KVM regression,2,144 requests432 calls per guest; all preceding full histories and three executable objects unchanged;0 failures

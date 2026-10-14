@@ -1,0 +1,34 @@
+check,rows,result
+cases.csv,152,equal separate native/compiled complete histories
+ownership.csv,118,equal separate native/compiled complete histories
+held.csv,8,equal separate native/compiled complete histories
+verdict.csv,1,equal separate native/compiled complete histories
+layout.csv,10,equal separate native/compiled complete histories
+migrations.csv,118,equal separate native/compiled complete histories
+C/C++/BTF layouts,10,all source observer sizes and offsets agree with emitted BTF
+native complete source state,152,"3072 owned bytes and all six original global values reconstructed; ticks=122, early=30, folds=119, load updates=106, up/down rounding=172/146, zero-active=56, double updates=4, clock wraps=35"
+native migration rollback,118,"24 copies, eight cancellations, eight external-task-pointer refusals and four reverse-default refusals;56 complete-record unchanged checks; original globals unchanged by migration"
+native shared original storage,36,original globals and hold retain one map ID; two preallocated owned layouts retain their respective map IDs
+compiled complete source state,152,"3072 owned bytes and all six original global values reconstructed; ticks=122, early=30, folds=119, load updates=106, up/down rounding=172/146, zero-active=56, double updates=4, clock wraps=35"
+compiled migration rollback,118,"24 copies, eight cancellations, eight external-task-pointer refusals and four reverse-default refusals;56 complete-record unchanged checks; original globals unchanged by migration"
+compiled shared original storage,36,original globals and hold retain one map ID; two preallocated owned layouts retain their respective map IDs
+factored migration domain,249,"complete BTF plan and all pointer target sets equal the first, non-emitting generator output"
+actual BTF contracts,2,same callable ABI; both owned layouts match the generated migration plan; all retained subobjects move by64 bytes
+statistics-only log transport,6,all completed layout histories equal preceding passing level-one-log pair
+logging leaves executable code unchanged,3,all executable sections equal the preceding passing layout pair
+retained-input load-average regression cases.csv,144,both new guest histories equal preceding strict load-average group
+retained-input load-average regression ownership.csv,34,both new guest histories equal preceding strict load-average group
+retained-input load-average regression held.csv,8,both new guest histories equal preceding strict load-average group
+retained-input load-average regression verdict.csv,1,both new guest histories equal preceding strict load-average group
+load-average executable component1.o,1,all executable sections unchanged when selected inputs are restored
+load-average executable component2.o,1,all executable sections unchanged when selected inputs are restored
+load-average executable manager.o,1,all executable sections unchanged when selected inputs are restored
+WK selected originals,2,"actual historical open-boundary-admitted functions, both freshly admitted/executed here; no WK gain"
+host-c-layout,2,existing host regression controls pass
+host-unwind-test,2,existing host regression controls pass
+enum and prototype host controls,15,"width/sign, full prototype and strict mismatch controls pass"
+host-contained-graph,160,existing C++ migration generator host controls pass; no new KVM coverage
+host-empty-union,128,existing C++ migration generator host controls pass; no new KVM coverage
+host-bitfield,128,existing C++ migration generator host controls pass; no new KVM coverage
+missing source state refuses,4,current extern declarations reject the earlier declaration-only source module at host linkage; no substituted initializers
+preceding migration output,2,VMA and dentry generated C remain byte-identical under the actual revised C++ tool

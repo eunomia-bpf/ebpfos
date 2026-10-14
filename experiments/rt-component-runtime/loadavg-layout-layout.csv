@@ -1,0 +1,11 @@
+type,field,offset,size
+rt_loadavg_storage,*,0,3072
+rt_loadavg_view,*,0,96
+rq,*,0,2944
+rt_loadavg_storage,rq,0,2944
+rt_loadavg_storage,view,2944,96
+rt_loadavg_storage,marker,3040,8
+rq,nr_running,0,4
+rq,nr_uninterruptible,2424,8
+rq,calc_load_update,2848,8
+rq,calc_load_active,2856,8
