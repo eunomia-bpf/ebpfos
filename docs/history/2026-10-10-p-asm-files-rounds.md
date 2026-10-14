@@ -1076,3 +1076,36 @@ xstate init newly emit, **0 admissions**. Real loads expose existing per-CPU
 KOperation registration (U) and `cr4_update_irqsoff` native dependency (P/V).
 No entry differential or Linux entry execution; registration boot passes.
 WK image and `.build/p-native-xcr-debug-20261013/source-units/` are ready.
+
+## Archived narrative (before the 2026-10-14 third p-asm-files condense)
+
+[Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
+native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
+units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one
+owned KVM boot registers 1,549 IDs (return 0). Four interfaces retain >5-argument
+call stops. **Own-body admissions unmeasured**, no entry differential.
+WK next scoped image: `.build/p-native-body-retention-20261014/image`;
+SC keeps indirect sets, V keeps pointer contracts. P regressions 0.
+
+[Boundary reasons/CSV](boundary-reasons-20261014.md): all **97 unavailable**
+entries lack exact BTF prototypes; 61 also lack code and 15 also need aliases.
+Generic host controls pass; generated definition and image unchanged, **no
+new registration or admission claim**. WK's 1,012-function check remains pending.
+
+[Open BusyBox boundary/CSV](busybox-open-20261014.md): **1,480 requested**, **1,383
+provided** (1,338 new / 45 existing), **97 unavailable** with reasons. One image
+registers 1,524 distinct IDs in bounded, owned KVM. Generic allocation supports
+thousands of ordinary kfuncs; prototypes, filters and per-program limits remain.
+WK scoped handoff: `.build/p-busybox-open-20261014/image` and
+`busybox-open-20261014.def`. **Caller admissions unmeasured**, 1,012-function
+check before full adoption. No per-entry differential; 248 bindings paused,
+SC keeps indirect target closure.
+
+[BusyBox binding availability/CSV](binding-availability-20261014.md): **841
+overlapping BusyBox paths each**, seven scoped callers; **one new body
+admission: `x86_pmu_disable`**. Generic native extern import permits complete
+scalar reads and pointer-versus-NULL comparisons only, with no callable or
+pointee capability. 67 host controls pass; paired KVM uses identical real
+compiler-derived write authority and unchanged executable IR. P owns binding
+availability across all 248 greedy_80 targets; SC keeps indirect sets. Same
+182-entry image, no per-entry differential or new KOperation; WK pending.
