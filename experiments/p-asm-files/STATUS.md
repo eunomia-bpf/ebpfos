@@ -44,50 +44,6 @@ compiler-derived write authority and unchanged executable IR. P owns binding
 availability across all 248 greedy_80 targets; SC keeps indirect sets. Same
 182-entry image, no per-entry differential or new KOperation; WK pending.
 
-[BusyBox binding-target bulk/CSV](binding-target-bulk-20261014.md): **841
- overlapping BusyBox paths each**, **four newly provided bindings**; all
- **245 / 186 / 59**, image `b7928a4c3dfb`, ready for WK. Exact original
-FUNC prototypes and ELF keys; 23 generic metadata controls and one bounded
-registration boot pass. Seven source callers pass ABI import (0→6 marked
-calls); own-body admission unmeasured. P owns binding availability, SC keeps
-indirect sets, V retains NULL update-argument contracts. Deleted thin-archive
-inputs recovered in place; current verifier/BTF kept. No entry differential.
-
-[BusyBox binding bulk/CSV](native-binding-bulk-20261013.md): **841 overlapping
-BusyBox paths each**, 27 original PMU/APIC declarations → **25 registered**;
-all **241 / 182 / 59**, image `9c2866817e64`, ready for WK. Paired 28-caller
-check: 21 compile per arm, 42 KVM loads, **0 new admissions**; six loads reach
-the verifier, then retain pointer contracts (V/U) or existing bit64 registration
-(U). P owns import/extern/direct-binding availability across 248 greedy_80
-bindings; SC keeps indirect target sets. No per-entry differential or execution.
-
-[BusyBox scalar extern metadata/CSV](native-extern-members-20261013.md): **841 overlapping
-BusyBox closures**, P-owned losses 0. The existing scalar interface now retains
-VAR metadata with unread incomplete pointees; 21 new/33 existing host controls
-pass, source instructions and seven native imports unchanged. Paired actual
-xstate loads clear `__tracepoint_write_msr` VAR BTF, then retain the real
-`do_trace_write_msr` dependency (SC/V); **0 admissions**, no entry execution.
-Same 157-entry image and `.build/p-native-extern-members-20261013/source-unit/native.bc`
-are ready for WK source joining; no new native entry or KOperation.
-
-[BusyBox CR4 dependency bulk/CSV](native-cr4-update-20261013.md): **841 overlapping
-BusyBox closures**, P-owned losses 0 in WK `184705Z`. All **214 / 157 / 57**,
-image `4c2f896b38d4`; original `cr4_update_irqsoff` added through bulk BTF selection.
-Fixed-input source imports 6→7; both source/canonical arms emit, **0 admissions**.
-Paired actual source loads clear the ordinary CR4 dependency and expose missing
-caller BTF for `__tracepoint_write_msr` (V/P); canonical control retains its real
-trace callee. No entry differential or Linux entry execution. WK image and
-`.build/p-native-cr4-update-20261013/source-units/xstate.native.bc` are ready.
-
-[BusyBox debug-register/XCR bulk/CSV](native-xcr-debug-20261013.md): **841 overlapping
-BusyBox closures each**, P-owned losses 0 in WK `184705Z`. All **213 / 156 / 57**,
-image `c7a04cb694ad`; three unchanged scalar header boundaries added in one bulk.
-Source imports 8→16, canonical 5→7; source debug restore/xstate init and canonical
-xstate init newly emit, **0 admissions**. Real loads expose existing per-CPU
-KOperation registration (U) and `cr4_update_irqsoff` native dependency (P/V).
-No entry differential or Linux entry execution; registration boot passes.
-WK image and `.build/p-native-xcr-debug-20261013/source-units/` are ready.
-
 [Stopped RDPMC diagnostics/CSV](rdpmc-20261012.md) are pushed; the unfinished
 extension and oracle selection are withdrawn, with zero KVM runs. Raw is
 compressed. Fixture-free #23's image is unchanged at
