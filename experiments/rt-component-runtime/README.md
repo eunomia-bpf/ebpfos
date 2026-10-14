@@ -1990,3 +1990,24 @@ private BusyBox original, bringing the total to fourteen; live routing stays zer
 python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-RUN
 python3 experiments/rt-component-runtime/extract_placement.py --run results/NEW-RUN
 ```
+
+## Scheduler placement owned-record migration
+
+`run_placement.py --layout` moves the placement record from 1,216 to 1,280
+bytes while retaining both original scheduler-setting allocations. BTF generates
+the typed copy and pointer rebasing; compiled C drains the supplied entries,
+publishes code and layout together, and reverses a failed registration update.
+
+[Analysis and twenty-five CSVs](placement-layout-analysis.md) retain separate
+native/eBPF KVM execution: 152 requests, eight layout switches, 24 copies, eight
+cancellations, eight publication rollbacks and zero failures per guest. Complete
+state and cumulative settings match. Two additional code-only KVM guests retain
+all five prior executable outputs and four complete histories. Live scheduler
+routing, complete Linux user/alias discovery and storage reclamation remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_placement.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_placement_layout.py \
+  --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```

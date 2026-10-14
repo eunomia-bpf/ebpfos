@@ -1,0 +1,27 @@
+check,rows,result
+cases.csv,152,equal complete separate native/eBPF histories
+ownership.csv,118,equal complete separate native/eBPF histories
+held.csv,8,equal complete separate native/eBPF histories
+verdict.csv,1,equal complete separate native/eBPF histories
+migrations.csv,118,equal complete separate native/eBPF histories
+native source states and settings,152,"every 1216-byte normalized state reconstructed; 456 direct entry calls plus original nested averages; both settings preserve current values through copies, cancellation and rollback"
+native migration and rollback,118,"24 copies; eight genuine external-pointer refusals, four reverse-default refusals, eight cancellations and eight partial registration rollbacks; 56 whole-record no-write/source checks"
+native retained source globals,36,two distinct owned layout maps; Linux settings and hold allocations keep the same IDs through all nine loads
+compiled source states and settings,152,"every 1216-byte normalized state reconstructed; 456 direct entry calls plus original nested averages; both settings preserve current values through copies, cancellation and rollback"
+compiled migration and rollback,118,"24 copies; eight genuine external-pointer refusals, four reverse-default refusals, eight cancellations and eight partial registration rollbacks; 56 whole-record no-write/source checks"
+compiled retained source globals,36,two distinct owned layout maps; Linux settings and hold allocations keep the same IDs through all nine loads
+BTF layouts and retained sections,5,migration uses actual owned type versions; callable ABI and settings section shapes stay fixed while owned layout changes
+original Linux variant 1,3,all provider executable sections unchanged from passing placement group; all original members static in emitted context
+original Linux variant 2,3,all provider executable sections unchanged from passing placement group; all original members static in emitted context
+shared data host controls,10,original namespace and actual section compatibility controls pass; host diagnostics only
+WK open-boundary selection,3,same three admitted BusyBox originals; no new source admission or live route claimed
+code-only regression cases.csv,144,both new guest histories equal the complete preceding passing history
+code-only regression ownership.csv,34,both new guest histories equal the complete preceding passing history
+code-only regression held.csv,8,both new guest histories equal the complete preceding passing history
+code-only regression verdict.csv,1,both new guest histories equal the complete preceding passing history
+code-only executable v1.o,1,all executable sections unchanged from the preceding passing placement group
+code-only executable v2.o,1,all executable sections unchanged from the preceding passing placement group
+code-only executable component1.o,1,all executable sections unchanged from the preceding passing placement group
+code-only executable component2.o,1,all executable sections unchanged from the preceding passing placement group
+code-only executable manager.o,1,all executable sections unchanged from the preceding passing placement group
+code-only section contracts and map reuse,2,both exact contracts unchanged; all four mutable allocation IDs retained across nine loads in each new guest

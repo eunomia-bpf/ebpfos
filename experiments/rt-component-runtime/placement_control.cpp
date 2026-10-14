@@ -18,9 +18,16 @@
 #include "entry_set_runtime.h"
 #include "placement_component.h"
 #include "time_transport.h"
+#ifdef RT_PLACEMENT_LAYOUT
+#include "placement_layout_types.h"
+#endif
 extern "C" {
 int native_placement_manager(rt_runtime_request *);extern struct rt_runtime_owner native_placement_owner;
 int native_placement_entry_1(rt_placement_request *);int native_placement_entry_2(rt_placement_request *);
+#ifdef RT_PLACEMENT_LAYOUT
+extern rt_placement_record native_placement_layout_old;
+extern rt_placement_record_v2 native_placement_layout_new;
+#endif
 extern rt_placement_storage native_placement_owned;extern volatile struct rt_placement_hold native_placement_hold;
 long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size){int r=syscall(__NR_bpf,cmd,attr,size);return r<0?-errno:r;}
 long ebpfos_test_sys_close(unsigned fd){return close(fd)?-errno:0;}
@@ -41,23 +48,77 @@ int main(int argc,char **argv)
  timings<<"trial,prepare_ns,publish_ns,retire_ns,closed_to_publication_ns\n";
  ordinary<<"iteration,trial,variant,call_ns\n";held<<"trial,event,counter,holders,closed,first_member\n";
  for(unsigned v=0;v<2;++v){std::ifstream f("/contract"+std::to_string(v+1)+".bin",std::ios::binary);f.read((char *)&contracts[v],sizeof(contracts[v]));if(!f)return 3;}
- if(compiled){manager=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager))return 3;auto *p=bpf_object__find_program_by_name(manager,"rt_runtime_manager");if(!p)return 3;bpf_program__set_log_level(p,1);bpf_program__set_log_buf(p,log.data(),log.size());int e=bpf_object__load(manager);std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(p,nullptr,0);if(e)return 4;manager_fd=bpf_program__fd(p);memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_runtime_owner",sizeof(data));}
+ bool prepare_maps=compiled;
+#ifdef RT_PLACEMENT_LAYOUT
+ prepare_maps=true;
+#endif
+ if(prepare_maps){manager=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager))return 3;auto *p=bpf_object__find_program_by_name(manager,"rt_runtime_manager");if(!p)return 3;bpf_program__set_log_level(p,1);bpf_program__set_log_buf(p,log.data(),log.size());int e=compiled?bpf_object__load(manager):bpf_object__prepare(manager);if(compiled)std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(p,nullptr,0);if(e)return 4;manager_fd=bpf_program__fd(p);if(compiled)memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_runtime_owner",sizeof(data));}
+#ifdef RT_PLACEMENT_LAYOUT
+ owned_maps[0]=bpf_object__find_map_by_name(manager,".data.placement.old");owned_maps[1]=bpf_object__find_map_by_name(manager,".data.placement.new");auto *shared_hold=bpf_object__find_map_by_name(manager,".data.placement.hold");
+ if(!owned_maps[0]||!owned_maps[1]||!shared_hold)return 4;
+ owned[0].locate(manager,owned_maps[0],".data.placement.old","rt_placement_layout_old",sizeof(rt_placement_record));owned[1].locate(manager,owned_maps[1],".data.placement.new","rt_placement_layout_new",sizeof(rt_placement_record_v2));
+ holds[0].locate(manager,shared_hold,".data.placement.hold","rt_placement_hold",sizeof(struct rt_placement_hold));holds[1]=holds[0];
+ auto old_value=[&](){rt_placement_record r={};if(compiled)owned[0].read(&r,sizeof(r));else r=native_placement_layout_old;return r;};
+ auto new_value=[&](){rt_placement_record_v2 r={};if(compiled)owned[1].read(&r,sizeof(r));else r=native_placement_layout_new;return r;};
+ auto put_old=[&](const rt_placement_record &r){if(compiled)owned[0].write(&r,sizeof(r));else native_placement_layout_old=r;};
+ auto put_new=[&](const rt_placement_record_v2 &r){if(compiled)owned[1].write(&r,sizeof(r));else native_placement_layout_new=r;};
+ auto put_prefix=[&](unsigned long long prefix){auto r=new_value();r.reserved=prefix;put_new(r);};
+ unsigned unchanged_checks=0;
+ std::ofstream migrations("/output/migrations.csv"),copies("/output/layout-timings.csv");
+ migrations<<"trial,event,token,phase,expected,completed,retiring,selected,error,old_view,new_view,reserved,old_magic,new_magic,unchanged_checks,old_storage,new_storage\n";
+ copies<<"trial,cancel_copy_ns,failed_copy_ns,publish_copy_ns,closed_to_publication_ns\n";
+#endif
  auto read=[&](){if(compiled)memory.read(&data,sizeof(data));else data=native_placement_owner;};
  auto write=[&](){if(compiled)memory.write(&data,sizeof(data));else native_placement_owner=data;};
  auto invoke=[&](unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={};request.operation=operation;request.index=index;request.expected=expected;request.from=from;request.to=to;if(compiled){bpf_test_run_opts r={};r.sz=sizeof(r);r.ctx_in=&request;r.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(manager_fd,&r)||r.retval)std::exit(5);}else if(native_placement_manager(&request))std::exit(5);read();return request.response;};
- auto value=[&](){rt_placement_storage r={};if(compiled)owned[current].read(&r,sizeof(r));else r=native_placement_owned;return r.view;};
- auto whole=[&](){rt_placement_storage r={};if(compiled)owned[current].read(&r,sizeof(r));else r=native_placement_owned;unsigned char bytes[sizeof(r)];memcpy(bytes,&r,sizeof(r));unsigned long long selector=r.view.current;memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,curr),&selector,sizeof(selector));selector=r.view.queued;memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,tasks_timeline)+offsetof(rb_root_cached,rb_root),&selector,sizeof(selector));memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,tasks_timeline)+offsetof(rb_root_cached,rb_leftmost),&selector,sizeof(selector));failures+=r.marker!=0x504c4143;return hex(bytes,sizeof(bytes));};
- auto observe=[&](unsigned trial,const char *event){read();auto state=value();auto normalized=data;for(auto &r:normalized.references)r.fd=0;states<<trial<<','<<event<<','<<current+1<<','<<state.calls<<','<<hex(&state,sizeof(state))<<','<<whole()<<','<<hex(&normalized,offsetof(struct rt_runtime_owner,description))<<'\n';states.flush();};
- auto prepare=[&](unsigned trial,unsigned next){auto start=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);owned_maps[next]=bpf_object__find_map_by_name(objects[next],".data.placement");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.placement.hold");if(!owned_maps[next]||!hold_maps[next])std::exit(6);
+ auto value=[&](){
+#ifdef RT_PLACEMENT_LAYOUT
+ return current?new_value().state.view:old_value().state.view;
+#else
+ rt_placement_storage r={};if(compiled)owned[current].read(&r,sizeof(r));else r=native_placement_owned;return r.view;
+#endif
+ };
+ auto encode=[&](rt_placement_storage r){unsigned char bytes[sizeof(r)];memcpy(bytes,&r,sizeof(r));unsigned long long selector=r.view.current;memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,curr),&selector,sizeof(selector));selector=r.view.queued;memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,tasks_timeline)+offsetof(rb_root_cached,rb_root),&selector,sizeof(selector));memcpy(bytes+offsetof(rt_placement_storage,rq)+offsetof(cfs_rq,tasks_timeline)+offsetof(rb_root_cached,rb_leftmost),&selector,sizeof(selector));return hex(bytes,sizeof(bytes));};
+ auto storage=[&](){
+#ifdef RT_PLACEMENT_LAYOUT
+ return current?new_value().state:old_value().state;
+#else
+ rt_placement_storage r={};if(compiled)owned[current].read(&r,sizeof(r));else r=native_placement_owned;return r;
+#endif
+ };
+ auto whole=[&](){auto r=storage();failures+=r.marker!=0x504c4143;return encode(r);};
+ auto observe=[&](unsigned trial,const char *event){read();auto state=value();auto normalized=data;for(auto &r:normalized.references)r.fd=0;states<<trial<<','<<event<<','<<current+1<<','<<state.calls<<','<<hex(&state,sizeof(state))<<','<<whole()<<','<<hex(&normalized,offsetof(struct rt_runtime_owner,description))<<'\n';states.flush();
+#ifdef RT_PLACEMENT_LAYOUT
+ auto a=old_value();auto z=new_value();auto &c=data.migration.transaction.cursor;
+ migrations<<trial<<','<<event<<','<<c.token<<','<<c.phase<<','<<c.expected<<','<<c.completed<<','<<c.retiring_version<<','<<c.selected_version<<','<<c.error<<','<<hex(&a.state.view,sizeof(a.state.view))<<','<<hex(&z.state.view,sizeof(z.state.view))<<','<<z.reserved<<','<<a.state.marker<<','<<z.state.marker<<','<<unchanged_checks<<','<<encode(a.state)<<','<<encode(z.state)<<'\n';migrations.flush();
+#endif
+ };
+ auto prepare=[&](unsigned trial,unsigned next){auto start=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
+#ifdef RT_PLACEMENT_LAYOUT
+  auto *component_owned=bpf_object__find_map_by_name(objects[next],next?".data.placement.new":".data.placement.old");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.placement.hold");
+  if(!component_owned||!hold_maps[next]||bpf_map__reuse_fd(component_owned,bpf_map__fd(owned_maps[next]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(shared_hold)))std::exit(6);
+#else
+  owned_maps[next]=bpf_object__find_map_by_name(objects[next],".data.placement");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.placement.hold");if(!owned_maps[next]||!hold_maps[next])std::exit(6);
   if(objects[current] && next!=current){if(bpf_map__reuse_fd(owned_maps[next],bpf_map__fd(owned_maps[current]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(hold_maps[current])))std::exit(6);}
+#endif
   std::vector<std::string> shared_sections;auto *btf=bpf_object__btf(objects[next]);
   for(unsigned id=1;id<btf__type_cnt(btf);++id){auto *t=btf__type_by_id(btf,id);if(!btf_is_datasec(t))continue;std::string name=btf__name_by_offset(btf,t->name_off);if(name==".data" || name==".bss" || name.rfind(".data.",0)==0 || name.rfind(".bss.",0)==0)shared_sections.push_back(name);}
-  if(objects[current] && next!=current)for(auto &name:shared_sections){auto *m=bpf_object__find_map_by_name(objects[next],name.c_str());if(m==owned_maps[next] || m==hold_maps[next])continue;auto *old_map=bpf_object__find_map_by_name(objects[current],name.c_str());if(!m || !old_map || bpf_map__reuse_fd(m,bpf_map__fd(old_map)))std::exit(6);}
+  if(objects[current] && next!=current)for(auto &name:shared_sections){auto *m=bpf_object__find_map_by_name(objects[next],name.c_str());if(m==hold_maps[next])continue;
+#ifdef RT_PLACEMENT_LAYOUT
+   if(m==component_owned)continue;
+#else
+   if(m==owned_maps[next])continue;
+#endif
+   auto *old_map=bpf_object__find_map_by_name(objects[current],name.c_str());if(!m || !old_map || bpf_map__reuse_fd(m,bpf_map__fd(old_map)))std::exit(6);}
   if(bpf_object__prepare(objects[next]))std::exit(6);auto *p=bpf_object__find_program_by_name(objects[next],"rt_placement_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),1,(unsigned long long)log.data()};
   if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
   bpf_prog_info info={};unsigned n=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&n))std::exit(6);bpf_map_info mi={};n=sizeof(mi);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&mi,&n))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<mi.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
   for(auto &name:shared_sections){auto *m=bpf_object__find_map_by_name(objects[next],name.c_str());bpf_map_info info={};unsigned size=sizeof(info);if(!m || bpf_map_get_info_by_fd(bpf_map__fd(m),&info,&size))std::exit(6);maps<<trial<<','<<next+1<<','<<name<<','<<info.id<<','<<info.value_size<<'\n';}maps.flush();
+#ifdef RT_PLACEMENT_LAYOUT
+  data.required=contracts[next];
+#else
   owned[next].locate(objects[next],owned_maps[next],".data.placement","rt_placement_owned",sizeof(rt_placement_storage));holds[next].locate(objects[next],hold_maps[next],".data.placement.hold","rt_placement_hold",sizeof(struct rt_placement_hold));
+#endif
   data.contracts[next].layouts[0]^=1;write();expect(invoke(RT_RUNTIME_SELECT,next),-EPROTO,"wrong owned layout refuses");++refusals;data.contracts[next]=contracts[next];write();expect(invoke(RT_RUNTIME_SELECT,next),0,"typed selection");return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();};
  auto enter=[&](unsigned slot){auto ticket=invoke(RT_RUNTIME_ENTER,slot);if(ticket<=0)std::exit(7);expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"entry executes");return ticket;};
  auto leave=[&](unsigned slot,ebpfos_u64 ticket){expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_EXECUTING,0),0,"call returned");};
@@ -71,13 +132,36 @@ int main(int argc,char **argv)
  data.binding.closed=1;data.required=contracts[0];write();prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"initial drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial publication");++publications;observe(99,"initial");
  for(unsigned trial=0;trial<8;++trial){
   for(unsigned j=0;j<16;++j){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+j+1)return 8;rt_placement_request request={};unsigned block=(iteration-1)/4,phase=(iteration-1)%4;fill(request,block,phase);(void)seed;auto before=value();unsigned slot=iteration%2;auto ticket=enter(slot);auto start=std::chrono::steady_clock::now();call(request);ordinary<<iteration<<','<<trial<<','<<current+1<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count()<<'\n';leave(slot,ticket);output(iteration,trial,request,before);std::ofstream("/ack")<<iteration;}
-  struct rt_placement_hold h={};if(compiled)holds[current].write(&h,sizeof(h));else{native_placement_hold.entered=0;native_placement_hold.stop=0;native_placement_hold.timed_out=0;}auto before=value();auto ticket=enter(0);rt_placement_request request={};fill(request,trial+32,0);request.hold=1;std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});
+  struct rt_placement_hold h={};if(compiled)holds[current].write(&h,sizeof(h));else{native_placement_hold.entered=0;native_placement_hold.stop=0;native_placement_hold.timed_out=0;}auto before=value();auto ticket=enter(0);rt_placement_request request={};fill(request,trial+32,0);request.hold=1;
+#ifdef RT_PLACEMENT_LAYOUT
+ request.pattern=4+trial%2;
+#endif
+ std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);auto hold_read=[&](){struct rt_placement_hold r={};if(compiled)holds[current].read(&r,sizeof(r));else{r.entered=__sync_val_compare_and_swap(&native_placement_hold.entered,0,0);r.stop=__sync_val_compare_and_swap(&native_placement_hold.stop,0,0);r.timed_out=__sync_val_compare_and_swap(&native_placement_hold.timed_out,0,0);}return r;};while(!hold_read().entered){if(returned || std::chrono::steady_clock::now()>deadline)std::exit(9);std::this_thread::yield();}
   unsigned next=current^1;auto prepared_ns=prepare(trial,next);auto closed_at=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_GATE),0,"close admission");auto old=data.references[current].handle;
-  expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held group blocks drain");expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"held group blocks publication");expect(invoke(RT_RUNTIME_RELEASE,current,old),-EBUSY,"held group retains code");expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"closed entry refuses");refusals+=4;
+  expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held group blocks drain");
+#ifdef RT_PLACEMENT_LAYOUT
+  expect(invoke(RT_RUNTIME_MIG_BEGIN,next,0,1),-EBUSY,"held group blocks migration");
+#else
+  expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"held group blocks publication");
+#endif
+expect(invoke(RT_RUNTIME_RELEASE,current,old),-EBUSY,"held group retains code");expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"closed entry refuses");refusals+=4;
   auto partial=value();failures+=partial.calls!=before.calls+1;held<<trial<<",between_members,"<<partial.calls<<','<<data.slots[0].record.holders<<','<<data.binding.closed<<",pending_test_run_reply\n";observe(trial,"held_refuses");h=hold_read();h.stop=1;if(compiled)holds[current].write(&h,sizeof(h));else __sync_lock_test_and_set(&native_placement_hold.stop,1);worker.join();failures+=hold_read().timed_out;leave(0,ticket);output(0,trial,request,before);expect(invoke(RT_RUNTIME_SCAN,0,old),0,"actual return drains");
+#ifdef RT_PLACEMENT_LAYOUT
+#include "placement_layout_control.h"
+#else
   auto retained=value();auto registry=data.registry;data.references[next].ledger.records[1].before.target^=1;write();expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"second registration refuses after first applied");++refusals;++rollbacks;failures+=memcmp(&registry,&data.registry,sizeof(registry)) || data.binding.code_version!=old || !data.binding.closed || data.references[next].ledger.applied;auto after_failure=value();failures+=memcmp(&retained,&after_failure,sizeof(retained));observe(trial,"partial_rollback");expect(invoke(RT_RUNTIME_SELECT,next),0,"rebuild entry ledger");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"fresh drain");
-  unsigned retiring=current;auto start=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_PUBLISH,next),0,"group publication");auto published=std::chrono::steady_clock::now();++publications;current=next;auto state=value();failures+=memcmp(&retained,&state,sizeof(state));observe(trial,"published");
+#endif
+  unsigned retiring=current;auto start=std::chrono::steady_clock::now();
+#ifdef RT_PLACEMENT_LAYOUT
+  expect(invoke(RT_RUNTIME_MIG_PUBLISH,next,publish_token),0,"group and layout publication");
+#else
+  expect(invoke(RT_RUNTIME_PUBLISH,next),0,"group publication");
+#endif
+  auto published=std::chrono::steady_clock::now();++publications;current=next;auto state=value();failures+=memcmp(&retained,&state,sizeof(state));observe(trial,"published");
+#ifdef RT_PLACEMENT_LAYOUT
+  copies<<trial<<','<<cancel_copy_ns<<','<<failed_copy_ns<<','<<publish_copy_ns<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(published-epoch_started).count()<<'\n';
+#endif
   rt_placement_request continued={};continued.base=request.base;continued.probe=request.base+29;continued.feed=3;auto new_ticket=enter(1);call(continued);leave(1,new_ticket);output(1000+trial,trial,continued,state);
   expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int old_fd=data.references[retiring].fd;auto retirement=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old group close");auto retired=std::chrono::steady_clock::now();++closes;errno=0;failures+=fcntl(old_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;observe(trial,"retired");
   timings<<trial<<','<<prepared_ns<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(published-start).count()<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(retired-retirement).count()<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(published-closed_at).count()<<'\n';

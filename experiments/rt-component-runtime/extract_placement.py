@@ -88,7 +88,7 @@ def main():
    name=f'@v{v}_{member}';definitions=[l for l in text.splitlines() if l.startswith('define ') and (name+'(' in l or name+'.implementation(' in l)];assert definitions and all('internal ' in l for l in definitions)
   assert '@sysctl_sched_base_slice =' in text and '@sysctl_sched_features =' in text and f'@v{v}_sysctl_sched_base_slice =' not in text
   check('complete source variant '+str(v),3,'all original bodies static in the actual entry context; original mutable global names retained')
- host=json.loads(raw(a.run,'host-shared-data.log'));assert host['default_namespace_checked'] and host['initializer_change_compatible'] and host['same_size_reorder_distinguished'] and host['same_size_signedness_distinguished'] and host['missing_section_refused'] and host['repeated_option_refused']
+ host=json.loads(raw(a.run,'host-shared-data.log').splitlines()[-1]);assert host['default_namespace_checked'] and host['initializer_change_compatible'] and host['same_size_reorder_distinguished'] and host['same_size_signedness_distinguished'] and host['missing_section_refused'] and host['repeated_option_refused']
  check('version and actual section host controls',11 if host['unchanged_default'] else 10,('default namespace bitcode unchanged; ' if host['unchanged_default'] else 'default namespace checked; ')+' compatible initializer changes, distinct same-size field orders and signedness, missing section and repeated option refusals; host diagnostics only')
  selected=[]
  for cohort in ('completed','open'):

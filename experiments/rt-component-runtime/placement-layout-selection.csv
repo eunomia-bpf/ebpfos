@@ -1,0 +1,4 @@
+function,id,admitted,closure_complete,input_ir_hash
+avg_vruntime,4442,True,True,303b9d172f4539d2ac90ac57c95f78a4cee00cf050a601c54bb64d7cf1811ba7
+vruntime_eligible,4444,True,True,c8be88c1c20c0748049ee1fa99395497b7ba6e046ebf9742ff8a659d331e2c8f
+place_entity,4510,True,True,cee85d63c7d0ac23c19c665d08759e54196f03f93bdaf02aaba56f3043935b4d

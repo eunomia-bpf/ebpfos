@@ -77,3 +77,18 @@ also cancel through compiled code. Current source objects remain unchanged acros
 abort, and later old calls and fresh migrations preserve completed work. This
 bounded private-domain result does not cover owner death or general external
 registrations. The existing design/switching obligations remain the rule location.
+
+## Owned layout changes with retained source globals, October 14
+
+[RT's scheduler placement layout differential/CSVs](../../experiments/rt-component-runtime/placement-layout-analysis.md)
+moves the supplied runqueue/entity graph by 64 bytes while keeping both original
+Linux setting allocations. Separate native/eBPF KVM matches 152 requests and
+eight switches, cancellations and partial-publication rollbacks per guest.
+After cancelling an inactive copy, the old code completes another request;
+subsequent migration retains its current fields and setting increment. Reusing
+an early owned-record copy would lose progress even if the setting map survives.
+Sixteen typed pointer fields are checked and rebased by the existing BTF
+generator. Eight external references and four non-default reverse fields refuse
+before writes. This extends the existing current-state rule to owned layout
+changes alongside retained globals; complete Linux user/alias discovery and live
+scheduler routing remain open.
