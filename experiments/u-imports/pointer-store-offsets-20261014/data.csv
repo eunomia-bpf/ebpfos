@@ -1,0 +1,3 @@
+case,admitted,executed,detail,receipt
+offset_0,1,0,existing rule admits whole object,results/u-pointer-store-offsets-20261014/before-outputs.tar.gz
+offset_4,0,0,pointer store incompatible BTF pointee;5 processed,results/u-pointer-store-offsets-20261014/before-outputs.tar.gz

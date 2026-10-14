@@ -1,0 +1,6 @@
+from pathlib import Path
+import subprocess,os,gzip,json
+ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-embedded-native-arguments-20261014';R=ROOT/'results/u-embedded-native-arguments-20261014';P=ROOT/'.build/wk-busybox-open-scope-20261014T112157Z';env={**os.environ,'EBPFOS_TYPE_BTF':str(ROOT/'.build/wk-typed-store-20261014T100918Z/image/vmlinux')}
+for arm in ['before','after']:
+ a=['opt-18','-load-pass-plugin='+str(B/(arm+'.so')),'-load-pass-plugin='+str(P/'subprograms.so'),'-passes=ebpfos-btf-object-types,ebpfos-component-subprograms,verify',str(B/'fixture.bc'),'-o',str(B/('fixture-'+arm+'.bc'))];p=subprocess.run(a,env=env,capture_output=True);(R/('fixture-'+arm+'-types.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=a,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr));print(p.stderr.decode()[-1400:]);p.check_returncode()
+ a=['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',str(B/('fixture-'+arm+'.bc')),'-o',str(B/('fixture-'+arm+'.o'))];p=subprocess.run(a,capture_output=True);(R/('fixture-'+arm+'-object.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=a,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr));p.check_returncode();(B/('fixture-'+arm+'.fields')).write_text('function\tbtf_id\toffset\tsize\n')

@@ -11,6 +11,34 @@
 #include <set>
 
 namespace ebpfos::native_set {
+// A constant member address retains its enclosing source allocation. Walk
+// ordinary embedded records only; offsets never authorize a pointer field,
+// array element, union arm, padding byte or a qualified subobject.
+inline bool embeddedStructAtOffset(ImageTypes &types,unsigned object,
+                                   unsigned member,uint64_t offset) {
+  std::set<unsigned> seen;
+  while(object && seen.insert(object).second) {
+    auto *record=types.image.type(object);
+    if(!record || !btf_is_struct(record) || offset>=record->size)return false;
+    if(!offset && object==member)return true;
+    unsigned selected=0;uint64_t start=0;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto field=btf_members(record)[i];
+      uint64_t bits=btf_member_bit_offset(record,i);
+      if(bits%8 || btf_member_bitfield_size(record,i))continue;
+      int64_t size=btf__resolve_size(types.image.data,field.type);
+      if(size<=0 || offset<bits/8 || offset-bits/8>=uint64_t(size))continue;
+      if(selected)return false;
+      unsigned id=field.type;
+      while(id && btf_is_typedef(types.image.type(id)))id=types.image.type(id)->type;
+      if(!id || !btf_is_struct(types.image.type(id)))return false;
+      selected=id;start=bits/8;
+    }
+    if(!selected)return false;
+    object=selected;offset-=start;
+  }
+  return false;
+}
 // A required native object argument is also a precondition of a compiled
 // forwarder. This is an obligation at every ordinary BPF call, not a claim
 // that an arbitrary source pointer is trusted. An unchanged formal forwarded
@@ -90,7 +118,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       if(signature.size()!=function.arg_size()+1)continue;
       std::map<unsigned,unsigned> selected;
       std::set<unsigned> selectedNullable;
-      auto enclosingParameter=[&](unsigned consumer,DIType *source)->unsigned {
+      auto enclosingParameter=[&](unsigned consumer,DIType *source,uint64_t offset)->unsigned {
         auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
         if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
             pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return 0;
@@ -106,35 +134,34 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             !nativePointer || !btf_is_ptr(nativePointer))return 0;
         unsigned member=types.image.strip(nativePointer->type),result=0;
         for(unsigned enclosing:types.image.find(BTF_KIND_STRUCT,record->getName())) {
-          unsigned current=enclosing;std::set<unsigned> visited;
-          while(current && visited.insert(current).second && current!=member) {
-            auto *object=types.image.type(current);
-            // Only the first ordinary embedded struct occupies this address.
-            // A union, pointer field, bitfield or nonzero offset supplies no
-            // enclosing-object requirement for this unchanged formal.
-            if(!object || !btf_is_struct(object) || !btf_vlen(object) ||
-                btf_member_bit_offset(object,0) || btf_member_bitfield_size(object,0))break;
-            current=types.image.strip(btf_members(object)[0].type);
-          }
-          if(current!=member)continue;
+          if(!embeddedStructAtOffset(types,enclosing,member,offset))continue;
           auto found=types.recordPointers.find(enclosing);
           if(found==types.recordPointers.end())continue;
-          for(unsigned candidate:found->second)if(objectParameterLayout(types,candidate,source)) {
+          for(unsigned candidate:found->second) {
+            // The source formal is an ordinary pointer. Other image
+            // pointers to this record may carry RCU, per-CPU or qualifiers;
+            // they cannot describe this enclosing argument.
+            auto *pointerType=types.image.type(types.image.strip(candidate));
+            if(!pointerType || !btf_is_ptr(pointerType))continue;
+            unsigned pointee=pointerType->type;
+            while(pointee && btf_is_typedef(types.image.type(pointee)))
+              pointee=types.image.type(pointee)->type;
+            if(pointee!=enclosing || !objectParameterLayout(types,candidate,source))continue;
             if(result && !types.equivalent(result,candidate))return 0;
             result=candidate;
           }
         }
         return result;
       };
-      auto select=[&](unsigned index,unsigned type,bool mayNull) {
+      auto select=[&](unsigned index,unsigned type,bool mayNull,uint64_t offset=0) {
         auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
-        // A consumer may receive the first embedded member at the same
-        // address. Its different pointee cannot replace the enclosing source
+        // A consumer may receive an embedded member at a checked fixed
+        // offset. Its different pointee cannot replace the enclosing source
         // parameter description or conflict with a matching whole-object
         // consumer. The verifier still checks that member at the native call.
         if(!source)return;
-        if(!(objectParameterLayout(types,type,source) || types.describesParameter(type,source))) {
-          type=enclosingParameter(type,source);
+        if(offset || !(objectParameterLayout(types,type,source) || types.describesParameter(type,source))) {
+          type=enclosingParameter(type,source,offset);
           if(!type)return;
         }
         auto [old,inserted]=selected.emplace(index,type);
@@ -169,12 +196,22 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         if(callee->isDeclaration() && call->getMetadata("ebpfos.native.entry")!=
             callee->getMetadata("ebpfos.native.entry"))continue;
         for(auto [i,nativeType]:found->second) {
-          auto *argument=dyn_cast<Argument>(call->getArgOperand(i));
+          Value *value=call->getArgOperand(i);APInt offset(64,0);bool exact=true;
+          while(auto *gep=dyn_cast<GEPOperator>(value)) {
+            APInt part(64,0);bool overflow=false;
+            if(gep->getPointerAddressSpace() ||
+                !gep->accumulateConstantOffset(types.layout,part)) {exact=false;break;}
+            offset=offset.sadd_ov(part,overflow);
+            if(overflow) {exact=false;break;}
+            value=gep->getPointerOperand();
+          }
+          auto *argument=exact && !offset.isNegative() && offset.isIntN(31) ? dyn_cast<Argument>(value) : nullptr;
           if(argument && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
               (call->getParent()==&function.getEntryBlock() || sourceRequiresNonNull(argument)))
           {
-            select(argument->getArgNo(),nativeType,nullable[callee].count(i));
+            select(argument->getArgNo(),nativeType,
+                offset.isZero() && nullable[callee].count(i),offset.getZExtValue());
           }
         }
       }

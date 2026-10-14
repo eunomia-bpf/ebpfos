@@ -10,6 +10,7 @@ struct item { long value; struct item *next; };
 struct enclosing { struct item first; long tail; };
 struct nested { struct enclosing first; long extra; };
 struct displaced { long prefix; struct item item; };
+struct shifted { long prefix; struct displaced inner; };
 union ambiguous { struct item item; long words[2]; };
 __attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long optional(struct item *p__nullable) { return p__nullable ? p__nullable->value : 0; }
@@ -17,12 +18,17 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) long probe(struct item *p __attribute
 __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_release:source_lock"))) long contextual_consume(struct item *p) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long enclosing_consume(struct enclosing *p) { return p->tail; }
 long nested_type(struct nested *p) { return p->extra; }
+long displaced_type(struct displaced *p) { return p->prefix; }
+long shifted_type(struct shifted *p) { return p->prefix; }
+long displaced_rcu(struct displaced __attribute__((btf_type_tag("rcu"))) *p) { return p->prefix; }
+long displaced_percpu(struct displaced __attribute__((btf_type_tag("percpu"))) *p) { return p->prefix; }
 '''
 SOURCE=r'''
 struct item { long value; struct item *next; };
 struct enclosing { struct item first; long tail; };
 struct nested { struct enclosing first; long extra; };
 struct displaced { long prefix; struct item item; };
+struct shifted { long prefix; struct displaced inner; };
 union ambiguous { struct item item; long words[2]; };
 extern long consume(struct item *p);
 extern long probe(struct item *p);
@@ -33,6 +39,12 @@ long member_and_enclosing(struct enclosing *p) { return contextual_consume(&p->f
 long member_only(struct enclosing *p) { return consume(&p->first); }
 long nested_member(struct nested *p) { return consume(&p->first.first); }
 long displaced_member(struct displaced *p) { return consume(&p->item); }
+long shifted_member(struct shifted *p) { return consume(&p->inner.item); }
+long displaced_bad_offset(struct displaced *p) { return consume((struct item *)((char *)p+1)); }
+long displaced_past(struct displaced *p) { return consume(&p->item+1); }
+long displaced_dynamic(struct displaced *p,long n) { return consume((struct item *)((char *)p+n)); }
+long displaced_negative(struct displaced *p) { return consume((struct item *)((char *)p-8)); }
+long displaced_conditional(struct displaced *p,int flag) { return flag ? consume(&p->item) : 3; }
 long union_member(union ambiguous *p) { return consume(&p->item); }
 long read_then_conditional(struct item *p,int flag) { long value=*(volatile long *)&p->value; return value+(flag ? consume(p) : 3); }
 long enclosing_read_then_conditional(struct enclosing *p,int flag) { long value=*(volatile long *)&p->tail; return value+(flag ? consume(&p->first) : 3); }
@@ -79,7 +91,7 @@ def main():
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
- positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_member','union_member','guarded_read_conditional','conditional_read'}
+ positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull','displaced_member','shifted_member'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','guarded_read_conditional','conditional_read'}
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  nullable={'conditional','nullable_inner','nullable_outer','contextual'}
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
