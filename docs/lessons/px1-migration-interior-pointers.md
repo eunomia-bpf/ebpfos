@@ -270,3 +270,27 @@ across cancellation and rollback. A fresh code-only KVM regression preserves
 preceding objects and histories. These remain private owned roots under an
 explicit inventory; Linux routing, full aliases/producers, lock transfer and
 physical retirement remain open.
+
+
+## Mutable numeric union views, October 14
+
+[The VMA protection layout analysis and 53 CSVs](../../experiments/rt-component-runtime/protection-layout-analysis.md)
+finds seven valid native cancellation copies refusing changed flags. Linux's
+const `vm_flags` view overlaps a mutable `flags.__vma_flags` member. Treating
+any const alternative as freezing the union requires obsolete inactive values
+to equal current values. The C++ generator now uses a complete offset-zero
+writable member of a pointer-free anonymous numeric union. A const enclosing
+object, const-only alternatives and incomplete covers retain equality checks;
+there is no qualifier cast or byte copy of pointers. The same rule handles
+inode link counts. Host controls give128 copies/320 pre-store refusals, while
+the old tool refuses64 valid inputs. All195 pointer target sets are retained.
+
+Final separate native/eBPF KVM matches152 requests/456 direct source calls,
+24 copies, eight cancellations, eight publication rollbacks and zero failures.
+All34 comparisons include full state reconstruction and unchanged fresh
+code-only histories/executable objects; the complete runtime admits at228674
+processed instructions. Load-average/signal generated C stays byte-identical;
+VMA/dentry output changes only where the mutable numeric views are selected,
+without a new execution claim for those earlier migration objects. These
+remain explicit private roots: live routing, all aliases/producers, lock
+handover and physical reclamation are not established.

@@ -333,3 +333,17 @@ admits at 342980 processed instructions. `test_owned_void_graph.py --tool TOOL
 and a final invalid pointer after hundreds of scalars; all preflight refusals
 leave the destination unchanged. These finite controls are not a general
 ownership or migration proof.
+
+
+The [VMA protection layout measurement](../../../experiments/rt-component-runtime/protection-layout-analysis.md)
+finds that a const view of an anonymous numeric union does not make its whole
+mutable enclosing object immutable. When BTF supplies a named, complete,
+offset-zero, pointer-free member without any const subobject, the generator
+copies through that writable C member. It never casts away const. Genuinely
+const enclosing objects, const-only alternatives and incomplete writable
+covers retain pre-store equality checks. Pointer-containing unions retain
+their existing restrictions. The actual VMA flags and inode link-count covers
+change; all 195 pointer domains remain. `test_mutable_union_graph.py --tool
+TOOL --previous-tool OLD_TOOL` diagnoses valid copies versus the old refusal,
+const/partial-cover/external-reference controls and inverse defaults on the
+host. The linked KVM measurement supplies execution evidence.

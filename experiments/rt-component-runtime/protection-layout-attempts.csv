@@ -1,0 +1,6 @@
+run,stage,result
+rt-protection-layout-probe-20261014-01,host BTF plan and prior output,213 pointer leaves/195 domains; archive basename collision found and repaired; corrected comparisons retained
+rt-protection-layout-20261014-01,native KVM,seven cancel copies refuse valid changed flags;14 observed failures; compiled guest not started
+rt-protection-layout-20261014-02,host control,new test syntax error before any guest; corrected control passes128 copies/320 refusals and64 old-tool refusals
+rt-protection-layout-20261014-03,final separate native/compiled KVM,152 requests/456 direct calls/24 copies/eight cancellations/eight switches/eight publication rollbacks/133 expected refusals/zero failures each
+rt-protection-layout-regression-20261014-01,code-only regression separate KVM,144 requests/432 direct calls each; full histories and all three executable objects retained

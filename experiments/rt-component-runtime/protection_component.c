@@ -2,12 +2,30 @@
 #include "protection_component.h"
 extern void RT_PROTECTION_SET(struct vm_area_struct *);
 extern _Bool RT_PROTECTION_WANTS(struct vm_area_struct *,pgprot_t);
+#ifdef RT_PROTECTION_LAYOUT
+#include "protection_layout_types.h"
+#if RT_PROTECTION_VARIANT==2
+#define rt_protection_owned rt_protection_layout_new.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_protection_record_v2 rt_protection_layout_new __attribute__((section(".data.protection.new")))={.state={.marker=0x50525432}};
+#endif
+#else
+#define rt_protection_owned rt_protection_layout_old.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_protection_record rt_protection_layout_old __attribute__((section(".data.protection.old")))={.state={.marker=0x50525432}};
+#endif
+#endif
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+volatile struct rt_protection_hold rt_protection_hold __attribute__((section(".data.protection.hold")))={0};
+#endif
+#else
 #if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_PROTECTION_VARIANT==2
 extern struct rt_protection_storage rt_protection_owned;
 extern volatile struct rt_protection_hold rt_protection_hold;
 #else
 struct rt_protection_storage rt_protection_owned __attribute__((section(".data.protection")))={.marker=0x50525432};
 volatile struct rt_protection_hold rt_protection_hold __attribute__((section(".data.protection.hold")))={0};
+#endif
 #endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_protection_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);

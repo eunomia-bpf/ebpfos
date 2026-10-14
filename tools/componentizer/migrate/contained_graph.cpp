@@ -184,6 +184,21 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
     ++emptyUnions;walkEmpty(m,f.id,path,offset+f.bits/8,nodes,{},readonly,true);continue;
    }
    unsigned uid=m.resolve(f.id);auto *u=m.type(uid);std::string anchor;
+   // Linux exposes some numeric storage through both a const view and a
+   // writable union member (for example its VMA flags). A mutable enclosing
+   // object may be copied through a complete, pointer-free writable member.
+   // Keep genuinely const objects and incomplete covers on the equality-only
+   // path; never cast away const or copy pointer representations as bytes.
+   bool writableView=false;
+   if(!readonly && hasConst(m,f.id))for(unsigned j=0;j<btf_vlen(u);++j) {
+    auto name=m.memberName(uid,j);auto &member=btf_members(u)[j];
+    if(identifier(name) && !btf_member_bit_offset(u,j) && !btf_member_bitfield_size(u,j) &&
+       m.size(member.type)==m.size(f.id) && !hasConst(m,member.type)) {
+     nodes.push_back({path+"."+name,member.type,offset+f.bits/8,false,true,false,false});
+     writableView=true;break;
+    }
+   }
+   if(writableView)continue;
    for(unsigned j=0;j<btf_vlen(u);++j) {
     auto name=m.memberName(uid,j);auto &member=btf_members(u)[j];
     if(identifier(name) && !btf_member_bit_offset(u,j) && !btf_member_bitfield_size(u,j) && m.size(member.type)==m.size(f.id)){anchor=name;break;}

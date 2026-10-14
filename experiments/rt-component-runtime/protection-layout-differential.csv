@@ -1,0 +1,35 @@
+check,rows,result
+cases.csv,152,equal complete histories from separate native and compiled guests
+ownership.csv,166,equal complete histories from separate native and compiled guests
+held.csv,8,equal complete histories from separate native and compiled guests
+verdict.csv,1,equal complete histories from separate native and compiled guests
+layout.csv,27,equal complete histories from separate native and compiled guests
+migrations.csv,166,equal complete histories from separate native and compiled guests
+C/C++/BTF layouts,27,all source observer extents and offsets agree with emitted BTF
+native complete source state,152,"all3328 normalized bytes reconstructed;32 flags/five mapping cases;41 protection changes/3 nested write-notify branches;first values=[0, 1],last values=[0];callbacks remain NULL"
+native complete migration rollback,166,"24 copies/eight cancellations/24 external file,void,const-ops refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained"
+native shared original storage,36,two owned layout maps and all original mutable global sections retain their own map IDs and extents
+compiled complete source state,152,"all3328 normalized bytes reconstructed;32 flags/five mapping cases;41 protection changes/3 nested write-notify branches;first values=[0, 1],last values=[0];callbacks remain NULL"
+compiled complete migration rollback,166,"24 copies/eight cancellations/24 external file,void,const-ops refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained"
+compiled shared original storage,36,two owned layout maps and all original mutable global sections retain their own map IDs and extents
+complete BTF reference plan,195,"all retained fields move64 bytes; original typed, const-ops and void reference domains use actual owned target sets"
+actual BTF publication contracts,2,"same callable interface, two complete owned layouts bound to the generated migration"
+code-only protection regression cases.csv,144,fresh separate guests retain preceding complete code-only histories
+code-only protection regression ownership.csv,34,fresh separate guests retain preceding complete code-only histories
+code-only protection regression held.csv,8,fresh separate guests retain preceding complete code-only histories
+code-only protection regression verdict.csv,1,fresh separate guests retain preceding complete code-only histories
+code-only protection regression layout.csv,27,fresh separate guests retain preceding complete code-only histories
+code-only executable component1.o,1,all preceding executable sections remain identical
+code-only executable component2.o,1,all preceding executable sections remain identical
+code-only executable manager.o,1,all preceding executable sections remain identical
+retained original global initializers,36,"both selected source modules retain the full original16-entry table, all-ones supported mask and zero noop backing object; no substituted global"
+WK selected roots,2,"completed093522 reference verdicts; actual source from112157 separately frozen and freshly admitted here, not an isolated WK delta"
+host-c-layout,1,"existing source-layout, unwind or prototype host regression passed"
+host-unwind-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-enum-test,1,"existing source-layout, unwind or prototype host regression passed"
+complete reference domains retained,195,all pointer target sets equal the native-counterexample plan; two numeric union covers become writable without casts
+host-mutable-union,128,host migration and pre-store refusal controls pass
+host-contained-graph,160,host migration and pre-store refusal controls pass
+host-empty-union,128,host migration and pre-store refusal controls pass
+retained work root members,4,direct/nested archive reads keep actual root members and refuse absent roots
+preceding migration output,4,"load-average/signal remain byte-identical; VMA/dentry numeric mutable union views change as expected, host generation only"

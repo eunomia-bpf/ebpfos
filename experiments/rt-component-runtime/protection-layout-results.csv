@@ -1,0 +1,5 @@
+run,mode,loads,closes,publications,requests,source_predicate,source_setter,held_calls,refusals,rollbacks,failures
+rt-protection-layout-20261014-03,native,9,9,9,152,304,152,8,133,8,0
+rt-protection-layout-20261014-03,compiled,9,9,9,152,304,152,8,133,8,0
+rt-protection-layout-regression-20261014-01,native,9,9,9,144,288,144,8,49,8,0
+rt-protection-layout-regression-20261014-01,compiled,9,9,9,144,288,144,8,49,8,0

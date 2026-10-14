@@ -1,0 +1,5 @@
+component,baseline,byte_equal,previous_bytes,new_bytes,readonly_leaves,pointer_leaves,sha256,scope
+loadavg,rt-loadavg-layout-20261014-05,True,380559,380559,0,251,e73d0cfaf01693f8e49f554ad8ef492772f97260e60c95c7b8858aed8ab6105b,host generation only; mutable union views may change emitted copies
+vma,rt-vma-strict-20261014-01,False,671107,670923,0,144,4957ab0456c9792bbcf2edb3824cc304884b8600696245f617afaf9656346e6e,host generation only; mutable union views may change emitted copies
+dentry,rt-dentry-layout-20261014-04,False,162146,162130,8,104,11ba943f13ad169bbfe7e89eb2cabbff3653362d28cb65968cecec7c569ec268,host generation only; mutable union views may change emitted copies
+signal,rt-signal-layout-20261014-03,True,1338665,1338665,0,326,bc977fb9508834c56c562e38ac7fe32c564529e879a87ae5c057a3b09a892c12,host generation only; mutable union views may change emitted copies

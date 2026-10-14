@@ -1,0 +1,3 @@
+function,id,input_ir_hash
+vma_set_page_prot,12050,f34c85deb784f9fc6a7429ac2362aa8e137751082536e2c5abb639b033e0b968
+vma_wants_writenotify,12381,c593f562db7904f4f1a7a7611eba008e2ebdba7c4be9a2000c9a7de63f560dd2

@@ -2240,3 +2240,25 @@ initial coverage gap.
 python3 experiments/rt-component-runtime/run_protection.py --out results/NEW-PROTECTION
 python3 experiments/rt-component-runtime/extract_protection.py --run results/NEW-PROTECTION
 ```
+
+
+### VMA page-protection layout migration
+
+The component now migrates its owned record from 3328 to 3392 bytes and back.
+A native counterexample caught a const union view hiding Linux's complete
+mutable VMA flags member. The C++ BTF generator now copies through that real
+writable member while retaining equality checks for genuinely const storage;
+all 195 pointer target sets remain unchanged. A separate archive-reader fix
+keeps root build files distinct from same-named diagnostic files.
+
+Separate native/eBPF KVM alongside BusyBox matches 152 requests, 456 direct
+calls, 24 copies, eight cancellations, eight switches, eight publication
+rollbacks and 133 expected refusals with zero failures per guest. All 34
+comparisons pass, including full state reconstruction and an unchanged fresh
+code-only regression. The complete compiled runtime verifies at 228674
+processed instructions. Compiled publication transport median is 36.585 µs
+and final copy 76.285 µs, with substantial transport and clock variation.
+[Analysis and 53 CSVs](protection-layout-analysis.md) retain failures and scope.
+Use `run_protection.py --layout`, then a code-only run and
+`extract_protection_layout.py --run ... --regression ...`. Live Linux routes
+replaced remain zero; general users, aliases, callbacks and locking remain open.

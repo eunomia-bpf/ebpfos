@@ -55,9 +55,13 @@ def retained_work_members(run, names):
     def selected(stream):
         result={}
         for member in stream:
-            name=Path(member.name).name
-            if member.isfile() and name in names:
-                result[name]=stream.extractfile(member).read()
+            path=Path(member.name)
+            # Diagnostic subdirectories and guest files can repeat a build
+            # basename. Restore the requested root member, never whichever
+            # matching basename happens to occur last in the archive.
+            for name in names:
+                if member.isfile() and path==Path('work')/name:
+                    result[name]=stream.extractfile(member).read()
         if result.keys()!=names:raise FileNotFoundError('missing selected work members: '+str(names-result.keys()))
         return result
     if (run/'work.tar.gz').is_file():
