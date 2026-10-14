@@ -1,0 +1,20 @@
+check,rows,result
+cases.csv,144,equal complete histories from separate native and compiled guests
+ownership.csv,34,equal complete histories from separate native and compiled guests
+held.csv,8,equal complete histories from separate native and compiled guests
+verdict.csv,1,equal complete histories from separate native and compiled guests
+layout.csv,27,equal complete histories from separate native and compiled guests
+C/C++/BTF layouts,27,all source observer extents and offsets agree with emitted BTF
+native complete source state,144,"all3328 normalized bytes reconstructed;32 flags/five mapping cases;41 protection changes/3 nested write-notify branches;first values=[0, 1],last values=[0];callbacks remain NULL"
+native whole-call replacement,8,actual predicate return held before setter blocks drain/publication/release; failed second registration reverses first; complete protection graph survives
+native shared original storage,36,every mutable section retains its map ID and extent for all nine loads
+compiled complete source state,144,"all3328 normalized bytes reconstructed;32 flags/five mapping cases;41 protection changes/3 nested write-notify branches;first values=[0, 1],last values=[0];callbacks remain NULL"
+compiled whole-call replacement,8,actual predicate return held before setter blocks drain/publication/release; failed second registration reverses first; complete protection graph survives
+compiled shared original storage,36,every mutable section retains its map ID and extent for all nine loads
+typed publication contracts,2,"same symbol, source prototype, owned versions and every mutable section layout"
+compiled runtime unchanged,1,executable sections equal preceding admitted code-only runtime; no extra regression guest claimed
+retained original global initializers,36,"both selected source modules retain the full original16-entry table, all-ones supported mask and zero noop backing object; no substituted global"
+WK selected roots,2,"completed093522 reference verdicts; actual source from112157 separately frozen and freshly admitted here, not an isolated WK delta"
+host-c-layout,1,"existing source-layout, unwind or prototype host regression passed"
+host-unwind-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-enum-test,1,"existing source-layout, unwind or prototype host regression passed"

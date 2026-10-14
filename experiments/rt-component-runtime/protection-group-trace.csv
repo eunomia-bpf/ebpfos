@@ -1,0 +1,3 @@
+mode,target,native_kernel_trace_events,current_checker_private_originals,historical_total_private_originals,live_linux_routes_replaced
+native,vma_wants_writenotify,5696,10,26,0
+compiled,vma_wants_writenotify,5619,10,26,0

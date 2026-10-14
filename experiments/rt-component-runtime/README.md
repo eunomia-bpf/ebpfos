@@ -2214,3 +2214,29 @@ VMA and dentry migrations stay byte-identical. Coverage remains eight current
 checker private originals and zero live Linux routes replaced.
 [Analysis and 56 CSVs](signal-layout-analysis.md) retain failures and scope.
 Use `run_signal.py --layout`, then a code-only run and `extract_signal_layout.py`.
+
+
+### VMA page-protection component
+
+`vma_set_page_prot` and `vma_wants_writenotify` now switch as one object with
+their closed `vma_fs_can_writeback` helper over an owned 3328-byte VMA/file/
+mapping/backing graph. Separate native/eBPF KVM alongside BusyBox matches
+144 requests, 432 direct original calls, eight held-call switches, eight
+publication rollbacks and 49 expected refusals with zero failures per guest.
+All 19 comparisons pass, including reconstruction of every owned byte,
+original global initializers, true/false direct predicates and nested write
+notification. Each load checks both original roots independently.
+
+The runtime's executable sections remain unchanged. Compiled publication
+transport median is 7.160 µs; ordinary three-call transport is 3.345 µs with
+substantial variation. This supplies private component execution: current
+checker private coverage is ten originals, while live Linux routes replaced
+remain zero. Non-NULL operations callbacks and this group's layout migration
+remain open. [Analysis and 27 CSVs](protection-group-analysis.md) retain exact
+scope, selected inputs, the incomplete-helper and fixture failures, and the
+initial coverage gap.
+
+```sh
+python3 experiments/rt-component-runtime/run_protection.py --out results/NEW-PROTECTION
+python3 experiments/rt-component-runtime/extract_protection.py --run results/NEW-PROTECTION
+```

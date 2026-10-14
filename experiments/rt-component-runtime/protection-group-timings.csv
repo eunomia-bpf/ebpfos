@@ -1,0 +1,11 @@
+mode,operation,samples,median_ns,minimum_ns,maximum_ns
+native,timings:prepare_ns,8,39734877.0,30434263,52739522
+native,timings:publish_ns,8,1500.0,1460,24900
+native,timings:retire_ns,8,78902.0,73602,95190
+native,timings:closed_to_publication_ns,8,679535.5,232927,1140314
+native,ordinary:call_ns,128,2050.0,580,34570
+compiled,timings:prepare_ns,8,30553890.0,15965919,47286650
+compiled,timings:publish_ns,8,7160.0,6520,11850
+compiled,timings:retire_ns,8,91398.0,86372,210116
+compiled,timings:closed_to_publication_ns,8,477477.5,351859,3778312
+compiled,ordinary:call_ns,128,3345.0,1270,876563

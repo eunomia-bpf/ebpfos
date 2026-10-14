@@ -1,0 +1,6 @@
+run,stage,result
+rt-protection-selection-20261014-01,host selection,two roots leave helper imported; no guest
+rt-protection-selection-20261014-02,closed selection and C layout,three original members; flags-wrapper assignment refuses then actual word compiles; no guest
+rt-protection-group-20261014-01,host header generation,stale copied fixture type refuses before any guest
+rt-protection-group-20261014-02,separate native/compiled KVM,144 requests/432 direct calls/eight switches/eight rollback/zero failures each; nested positive3; direct predicate positives0
+rt-protection-group-20261014-03,final separate native/compiled KVM,complete state and switch checks pass; direct predicate outcomes both exercised
