@@ -31,6 +31,30 @@ class DiagnosticRefreshTests(unittest.TestCase):
                 publisher.refresh_verifier_causes(Path('/saved'), [row])
 
 
+class CohortComparisonTests(unittest.TestCase):
+    def test_equal_net_keeps_both_named_admission_and_closure_movements(self):
+        previous = [dict(function='gain', compiled=False, admitted=False, closure_complete=False),
+                    dict(function='loss', compiled=True, admitted=True, closure_complete=True)]
+        current = [dict(function='gain', compiled=True, admitted=True, closure_complete=True),
+                   dict(function='loss', compiled=True, admitted=False, closure_complete=False)]
+        details = [dict(function='gain', cause='', owner='', closure_obligation=''),
+                   dict(function='loss', cause='pointer_provenance: scalar', owner='V', closure_obligation='')]
+        counts, changes = publisher.cohort_comparison(previous, current, details)
+        self.assertEqual(counts[0], dict(gradient='compiled', previous=1, current=2, gained=1, lost=0, net=1))
+        for row in counts[1:]:
+            self.assertEqual((row['gained'], row['lost'], row['net']), (1, 1, 0))
+        self.assertEqual({(r['function'], r['change']) for r in changes
+                          if r['gradient'] == 'closure_complete'}, {('gain', 'gained'), ('loss', 'lost')})
+        self.assertTrue(all(r['owner'] == 'V' for r in changes if r['function'] == 'loss'))
+
+    def test_equal_counts_with_different_roots_are_not_a_cohort_delta(self):
+        before = [dict(function='old')]
+        with self.assertRaisesRegex(ValueError, 'same named roots'):
+            publisher.cohort_comparison(before, [dict(function='new')], [])
+        with self.assertRaisesRegex(ValueError, 'same named roots'):
+            publisher.cohort_comparison(before + before, before, [])
+
+
 class RetirementTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

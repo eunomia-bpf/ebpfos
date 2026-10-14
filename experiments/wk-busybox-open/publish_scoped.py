@@ -75,7 +75,31 @@ def retire_intermediates(raw, evidence, build=None, wait=False):
     return True
 
 
-def publish(raw, output, publish_git=False, build=None, wait_for_push=False):
+def cohort_comparison(previous, current, details):
+    before = {r['function']: r for r in previous}
+    after = {r['function']: r for r in current}
+    if len(before) != len(previous) or len(after) != len(current) or before.keys() != after.keys():
+        raise ValueError('scoped comparison requires the same named roots')
+    details = {r['function']: r for r in details}
+    counts, changes = [], []
+    for gradient, flag in [('compiled', 'compiled'), ('own_body_admitted', 'admitted'),
+                           ('closure_complete', 'closure_complete')]:
+        gained = sorted(n for n in before if not before[n][flag] and after[n][flag])
+        lost = sorted(n for n in before if before[n][flag] and not after[n][flag])
+        counts.append(dict(gradient=gradient, previous=sum(r[flag] for r in previous),
+            current=sum(r[flag] for r in current), gained=len(gained), lost=len(lost),
+            net=len(gained)-len(lost)))
+        for movement, names in [('gained', gained), ('lost', lost)]:
+            for name in names:
+                detail = details[name]
+                changes.append(dict(function=name, gradient=gradient, change=movement,
+                    previous=before[name][flag], current=after[name][flag],
+                    current_cause=detail['cause'], owner=detail['owner'],
+                    current_closure_obligation=detail['closure_obligation']))
+    return counts, changes
+
+
+def publish(raw, output, publish_git=False, build=None, wait_for_push=False, previous_scoped=None):
     result = read(raw / 'result.json.gz')
     audit = read(raw / 'audit.json.gz')
     identity = read(raw / 'identity.json.gz')
@@ -177,16 +201,32 @@ Each original trace root retained its body while calls into the provided native 
 
 The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
 
-After this analysis and all five CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available.
+After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available.
 '''
+    comparison_text = ''
+    if previous_scoped is not None:
+        previous = read(previous_scoped / 'result.json.gz')
+        delta, changed = cohort_comparison(previous['root_rows'], roots, root_data)
+        table(output / 'cohort-delta.csv', ['gradient', 'previous', 'current', 'gained', 'lost', 'net'], delta)
+        table(output / 'cohort-changes.csv', ['function', 'gradient', 'change', 'previous', 'current',
+            'current_cause', 'owner', 'current_closure_obligation'], changed)
+        movement = '; '.join(f"{r['gradient']} {r['previous']}→{r['current']} "
+            f"({r['gained']} gained/{r['lost']} lost, net {r['net']:+d})" for r in delta)
+        previous_name = str(previous_scoped.relative_to(ROOT))
+        analysis += (f'\n[Same-root comparison](cohort-delta.csv) and [every changed flag](cohort-changes.csv) '
+            f'to `{previous_name}/result.json.gz`: {movement}. Compiler, image/BTF and native definition '
+            'differ; no isolated rule attribution. Comparison reads retained verdicts without new compiler or KVM calls.\n')
+        comparison_text = ' Scoped cohort delta: ' + movement + '; differing inputs, no isolated attribution.'
     (output / 'analysis.md').write_text(analysis)
     relative = output.relative_to(ROOT)
     line = (f"Scoped open boundary BusyBox: **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) with closure**; "
             f"compiled {result['compiled']}, own-body {result['admitted']}; failures by owner: {owner_text}. "
             f"80% gap {counts['target_gap']}; image `{result['image'][:12]}`. "
             f"[Analysis/CSVs](../../{relative}/analysis.md). Whole-image boundary unchanged; replacement execution untested.")
+    line += comparison_text
     status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
-    lines = [text for text in status.read_text().splitlines() if not text.startswith('Scoped open boundary BusyBox:')]
+    lines = [text for text in status.read_text().splitlines()
+             if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:'))]
     # Fit the one-page status by sharing an existing prose paragraph separator.
     position = next(i for i, text in enumerate(lines) if text.startswith('BusyBox worklist'))
     lines.insert(position, line)
@@ -194,10 +234,12 @@ After this analysis and all five CSV extracts are pushed, the result publisher r
     status.write_text(preserve('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv', 'counts.csv']]
+    if previous_scoped is not None:
+        selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv']]
+    evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
     if publish_git:
-        evidence = {name: digest((ROOT / name).read_bytes()) for name in selected[:6]}
         print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase', flush=True)
         print(json.dumps(counts, sort_keys=True), flush=True)
         retire_intermediates(raw, evidence, build=build, wait=wait_for_push)
@@ -211,6 +253,7 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--build', type=Path, help='retire generated source-units/loads after result publication')
+    parser.add_argument('--previous-scoped', type=Path, help='completed scoped raw run for same-root gradients')
     parser.add_argument('--watch', action='store_true', help='wait for the joined audited result without launching another batch')
     args = parser.parse_args()
     if args.watch:
@@ -218,4 +261,5 @@ if __name__ == '__main__':
             time.sleep(30)
     publish(args.raw.resolve(), args.out.resolve(), args.publish,
             build=args.build.resolve() if args.build else None,
-            wait_for_push=args.watch)
+            wait_for_push=args.watch,
+            previous_scoped=args.previous_scoped.resolve() if args.previous_scoped else None)

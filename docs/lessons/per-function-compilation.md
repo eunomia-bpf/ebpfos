@@ -2,6 +2,19 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [October 14 retained-body scoped rerun/CSV](../history/wk-runs/wk-busybox-open-scope-20261014T065004Z.md)
+checks the compiler declaration metadata against the completed scope before
+launch. The initial C++ reader invented a target-to-itself alias in addition
+to each explicit alias, producing 1,608 source mappings instead of 1,566.
+The comparison refuses all 42 duplicates before compilation/KVM. Expanding
+only the actual `.def` directives reproduces every prior entry, source mapping
+and argument contract; the candidate has 1,549 entries/1,593 mappings/69
+contracts. Quoted LLVM names remain metadata, not new bodies or admission
+credit. The stopped metadata output, source, commands and nine host controls
+are compressed under the cited new run. Its result watcher compares the same
+named roots, retains gains and losses even at zero net change, and includes
+the comparison CSVs in the pushed evidence required before unit retirement.
+
 The [October 14 scoped reader continuation/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
 records a progress-only denominator error: the controller submits the 1,012
 trace roots for preparation but prints the 8,061 measured/metadata rows as

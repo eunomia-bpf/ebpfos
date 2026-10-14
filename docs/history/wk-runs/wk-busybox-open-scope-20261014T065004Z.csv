@@ -1,0 +1,32 @@
+metric,value
+btf,adb5023d8d386a2ee47d3526048342fabd184d8125ef12000d52bb792e4be53b
+compiler_revision,e88632190d0d0abf938c19e14786871c1eba9e2e
+configuration_delta,{}
+entries_executed,False
+guest_cpus,4
+guest_memory_mb,4096
+image,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+inventory_reader,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+native_set,0bc679fcac361b947e97b29f69d1f8e7fd50ca12b3b39f04cf0dc0a3011954a9
+phase,pending scoped compilation and KVM; no new admission
+raw,results/wk-busybox-open-scope-20261014T065004Z
+trace_functions,1012
+whole_image_inputs_unchanged,True
+baseline_entries,1524
+baseline_sources,1566
+baseline_contracts,69
+candidate_entries,1549
+candidate_sources,1593
+candidate_contracts,69
+baseline_parity,True
+initial_sources,1608
+initial_refusal,extra 42 invented identity aliases
+host_tests,9
+controller_pid,1511690
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+baseline_compiled,757
+baseline_own_body_admitted,91
+baseline_closure_complete,76
+native_functions_replaced_by_placeholders,0
