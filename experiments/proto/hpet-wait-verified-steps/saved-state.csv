@@ -1,0 +1,11 @@
+word,byte_offset,definitions,source_expressions,role,raw
+0,0,,,,results/proto-hpet-wait-20261014-02
+1,8,,,,results/proto-hpet-wait-20261014-02
+2,16,,,,results/proto-hpet-wait-20261014-02
+3,24,,,source local i32 lock copy in low four bytes; high four bytes unchanged,results/proto-hpet-wait-20261014-02
+4,32,1;2,,,results/proto-hpet-wait-20261014-02
+5,40,reload word 8,,,results/proto-hpet-wait-20261014-02
+6,48,%capture.v0,"%capture.v0 = load i64, ptr %0, align 8",,results/proto-hpet-wait-20261014-02
+7,56,%read_hpet.bb.10.v9,"%read_hpet.bb.10.v9 = lshr i64 %read_hpet.bb.10.v2, 32",,results/proto-hpet-wait-20261014-02
+8,64,reload word 9,,,results/proto-hpet-wait-20261014-02
+9,72,reload word 6;reload word 7,,,results/proto-hpet-wait-20261014-02

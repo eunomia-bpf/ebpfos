@@ -1,0 +1,4 @@
+quantum,load_rc,processed,limit,bpf_slots,jit_bytes,map_bytes,original_cases,compiled_cases,staged_writes,errors,raw
+0,-22,109,1000000,0,0,0,450,0,before poll only,0,results/proto-hpet-wait-20261014-01
+1,0,193,1000000,162,918,14368,450,450,before poll only,0,results/proto-hpet-wait-20261014-01
+16,0,256,1000000,225,1203,14368,450,450,before poll only,0,results/proto-hpet-wait-20261014-01

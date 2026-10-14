@@ -1,0 +1,4 @@
+quantum,load_rc,processed,limit,max_states_per_insn,total_states,peak_states,bpf_slots,jit_bytes,map_bytes,record_words,record_bytes,spills,cuts,remaining_loops,cases,source_polls,source_local_stores,source_local_reads,actor_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,92,1000000,1,10,10,0,0,0,6,48,0,0,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 18,results/proto-hpet-wait-20261014-02
+1,0,221,1000000,0,19,19,191,1063,14368,10,80,4,1,0,450,4800,4800,4500,9600,4350,31,0,,results/proto-hpet-wait-20261014-02
+16,0,284,1000000,0,27,27,254,1348,14368,10,80,4,1,0,450,4800,4800,4500,9600,150,1,0,,results/proto-hpet-wait-20261014-02

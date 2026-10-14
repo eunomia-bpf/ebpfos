@@ -1,0 +1,15 @@
+value,instruction,raw
+%capture.v0,"load i64, ptr %0, align 8",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v2,call i64 @probe_read(i64 4294967424),results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v4,trunc i64 %read_hpet.bb.10.v2 to i32,results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v5,"getelementptr i64, ptr %0, i64 3",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v7,zext i32 %read_hpet.bb.10.v4 to i64,results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v9,"lshr i64 %read_hpet.bb.10.v2, 32",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.10.v10,"icmp eq i64 %read_hpet.bb.10.v9, %capture.v0",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.11.v0,"getelementptr i64, ptr %0, i64 3",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.11.v1,"load volatile i32, ptr %read_hpet.bb.11.v0, align 8",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.11.v2,zext i32 %read_hpet.bb.11.v1 to i64,results/proto-hpet-wait-20261014-02
+%read_hpet.bb.11.v4,"icmp eq i32 %read_hpet.bb.11.v1, 0",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.12.v0,"phi i64 [ %read_hpet.bb.10.v9, %read_hpet.bb.10 ], [ %capture.v0, %read_hpet.bb.11 ]",results/proto-hpet-wait-20261014-02
+%read_hpet.bb.12.v1,trunc i64 %read_hpet.bb.12.v0 to i32,results/proto-hpet-wait-20261014-02
+%read_hpet.bb.13.v0,zext i32 %read_hpet.bb.12.v1 to i64,results/proto-hpet-wait-20261014-02

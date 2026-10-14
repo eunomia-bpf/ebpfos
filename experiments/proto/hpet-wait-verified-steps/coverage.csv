@@ -1,0 +1,9 @@
+category,original_calls,compiled_comparisons,original_polls,errors
+lock_release_same_value,150,300,1600,0
+changed_value_still_locked,150,300,1600,0
+changed_value_and_released_lock,150,300,1600,0
+lock_low_byte_zero_but_waits,225,450,2835,0
+zero_result_completes,30,60,320,0
+result_bit31_zero_extended,240,480,2560,0
+no_backedge,75,150,75,0
+group_returns_pending,150,300,3750,0

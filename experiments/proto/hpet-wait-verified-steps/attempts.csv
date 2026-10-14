@@ -1,0 +1,4 @@
+stage,raw,outcome
+focused outline preflight,results/proto-hpet-wait-20261014-preflight/,Actual loop plus result exit cloned with old upper32 live-in and one private i32 temporary; parent hardware/IRQ/NMI paths excluded; no guest
+before-read staged writer,results/proto-hpet-wait-20261014-01,450 original/900 BPF comparisons pass; source region is byte-identical to final measurement; later strengthened for post-read interference
+before-and-after-read staged writers,results/proto-hpet-wait-20261014-02,450 original/900 BPF comparisons pass with every live word changed after the poll to imply the opposite readiness; source uses its original local snapshot; no semantic/budget changes

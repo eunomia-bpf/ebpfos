@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,scope,original_admission_gain,new_operations
+read_hpet,wk-20261013T221458Z,841,loop_bound: infinite loop detected at insn #,outlined contended region only,0,0

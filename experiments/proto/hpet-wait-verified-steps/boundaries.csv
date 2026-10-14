@@ -1,0 +1,2 @@
+phase,full_source_latch,full_source_header,latch,header,cut_edge,saved_old_word,local_lock_word,condition,resumption,raw
+1,41,36,read_hpet.bb.11,read_hpet.bb.10,source.edge.1,6,3,sampled upper32 equals saved old value and sampled low32 lock is nonzero,repeat pause/barrier and one volatile64 poll; overwrite local32 lock copy from that sample; retain old value; never reread the live global lock for this sample,results/proto-hpet-wait-20261014-02
