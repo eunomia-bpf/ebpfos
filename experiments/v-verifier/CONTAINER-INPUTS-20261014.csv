@@ -1,0 +1,34 @@
+kind,function,arm,rc,verdict,full_load,instruction,detail,object_sha256,evidence
+scoped_KVM,child_wait_callback,baseline,-2,not_checked,False,,libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,child_wait_callback,candidate,-2,not_checked,False,,libbpf: failed to find BTF for extern 'pid_child_should_wake' [29] section: -2,6aedc18c9508d33f96fb7564bd638b212a5fc428cb3d0bf32640f5722d919b98,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,update_curr,baseline,-13,not_checked,False,2,Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,update_curr,candidate,-13,not_checked,False,2,Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),eb5a76a1f5814dfa1b14ea13f086bc17ac811f159b62c0cd7a7b826d410abeb5,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,process_timeout,baseline,-13,not_checked,False,2,Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574'),a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,process_timeout,candidate,-13,not_checked,False,2,Caller passes invalid args into func#1 ('__wk_btf_70726f636573735f74696d656f7574'),a07c4f00fe3614c32d8725841b7a526dc3f60b0d782ea62323e1212ff6dabf52,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,vma_interval_tree_augment_rotate,baseline,-13,not_checked,False,4,Caller passes invalid args into func#1 ('__wk_btf_766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465'),17cdbf0bfe53373999e421b16a682738eecbd7322fb4689ca8e5179a2b0b78fc,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,vma_interval_tree_augment_rotate,candidate,0,admitted,True,,,9394834288b22709b9d359cf081839e00f1ca5518d0bbd0c05f668f147cfd03d,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__anon_vma_interval_tree_augment_rotate,baseline,-13,not_checked,False,4,Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465'),d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__anon_vma_interval_tree_augment_rotate,candidate,-13,not_checked,False,4,Caller passes invalid args into func#1 ('__wk_btf_5f5f616e6f6e5f766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465'),d9f13daa9e822b28947de4261623a93630c32ebe15c4c543542bc0c33122505f,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,free_vmap_area_rb_augment_cb_rotate,baseline,-13,not_checked,False,4,Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465'),a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,free_vmap_area_rb_augment_cb_rotate,candidate,-13,not_checked,False,4,Caller passes invalid args into func#1 ('__wk_btf_667265655f766d61705f617265615f72625f6175676d656e745f63625f726f74617465'),a7fa173756724c9046ba2a549928acfb392efdb8e4c33b84851265b1f20492fb,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,mnt_get_write_access,baseline,-2,not_checked,False,,kfunc btf_id 31821 is not registered as a KOperation,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,mnt_get_write_access,candidate,-2,not_checked,False,,kfunc btf_id 31821 is not registered as a KOperation,a9ff94d59dccd239eaef62e6d52703a8bd05930907f6b4902bc9cfd042f59443,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__legitimize_mnt,baseline,-2,not_checked,False,,kfunc btf_id 31821 is not registered as a KOperation,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__legitimize_mnt,candidate,-2,not_checked,False,,kfunc btf_id 31821 is not registered as a KOperation,f692ba9a2abb36bccaf6f85be590a40a74a3554a39f0451df6af0484d59df222,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__ebpfos_callback_151,baseline,-13,rejected,False,12,R2 invalid mem access 'scalar',e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__ebpfos_callback_151,candidate,-13,rejected,False,12,R2 invalid mem access 'scalar',e19e5feee2d068fd4609dbc2781f5e29d79904b6b83b6b1e27bdaff9120491fa,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__ebpfos_callback_152,baseline,-13,rejected,False,12,R8 invalid mem access 'scalar',15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08,results/v-container-inputs-20261014/kvm/4.tar.gz
+scoped_KVM,__ebpfos_callback_152,candidate,-13,rejected,False,12,R8 invalid mem access 'scalar',15552d0ea010029f3db16be8c0521246b67ca8d4ffec56c880f8cac1cfc72d08,results/v-container-inputs-20261014/kvm/4.tar.gz
+identity,driver,,,,,,1b0fd6fdce3d1bc9bb5dc97be8070f8d9b699206d488d94f91497686d7ec1136,,results/v-container-inputs-20261014/checks.tar.gz
+identity,field-tool,,,,,,959f503d6c315243b875d421c0fccfbd796ff5d80d53cda07699813d6c4d3cfa,,results/v-container-inputs-20261014/checks.tar.gz
+identity,image,,,,,,ac5d7d2dde96956d7cc45bb3e78ff3ed56097fd5cf4fc0c2dc73f9dab5d7f5e1,,results/v-container-inputs-20261014/identity.json.gz
+identity,BTF,,,,,,d41ae344c2c40449cc4488549f939a1ab2638457083a67cbca07626fda57dd54,,results/v-container-inputs-20261014/identity.json.gz
+host_control,controls,,,,,,6,,results/v-container-inputs-20261014/checks.tar.gz
+host_control,field_controls,,,,,,6,,results/v-container-inputs-20261014/checks.tar.gz
+host_control,original_bodies_unchanged,,,,,,True,,results/v-container-inputs-20261014/checks.tar.gz
+host_control,complete_layout_checked,,,,,,True,,results/v-container-inputs-20261014/checks.tar.gz
+host_control,kvm_claim,,,,,,False,,results/v-container-inputs-20261014/checks.tar.gz
+host_control,execution_claim,,,,,,False,,results/v-container-inputs-20261014/checks.tar.gz
+source_proof,vma_interval_tree_augment_rotate,,,,,,two original stores; one deduplicated native field: type59790 offset160 size8; 20 original-definition comparisons pass,,results/v-container-inputs-20261014/checks.tar.gz
+differential,vma_interval_tree_augment_rotate,,,,,,not executed: diagnostic native-input entry is load-only; real callers reject before rotate,,results/v-container-inputs-20261014/kvm/4.tar.gz
+host_control,existing_field_write_table,,,,,,36 controls pass; deterministic; sources unchanged,,results/v-container-inputs-20261014/checks.tar.gz

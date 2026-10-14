@@ -212,11 +212,28 @@ int main(int argc, char **argv) {
     if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
       for(Argument &argument:root->args()) {
         auto view=ebpfos::containerArgument(argument);
-        auto source=ebpfos::sourceEnclosingWriterView(argument,ebpfos::scalarArgumentSource(argument));
+        auto *sourceType=ebpfos::containerArgumentSource(argument);
+        // Type lowering replaces the physical member description with the
+        // enclosing pointee and its checked offset. Its trusted/offset tags
+        // deliberately exclude scalarArgumentSource. Recover the saved source
+        // signature only for that exact physical contract; using the enclosing
+        // signature as the original member would lose the container_of proof.
+        if(!ebpfos::scalarArgumentSource(argument) && view) {
+          auto *scope=root->getSubprogram();
+          auto contract=root->getAttributes().getParamAttr(
+              argument.getArgNo(),"ebpfos.container.contract");
+          if(!(scope && scope->getType() &&
+              scope->getType()->getTypeArray().size()==root->arg_size()+1 &&
+              scope->getType()->getTypeArray()[argument.getArgNo()+1]==view->pointer &&
+              contract.isStringAttribute() &&
+              contract.getValueAsString()==std::to_string(view->offset)))continue;
+        }
+        auto source=ebpfos::sourceEnclosingWriterView(argument,sourceType);
         if(!view || !argument.getType()->isPointerTy() ||
             argument.getType()->getPointerAddressSpace() ||
-            !source || source->record!=view->record || source->memberOffset!=view->offset ||
-            ebpfos::writableEnclosingRecordExtent(argument,ebpfos::scalarArgumentSource(argument)) ||
+            !source || source->memberOffset!=view->offset ||
+            !ebpfos::objectParameterLayout(image,ebpfos::containerObject(image,*view),source->record) ||
+            ebpfos::writableEnclosingRecordExtent(argument,sourceType) ||
             !ebpfos::containerObject(image,*view))continue;
         StringRef name=view->record->getName();
         if(name!="task_struct" && name!="vm_area_struct")continue;
@@ -392,6 +409,12 @@ int main(int argc, char **argv) {
         signature,1,DINode::FlagPrototyped,
         DISubprogram::SPFlagDefinition|DISubprogram::SPFlagLocalToUnit);
     callbackScope->replaceUnit(unit);callback->setSubprogram(callbackScope);
+    // This entry can be appended after the type pass. LLVM otherwise emits
+    // unnamed callback arguments, which BTF validation refuses before any
+    // Linux body is checked. Keep the helper callback's three real parameters.
+    for(unsigned i=0;i<callback->arg_size();++i)
+      debug.createParameterVariable(callbackScope,
+          i==0 ? "task" : i==1 ? "vma" : "data",i+1,file,1,ptr,true);
     for(Instruction &instruction:instructions(callback))
       instruction.setDebugLoc(DILocation::get(c,1,0,callbackScope));
   }

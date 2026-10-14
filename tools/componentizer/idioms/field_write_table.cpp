@@ -361,11 +361,14 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       // enclosing object. Keep that coordinate system in the write set too;
       // the native member-only prototype cannot describe these accesses.
       // This supplies no pointer/trust/lifetime or non-null writer fact.
-      auto source=ebpfos::sourceEnclosingWriterView(*formal,ebpfos::scalarArgumentSource(*formal));
-      if(!source || source->record!=view->record || source->memberOffset!=view->offset)
+      auto source=ebpfos::sourceEnclosingWriterView(*formal,ebpfos::containerArgumentSource(*formal));
+      if(!source || source->memberOffset!=view->offset)
         result.reason="changed_container_source";
       else if(!StorageTypes || !(result.root=ebpfos::containerObject(*StorageTypes,*view)))
         result.reason="unmatched_container_object";
+      else if(!ebpfos::objectParameterLayout(*StorageTypes,result.root,source->record)) {
+        result.root=0;result.reason="changed_container_source";
+      }
       else if(result.offset>INT64_MAX-int64_t(view->offset)) {
         result.root=0;result.reason="container_offset_overflow";
       } else {

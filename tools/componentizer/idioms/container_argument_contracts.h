@@ -65,6 +65,20 @@ struct ContainerArgument {
   llvm::DICompositeType *record;
   uint64_t offset;
 };
+// Contract lowering changes the physical debug signature, while the saved
+// source signature still describes the embedded member. This recovers only
+// that description; callers must recheck the source view, image layout and
+// member offset. It supplies no pointer capability or field permission.
+inline llvm::DIType *containerArgumentSource(llvm::Argument &argument) {
+  if(auto *source=scalarArgumentSource(argument))return source;
+  auto *function=argument.getParent();
+  auto *saved=function->getMetadata("ebpfos.source.value-abi");
+  auto *signature=saved && saved->getNumOperands()==1 ?
+      llvm::dyn_cast_or_null<llvm::DISubroutineType>(saved->getOperand(0)) : nullptr;
+  if(!signature || signature->getTypeArray().size()!=function->arg_size()+1 ||
+      !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace())return nullptr;
+  return llvm::dyn_cast_or_null<llvm::DIType>(signature->getTypeArray()[argument.getArgNo()+1]);
+}
 inline std::optional<ContainerArgument> containerArgument(llvm::Argument &argument) {
   using namespace llvm;
   auto *node=argument.getParent()->getMetadata("ebpfos.container.arguments");

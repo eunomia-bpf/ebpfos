@@ -2,6 +2,16 @@
 
 Calling an unchanged function with NULL or a private bounded map object measures that synthetic entry. Neither rejection of the NULL input nor admission of the map input establishes whether the actual Linux caller's object and lifetime can be compiled faithfully.
 
+The [October14 lowered-container repair/CSV](../../experiments/v-verifier/CONTAINER-INPUTS-20261014.md)
+repeats the rotate entry failure after the driver moves behind type lowering.
+The physical signature has checked tags and matching-image debug types; recover
+the saved source-member signature and compare complete layouts rather than debug
+node identity. Apply the same source recovery to the write table, and retain
+callback parameter names when no later type pass runs. Twelve host controls and
+the complete eight-root/two-real-callback KVM check gain one scoped rotate body
+and full load. Real callbacks still reject scalar reloads at12; original execution
+and WK acceptance remain pending. Raw: `results/v-container-inputs-20261014/`.
+
 The October 13 [VMA check/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
 rejected its map caller before checking the enclosing-object body. The generic
 measurement driver now supplies source/layout-validated task or VMA views from
