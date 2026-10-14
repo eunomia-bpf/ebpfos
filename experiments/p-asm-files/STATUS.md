@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Unified P/V native bindings/CSVs](unified-native-20261014.md): 37 affected
+BusyBox callers;11 scalar-record exports and25 format bindings in one image.
+Paired compilation13→28, gain15/loss0; Linux admission WK pending. KVM1,588
+IDs/register0, string loads0/−13, typed-store loads0/−22; no entry executes.
+WK next `.build/p-unified-native-20261014/image`, `unified-native-20261014.def`,
+checker215e4ffe8. SC keeps indirect targets; V keeps caller type/provenance.
+
 [Formatted native bindings/CSVs](formatted-bindings-20261014.md): 40 BusyBox
 roots /58 calls;25 new call bindings on21 roots. Guarded literal formats and
 stock `__str`; 4096 host pairs match. Owned KVM1588 IDs; string load0/−13.

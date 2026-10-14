@@ -1,0 +1,23 @@
+kind,name,value
+group,affected BusyBox callers,37
+group,scalar-record exports,11
+group,formatted-call bindings retained,25
+compile,before compiled,13
+compile,combined compiled,28
+compile,newly compiled,15
+compile,compilation losses,0
+admission,new Linux admission,WK pending
+registration,registry IDs,1588
+registration,return,0
+execution,programs executed,0
+load,string-valid,0
+load,string-invalid,-13
+load,store-valid,0
+load,store-invalid,-22
+btf,legacy checked,1588
+btf,legacy changed,0
+btf,scalar checked,11
+btf,scalar changed,0
+identity,kernel,215e4ffe8
+identity,image SHA256,f86692bb961339488040a4bcc0884f2d10899aeac98327bef7b74aabd6c41d71
+identity,ELF SHA256,7dc98448dfb27ceeff198767d83f256bfa42b05e9b88e826a3a944881b0ae8d3
