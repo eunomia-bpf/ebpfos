@@ -633,3 +633,7 @@ own-body admissions, with zero additional guest loads or compiler calls.
 must use the snapshot's reader API; a post-load host exception does not erase
 measured verdicts or justify repeating KVM. Guest configuration, verifier
 limits and parent run inputs remain unchanged.
+
+## Selected prepared input retirement, 2026-10-14
+
+The [native forwarding check/CSV](../../experiments/v-verifier/NATIVE-FORWARDING-REGRESSIONS-20261014.md) loses the older WK prepared file between its four-function readback and complete selected extraction. The failed extraction stays in the compressed checks archive; the next extraction uses WK's current prepared input in place, with both arms sharing that exact input. A separate caller-authority readback uses the wrong owned directory after compilation; repairing the path loads the fourteen saved objects without another compile. Neither setup failure is a verifier verdict. Freeze and record the selected input actually consumed, and recover completed work before repeating it. Raw: `results/v-native-forwarding-regressions-20261014/`.

@@ -13,8 +13,10 @@
 namespace ebpfos::native_set {
 // A required native object argument is also a precondition of a compiled
 // forwarder. This is an obligation at every ordinary BPF call, not a claim
-// that an arbitrary source pointer is trusted. Only an unchanged formal and
-// an unconditional entry-block call carry the required non-null interface.
+// that an arbitrary source pointer is trusted. An unchanged formal forwarded
+// by an unconditional entry-block call carries the required non-null interface.
+// A conditional call can carry that obligation when the unchanged source
+// already requires a non-null formal, including an entry-block dereference.
 // Closed forwarding under the source's NULL check can instead retain NULL.
 // Field reloads, integer addresses and scoped lifetimes do not become trusted.
 template<class CompletePointer>
@@ -88,20 +90,76 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       if(signature.size()!=function.arg_size()+1)continue;
       std::map<unsigned,unsigned> selected;
       std::set<unsigned> selectedNullable;
+      auto enclosingParameter=[&](unsigned consumer,DIType *source)->unsigned {
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+        if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+            pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return 0;
+        DIType *target=pointer->getBaseType();
+        while(auto *alias=dyn_cast_or_null<DIDerivedType>(target)) {
+          if(alias->getTag()!=dwarf::DW_TAG_typedef)return 0;
+          target=alias->getBaseType();
+        }
+        auto *record=dyn_cast_or_null<DICompositeType>(target);
+        auto *nativePointer=types.image.type(types.image.strip(consumer));
+        if(!record || record->isForwardDecl() ||
+            record->getTag()!=dwarf::DW_TAG_structure_type ||
+            !nativePointer || !btf_is_ptr(nativePointer))return 0;
+        unsigned member=types.image.strip(nativePointer->type),result=0;
+        for(unsigned enclosing:types.image.find(BTF_KIND_STRUCT,record->getName())) {
+          unsigned current=enclosing;std::set<unsigned> visited;
+          while(current && visited.insert(current).second && current!=member) {
+            auto *object=types.image.type(current);
+            // Only the first ordinary embedded struct occupies this address.
+            // A union, pointer field, bitfield or nonzero offset supplies no
+            // enclosing-object requirement for this unchanged formal.
+            if(!object || !btf_is_struct(object) || !btf_vlen(object) ||
+                btf_member_bit_offset(object,0) || btf_member_bitfield_size(object,0))break;
+            current=types.image.strip(btf_members(object)[0].type);
+          }
+          if(current!=member)continue;
+          auto found=types.recordPointers.find(enclosing);
+          if(found==types.recordPointers.end())continue;
+          for(unsigned candidate:found->second)if(objectParameterLayout(types,candidate,source)) {
+            if(result && !types.equivalent(result,candidate))return 0;
+            result=candidate;
+          }
+        }
+        return result;
+      };
       auto select=[&](unsigned index,unsigned type,bool mayNull) {
         auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
         // A consumer may receive the first embedded member at the same
         // address. Its different pointee cannot replace the enclosing source
         // parameter description or conflict with a matching whole-object
         // consumer. The verifier still checks that member at the native call.
-        if(!source || !(objectParameterLayout(types,type,source) ||
-            types.describesParameter(type,source)))return;
+        if(!source)return;
+        if(!(objectParameterLayout(types,type,source) || types.describesParameter(type,source))) {
+          type=enclosingParameter(type,source);
+          if(!type)return;
+        }
         auto [old,inserted]=selected.emplace(index,type);
         if(!inserted && !types.equivalent(old->second,type))old->second=0;
         if(inserted && mayNull)selectedNullable.insert(index);
         if(!mayNull)selectedNullable.erase(index);
       };
-      for(Instruction &instruction:function.getEntryBlock()) {
+      auto sourceRequiresNonNull=[&](Argument *argument) {
+        if(argument->hasNonNullAttr())return true;
+        for(Instruction &instruction:function.getEntryBlock()) {
+          Value *address=nullptr;
+          if(auto *load=dyn_cast<LoadInst>(&instruction))address=load->getPointerOperand();
+          if(auto *store=dyn_cast<StoreInst>(&instruction))address=store->getPointerOperand();
+          while(auto *gep=dyn_cast_or_null<GEPOperator>(address)) {
+            APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
+            if(!gep->accumulateConstantOffset(types.layout,offset)){address=nullptr;break;}
+            address=gep->getPointerOperand();
+          }
+          if(address==argument)return true;
+          // A preceding call can terminate execution before a later access.
+          if(isa<CallBase>(instruction) && !isa<DbgInfoIntrinsic>(instruction))break;
+        }
+        return false;
+      };
+      for(Instruction &instruction:instructions(function)) {
         auto *call=dyn_cast<CallInst>(&instruction);
         auto *callee=call ? call->getCalledFunction() : nullptr;
         auto found=required.find(callee);
@@ -113,7 +171,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         for(auto [i,nativeType]:found->second) {
           auto *argument=dyn_cast<Argument>(call->getArgOperand(i));
           if(argument && argument->getParent()==&function &&
-              argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace())
+              argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
+              (call->getParent()==&function.getEntryBlock() || sourceRequiresNonNull(argument)))
           {
             select(argument->getArgNo(),nativeType,nullable[callee].count(i));
           }

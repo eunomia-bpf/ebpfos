@@ -31,3 +31,7 @@ Test equal-size field reorder, nested pointer records and changed array dimensio
 ## Related lessons
 
 [function type safety units](function-type-safety-units.md), [debug type recovery](debug-type-recovery.md), [measurement identity drift](measurement-identity-drift.md).
+
+## First embedded-member contracts, 2026-10-14
+
+The [native forwarding comparison/CSV](../../experiments/v-verifier/NATIVE-FORWARDING-REGRESSIONS-20261014.md) finds that an unchanged formal can name an enclosing source object while a native consumer expects its first embedded struct at offset zero. Preserve the complete matching enclosing parameter type, rather than replacing it with the consumer's smaller record. Conditional consumption also needs the source's existing non-null obligation; a flag alone proves none. Thirty-two controls check nested embeddings, displaced/union members, nullable branches and unchanged executable operands. The 85-root KVM comparison changes 23 objects but admits zero roots: fifteen failures move to caller checks, and all authority tables remain identical. A valid current-task producer admits the representative and matches 4,096 separate-native records; buffer, NULL and scalar inputs do not acquire a capability from the description. Raw: `results/v-native-forwarding-regressions-20261014/`.

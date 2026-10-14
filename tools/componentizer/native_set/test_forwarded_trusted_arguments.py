@@ -8,21 +8,38 @@ from test_abi_frame_types import btf_types
 NATIVE=r'''
 struct item { long value; struct item *next; };
 struct enclosing { struct item first; long tail; };
+struct nested { struct enclosing first; long extra; };
+struct displaced { long prefix; struct item item; };
+union ambiguous { struct item item; long words[2]; };
 __attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long optional(struct item *p__nullable) { return p__nullable ? p__nullable->value : 0; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long probe(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_release:source_lock"))) long contextual_consume(struct item *p) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long enclosing_consume(struct enclosing *p) { return p->tail; }
+long nested_type(struct nested *p) { return p->extra; }
 '''
 SOURCE=r'''
 struct item { long value; struct item *next; };
 struct enclosing { struct item first; long tail; };
+struct nested { struct enclosing first; long extra; };
+struct displaced { long prefix; struct item item; };
+union ambiguous { struct item item; long words[2]; };
 extern long consume(struct item *p);
 extern long probe(struct item *p);
 extern long optional(struct item *p);
 extern long contextual_consume(struct item *p);
 extern long enclosing_consume(struct enclosing *p);
 long member_and_enclosing(struct enclosing *p) { return contextual_consume(&p->first)+enclosing_consume(p); }
+long member_only(struct enclosing *p) { return consume(&p->first); }
+long nested_member(struct nested *p) { return consume(&p->first.first); }
+long displaced_member(struct displaced *p) { return consume(&p->item); }
+long union_member(union ambiguous *p) { return consume(&p->item); }
+long read_then_conditional(struct item *p,int flag) { long value=*(volatile long *)&p->value; return value+(flag ? consume(p) : 3); }
+long enclosing_read_then_conditional(struct enclosing *p,int flag) { long value=*(volatile long *)&p->tail; return value+(flag ? consume(&p->first) : 3); }
+long checked_nonnull(struct item *p,int flag) __attribute__((nonnull(1)));
+long checked_nonnull(struct item *p,int flag) { return flag ? consume(p) : 3; }
+long guarded_read_conditional(struct item *p,int flag) { return p ? (flag ? consume(p) : p->value) : 3; }
+long conditional_read(struct item *p,int flag) { return flag ? p->value+consume(p) : 3; }
 long conditional_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p ? consume(p) : 3; }
 long contextual(struct item *p) { return p ? contextual_consume(p) : 7; }
 __attribute__((noinline)) long outer(struct item *p) { return inner(p); }
@@ -62,7 +79,7 @@ def main():
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
- positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable'}
+ positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_member','union_member','guarded_read_conditional','conditional_read'}
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  nullable={'conditional','nullable_inner','nullable_outer','contextual'}
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
@@ -77,6 +94,7 @@ def main():
   def normalize(s,module):
    attributes=dict(re.findall(r'^attributes #(\d+) = (.*)$',module,re.M))
    s=re.sub(r'#(\d+)',lambda m:attributes[m[1]],s)
+   s=re.sub(r', !ebpfos\.btf\.(pointee|access) !\d+','',s)
    return re.sub(r'!\d+','!slot',s)
   assert normalize(body(before),before)==normalize(body(after),after),name
  opaque='struct item; extern long consume(struct item *); long opaque_forward(struct item *p){return consume(p);}'
