@@ -55,6 +55,27 @@ class CohortComparisonTests(unittest.TestCase):
             publisher.cohort_comparison(before + before, before, [])
 
 
+class UncompiledBlockerTests(unittest.TestCase):
+    def test_rank_body_failures_without_confusing_unchecked_bodies_or_source_edges(self):
+        blockers = [dict(callee='exchange', functions=5, state='indirect source edge'),
+                    dict(callee='beyond_failure', functions=9, state='not compiled'),
+                    dict(callee='unchecked', functions=380, state='not_checked'),
+                    dict(callee='native', functions=20, state='not compiled'),
+                    dict(callee='unavailable', functions=188, state='unavailable body or binding')]
+        rows = dict(exchange=dict(compiled=False,
+                    compiler_cause='assembly: pointer exchange requires source alignment and typed pointer storage'),
+                    beyond_failure=dict(compiled=False, dependency_status='dependency not compiled'),
+                    unchecked=dict(compiled=True, admitted=False, own_body_verdict='not_checked'),
+                    native=dict(compiled=False, native_entry=True))
+        ranked = publisher.uncompiled_blockers(blockers, rows)
+        self.assertEqual([row['callee'] for row in ranked], ['beyond_failure', 'exchange'])
+        self.assertEqual(ranked[0]['cause'], 'dependency not compiled')
+        self.assertEqual(ranked[0]['owner'], 'P/U/V/SC (callees)')
+        self.assertEqual(ranked[1]['owner'], 'V')
+        self.assertEqual(ranked[1]['source_edge_state'], 'indirect source edge')
+        self.assertIn('pointer exchange', ranked[1]['cause'])
+
+
 class RetirementTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

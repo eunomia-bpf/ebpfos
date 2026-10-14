@@ -104,6 +104,20 @@ def cohort_comparison(previous, current, details):
     return counts, changes
 
 
+def uncompiled_blockers(blockers, by_name):
+    """Separate failed compilation from missing named checks and source edges."""
+    result = []
+    for blocker in blockers:
+        row = by_name.get(blocker['callee'])
+        if row is None or row['compiled'] or row.get('native_entry'):
+            continue
+        cause = body_cause(row)
+        result.append(dict(callee=blocker['callee'], functions=blocker['functions'],
+                           cause=cause, owner=cause_owner(cause, []),
+                           source_edge_state=blocker['state']))
+    return sorted(result, key=lambda row: (-int(row['functions']), row['callee']))
+
+
 def publish(raw, output, publish_git=False, build=None, wait_for_push=False, previous_scoped=None):
     result = read(raw / 'result.json.gz')
     audit = read(raw / 'audit.json.gz')
@@ -173,6 +187,9 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
            for s, c in ranked for o in sorted(o for ss, cc, o in groups if (ss, cc) == (s, c))])
     blockers = coverage['blocking_callees']
     table(output / 'blocking-callees.csv', ['callee', 'functions', 'state', 'cause', 'owner'], blockers)
+    table(output / 'uncompiled-callees.csv',
+          ['callee', 'functions', 'cause', 'owner', 'source_edge_state'],
+          uncompiled_blockers(blockers, by_name))
     counts = dict(roots=1012, compiled=result['compiled'], own_body_admitted=result['admitted'],
         closure_complete=result['closure_complete'], failed_own_bodies=1012-result['admitted'],
         admitted_but_unclosed=result['admitted']-result['closure_complete'],
@@ -194,7 +211,7 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
 
 **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) admitted with closure**; {result['compiled']} compiled and {result['admitted']} own-body admitted. The 810-function target gap is {counts['target_gap']}. This is a KVM load/admission measurement; no entry, replacement workload or BusyBox execution was performed. The active whole-image boundary remains unchanged.
 
-[Every root](functions.csv), [counts](counts.csv), [cause ranking](causes.csv), [cause/owner breakdown](owners.csv) and [overlapping callee blockers](blocking-callees.csv) are extracted from `{raw_name}/result.json.gz`, `per-function.jsonl.gz`, `functions.tsv.gz` and `audit.json.gz`. Raw KVM triplets are compressed under `{raw_name}/kvm/`. Missing own-body admission by owner: {owner_text}. Own-body failures and admitted bodies with incomplete closures are counted separately; absence of a named check is not a verifier rejection.
+[Every root](functions.csv), [counts](counts.csv), [cause ranking](causes.csv), [cause/owner breakdown](owners.csv), [overlapping callee blockers](blocking-callees.csv) and [uncompiled callees](uncompiled-callees.csv) are extracted from `{raw_name}/result.json.gz`, `per-function.jsonl.gz`, `functions.tsv.gz` and `audit.json.gz`. Raw KVM triplets are compressed under `{raw_name}/kvm/`. Missing own-body admission by owner: {owner_text}. Own-body failures and admitted bodies with incomplete closures are counted separately; absence of a named check is not a verifier rejection. The uncompiled ranking preserves the body cause/owner separately from any source-edge obligation; compiled-but-unchecked bodies and unavailable bindings remain in the broader blocker table.
 
 | Scope | Normalized cause | Functions |
 |---|---|---:|
@@ -229,6 +246,10 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
             f"80% gap {counts['target_gap']}; image `{result['image'][:12]}`. "
             f"[Analysis/CSVs](../../{relative}/analysis.md). Whole-image boundary unchanged; replacement execution untested.")
     line += comparison_text
+    if blockers:
+        line += ' Path blockers (overlapping): ' + '; '.join(
+            f"`{row['callee']}` {row['functions']} ({row['state']})"
+            for row in blockers[:3]) + '.'
     status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
     lines = [text for text in status.read_text().splitlines()
              if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:'))]
@@ -238,7 +259,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     from hub_board import preserve
     status.write_text(preserve('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
-        ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv', 'counts.csv']]
+        ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv',
+         'uncompiled-callees.csv', 'counts.csv']]
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv']]
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}

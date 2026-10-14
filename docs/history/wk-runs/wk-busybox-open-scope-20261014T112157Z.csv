@@ -1,0 +1,19 @@
+metric,value
+revision,53fbc6b67172ac8e21c537fae2f75a5472bf964f
+kernel_build,/workspaces/repository/.build/wk-typed-store-20261014T100918Z/image
+native_set,/workspaces/repository/experiments/p-asm-files/native-source-frontier-20261014.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261014T093522Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+/workspaces/repository/.build/wk-typed-store-20261014T100918Z/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/wk-typed-store-20261014T100918Z/image/arch/x86/boot/bzImage,a73b8f5c94b9819d3da3e0698602fac1a2858e66584306434685fed5c43e40c6
+/workspaces/repository/.build/wk-typed-store-20261014T100918Z/image/kernel/ebpfos/native_inline.o,5efb57d059c34a4b1a0bc9bd3210bcb880999f1533e0a18de174e4c4706be226
+/workspaces/repository/.build/wk-typed-store-20261014T100918Z/image/vmlinux,031d35a338a9bc5b39c02c1b595fb042e531a0b1cd477d63cf04f7550c21a878
+/workspaces/repository/experiments/p-asm-files/native-source-frontier-20261014.def,bde6d8417b4d2c096eecf60623cf7a6ce1ea363553c7ff27116c3f6cd9bf5f46
+/workspaces/repository/results/wk-native-frontier-checker-20261014T100918Z/candidate-definition.json.gz,9083b10fd7714e19770b69e15a9041fc3caeb909ddc14ebbc92897305422fb9f

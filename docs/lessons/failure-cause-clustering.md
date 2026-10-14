@@ -282,3 +282,14 @@ parameter-flow roots; overlapping source reach remains a separate count.
 Also keep an instruction position out of a group-size column. This repairs
 the worklist, not compiler output or admission. Compressed readback evidence:
 `results/sc-open-symbols-20261014/cause-grouping-readback.json.gz`.
+
+The [scoped uncompiled-callee ranking/CSV](../history/wk-runs/wk-busybox-open-scope-20261014T093522Z-result/blocker-frontier.md)
+separates 6,420 actual uncompiled functions from the broader closure ranking.
+The broad leader, `do_no_restart_syscall`, reaches 380 unclosed roots but
+compiled and has no named own-body check; it is neither an uncompiled callee
+nor an observed rejection. Preserve a failed body's cause/owner separately
+from its indirect source-edge obligation: `__ebpfos_callback_43` reaches
+185 roots, with a V pointer-exchange/storage refusal and a separate SC source
+edge. Nine host controls pass; extraction rereads saved data without changing
+any admission flag or launching KVM. Compressed readback and controls are in
+`results/wk-busybox-open-scope-20261014T093522Z/blocker-frontier/`.
