@@ -17,3 +17,10 @@ after_live_claim_preserved,True
 after_protected_keys,50001
 after_removed_blobs,998
 after_seconds,0.19401333760470152
+refreshed_collector_pid,2073956
+after_live_collector_seconds,137.27446269989014
+after_live_removed_blobs,17949
+after_live_protected_blobs,224788
+after_live_allocation_bytes,189999923200
+after_live_bounded,True
+compiler_controllers_restarted,0

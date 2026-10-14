@@ -1,0 +1,341 @@
+function,change,previous_compiled,current_compiled,cause,owner,busybox_root
+__alloc_pages_slowpath,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__bpf_map_area_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__bpf_prog_get,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__free_frozen_pages,lost,True,False,codegen: unsupported argument ABI,V,True
+__get_user_pages,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__get_vm_area_caller,lost,True,False,codegen: unsupported argument ABI,V,False
+__get_vm_area_node,lost,True,False,codegen: unsupported argument ABI,V,True
+__gup_longterm_locked,lost,True,False,codegen: unsupported argument ABI,V,False
+__irq_msi_compose_msg,lost,True,False,types: unmaterialized native function address,SC,False
+__kmalloc_cache_node_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+__kmalloc_cache_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+__kmalloc_large_node_noprof,lost,True,False,codegen: unsupported argument ABI,V,False
+__kmalloc_large_noprof,lost,True,False,codegen: unsupported argument ABI,V,False
+__kmalloc_node_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+__kmalloc_node_track_caller_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+__kmalloc_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+__kmem_cache_shutdown,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__kvmalloc_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__rmqueue_pcplist,lost,True,False,codegen: unsupported argument ABI,V,False
+__sched_setscheduler,lost,True,False,types: unmaterialized native function address,SC,False
+__set_task_blocked,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__setscheduler_class,lost,True,False,types: unmaterialized native function address,SC,False
+__shmem_file_setup,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__simple_unlink,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__start_removing_path,lost,True,False,codegen: unsupported argument ABI,V,False
+__sysvec_call_function_single,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__timekeeping_inject_offset,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__tlb_remove_folio_pages,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__tlb_remove_page_size,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__update_ref_ctr,lost,True,False,codegen: unsupported argument ABI,V,False
+__vm_munmap,lost,True,False,codegen: unsupported argument ABI,V,True
+__vmalloc_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__vmalloc_node_range_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__vmap_pages_range_noflush,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__x64_sys_brk,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__x64_sys_copy_file_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_dup2,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__x64_sys_execve,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+__x64_sys_execveat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_fchdir,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_fchmod,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_file_setattr,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_fsconfig,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_fsmount,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_mmap,lost,True,False,codegen: unsupported argument ABI,V,True
+__x64_sys_mmap_pgoff,lost,True,False,codegen: unsupported argument ABI,V,False
+__x64_sys_move_mount,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_old_readdir,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_perf_event_open,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_pidfd_getfd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_pidfd_send_signal,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_remap_file_pages,lost,True,False,codegen: unsupported argument ABI,V,False
+__x64_sys_splice,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_syncfs,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_tee,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__x64_sys_uprobe,lost,True,False,types: unmaterialized native function address,SC,False
+__x64_sys_vmsplice,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__xa_alloc_cyclic,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+__zap_vma_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+_install_special_mapping,lost,True,False,types: unmaterialized native function address,SC,True
+acpi_parse_mp_wake,lost,True,False,types: unmaterialized native function address,SC,False
+alloc_anon_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+alloc_mnt_ns,lost,True,False,types: unmaterialized native function address,SC,False
+alloc_pages_bulk_noprof,lost,True,False,codegen: unsupported argument ABI,V,False
+alloc_vfsmnt,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+alloc_vmap_area,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+apic_install_driver,lost,True,False,types: unmaterialized native function address,SC,False
+apic_setup_apic_calls,lost,True,False,types: unmaterialized native function address,SC,False
+arch_get_unmapped_area_topdown,lost,True,False,codegen: unsupported argument ABI,V,True
+arch_uprobe_get_xol_area,lost,True,False,codegen: unsupported argument ABI,V,False
+arena_get_unmapped_area,lost,True,False,codegen: unsupported argument ABI,V,False
+bpf_check,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_core_calc_relo,lost,True,False,codegen: unsupported argument ABI,V,False
+bpf_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_get_uprobe_info,lost,True,False,codegen: unsupported argument ABI,V,False
+bpf_link_get_from_fd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_map_get,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_map_get_with_uref,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_map_meta_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_mkdir,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_mkobj_ops,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_struct_ops_prepare_trampoline,lost,True,False,codegen: unsupported argument ABI,V,False
+bpf_symlink,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_token_create,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+bpf_token_get_from_fd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+btf_get_by_fd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+can_change_pte_writable,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+cap_bprm_creds_from_file,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+change_protection,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+check_brk_limits,lost,True,False,codegen: unsupported argument ABI,V,True
+chr_dev_init,lost,True,False,types: unmaterialized native function address,SC,False
+clear_refs_pte_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+copy_from_vaddr,lost,True,False,codegen: unsupported argument ABI,V,False
+copy_mm,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+copy_page_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+copy_remote_vm_str,lost,True,False,codegen: unsupported argument ABI,V,False
+cpu_util_cfs,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+cpu_util_cfs_boost,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+create_pipe_files,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+crng_make_state,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+dentry_create,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+dequeue_signal,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+devpts_fill_super,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+devpts_pty_new,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+devtmpfs_init,lost,True,False,types: unmaterialized native function address,SC,False
+do_adjtimex,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_execveat_common,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+do_fsync,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_mmap,lost,True,False,codegen: unsupported argument ABI,V,True
+do_munmap,lost,True,False,codegen: unsupported argument ABI,V,False
+do_preadv,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_pwritev,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_readv,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_sendfile,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+do_settimeofday64,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_statx_fd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_utimes,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+do_vmi_munmap,lost,True,False,codegen: unsupported argument ABI,V,True
+do_writev,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+elf_load,lost,True,False,codegen: unsupported argument ABI,V,True
+enable_instances,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+end_local_APIC_setup,lost,True,False,types: unmaterialized native function address,SC,False
+execmem_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+execmem_vmap,lost,True,False,codegen: unsupported argument ABI,V,False
+exit_signals,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+faultin_page_range,lost,True,False,codegen: unsupported argument ABI,V,False
+fd_statfs,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+fdget_pos,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+filename_create,lost,True,False,codegen: unsupported argument ABI,V,True
+filename_renameat2,lost,True,False,codegen: unsupported argument ABI,V,False
+filename_rmdir,lost,True,False,codegen: unsupported argument ABI,V,False
+filename_unlinkat,lost,True,False,codegen: unsupported argument ABI,V,False
+folio_referenced_one,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+folio_walk_start,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+free_to_partial_list,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+free_unref_folios,lost,True,False,codegen: unsupported argument ABI,V,True
+fsstack_copy_attr_all,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+generic_permission,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+get_arg_page,lost,True,False,codegen: unsupported argument ABI,V,True
+get_page_from_freelist,lost,True,False,codegen: unsupported argument ABI,V,True
+get_unmapped_area_zero,lost,True,False,codegen: unsupported argument ABI,V,False
+get_user_pages,lost,True,False,codegen: unsupported argument ABI,V,False
+get_user_pages_remote,lost,True,False,codegen: unsupported argument ABI,V,True
+get_user_pages_unlocked,lost,True,False,codegen: unsupported argument ABI,V,False
+get_vm_area,lost,True,False,codegen: unsupported argument ABI,V,False
+get_vm_area_caller,lost,True,False,codegen: unsupported argument ABI,V,False
+grab_requested_mnt_ns,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+has_pid_permissions,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+hprobe_expire,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+hrtimer_start_range_ns,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+in_group_or_capable,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+inc_ucount,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+init_mount_tree,lost,True,False,types: unmaterialized native function address,SC,False
+init_tracer_tracefs,lost,True,False,types: unmaterialized native function address,SC,False
+inode_set_ctime_current,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+inode_update_time,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+ioctl_file_clone,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ioremap_page_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+is_optimized,lost,True,False,types: unmaterialized native function address,SC,False
+kern_path_parent,lost,True,False,codegen: unsupported argument ABI,V,False
+kernel_read_file_from_fd,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+kernfs_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+kernfs_refresh_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+kfree_nolock,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+kmalloc_nolock_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_fallocate,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_fchown,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_ftruncate,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_mmap_pgoff,lost,True,False,codegen: unsupported argument ABI,V,True
+ksys_pread64,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_pwrite64,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_read,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+ksys_sync_file_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ksys_write,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+load_elf_binary,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+load_elf_interp,lost,True,False,codegen: unsupported argument ABI,V,False
+make_bad_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+map_freeze,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+map_kernel_pages_complete,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+map_lookup_elem,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+map_update_elem,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+map_vdso,lost,True,False,codegen: unsupported argument ABI,V,True
+map_vdso_once,lost,True,False,types: unmaterialized native function address,SC,False
+mem_devnode,lost,True,False,types: unmaterialized native function address,SC,False
+mlock_fixup,lost,True,False,codegen: unsupported argument ABI,V,False
+mlock_pte_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+mm_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+mm_get_unmapped_area,lost,True,False,codegen: unsupported argument ABI,V,False
+mm_get_unmapped_area_vmflags,lost,True,False,codegen: unsupported argument ABI,V,True
+mode_strip_sgid,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+move_page_tables,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+mprotect_fixup,lost,True,False,codegen: unsupported argument ABI,V,True
+mremap_at,lost,True,False,codegen: unsupported argument ABI,V,False
+mremap_to,lost,True,False,codegen: unsupported argument ABI,V,False
+mseal_apply,lost,True,False,codegen: unsupported argument ABI,V,False
+need_active_balance,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+nullfs_fs_fill_super,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+page_vma_mkclean_one,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pagemap_pmd_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pagemap_scan_pmd_entry,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+path_getxattrat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+path_init,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+path_listxattrat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+path_removexattrat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+path_setxattrat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pcpu_alloc_noprof,lost,True,False,codegen: unsupported argument ABI,V,True
+pcpu_block_update_hint_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+pcpu_get_vm_areas,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pcpu_page_first_chunk,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pcpu_populate_chunk,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+perf_event_addr_filters_apply,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+perf_event_exec,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+perf_event_exit_task_context,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+perf_event_namespaces,lost,True,False,types: unmaterialized native function address,SC,True
+pidfd_get_pid,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+populate_vma_page_range,lost,True,False,codegen: unsupported argument ABI,V,False
+proc_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+proc_ns_dir_lookup,lost,True,False,types: unmaterialized native function address,SC,False
+proc_pid_make_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+proc_setup_self,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+proc_setup_thread_self,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+proc_tgid_base_lookup,lost,True,False,types: unmaterialized native function address,SC,True
+proc_tgid_base_readdir,lost,True,False,types: unmaterialized native function address,SC,False
+proc_tid_base_lookup,lost,True,False,types: unmaterialized native function address,SC,False
+proc_tid_base_readdir,lost,True,False,types: unmaterialized native function address,SC,False
+ps2pp_detect,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+ps2pp_set_smartscroll,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+pseudo_fs_fill_super,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ramfs_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ramfs_mknod,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+ramfs_mmu_get_unmapped_area,lost,True,False,codegen: unsupported argument ABI,V,False
+ramfs_symlink,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+relocate_vma_down,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+remap_pfn_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+remap_pfn_range_complete,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+restore_override_callbacks,lost,True,False,types: unmaterialized native function address,SC,False
+ring_buffer_attach,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+sanitize_ptr_alu,lost,True,False,codegen: unsupported argument ABI,V,False
+sched_balance_find_dst_cpu,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+sched_cpu_util,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+sched_fork,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+sched_init,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+schedule_tail,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+serial8250_init_port,lost,True,False,types: unmaterialized native function address,SC,False
+serial8250_setup_port,lost,True,False,types: unmaterialized native function address,SC,False
+serial8250_unregister_port,lost,True,False,types: unmaterialized native function address,SC,False
+set_cred_ucounts,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+setattr_copy,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+setattr_prepare,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+setattr_should_drop_sgid,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+setup_arg_pages,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+shmem_fill_super,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+shmem_get_folio_gfp,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+shmem_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+shmem_get_unmapped_area,lost,True,False,codegen: unsupported argument ABI,V,True
+shmem_init,lost,True,False,types: unmaterialized native function address,SC,False
+shmem_mknod,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+shmem_setattr,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+shmem_symlink,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+shmem_tmpfile,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+shmem_truncate_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+shrink_vma,lost,True,False,codegen: unsupported argument ABI,V,False
+simple_fill_super,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+simple_inode_init_ts,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+simple_link,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+simple_offset_add,lost,True,False,codegen: unsupported argument ABI,V,True
+simple_rename_timestamp,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+slab_alloc_node,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+slab_free,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+smaps_pte_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+sugov_get_util,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+tlb_flush_mmu,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+tlb_gather_mmu,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+tlb_gather_mmu_vma,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+tracefs_get_inode,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+trackpoint_detect,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+trackpoint_reconnect,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+try_to_migrate_one,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+tty_cdev_add,lost,True,False,types: unmaterialized native function address,SC,False
+tty_default_fops,lost,True,False,types: unmaterialized native function address,SC,False
+tty_init,lost,True,False,types: unmaterialized native function address,SC,False
+uart_register_driver,lost,True,False,types: unmaterialized native function address,SC,False
+unix98_pty_init,lost,True,False,types: unmaterialized native function address,SC,False
+unmap_mapping_range_tree,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+unmap_region,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+update_static_calls,lost,True,False,types: unmaterialized native function address,SC,False
+update_wall_time,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+uprobe_free_utask,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+uprobe_mmap,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+uprobe_notify_resume,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+uprobe_register,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+va_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+vfs_dedupe_file_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vfs_fstat,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vfs_path_parent_lookup,lost,True,False,codegen: unsupported argument ABI,V,False
+vfsgid_in_group_p,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vm_area_free,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+vm_area_map_pages,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vm_brk_flags,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,True
+vm_insert_pages,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vm_map_ram,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vm_mmap,lost,True,False,codegen: unsupported argument ABI,V,False
+vm_mmap_pgoff,lost,True,False,codegen: unsupported argument ABI,V,True
+vm_normal_folio,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vma_is_special_mapping,lost,True,False,types: unmaterialized native function address,SC,False
+vmalloc_32_user_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmalloc_huge_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmalloc_user_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmap,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmap_init_free_space,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmap_page_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmap_pages_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmap_pages_range_noflush,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vmemmap_alloc_block,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+vrm_set_new_addr,lost,True,False,codegen: unsupported argument ABI,V,False
+wants_mount_setattr,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+x86_vector_msi_compose_msg,lost,True,False,types: unmaterialized native function address,SC,False
+x86_vector_select,lost,True,False,types: unmaterialized native function address,SC,False
+zap_vma_for_reaping,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+zap_vma_range,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,False
+HUF_decompress4X2_usingDTable_internal_fast,gained,False,True,,,False
+__static_call_transform,gained,False,True,,,False
+__static_call_update_early,gained,False,True,,,False
+__x64_sys_sendfile64,gained,False,True,,,True
+__x64_sys_setgroups,gained,False,True,,,False
+__x64_sys_time,gained,False,True,,,False
+bpf_is_state_visited,gained,False,True,,,False
+bpf_task_fd_query_copy,gained,False,True,,,False
+bpf_uprobe_multi_link_fill_link_info,gained,False,True,,,False
+current_save_fsgs,gained,False,True,,,True
+do_sync_core,gained,False,True,,,False
+fpu__init_cpu_xstate,gained,False,True,,,False
+fpu__resume_cpu,gained,False,True,,,False
+fpu_xstate_prctl,gained,False,True,,,False
+ftrace_modify_code_direct,gained,False,True,,,False
+generic_ptrace_peekdata,gained,False,True,,,False
+kpage_read,gained,False,True,,,False
+patch_site,gained,False,True,,,False
+poison_endbr,gained,False,True,,,False
+text_poke_early,gained,False,True,,,False
