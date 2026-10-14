@@ -1,0 +1,31 @@
+kind,path_or_metric,value,files,bytes,allocated_bytes
+build,.build/wk-busybox-open-scope-20261014T065004Z,removed,749,85678045,87306240
+build,.build/wk-busybox-open-scope-20261014T093522Z,removed,761,86306956,87949312
+build,.build/wk-busybox-open-scope-20261014T112157Z,removed,761,80623800,82255872
+build,.build/wk-busybox-open-scope-20261014T125904Z,removed,765,80823834,82460672
+build,.build/wk-busybox-open-scope-20261014T144219Z,removed,779,81686582,83341312
+build,.build/wk-busybox-open-scope-20261014T163005Z,removed,783,82315253,83984384
+build,.build/wk-busybox-open-scope-20261014T181433Z,removed,787,82702127,84402176
+build,.build/wk-typed-store-20261014T100918Z,removed,67,216200934,209764352
+build,.build/wk-busybox-open-next-native-followup,removed,1,324360,327680
+build,.build/wk-busybox-open-next-regression-native,removed,1,324360,327680
+build,.build/wk-busybox-prepared-20261014T103220Z-control,removed,3,10348,20480
+build,.build/wk-busybox-prepared-20261014T104410Z-control,removed,3,10366,20480
+build,.build/wk-busybox-open-scope-20261014,compatibility alias; minimal inputs retained,752,92052958,93679616
+build,.build/wk-typed-store-20261014T092314Z,compatibility alias; minimal inputs retained,7898,273314057,286339072
+metric,retired_allocated_bytes,1109135360,,,
+metric,retained_allocated_bytes,73043968,,,
+metric,compiler_calls,0,,,
+metric,kvm_calls,0,,,
+metric,canonical_assets_copied,0,,,
+retained,.build/wk-busybox-open-scope-20261014T200028Z,remaining_actual_build_trees,,,
+retained,.build/wk-whole-kernel,remaining_actual_build_trees,,,
+retained,.build/wk-busybox-open-scope-20261014,compatibility_aliases,,,
+retained,.build/wk-typed-store-20261014T092314Z,compatibility_aliases,,,
+metric,host_controls_passed,31,,,
+metric,waiting_plans_reader_checked,10,,,
+input,.build/wk-busybox-open-scope-20261014/units-null-binding-control,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344,,,
+input,.build/wk-typed-store-20261014T092314Z/image/vmlinux,bfa8c9a99cbd7713d50b799860a41dc050e7b41d57a94b84b112f2fabcce1d47,,,
+input,.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd,,,
+input,.build/wk-typed-store-20261014T092314Z/image/kernel/ebpfos/native_inline.o,374d6131f3d296b630bb514cff73ca2871f75478ef2b2447578d7d81188cf0a6,,,
+metric,host_fixture_compiles,2,,,

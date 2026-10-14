@@ -241,6 +241,7 @@ class RetirementTests(unittest.TestCase):
             path.write_bytes(b'derived image bitcode')
             self.generated.append(path)
         (self.build / 'units').write_bytes(b'compiler executable')
+        (self.build / 'controller.log').write_bytes(b'completed controller output')
         self.evidence = {'analysis.md': 'exact-analysis', 'counts.csv': 'exact-extract'}
 
     def test_queued_or_mismatching_publication_preserves_all_intermediates(self):
@@ -253,7 +254,7 @@ class RetirementTests(unittest.TestCase):
         self.assertTrue(all(path.exists() for path in self.generated))
         self.assertFalse((self.raw / 'intermediate-retirement.json.gz').exists())
 
-    def test_wait_retains_units_until_exact_evidence_then_preserves_raw_and_tools(self):
+    def test_wait_retains_build_until_exact_evidence_then_preserves_compressed_logs(self):
         def check_before_wait(seconds):
             self.assertEqual(seconds, 30)
             self.assertTrue(all(path.exists() for path in self.generated))
@@ -261,13 +262,17 @@ class RetirementTests(unittest.TestCase):
              patch.object(publisher.time, 'sleep', side_effect=check_before_wait):
             self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence, self.build, wait=True))
         self.assertTrue(all(not path.exists() for path in self.generated))
-        self.assertEqual((self.build / 'units').read_bytes(), b'compiler executable')
+        self.assertFalse(self.build.exists())
+        self.assertEqual(gzip.decompress((self.raw / 'build-logs/controller.log.gz').read_bytes()),
+                         b'completed controller output')
         self.assertEqual((self.raw / 'compiler-log.gz').read_bytes(), b'retained evidence')
         receipt = publisher.read(self.raw / 'intermediate-retirement.json.gz')
         self.assertEqual(receipt['pushed_evidence'], self.evidence)
         self.assertEqual(receipt['compiler_calls'], 0)
         self.assertEqual(receipt['kvm_calls'], 0)
-        self.assertEqual(len(receipt['removed']), len(self.generated))
+        self.assertEqual(set(receipt['removed']),
+                         {str(self.raw / name) for name in ('units', 'objects', 'load-objects')}
+                         | {str(self.build)})
 
     def test_shared_cache_backing_is_not_deleted(self):
         cache = self.base / 'shared-cache'
@@ -288,6 +293,16 @@ class RetirementTests(unittest.TestCase):
             self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build))
         readback.assert_not_called()
         self.assertTrue(all(path.exists() for path in self.generated))
+
+    def test_complete_build_retirement_preserves_linked_external_inputs(self):
+        shared = self.base / 'shared-input'
+        shared.mkdir()
+        (shared / 'reader').write_bytes(b'queued inventory reader')
+        (self.build / 'inventory-reader').symlink_to(shared, target_is_directory=True)
+        with patch.object(publisher, 'published', return_value=True):
+            self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence, self.build))
+        self.assertFalse(self.build.exists())
+        self.assertEqual((shared / 'reader').read_bytes(), b'queued inventory reader')
 
     def test_published_result_queues_matching_boundary_after_retirement(self):
         identity = dict(kernel_build=str(self.base/'registered-image'),

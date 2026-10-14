@@ -129,10 +129,16 @@ def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=Fa
             return False
         time.sleep(30)
     candidates = [raw / name for name in ('objects', 'units', 'load-objects')]
+    if build is not None and build.is_dir():
+        # These tools and snapshots are rebuildable from the committed pin.
+        # Preserve observer output before retiring the complete scoped tree.
+        logs = raw / 'build-logs'
+        logs.mkdir(exist_ok=True)
+        for log in build.glob('*.log'):
+            (logs / (log.name + '.gz')).write_bytes(
+                gzip.compress(log.read_bytes(), mtime=0))
     if build is not None:
-        candidates += [build / name for name in
-                       ('source-units', 'loads', 'native-subsets', 'prepared',
-                        'assembly.bc', 'bindings.bc', 'native.bc')]
+        candidates.append(build)
     removed = []
     for path in candidates:
         if path.is_symlink():
@@ -411,7 +417,7 @@ Each original trace root retained its body while calls into the provided native 
 
 The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
 
-After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available. It then queues this matching image, preparation list, per-function boundary and real eBPF support for the sole whole-image watcher's completed full-run boundary. `whole-image-refresh-request.json.gz` records that request; the active full run's inputs remain fixed.
+After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, the complete scoped build tree. Compiler tools and snapshots are rebuildable from the committed pin; observer logs are compressed under `build-logs/`. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available. It then queues this matching image, preparation list, per-function boundary and real eBPF support for the sole whole-image watcher's completed full-run boundary. `whole-image-refresh-request.json.gz` records that request; the active full run's inputs remain fixed.
 '''
     comparison_text = ''
     if previous_scoped is not None:
@@ -472,7 +478,7 @@ if __name__ == '__main__':
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--publish', action='store_true')
-    parser.add_argument('--build', type=Path, help='retire generated source-units/loads after result publication')
+    parser.add_argument('--build', type=Path, help='retire the complete scoped build after result publication')
     parser.add_argument('--previous-scoped', type=Path, help='completed scoped raw run for same-root gradients')
     parser.add_argument('--watch', action='store_true', help='wait for the joined audited result without launching another batch')
     args = parser.parse_args()

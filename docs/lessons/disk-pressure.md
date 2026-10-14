@@ -89,6 +89,20 @@ compiler tools, compressed verdicts and canonical assets remain. The failed
 check and final receipt are compressed under the cited active run's
 `disk-retirement/` directory. No compiler or verifier verdict changes.
 
+
+The [October 14 WK complete-build retirement/CSV](../history/wk-runs/wk-build-retirement-20261014T2057Z.md)
+removes twelve inactive trees and replaces two old input trees with minimal
+compatibility aliases, retaining only two real build workspaces. Publishing a
+scoped result had retired generated units while leaving compiler executables
+and snapshots behind; the publisher now compresses observer logs and retires
+the complete scoped tree after exact result publication. The shared inventory
+reader still serves ten queued checks, and the active guest still serves the
+full run. Same-inode hard links followed by `renameat2(RENAME_EXCHANGE)` preserve
+those paths atomically while deleting obsolete payload. Thirty-one host controls
+pass, including publication waits and linked-input survival; compressed live
+readback records unchanged files and continuing controllers. Neither cleanup
+nor those host controls adds a KVM verdict.
+
 ## Related lessons
 
 [canonical inputs tmp](canonical-inputs-tmp.md), [duplicate image batches](duplicate-image-batches.md), [stale output files](stale-output-files.md).
