@@ -1,0 +1,16 @@
+metric,value
+native_inventory_controls,19
+lazy_extraction_controls,8
+fixture_bitcode_units_identical,15
+changed_inventory_rows,2
+graph_flavored_associations,5
+direct_caller_associations,24
+leading_overlapping_paths,254
+exact_baseline_context_rc,1
+candidate_context_rc,1
+host_extractor_builds,3
+linux_builds,0
+kvm_calls,0
+new_admissions_claimed,0
+metadata_reader_sha256,855dc775e6ecfb59d152aae94d2116e150b788304d445fed7befdb15deba9dfb
+rebased_metadata_reader_sha256,cd3d10490698a879d141b16da90ee285b2cd79027c016b1c833e55532a93b45f

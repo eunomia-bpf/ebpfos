@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
+#include "../native_import_names.h"
 #include "../discarded_result_abi.h"
 #include "../linker_data_aliases.h"
 #include "../component_link/callsite_contracts.h"
@@ -359,7 +360,9 @@ int main(int argc, char **argv) {
       bool nativeCall=false;
       if (f && f->isDeclaration() && f->getSection()==".ksyms")
         if (auto *entry=c->getMetadata("ebpfos.native.entry"); entry && entry->getNumOperands()==4)
-          if (auto *name=dyn_cast<MDString>(entry->getOperand(1)); name && name->getString()==f->getName())
+          if (auto *name=dyn_cast<MDString>(entry->getOperand(1)); name &&
+              (name->getString()==f->getName() ||
+               name->getString()==ebpfos::nativeEssentialName(f->getName())))
             nativeCall=true;
       if(f && !f->isIntrinsic())(nativeCall ? nativeCalls : ordinaryCalls).insert(f->getName().str());
       if (auto *binding = c->getMetadata("ebpfos.binding")) {

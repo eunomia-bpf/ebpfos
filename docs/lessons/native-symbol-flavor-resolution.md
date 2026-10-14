@@ -24,3 +24,5 @@ unchanged. Unmarked user flavors retain their meaning; collisions refuse.
 This namespace repair adds no pointer trust or lifetime fact, verifier
 exception, budget, native entry or KOperation. Current safety/evidence rules
 remain in [AGENTS.md](../../AGENTS.md).
+
+The [marked-call inventory controls/CSVs](../history/wk-runs/wk-native-import-inventory-20261014/analysis.md) find the same distinction in dependency accounting: comparing the local flavored declaration literally with NativeSet's actual target leaves a real import as an ordinary edge. Use the existing essential-name mapping only after requiring the direct marked `.ksyms` declaration; ordinary/mixed calls and definitions remain open. Nineteen native controls/eight extraction controls pass, with 15 unchanged bitcode units. The broader metadata-context fixture fails on both exact baseline and candidate and is not reported as passed. Raw failure, paired outputs and tested producer source remain beside the analysis; completed admission/closure flags stay unchanged pending rerun.
