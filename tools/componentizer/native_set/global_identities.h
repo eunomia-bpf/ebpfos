@@ -50,14 +50,14 @@ inline bool identityStorageDescription(ebpfos::ImageTypes &types,unsigned id,
   }
   return true;
 }
-// An address comparison observes the original allocation, not a copied ops
-// table. Import that VAR without materializing its native code addresses.
-// Field accesses, escaping addresses and ordered comparisons need separate
-// interfaces. This gives no callable target, memory access or write authority.
+// Import an original allocation through a checked observation interface.
+// Equality observes only identity; fixed scalar/NULL-presence reads observe
+// only their checked source/BTF regions. Neither imports callable values or
+// grants write authority. Keep escaping addresses and other field uses open.
 template<class StorageMatches>
-unsigned importNativeGlobalIdentities(llvm::Module &module,
+unsigned importNativeGlobalObservations(llvm::Module &module,
     ebpfos::ImageTypes &types,StorageMatches storageMatches,
-    const char *imagePath=nullptr) {
+    const char *imagePath,bool scalarReads) {
   using namespace llvm;
   auto allocated=persistentGlobalVariables(types);unsigned count=0;
   for(GlobalVariable &global:module.globals()) {
@@ -77,8 +77,10 @@ unsigned importNativeGlobalIdentities(llvm::Module &module,
           pending.push_back(next);
     }
     if(!native)continue;
+    SmallVector<GlobalScalarRead,8> reads;
     bool complete=true;unsigned comparisons=0;
-    for(User *user:global.users()) {
+    if(scalarReads)complete=globalScalarReadUses(global,reads);
+    else for(User *user:global.users()) {
       if(isa<DbgInfoIntrinsic>(user))continue;
       auto *compare=dyn_cast<ICmpInst>(user);
       if(!compare || !compare->isEquality() ||
@@ -88,7 +90,7 @@ unsigned importNativeGlobalIdentities(llvm::Module &module,
       }
       ++comparisons;
     }
-    if(!complete || !comparisons)continue;
+    if(!complete || (!scalarReads && !comparisons))continue;
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
     if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
@@ -104,11 +106,14 @@ unsigned importNativeGlobalIdentities(llvm::Module &module,
     for(auto *expression:descriptions)
       complete &= expression->getExpression()->getNumElements()==0 &&
                   (!local || expression->getVariable()->isLocalToUnit()) &&
-                  identityStorageDescription(types,variable->type,expression->getVariable()->getType());
+                  (scalarReads ? scalarReadDescription(types,variable->type,
+                      expression->getVariable()->getType(),reads) :
+                   identityStorageDescription(types,variable->type,expression->getVariable()->getType()));
     if(!complete)continue;
     // Preserve the source initializer as metadata evidence, never emitted
-    // data. Comparisons keep their actual operands and predicates.
-    global.setMetadata("ebpfos.native.global.identity",MDNode::get(module.getContext(),{
+    // data. All executable operands and operations stay unchanged.
+    global.setMetadata(scalarReads ? "ebpfos.native.global.scalar.read" :
+        "ebpfos.native.global.identity",MDNode::get(module.getContext(),{
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),ids[0])),
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),variable->type)),
       ConstantAsMetadata::get(global.getInitializer())}));
@@ -116,5 +121,17 @@ unsigned importNativeGlobalIdentities(llvm::Module &module,
     global.setDSOLocal(false);global.setVisibility(GlobalValue::DefaultVisibility);++count;
   }
   return count;
+}
+template<class StorageMatches>
+unsigned importNativeGlobalIdentities(llvm::Module &module,
+    ebpfos::ImageTypes &types,StorageMatches storageMatches,
+    const char *imagePath=nullptr) {
+  return importNativeGlobalObservations(module,types,storageMatches,imagePath,false);
+}
+template<class StorageMatches>
+unsigned importNativeGlobalScalarReads(llvm::Module &module,
+    ebpfos::ImageTypes &types,StorageMatches storageMatches,
+    const char *imagePath=nullptr) {
+  return importNativeGlobalObservations(module,types,storageMatches,imagePath,true);
 }
 } // namespace ebpfos::native_set

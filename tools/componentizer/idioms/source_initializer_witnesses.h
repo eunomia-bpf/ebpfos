@@ -165,7 +165,9 @@ inline unsigned preserveInitializerWitnesses(llvm::Module &module) {
 inline unsigned retainUnitInitializerWitnesses(llvm::Module &module) {
   unsigned recorded=0;
   for(auto &global:module.globals())
-    if(global.use_empty() && initializerWitnessEligible(global) &&
+    // Metadata can retain dangling aggregate/cast users. Check live uses
+    // without destroying those constants and their source evidence.
+    if(global.hasZeroLiveUses() && initializerWitnessEligible(global) &&
        !initializerWitnessInfo(global)) {
       recordInitializerWitness(global,true);++recorded;
     }

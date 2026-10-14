@@ -1,0 +1,126 @@
+record,group,function,size,CORE_ancestors,image_ancestors,BusyBox_ancestors,previous_compiled,compiled,types_passed,new_compilation,own_body_verdict,load_stage,load_rc,next_barrier,differential
+group,all initializer failures,,119,1577,14851,839,,,,,,,,,not run
+group,regressions,,74,1577,14851,839,,,,,,,,,not run
+group,recovered compilations,,65,1577,14851,839,,,,,,,,,not run
+group,native initializer,,27,1577,14851,839,,,,,,,,,not run
+group,indirect target set,,13,1577,14851,839,,,,,,,,,not run
+group,codegen,,14,1577,14851,839,,,,,,,,,not run
+function,regression,__alloc_frozen_pages_noprof,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,__flush_smp_call_function_queue,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,__free_frozen_pages,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__kmalloc_cache_node_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__kmalloc_cache_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__kmalloc_node_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__kmalloc_node_track_caller_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__kmalloc_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,__mark_inode_dirty,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,__send_signal_locked,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,__set_task_comm,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,preceding initializer failure,__smp_call_single_queue,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,__update_load_avg_blocked_se,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,__update_load_avg_cfs_rq,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,__update_load_avg_se,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,__vm_munmap,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,regression,__vma_start_exclude_readers,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,__x64_sys_prctl,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,_install_special_mapping,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,acct_arg_size,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,anon_pipe_write,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,arch_scale_freq_tick,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,attach_entity_load_avg,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,begin_new_exec,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,bprm_execve,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,call_function_single_prep_ipi,,,,,True,True,True,True,rejected,load,-22,offset_bounds,not run
+function,regression,cap_capable,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,preceding initializer failure,copy_fpstate_to_sigframe,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,copy_page_range,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,copy_process,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,create_elf_tables,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,create_init_stack_vma,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,d_alloc_parallel,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,delayed_put_task_struct,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,dequeue_entities,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,dequeue_task_fair,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,regression,detach_if_pending,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,preceding initializer failure,do_arch_prctl_64,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,do_exit,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,do_task_dead,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,regression,do_wait,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,dup_mmap,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,preceding initializer failure,enqueue_task_fair,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,enqueue_timer,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,exec_mmap,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,exit_mmap,,,,,True,True,True,True,rejected,load,-22,btf_prototype,not run
+function,regression,exit_tasks_rcu_finish,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,regression,exit_tasks_rcu_start,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,regression,filemap_map_pages,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,finish_fault,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,finish_rcuwait,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,finish_swait,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,finish_wait,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,flush_tlb_func,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,fpregs_mark_activate,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,fpu__clear_user_states,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,fpu__restore_sig,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,fpu_clone,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,free_percpu,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,free_unref_folios,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,get_arg_page,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,get_page_from_freelist,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,regression,get_signal,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,get_user_pages_remote,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,regression,hrtimer_run_queues,,,,,True,True,True,True,rejected,load,-22,ownership,not run
+function,regression,hrtimer_setup,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,regression,hrtimer_try_to_cancel,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,inode_set_ctime_to_ts,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,kernel_clone,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,kfree,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,kick_pool,,,,,True,True,True,True,rejected,load,-22,offset_bounds,not run
+function,regression,kmem_cache_alloc_from_sheaf_noprof,,,,,True,True,True,True,rejected,load,-13,memory_bounds,not run
+function,regression,kmem_cache_alloc_lru_noprof,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,kmem_cache_alloc_node_noprof,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,kmem_cache_alloc_noprof,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,kmem_cache_free,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,ldsem_down_read,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,lock_mm_and_find_vma,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,regression,lru_activate,,,,,True,True,True,True,not_checked,load,-22,load_entry,not run
+function,regression,lru_add,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,regression,map_anon_folio_pte_pf,,,,,True,True,True,True,not_checked,load,-22,load_entry,not run
+function,preceding initializer failure,map_vdso,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,memory_open,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,mmap_read_lock_maybe_expand,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,preceding initializer failure,notifier_call_chain,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,preceding initializer failure,pcpu_alloc_noprof,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,preceding initializer failure,pick_next_task_fair,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,prepare_to_swait_event,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,prepare_to_wait_event,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,proc_pid_instantiate,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,proc_tgid_base_lookup,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,psmouse_apply_defaults,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,psmouse_try_protocol,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,queued_spin_lock_slowpath,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,raise_softirq,,,,,True,True,True,True,rejected,load,-22,ownership,not run
+function,preceding initializer failure,rcu_core,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,rcu_note_context_switch,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,rcu_sched_clock_irq,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,restore_fpregs_from_fpstate,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,run_timer_softirq,,,,,True,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,sched_fork,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,regression,schedule_timeout,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,set_task_cpu,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,switch_fpu_return,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,switch_mm_irqs_off,,,,,False,False,False,False,not_compiled,,,native initializer,not run
+function,preceding initializer failure,sync_lazytime,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,preceding initializer failure,try_to_wake_up,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,tsc_verify_tsc_adjust,,,,,True,True,True,True,admitted,load,0,admitted,not run
+function,preceding initializer failure,ttwu_do_activate,,,,,False,False,False,False,not_compiled,,,indirect target set,not run
+function,regression,update_curr_dl_se,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,update_dl_rq_load_avg,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,update_group_capacity,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,regression,update_process_times,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,update_rt_rq_load_avg,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,regression,update_se,,,,,True,True,True,True,rejected,load,-13,pointer_provenance,not run
+function,preceding initializer failure,vm_mmap_pgoff,,,,,False,False,True,False,not_compiled,,,codegen,not run
+function,regression,vm_unmapped_area,,,,,True,True,True,True,not_checked,load,-13,load_entry,not run
+function,regression,vms_complete_munmap_vmas,,,,,True,True,True,True,not_checked,open,-2,unresolved_symbol,not run
+function,preceding initializer failure,wake_up_new_task,,,,,False,False,False,False,not_compiled,,,indirect target set,not run

@@ -126,7 +126,7 @@ inline llvm::GlobalVariable *nativeDataInitializer(llvm::Function &source) {
       // An unused initializer witness is source evidence with no emitted
       // allocation. It creates no data relocation to materialize. A live
       // witness still has users and retains the original obligation.
-      if(global->hasAvailableExternallyLinkage() && global->use_empty() &&
+      if(global->hasAvailableExternallyLinkage() && global->hasZeroLiveUses() &&
          ebpfos::initializerWitnessInfo(*global))continue;
       return global;
     }

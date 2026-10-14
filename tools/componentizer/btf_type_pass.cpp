@@ -1676,6 +1676,11 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     ImageTypes types(path,module.getDataLayout());
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
+    unsigned globalReads=ebpfos::native_set::importNativeGlobalScalarReads(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
+    // Binding an allocation can leave its initializer dependencies unused.
+    // Reapply the existing witness-liveness rule before checking emitted data.
+    if(globalReads)ebpfos::retainUnitInitializerWitnesses(module);
     // Callback encoding and source lowering may materialize an initializer.
     // Refuse only native addresses still present at the final type stage.
     SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
@@ -1691,7 +1696,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0;unsigned loopPointers=0;
+    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1971,7 +1976,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
     changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0 || requiredObjects!=0;
-    unsigned globalReads=ebpfos::native_set::importGlobalScalarReads(module,types,
+    globalReads+=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
     changed |= globalReads!=0 || globalArguments!=0;

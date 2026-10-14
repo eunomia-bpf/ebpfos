@@ -162,3 +162,10 @@ check. Compiler controls and saved WK counts remain unchanged.
 V's [October 14 outlined-byte report/CSV](../../experiments/v-verifier/OUTLINED-BYTE-WRITERS-20261014.md) repeats CRLF. The staged check failed, but the tool's nonzero return was ignored and the dependent commit proceeded. Before pushing, the owned commit was amended with LF endings; all parsed rows match. `results/v-contract-regressions-20261014/csv-initial.gz` and `csv-whitespace-failure.log.gz` retain the original extract and actual diagnostic. Publication commands now stop on the checked return value; execution outcomes are unchanged.
 
 V’s [checked direct-pointer report/CSV](../../experiments/v-verifier/NATIVE-PERMUTED-PACKETS-20261014.md) repeats the default terminator on October 14: the staged whitespace check returns 2 and stops the commit. Explicit LF preserves all 92 parsed data rows, reducing 20,249 to 20,156 bytes. `results/v-native-permuted-packets-20261014/publication/` retains the reconstructed initial format, reproduced no-index refusal (return 3) and parsed-value proof; compiler/KVM outcomes do not change.
+
+SC's [October 14 descriptor-read extract/CSV](../../experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
+repeats CRLF on126 records. The private-index check stops publication;
+explicit LF preserves every parsed field. `publication-first.csv`,
+`publication-first-check.log` and `csv-normalization.json` remain in
+`results/sc-native-descriptor-reads-20261014/evidence.tar.gz`; compiler/KVM
+verdicts are unchanged.

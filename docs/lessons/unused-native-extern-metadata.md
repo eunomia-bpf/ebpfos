@@ -75,3 +75,15 @@ Raw `results/proto-rwsem-count-20261014-02/` stops before KVM; `-03/` matches
 match before/after cleanup. Raw relocation bytes differ only because symbol
 indices are renumbered. No substitute extern or new native binding is added;
 full caller preemption/owner effects remain outside this prototype's claim.
+
+## Metadata constants retain initializer users, October 14
+
+The [119-root SC check/CSV](../../experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
+binds scalar-only descriptor reads, but its first candidate recovers no bodies:
+saved initializer constants keep ordinary LLVM users on their dependencies.
+`use_empty()` therefore misses non-emitted witnesses. `hasZeroLiveUses()`
+checks the same liveness without destroying the constants or source evidence.
+The corrected complete group recovers65 compilations and one scoped KVM body;
+12 initializer controls preserve real reads, retention and opaque assembly.
+Binding must precede the final emitted-initializer check. Raw:
+`results/sc-native-descriptor-reads-20261014/`; full closure stays WK pending.
