@@ -68,3 +68,12 @@ from adjacent fields. Non-null references still refuse before target stores;
 known width alone grants no reference-copy or rebasing authority. The final
 KVM migration additionally tests a real pointer into the retained buffer and
 observes both objects unchanged on refusal.
+
+## Array storage control recurrence, 2026-10-14
+
+The [SC array storage controls/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
+repeat the raw-BTF inference trap: serializing a custom `word` integer loses
+the in-memory pointer-size setting, and ImageTypes refuses on reread. The
+fixture now declares fundamental `unsigned long`; all 13 final controls pass
+without changing the product comparison. The first failure and both small
+metadata files remain in `results/sc-array-storage-20261014/evidence.tar.gz`.

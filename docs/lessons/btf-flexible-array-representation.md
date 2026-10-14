@@ -21,3 +21,18 @@ The whole-graph candidate was reverted; the later parameter matcher preserved so
 ## Notice it early
 
 Compare storage size as well as subrange encoding. Test the zero-storage form alongside dynamic bounds, other negative counts, conflicting tags and accesses beyond the allocated tail. [Incomplete graphs](https://github.com/eunomia-bpf/ebpfos/blob/d7925cea/experiments/v-verifier/BTF-INCOMPLETE-GRAPHS.md), [parameter-identity follow-up](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
+
+## Nonempty array dimensions, 2026-10-14
+
+The [SC storage check/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
+finds canonical BTF type 2741 as 42 contiguous scalar elements, while LLVM
+retains `7 × 3 × 2` in both PMU cache-array fields. Comparing each dimension
+literally rejects the enclosing record. Normalizing only nonempty array
+layers with checked products, unchanged leaf storage and exact total extent
+removes 80 false unresolved stores from the selected writer in both canonical
+and WK prepared bodies. Thirteen storage controls retain wrong extent, scalar/
+pointer, callback-slot and zero-bound refusals; 106 import groups pass.
+The unused bit-walk candidate has no additional effect and is withdrawn.
+Raw: `results/sc-array-storage-20261014/evidence.tar.gz`. This is source-effect
+attribution with identical IR, not allocation authority, a closed target set
+or admission; remaining unknown writes and WK measurements stay open.

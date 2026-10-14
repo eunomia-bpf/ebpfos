@@ -45,8 +45,27 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
     return matches(types,value,id);
   if (btf_is_array(native)) {
     auto *array=dyn_cast<ArrayType>(value);auto *bound=btf_array(native);
-    return array && array->getNumElements()==bound->nelems &&
-        matchesStorage(types,array->getElementType(),bound->type);
+    if (!array)return false;
+    if (array->getNumElements()==bound->nelems &&
+        matchesStorage(types,array->getElementType(),bound->type))return true;
+    // BTF flattens C array dimensions. LLVM retains their nesting. Only
+    // normalize nonempty array layers; all leaf storage remains checked.
+    Type *physical=value;unsigned element=id;uint64_t physicalCount=1,nativeCount=1;
+    while (auto *layer=dyn_cast<ArrayType>(physical)) {
+      if (!layer->getNumElements() ||
+          __builtin_mul_overflow(physicalCount,layer->getNumElements(),&physicalCount))return false;
+      physical=layer->getElementType();
+    }
+    for (unsigned depth=0;;++depth) {
+      auto *layer=types.image.type(types.image.strip(element));
+      if (!layer)return false;
+      if (!btf_is_array(layer))break;
+      auto *shape=btf_array(layer);
+      if (depth>=64 || !shape->nelems ||
+          __builtin_mul_overflow(nativeCount,uint64_t(shape->nelems),&nativeCount))return false;
+      element=shape->type;
+    }
+    return physicalCount==nativeCount && matchesStorage(types,physical,element);
   }
   auto *record=dyn_cast<StructType>(value);
   if (!record || (!btf_is_struct(native) && !btf_is_union(native)))return false;

@@ -1,0 +1,196 @@
+record,cohort,metric,value,function,evidence
+measurement,canonical before,stores,649,intel_pmu_init,effects-before.json
+measurement,canonical before,data,440,intel_pmu_init,effects-before.json
+measurement,canonical before,scoped,95,intel_pmu_init,effects-before.json
+measurement,canonical before,unresolved,114,intel_pmu_init,effects-before.json
+measurement,canonical before,ir_identical,True,intel_pmu_init,effects-before.json
+measurement,canonical arrays,stores,649,intel_pmu_init,effects-flat-only.json
+measurement,canonical arrays,data,520,intel_pmu_init,effects-flat-only.json
+measurement,canonical arrays,scoped,95,intel_pmu_init,effects-flat-only.json
+measurement,canonical arrays,unresolved,34,intel_pmu_init,effects-flat-only.json
+measurement,canonical arrays,ir_identical,True,intel_pmu_init,effects-flat-only.json
+measurement,canonical arrays + bit walk (withdrawn),stores,649,intel_pmu_init,effects-flat-bit-walk.json
+measurement,canonical arrays + bit walk (withdrawn),data,520,intel_pmu_init,effects-flat-bit-walk.json
+measurement,canonical arrays + bit walk (withdrawn),scoped,95,intel_pmu_init,effects-flat-bit-walk.json
+measurement,canonical arrays + bit walk (withdrawn),unresolved,34,intel_pmu_init,effects-flat-bit-walk.json
+measurement,canonical arrays + bit walk (withdrawn),ir_identical,True,intel_pmu_init,effects-flat-bit-walk.json
+measurement,WK prepared before,stores,839,intel_pmu_init,wk-before.json
+measurement,WK prepared before,data,588,intel_pmu_init,wk-before.json
+measurement,WK prepared before,scoped,95,intel_pmu_init,wk-before.json
+measurement,WK prepared before,unresolved,156,intel_pmu_init,wk-before.json
+measurement,WK prepared before,ir_identical,True,intel_pmu_init,wk-before.json
+measurement,WK prepared arrays,stores,839,intel_pmu_init,wk-after.json
+measurement,WK prepared arrays,data,668,intel_pmu_init,wk-after.json
+measurement,WK prepared arrays,scoped,95,intel_pmu_init,wk-after.json
+measurement,WK prepared arrays,unresolved,76,intel_pmu_init,wk-after.json
+measurement,WK prepared arrays,ir_identical,True,intel_pmu_init,wk-after.json
+store_delta,canonical,instruction,1198,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1202,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1205,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1208,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1212,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1214,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1242,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1246,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1248,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1250,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1252,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1255,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1270,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1274,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1712,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1714,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1716,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1718,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1720,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1808,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1812,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1815,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1818,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1822,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1824,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1852,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1856,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1858,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1860,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1862,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1865,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1880,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,1884,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2269,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2273,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2276,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2279,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2283,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2285,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2313,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2317,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2319,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2321,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2323,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2326,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2341,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2345,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2831,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2835,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2838,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2841,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2845,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2847,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2875,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2879,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2881,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2883,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2885,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2888,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2903,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,2907,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3374,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3405,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3420,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3443,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3451,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3531,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3535,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3538,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3541,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3545,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3547,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3575,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3579,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3581,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3583,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3585,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3588,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3603,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,canonical,instruction,3607,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1721,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1725,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1728,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1731,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1735,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1737,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1765,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1769,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1771,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1773,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1775,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1778,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1793,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,1797,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2235,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2237,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2239,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2241,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2243,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2347,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2351,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2354,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2357,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2361,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2363,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2391,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2395,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2397,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2399,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2401,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2404,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2419,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2423,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2840,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2844,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2847,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2850,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2854,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2856,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2884,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2888,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2890,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2892,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2894,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2897,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2912,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,2916,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3402,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3406,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3409,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3412,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3416,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3418,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3446,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3450,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3452,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3454,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3456,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3459,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3474,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3478,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3945,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3976,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,3991,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4014,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4022,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4134,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4138,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4141,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4144,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4148,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4150,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4178,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4182,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4184,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4186,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4188,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4191,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4206,intel_pmu_init,unresolved -> data; no callback fields
+store_delta,WK prepared,instruction,4210,intel_pmu_init,unresolved -> data; no callback fields
+control,array storage,passed,13,,array-controls.log
+control,native imports,PASS groups,106,,native-controls.log
+control,BTF suite,baseline and candidate fail,object inspection,,btf-types-*-system-library.log
+execution,new admissions,established,0,,WK pending; no KVM
+execution,closure gain,established,0,,WK pending; no KVM
+layout,canonical BTF,array count,42,x86_hybrid_pmu.hw_cache_event_ids/extra_regs,BTF 2741; leaf 57318; LLVM 7x3x2
+control,arrays-first.btf,pointer bytes,0,,array-facts.json
+control,arrays.btf,pointer bytes,8,,array-facts.json
+identity,source compiler,git,3deae7cdf3f6d0e465486a24416c171ecb58846b,,frozen compiler subtree
+identity,WK prepared input,sha256,734e34062d15db36fd931603d61ffd9c8831f0a390fad60e49f8af917666b71f,,held file descriptor; equal before/after
