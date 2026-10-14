@@ -1,0 +1,8 @@
+attempt,native_calls,compiled_comparisons,load_rc,root_verified,processed,result,raw
+preflight,0,0,,0,,root-only extraction exposes date/time; five-body graph exposes decimal helpers; seven-body actual closure then reduced; no guest,results/proto-rtc-format-20261014-preflight/
+01,0,0,,0,,LLVM rejects constant-expression instructions inserted before PHIs; fixed predecessor insertion; no guest,results/proto-rtc-format-20261014-01/
+02,972,0,-13,0,77,unobserved 24-byte compiler-inserted scratch zeros become scalar stores,results/proto-rtc-format-20261014-02
+03,972,0,-22,1,4414,bytewise reader reassociates checked displacement with unbounded original address,results/proto-rtc-format-20261014-03
+04,972,0,-22,1,4423,private byte helper loses own guard through caller specialization,results/proto-rtc-format-20261014-04
+05,972,0,-22,1,4550,reader admits; zero-initializer has same checked displacement/address mismatch,results/proto-rtc-format-20261014-05
+06,972,1944,0,1,4963,all objects checked; 1944 compiled comparisons match,results/proto-rtc-format-20261014-06

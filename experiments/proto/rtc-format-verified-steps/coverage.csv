@@ -1,0 +1,10 @@
+category,original_calls,compiled_comparisons,events,memory_writes,private_reads,backedges,errors,raw
+empty_output,162,324,23961,3328,0,10615,0,results/proto-rtc-format-20261014-06
+one_byte_output,162,324,24225,3490,102,10615,0,results/proto-rtc-format-20261014-06
+complete_output,162,324,34677,9128,4916,10615,0,results/proto-rtc-format-20261014-06
+negative_time_fields,162,324,49467,11412,3399,20046,0,results/proto-rtc-format-20261014-06
+large_decimal_fields,162,324,33033,6752,2185,12966,0,results/proto-rtc-format-20261014-06
+long_options_255,108,216,63787,3119,914,30030,0,results/proto-rtc-format-20261014-06
+raw_and_space,468,936,67488,14410,4166,25320,0,results/proto-rtc-format-20261014-06
+date_only,252,504,40431,5570,1795,16698,0,results/proto-rtc-format-20261014-06
+time_only,252,504,40680,5635,1757,16812,0,results/proto-rtc-format-20261014-06

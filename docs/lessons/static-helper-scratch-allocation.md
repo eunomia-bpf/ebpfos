@@ -14,6 +14,19 @@ On 2026-10-05, 40e7c774 repaired the defined-call ABI clone by moving only origi
 
 ## Root cause
 
+The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+retains six real 24-byte digit arrays across 26 source-loop cuts. Its `-02/`
+observer relocates arrays but handles only loads/stores; the canonical
+compiler-inserted zero `memset` remains and becomes stores through scalar
+encoded addresses, rejected before named step admission. Each fixed bulk
+initialization now stays at its original numeric-entry point, while the
+144 private bytes survive digit-loop resumption without being cleared again.
+Final `-06/` compares 1,944 separate-native KVM cases and all partial memory
+prefixes. This supplies a private-array lifetime diagnostic; live storage
+ownership, nesting and scheduling are still open. Raw
+`results/proto-rtc-format-20261014-02/` through `-06/` preserves the omitted
+initializer and later fixture-range failures separately.
+
 The report attributes the failure to non-entry alloca placement. Inference: successful opcode lifting hid a later backend storage restriction until a conditional source call exercised it.
 
 The report locates the failure at the clone's newly inserted entry. Inference: allocation size was preserved but its compiler placement contract was lost. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).

@@ -79,6 +79,19 @@ variant admitted or executed as BPF; no public loaded/JIT sizes exist.
 
 ## Root cause
 
+The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+repeats this in byte and zero-initialization accessors. `-03/` guards the
+relative displacement but adds an unbounded original address to the map;
+`-04/` moves byte accesses into private helpers, whose own checks disappear
+through caller specialization. Both loads retain a named step success but
+execute zero compiled cases. External byte accessors keep independent bounds
+in `-05/`; its direct zero initializer still has the same displacement/address
+loss. Final `-06/` uses checked byte accessors for that fixed 24-byte operation
+too and compares all 1,944 cases, including every pending prefix. All source
+loops, source initializations and access checks remain. This repairs fixture
+range correspondence, not live kernel buffer authority. Raw
+`results/proto-rtc-format-20261014-03/` through `-06/` retains each refusal.
+
 The saved bytecode and verifier states show why the source range does not
 become the loop range. It loads the raw field into `r7`, copies its low
 32 bits to `w1`, and masks that copy to 255. At bound 31, the guard narrows

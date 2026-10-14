@@ -1,0 +1,7 @@
+field,fixture_byte_offset,bytes,zero_initialization,lifetime,raw
+year,24000,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06
+month,24024,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06
+day,24048,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06
+hour,24072,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06
+minute,24096,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06
+second,24120,24,once at entry to this number expansion; never on digit-loop resumption,private array remains until source number returns,results/proto-rtc-format-20261014-06

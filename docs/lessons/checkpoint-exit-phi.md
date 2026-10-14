@@ -8,6 +8,17 @@ The [2026-10-05 unified loop record](../history/toolchain-before-end-state/p-loo
 
 ## Root cause
 
+The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+retains a related PHI-edge repair in `results/proto-rtc-format-20261014-01/`.
+Relocating private arrays creates constant-expression incoming pointers.
+Materializing their computations immediately before each PHI produces
+“PHI nodes not grouped at top of basic block”; no guest runs in that attempt.
+The C++ repair materializes each incoming expression before its predecessor
+terminator and leaves the original PHI value/edge intact. Final `-06/`
+independently admits the 26-cut step and compares 1,944 separate-native KVM
+cases with zero errors. This preserves SSA placement rather than inventing
+an incoming value or weakening a verifier check.
+
 The report identifies incomplete SSA maintenance after edge splitting. Inference: testing only loop-body outputs missed values used after cleanup and the extra predecessor introduced by the transformation.
 
 ## Options and trade-offs
