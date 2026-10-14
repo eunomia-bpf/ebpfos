@@ -1,0 +1,13 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,pointer_refusals,failures,accepted,deferred,completed,acknowledged,rejected_loads,discarded,reopened
+rt-binprm-prepared-abort-20261014-01,native,17,17,9,160,8,341,8,9,8,0,,,,,,,
+rt-binprm-prepared-abort-20261014-01,compiled,17,17,9,160,8,341,8,9,8,0,,,,,,,
+rt-binprm-prepared-abort-regression-20261014-01,native,9,9,9,160,8,245,8,9,8,0,,,,,,,
+rt-binprm-prepared-abort-regression-20261014-01,compiled,9,9,9,160,8,245,8,9,8,0,,,,,,,
+rt-binprm-prepared-abort-wheel-regression-20261014-01,native,17,17,9,160,8,333,8,9,,0,,,,,,,
+rt-binprm-prepared-abort-wheel-regression-20261014-01,compiled,17,17,9,160,8,333,8,9,,0,,,,,,,
+rt-binprm-prepared-abort-20261014-01,native,,,,8,,,,,,0,8,16,8,8,,,
+rt-binprm-prepared-abort-20261014-01,compiled,,,,8,,,,,,0,8,16,8,8,,,
+rt-binprm-prepared-abort-20261014-01,native,,,,,,,,,,0,,,,,8,,
+rt-binprm-prepared-abort-20261014-01,compiled,,,,,,,,,,0,,,,,8,,
+rt-binprm-prepared-abort-20261014-01,native,,,,,,,,,,0,,,,,,8,8
+rt-binprm-prepared-abort-20261014-01,compiled,,,,,,,,,,0,,,,,,8,8

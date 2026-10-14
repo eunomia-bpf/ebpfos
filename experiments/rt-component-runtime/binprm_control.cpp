@@ -101,7 +101,7 @@ int main(int argc,char **argv)
 #ifdef RT_BINPRM_LOAD_FAILURE
 #include "time_load_failure_control.h"
 #endif
- auto prepare=[&](unsigned trial,unsigned next){auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
+ auto prepare=[&](unsigned trial,unsigned next,bool inject_failure=true){(void)inject_failure;auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
 #ifdef RT_BINPRM_LAYOUT
  auto *component_owned=bpf_object__find_map_by_name(objects[next],next?".data.binprm.new":".data.binprm.old");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.binprm.hold");
  if(!component_owned||!hold_maps[next]||bpf_map__reuse_fd(component_owned,bpf_map__fd(owned_maps[next]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(shared_hold)))std::exit(6);
@@ -110,11 +110,11 @@ int main(int argc,char **argv)
 #endif
  if(bpf_object__prepare(objects[next]))std::exit(6);auto *p=bpf_object__find_program_by_name(objects[next],"rt_binprm_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();
 #ifdef RT_BINPRM_LOAD_FAILURE
- if(trial!=99)reject_candidate(trial,next);
+ if(trial!=99 && inject_failure)reject_candidate(trial,next);
 #endif
  memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
 #ifdef RT_BINPRM_LOAD_FAILURE
- if(trial!=99)rejected_record(trial,"valid_retry_loaded",0,next);
+ if(trial!=99 && inject_failure)rejected_record(trial,"valid_retry_loaded",0,next);
 #endif
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(6);bpf_map_info map={};size=sizeof(map);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&map,&size))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<map.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
 #ifndef RT_BINPRM_LAYOUT
@@ -132,6 +132,10 @@ int main(int argc,char **argv)
  auto output=[&](unsigned iteration,unsigned trial,const rt_binprm_request &request){auto state=value();++calls;failures+=request.before!=current+1 || request.after!=current+1 || (request.status && request.status!=-7) || request.argmin!=state.argmin || (request.status && request.before_argmin!=request.argmin);printf("%u,%u,%u,%lu,%lu,%d,%d,%d,%lu,%lu,%u,%u,%s\n",iteration,trial,current+1,request.p,request.stack_limit,request.argc,request.envc,request.status,request.before_argmin,request.argmin,request.before,request.after,hex(&state,sizeof(state)).c_str());};
 #ifdef RT_OWNER_ARRIVALS
 #include "binprm_arrival_control.h"
+#endif
+#ifdef RT_BINPRM_PREPARED_ABORT
+#define RT_PREPARED_ABORT_REQUEST rt_binprm_request
+#include "time_prepared_abort_control.h"
 #endif
  const unsigned long limits[]={0,4096,524288,8388608,33554432,~0UL,1048576,16777216};
  const int counts[][2]={{0,0},{1,0},{-1,1},{2,-1},{16384,0},{16383,0},{2147483647,2147483647},{16000,8},{128,256},{0,1024},{3,5},{4,0}};
@@ -158,6 +162,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_BINPRM_LOAD_FAILURE
  auto prepare_ns=prepare(trial,next);preserve_pending(trial,"load_retry_preserves_input");
+#endif
+#ifdef RT_BINPRM_PREPARED_ABORT
+ abort_prepared(trial,next);prepare_ns+=prepare(trial,next,false);refuse_discarded_handle(trial,next);
 #endif
  auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held entry blocks drain");
 #ifdef RT_BINPRM_LAYOUT
@@ -197,6 +204,9 @@ auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"old_retirement_preserves_input");finish_pending(trial,pending_iteration);
 #endif
+#ifdef RT_BINPRM_PREPARED_ABORT
+ refuse_old_reopen(trial);
+#endif
  }
 #ifdef RT_OWNER_ARRIVALS
  std::ofstream("/output/arrival-verdict.csv")<<"accepted,deferred,completed,source_calls,acknowledged,failures\n"<<accepted_inputs<<','<<deferred_inputs<<','<<completed_inputs<<','<<accepted_source_calls<<','<<acknowledged_inputs<<','<<failures<<'\n';
@@ -218,6 +228,10 @@ auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono
 #ifdef RT_BINPRM_LOAD_FAILURE
  failures+=rejected_loads!=8;
  std::ofstream("/output/load-failure-verdict.csv")<<"rejected_loads,failures\n"<<rejected_loads<<','<<failures<<'\n';
+#endif
+#ifdef RT_BINPRM_PREPARED_ABORT
+ failures+=prepared_aborts!=8 || abort_reopens!=8;
+ std::ofstream("/output/prepared-abort-verdict.csv")<<"discarded,reopened,failures\n"<<prepared_aborts<<','<<abort_reopens<<','<<failures<<'\n';
 #endif
  bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }

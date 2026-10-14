@@ -1754,3 +1754,24 @@ prepared-candidate withdrawal remain open.
 ```sh
 python3 experiments/rt-component-runtime/run_time.py --binprm --load-failure --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-load-failure-new
 ```
+
+## Withdraw an admitted exec candidate
+
+`run_time.py --binprm --prepared-abort` discards an admitted, unpublished
+candidate while the old source call remains active. Existing compiled C
+closes only the candidate and reopens the old entries; pending input can
+reserve the old registration and defer before execution. A fresh load can
+reuse the descriptor number, while the discarded handle still refuses to
+close it. Delayed old reopen commands after publication and source completion
+preserve the new version and completed input.
+
+[Analysis and twenty-one CSVs](binprm-prepared-abort-analysis.md) retain six
+passing separate native/eBPF KVM guests and 75 comparisons, including eight
+withdrawals per primary guest, sixteen observed descriptor reuses, and both
+complete preceding regressions. All five admitted runtime/source/component
+executable sections remain unchanged. This covers the private exec component;
+live Linux caller routing and reference closure remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --prepared-abort --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-prepared-abort-new
+```

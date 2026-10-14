@@ -26,7 +26,13 @@ auto abort_prepared=[&](unsigned trial,unsigned next){
  started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_REOPEN,0,aborted_old_handle),0,"abort reopens old entries with old call active");auto reopen_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++abort_reopens;preserved();preserve_pending(trial,"prepared_abort_reopens_old_entry");abort_observe(trial,"old_entry_reopened_with_active_call",0,next);
  expect(invoke(RT_RUNTIME_REOPEN,0,aborted_old_handle),-EALREADY,"duplicate prepared abort reopen refuses");++refusals;
  auto ticket=invoke(RT_RUNTIME_ARR_BEGIN,1,acceptance,0,0,&dispatch_transport);if(ticket<=0)std::exit(11);
- failures+=dispatch_transport.dispatch.selection.target!=aborted_old_handle || data.slots[1].record.holders!=EBPFOS_PENDING_ENTRY || data.arrivals[1].claimant!=(ebpfos_u64)ticket;preserved();abort_observe(trial,"accepted_input_reserves_reopened_old_entry",ticket,next);
+ failures+=dispatch_transport.dispatch.selection.target!=aborted_old_handle || data.slots[1].record.holders!=EBPFOS_PENDING_ENTRY ||
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+  data.arrivals[1].base.claimant!=(ebpfos_u64)ticket;
+#else
+  data.arrivals[1].claimant!=(ebpfos_u64)ticket;
+#endif
+ preserved();abort_observe(trial,"accepted_input_reserves_reopened_old_entry",ticket,next);
  expect(invoke(RT_RUNTIME_GATE),0,"close reopened entries before fresh replacement");expect(invoke(RT_RUNTIME_SCAN,0,aborted_old_handle),-EBUSY,"active call and pending input block drain");++refusals;
  expect(invoke(RT_RUNTIME_RELEASE,current,aborted_old_handle),-EBUSY,"abort retains old executable holders");++refusals;preserved();abort_observe(trial,"both_old_holders_block_retirement",-EBUSY,next);
  expect(invoke(RT_RUNTIME_ARR_DEFER,1,ticket),0,"unexecuted abort input relinquishes old selection");++deferred_inputs;dispatch_transport={};preserve_pending(trial,"prepared_abort_defers_input_without_replay");

@@ -1,0 +1,7 @@
+run,mode,target,observed_kernel_calls,scope
+rt-binprm-prepared-abort-20261014-01,native,bprm_stack_limits,1231,native BusyBox kernel activity; source component entry remains private
+rt-binprm-prepared-abort-20261014-01,compiled,bprm_stack_limits,1385,native BusyBox kernel activity; source component entry remains private
+rt-binprm-prepared-abort-regression-20261014-01,native,bprm_stack_limits,1217,native BusyBox kernel activity; source component entry remains private
+rt-binprm-prepared-abort-regression-20261014-01,compiled,bprm_stack_limits,1457,native BusyBox kernel activity; source component entry remains private
+rt-binprm-prepared-abort-wheel-regression-20261014-01,native,calc_wheel_index,553,native BusyBox kernel activity; source component entry remains private
+rt-binprm-prepared-abort-wheel-regression-20261014-01,compiled,calc_wheel_index,567,native BusyBox kernel activity; source component entry remains private
