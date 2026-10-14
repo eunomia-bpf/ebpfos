@@ -103,3 +103,16 @@ refusals; 33 old controls stay valid. Same-image paired KVM restores object VAR
 75 and moves to the real `do_trace_write_msr` dependency, before any verifier
 checking. Actual inputs, graph diagnostics and both loads are compressed in
 `results/p-native-extern-members-20261013/`.
+
+The [BusyBox binding bulk/CSV](../../experiments/p-asm-files/native-binding-bulk-20261013.md)
+retains 14 setup failures where the second NativeSet invocation lost its
+matching retained inline-template path. Keep that original template available
+through declaration restoration after extraction; dropping it is a setup
+failure, not a source-body rejection. Only those 14 cases were rerun, with
+first/final logs retained in `results/p-native-binding-bulk-20261013/`.
+The metadata control's initial named C FUNC also had a different prototype ID
+from the original callback member; the selector correctly refused it. The
+corrected control uses an ELF alias, like the actual assembly trampoline,
+without weakening the existing FUNC/member identity check. Nine selector and
+three image-preference host controls pass; actual 28-caller paired KVM loads
+supply no admission gain and no native-entry execution.

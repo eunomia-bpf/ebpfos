@@ -46,10 +46,25 @@ static std::string unsupported(const ebpfos::BTF &b, unsigned id) {
  }
  return {};
 }
+struct StaticBinding { std::string source, native, record, field; };
+static unsigned memberPrototype(const ebpfos::BTF &image,const StaticBinding &entry) {
+ auto ids=image.find(BTF_KIND_STRUCT,entry.record);if(ids.size()!=1)return 0;
+ auto *record=image.type(ids.front());unsigned result=0;
+ for(unsigned i=0;i<btf_vlen(record);++i) {
+  auto member=btf_members(record)[i];
+  if(entry.field!=btf__name_by_offset(image.data,member.name_off))continue;
+  auto *pointer=image.type(image.strip(member.type));
+  if(result || btf_member_bitfield_size(record,i) || !pointer || !btf_is_ptr(pointer))return 0;
+  unsigned proto=image.strip(pointer->type);auto *signature=image.type(proto);
+  if(!signature || !btf_is_func_proto(signature))return 0;
+  result=proto;
+ }
+ return result;
+}
 int main(int argc,char **argv) {
- if (argc!=8 && argc!=9) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF]\n";return 2; }
+ if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
  ebpfos::BTF image(argv[4]),inlined(argv[6]); if (!image.data||!inlined.data) { errs()<<image.error<<inlined.error;return 1; }
- std::unique_ptr<ebpfos::BTF> source; if (argc==9) { source=std::make_unique<ebpfos::BTF>(argv[8]); if (!source->data) { errs()<<source->error; return 1; } }
+ std::unique_ptr<ebpfos::BTF> source; if (argc>=9) { source=std::make_unique<ebpfos::BTF>(argv[8]); if (!source->data) { errs()<<source->error; return 1; } }
  auto object=object::ObjectFile::createObjectFile(argv[5]); if (!object) { errs()<<toString(object.takeError());return 1; }
  std::set<std::string> code;
  for (auto symbol:object->getBinary()->symbols()) { auto name=symbol.getName();auto section=symbol.getSection(); if (!name||!section) { if(!name)consumeError(name.takeError());if(!section)consumeError(section.takeError());continue; } if (*section!=object->getBinary()->section_end() && (*section)->isText() && object::ELFSymbolRef(symbol).getSize()) code.insert(name->str()); }
@@ -66,10 +81,48 @@ int main(int argc,char **argv) {
   for (auto it=std::sregex_iterator(cell.begin(),cell.end(),tick);it!=std::sregex_iterator();++it) { names.insert((*it)[1]);found=true; }
   if (!found && cell.find("APIC read/write")!=std::string::npos) { names.insert("__SCT__apic_call_read");names.insert("__SCT__apic_call_write"); }
  }
+ std::map<std::string,StaticBinding> staticBindings;
+ if(argc==10) {
+  std::istringstream input(read(argv[9]));std::string header;
+  std::getline(input,header);
+  if(header!="source\tnative\trecord\tfield")report_fatal_error("static binding table needs source/native/record/field");
+  while(std::getline(input,line)) {
+   if(line.empty())continue;
+   std::istringstream row(line);StaticBinding entry;
+   std::getline(row,entry.source,'\t');std::getline(row,entry.native,'\t');
+   std::getline(row,entry.record,'\t');std::getline(row,entry.field,'\t');
+   std::regex identifier("[A-Za-z_][A-Za-z_0-9]*");
+   for(const auto &value:{entry.source,entry.native,entry.record,entry.field})
+    if(!std::regex_match(value,identifier))report_fatal_error("invalid static binding name");
+   if(!staticBindings.emplace(entry.native,entry).second)report_fatal_error("duplicate static binding");
+   names.insert(entry.native);
+  }
+ }
  json::Array rows;std::ofstream out(argv[7]);out<<base<<"\n/* Remaining declared entries, selected from actual original BTF. */\n";
  unsigned admitted=0,failed=0;
  for (const auto &name:names) {
   json::Object row{{"function",name}};if (existing.count(name)) { row["status"]="existing";rows.push_back(std::move(row));continue; }
+  auto binding=staticBindings.find(name);
+  if(binding!=staticBindings.end()) {
+   const auto &entry=binding->second;unsigned proto=memberPrototype(image,entry);
+   auto originals=image.find(BTF_KIND_FUNC,name);std::string why;
+   if(!proto)why="missing unique original callback member prototype";
+   else if(!code.count(name))why="missing original executable symbol";
+   else if(originals.size()>1 || (originals.size()==1 && image.type(originals.front())->type!=proto))
+    why="original FUNC differs from callback member prototype";
+   else why=unsupported(image,proto);
+   row["source"]=entry.source;row["record"]=entry.record;row["field"]=entry.field;
+   if(!why.empty()){row["status"]="failed";row["reason"]=why;++failed;}
+   else {
+    const auto *result=image.type(image.strip(image.type(proto)->type));
+    std::string flags="KF_DESTRUCTIVE";
+    if(result && btf_is_ptr(result))flags+=" | KF_RET_NULL";
+    out<<"NATIVE_STATIC_CALL("<<entry.source<<", "<<name<<", "<<entry.record<<", "<<entry.field<<", "<<flags<<")\n";
+    out<<"NATIVE_ALIAS("<<name<<", "<<name<<")\n";
+    row["status"]="selected";row["prototype_id"]=proto;row["static_call"]=true;++admitted;
+   }
+   rows.push_back(std::move(row));continue;
+  }
   // Prefer an already callable original image function. Retaining another
   // copy of a header body can make pahole's consistent_func omit its FUNC.
   // An ambiguous existing FUNC never falls back to a different header type.

@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox binding bulk/CSV](native-binding-bulk-20261013.md): **841 overlapping
+BusyBox paths each**, 27 original PMU/APIC declarations → **25 registered**;
+all **241 / 182 / 59**, image `9c2866817e64`, ready for WK. Paired 28-caller
+check: 21 compile per arm, 42 KVM loads, **0 new admissions**; six loads reach
+the verifier, then retain pointer contracts (V/U) or existing bit64 registration
+(U). P owns import/extern/direct-binding availability across 248 greedy_80
+bindings; SC keeps indirect target sets. No per-entry differential or execution.
+
 [BusyBox scalar extern metadata/CSV](native-extern-members-20261013.md): **841 overlapping
 BusyBox closures**, P-owned losses 0. The existing scalar interface now retains
 VAR metadata with unread incomplete pointees; 21 new/33 existing host controls

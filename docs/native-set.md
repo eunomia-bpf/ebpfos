@@ -68,6 +68,15 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox binding bulk/CSV](../experiments/p-asm-files/native-binding-bulk-20261013.md):
+**241 declared / 182 registered / 59 unavailable**, image `9c2866817e64`.
+Twenty-five original PMU/APIC bindings added from callback-member BTF in one
+bulk; 28 affected callers each cover 841 overlapping BusyBox paths, with **0
+new admissions**. P takes native imports, extern data and direct-binding
+availability across the 248 greedy_80 bindings; SC retains indirect target
+sets. Existing pointer contracts (V/U) and bit64 registration (U) still reject.
+WK image is `.build/p-native-binding-bulk-20261013/image`; no entry differential.
+
 [BusyBox scalar extern metadata/CSV](../experiments/p-asm-files/native-extern-members-20261013.md)
 repairs the caller VAR through the existing complete scalar-read interface.
 The same 157-entry image and seven native imports remain. Paired xstate loads
@@ -408,6 +417,34 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `xsetbv` | Original XCR setter: `fpu__init_cpu_xstate`, 841 BusyBox closures in WK 184705Z | P / V / SC |
 
 | `cr4_update_irqsoff` | Original IRQ-disabled CR4 shadow/hardware update; `fpu__init_cpu_xstate` blocks 841 BusyBox closures in WK 184705Z; original caller CPU/IRQ obligations retained | P / V / SC |
+
+| `__SCT__apic_call_wakeup_secondary_cpu` | Original apic.wakeup_secondary_cpu static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__apic_call_wakeup_secondary_cpu_64` | Original apic.wakeup_secondary_cpu_64 static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_add` | Original x86_pmu.add static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_assign` | Original x86_pmu.assign static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_commit_scheduling` | Original x86_pmu.commit_scheduling static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_del` | Original x86_pmu.del static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_disable` | Original x86_pmu.disable static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_disable_all` | Original x86_pmu.disable_all static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_drain_pebs` | Original x86_pmu.drain_pebs static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_enable` | Original x86_pmu.enable static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_enable_all` | Original x86_pmu.enable_all static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_filter` | Original x86_pmu.filter static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_get_event_constraints` | Original x86_pmu.get_event_constraints static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_late_setup` | Original x86_pmu.late_setup static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_limit_period` | Original x86_pmu.limit_period static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_pebs_disable` | Original x86_pmu.pebs_disable static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_pebs_disable_all` | Original x86_pmu.pebs_disable_all static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_pebs_enable` | Original x86_pmu.pebs_enable static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_pebs_enable_all` | Original x86_pmu.pebs_enable_all static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_put_event_constraints` | Original x86_pmu.put_event_constraints static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_read` | Original x86_pmu.read static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_sched_task` | Original x86_pmu.sched_task static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_schedule_events` | Original x86_pmu.schedule_events static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_set_period` | Original x86_pmu.set_period static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_start_scheduling` | Original x86_pmu.start_scheduling static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_stop_scheduling` | Original x86_pmu.stop_scheduling static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
+| `__SCT__x86_pmu_update` | Original x86_pmu.update static-call trampoline; 841 BusyBox paths in WK 184705Z; native binding only, SC retains indirect-target closure | P / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 
