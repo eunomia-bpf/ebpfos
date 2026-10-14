@@ -57,3 +57,8 @@ publication and post-removal call conservation.
 to the six-entry group and checks both compiled versions against512 recorded
 native Linux input/return tuples each. The candidate `entity_lag` retains its
 missing-native-BTF-entry refusal and receives no execution credit.
+
+[Initial publication recovery](bootstrap-README.md) fixes a descriptor-shortage
+counterexample in the first binding sequence. Fresh groups start ABSENT and
+publish through the compiled group ledger, so a partial initial activation
+can reverse and retry while retaining binding epochs.

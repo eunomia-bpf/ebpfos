@@ -7,7 +7,7 @@ sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');a=p.parse_args();a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=6 if a.load else 5 if a.sched else 3 if a.exec else 2
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=6 if a.load else 5 if a.sched else 3 if a.exec else 2
  def check(name,condition):
   assert condition,name
   checks.append(dict(check=name,passed=1))
@@ -53,6 +53,13 @@ def main():
   check('both exec versions return success and source E2BIG',all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in selected))
  check('both versions update actual nonzero page counts',[x['version'] for x in final if x['entry']=='vm_stat_account' and int(x['work'])>0]==['1','2'])
  controls=rows(c,'controls');control_count=21 if a.sched else 19;check(str(control_count)+' refusal/return controls',len(controls)==control_count and all(x['passed']=='1' and x['result']==x['expected'] for x in controls))
+ if a.bootstrap:
+  first=rows(c,'bootstrap');tables['bootstrap']=first;check('one initial resource-failure history',len(first)==1);b=first[0]
+  check('EMFILE initial prefix reverses to absent epoch zero',b['failed_bind']==b['failure']=='-24' and b['state']=='4' and b['epoch']==b['applied']=='0' and b['empty_members']=='6')
+  check('failed initial inverse restores its one descriptor slot',b['restored_slots']=='1')
+  check('initial retry publishes all six entries at epoch one',b['active_state']=='0' and b['active_epoch']=='1' and b['active_members']=='6')
+  check('temporary binding epoch survives initial retry',b['temporary_binding_epoch']=='1' and b['active_binding_epoch']=='2' and b['stale_inverse']=='-116' and b['unchanged']=='1')
+  ops=rows(c,'operations');check('initial publication uses compiled group bind only',not any(x['operation']=='2' for x in ops) and len([x for x in ops if x['trial']=='-3' and x['operation']=='12' and x['result']=='-24'])==1 and len([x for x in ops if x['trial']=='-1' and x['operation']=='12' and x['result']=='0'])==1)
  check(str(entries)+' final compiled set inverse steps',len([x for x in rows(c,'operations') if x['trial']=='8' and x['operation']=='11' and x['result']=='0'])==entries)
  tables['verifier']=[]
  for f in sorted(c.glob('*verifier.log.gz')):
@@ -62,6 +69,9 @@ def main():
   tables['timings'].append(dict(metric=name,samples=len(values),minimum=min(values),median=statistics.median(values),maximum=max(values),unit=unit))
  timing('six_entry_update' if a.load else 'five_entry_update' if a.sched else 'three_entry_update' if a.exec else 'two_entry_update',[int(x['update_ns']) for x in data])
  timing('failed_update_and_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['operation']=='6' and x['result']=='-22'])
+ if a.bootstrap:
+  timing('initial_EMFILE_and_prefix_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['trial']=='-3' and x['operation']=='12' and x['result']=='-24'])
+  timing('initial_six_entry_retry',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['trial']=='-1' and x['operation']=='12' and x['result']=='0'])
  for mode in ['native','compiled']:
   calls=rows(a.run/mode,'call-times');check(mode+' 2048 ordinary mmap/touch/munmap operations',len(calls)==8 and all(x['calls']=='256' for x in calls));timing(mode+'_mmap_touch_munmap',[int(x['elapsed_ns'])/256 for x in calls],'ns/operation')
   if a.exec:
@@ -75,5 +85,5 @@ def main():
   with (a.out/(name+'.csv')).open('w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
   assert (a.out/(name+'.csv')).stat().st_size<=1000000
- print(json.dumps({('load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
+ print(json.dumps({('bootstrap_checks' if a.bootstrap else 'load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
 if __name__=='__main__':main()

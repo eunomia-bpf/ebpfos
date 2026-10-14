@@ -586,3 +586,10 @@ uses six entries in this same compiled runtime. The added original is a pure
 scalar load calculation with an immutable source table. Its published calls
 and a separate replay against actual native returns are reported independently;
 missing native callable BTF remains a binding refusal.
+
+Fresh tracing sets use `EBPFOS_TRACING_SET_INITIALIZER(count)` and publish with
+`set_bind`. [Initial publication recovery](../experiments/rt-component-runtime/native-entry/bootstrap-analysis.md)
+shows why initialization must enter the same journal as reactivation: real
+descriptor exhaustion after the first member otherwise left a partial set
+that the group inverse could not remove. Reversal preserves binding epochs;
+the initializer is never applied to used storage.

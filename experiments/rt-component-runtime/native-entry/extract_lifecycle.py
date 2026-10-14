@@ -73,7 +73,7 @@ def main():
     for name in ['first_inverse_ns', 'remove_ns']:
         timing(name, [int(x[name]) for x in trials])
     timing('failed_activation_with_reverse', [int(x['elapsed_ns']) for x in failed_binds])
-    timing('three_entry_reactivation', [int(x['elapsed_ns']) for x in ops if x['operation'] == '12' and x['result'] == '0'])
+    timing('three_entry_reactivation', [int(x['elapsed_ns']) for x in ops if x['operation'] == '12' and x['result'] == '0' and 100 <= int(x['trial']) < 108])
     previous = Path('results/rt-native-entry-20261014-14')
     tables['lifecycle-source-regression'] = []
     for name in ['source.bc', 'fields1.tsv', 'fields2.tsv']:

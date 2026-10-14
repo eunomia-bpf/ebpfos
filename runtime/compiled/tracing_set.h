@@ -16,6 +16,12 @@ struct ebpfos_tracing_set {
  int failure;
  unsigned old_fds[EBPFOS_TRACING_SET_CAPACITY];
 };
+/* Fresh, exclusively owned storage starts absent at epoch zero. Its first
+ * publication uses set_bind, including reversal of a failed initial prefix.
+ * Never apply this initializer to a live or previously used journal: binding
+ * epochs must survive removal and failed activation. */
+#define EBPFOS_TRACING_SET_INITIALIZER(count_) \
+ { .count=(count_), .state=EBPFOS_TRACING_SET_ABSENT }
 /* One cold owner retains every descriptor. Each root has an immutable local
  * call graph and an unchanged shared-data contract. Publication is per root;
  * this is not atomic layout publication or a cross-root caller-view switch.

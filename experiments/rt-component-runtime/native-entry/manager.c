@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "manager.h"
 struct rt_native_state rt_native_state;
-struct ebpfos_tracing_set rt_native_set={.count=RT_ENTRY_COUNT,.epoch=1};
+struct ebpfos_tracing_set rt_native_set=EBPFOS_TRACING_SET_INITIALIZER(RT_ENTRY_COUNT);
 __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_request *r)
 {
  if(r->index>=RT_ENTRY_COUNT)return -22;
@@ -10,7 +10,6 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  struct ebpfos_tracing_binding *b=&rt_native_set.bindings[r->index];
  switch(r->operation){
  case 1:r->result=ebpfos_program_load_fields(&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
- case 2:r->result=ebpfos_tracing_bind(b,r->fd,BPF_TRACE_REPLACE);break;
  case 3:r->result=ebpfos_tracing_update(b,r->fd,r->epoch);break;
  case 4:r->result=ebpfos_tracing_remove(b,r->epoch);break;
  case 6:r->result=ebpfos_tracing_set_update(&rt_native_set,s->next,r->epoch);break;

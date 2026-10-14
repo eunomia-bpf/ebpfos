@@ -139,7 +139,27 @@ done[i].store(true);});
   auto probe=[&](const char *name,long expected){errno=0;long result=syscall(__NR_rseq,0,32,0,0);long observed=result<0?-errno:result;controls<<name<<','<<observed<<','<<expected<<','<<(observed==expected)<<'\n';controls.flush();need(observed==expected,name);};
   probe("native-return-before-control",-ENOSYS);int registration=operation(-2,8,0,fd);need(registration>=0,"zero control registration");probe("zero-return-replaces-native",0);need(!operation(-2,9,0,registration),"zero control inverse");need(!operation(-2,5,0,registration),"zero control link close");probe("native-return-after-control",-ENOSYS);need(!operation(-2,5,0,fd),"zero control descriptor close");state=source;write();
  }
- if(compiled)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(operation(-1,2,e,fds[0][e])>=0,"initial original entry binding");
+ if(compiled){for(unsigned e=0;e<RT_ENTRY_COUNT;++e)state.next[e]=fds[0][e];write();}
+#ifdef RT_BOOTSTRAP_TEST
+ ebpfos_tracing_set refused_initial={};int refused_result=0,restored_slots=0;
+ if(compiled){
+  struct rlimit original={},limited={};need(!getrlimit(RLIMIT_NOFILE,&original),"descriptor limit");limited=original;limited.rlim_cur=256;need(original.rlim_cur>=256&&!setrlimit(RLIMIT_NOFILE,&limited),"bounded descriptor exhaustion");
+  std::vector<int> fillers;int fd;while((fd=open("/dev/null",O_RDONLY|O_CLOEXEC))>=0)fillers.push_back(fd);need(errno==EMFILE&&!fillers.empty(),"actual descriptor exhaustion");close(fillers.back());fillers.pop_back();
+  refused_result=operation(-3,12,0,0,0);journal.read(&refused_initial,sizeof(refused_initial));
+  int slot=fcntl(manager_fd,F_DUPFD_CLOEXEC,0);errno=0;int extra=fcntl(manager_fd,F_DUPFD_CLOEXEC,0);restored_slots=slot>=0&&extra<0&&errno==EMFILE;if(slot>=0)close(slot);if(extra>=0)close(extra);
+  for(int filler:fillers)close(filler);need(!setrlimit(RLIMIT_NOFILE,&original),"restore descriptor limit");
+  need(refused_result==-EMFILE&&refused_initial.state==EBPFOS_TRACING_SET_ABSENT&&refused_initial.epoch==0&&refused_initial.applied==0&&refused_initial.failure==-EMFILE&&restored_slots,"initial partial activation reversal");
+  for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(refused_initial.bindings[e].state==EBPFOS_TRACING_EMPTY&&!refused_initial.bindings[e].link_fd&&!refused_initial.bindings[e].program_fd,"initial inverse descriptors");
+  need(refused_initial.bindings[0].epoch==1,"temporary initial binding retained its epoch");
+ }
+#endif
+ if(compiled){need(!operation(-1,12,0,0,0),"whole initial entry publication");
+#ifdef RT_BOOTSTRAP_TEST
+  ebpfos_tracing_set active={},after={};journal.read(&active,sizeof(active));int stale=operation(-3,4,0,0,refused_initial.bindings[0].epoch);journal.read(&after,sizeof(after));bool same=!memcmp(&active,&after,sizeof(active));unsigned bound=0,empty=0;for(unsigned e=0;e<RT_ENTRY_COUNT;++e){bound+=active.bindings[e].state==EBPFOS_TRACING_BOUND;empty+=refused_initial.bindings[e].state==EBPFOS_TRACING_EMPTY;}
+  need(stale==-ESTALE&&same&&active.state==EBPFOS_TRACING_SET_IDLE&&active.epoch==1&&bound==RT_ENTRY_COUNT,"initial reactivation and stale inverse");
+  std::ofstream output("/output/bootstrap.csv");output<<"failed_bind,state,epoch,applied,failure,empty_members,temporary_binding_epoch,restored_slots,active_state,active_epoch,active_members,active_binding_epoch,stale_inverse,unchanged\n"<<refused_result<<','<<refused_initial.state<<','<<refused_initial.epoch<<','<<refused_initial.applied<<','<<refused_initial.failure<<','<<empty<<','<<refused_initial.bindings[0].epoch<<','<<restored_slots<<','<<active.state<<','<<active.epoch<<','<<bound<<','<<active.bindings[0].epoch<<','<<stale<<','<<same<<'\n';
+#endif
+ }
  if(compiled){int result=operation(-2,8,0,fds[1][0]);controls<<"exclusive-replacement-binding,"<<result<<','<<-EBUSY<<','<<(result==-EBUSY)<<'\n';controls.flush();need(result==-EBUSY,"exclusive replacement binding");}
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";

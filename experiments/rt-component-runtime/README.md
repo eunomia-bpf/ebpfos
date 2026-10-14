@@ -2407,3 +2407,9 @@ The [BusyBox load-decay step](native-entry/load-README.md) adds original
 under BusyBox and match all512 recorded native scalar results each, with77
 checks and a fresh68-check scheduler regression. An exit observer supplies
 the native results without replacing its body. Layouts remain unchanged.
+
+The [initial group-publication repair](native-entry/bootstrap-README.md) moves
+the first binding sequence into the compiled activation journal. Real EMFILE
+after one registration now reverses that prefix and permits a complete retry;
+the previous group inverse refused its partially initialized set. All83 checks
+and a fresh119-check filesystem lifecycle pass, with unchanged Linux bodies.

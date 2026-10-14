@@ -31,3 +31,14 @@ in [Design Safety](../design.md), and prototype scope remains in
 
 Related: [mutable binding during a live call](px1-rcu-publication-retirement.md),
 [native compensation limits](px1-notifier-robust-rollback.md).
+
+The October14 [compiled initial-publication repair/CSVs](../../experiments/rt-component-runtime/native-entry/bootstrap-analysis.md)
+repeats this failure before the first complete component exists. With one free
+descriptor slot, the first individual bind succeeds, the next returns EMFILE,
+and the group inverse refuses EBUSY because the set is only partly BOUND.
+Fresh sets now start ABSENT at epoch zero and use compiled `set_bind` for
+their first publication as well as reactivation. Actual KVM prefix reversal
+restores the descriptor slot, preserves the temporary binding epoch and lets
+the complete retry publish at epoch one; a stale inverse cannot remove it.
+The83-check six-entry run and fresh119-check filesystem lifecycle retain
+compatible per-entry publication scope, not atomic all-entry state rollback.

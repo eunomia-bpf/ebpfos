@@ -1,0 +1,7 @@
+run,phase,mode,controller_rc,failures,workload_complete
+results/rt-bootstrap-ledger-20261014-01,old initial per-member binding leaves one member beyond group inverse,native,0,0,1
+results/rt-bootstrap-ledger-20261014-01,old initial per-member binding leaves one member beyond group inverse,compiled,8,counterexample observed,0
+results/rt-bootstrap-ledger-20261014-02,fixed compiled initial group binding with real EMFILE and retry,native,0,0,1
+results/rt-bootstrap-ledger-20261014-02,fixed compiled initial group binding with real EMFILE and retry,compiled,0,0,1
+results/rt-bootstrap-filesystem-regression-20261014-01,fresh three-entry filesystem full lifecycle with group initialization,native,0,0,1
+results/rt-bootstrap-filesystem-regression-20261014-01,fresh three-entry filesystem full lifecycle with group initialization,compiled,0,0,1
