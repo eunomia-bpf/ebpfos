@@ -16,6 +16,9 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p) { return
 __attribute__((btf_decl_tag("bpf_kfunc"))) long optional(struct item *p__nullable) { return p__nullable ? p__nullable->value : 0; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long probe(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_release:source_lock"))) long contextual_consume(struct item *p) { return p->value; }
+__attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_try_acquire:1:lock"))) long try_contextual_consume(struct item *p,long *lock) { *lock=1;return p->value; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long void_input(struct item *p,void *address) { return p->value+(address!=0); }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long user_void_input(struct item *p,void __attribute__((btf_type_tag("user"))) *address) { return p->value+(address!=0); }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long enclosing_consume(struct enclosing *p) { return p->tail; }
 long nested_type(struct nested *p) { return p->extra; }
 long displaced_type(struct displaced *p) { return p->prefix; }
@@ -34,6 +37,9 @@ extern long consume(struct item *p);
 extern long probe(struct item *p);
 extern long optional(struct item *p);
 extern long contextual_consume(struct item *p);
+extern long try_contextual_consume(struct item *p,long *lock);
+extern long void_input(struct item *p,void *address);
+extern long user_void_input(struct item *p,void __attribute__((btf_type_tag("user"))) *address);
 extern long enclosing_consume(struct enclosing *p);
 long member_and_enclosing(struct enclosing *p) { return contextual_consume(&p->first)+enclosing_consume(p); }
 long member_only(struct enclosing *p) { return consume(&p->first); }
@@ -51,9 +57,18 @@ long enclosing_read_then_conditional(struct enclosing *p,int flag) { long value=
 long checked_nonnull(struct item *p,int flag) __attribute__((nonnull(1)));
 long checked_nonnull(struct item *p,int flag) { return flag ? consume(p) : 3; }
 long guarded_read_conditional(struct item *p,int flag) { return p ? (flag ? consume(p) : p->value) : 3; }
+long guarded_write_conditional(struct item *p,int flag,long value) { if(!p)return 3;p->value=value;return flag ? consume(p) : p->value; }
+long guarded_member_read(struct enclosing *p,int flag) { return p ? (flag ? enclosing_consume(p) : p->first.value) : 3; }
+long guarded_member_write(struct enclosing *p,int flag,long value) { if(!p)return 3;p->first.value=value;return flag ? enclosing_consume(p) : p->first.value; }
+long unguarded_member_read(struct enclosing *p,int flag) { return flag ? enclosing_consume(p) : p->first.value; }
+long guarded_value_escape(struct item *p,struct item **out) { if(!p)return 3;*out=p;return consume(p); }
+long guarded_void_input(struct item *p) { if(!p)return 3;return p->value+consume(p)+void_input(p,p); }
+long guarded_user_void_input(struct item *p) { if(!p)return 3;return p->value+consume(p)+user_void_input(p,p); }
+long guarded_zero(struct item *p) { if(!p)return 3;__builtin_memset(p,0,sizeof(*p));return consume(p); }
 long conditional_read(struct item *p,int flag) { return flag ? p->value+consume(p) : 3; }
 long conditional_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p ? consume(p) : 3; }
 long contextual(struct item *p) { return p ? contextual_consume(p) : 7; }
+long try_contextual(struct item *p) { long lock;return p ? try_contextual_consume(p,&lock) : 7; }
 __attribute__((noinline)) long outer(struct item *p) { return inner(p); }
 __attribute__((noinline)) long inner(struct item *p) { return consume(p); }
 long direct(struct item *p) { return consume(p); }
@@ -82,7 +97,7 @@ def main():
  for name,source in [('native',NATIVE),('source',SOURCE)]:
   (a.out/(name+'.c')).write_text(source);run(name+'-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/(name+'.c'),'-o',a.out/(name+'.bc')])
  run('native-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'native.bc','-o',a.out/'native.o'])
- (a.out/'native.def').write_text('NATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_FUNCTION(contextual_consume, contextual_consume, 0)\nNATIVE_FUNCTION(enclosing_consume, enclosing_consume, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
+ (a.out/'native.def').write_text('NATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_FUNCTION(contextual_consume, contextual_consume, 0)\nNATIVE_FUNCTION(try_contextual_consume, try_contextual_consume, 0)\nNATIVE_FUNCTION(void_input, void_input, 0)\nNATIVE_FUNCTION(user_void_input, user_void_input, 0)\nNATIVE_FUNCTION(enclosing_consume, enclosing_consume, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve()),'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve())}
  plugin='-load-pass-plugin='+str(a.plugin.resolve())
  run('imports',['opt-18',plugin,'-passes=ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'imports.bc'],env)
@@ -91,9 +106,9 @@ def main():
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
- positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull','displaced_member','shifted_member'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','guarded_read_conditional','conditional_read'}
+ positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
- nullable={'conditional','nullable_inner','nullable_outer','contextual'}
+ nullable={'conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after

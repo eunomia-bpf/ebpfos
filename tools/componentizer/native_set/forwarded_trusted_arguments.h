@@ -78,7 +78,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       // the unchanged native declaration/call. They neither alter a pointer
       // parameter type nor provide a pointer lifetime at the compiled entry.
       bool sourceContext=index==-1 && !flag &&
-          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:"));
+          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
+           tag.starts_with("context_try_acquire:"));
       signatureTag |= !(index==-1 && !flag && tag=="bpf_kfunc") && !sourceContext;
     }
     for(unsigned i=0;i<btf_vlen(proto);++i) {
@@ -223,16 +224,47 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           if(compare->getOperand(i)==argument && isa<ConstantPointerNull>(compare->getOperand(1-i)))return compare;
         return nullptr;
       };
-      // Every executable use must be a NULL comparison or forwarding to a
-      // checked consumer. A non-null consumer needs a dominating non-null
-      // source edge, including at every later forwarding call. No guard is
-      // inserted, no field is read, and a nullable call never becomes required.
+      // A nullable object may have ordinary source accesses as well as native
+      // forwarding. Every access and required non-null call must follow the
+      // source's non-null edge. This describes the incoming object only;
+      // loaded pointers gain no capability and escaping the input refuses.
       for(Argument &argument:function.args()) {
         if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
             selected.count(argument.getArgNo()))continue;
         unsigned type=0;bool valid=true,observed=false;
-        for(User *user:argument.users()) {
-          if(isa<DbgInfoIntrinsic>(user) || nullComparison(user,&argument))continue;
+        auto guarded=[&](Instruction *instruction) {
+          for(User *candidate:argument.users())if(auto *compare=nullComparison(candidate,&argument))
+            for(User *use:compare->users())if(auto *branch=dyn_cast<BranchInst>(use)) {
+              if(!branch->isConditional() || branch->getCondition()!=compare)continue;
+              unsigned nonNull=compare->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
+              if(dominance.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(nonNull)),instruction->getParent()))return true;
+            }
+          return false;
+        };
+        SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
+        while(valid && !pending.empty()) {
+         Value *value=pending.pop_back_val();
+         if(!seen.insert(value).second)continue;
+         for(User *user:value->users()) {
+          if(isa<DbgInfoIntrinsic>(user) || (value==&argument && nullComparison(user,&argument)))continue;
+          if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+            APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
+            if(gep->getPointerOperand()!=value || gep->getPointerAddressSpace() ||
+                !gep->accumulateConstantOffset(types.layout,offset) || offset.isNegative()) {valid=false;break;}
+            pending.push_back(gep);continue;
+          }
+          if(auto *load=dyn_cast<LoadInst>(user)) {
+            if(load->getPointerOperand()==value && guarded(load))continue;
+            valid=false;break;
+          }
+          if(auto *store=dyn_cast<StoreInst>(user)) {
+            if(store->getPointerOperand()==value && store->getValueOperand()!=value && guarded(store))continue;
+            valid=false;break;
+          }
+          if(auto *set=dyn_cast<MemSetInst>(user)) {
+            if(set->getDest()==value && guarded(set))continue;
+            valid=false;break;
+          }
           auto *call=dyn_cast<CallInst>(user);
           auto *callee=call ? call->getCalledFunction() : nullptr;
           auto contract=required.find(callee);
@@ -243,21 +275,30 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               (callee->isDeclaration() && call->getMetadata("ebpfos.native.entry")!=callee->getMetadata("ebpfos.native.entry"))) {
             valid=false;break;
           }
-          for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==&argument) {
+          for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value) {
             auto found=contract->second.find(i);
-            if(found==contract->second.end() || (type && !types.equivalent(type,found->second))) {valid=false;break;}
+            // A further ordinary void-pointer input adds no object contract.
+            // Its actual native prototype/call is still checked, and its use
+            // must follow the same source NULL edge. Never apply this to an
+            // unregistered declaration, a typed/qualified input or a reload.
+            if(found==contract->second.end()) {
+              auto *native=callee->getMetadata("ebpfos.native.entry");
+              auto *protoId=native && native->getNumOperands()==4 ?
+                  mdconst::dyn_extract<ConstantInt>(native->getOperand(3)) : nullptr;
+              auto *proto=protoId ? types.image.type(protoId->getZExtValue()) : nullptr;
+              auto *pointer=proto && btf_is_func_proto(proto) && i<btf_vlen(proto) ?
+                  types.image.type(types.image.strip(btf_params(proto)[i].type)) : nullptr;
+              if(value==&argument && pointer && btf_is_ptr(pointer) &&
+                  !pointer->type && guarded(call))continue;
+              valid=false;break;
+            }
+            if(value!=&argument ||
+                (type && !types.equivalent(type,found->second))) {valid=false;break;}
             type=found->second;observed=true;
-            if(nullable[callee].count(i))continue;
-            bool guarded=false;
-            for(User *candidate:argument.users())if(auto *compare=nullComparison(candidate,&argument))
-              for(User *use:compare->users())if(auto *branch=dyn_cast<BranchInst>(use)) {
-                if(!branch->isConditional() || branch->getCondition()!=compare)continue;
-                unsigned nonNull=compare->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
-                guarded |= dominance.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(nonNull)),call->getParent());
-              }
-            if(!guarded){valid=false;break;}
+            if(!nullable[callee].count(i) && !guarded(call)){valid=false;break;}
           }
           if(!valid)break;
+         }
         }
         if(valid && observed && type)select(argument.getArgNo(),type,true);
       }

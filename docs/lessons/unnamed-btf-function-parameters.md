@@ -123,3 +123,16 @@ against separate native KVM. No BTF is dropped or fabricated, and source loop
 cuts/encoding remain unchanged. The [attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
 keeps the relocation failure distinct from the preceding private-writer
 verifier refusals and the final named global checks.
+
+
+## Guarded object representative recurrence, 2026-10-14
+
+The [guarded-object pair/CSV](../../experiments/u-imports/guarded-object-inputs-20261014/analysis.md)
+initially described the helper but omitted the generated main context parameter
+name. BTF returned `Invalid arg#1`, libbpf discarded optional BTF and authority
+preparation failed. That attempt checked no independent helper and executed no
+BPF. Retaining the main parameter's debug variable restored the intended mode;
+a later context-output restriction was fixed in the diagnostic return transport,
+without changing the helper body. The final named helper admits and matches
+2,048 separate-native records. Initial units and receipts remain compressed
+alongside the final receipts; neither earlier failure receives admission credit.
