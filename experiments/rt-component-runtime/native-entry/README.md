@@ -68,3 +68,8 @@ their shared compiled helper to the eight-entry group. Separate native/eBPF
 KVM matches 256 mapping split/merge cases and passes 88 checks, plus a fresh
 83-check initial-publication regression. Distinct source BTF graphs stay in
 separate adapter source units before linking into one object.
+
+[Two simultaneous components](multi-README.md) runs the eight-entry group and
+the three-entry filesystem group together, with separate compiled journals,
+objects and epochs. KVM passes 138 checks, sixteen held switches and sixteen
+partial-update reversals; standalone VMA regression passes 88 checks.

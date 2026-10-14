@@ -1,0 +1,4 @@
+input,byte_equal,previous
+source.bc,1,results/rt-busybox-vma-20261014-04
+fields1.tsv,1,results/rt-busybox-vma-20261014-04
+fields2.tsv,1,results/rt-busybox-vma-20261014-04

@@ -16,7 +16,7 @@ extern int shmem_file_open(struct inode *,struct file *);
 #define RT_OPEN shmem_file_open
 #endif
 struct observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;
-#ifdef RT_BUSYBOX_SETUP
+#if defined(RT_BUSYBOX_SETUP) || defined(RT_SECONDARY_OBSERVE)
  unsigned long long busybox;
 #endif
 };
@@ -46,7 +46,7 @@ static struct observation pelt __attribute__((section(".data.pelt")))={0};
 #endif
 #endif
 static const volatile struct setting setting __attribute__((section(".data.setting")))={0};
-#ifdef RT_BUSYBOX_SETUP
+#if defined(RT_BUSYBOX_SETUP) || defined(RT_SECONDARY_OBSERVE)
 static long (*get_comm)(void *,unsigned)=(void *)16;
 #define RECORD_BUSYBOX(o) do {char comm[16]={0};get_comm(comm,16);if(__builtin_memcmp(comm,"busybox",8)==0)__sync_fetch_and_add(&(o).busybox,1);}while(0)
 #endif
@@ -65,6 +65,9 @@ static long delay(unsigned ordinal,void *unused)
 #ifndef RT_BUSYBOX_SETUP
 __attribute__((section("fentry/inode_just_drop"),used)) long rt_drop(unsigned long long *ctx)
 {
+#ifdef RT_SECONDARY_OBSERVE
+ RECORD_BUSYBOX(drop);
+#endif
  __sync_fetch_and_add(&drop.entered,1);int r=RT_DROP((struct inode *)ctx[0]);
  if(!r)__sync_fetch_and_add(&drop.zero,1);else __sync_fetch_and_add(&drop.nonzero,1);
  if(r!=1)__sync_fetch_and_add(&drop.bad,1);
@@ -72,6 +75,9 @@ __attribute__((section("fentry/inode_just_drop"),used)) long rt_drop(unsigned lo
 }
 __attribute__((section("fentry/pid_delete_dentry"),used)) long rt_delete(unsigned long long *ctx)
 {
+#ifdef RT_SECONDARY_OBSERVE
+ RECORD_BUSYBOX(del);
+#endif
  __sync_fetch_and_add(&del.entered,1);int r=RT_DELETE((const struct dentry *)ctx[0]);
  if(!r)__sync_fetch_and_add(&del.zero,1);else __sync_fetch_and_add(&del.nonzero,1);
  if(r!=0 && r!=1)__sync_fetch_and_add(&del.bad,1);
@@ -79,6 +85,9 @@ __attribute__((section("fentry/pid_delete_dentry"),used)) long rt_delete(unsigne
 }
 __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned long long *ctx)
 {
+#ifdef RT_SECONDARY_OBSERVE
+ RECORD_BUSYBOX(open);
+#endif
  __sync_fetch_and_add(&open.entered,1);unsigned tid=(unsigned)task_id();int held=0;
  for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
  if(held){open.first=RT_VERSION;__sync_fetch_and_add(&open.held_entered,1);loop(1048576,delay,(void *)0,0);}

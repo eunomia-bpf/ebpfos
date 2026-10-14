@@ -1,0 +1,3 @@
+implementation,removals,reactivations,partial_bind_rollbacks,absent_cases,absent_workloads,failures
+native,0,0,0,256,8,0
+compiled,9,8,8,256,8,0

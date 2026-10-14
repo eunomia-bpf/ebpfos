@@ -22,7 +22,11 @@ struct rt_native_state {
  unsigned count;
  unsigned next[8];
 };
-struct rt_native_request {unsigned operation,index,fd,epoch;int result;};
+struct rt_native_request {unsigned operation,index,fd,epoch;int result;
+#ifdef RT_MULTIPLE_COMPONENTS
+ unsigned group;
+#endif
+};
 extern struct rt_native_state rt_native_state;
 extern struct ebpfos_tracing_set rt_native_set;
 int rt_native_manager(struct rt_native_request *);

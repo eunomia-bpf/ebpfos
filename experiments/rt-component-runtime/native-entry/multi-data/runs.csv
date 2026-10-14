@@ -1,0 +1,4 @@
+run,execution,result
+results/rt-busybox-multi-20261014-01,host,C++ rt_native_state variable hides type tag; no KVM
+results/rt-busybox-multi-20261014-02,separate native and compiled KVM,138 checks pass
+results/rt-multi-vma-regression-20261014-01,separate native and compiled KVM,88 standalone VMA checks pass

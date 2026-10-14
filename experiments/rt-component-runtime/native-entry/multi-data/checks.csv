@@ -1,0 +1,45 @@
+check,passed
+native eight secondary workload histories,1
+compiled eight secondary workload histories,1
+secondary BusyBox output 0,1
+secondary BusyBox output 1,1
+secondary BusyBox output 2,1
+secondary BusyBox output 3,1
+secondary BusyBox output 4,1
+secondary BusyBox output 5,1
+secondary BusyBox output 6,1
+secondary BusyBox output 7,1
+secondary absent BusyBox output,1
+secondary whole file-open call 0,1
+secondary independent epoch and rollback 0,1
+secondary whole file-open call 1,1
+secondary independent epoch and rollback 1,1
+secondary whole file-open call 2,1
+secondary independent epoch and rollback 2,1
+secondary whole file-open call 3,1
+secondary independent epoch and rollback 3,1
+secondary whole file-open call 4,1
+secondary independent epoch and rollback 4,1
+secondary whole file-open call 5,1
+secondary independent epoch and rollback 5,1
+secondary whole file-open call 6,1
+secondary independent epoch and rollback 6,1
+secondary whole file-open call 7,1
+secondary independent epoch and rollback 7,1
+54 conserved filesystem observations,1
+all three filesystem originals execute in both versions,1
+all filesystem originals have real BusyBox callers in both versions,1
+eight held file-open calls finish in their original version,1
+six real typed filesystem program loads,1
+secondary initial publication uses compiled group bind,1
+eight secondary refused updates reverse their prefix,1
+eight successful independent secondary updates,1
+three secondary synchronous inverse steps,1
+secondary removal preserves the published primary journal,1
+completed file data survives removal in both guests,1
+source.bc retains preceding original source/authority,1
+fields1.tsv retains preceding original source/authority,1
+fields2.tsv retains preceding original source/authority,1
+secondary-source.bc retains preceding original source/authority,1
+fields3.tsv retains preceding original source/authority,1
+fields4.tsv retains preceding original source/authority,1

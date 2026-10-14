@@ -589,3 +589,12 @@ that earlier stop; its original output is retained separately. Raw controls:
 The [completed-boundary refresh control/CSV](../history/wk-runs/wk-native-boundary-refresh-20261014.md) catches the same root-marking separation at the next-image handoff: the refresher forwarded the native set but dropped its preparation list, per-function declaration data and actual eBPF support. The old-function host control errors on the missing option; all four explicit new-image paths survive after repair. Thirteen transition/two per-function controls pass without compiler or KVM calls. Preserve those inputs together at the completed full-run boundary, rather than inheriting an older guest's marking. Active recipes stay frozen, and no refresh is queued before a scoped result is published.
 
 The [scoped-to-whole publication handoff/CSV](../history/wk-runs/wk-scoped-whole-refresh-20261014.md) completes that recurrence: the result publisher previously retired evidence without queuing the matching per-function boundary. After exact audited analysis/CSV push, it retains the saved preparation declaration and queues all four input paths for the sole watcher's completed full-run boundary. Nineteen publisher, thirteen transition and six scoped-queue controls pass; delayed publication preserves both intermediates and refresh state. Active recipes remain fixed and old numeric kfunc IDs are not replayed on another image.
+
+The [RT two-component check/CSVs](../../experiments/rt-component-runtime/native-entry/multi-analysis.md)
+retains a reporting recurrence: reusing an already selected source module
+skips selection and therefore produces no selection-side `calls.tsv`. The
+first extractor stops on that missing file after successful KVM execution.
+The repaired report uses captured source LLVM IR when the sidecar is absent,
+keeping local direct edges distinct from external declarations. Both input
+paths are checked without changing source, compiler transformations or
+admission; the original extraction failure stays with the raw run.

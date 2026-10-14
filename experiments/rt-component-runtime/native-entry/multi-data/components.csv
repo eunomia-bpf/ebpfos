@@ -1,0 +1,3 @@
+component,entries,objects,journal,initial_epoch,final_active_epoch,final_absent_epoch
+address-space and scheduler,8,component1.o/component2.o,rt_native_set,1,9,10
+filesystem,3,component3.o/component4.o,rt_secondary_set,1,9,10

@@ -61,7 +61,19 @@ def main():
   merge=[x for x in complete if x['entry'] in ['can_vma_merge_left','can_vma_merge_right']]
   check('both merge predicates execute both results in both versions',len(merge)==4 and all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in merge))
   with tarfile.open(a.run/'work.tar.gz') as archive:
-   edges=list(csv.DictReader(io.StringIO(archive.extractfile('work/calls.tsv').read().decode()),delimiter='\t'))
+   if 'work/calls.tsv' in archive.getnames():
+    edges=list(csv.DictReader(io.StringIO(archive.extractfile('work/calls.tsv').read().decode()),delimiter='\t'))
+   else:
+    # Reused source skips selection. Report its captured LLVM IR directly;
+    # this does not transform source or substitute for verifier admission.
+    text=raw(a.run,'source.ll');definitions=set(re.findall(r'^define[^\n]*?@([^ (]+)\(',text,re.M));caller=None;edges=[]
+    for line in text.splitlines():
+     definition=re.match(r'define.*?@([^ (]+)\(',line)
+     if definition:caller=definition[1]
+     if line=='}':caller=None
+     target=re.search(r'\bcall\b.*?@([^ (]+)\(',line)
+     if caller and target and not target[1].startswith('llvm.'):
+      edges.append(dict(caller=caller,callee=target[1],kind='compiled_direct' if target[1] in definitions else 'import_boundary'))
   tables['source-edges']=edges
   check('both VMA roots retain their compiled shared helper',len(edges)==2 and {x['caller'] for x in edges}=={'can_vma_merge_left','can_vma_merge_right'} and all(x['callee']=='is_mergeable_anon_vma' and x['kind']=='compiled_direct' for x in edges))
   tables['source-regression']=[]

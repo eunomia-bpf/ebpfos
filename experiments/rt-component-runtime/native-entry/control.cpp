@@ -41,6 +41,9 @@ static constexpr unsigned WORKERS=8;
 using Clock=std::chrono::steady_clock;
 static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d\n",name,errno);std::exit(7);}}
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
+#ifdef RT_MULTIPLE_COMPONENTS
+#include "multi_control.h"
+#endif
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
 #ifdef RT_BUSYBOX_MERGE
@@ -68,6 +71,9 @@ int main(int argc,char **argv){
  int gates[WORKERS];pid_t exec_children[WORKERS];
  for(unsigned i=0;i<WORKERS;++i){int gate[2];need(!pipe2(gate,O_CLOEXEC),"held exec pipe");pid_t pid=fork();need(pid>=0,"held exec fork");if(!pid){close(gate[1]);char start;long got=::read(gate[0],&start,1);close(gate[0]);if(got!=1)_exit(4);execl("/bin/busybox","busybox","true",(char *)nullptr);_exit(5);}close(gate[0]);gates[i]=gate[1];exec_children[i]=pid;tids[i].store(pid);}
 #endif
+#ifdef RT_MULTIPLE_COMPONENTS
+ SecondaryGroup secondary(compiled);
+#endif
  for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){
 #ifndef RT_BUSYBOX_EXEC
  tids[i].store(syscall(__NR_gettid));
@@ -89,7 +95,13 @@ done[i].store(true);});
  operations<<"trial,operation,result,elapsed_ns\n";counts<<"trial,version,entry,entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work,busybox\n";trials<<"trial,old_version,new_version,held_in_flight,update_result,update_ns,epoch,state,rollback_result,rollback_epoch,rollback_applied,held_first,held_last\n";cases<<"trial,index,write_count,read_count,content_equal,open_error\n";programs<<"version,entry,id,btf_target,slots,functions,jit_bytes\n";
  if(compiled){manager=bpf_object__open_file("/manager.o",nullptr);need(!libbpf_get_error(manager),"manager open");auto *p=bpf_object__find_program_by_name(manager,"rt_native_manager");need(p,"manager program");bpf_program__set_log_buf(p,log.data(),log.size());bpf_program__set_log_level(p,2);int r=bpf_object__load(manager);std::ofstream("/output/manager-verifier.log")<<log.data();need(!r,"manager load");bpf_program__set_log_buf(p,nullptr,0);manager_fd=bpf_program__fd(p);memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_native_state",sizeof(state));journal.locate(manager,bpf_object__find_map_by_name(manager,".data"),".data","rt_native_set",sizeof(ebpfos_tracing_set));}
  auto write=[&](){if(compiled)memory.write(&state,sizeof(state));};
- auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0){rt_native_request req={operation,index,fd,epoch,0};bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req.result;};
+ auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0,unsigned group=0){rt_native_request req={};req.operation=operation;req.index=index;req.fd=fd;req.epoch=epoch;
+#ifdef RT_MULTIPLE_COMPONENTS
+ req.group=group;
+#else
+ (void)group;
+#endif
+bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req.result;};
  auto operation=[&](int trial,unsigned op,unsigned index=0,unsigned fd=0,unsigned epoch=0){auto start=Clock::now();int r=call(op,index,fd,epoch);operations<<trial<<','<<op<<','<<r<<','<<ns(start)<<'\n';operations.flush();return r;};
  auto read=[&](unsigned v,unsigned e){Observation x={};if(compiled)obs[v][e].read(&x,sizeof(x));return x;};
  auto *types=btf__load_vmlinux_btf();need(!libbpf_get_error(types),"native BTF");
@@ -131,6 +143,9 @@ done[i].store(true);});
   }
   ebpfos_field_authority_close(authority);
  }
+#ifdef RT_MULTIPLE_COMPONENTS
+ secondary.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,1);secondary.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';secondary.operations.flush();return result;});
+#endif
  if(compiled){
   // A diagnostic literal-zero body distinguishes full replacement from the
   // legacy fmod_ret fall-through. It is not a translated Linux implementation.
@@ -183,6 +198,9 @@ done[i].store(true);});
   auto start=Clock::now();int update=0;bool in_flight=compiled&&!done[trial].load();if(compiled)update=operation(trial,6,0,0,trial+1);long long update_ns=ns(start);workers[trial].join();failures+=held_results[trial]!=0||update!=0;
   auto held_after=read(current,HELD_ENTRY);if(compiled)failures+=!in_flight||held_after.held_entered!=held_before.held_entered+1||held_after.held_completed!=held_before.held_completed+1||held_after.first!=current+1||held_after.last!=current+1;
   int status=0;need(waitpid(child,&status,0)==child,"BusyBox wait");failures+=status!=0;
+#ifdef RT_MULTIPLE_COMPONENTS
+  secondary.switch_version(trial,journal);
+#endif
   for(unsigned i=0;i<32;++i){std::string path="/tmp/rt-fs/case-"+std::to_string(i);errno=0;int fd=open(path.c_str(),O_CREAT|O_RDWR|O_TRUNC,0600),error=fd<0?errno:0;char value[32],actual[32]={};int size=snprintf(value,sizeof(value),"trial %u item %u",trial,i);long written=fd<0 ? -1 : ::write(fd,value,size),got=-1;if(fd>=0){lseek(fd,0,SEEK_SET);got=::read(fd,actual,sizeof(actual));close(fd);unlink(path.c_str());}bool same=got==size&&!memcmp(value,actual,size);failures+=written!=size||!same;cases<<trial<<','<<i<<','<<written<<','<<got<<','<<same<<','<<error<<'\n';}
 #ifdef RT_BUSYBOX_SETUP
   for(unsigned i=0;i<32;++i){std::string dir="/tmp/rt-fs/type-"+std::to_string(i),link=dir+"-link";int md=mkdir(dir.c_str(),0700),sl=symlink("input",link.c_str());struct stat ds={},ls={},ts={};need(!lstat(dir.c_str(),&ds)&&!lstat(link.c_str(),&ls)&&!stat(link.c_str(),&ts),"live inode types");failures+=md||sl||!S_ISDIR(ds.st_mode)||!S_ISLNK(ls.st_mode)||!S_ISREG(ts.st_mode);type_cases<<trial<<','<<i<<','<<md<<','<<sl<<','<<(ds.st_mode&S_IFMT)<<','<<(ls.st_mode&S_IFMT)<<','<<(ts.st_mode&S_IFMT)<<'\n';need(!unlink(link.c_str())&&!rmdir(dir.c_str()),"type cleanup");}type_cases.flush();
@@ -242,6 +260,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
   if(e>=3)failures+=x.bad;else
 #endif
   failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}}
+#ifdef RT_MULTIPLE_COMPONENTS
+  secondary.check_retired(trial);
+#endif
   counts.flush();current=next;
  }
 #ifdef RT_LIFECYCLE
@@ -311,6 +332,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
  std::ofstream("/output/lifecycle-verdict.csv")<<"implementation,removals,reactivations,partial_bind_rollbacks,absent_cases,absent_workloads,failures\n"<<(compiled?"compiled":"native")<<','<<(compiled?9:0)<<','<<(compiled?8:0)<<','<<(compiled?8:0)<<",256,8,"<<failures<<'\n';
 
 #else
+#ifdef RT_MULTIPLE_COMPONENTS
+ secondary.remove(journal);
+#endif
  if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));
 #ifdef RT_BUSYBOX_SETUP
  need(!operation(8,10,0,0,last.epoch),"group inverse begin");for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,11,0,0,last.epoch),"group inverse step");

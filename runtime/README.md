@@ -598,3 +598,8 @@ The [eight-entry BusyBox VMA run](../experiments/rt-component-runtime/native-ent
 uses the existing compiled publication ledger for two more original Linux
 entries and their local helper. Mapping split/merge results match separate
 native Linux; layouts and publication semantics stay compatible.
+
+The [two-component BusyBox run](../experiments/rt-component-runtime/native-entry/multi-analysis.md)
+instantiates the compiled tracing-set API independently for eight-entry and
+three-entry components. Each has its own journal and epoch; source calls have
+no journal lookup. Compatible switching and removal pass KVM differentials.

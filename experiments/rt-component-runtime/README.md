@@ -2418,3 +2418,8 @@ and a fresh119-check filesystem lifecycle pass, with unchanged Linux bodies.
 group to eight published entries with a shared original helper. Real KVM
 passes 88 checks and a fresh 83-check six-entry initialization regression;
 source types and write authority retain their existing checks.
+
+[Two simultaneous BusyBox components](native-entry/multi-README.md) publishes
+eleven original entries through two independent compiled registration sets.
+Separate native/eBPF KVM passes 138 checks and a fresh standalone regression
+passes 88, including removal of one component while the other stays published.
