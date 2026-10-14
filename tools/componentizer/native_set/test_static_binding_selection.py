@@ -35,4 +35,15 @@ unsigned data;
    q=subprocess.run([a.selector.resolve(),w/'plan.md',w/'base.def',w/'capture.c',elf,elf,elf,w/'out.def',elf,w/'bindings.tsv'],capture_output=True,text=True,check=True);x=json.loads(q.stdout)['entries'][0];assert (x['status']=='selected')==accepted,(i,x)
    if reason:assert x['reason']==reason,(i,x)
    print('function-template '+str(i)+' PASS '+native+' '+str(accepted))
+  # Bulk registration can retain an original pointer prototype without
+  # inventing a call contract. The original key relationship stays mandatory.
+  for native,target,accepted in [('__SCT__buffer','real_buffer',True),
+                                  ('__SCT__run','mismatch',False),
+                                  ('__SCT__missing','real_run',False)]:
+   (w/'bindings.tsv').write_text('source\tnative\trecord\tfield\nsource\t'+native+'\tBTF_FUNC\t'+target+'\n')
+   q=subprocess.run([a.selector.resolve(),'--register-static-prototypes',w/'plan.md',w/'base.def',w/'capture.c',elf,elf,elf,w/'out.def',elf,w/'bindings.tsv'],capture_output=True,text=True,check=True)
+   x=json.loads(q.stdout)['entries'][0];assert (x['status']=='selected')==accepted,x
+   if accepted:assert x['call_abi_preview']=='void-pointer extent has no BTF contract',x
+   else:assert x['reason']=='original static key does not select prototype function',x
+   print('bulk prototype PASS '+native+' '+str(accepted))
 if __name__=='__main__':main()

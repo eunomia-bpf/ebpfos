@@ -860,7 +860,17 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       if(auto *source=module.getFunction(mapping.first))
         if(ebpfos::native_set::nativeDataInitializer(*source)) {
           auto prior=source->getFnAttribute(pendingInitializer);
-          if(!source->isDeclaration() ||
+          bool callableBinding=bool(source->getMetadata("ebpfos.binding"));
+          callableBinding |= list.entries.at(mapping.second).macro=="NATIVE_STATIC_CALL";
+          // Extraction can retain the binding on the outgoing call while
+          // cutting its function body and declaration metadata.
+          for(User *user:source->users())
+            if(auto *call=dyn_cast<CallBase>(user);call && call->getMetadata("ebpfos.binding") &&
+                call->getCalledOperand()->stripPointerCasts()==source)callableBinding=true;
+          // A generated callable binding can have no body yet. Its stored
+          // source value still needs materialization before a native import;
+          // treating the declaration as a ksym would erase that obligation.
+          if(!source->isDeclaration() || callableBinding ||
              (prior.isStringAttribute() && prior.getValueAsString()==mapping.second))
             pendingSymbols.insert(mapping.second);
         }

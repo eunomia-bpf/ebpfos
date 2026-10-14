@@ -93,7 +93,9 @@ static bool originalStaticTarget(const object::ObjectFile &object,
  return keys==1 && targets==1 && target && stored==target;
 }
 int main(int argc,char **argv) {
- if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
+ bool registerStaticPrototypes=argc>1 && StringRef(argv[1])=="--register-static-prototypes";
+ if(registerStaticPrototypes){--argc;++argv;}
+ if (argc!=8 && argc!=9 && argc!=10) { errs()<<"usage: register-declared [--register-static-prototypes] PLAN BASE_DEF INLINE_CAPTURE IMAGE_BTF IMAGE_ELF INLINE_BTF OUTPUT_DEF [SOURCE_PROTO_BTF [STATIC_BINDINGS_TSV]]\n";return 2; }
  ebpfos::BTF image(argv[4]),inlined(argv[6]); if (!image.data||!inlined.data) { errs()<<image.error<<inlined.error;return 1; }
  std::unique_ptr<ebpfos::BTF> source; if (argc>=9) { source=std::make_unique<ebpfos::BTF>(argv[8]); if (!source->data) { errs()<<source->error; return 1; } }
  auto object=object::ObjectFile::createObjectFile(argv[5]); if (!object) { errs()<<toString(object.takeError());return 1; }
@@ -144,7 +146,15 @@ int main(int argc,char **argv) {
    else if(entry.record=="BTF_FUNC" &&
        (!code.count(entry.field) || !originalStaticTarget(*object->getBinary(),entry)))
     why="original static key does not select prototype function";
-   else why=unsupported(image,proto);
+   else {
+    // Registration preserves the original prototype. A missing call contract
+    // is still rejected by NativeSet/the verifier, rather than being supplied
+    // by this metadata generator. Original key/type/code checks above always
+    // apply; this mode grants no pointer extent or callable target inference.
+    auto preview=unsupported(image,proto);
+    if(registerStaticPrototypes)row["call_abi_preview"]=preview;
+    else why=preview;
+   }
    row["source"]=entry.source;row["record"]=entry.record;row["field"]=entry.field;
    if(!why.empty()){row["status"]="failed";row["reason"]=why;++failed;}
    else {

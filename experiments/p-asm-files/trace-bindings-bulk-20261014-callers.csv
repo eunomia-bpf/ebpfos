@@ -1,0 +1,22 @@
+arm,function,id,compiled,stage,message,instructions
+before,handle_softirqs,2989,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+before,do_task_dead,4408,True,compiled,,58
+before,run_timer_softirq,6320,True,compiled,,318
+before,__hrtimer_run_queues,6358,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+before,__smp_call_single_queue,6711,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+before,__zap_vma_range,11925,False,native-boundary,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,
+before,copy_page_range,11989,True,compiled,,1348
+initial_regression,handle_softirqs,2989,False,types,LLVM ERROR: native function __SCT__tp_func_softirq_entry: unmaterialized native function address in global initializer __tracepoint_softirq_entry,
+initial_regression,do_task_dead,4408,False,types,LLVM ERROR: native function __SCT__tp_func_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp,
+initial_regression,run_timer_softirq,6320,False,types,LLVM ERROR: native function __SCT__tp_func_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel,
+initial_regression,__hrtimer_run_queues,6358,False,types,LLVM ERROR: native function __SCT__tp_func_hrtimer_expire_entry: unmaterialized native function address in global initializer __tracepoint_hrtimer_expire_entry,
+initial_regression,__smp_call_single_queue,6711,False,types,LLVM ERROR: native function __SCT__tp_func_csd_queue_cpu: unmaterialized native function address in global initializer __tracepoint_csd_queue_cpu,
+initial_regression,__zap_vma_range,11925,False,native-boundary,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,
+initial_regression,copy_page_range,11989,False,types,LLVM ERROR: native function __SCT__tp_func_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat,
+repaired,handle_softirqs,2989,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+repaired,do_task_dead,4408,True,compiled,,58
+repaired,run_timer_softirq,6320,True,compiled,,318
+repaired,__hrtimer_run_queues,6358,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+repaired,__smp_call_single_queue,6711,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+repaired,__zap_vma_range,11925,False,native-boundary,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,
+repaired,copy_page_range,11989,True,compiled,,1348

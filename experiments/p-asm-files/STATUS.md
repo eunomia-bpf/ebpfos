@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Bulk tracepoint bindings/CSVs](trace-bindings-bulk-20261014.md): 178 original
+trampolines registered; owned KVM1,778 IDs/register0, all1,600 old BTF graphs
+unchanged. Seven BusyBox direct callers compile3→3; initializer deferral recovers
+all3 initial losses, no new caller admission measured.112 import/18 selector
+controls. No per-entry tests. SC keeps targets/stored values; V call contracts.
+WK next `.build/p-trace-bindings-bulk-20261014/image` SHA1a673131a445,
+`trace-bindings-bulk-20261014.def`, candidate compiler in the same build directory.
+
 [Original hardware bulk/CSVs](native-hardware-bulk-20261014.md): five new
 bindings; owned KVM1,600 IDs/register0, all1,595 old prototype graphs unchanged.
 Three source callers (185/184/183 overlapping paths) gain10 native calls but

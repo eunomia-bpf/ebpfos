@@ -4,6 +4,18 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [bulk tracepoint binding report/CSVs](../../experiments/p-asm-files/trace-bindings-bulk-20261014.md)
+registers178 original static-call trampolines but initially loses3 of7 caller
+compilations: a declaration-only binding still occurs in a live tracepoint
+initializer. Extraction retains binding metadata on the outgoing call while
+cutting the callee's metadata; some stored static-call declarations retain
+neither. Deferral must recognize call metadata and the checked static-call
+registration as well as source definitions/prior deferral attributes. Six
+stored-declaration controls and the existing import refusals pass; all3 losses
+recover, compilation3→3. KVM registers1,778 IDs without executing a caller.
+Registration does not supply pointer extents, wide-argument ABI or callable
+value storage. Raw: `results/p-trace-bindings-bulk-20261014/`.
+
 The [October 14 ops-address group/CSV](../../experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md)
 checks all ten BusyBox compiler refusals involving native function addresses
 in retained tables. Address-only equality users bind the original allocated
