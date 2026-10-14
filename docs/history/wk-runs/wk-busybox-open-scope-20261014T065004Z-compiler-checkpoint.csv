@@ -1,0 +1,24 @@
+function,movement,previous_compiled,current_compiled,cause,owner
+attach_recursive_mnt,gained,False,True,,
+post_init_entity_util_avg,gained,False,True,,
+update_other_load_avgs,gained,False,True,,
+___slab_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__kmalloc_cache_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__kmalloc_cache_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__kmalloc_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__kmalloc_node_track_caller_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__kmalloc_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+__send_signal_locked,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+alloc_vmap_area,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+do_sigaction,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+free_slab,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+kmem_cache_alloc_lru_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+kmem_cache_alloc_node_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+kmem_cache_alloc_noprof,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+pcpu_block_update_hint_alloc,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+perf_event_init_task,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+redirected_tty_write,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+shmem_fault,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+shmem_file_read_iter,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+shmem_file_splice_read,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
+update_wall_time,lost,True,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V
