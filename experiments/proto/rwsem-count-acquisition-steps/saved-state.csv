@@ -1,0 +1,11 @@
+word,bytes,definition
+0,8,count argument;fixture scalar address
+1,8,unused
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,0 blocked or1 acquired;sentinel while pending
+6,8,captured count address
+7,8,initial volatile i64 read
+8,8,current exchange observed i64
+9,8,retry PHI:initial word7;cut word8 copied before pending

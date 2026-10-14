@@ -56,3 +56,22 @@ The C++ lowering removed only proven unused declarations after ordinary IR clean
 ## Notice it early
 
 Compare executable and BTF/debug relocations, then inspect actual reachable IR users. Keep one live and one volatile negative control while testing dead, unreachable and assumption-only declarations. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+
+## Unused initializer graphs after outlining a count region, October 14
+
+The [rwsem count-region prototype/CSVs](../../experiments/proto/rwsem-count-acquisition-steps/README.md)
+removes the full caller from its isolated module, but hidden task/global
+initializer graphs remain external roots. They introduce native-link imports
+for init_stack, init_top_pgt and scheduling symbols even though the selected
+count region has no global access. Checking only use_empty misses references
+inside that unused graph. Internalizing definitions in this isolated selected
+module, then ordinary global DCE, removes the graph while retaining every
+actual region instruction. This is not permission to discard exports or live
+source data in a whole-image module.
+
+Raw `results/proto-rwsem-count-20261014-02/` stops before KVM; `-03/` matches
+1,152 original count regions and2,304 compiled comparisons, full images and
+6,210 pending frames. Fourteen instruction sections/symbolic relocation tables
+match before/after cleanup. Raw relocation bytes differ only because symbol
+indices are renumbered. No substitute extern or new native binding is added;
+full caller preemption/owner effects remain outside this prototype's claim.

@@ -1,0 +1,15 @@
+object,section,before_bytes,after_bytes,same,comparison
+native.o,.text,209,209,1,instruction_bytes
+native.o,.rela.text,96,96,1,symbolic_targets
+0.o,.text,1680,1680,1,instruction_bytes
+0.o,syscall,32,32,1,instruction_bytes
+0.o,.rel.text,224,224,1,symbolic_targets
+0.o,.relsyscall,32,32,1,symbolic_targets
+1.o,.text,1832,1832,1,instruction_bytes
+1.o,syscall,32,32,1,instruction_bytes
+1.o,.rel.text,224,224,1,symbolic_targets
+1.o,.relsyscall,32,32,1,symbolic_targets
+16.o,.text,2336,2336,1,instruction_bytes
+16.o,syscall,32,32,1,instruction_bytes
+16.o,.rel.text,480,480,1,symbolic_targets
+16.o,.relsyscall,32,32,1,symbolic_targets

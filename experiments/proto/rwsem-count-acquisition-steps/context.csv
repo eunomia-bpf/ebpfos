@@ -1,0 +1,6 @@
+key,value
+function,down_read_trylock
+image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+scope,Original source count-acquisition region only in separate native/compiled KVM guests;failed exchange mask exits and 64-bit counts;full caller preemption/owner effects outside region;no new operations
+source,/workspaces/repository/results/proto-down-read-trylock-20261014-preflight/source.bc.gz

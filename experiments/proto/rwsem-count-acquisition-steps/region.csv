@@ -1,0 +1,5 @@
+part,source_blocks,meaning
+selected region,bb.0 after preempt prefix;bb.1;bb.2,original volatile read/masks/add nuw/actual exchange;source success/failure exits become1/0
+outside prefix,bb.0 before volatile read,preempt-count increment and compiler barrier;not executed in this prototype
+outside success,bb.3,current-task read and owner-field update;still required by full caller
+outside common suffix,bb.4;bb.5;bb.6,"source result join,barrier,preempt-count decrement,possible schedule thunk and final return;not executed"

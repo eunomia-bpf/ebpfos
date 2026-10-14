@@ -1,0 +1,2 @@
+phase,original_latch,header,cut,edge_copy,resume
+1,down_read_trylock.bb.2,down_read_trylock.bb.1,failed exchange observed word has no0x8000000000000007 bits,word8->word9 before phase1/pending,expected=word9;desired=expected+256;no initial count reload;no mask applied to desired

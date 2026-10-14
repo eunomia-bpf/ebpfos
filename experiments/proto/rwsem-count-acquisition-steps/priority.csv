@@ -1,0 +1,2 @@
+wk_run,function,cause,overlapping_busybox_paths,original_admission_gain
+wk-busybox-open-scope-20261014T163005Z,down_read_trylock,loop_bound: infinite loop detected at insn #,125,0

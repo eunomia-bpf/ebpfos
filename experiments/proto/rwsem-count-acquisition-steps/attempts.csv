@@ -1,0 +1,5 @@
+raw,stage,result
+results/proto-down-read-trylock-20261014-preflight,earlier full-body inspection,four missing preemption/current-task bindings;no KVM;already cited by inode-query prototype
+results/proto-rwsem-count-20261014-01,selection guard,historical row is a different cause;stops before compiler/KVM;switch to current163005Z row
+results/proto-rwsem-count-20261014-02,region build,count forms emit;unreferenced task-global initializer graph survives DCE and breaks native link;no KVM
+results/proto-rwsem-count-20261014-03,scope-pruned count-region KVM pair,1152 originals;2304 compiled comparisons;no errors;full caller remains outside scope
