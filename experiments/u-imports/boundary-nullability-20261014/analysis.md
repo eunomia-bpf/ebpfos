@@ -1,12 +1,21 @@
 # Preserve original caller nullability before the native boundary
 
-The largest U ownership group, **20 functions**, gains **one independently
+The selected WK144219 ownership group, **20 functions**, gains **one independently
 verified body and one complete KVM load: `has_pid_permissions`**. No admissions
 are lost. Nineteen ELFs and all20 field-authority tables stay byte-identical;
 all20 original function bodies compare unchanged with LLVM's function diff.
 The [CSV](data.csv) retains all40 verdicts, four invalid caller refusals, the
 baseline representative refusal, two source facts and2,048 differential records.
 WK acceptance remains pending; this is scoped feedback, not a new BusyBox total.
+
+WK163005 was published during this step's commit. Its largest U group is now
+**19 ownership failures**, all included in this20-function pair; the scoped gain
+is within those19. [Current membership](wk-current.csv) records `free_fs_struct`
+moving to V's earlier typed-caller stop, without admission. U owns51 failures
+and loses no admitted body; WK assigns its sole admission loss (`cputime_adjust`)
+to V. Both allocator stops remain as stated below. This readback adds no compiler
+or KVM run and does not transfer the old-image gain to the new image. WK163005's
+compiler predates this rule and still rejects `has_pid_permissions`.
 
 Two generic compiler gaps caused the missing contract. The shared source proof
 refused pointer members extracted from ordinary aggregate call returns, even

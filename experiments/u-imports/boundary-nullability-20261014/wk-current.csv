@@ -1,0 +1,21 @@
+function,current_owner,normalized_cause,in_current_ownership_group,covered_by_paired_scope
+____fput,U,ownership: # must be referenced or trusted,True,True
+__kmem_cache_free_bulk,U,ownership: # must be referenced or trusted,True,True
+add_wait_queue,U,ownership: # must be referenced or trusted,True,True
+delayed_put_pid,U,ownership: # must be referenced or trusted,True,True
+do_open_execat,U,ownership: # must be referenced or trusted,True,True
+do_truncate,U,ownership: # must be referenced or trusted,True,True
+flush_thread,U,ownership: # must be referenced or trusted,True,True
+free_fs_struct,V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False,True
+free_uid,U,ownership: # must be referenced or trusted,True,True
+has_pid_permissions,U,ownership: # must be referenced or trusted,True,True
+invoke_rcu_core,U,ownership: # must be referenced or trusted,True,True
+irq_exit_rcu,U,ownership: # must be referenced or trusted,True,True
+kmem_cache_free_bulk,U,ownership: # must be referenced or trusted,True,True
+may_setattr,U,ownership: # must be referenced or trusted,True,True
+mlock_drain_local,U,ownership: # must be referenced or trusted,True,True
+perf_event_task_tick,U,ownership: # must be referenced or trusted,True,True
+proc_invalidate_siblings_dcache,U,ownership: # must be referenced or trusted,True,True
+serial8250_handle_irq,U,ownership: # must be referenced or trusted,True,True
+unshare_fd,U,ownership: # must be referenced or trusted,True,True
+vfs_statx,U,ownership: # must be referenced or trusted,True,True
