@@ -1,0 +1,3 @@
+/* The execution image already registers this original native dependency.
+ * The admitted randomize_page body remains compiled in this component. */
+NATIVE_FUNCTION("get_random_u64", get_random_u64, KF_DESTRUCTIVE)

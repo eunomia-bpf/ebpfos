@@ -1,0 +1,12 @@
+scope,checks,fresh_execution
+native_import_candidates,411,1
+fault,61,1
+process_wait,47,1
+allocator,39,1
+filesystem,44,1
+primary_and_verifier,107,1
+fresh_preceding_fault,61,1
+fresh_preceding_process_wait,47,1
+fresh_preceding_allocator,39,1
+fresh_preceding_filesystem,44,1
+fresh_preceding_primary_and_verifier,102,1

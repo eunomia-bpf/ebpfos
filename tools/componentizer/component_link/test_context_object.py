@@ -10,7 +10,7 @@ def main():
   source.write_text('''@owned = global i64 0
 @private_data = global i64 1
 @pointer_cell = global ptr null
-define i64 @entry(ptr %p) {
+define i64 @entry(ptr %p) section "fentry/native_root" {
  %v = call i64 @reader(ptr %p)
  %r = call i64 @member(i64 %v)
  %s = call i64 @calculation(i64 %r)
@@ -21,17 +21,18 @@ define void @pointer_choice(i1 %condition) {
  store ptr %pointer, ptr @pointer_cell
  ret void
 }
-define i64 @member(i64 %v) { ret i64 %v }
-define i64 @calculation(i64 %v) #1 { %r = add i64 %v, 1
+define i64 @member(i64 %v) section "fexit/native_root" { ret i64 %v }
+define i64 @calculation(i64 %v) #1 section ".text.calculation" { %r = add i64 %v, 1
  ret i64 %r }
 define i64 @memory_reader(i64 %v) #2 { %r = load i64, ptr @private_data
  ret i64 %r }
 define i64 @pointer_calculation(ptr %v) #1 { %r = ptrtoint ptr %v to i64
  ret i64 %r }
-define linkonce_odr i64 @reader(ptr %p) #0 !dbg !4 {
+define linkonce_odr i64 @reader(ptr %p) #0 section "fexit/native_reader" !dbg !4 {
  %v = load volatile i64, ptr %p, !dbg !9
  ret i64 %v, !dbg !9
 }
+declare i64 @native_word() section ".ksyms"
 attributes #0 = { noinline "ebpfos.checked.read" }
 attributes #1 = { noinline memory(none) }
 attributes #2 = { noinline memory(read) }
@@ -64,7 +65,12 @@ attributes #2 = { noinline memory(read) }
   assert '"ebpfos.checked.read"' in text and '!"arg:untrusted"' in text
   assert '@owned = global' in text and '@private_data = internal global' in text
   assert 'load volatile i64' in text and 'define i64 @entry(' in text
+  lines=text.splitlines()
+  assert 'section "fentry/native_root"' in next(line for line in lines if line.startswith('define ') and '@entry(' in line)
+  for name in ['member','calculation','reader']:
+   assert 'section ".text"' in next(line for line in lines if line.startswith('define ') and '@'+name+'(' in line),name
+  assert 'declare i64 @native_word() section ".ksyms"' in text
   assembly=subprocess.check_output(['llc-18','-mtriple=bpf','-mcpu=v3',result,'-o','-'],text=True)
   assert not __import__('re').search(r'r[0-9]+ &= r[0-9]+',assembly),assembly
- print('PASS: source member internal; checked reader global; untrusted BTF debug tag, volatile read and exported data preserved; pure scalar global; memory/pointer computations internal; pointer alternatives use CFG/PHI and BPF emits no register mask')
+ print('PASS: only declared program roots retain entry sections; members use .text and native declarations retain .ksyms; source member internal; checked reader global; untrusted BTF debug tag, volatile read and exported data preserved; pure scalar global; memory/pointer computations internal; pointer alternatives use CFG/PHI and BPF emits no register mask')
 if __name__=='__main__':main()

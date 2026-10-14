@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,args,source,unit,reason,actual_entry_admitted,actual_entry_published
+randomize_page,True,True,True,admitted,admitted,,,,,20261014T200028Z,55839,23063,2,mm/util.c,/var/tmp/sc-native-inline-cr4-20261012/image/mm/util.o,actual BusyBox exec; admitted scalar source with an already registered native RNG dependency,0,0

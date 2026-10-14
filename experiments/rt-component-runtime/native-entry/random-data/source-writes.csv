@@ -1,0 +1,2 @@
+function,kernel_write_spans,source_registrations,native_dependencies,native_dependency,native_dependency_btf,native_dependency_proto,source_algorithm_changed,new_koperations,private_rng_calls_completed,completed_rng_effects_rolled_back
+randomize_page,0,0,1,get_random_u64,46602,1102,0,0,128,0

@@ -60,6 +60,13 @@ int main(int argc,char **argv) {
   return exports.count(value.getName().str()) ||
     calculation || (function && function->hasFnAttribute("ebpfos.checked.read"));
  });
+ // Cloning a source entry can copy its ELF section onto a generated helper.
+ // Only the declared roots are programs; their callees belong to .text.
+ // Keep external native declarations in .ksyms for checked relocation.
+ for (llvm::Function &function : *module)
+  if (!function.isDeclaration() && !exports.count(function.getName().str()) &&
+      function.hasSection() && function.getSection() != ".text")
+   function.setSection(".text");
  std::error_code error;llvm::raw_fd_ostream output(argv[2],error,llvm::sys::fs::OF_None);
  if(error){llvm::errs()<<error.message()<<'\n';return 1;}
  llvm::WriteBitcodeToFile(*module,output);return 0;

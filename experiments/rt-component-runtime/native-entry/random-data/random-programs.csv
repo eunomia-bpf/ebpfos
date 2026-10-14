@@ -1,0 +1,5 @@
+version,entry,fd,id,type,btf_target,slots,functions,jit_bytes,implementation
+1,randomize_page-private,194,48,31,0,104,3,527,compiled
+2,randomize_page-private,197,50,31,0,104,3,527,compiled
+1,randomize_page-private,194,48,31,0,104,3,527,compiled
+2,randomize_page-private,197,50,31,0,104,3,527,compiled

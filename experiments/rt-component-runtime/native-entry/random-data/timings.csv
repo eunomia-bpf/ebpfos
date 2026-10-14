@@ -1,0 +1,4 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+refused_native_import,2,557933,1208233.5,1858534
+private_native_import,2,2093978,2177260.5,2260543
+stale_candidate_cleanup,1,890,890,890

@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+fault_entry_switch,compiled,8,168004140,359381370.0,363831180
+fault_entry_removal,compiled,1,184657330,184657330,184657330
+map_fault_read_unmap_32_pages,native,8,84900,126735.0,170940
+map_fault_read_unmap_32_pages,compiled,8,91350,138930.0,169100

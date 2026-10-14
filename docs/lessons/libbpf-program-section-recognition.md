@@ -39,3 +39,9 @@ The trial used the existing `syscall` section for diagnostic submission and reta
 ## Notice it early
 
 Inspect which programs libbpf discovers and their actual program types before a cohort load. Keep ordinary `.text` subprograms, map-only objects, unrecognized entries and valid submitted programs separate. Preserve loader diagnostics and the later stock verdict; `F_GUEST_END` or a carrier exit only says the harness finished. [Both saved attempts and outcomes](../history/data/u-imports-typed-entry-20261002.tar.gz.diagnostics.csv), [source package scope](https://github.com/eunomia-bpf/ebpfos/blob/8a4514957e191d49ca04ccd87082fb578e079029/experiments/u-imports/P-TYPED-ENTRY-ADMISSION.md).
+
+## A loop helper inherited a tracing entry section, October 14
+
+The [RT native-import candidate/CSVs](../../experiments/rt-component-runtime/native-entry/random-analysis.md) encounters the same section boundary after loop outlining. A generated rt_random_after.bounded.step retains fexit/randomize_page; libbpf refuses its relocation before checking the observer. The product C++ context packager now moves defined non-root functions with inherited sections to .text, preserves declared program roots, and leaves native .ksyms declarations intact. The focused regression fails with the old packager on the member section and passes with the repair, alongside existing reader/type/pointer checks. Actual native observers then load and run in KVM; the five live BusyBox groups also pass with the repaired packager.
+
+Raw results/rt-busybox-random-20261014-01/ retains the original loader failure; -07/ retains the successful section repair and later native-import context refusals. Recognized sections let checking reach the intended body; they do not supply an execution-context contract or establish admission of a replacement entry. No verifier rule changes.

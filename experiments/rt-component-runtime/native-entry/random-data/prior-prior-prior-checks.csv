@@ -1,0 +1,40 @@
+check,passed
+native complete workload,1
+native eight allocator trials,1
+compiled complete workload,1
+compiled eight allocator trials,1
+allocator BusyBox result 0,1
+allocator BusyBox result 1,1
+allocator BusyBox result 2,1
+allocator BusyBox result 3,1
+allocator BusyBox result 4,1
+allocator BusyBox result 5,1
+allocator BusyBox result 6,1
+allocator BusyBox result 7,1
+allocator absence workload matches native,1
+allocator whole-call switch 0,1
+allocator whole-call switch 1,1
+allocator whole-call switch 2,1
+allocator whole-call switch 3,1
+allocator whole-call switch 4,1
+allocator whole-call switch 5,1
+allocator whole-call switch 6,1
+allocator whole-call switch 7,1
+18 allocator observation records,1
+both actual allocator versions run from BusyBox,1
+final allocator calls conserved,1
+eight old allocator calls complete in their version,1
+two actual typed allocator loads,1
+missing source writer authority rejects,1
+allocator compiled initial set publication,1
+eight allocator compiled updates,1
+one allocator compiled inverse,1
+allocator absent at10 preserves both other journals,1
+32 complete native allocator state transitions,1
+64 original allocator state differentials,1
+source.bc unchanged for existing components,1
+secondary-source.bc unchanged for existing components,1
+fields1.tsv unchanged for existing components,1
+fields2.tsv unchanged for existing components,1
+fields3.tsv unchanged for existing components,1
+fields4.tsv unchanged for existing components,1

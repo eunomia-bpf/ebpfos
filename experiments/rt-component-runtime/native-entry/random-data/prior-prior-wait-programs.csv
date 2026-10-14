@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,pid_child_should_wake,37,53902,375,9,2051,compiled
+2,pid_child_should_wake,39,53902,376,9,2061,compiled

@@ -14,6 +14,9 @@ struct ebpfos_tracing_set rt_wait_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #ifdef RT_BUSYBOX_FAULT
 struct ebpfos_tracing_set rt_fault_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #endif
+#ifdef RT_BUSYBOX_RANDOM
+struct ebpfos_program_batch rt_boundary_candidates;
+#endif
 #ifdef RT_PREPARE_TEST
 struct ebpfos_program_batch rt_candidates;
 #endif
@@ -44,6 +47,10 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  if(s->description.instructions>2048 || s->description.functions>64 || s->count>128)return -22;
  struct ebpfos_tracing_binding *b=&set->bindings[r->index];
  switch(r->operation){
+#ifdef RT_BUSYBOX_RANDOM
+ case 20:r->result=ebpfos_program_batch_load(&rt_boundary_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
+ case 21:r->result=ebpfos_program_batch_release(&rt_boundary_candidates,r->epoch);break;
+#endif
 #ifdef RT_STEPPED_UPDATE
  case 15:r->result=ebpfos_tracing_set_update_begin(set,s->next,r->epoch);r->token=set->update_token;break;
  case 16:r->result=ebpfos_tracing_set_update_step(set,r->token);break;

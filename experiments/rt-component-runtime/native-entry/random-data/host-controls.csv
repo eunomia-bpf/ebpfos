@@ -1,0 +1,3 @@
+control,result,executed_kvm
+section-placement old packager,expected assertion failure on member section,0
+section-placement repaired packager,passes section/type/reader/pointer CFG regression and BPF code generation,0

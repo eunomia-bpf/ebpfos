@@ -50,6 +50,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "wait_control.h"
 #ifdef RT_BUSYBOX_FAULT
 #include "fault_control.h"
+#ifdef RT_BUSYBOX_RANDOM
+#include "random_control.h"
+#endif
 #endif
 #endif
 #endif
@@ -105,6 +108,9 @@ int main(int argc,char **argv){
 #ifdef RT_BUSYBOX_ALLOCATOR
 #ifdef RT_BUSYBOX_WAIT
 #ifdef RT_BUSYBOX_FAULT
+#ifdef RT_BUSYBOX_RANDOM
+ RandomGroup random_group(compiled);
+#endif
  FaultGroup fault_group(compiled);
  struct rlimit core_limit={0,0};need(!setrlimit(RLIMIT_CORE,&core_limit),"disable fault case cores");
 #endif
@@ -245,6 +251,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #endif
 #ifdef RT_BUSYBOX_FAULT
  fault_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,4);fault_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';fault_group.operations.flush();return result;});
+#endif
+#ifdef RT_BUSYBOX_RANDOM
+ random_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,0);random_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';random_group.operations.flush();return result;});
 #endif
 #ifdef RT_STEPPED_UPDATE
 #ifdef RT_RECOVERY_STEPS
@@ -422,6 +431,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #ifdef RT_BUSYBOX_ALLOCATOR
 #ifdef RT_BUSYBOX_WAIT
 #ifdef RT_BUSYBOX_FAULT
+#ifdef RT_BUSYBOX_RANDOM
+ random_group.finish();
+#endif
  fault_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal);
 #endif
  wait_group.remove(journal,secondary.journal,allocator_group.journal);

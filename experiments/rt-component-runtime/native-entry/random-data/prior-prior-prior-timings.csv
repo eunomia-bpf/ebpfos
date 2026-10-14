@@ -1,0 +1,3 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+allocator_switch,8,449561820,457054025.0,467558110
+allocator_removal,1,286128210,286128210,286128210
