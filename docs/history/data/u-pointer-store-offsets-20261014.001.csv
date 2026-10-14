@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv.length,16
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[1],-enable-kvm
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[2],-cpu
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[3],host
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[4],-smp
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[5],4
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[6],-m
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[7],1024
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[8],-kernel
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[9],.build/p-native-source-frontier-20261014/image/arch/x86/boot/bzImage
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[10],-initrd
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-pointer-store-offsets-20261014/guests/before-initramfs.gz
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[12],-append
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[14],-nographic
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,argv[15],-no-reboot
+u-pointer-store-offsets-20261014/before-command.json.gz,0,json,image_sha256,ab3876d42ecbddc21bed62cc11a64e4af4526d9bbb37c6bedc1ee8b79a4812c9
+u-pointer-store-offsets-20261014/before-identity.json.gz,0,json,image,.build/p-native-source-frontier-20261014/image/arch/x86/boot/bzImage
+u-pointer-store-offsets-20261014/before-identity.json.gz,0,json,image_sha256,ab3876d42ecbddc21bed62cc11a64e4af4526d9bbb37c6bedc1ee8b79a4812c9
+u-pointer-store-offsets-20261014/before-identity.json.gz,0,json,source_sha256,af19b62c37e9c67560899be3b057b2e7c95010d7209d519ffe330dd00042f6a3
+u-pointer-store-offsets-20261014:artifact-counts,0,json,regular_files,4
+u-pointer-store-offsets-20261014:artifact-counts,0,json,member_bytes,2539
+u-pointer-store-offsets-20261014:artifact-counts,0,json,extensions..gz,4
