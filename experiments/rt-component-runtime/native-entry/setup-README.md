@@ -26,4 +26,6 @@ C++ source/build snapshot. Compiler bundles and the image are the preceding
 runtime's retained prerequisites. `--source-group` accepts the small retained
 `source.bc.gz` if the original native units have retired. Python orchestrates;
 actual loads, publications, reversal and registration inverses execute in the
-existing compiled C runtime. Layouts stay unchanged.
+existing compiled C runtime. ELF/BTF/map preparation remains C++/libbpf
+bootstrap work; complete after-handoff preparation stays open. Layouts stay
+unchanged.

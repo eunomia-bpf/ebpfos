@@ -31,7 +31,9 @@ unchanged type versions, not an incompatible-type link or migration.
 
 No product compiler rule, kernel patch, native registration or KOperation is
 added. The existing generic `load.c`, `tracing.c` and `tracing_set.c` run as
-verified compiled C. The C++ controller supplies observation/syscall transport.
+verified compiled C. The C++ controller still prepares ELF/BTF/maps and source field tables as
+bootstrap/test machinery, then supplies observation/syscall transport. Full
+after-handoff ELF/BTF preparation remains open.
 Its manager is compiled for two entries instead of three, using the same
 bounded eight-member journal representation and algorithms. Existing source
 assembly and native-boundary policies remain unchanged.
