@@ -33,6 +33,7 @@
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
 #include "native_set/call_declarations.h"
+#include "native_set/variadic_word_calls.h"
 #include "native_set/register_results.h"
 #include "native_set/user_write_results.h"
 #include "native_set/forwarded_addresses.h"
@@ -810,6 +811,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned variadicWords=ebpfos::native_set::bindVariadicWordCalls(module,list);
+    if(variadicWords)outs()<<"{\"native_variadic_word_calls\":"<<variadicWords<<"}\n";
     unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);
     std::set<std::string> nativeSources;
     for(auto &mapping:list.sources)nativeSources.insert(mapping.first);

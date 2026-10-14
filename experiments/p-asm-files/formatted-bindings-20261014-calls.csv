@@ -1,0 +1,88 @@
+caller,callee,profile,arguments,format,reason
+get_signal,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+get_signal,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+alloc_vmap_area,__ebpfos_direct_varargs__printk,www,4,"4vmalloc_node_range for size %lu failed: Address range restricted to %#lx - %#lx
+",
+vfs_get_tree,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+uprobe_copy_process,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+uprobe_copy_process,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+note_interrupt,__ebpfos_direct_varargs__printk,w,2,"0Disabling IRQ #%d
+",
+__i8042_command,__ebpfos_direct_varargs__printk,ww,3,"7i8042: [%d] %02x -> i8042 (command)
+",
+__i8042_command,__ebpfos_direct_varargs__printk,ww,3,"7i8042: [%d] %02x -> i8042 (parameter)
+",
+__i8042_command,__ebpfos_direct_varargs__printk,ww,3,"7i8042: [%d] %02x <- i8042 (return)
+",
+__i8042_command,__ebpfos_direct_varargs__printk,w,2,,format is not a literal C string
+tsc_verify_tsc_adjust,__ebpfos_direct_varargs__printk,www,4,"4[Firmware Bug]: TSC ADJUST differs: CPU%u %lld --> %lld. Restoring
+",
+schedule_timeout,__ebpfos_direct_varargs__printk,sw,3,"3%s: wrong timeout value %lx
+",
+arch_scale_freq_tick,__ebpfos_direct_varargs__printk,,1,"4Scheduler frequency invariance went wobbly, disabling!
+",
+may_expand_vm,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+__vm_enough_memory,__ebpfos_direct_varargs__printk,sw,0,,variadic pointer is not a constant C string
+i8042_interrupt,__ebpfos_direct_varargs__printk,ww,3,"7i8042: [%d] Interrupt %d, without any data
+",
+path_mount,__ebpfos_direct_varargs__printk,,1,"4=======================================================
+WARNING: The mand mount option has been deprecated and
+         and is ignored by this kernel. Remove the mand
+         option from the mount to silence this warning.
+=======================================================
+",
+shmem_reserve_inode,__ebpfos_direct_varargs__printk,sw,3,"4%s: inode number overflow on device %d, consider using inode64 mount option
+",
+i8042_handle_data,__ebpfos_direct_varargs__printk,www,4,"7i8042: [%d] MUX error, status is %02x, data is %02x
+",
+i8042_handle_data,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+i8042_handle_data,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+i8042_handle_data,__ebpfos_direct_varargs__printk,w,2,,format is not a literal C string
+pcpu_alloc_noprof,__ebpfos_direct_varargs__printk,www,0,,variadic pointer is not a constant C string
+pcpu_alloc_noprof,__ebpfos_direct_varargs__printk,,1,"6percpu: limit reached, disable warning
+",
+free_pgd_range,__ebpfos_direct_varargs__printk,sw,0,,variadic pointer is not a constant C string
+free_pgd_range,__ebpfos_direct_varargs__printk,sw,0,,variadic pointer is not a constant C string
+mnt_warn_timestamp_expiry,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+handle_softirqs,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+__mmdrop,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+__mmdrop,__ebpfos_direct_varargs__printk,w,2,"1BUG: non-zero pgtables_bytes on freeing mm: %ld
+",
+__handle_irq_event_percpu,__ebpfos_direct_varargs__printk,w,0,,variadic pointer is not a constant C string
+do_execveat_common,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+__zap_vma_range,__ebpfos_direct_varargs__printk,sw,0,,variadic pointer is not a constant C string
+__zap_vma_range,__ebpfos_direct_varargs__printk,w,2,"1unrecognized swap entry 0x%lx
+",
+__timekeeping_advance,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+__sysvec_apic_timer_interrupt,__ebpfos_direct_varargs__printk,w,2,"4Spurious LAPIC timer interrupt on cpu %d
+",
+file_tty_write,__ebpfos_direct_varargs__printk,wws,4,"4(%d:%d): %s: NULL tty
+",
+file_tty_write,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+cap_bprm_creds_from_file,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+cap_bprm_creds_from_file,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+d_splice_alias_ops,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+kill_fasync,__ebpfos_direct_varargs__printk,,1,"3kill_fasync: bad magic number in fasync_struct!
+",
+alloc_empty_file,__ebpfos_direct_varargs__printk,w,2,"6VFS: file-max limit %lu reached
+",
+elf_load,__ebpfos_direct_varargs__printk,w,0,,variadic pointer is not a constant C string
+input_set_capability,__ebpfos_direct_varargs__printk,sww,4,"3input: %s: invalid code %u for type %u
+",
+input_set_capability,__ebpfos_direct_varargs__printk,sww,4,"3input: %s: unknown type %u (code %u)
+",
+load_elf_binary,__ebpfos_direct_varargs__printk,ww,3,"4pid=%d, couldn't seal address 0, ret=%d.
+",
+dup_mm_exe_file,__ebpfos_direct_varargs__printk,s,2,"4exe_file_deny_write_access() failed in %s
+",
+uprobe_mmap,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments
+__flush_smp_call_function_queue,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+__flush_smp_call_function_queue,__ebpfos_direct_varargs__printk,,1,"4smp: IPI task-wakeup sent to offline CPU
+",
+__flush_smp_call_function_queue,__ebpfos_direct_varargs__printk,w,2,"4smp: IPI callback, unknown type %d, sent to offline CPU
+",
+__vmalloc_node_range_noprof,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+__vmalloc_node_range_noprof,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+get_sigframe,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+setup_arg_pages,__ebpfos_direct_varargs__printk,,0,,variadic pointer is not a constant C string
+gup_vma_lookup,__ebpfos_direct_varargs__printk,,0,,more than five physical C arguments

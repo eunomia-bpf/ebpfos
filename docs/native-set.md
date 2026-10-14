@@ -142,6 +142,14 @@ controls0 / -22. WK next image `.build/p-native-strict-frontier-20261014/image`,
 definition `native-source-frontier-20261014.def`; availability1420/1480 stays,
 caller admission pending. V keeps caller types and SC indirect target closure.
 
+P’s [formatted native bindings/CSVs](../experiments/p-asm-files/formatted-bindings-20261014.md)
+add25 guarded call entries on21 of40 BusyBox roots. Stock `__str` checks strings;
+Linux formatter bodies stay. KVM1588 IDs register, load controls0/−13; all1563
+old BTF graphs unchanged. Compilation23→23; caller admission remains WK pending.
+Next image `.build/p-formatted-bindings-20261014/image`,
+definition `formatted-bindings-20261014.def`. SC keeps indirect/callback bindings,
+V caller types and unsupported pointer profiles.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

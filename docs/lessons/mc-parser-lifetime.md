@@ -27,3 +27,12 @@ Run lifetime diagnostics on symbol-bearing paths and parsed manifest IDs. Treat 
 ## Related lessons
 
 [explicit relocations](explicit-relocations.md), [exact text assembly](exact-text-assembly.md), [debug type recovery](debug-type-recovery.md).
+
+## Borrowed names in multi-module JSON, 2026-10-14
+
+The [formatted binding report/CSVs](../../experiments/p-asm-files/formatted-bindings-20261014.md)
+retains invalid UTF-8 in the initial inventory: JSON held `StringRef` names
+from modules already destroyed. Owning the names before releasing each module
+fixes the40-root inventory. Raw `results/p-formatted-bindings-20261014/` includes
+`profiles.initial.json.gz`; corrected names/counters and one generic family
+remain separate from Linux admission. No new parser or verification policy.

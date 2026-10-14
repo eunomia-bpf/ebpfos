@@ -1,0 +1,81 @@
+arm,function,compiled,stage,message,rewritten_calls,instructions
+before,get_sigframe,True,compiled,,0,103
+before,arch_scale_freq_tick,True,compiled,,0,4
+before,tsc_verify_tsc_adjust,True,compiled,,0,99
+before,__sysvec_apic_timer_interrupt,False,native-boundary,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO,0,
+before,__mmdrop,True,compiled,,0,193
+before,dup_mm_exe_file,True,compiled,,0,44
+before,handle_softirqs,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,get_signal,True,compiled,,0,374
+before,__handle_irq_event_percpu,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,note_interrupt,True,compiled,,0,138
+before,schedule_timeout,True,compiled,,0,230
+before,__timekeeping_advance,False,native-boundary,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO,0,
+before,__flush_smp_call_function_queue,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,uprobe_mmap,False,native-boundary,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO,0,
+before,uprobe_copy_process,True,compiled,,0,458
+before,shmem_reserve_inode,True,compiled,,0,114
+before,__vm_enough_memory,True,compiled,,0,102
+before,pcpu_alloc_noprof,True,compiled,,0,630
+before,gup_vma_lookup,True,compiled,,0,66
+before,__zap_vma_range,False,native-boundary,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,0,
+before,free_pgd_range,True,compiled,,0,482
+before,may_expand_vm,True,compiled,,0,127
+before,__vmalloc_node_range_noprof,False,native-boundary,LLVM ERROR: native-set __vmap_pages_range_noflush: source ABI differs from matching-image FUNC_PROTO,0,
+before,alloc_vmap_area,False,native-boundary,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO,0,
+before,alloc_empty_file,True,compiled,,0,83
+before,vfs_get_tree,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,setup_arg_pages,False,native-boundary,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,0,
+before,do_execveat_common,False,native-boundary,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO,0,
+before,kill_fasync,True,compiled,,0,57
+before,d_splice_alias_ops,True,compiled,,0,141
+before,path_mount,False,native-boundary,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO,0,
+before,mnt_warn_timestamp_expiry,True,compiled,,0,75
+before,load_elf_binary,False,native-boundary,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO,0,
+before,elf_load,True,compiled,,0,230
+before,cap_bprm_creds_from_file,False,native-boundary,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO,0,
+before,file_tty_write,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,__i8042_command,True,compiled,,0,222
+before,i8042_interrupt,True,compiled,,0,36
+before,i8042_handle_data,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+before,input_set_capability,True,compiled,,0,200
+after,get_sigframe,True,compiled,,0,103
+after,arch_scale_freq_tick,True,compiled,,1,4
+after,tsc_verify_tsc_adjust,True,compiled,,1,86
+after,__sysvec_apic_timer_interrupt,False,native-boundary,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO,0,
+after,__mmdrop,True,compiled,,1,180
+after,dup_mm_exe_file,True,compiled,,1,31
+after,handle_softirqs,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+after,get_signal,True,compiled,,0,374
+after,__handle_irq_event_percpu,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+after,note_interrupt,True,compiled,,1,125
+after,schedule_timeout,True,compiled,,1,217
+after,__timekeeping_advance,False,native-boundary,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO,0,
+after,__flush_smp_call_function_queue,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2,
+after,uprobe_mmap,False,native-boundary,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO,0,
+after,uprobe_copy_process,True,compiled,,0,458
+after,shmem_reserve_inode,True,compiled,,1,100
+after,__vm_enough_memory,True,compiled,,0,102
+after,pcpu_alloc_noprof,True,compiled,,1,618
+after,gup_vma_lookup,True,compiled,,0,66
+after,__zap_vma_range,False,native-boundary,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,0,
+after,free_pgd_range,True,compiled,,0,482
+after,may_expand_vm,True,compiled,,0,127
+after,__vmalloc_node_range_noprof,False,native-boundary,LLVM ERROR: native-set __vmap_pages_range_noflush: source ABI differs from matching-image FUNC_PROTO,0,
+after,alloc_vmap_area,False,native-boundary,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO,0,
+after,alloc_empty_file,True,compiled,,1,70
+after,vfs_get_tree,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,0,
+after,setup_arg_pages,False,native-boundary,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,0,
+after,do_execveat_common,False,native-boundary,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO,0,
+after,kill_fasync,True,compiled,,1,45
+after,d_splice_alias_ops,True,compiled,,0,141
+after,path_mount,False,native-boundary,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO,0,
+after,mnt_warn_timestamp_expiry,True,compiled,,0,75
+after,load_elf_binary,False,native-boundary,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO,0,
+after,elf_load,True,compiled,,0,230
+after,cap_bprm_creds_from_file,False,native-boundary,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO,0,
+after,file_tty_write,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1,
+after,__i8042_command,True,compiled,,3,182
+after,i8042_interrupt,True,compiled,,1,22
+after,i8042_handle_data,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1,
+after,input_set_capability,True,compiled,,2,174

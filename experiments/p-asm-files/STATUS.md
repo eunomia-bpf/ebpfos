@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Formatted native bindings/CSVs](formatted-bindings-20261014.md): 40 BusyBox
+roots /58 calls;25 new call bindings on21 roots. Guarded literal formats and
+stock `__str`; 4096 host pairs match. Owned KVM1588 IDs; string load0/−13.
+40-root compilation23→23, no losses; admission WK pending. Next image
+`.build/p-formatted-bindings-20261014/image`, `formatted-bindings-20261014.def`.
+SC retains callbacks/indirect targets; V caller types and pointer profiles.
+
 [Current-checker frontier/CSV](native-strict-frontier-20261014.md):
 owned KVM registers **1,563 IDs**, all prototype graphs unchanged; existing
 load-only controls **0 / -22**. WK next image

@@ -26,3 +26,9 @@ Explicitly propagate each stage status or arrange the subshell outside the condi
 ## Notice it early
 
 Exercise an early failing command followed by a successful command through the actual wrapper. Verify that dependent stages do not execute and that the failure names the first failing stage. Inspect the expanded recipe’s outer condition, inner shell options and commands before and after the failing prerequisite. Check that the injection stops before the recursive capture/per-boot setup, rather than treating an eventual nonzero exit as sufficient. Keep the exact numeric exit distinct from a stage label and do not overwrite completed results. These are early checks based on the recorded missing-image control, not fresh passing executions. [Actual stage ordering](https://github.com/eunomia-bpf/ebpfos/blob/1c76c014ac6d838928d1cd7ee5f152d560929cce/mk/experiments/namei_ext_target_lifetime.mk).
+
+The [October14 formatted binding report/CSVs](../../experiments/p-asm-files/formatted-bindings-20261014.md)
+records a failed compiler command followed by a test using an older binary;
+the host attempt exits139. Sequential tool calls now require a successful
+build before tests; corrected guards pass. Raw `results/p-formatted-bindings-20261014/`
+retains the failure and corrected host controls. No Linux entry ran in that attempt.

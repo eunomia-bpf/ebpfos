@@ -106,3 +106,9 @@ plugin; `results/p-idtr-20261012/bindings-live-build.log` retains the failures
 separately from KVM. No canonical library is copied.
 
 The October 13 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) repeats the executable-archive relocation failure and missing `-lbpf` alias. `-l:libbpf.so.1` repairs host plugin linking. Compressed preparation notes distinguish the terminal-only first diagnostics from the later KVM results; no guest starts in those failed builds.
+
+The [October14 formatted binding report/CSVs](../../experiments/p-asm-files/formatted-bindings-20261014.md)
+repeats this trap: shared-plugin linking against the retained non-PIC archive
+fails with `R_X86_64_TPOFF32` on `libbpf_errstr.buf`. The shared libbpf link
+succeeds before scoped checks. Raw `results/p-formatted-bindings-20261014/`
+retains both builds; no failed build receives compilation/admission credit.
