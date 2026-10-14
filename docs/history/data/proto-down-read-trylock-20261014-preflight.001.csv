@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+proto-down-read-trylock-20261014-preflight/build.log.gz,1,observation,text,In file included from experiments/proto/down-read-trylock-verified-steps/shape.cpp:3:
+proto-down-read-trylock-20261014-preflight/build.log.gz,2,observation,text,experiments/proto/down-read-trylock-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,rows,7
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,7
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,7
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[1].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[2].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[3].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[4].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[4][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[4][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[4][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[5].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[5][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[5][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[5][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[6].length,3
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[6][0],down_read_trylock
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[6][1],?
+proto-down-read-trylock-20261014-preflight/graph.tsv.gz,0,json,small_rows[6][2],indirect_or_machine
+proto-down-read-trylock-20261014-preflight:artifact-counts,0,json,regular_files,10
+proto-down-read-trylock-20261014-preflight:artifact-counts,0,json,member_bytes,25322
+proto-down-read-trylock-20261014-preflight:artifact-counts,0,json,extensions..gz,10

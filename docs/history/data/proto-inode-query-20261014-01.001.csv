@@ -1,0 +1,124 @@
+member,line_in_preview,record,key,value
+proto-inode-query-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/1.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-inode-query-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-inode-query-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-inode-query-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-inode-query-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/0.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/clean.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-inode-query-20261014-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-inode-query-20261014-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/native-ir.log.gz,127,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-inode-query-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/control""], ""rc"": 1}"
+proto-inode-query-20261014-01/control-build.log.gz,1,json_log_field,rc,1
+proto-inode-query-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-inode-query-20261014-01/control-build.log.gz,2,observation,text,"/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/control.cpp:48:12: error: unused function 'get' [-Werror,-Wunused-function]"
+proto-inode-query-20261014-01/control-build.log.gz,5,observation,text,1 error generated.
+proto-inode-query-20261014-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-inode-query-20261014-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/ir-16.log.gz,512,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-inode-query-20261014-01/ir-16.log.gz,592,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-inode-query-20261014-01/ir-16.log.gz,751,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+proto-inode-query-20261014-01/ir-16.log.gz,752,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-16.log.gz,756,observation,text,"!7 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d85614f8afbabc490bec472231e23f8"")"
+proto-inode-query-20261014-01/ir-16.log.gz,763,observation,text,"!14 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-16.log.gz,787,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-inode-query-20261014-01/ir-16.log.gz,800,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-inode-query-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-inode-query-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/ir-1.log.gz,512,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-inode-query-20261014-01/ir-1.log.gz,592,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-inode-query-20261014-01/ir-1.log.gz,624,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+proto-inode-query-20261014-01/ir-1.log.gz,625,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-1.log.gz,629,observation,text,"!7 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d85614f8afbabc490bec472231e23f8"")"
+proto-inode-query-20261014-01/ir-1.log.gz,636,observation,text,"!14 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-1.log.gz,660,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-inode-query-20261014-01/ir-1.log.gz,673,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-inode-query-20261014-01/existing-count-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/machine.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/integer.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/existing-count-lowering.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/existing-count-lowering.log.gz,1,field,passes,"ebpfos-lower-cttz"","
+proto-inode-query-20261014-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/16.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-inode-query-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-inode-query-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-inode-query-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/ir-0.log.gz,495,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !297"
+proto-inode-query-20261014-01/ir-0.log.gz,543,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-inode-query-20261014-01/ir-0.log.gz,549,observation,text,"switch i64 %4, label %invalid ["
+proto-inode-query-20261014-01/ir-0.log.gz,581,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+proto-inode-query-20261014-01/ir-0.log.gz,582,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-0.log.gz,586,observation,text,"!7 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d85614f8afbabc490bec472231e23f8"")"
+proto-inode-query-20261014-01/ir-0.log.gz,593,observation,text,"!14 = !DIFile(filename: ""results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8e115a8f42aa0d1ae4d12340a5e25d39"")"
+proto-inode-query-20261014-01/ir-0.log.gz,617,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-inode-query-20261014-01/ir-0.log.gz,630,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-inode-query-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/0.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-inode-query-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-inode-query-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-inode-query-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/native.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-inode-query-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-inode-query-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/integer.bc"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-inode-query-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/source-ir.log.gz,68,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-inode-query-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape""], ""rc"": 0}"
+proto-inode-query-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-inode-query-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-inode-query-20261014-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/shape.cpp:3:
+proto-inode-query-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-inode-query-20261014-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/16.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-inode-query-20261014-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-inode-query-20261014-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-inode-query-20261014-01/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/machine.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-inode-query-20261014-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/16.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.function,inode_query_iversion
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.compiled,true
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.admitted,false
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-inode-query-20261014-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-inode-query-20261014-01/selection.json.gz,0,json,blocker.callee,inode_query_iversion
+proto-inode-query-20261014-01/selection.json.gz,0,json,blocker.functions,841
+proto-inode-query-20261014-01/selection.json.gz,0,json,blocker.state,rejected
+proto-inode-query-20261014-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-inode-query-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-inode-query-20261014-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-inode-query-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-inode-query-20261014-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/inode-query-verified-steps/run.py"", line 60, in main"
+proto-inode-query-20261014-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/inode-query-verified-steps/run.py"", line 10, in command"
+proto-inode-query-20261014-01/failure.log.gz,7,observation,text,"RuntimeError: control-build: /workspaces/repository/results/proto-inode-query-20261014-01/work/sources/inode-query-verified-steps/control.cpp:48:12: error: unused function 'get' [-Werror,-Wunused-function]"
+proto-inode-query-20261014-01/failure.log.gz,10,observation,text,1 error generated.
+proto-inode-query-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-inode-query-20261014-01/work/shape"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-inode-query-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-inode-query-20261014-01/work/1.o""], ""rc"": 0}"
+proto-inode-query-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-inode-query-20261014-01:artifact-counts,0,json,regular_files,53
+proto-inode-query-20261014-01:artifact-counts,0,json,member_bytes,868836
+proto-inode-query-20261014-01:artifact-counts,0,json,extensions..gz,53
