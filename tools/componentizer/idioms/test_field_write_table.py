@@ -20,6 +20,14 @@ void nested(struct state *s,unsigned long x){s->inner.count=x;}
 void volatile_write(struct state *s,unsigned long x){*(volatile unsigned long *)&s->value=x;}
 void atomic_write(struct state *s,unsigned long x){__atomic_fetch_add(&s->value,x,__ATOMIC_SEQ_CST);}
 void compare_write(struct state *s,unsigned long x){__atomic_compare_exchange_n(&s->value,&x,7,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE);}
+void asm_xadd64(struct state *s,unsigned long x){asm volatile("lock xaddq %0,%1":"+r"(x),"+m"(s->value)::"memory","cc");}
+void asm_xadd32(struct state *s,unsigned long x){unsigned y=x;asm volatile("lock xaddl %0,%1":"+r"(y),"+m"(s->inner.count)::"memory","cc");}
+void asm_cmpxchg64(struct state *s,unsigned long x){unsigned long y=7;asm volatile("lock cmpxchgq %2,%1":"+a"(x),"+m"(s->value):"r"(y):"memory","cc");}
+void asm_cmpxchg32(struct state *s,unsigned long x){unsigned y=x,z=7;asm volatile("lock cmpxchgl %2,%1":"+a"(y),"+m"(s->inner.count):"r"(z):"memory","cc");}
+void asm_local_xadd64(struct state *s,unsigned long x){asm volatile("xaddq %0,%1":"+r"(x),"+m"(s->value)::"memory","cc");}
+void asm_xadd64_extra(struct state *s,unsigned long x){asm volatile("lock xaddq %0,%1; mfence":"+r"(x),"+m"(s->value)::"memory","cc");}
+void asm_xadd64_gs(struct state *s,unsigned long x){asm volatile("lock xaddq %0,%%gs:%1":"+r"(x),"+m"(s->value)::"memory","cc");}
+void asm_xadd64_outside(struct state *s,unsigned long x){unsigned long *p=(void *)(s+1);asm volatile("lock xaddq %0,%1":"+r"(x),"+m"(*p)::"memory","cc");}
 void pointer_write(struct state *s,unsigned long x){s->pointer=0;}
 void union_write(struct state *s,unsigned long x){s->tag.bits=x;}
 void padding_write(struct state *s,unsigned long x){((unsigned char *)s)[37]=x;}
@@ -48,7 +56,11 @@ def main():
         result=subprocess.run(list(map(str,argv)),capture_output=True,text=True)
         (out/(label+'.log')).write_text(result.stdout+result.stderr)
         result.check_returncode()
-    (out/'reference.c').write_text(PREFIX+FUNCTIONS)
+    # The BPF reference supplies record layouts and function prototypes;
+    # x86 register constraints belong only to the analyzed source IR.
+    reference='\n'.join(line.split('{',1)[0]+'{s->value=x;}'
+        if line.startswith('void asm_') else line for line in FUNCTIONS.splitlines())
+    (out/'reference.c').write_text(PREFIX+reference)
     source=FUNCTIONS.replace('void signed_shape(struct state *s,unsigned long x)',
                              'void signed_shape(struct state *s,unsigned int x)')
     source+='void missing(struct state *s,unsigned long x){s->value=x;}\n'
@@ -86,6 +98,8 @@ def main():
             'array_constant':('12','4','cells[1]'),'nested':('16','4','inner.count'),
             'volatile_write':('0','8','value'),'atomic_write':('0','8','value'),
             'compare_write':('0','8','value'),'loaded_write':('0','8','value'),'two_hops':('0','8','value'),'signed_shape':None}
+    wanted.update({name:('0','8','value') for name in ('asm_xadd64','asm_cmpxchg64','asm_local_xadd64')})
+    wanted.update({name:('16','4','inner.count') for name in ('asm_xadd32','asm_cmpxchg32')})
     assert {row['function'] for row in table}==set(wanted)-{'signed_shape'},table
     for name,expected in wanted.items():
         if expected is None:continue
@@ -94,8 +108,10 @@ def main():
         row=fields[0]
         assert tuple(row[k] for k in ('offset','size','field_or_reason'))==expected,(name,row)
         assert int(row['btf_id'])>0 and row['type']=='state' and row['argument']=='0',row
-        assert row['atomic']==str(int(name in ('atomic_write','compare_write'))),row
-        assert row['volatile']==str(int(name=='volatile_write')),row
+        assert row['atomic']==str(int(name in ('atomic_write','compare_write','asm_xadd64','asm_xadd32','asm_cmpxchg64','asm_cmpxchg32'))),row
+        assert row['volatile']==str(int(name=='volatile_write' or name.startswith('asm_'))),row
+    assert not any(r['function'] in ('asm_xadd64_extra','asm_xadd64_gs') for r in loading)
+    assert not any(r['function']=='asm_xadd64_outside' for r in loading)
     for name,reason in {'pointer_write':'non_scalar_or_intrinsic','union_write':'union',
                        'padding_write':'padding_or_crosses_member','outside_write':'outside_type',
                        'negative_write':'negative_offset','dynamic_write':'dynamic_offset',
@@ -183,7 +199,7 @@ void fresh_loaded(unsigned long x){fresh_pointer->value=x;}
         if accepted:
             assert [(r['function'],r['offset'],r['size']) for r in grants]==[('fresh_loaded','0','8')],grants
         assert hashlib.sha256((out/(label+'.bc')).read_bytes()).hexdigest()==before
-    summary={'controls':36,'field_declarations':len(table),'source_unchanged':True,
+    summary={'controls':44,'field_declarations':len(table),'source_unchanged':True,
              'deterministic':True,'stock_admission_claim':False}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))

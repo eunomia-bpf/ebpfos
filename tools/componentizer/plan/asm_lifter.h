@@ -901,9 +901,13 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// Query the same decoded scalar memory operand before instruction lowering.
+// This records a possible write span, never its value or a postcondition.
+struct AtomicWriteFootprint { Value *memory; unsigned bytes; bool locked; };
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
                         std::string *liftedOpcode = nullptr,
-                        std::string *requirement = nullptr) {
+                        std::string *requirement = nullptr,
+                        AtomicWriteFootprint *footprint = nullptr) {
   if (!isa<CallInst>(call) || call->getNumOperandBundles() ||
       assembly->canThrow() || assembly->getDialect() != InlineAsm::AD_ATT)
     return false;
@@ -1035,6 +1039,10 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   // scalar GS storage binding cannot grant a pointer slot's authority.
   if (pointerValue && (local || gs)) return false;
   if (memory->getType()->getPointerAddressSpace()) return false;
+  if (footprint) {
+    if (gs || pointerValue || (bits!=32 && bits!=64)) return false;
+    *footprint={memory,bits/8,!local};return true;
+  }
   if (gs && local) {
     if (requirement)return false;
     auto *old=x86_effects::cpuNativeCompare(*cast<CallInst>(call),memory,bits,expected,desired);
@@ -1123,7 +1131,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
 
 static bool liftXadd(CallBase *call, InlineAsm *assembly,
                      std::string *liftedOpcode = nullptr,
-                     std::string *requirement = nullptr) {
+                     std::string *requirement = nullptr,
+                     AtomicWriteFootprint *footprint = nullptr) {
   if (!isa<CallInst>(call) || !call->getType()->isIntegerTy() ||
       call->getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT) return false;
@@ -1229,6 +1238,10 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
           instruction.getOperand(6).getReg())) != "GS")
     return false;
   if (memory->getType()->getPointerAddressSpace()) return false;
+  if (footprint) {
+    if (gs || (bits!=32 && bits!=64)) return false;
+    *footprint={memory,bits/8,!local};return true;
+  }
   if (gs && local) {
     if (requirement) return false;
     // Selection must happen at the original GS instruction. Splitting it

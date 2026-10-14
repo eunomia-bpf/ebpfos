@@ -61,6 +61,14 @@ static std::optional<asm_lifter::LockedBitWriteFootprint> sourceLockedBitStore(I
   if(!assembly || !asm_lifter::liftLockedMemoryBitUpdate(call,assembly,&result))return {};
   return result;
 }
+static std::optional<asm_lifter::AtomicWriteFootprint> sourceAtomicStore(Instruction &instruction) {
+  auto *call=dyn_cast<CallInst>(&instruction);
+  auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+  asm_lifter::AtomicWriteFootprint result{};
+  if(!assembly || (!asm_lifter::liftCmpxchg(call,assembly,nullptr,nullptr,&result) &&
+      !asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result)))return {};
+  return result;
+}
 // A declaration names one scalar member and precisely the source access span.
 // Partial scalar accesses stay subject to the upstream BTF walker/alignment
 // checks. Unions, bitfields, padding and pointer representations grant nothing.
@@ -1013,6 +1021,11 @@ int main(int argc,char **argv) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if(auto source=sourceLockedBitStore(instruction)) {
         destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;
+      } else if(auto source=sourceAtomicStore(instruction)) {
+        destination=source->memory;sourceBytes=source->bytes;
+        atomic=source->locked;
+        auto *assembly=cast<InlineAsm>(cast<CallInst>(&instruction)->getCalledOperand());
+        isVolatile=assembly->hasSideEffects();
       } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
         destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
         atomic=true;isVolatile=true;

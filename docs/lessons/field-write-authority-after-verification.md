@@ -1,5 +1,7 @@
 # Field-write authority was available only after verification
 
+The [October 14 source atomic footprint repair/CSV](../../experiments/v-verifier/SOURCE-ATOMIC-AUTHORITY-20261014.md) finds a missing earlier stage: the pre-lowering write table recognizes MOVs but omits XADD/CMPXCHG source spans. Read-only queries through the existing MC decoder add six exact spans across five roots and one support function. All 70 source units retain identical pointer/nullability tables. One scoped 70-object KVM run clears two rwsem count-write stops, then exposes CAS loops at headers 28/27; admission gain remains 0. All 44 host controls and 4,096 private-word native/eBPF pairs pass. The BPF reference supplies prototypes only: x86 register constraints such as `+a` belong to the analyzed x86 IR and cannot compile in that reference frontend. Failed setup and complete evidence remain under `results/v-source-atomic-authority-20261014/`.
+
 A component's field declarations cannot constrain verification if its descriptor is created only after the program loads. The old access callback also lacked the loading program, so a table of exact field offsets could not safely select that program's permitted writes. This timing and interface problem is distinct from whether the field inventory actually proves ownership. [Initial whole report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/experiments/u-imports/FIELD-DECLARATIONS.md), [ownership lesson](source-census-authority.md).
 
 ## What happened
