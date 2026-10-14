@@ -62,3 +62,10 @@ Guest four-CPU/4,096-MiB configuration and verifier limits do not change.
 Six host controls pass, including the serialized launch's independent worker
 arguments and captured controller source. No preparation speedup is claimed;
 actual controls and scheduling receipt are compressed under the same handoff.
+
+
+The queue is superseded before launch by P's committed bulk image, which
+retains the mutex fix and adds the remaining supported count-ABI entries.
+[Updated queue/readback CSV](wk-busybox-open-count-bulk-20261014-queued.md).
+The historical single-interface inputs above are retained; active measurements
+are unchanged and no skipped candidate is credited with a WK result.
