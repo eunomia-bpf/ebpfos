@@ -1,0 +1,2 @@
+original_cases,compiled_comparisons,compiled_reads,full_policy_records,words_per_policy_record,control_records_with_prefix_and_tail_checks,input_bytes_per_record,control_words_per_record,staging_changes,errors,raw
+2806,5612,123142,49812,512,49812,8192,8,99624,0,results/proto-mprotect-policy-20261014-02

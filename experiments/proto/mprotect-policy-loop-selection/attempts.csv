@@ -1,0 +1,6 @@
+raw,result
+results/proto-mprotect-policy-20261014-inspect/,Extract only selected source/global;no build or KVM
+results/proto-mprotect-policy-20261014-preflight/,Version clones omit global remapping;deleting source global leaves invalid load;no KVM
+results/proto-mprotect-policy-20261014-preflight-02/,Preserve global mapping;all code emits;no guest requested
+results/proto-mprotect-policy-20261014-01/,Native link refuses duplicate vmemmap_base definition;no KVM
+results/proto-mprotect-policy-20261014-02,Use selected original global definition;separate native/BPF KVM and complete policy-record audit

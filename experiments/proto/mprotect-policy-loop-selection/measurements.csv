@@ -1,0 +1,4 @@
+variant,load_rc,processed,limit,total_states,peak_states,BPF_slots,JIT_bytes,map_bytes,record_words,record_bytes,spills,source_loops,remaining_loops,cuts,cases,reads,pending,maximum_pending,staging_changes,errors,rejection,raw
+0,-7,351946,1000000,9609,1999,0,0,0,6,48,0,1,1,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-mprotect-policy-20261014-02
+1,0,454,1000000,27,27,313,1561,40960,31,248,25,1,0,1,2806,61571,49812,510,49812,0,,results/proto-mprotect-policy-20261014-02
+2,0,1111,1000000,69,69,701,3614,40960,80,640,74,4,0,4,2806,61571,49812,510,49812,0,,results/proto-mprotect-policy-20261014-02

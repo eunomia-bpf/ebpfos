@@ -1,0 +1,112 @@
+variant,word,byte_offset,definitions,source_expressions,raw
+1,0,0,,,results/proto-mprotect-policy-20261014-02
+1,1,8,,,results/proto-mprotect-policy-20261014-02
+1,2,16,,,results/proto-mprotect-policy-20261014-02
+1,3,24,,,results/proto-mprotect-policy-20261014-02
+1,4,32,1;2,,results/proto-mprotect-policy-20261014-02
+1,5,40,reload word 28,,results/proto-mprotect-policy-20261014-02
+1,6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-mprotect-policy-20261014-02
+1,7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-mprotect-policy-20261014-02
+1,8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-mprotect-policy-20261014-02
+1,9,72,%capture.v8,"%capture.v8 = load i64, ptr getelementptr (i64, ptr @storage, i64 1540), align 8",results/proto-mprotect-policy-20261014-02
+1,10,80,%capture.v10,"%capture.v10 = load i64, ptr getelementptr (i64, ptr @storage, i64 1543), align 8",results/proto-mprotect-policy-20261014-02
+1,11,88,reload word 9,,results/proto-mprotect-policy-20261014-02
+1,12,96,%mprotect_folio_pte_batch.bb.2.v5,"%mprotect_folio_pte_batch.bb.2.v5 = ashr exact i64 %mprotect_folio_pte_batch.bb.2.v4, 6",results/proto-mprotect-policy-20261014-02
+1,13,104,%mprotect_folio_pte_batch.bb.3.v4,"%mprotect_folio_pte_batch.bb.3.v4 = shl nuw i64 1, %mprotect_folio_pte_batch.bb.3.v3",results/proto-mprotect-policy-20261014-02
+1,14,112,%mprotect_folio_pte_batch.bb.4.v4,"%mprotect_folio_pte_batch.bb.4.v4 = and i1 %mprotect_folio_pte_batch.bb.4.v1, %mprotect_folio_pte_batch.bb.4.v3",results/proto-mprotect-policy-20261014-02
+1,15,120,%mprotect_folio_pte_batch.bb.4.v11,"%mprotect_folio_pte_batch.bb.4.v11 = tail call i64 @llvm.umin.i64(i64 %mprotect_folio_pte_batch.bb.4.v10, i64 %mprotect_folio_pte_batch.bb.2.v0)",results/proto-mprotect-policy-20261014-02
+1,16,128,%mprotect_folio_pte_batch.bb.4.v14,"%mprotect_folio_pte_batch.bb.4.v14 = icmp eq i32 %mprotect_folio_pte_batch.bb.4.v13, 0",results/proto-mprotect-policy-20261014-02
+1,17,136,%mprotect_folio_pte_batch.bb.4.v16,"%mprotect_folio_pte_batch.bb.4.v16 = icmp eq i32 %mprotect_folio_pte_batch.bb.4.v15, 0",results/proto-mprotect-policy-20261014-02
+1,18,144,%mprotect_folio_pte_batch.bb.5.v9,"%mprotect_folio_pte_batch.bb.5.v9 = and i64 %mprotect_folio_pte_batch.bb.5.v8, -33",results/proto-mprotect-policy-20261014-02
+1,19,152,%mprotect_folio_pte_batch.bb.6.v3,"%mprotect_folio_pte_batch.bb.6.v3 = getelementptr %struct.atomic64_t, ptr %mprotect_folio_pte_batch.bb.6.v0, i64 1",results/proto-mprotect-policy-20261014-02
+1,20,160,%mprotect_folio_pte_batch.bb.7.v5,"%mprotect_folio_pte_batch.bb.7.v5 = add i64 %mprotect_folio_pte_batch.bb.7.v4, %mprotect_folio_pte_batch.bb.6.v1",results/proto-mprotect-policy-20261014-02
+1,21,168,%mprotect_folio_pte_batch.bb.7.v6,"%mprotect_folio_pte_batch.bb.7.v6 = add nuw i32 %mprotect_folio_pte_batch.bb.6.v2, 1",results/proto-mprotect-policy-20261014-02
+1,22,176,%mprotect_folio_pte_batch.bb.8.v1,"%mprotect_folio_pte_batch.bb.8.v1 = tail call i32 @llvm.umin.i32(i32 %mprotect_folio_pte_batch.bb.8.v0, i32 %mprotect_folio_pte_batch.bb.4.v12)",results/proto-mprotect-policy-20261014-02
+1,23,184,1;reload word 13,,results/proto-mprotect-policy-20261014-02
+1,24,192,reload word 19;reload word 7,,results/proto-mprotect-policy-20261014-02
+1,25,200,reload word 18;reload word 20,,results/proto-mprotect-policy-20261014-02
+1,26,208,1;reload word 21,,results/proto-mprotect-policy-20261014-02
+1,27,216,1;reload word 15;reload word 29,,results/proto-mprotect-policy-20261014-02
+1,28,224,1;reload word 22,,results/proto-mprotect-policy-20261014-02
+1,29,232,reload word 26,,results/proto-mprotect-policy-20261014-02
+1,30,240,reload word 25,,results/proto-mprotect-policy-20261014-02
+2,0,0,,,results/proto-mprotect-policy-20261014-02
+2,1,8,,,results/proto-mprotect-policy-20261014-02
+2,2,16,,,results/proto-mprotect-policy-20261014-02
+2,3,24,,,results/proto-mprotect-policy-20261014-02
+2,4,32,1;2;3;4;5,,results/proto-mprotect-policy-20261014-02
+2,5,40,reload word 56,,results/proto-mprotect-policy-20261014-02
+2,6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-mprotect-policy-20261014-02
+2,7,56,reload word 6,,results/proto-mprotect-policy-20261014-02
+2,8,64,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-mprotect-policy-20261014-02
+2,9,72,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-mprotect-policy-20261014-02
+2,10,80,%capture.v8,"%capture.v8 = load i64, ptr getelementptr inbounds (%struct.Store, ptr @storage, i64 0, i32 2, i64 4), align 8",results/proto-mprotect-policy-20261014-02
+2,11,88,%mprotect_folio_pte_batch.bb.2.policy.0.v0,"%mprotect_folio_pte_batch.bb.2.policy.0.v0 = and i64 %capture.v8, 4294967295",results/proto-mprotect-policy-20261014-02
+2,12,96,%mprotect_folio_pte_batch.bb.2.policy.0.v4,"%mprotect_folio_pte_batch.bb.2.policy.0.v4 = ashr exact i64 %mprotect_folio_pte_batch.bb.2.policy.0.v3, 6",results/proto-mprotect-policy-20261014-02
+2,13,104,%mprotect_folio_pte_batch.bb.3.policy.0.v4,"%mprotect_folio_pte_batch.bb.3.policy.0.v4 = shl nuw i64 1, %mprotect_folio_pte_batch.bb.3.policy.0.v3",results/proto-mprotect-policy-20261014-02
+2,14,112,%mprotect_folio_pte_batch.bb.4.policy.0.v4,"%mprotect_folio_pte_batch.bb.4.policy.0.v4 = and i1 %mprotect_folio_pte_batch.bb.4.policy.0.v1, %mprotect_folio_pte_batch.bb.4.policy.0.v3",results/proto-mprotect-policy-20261014-02
+2,15,120,%mprotect_folio_pte_batch.bb.4.policy.0.v11,"%mprotect_folio_pte_batch.bb.4.policy.0.v11 = tail call i64 @llvm.umin.i64(i64 %mprotect_folio_pte_batch.bb.4.policy.0.v10, i64 %mprotect_folio_pte_batch.bb.2.policy.0.v0)",results/proto-mprotect-policy-20261014-02
+2,16,128,%mprotect_folio_pte_batch.bb.5.policy.0.v2,"%mprotect_folio_pte_batch.bb.5.policy.0.v2 = and i64 %mprotect_folio_pte_batch.bb.5.policy.0.v1, -288230376151711843",results/proto-mprotect-policy-20261014-02
+2,17,136,%mprotect_folio_pte_batch.bb.6.policy.0.v3,"%mprotect_folio_pte_batch.bb.6.policy.0.v3 = getelementptr %struct.atomic64_t, ptr %mprotect_folio_pte_batch.bb.6.policy.0.v0, i64 1",results/proto-mprotect-policy-20261014-02
+2,18,144,%mprotect_folio_pte_batch.bb.7.policy.0.v5,"%mprotect_folio_pte_batch.bb.7.policy.0.v5 = add i64 %mprotect_folio_pte_batch.bb.7.policy.0.v4, %mprotect_folio_pte_batch.bb.6.policy.0.v1",results/proto-mprotect-policy-20261014-02
+2,19,152,%mprotect_folio_pte_batch.bb.7.policy.0.v6,"%mprotect_folio_pte_batch.bb.7.policy.0.v6 = add nuw i32 %mprotect_folio_pte_batch.bb.6.policy.0.v2, 1",results/proto-mprotect-policy-20261014-02
+2,20,160,%mprotect_folio_pte_batch.bb.8.policy.0.v1,"%mprotect_folio_pte_batch.bb.8.policy.0.v1 = tail call i32 @llvm.umin.i32(i32 %mprotect_folio_pte_batch.bb.8.policy.0.v0, i32 %mprotect_folio_pte_batch.bb.4.policy.0.v12)",results/proto-mprotect-policy-20261014-02
+2,21,168,%mprotect_folio_pte_batch.bb.2.policy.1.v0,"%mprotect_folio_pte_batch.bb.2.policy.1.v0 = and i64 %capture.v8, 4294967295",results/proto-mprotect-policy-20261014-02
+2,22,176,%mprotect_folio_pte_batch.bb.2.policy.1.v4,"%mprotect_folio_pte_batch.bb.2.policy.1.v4 = ashr exact i64 %mprotect_folio_pte_batch.bb.2.policy.1.v3, 6",results/proto-mprotect-policy-20261014-02
+2,23,184,%mprotect_folio_pte_batch.bb.3.policy.1.v4,"%mprotect_folio_pte_batch.bb.3.policy.1.v4 = shl nuw i64 1, %mprotect_folio_pte_batch.bb.3.policy.1.v3",results/proto-mprotect-policy-20261014-02
+2,24,192,%mprotect_folio_pte_batch.bb.4.policy.1.v4,"%mprotect_folio_pte_batch.bb.4.policy.1.v4 = and i1 %mprotect_folio_pte_batch.bb.4.policy.1.v1, %mprotect_folio_pte_batch.bb.4.policy.1.v3",results/proto-mprotect-policy-20261014-02
+2,25,200,%mprotect_folio_pte_batch.bb.4.policy.1.v11,"%mprotect_folio_pte_batch.bb.4.policy.1.v11 = tail call i64 @llvm.umin.i64(i64 %mprotect_folio_pte_batch.bb.4.policy.1.v10, i64 %mprotect_folio_pte_batch.bb.2.policy.1.v0)",results/proto-mprotect-policy-20261014-02
+2,26,208,%mprotect_folio_pte_batch.bb.5.policy.1.v5,"%mprotect_folio_pte_batch.bb.5.policy.1.v5 = or i64 %mprotect_folio_pte_batch.bb.5.policy.1.v3, %mprotect_folio_pte_batch.bb.5.policy.1.v4",results/proto-mprotect-policy-20261014-02
+2,27,216,%mprotect_folio_pte_batch.bb.6.policy.1.v3,"%mprotect_folio_pte_batch.bb.6.policy.1.v3 = getelementptr %struct.atomic64_t, ptr %mprotect_folio_pte_batch.bb.6.policy.1.v0, i64 1",results/proto-mprotect-policy-20261014-02
+2,28,224,%mprotect_folio_pte_batch.bb.7.policy.1.v5,"%mprotect_folio_pte_batch.bb.7.policy.1.v5 = add i64 %mprotect_folio_pte_batch.bb.7.policy.1.v4, %mprotect_folio_pte_batch.bb.6.policy.1.v1",results/proto-mprotect-policy-20261014-02
+2,29,232,%mprotect_folio_pte_batch.bb.7.policy.1.v6,"%mprotect_folio_pte_batch.bb.7.policy.1.v6 = add nuw i32 %mprotect_folio_pte_batch.bb.6.policy.1.v2, 1",results/proto-mprotect-policy-20261014-02
+2,30,240,%mprotect_folio_pte_batch.bb.8.policy.1.v1,"%mprotect_folio_pte_batch.bb.8.policy.1.v1 = tail call i32 @llvm.umin.i32(i32 %mprotect_folio_pte_batch.bb.8.policy.1.v0, i32 %mprotect_folio_pte_batch.bb.4.policy.1.v12)",results/proto-mprotect-policy-20261014-02
+2,31,248,%mprotect_folio_pte_batch.bb.2.policy.4.v0,"%mprotect_folio_pte_batch.bb.2.policy.4.v0 = and i64 %capture.v8, 4294967295",results/proto-mprotect-policy-20261014-02
+2,32,256,%mprotect_folio_pte_batch.bb.2.policy.4.v4,"%mprotect_folio_pte_batch.bb.2.policy.4.v4 = ashr exact i64 %mprotect_folio_pte_batch.bb.2.policy.4.v3, 6",results/proto-mprotect-policy-20261014-02
+2,33,264,%mprotect_folio_pte_batch.bb.3.policy.4.v4,"%mprotect_folio_pte_batch.bb.3.policy.4.v4 = shl nuw i64 1, %mprotect_folio_pte_batch.bb.3.policy.4.v3",results/proto-mprotect-policy-20261014-02
+2,34,272,%mprotect_folio_pte_batch.bb.4.policy.4.v4,"%mprotect_folio_pte_batch.bb.4.policy.4.v4 = and i1 %mprotect_folio_pte_batch.bb.4.policy.4.v1, %mprotect_folio_pte_batch.bb.4.policy.4.v3",results/proto-mprotect-policy-20261014-02
+2,35,280,%mprotect_folio_pte_batch.bb.4.policy.4.v11,"%mprotect_folio_pte_batch.bb.4.policy.4.v11 = tail call i64 @llvm.umin.i64(i64 %mprotect_folio_pte_batch.bb.4.policy.4.v10, i64 %mprotect_folio_pte_batch.bb.2.policy.4.v0)",results/proto-mprotect-policy-20261014-02
+2,36,288,%mprotect_folio_pte_batch.bb.5.policy.4.v2,"%mprotect_folio_pte_batch.bb.5.policy.4.v2 = and i64 %mprotect_folio_pte_batch.bb.5.policy.4.v1, -288230376151711841",results/proto-mprotect-policy-20261014-02
+2,37,296,%mprotect_folio_pte_batch.bb.6.policy.4.v3,"%mprotect_folio_pte_batch.bb.6.policy.4.v3 = getelementptr %struct.atomic64_t, ptr %mprotect_folio_pte_batch.bb.6.policy.4.v0, i64 1",results/proto-mprotect-policy-20261014-02
+2,38,304,%mprotect_folio_pte_batch.bb.7.policy.4.v5,"%mprotect_folio_pte_batch.bb.7.policy.4.v5 = add i64 %mprotect_folio_pte_batch.bb.7.policy.4.v4, %mprotect_folio_pte_batch.bb.6.policy.4.v1",results/proto-mprotect-policy-20261014-02
+2,39,312,%mprotect_folio_pte_batch.bb.7.policy.4.v6,"%mprotect_folio_pte_batch.bb.7.policy.4.v6 = add nuw i32 %mprotect_folio_pte_batch.bb.6.policy.4.v2, 1",results/proto-mprotect-policy-20261014-02
+2,40,320,%mprotect_folio_pte_batch.bb.8.policy.4.v1,"%mprotect_folio_pte_batch.bb.8.policy.4.v1 = tail call i32 @llvm.umin.i32(i32 %mprotect_folio_pte_batch.bb.8.policy.4.v0, i32 %mprotect_folio_pte_batch.bb.4.policy.4.v12)",results/proto-mprotect-policy-20261014-02
+2,41,328,%mprotect_folio_pte_batch.bb.2.policy.5.v0,"%mprotect_folio_pte_batch.bb.2.policy.5.v0 = and i64 %capture.v8, 4294967295",results/proto-mprotect-policy-20261014-02
+2,42,336,%mprotect_folio_pte_batch.bb.2.policy.5.v4,"%mprotect_folio_pte_batch.bb.2.policy.5.v4 = ashr exact i64 %mprotect_folio_pte_batch.bb.2.policy.5.v3, 6",results/proto-mprotect-policy-20261014-02
+2,43,344,%mprotect_folio_pte_batch.bb.3.policy.5.v4,"%mprotect_folio_pte_batch.bb.3.policy.5.v4 = shl nuw i64 1, %mprotect_folio_pte_batch.bb.3.policy.5.v3",results/proto-mprotect-policy-20261014-02
+2,44,352,%mprotect_folio_pte_batch.bb.4.policy.5.v4,"%mprotect_folio_pte_batch.bb.4.policy.5.v4 = and i1 %mprotect_folio_pte_batch.bb.4.policy.5.v1, %mprotect_folio_pte_batch.bb.4.policy.5.v3",results/proto-mprotect-policy-20261014-02
+2,45,360,%mprotect_folio_pte_batch.bb.4.policy.5.v11,"%mprotect_folio_pte_batch.bb.4.policy.5.v11 = tail call i64 @llvm.umin.i64(i64 %mprotect_folio_pte_batch.bb.4.policy.5.v10, i64 %mprotect_folio_pte_batch.bb.2.policy.5.v0)",results/proto-mprotect-policy-20261014-02
+2,46,368,%mprotect_folio_pte_batch.bb.5.policy.5.v2,"%mprotect_folio_pte_batch.bb.5.policy.5.v2 = and i64 %mprotect_folio_pte_batch.bb.5.policy.5.v1, -33",results/proto-mprotect-policy-20261014-02
+2,47,376,%mprotect_folio_pte_batch.bb.6.policy.5.v3,"%mprotect_folio_pte_batch.bb.6.policy.5.v3 = getelementptr %struct.atomic64_t, ptr %mprotect_folio_pte_batch.bb.6.policy.5.v0, i64 1",results/proto-mprotect-policy-20261014-02
+2,48,384,%mprotect_folio_pte_batch.bb.7.policy.5.v5,"%mprotect_folio_pte_batch.bb.7.policy.5.v5 = add i64 %mprotect_folio_pte_batch.bb.7.policy.5.v4, %mprotect_folio_pte_batch.bb.6.policy.5.v1",results/proto-mprotect-policy-20261014-02
+2,49,392,%mprotect_folio_pte_batch.bb.7.policy.5.v6,"%mprotect_folio_pte_batch.bb.7.policy.5.v6 = add nuw i32 %mprotect_folio_pte_batch.bb.6.policy.5.v2, 1",results/proto-mprotect-policy-20261014-02
+2,50,400,%mprotect_folio_pte_batch.bb.8.policy.5.v1,"%mprotect_folio_pte_batch.bb.8.policy.5.v1 = tail call i32 @llvm.umin.i32(i32 %mprotect_folio_pte_batch.bb.8.policy.5.v0, i32 %mprotect_folio_pte_batch.bb.4.policy.5.v12)",results/proto-mprotect-policy-20261014-02
+2,51,408,1;reload word 13,,results/proto-mprotect-policy-20261014-02
+2,52,416,reload word 17;reload word 8,,results/proto-mprotect-policy-20261014-02
+2,53,424,reload word 16;reload word 18,,results/proto-mprotect-policy-20261014-02
+2,54,432,1;reload word 19,,results/proto-mprotect-policy-20261014-02
+2,55,440,1;reload word 15;reload word 72,,results/proto-mprotect-policy-20261014-02
+2,56,448,1;reload word 20;reload word 30;reload word 40;reload word 50,,results/proto-mprotect-policy-20261014-02
+2,57,456,1;reload word 23,,results/proto-mprotect-policy-20261014-02
+2,58,464,reload word 27;reload word 8,,results/proto-mprotect-policy-20261014-02
+2,59,472,reload word 26;reload word 28,,results/proto-mprotect-policy-20261014-02
+2,60,480,1;reload word 29,,results/proto-mprotect-policy-20261014-02
+2,61,488,1;reload word 25;reload word 74,,results/proto-mprotect-policy-20261014-02
+2,62,496,1;reload word 33,,results/proto-mprotect-policy-20261014-02
+2,63,504,reload word 37;reload word 8,,results/proto-mprotect-policy-20261014-02
+2,64,512,reload word 36;reload word 38,,results/proto-mprotect-policy-20261014-02
+2,65,520,1;reload word 39,,results/proto-mprotect-policy-20261014-02
+2,66,528,1;reload word 35;reload word 76,,results/proto-mprotect-policy-20261014-02
+2,67,536,1;reload word 43,,results/proto-mprotect-policy-20261014-02
+2,68,544,reload word 47;reload word 8,,results/proto-mprotect-policy-20261014-02
+2,69,552,reload word 46;reload word 48,,results/proto-mprotect-policy-20261014-02
+2,70,560,1;reload word 49,,results/proto-mprotect-policy-20261014-02
+2,71,568,1;reload word 45;reload word 78,,results/proto-mprotect-policy-20261014-02
+2,72,576,reload word 54,,results/proto-mprotect-policy-20261014-02
+2,73,584,reload word 53,,results/proto-mprotect-policy-20261014-02
+2,74,592,reload word 60,,results/proto-mprotect-policy-20261014-02
+2,75,600,reload word 59,,results/proto-mprotect-policy-20261014-02
+2,76,608,reload word 65,,results/proto-mprotect-policy-20261014-02
+2,77,616,reload word 64,,results/proto-mprotect-policy-20261014-02
+2,78,624,reload word 70,,results/proto-mprotect-policy-20261014-02
+2,79,632,reload word 69,,results/proto-mprotect-policy-20261014-02
