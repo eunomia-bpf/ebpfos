@@ -376,3 +376,5 @@ source mappings and 69 contracts and emits no function body or extra binding.
 The corrected handoff reports both counts and compares actual image, definition
 and metadata separately. The failed assertion and executed reader are retained
 under the cited raw handoff; registry availability supplies no caller admission.
+
+The [split-record image handoff/CSV](../history/wk-runs/wk-busybox-record-abi-queue-20261014.md) repeats this denominator trap with a target substitution: 5,595 physical IDs still have 5,577 marking entries. Requiring all old target entries unchanged stops before launch. The complete reader instead records the one original source retargeted to its scalar-result adapter, with all 69 contracts and other source mappings unchanged. The compressed refusal and corrected metadata remain beside the handoff; no compiler/KVM verdict is added.
