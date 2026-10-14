@@ -21,9 +21,27 @@ define i64 @mixed(i64 %x) {
   %b = call i64 @native_func(i64 %a)
   ret i64 %b
 }
+define i64 @missing_binding(i64 %x) !ebpfos.binding !2 {
+  ret i64 %x
+}
+define i64 @missing_binding_caller(i64 %x) {
+  %r = call i64 @missing_binding(i64 %x), !ebpfos.binding !2
+  ret i64 %r
+}
+define i64 @partial_binding(i64 %x) !ebpfos.binding !4 {
+  ret i64 %x
+}
+define i64 @partial_binding_caller(i64 %x) {
+  %r = call i64 @partial_binding(i64 %x)
+  ret i64 %r
+}
 !ebpfos.native.entries = !{!0, !1}
 !0 = !{!"native_func", !"native_func", i32 11, i32 12}
 !1 = !{!"removed_source_alias", !"native_func", i32 11, i32 12}
+!2 = !{i1 true, !"missing", !"slot", !3}
+!3 = !{null}
+!4 = !{i1 true, !"partial", !"slot", !5}
+!5 = !{ptr @ordinary, null}
 '''
 
 
@@ -45,7 +63,10 @@ def main():
             assert not (work/'units'/(rows[name]['id']+'.bc')).exists()
         for name in ('lowered','ordinary','mixed'):
             assert (work/'units'/(rows[name]['id']+'.bc')).exists()
-        print('native_inventory_controls=7 PASS; host extraction only, no KVM')
+        for name in ('missing_binding','missing_binding_caller','partial_binding','partial_binding_caller'):
+            assert int(rows[name]['indirect']) > 0, name
+        assert 'ordinary' in rows['partial_binding_caller']['callees'].split(',')
+        print('native_inventory_controls=12 PASS; host extraction only, no KVM')
 
 
 if __name__ == '__main__':

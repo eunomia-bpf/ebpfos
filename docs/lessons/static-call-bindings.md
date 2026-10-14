@@ -4,6 +4,16 @@ Linux static-call trampolines are small assembly stubs whose targets change at r
 
 ## What happened
 
+The [October 14 BusyBox reader repair/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
+finds a binding target invalidated after discovery: native marking is followed
+by a null `ValueAsMetadata` operand, while the old complete bit remains set.
+Three real root inventories abort; a retained null-target control reproduces
+the assertion. The reader must keep known targets and mark the missing target
+obligation open, including when the binding is reached through a function
+value. Twelve native-inventory and eight extraction controls pass after repair;
+the old reader fails. This grants no caller KVM admission and changes no
+verifier budget. Raw: `results/wk-busybox-open-scope-20261014/`.
+
 The [October 12 key-mutation control/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
 finds the same incomplete producer ledger inside the key itself: ordinary
 offset-zero stores were indexed, but atomics, partial writes and byte transfers

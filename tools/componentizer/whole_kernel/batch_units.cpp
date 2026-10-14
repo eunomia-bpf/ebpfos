@@ -339,7 +339,11 @@ int main(int argc, char **argv) {
     if (!selectedFunctions.empty() && !selectedFunctions.count(root.getName().str())) continue;
     materializeBody(root);
     std::set<std::string> calls, nativeCalls, ordinaryCalls; unsigned indirect = 0, assembly = 0;
-    for (auto *target : dependencies.forFunction(root)) calls.insert(target->getName().str());
+    if (auto *record=ebpfos::binding(root); record && !ebpfos::bindingComplete(*record)) ++indirect;
+    for (auto *target : dependencies.forFunction(root)) {
+      calls.insert(target->getName().str());
+      if (auto *record=ebpfos::binding(*target); record && !ebpfos::bindingComplete(*record)) ++indirect;
+    }
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }
       auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());

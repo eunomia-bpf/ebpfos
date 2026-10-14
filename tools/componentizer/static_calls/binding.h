@@ -20,13 +20,28 @@ inline llvm::MDNode *binding(const llvm::Function &function) {
   return nullptr;
 }
 inline bool bindingComplete(const llvm::MDNode &record) {
-  return llvm::mdconst::extract<llvm::ConstantInt>(record.getOperand(0))->isOne();
+  if (record.getNumOperands()<4) return false;
+  auto *flag=llvm::dyn_cast_or_null<llvm::ConstantAsMetadata>(record.getOperand(0));
+  auto *complete=flag ? llvm::dyn_cast<llvm::ConstantInt>(flag->getValue()) : nullptr;
+  auto *items=llvm::dyn_cast_or_null<llvm::MDNode>(record.getOperand(3));
+  if (!complete || !complete->isOne() || !items) return false;
+  // Erasing a function can null its ValueAsMetadata reference. That loses
+  // a target obligation; it must never leave the old complete bit credible.
+  for (auto &item:items->operands()) {
+    auto *value=llvm::dyn_cast_or_null<llvm::ValueAsMetadata>(item);
+    if (!value || !llvm::isa<llvm::Function>(value->getValue())) return false;
+  }
+  return true;
 }
 inline llvm::SmallVector<llvm::Function *> bindingTargets(const llvm::MDNode &record) {
   llvm::SmallVector<llvm::Function *> targets;
-  auto *items=llvm::cast<llvm::MDNode>(record.getOperand(3));
-  for(auto &item:items->operands())
-    targets.push_back(llvm::cast<llvm::Function>(llvm::cast<llvm::ValueAsMetadata>(item)->getValue()));
+  auto *items=record.getNumOperands()>=4 ? llvm::dyn_cast_or_null<llvm::MDNode>(record.getOperand(3)) : nullptr;
+  if (!items) return targets;
+  for(auto &item:items->operands()) {
+    auto *value=llvm::dyn_cast_or_null<llvm::ValueAsMetadata>(item);
+    auto *function=value ? llvm::dyn_cast<llvm::Function>(value->getValue()) : nullptr;
+    if (function) targets.push_back(function);
+  }
   return targets;
 }
 // A source trampoline denotes the binding, also when passed or stored as a

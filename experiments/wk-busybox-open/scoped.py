@@ -119,6 +119,18 @@ def measure(args):
     from compiled_calls import retain
     from kernel_comparison import configuration_delta
     from subprograms import configure_names, collect_evidence
+    if args.inventory_reader:
+        # This scoped reporting reader has an explicit identity separate from
+        # the frozen extraction/lowering tools. It emits dependency metadata;
+        # it never creates the units supplied to compilation or verification.
+        reader_build=build/'inventory-reader';reader_build.mkdir(exist_ok=True)
+        reader=reader_build/'units'
+        if reader.exists() or reader.is_symlink():reader.unlink()
+        reader.symlink_to(args.inventory_reader.resolve())
+        inventory_table=runner.inventory_table
+        def repaired_inventory(build_,source,directory,log,kind):
+            return inventory_table(reader_build,source,directory,log,kind)
+        runner.inventory_table=repaired_inventory
     roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
     library=runner.libbpf_archive()
     if not library.is_file():
@@ -148,6 +160,8 @@ def measure(args):
     if inline:
         identity['input']['native-inline.bc']=runner.digest(inline)
         packed(raw/'native-inline.bc.gz',inline.read_bytes())
+    if args.inventory_reader:
+        identity['inventory_reader']=dict(path=str(args.inventory_reader.resolve()),sha256=runner.digest(args.inventory_reader))
     packed(raw/'identity.json.gz',identity)
     rows={};state=threading.local();original_environment=runner.environment
     def environment():
@@ -269,6 +283,7 @@ def measure(args):
         if rc:raise RuntimeError(text[-2000:])
         for path in [fields,scalar,sites]:packed(raw/(path.name+'.gz'),path.read_bytes())
         compiler={p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'units','driver','loader','linker','compiled-calls','field-tool'})}
+        if args.inventory_reader:compiler['inventory-reader']=runner.digest(args.inventory_reader)
         identity.update(compiler=compiler,source_key=key(dict(compiler=compiler,context=runner.CACHE.context)),lowering_stages=runner.stages(build,None,None))
         identity['input'].update({'image.bzImage':runner.CACHE.context['image'],'vmlinux.btf':runner.CACHE.context['btf']})
         packed(raw/'identity.json.gz',identity)
@@ -352,4 +367,5 @@ if __name__=='__main__':
     for name in ['build','raw','kernel-build','native-set','definition-json']:
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--revision',required=True);parser.add_argument('--jobs',type=int,default=2)
+    parser.add_argument('--inventory-reader',type=Path)
     measure(parser.parse_args())
