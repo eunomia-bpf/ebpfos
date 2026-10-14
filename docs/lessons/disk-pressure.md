@@ -362,3 +362,20 @@ refuses before linking, then chooses the exact canonical or retained member
 path. Evidence: `results/p-native-source-frontier-20261014/remaining.json.gz`
 and the [bulk handoff/CSVs](../../experiments/p-asm-files/native-source-frontier-20261014.md).
 Generated source objects remain in `.build`; no canonical object is copied.
+
+## Cumulative claims contended with live producers, 2026-10-14
+
+The [claim-merge repair and CSV](../history/wk-runs/wk-cache-claim-merge-20261014.md)
+record both whole-image workers waiting on the collector’s exclusive `gc.lock`,
+with a 936.16-second completed sweep and 208,728 protected keys. The collector
+re-merged its cumulative journal set before every deletion. Share the protection
+set and append newly read complete claims; retain the same deletion lock,
+active-owner checks and linked-input protection. The legacy run’s completed
+manifest already excludes it, so a legacy argument alone does not prove active
+legacy retention. Forty-seven host controls pass, including a claim arriving
+after inventory; a 1,000-file host fixture preserves the same live bytes and
+998 deletions while changing 1.73 seconds to 0.19 seconds. This is host retention
+evidence, not a compiler/verifier gain or isolated timing of the full sweep.
+Refresh the collector only after pushing the repair; current compiler/image
+inputs and budgets remain fixed. Raw is compressed inside the active full run’s
+`cache-gc-contention/` directory, cited by the linked analysis.

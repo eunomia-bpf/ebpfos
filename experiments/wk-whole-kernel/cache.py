@@ -58,8 +58,9 @@ def linked_blobs(root, trees):
 
 class ActivePins:
     """Read append-only journals whose owners still hold their shared lock."""
-    def __init__(self, root):
-        self.root = Path(root); self.positions = {}; self.protected = set()
+    def __init__(self, root, protected=None):
+        self.root = Path(root); self.positions = {}
+        self.protected = protected if protected is not None else set()
 
     def refresh(self):
         for path in (self.root/'active').glob('*.pins'):
@@ -144,7 +145,10 @@ def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
         disk = os.statvfs(backing)
         free_before = disk.f_bavail*disk.f_frsize
         protected, links = linked_blobs(root, trees)
-        pins = ActivePins(root); protected.update(pins.refresh())
+        # Journal appends update this same protection set. Re-merging the
+        # cumulative set for every candidate costs work proportional to all
+        # earlier claims while holding the writer lock needed by producers.
+        pins = ActivePins(root, protected); pins.refresh()
         # The already-running frozen controller cannot acquire new journal
         # methods. Its joined manifest covers compilation; newer receipts cover
         # preparation, including deduplicated outputs with older blob mtimes.
@@ -184,7 +188,7 @@ def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
                 if remaining <= target_bytes: break
                 if path.stem in protected: continue
                 with gc_guard(root, exclusive=True):
-                    protected.update(pins.refresh())
+                    pins.refresh()
                     if activity: activity.refresh()
                     if path.stem in protected: continue
                     try: current = path.stat()

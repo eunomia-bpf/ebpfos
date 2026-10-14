@@ -6,6 +6,8 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+from contextlib import contextmanager
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from cache import Cache, RecordActivity, collect, key
@@ -117,6 +119,26 @@ class Collection(unittest.TestCase):
         result = collect(self.store, max_bytes=1)
         self.assertFalse(result['bounded'])
         self.assertEqual(result['removed_blobs'], 0)
+
+    def test_claim_after_inventory_before_deletion_survives_collection(self):
+        from cache import gc_guard
+        reader = Cache(self.store, self.root/'late-reader')
+        self.addCleanup(reader.close)
+        claimed = []
+
+        @contextmanager
+        def claim_before_writer_lock(root, exclusive=False):
+            if exclusive and not claimed:
+                claimed.append(reader.read_blob(self.identities[2]))
+            with gc_guard(root, exclusive):
+                yield
+
+        with patch('cache.gc_guard', claim_before_writer_lock):
+            result = collect(self.store, max_bytes=17000)
+        self.assertTrue(result['bounded'])
+        self.assertFalse(self.paths[0].exists())
+        self.assertTrue(self.paths[2].exists())
+        self.assertEqual(gzip.decompress(self.paths[2].read_bytes()), claimed[0])
 
 
 if __name__ == '__main__': unittest.main()
