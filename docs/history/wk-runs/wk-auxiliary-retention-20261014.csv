@@ -1,0 +1,12 @@
+metric,value
+source,"""results/wk-20261013T184705Z/busybox-worklist-readback/auxiliary-records.json.gz"""
+auxiliary_rows,616
+compiled,531
+admitted,42
+compact_bytes,3101
+live_archive_matches,true
+external_archive_matches,true
+survives_raw_retirement,true
+old_archive_omits_auxiliary,true
+original_control_rows,1
+kvm_calls,0

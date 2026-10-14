@@ -20,6 +20,15 @@ The independent reverse fixed point and distinct-function lower-bound witnesses
 are reporting checks on existing KVM evidence, not new kernel execution or a
 promise about dependencies introduced by later compiler changes.
 
+The [auxiliary-retention repair/CSV](../history/wk-runs/wk-auxiliary-retention-20261014.md)
+addresses the underlying loss: compact history retained original flags but
+explicitly omitted auxiliary flags. Later closure and frontier analyses had to
+recover 616 compiler records and 42 admitted names from receipts. Retaining the
+same compact verdict fields for auxiliary functions takes 3,101 bytes in the
+recorded control; live and external archive paths preserve all flags after raw
+retirement, without enlarging the original-function denominator or claiming
+new admission. Raw: `results/wk-busybox-open-20261014/auxiliary-retention-control/`.
+
 The [October 13 focused type query/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
 initially adds `noinline` to an `alwaysinline` definition (`decode_bug`); LLVM
 refuses the contradictory attributes before emitting its scoped module. The
@@ -442,6 +451,14 @@ The definition-hash assertion also fails: P's prose associates the image hash
 instead hash to `f1d3eeea7e97`. Compressed controls and actual artifact readbacks
 remain in `results/wk-busybox-open-20261014/`; no input is changed to match the
 prose, and this setup supplies no new admission verdict.
+
+The setup also finds a consumed catalog omitted from its source-only compiler
+snapshot. Its frozen `prepare-batch.py` defaults to a neighboring CSV that the
+source-suffix capture excludes. Supplying the 88,977-byte catalog from that same
+commit before the tool build finishes preserves the active preparation; the
+future scoped launcher captures it explicitly. `captured-catalog.json.gz` in
+the scoped raw directory records the pin and bytes. A frozen script's relative
+data inputs need the same treatment as its relative headers.
 
 ## An admitted body in a different scalar calling context, 2026-10-14
 

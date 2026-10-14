@@ -97,6 +97,14 @@ def prepare(runner, build, raw):
 def measure(args):
     build=args.build.resolve();raw=args.raw.resolve();build.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
     captured=snapshot(ROOT,args.revision,store=build/'sources')
+    # The generic compiler snapshot captures source files, while this exact
+    # preparation also reads the small durable assembly-census CSV beside its
+    # script. Retain that consumed metadata from the same commit.
+    relative='experiments/p-asm-files/canonical-catalog.csv'
+    catalog=captured.root/relative
+    data=subprocess.check_output(['git','-C',str(ROOT),'show',captured.revision+':'+relative])
+    if catalog.exists() and catalog.read_bytes()!=data:raise RuntimeError('captured catalog differs from source pin')
+    catalog.parent.mkdir(parents=True,exist_ok=True);catalog.write_bytes(data)
     # Import the captured siblings in this independent process, never in WK's
     # already-running controller. All compiler source paths belong to this pin.
     sys.path.insert(0,str(captured.runner.parent));runner=importlib.import_module('run')

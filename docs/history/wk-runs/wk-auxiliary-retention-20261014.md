@@ -1,0 +1,7 @@
+# Preserve auxiliary verdict flags after raw retirement
+
+Completed `184705Z` compact history omitted its auxiliary table. The BusyBox closure worklist consequently recovered 616 auxiliary compiler records and 42 admitted auxiliary names from retained cache receipts. Original-function flags alone cannot reproduce the complete dependency closure or the admitted-call frontier.
+
+WK retention now projects both original and auxiliary tables to their compact function/verdict fields, includes the auxiliary table in live and externally compressed history archives, and retains its compact copy at an active completed boundary. Auxiliary functions remain outside the 20,965-original denominator. Raw load objects and intermediate units still retire only after the analysis and CSV are pushed.
+
+[Control extract](wk-auxiliary-retention-20261014.csv) cites the actual recovered records. The old implementation omits the auxiliary table on the same input. All 616 auxiliary flags (531 compiled, 42 admitted) survive both repaired archive paths and simulated published raw retirement; the compact auxiliary table is 3,101 bytes. The original-table control remains one row. These are host retention checks, with zero new compiler or KVM verdicts. Compressed script and readback: `results/wk-busybox-open-20261014/auxiliary-retention-control/`. No canonical IR, BTF or image is copied, and active measurement inputs are unchanged.

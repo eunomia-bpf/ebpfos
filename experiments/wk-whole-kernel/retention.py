@@ -38,7 +38,9 @@ def comparison_table(data, fields=('function', 'compiled', 'admitted', 'closure_
 
 
 def retained_data(name, data):
-    return comparison_table(data) if name == 'per-function.jsonl.gz' else data
+    if name in {'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz'}:
+        return comparison_table(data)
+    return data
 
 
 def preserve_completed_clock(directory):
@@ -81,8 +83,7 @@ def preserve_metadata(directory, history):
     """Save current tables before an external cleanup can archive the raw run."""
     preserve_completed_clock(directory)
     target = history / (directory.name + '.tar.gz')
-    paths = [directory / name for name in METADATA if (directory / name).exists()
-             and name != 'auxiliary-functions.jsonl.gz']
+    paths = [directory / name for name in METADATA if (directory / name).exists()]
     payload = {path.name:retained_data(path.name, path.read_bytes()) for path in paths}
     if target.exists():
         with tarfile.open(target, 'r:gz') as archive:
@@ -111,7 +112,7 @@ def preserve_archived_metadata(raw, history):
                  tarfile.open(temporary, 'w:gz', compresslevel=1) as output:
                 for member in source:
                     name = member.name.removeprefix(prefix)
-                    if member.isfile() and name in METADATA and name != 'auxiliary-functions.jsonl.gz':
+                    if member.isfile() and name in METADATA:
                         member.name = name
                         data = retained_data(name, source.extractfile(member).read())
                         member.size = len(data)
@@ -291,6 +292,9 @@ def _prune_locked(results, publisher):
             table.write_bytes(comparison_table(table.read_bytes(), ('function', *VERDICT_FIELDS)))
         # Only legacy verdict-key migration reads an origin raw file: the
         # compressed QEMU serial command containing the actual CPU/RAM limits.
-        keep = boundary_inputs - {'auxiliary-functions.jsonl.gz'} if boundary else ()
+        if boundary and (directory/'auxiliary-functions.jsonl.gz').is_file():
+            table = directory/'auxiliary-functions.jsonl.gz'
+            table.write_bytes(comparison_table(table.read_bytes()))
+        keep = boundary_inputs if boundary else ()
         removed.extend(retire_published_payload(directory, keep))
     return removed

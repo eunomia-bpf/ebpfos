@@ -13,3 +13,6 @@ guest_memory_mb,4096
 compiler_jobs,2
 kvm_jobs,1
 entries_executed,false
+catalog_revision,bd50987d7b379309b147975c57983934649b2d8e
+catalog_bytes,88977
+catalog_sha256,230004ae066e9b026b25a406336cec1986938e9cd6c9b215d32823cd32daff41
