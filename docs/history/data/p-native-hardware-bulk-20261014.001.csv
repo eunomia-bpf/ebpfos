@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+p-native-hardware-bulk-20261014/capture.log.gz,1374,observation,text,/tmp/p-native-hardware-bulk-20261014/capture.c:3:10: fatal error: '/workspaces/repository/.build/wk-typed-store-20261014T092314Z/source/arch/x86/kernel/fpu/legacy.h' file not found
+p-native-hardware-bulk-20261014/capture.log.gz,1377,observation,text,43 warnings and 1 error generated.
+p-native-hardware-bulk-20261014/capture-command.json.gz,0,json,.length,119
+p-native-hardware-bulk-20261014:artifact-counts,0,json,regular_files,5
+p-native-hardware-bulk-20261014:artifact-counts,0,json,member_bytes,124698
+p-native-hardware-bulk-20261014:artifact-counts,0,json,extensions..gz,5
