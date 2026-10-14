@@ -1885,3 +1885,22 @@ python3 experiments/rt-component-runtime/run_segcblist.py --layout --out results
 python3 experiments/rt-component-runtime/run_segcblist.py --out results/NEW-REGRESSION
 python3 experiments/rt-component-runtime/extract_segcblist_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
 ```
+
+## BusyBox fair-scheduler group
+
+`run_fair.py` loads and replaces Linux's `avg_vruntime` and
+`vruntime_eligible` together on retained runqueue and scheduling-entity state.
+Both original bodies remain direct subprogram calls. A held request pauses
+between them; compiled C drains it before publishing both entry registrations
+and reverses a failed second registration.
+
+[Analysis and CSVs](fair-group-analysis.md) record selection, separate-object
+BTF contracts, type-model repair and the separate native/eBPF KVM comparison.
+The current entity is a real stored pointer; the output copy normalizes only
+its address. Private execution is measured; live scheduler routing and general
+object/user discovery remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_fair.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_fair.py --run results/NEW-RUN
+```

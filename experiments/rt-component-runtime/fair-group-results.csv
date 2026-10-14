@@ -1,0 +1,3 @@
+mode,loads,closes,publications,requests,source_average,source_eligible,held_calls,refusals,rollbacks,failures
+native,9,9,9,144,144,144,8,49,8,0
+compiled,9,9,9,144,144,144,8,49,8,0

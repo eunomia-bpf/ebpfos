@@ -31,3 +31,23 @@ The [field comparison](https://github.com/eunomia-bpf/ebpfos/commit/ab0a90f9) in
 Change a child's fields at equal total size and change an integer's bit width/offset at equal storage size. Require the appropriate versions or compatibility verdicts to change. Keep pointer representation tests separate from tests of actual pointee users, and distinguish host type controls from a guest replacement. [Embedded-layout repair](https://github.com/eunomia-bpf/ebpfos/commit/50c379fc), [integer-layout repair](https://github.com/eunomia-bpf/ebpfos/commit/d61dcd03), [whole contemporary design of the type shapes](https://github.com/eunomia-bpf/ebpfos/blob/d61dcd03/experiments/m3-components/README.md).
 
 Change an enum value or callback argument at equal storage size, then rename only a callback parameter. Require the first two compatibility descriptions to differ and the spelling-only change to remain compatible. Test actual BTF function-pointer nodes rather than just their anonymous names. [Original controls](https://github.com/eunomia-bpf/ebpfos/blob/ab0a90f9/tools/componentizer/migrate/test_version_gen.py).
+
+## Forward pointer declarations, October 14
+
+The [fair-scheduler component analysis and CSVs](../../experiments/rt-component-runtime/fair-group-analysis.md)
+record the opposite representation error. The original provider emitted
+forward declarations for pointer targets inside `cfs_rq`; its caller emitted
+complete records. The common C++ BTF model described the former as `fwd`
+and the latter as `struct`, so separate-object linking refused an unchanged
+runqueue before KVM. `nominal()` now uses the same named struct/union identity
+for either declaration form. Complete embedded layouts, pointer tags and
+callable contracts remain part of their existing comparisons. A forward
+declaration supplies no exported complete layout or pointer authority.
+
+Five actual Clang BTF fixtures compare incomplete/complete/changed pointees,
+struct/union kinds and an RCU tag. Changing a named pointee's fields leaves
+the containing pointer representation unchanged; its actual users still need
+the separately checked pointee layout. Raw focused diagnostics and the host
+regression are retained in `results/rt-fair-selection-20261014-01/`; the first
+refused link is in `results/rt-fair-group-20261014-01/`. This normalization is
+not evidence of compatible pointee migration or discovery of all its users.

@@ -1,0 +1,15 @@
+check,rows,result
+cases.csv,144,equal complete native/eBPF history
+ownership.csv,34,equal complete native/eBPF history
+held.csv,8,equal complete native/eBPF history
+verdict.csv,1,equal complete native/eBPF history
+native scheduler state and version progression,144,288 source calls; 40 reset batches; complete 640-byte state compared with only curr address normalized in observation; 54 negative weighted sums; 36 wrapped probes; eight half-complete calls and rollbacks
+compiled scheduler state and version progression,144,288 source calls; 40 reset batches; complete 640-byte state compared with only curr address normalized in observation; 54 negative weighted sums; 36 wrapped probes; eight half-complete calls and rollbacks
+existing compiled runtime,2,all executable sections unchanged from passing RCU group runtime
+v1.o complete provider unchanged,1,all executable sections equal to pre-guest host attempt; BTF model/header precedence repair changes no original source instructions
+component1.o host header repair,2,all executable sections unchanged; UAPI include precedence affects controller declarations only
+v2.o complete provider unchanged,1,all executable sections equal to pre-guest host attempt; BTF model/header precedence repair changes no original source instructions
+component2.o host header repair,2,all executable sections unchanged; UAPI include precedence affects controller declarations only
+component1 direct calls,2,both original Linux bodies retained as static subprograms; one direct call each; checked readers remain global with untrusted BTF tags; no runtime switching calls in source providers
+component2 direct calls,2,both original Linux bodies retained as static subprograms; one direct call each; checked readers remain global with untrusted BTF tags; no runtime switching calls in source providers
+nominal pointer BTF regression,5,forward/complete/changed pointee layouts retain nominal pointer identity; union kind and rcu tag remain distinct; opaque target gains no exported layout

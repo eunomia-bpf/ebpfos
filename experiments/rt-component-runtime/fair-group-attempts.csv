@@ -1,0 +1,5 @@
+run,stage,guests,result
+rt-fair-selection-20261014-01,focused source selection and BTF diagnostics,0,selected two original prepared units; excluded entity_lag with promoted ABI; five nominal-pointer regression fixtures pass
+rt-fair-group-20261014-01,separate object link,0,EPROTO before publication: forward-declared pointer target hashed differently from complete nominal struct; corrected common BTF model
+rt-fair-group-20261014-02,host controller build,0,separate object contracts pass; tools-internal linux/types.h collides with exact Linux BTF declarations; controller now uses UAPI header precedence
+rt-fair-group-20261014-03,paired differential,2,native/eBPF zero failures

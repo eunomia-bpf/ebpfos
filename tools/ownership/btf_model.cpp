@@ -127,6 +127,11 @@ std::string BtfModel::nominal(uint32_t id, bool callable) {
   }
   if ((btf_is_composite(t) || btf_is_any_enum(t)) && n != "(anon)")
     return lower(kindName(k)) + " " + n;
+  // A pointer's nominal target is unchanged when debug emission supplies
+  // only its forward declaration. Preserve struct/union identity; this
+  // supplies no complete layout for an independently exported opaque type.
+  if (btf_is_fwd(t) && n != "(anon)")
+    return std::string(btf_kflag(t) ? "union " : "struct ") + n;
   return "";
 }
 std::string BtfModel::shape(uint32_t id, bool callable) {

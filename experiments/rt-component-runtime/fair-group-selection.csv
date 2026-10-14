@@ -1,0 +1,3 @@
+function,wk_id,trace_events,own_body,closure,native_callees,choice
+avg_vruntime,4439,48,admitted in completed 221458Z,complete in completed WK worklist,0,fair scheduler weighted average and zero-point update on live retained state
+vruntime_eligible,4441,13,admitted in completed 221458Z,complete in completed WK worklist,0,eligibility predicate on same current entity and runqueue; signed 128-bit products

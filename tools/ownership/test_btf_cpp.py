@@ -61,6 +61,30 @@ int access(struct sample *p) { return p->value; }
         for tag, report in zip(('user', 'rcu'), tagged):
             assert 'type_tag '+tag+'(' in report['type_versions']['tagged'][0]['fields'][0][1]
             assert 'type_tag '+tag+'(' in report['functions']['access'][0]['canonical_prototype']
+        # Real Clang BTF emits FWD for a pointer target when its complete
+        # definition is absent. The containing layout must retain the same
+        # nominal pointer contract, without confusing struct and union tags.
+        nominal = {}
+        for label, declaration, kind, tag in [
+            ('forward', 'struct target;', 'struct', ''),
+            ('complete', 'struct target { unsigned value; };', 'struct', ''),
+            ('changed', 'struct target { unsigned long values[3]; };', 'struct', ''),
+            ('union', 'union target;', 'union', ''),
+            ('tagged', 'struct target;', 'struct', '__attribute__((btf_type_tag("rcu")))'),
+        ]:
+            c, obj = work/(label+'.c'), work/(label+'.o')
+            c.write_text(declaration+'\nstruct holder { '+kind+' target '+tag+' *next; };\n'
+                         'struct holder object;\n'+
+                         ('struct target backing;\n' if label in ('complete', 'changed') else ''))
+            subprocess.run(['clang', '-target', 'bpf', '-g', '-O2', '-c', c, '-o', obj], check=True)
+            report = read_btf(obj, elf=obj, tool=tools/'btf-versions')
+            nominal[label] = report['type_versions']['holder'][0]['version']
+            if label == 'forward':
+                assert 'target' not in report['type_versions']
+            elif label in ('complete', 'changed'):
+                assert report['type_versions']['target'][0]['size'] == (4 if label == 'complete' else 24)
+        assert nominal['forward'] == nominal['complete'] == nominal['changed']
+        assert nominal['union'] != nominal['forward'] != nominal['tagged']
         version = old['sample'][0]['version']
         def access(writers=('writer',), sources=('sample.c',), ambiguous=()):
             return dict(readers=[], writers=list(writers), writer_sources=list(sources),
