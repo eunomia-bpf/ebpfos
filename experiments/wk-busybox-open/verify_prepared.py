@@ -59,7 +59,8 @@ def measure(args):
     from retention import load_records
     from report import cause, owner
     from publication import submit
-    rows=select(parent,trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv'),args.limit)
+    rows=({r['id']:r for r in read(raw/'selected-before.json.gz')} if args.audit_existing else
+          select(parent,trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv'),args.limit))
     if not rows:raise ValueError('no real compiled root load objects are ready')
     # Reuse the existing changed-image/native-input refusal with the scoped
     # identity's spelling; numeric call IDs must belong to this actual image.
@@ -67,24 +68,27 @@ def measure(args):
     selected['input']['native-set.def']=identity['input']['native_set']
     runner.configure_image(argparse.Namespace(kernel_build=Path(identity['kernel_build']),
         native_set=Path(identity['native_set'])),identity=selected)
-    raw.mkdir();(raw/'load-objects').mkdir()
-    guest_build=ROOT/'.build'/raw.name;guest_build.mkdir()
+    raw.mkdir(exist_ok=args.audit_existing);(raw/'load-objects').mkdir(exist_ok=args.audit_existing)
+    guest_build=ROOT/'.build'/raw.name;guest_build.mkdir(exist_ok=args.audit_existing)
     for name in ('loader','result-codec'):
-        if (build/name).is_file():(guest_build/name).symlink_to(build/name)
+        if (build/name).is_file() and not (guest_build/name).exists():
+            (guest_build/name).symlink_to(build/name)
     for name in ('field-authority.tsv.gz','function-debug-names.tsv.gz'):
         (raw/name).write_bytes((parent/name).read_bytes())
     for index in rows:
-        (raw/'load-objects'/f'{index}.o.gz').symlink_to(parent/'load-objects'/f'{index}.o.gz')
+        path=raw/'load-objects'/f'{index}.o.gz'
+        if not path.exists():path.symlink_to(parent/'load-objects'/f'{index}.o.gz')
     with gzip.open(raw/'function-debug-names.tsv.gz','rt') as stream:
         configure_names(line.rstrip('\n').split('\t') for line in stream)
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
     runner.CACHE.context=dict(image=identity['input']['image.bzImage'],btf=identity['input']['vmlinux.btf'])
     identity.update(parent=str(parent),scope='one prepared-object batch; partial own-body evidence only',
                     selected_roots=len(rows),entries_executed=False)
-    packed(raw/'identity.json.gz',identity)
-    packed(raw/'selected-before.json.gz',list(rows.values()))
+    if not args.audit_existing:
+        packed(raw/'identity.json.gz',identity)
+        packed(raw/'selected-before.json.gz',list(rows.values()))
     output=ROOT/'docs/history/wk-runs'/raw.name
-    output.mkdir()
+    output.mkdir(exist_ok=args.audit_existing)
     analysis=output/'analysis.md';counts=output/'counts.csv'
     analysis.write_text(f'''# Prepared BusyBox batch
 
@@ -98,7 +102,7 @@ Raw: `{raw.relative_to(ROOT)}/`. [Key counts](counts.csv). Admission pending.
     counts.write_text(f'metric,value\nselected_roots,{len(rows)}\nown_body_admitted,pending\nclosure_complete,unmeasured\n')
     submit(ROOT,[str(path.relative_to(ROOT)) for path in (analysis,counts)])
     try:
-        runner.verify_all(guest_build,raw,list(rows),rows,1,args.limit)
+        if not args.audit_existing:runner.verify_all(guest_build,raw,list(rows),rows,1,args.limit)
         # Independently replay every raw triplet before reporting named bodies.
         restored=read(raw/'selected-before.json.gz');restored={r['id']:r for r in restored}
         inputs=read(raw/'verdict-cache-inputs.json.gz');seen=set();exact=0
@@ -112,10 +116,14 @@ Raw: `{raw.relative_to(ROOT)}/`. [Key counts](counts.csv). Admission pending.
                 protocol=inputs['object_protocols'][str(index)]
                 expected=key(dict(object=inputs['objects'][str(index)],image=inputs['image'],
                     btf=inputs['btf'],loader=inputs['loader'],protocol=protocol))
-                saved=runner.CACHE.get(expected)
+                saved=runner.CACHE.read_packed_record(expected)
                 if saved:
                     if saved[1]!=payload:raise ValueError('prepared-batch cache receipt differs')
                     exact+=1
+                if args.audit_existing:
+                    runner.apply_verdict(rows[index],json.loads(payload['json']),
+                        payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
+                    rows[index]['verdict_cache_key']=expected
         if seen!=set(rows):raise ValueError('prepared-batch terminal records missing')
         collect_evidence(rows.values());collect_evidence(restored.values())
         if any(rows[i]['admitted']!=restored[i]['admitted'] for i in rows):
@@ -136,7 +144,7 @@ Raw: `{raw.relative_to(ROOT)}/`. [Key counts](counts.csv). Admission pending.
             writer=csv.writer(stream,lineterminator='\n');writer.writerow(['cause','owner','functions'])
             writer.writerows((c,owner(c,[]),n) for c,n in grouped.most_common())
             for diagnostic in ('dependency not compiled','codegen: unimplemented opcode',
-                               'assembly: typed CPU/context storage binding required'):
+                               'inline assembly: typed CPU/context storage binding required'):
                 if diagnostic not in grouped:writer.writerow([diagnostic,owner(diagnostic,[]),0])
         admitted=sum(r['admitted'] for r in rows.values())
         counts.write_text(f'metric,value\nselected_roots,{len(rows)}\ncompiled,{len(rows)}\nown_body_admitted,{admitted}\nclosure_complete,unmeasured\nterminal_triplets,{len(seen)}\nexact_cache_receipts,{exact}\ncompiler_calls,0\n')
@@ -155,4 +163,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('parent','build','raw'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--limit',type=int,default=128)
+    parser.add_argument('--audit-existing',action='store_true',help='replay saved triplets; no guest or compilation')
     measure(parser.parse_args())

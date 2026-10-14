@@ -1,4 +1,13 @@
 metric,value
 selected_roots,128
-own_body_admitted,pending
+compiled,128
+own_body_admitted,26
 closure_complete,unmeasured
+terminal_triplets,128
+exact_cache_receipts,128
+compiler_calls,0
+previous_selected_own_body_admitted,22
+own_body_gained,4
+own_body_lost,0
+kvm_batches,1
+parent_receipts_available,128

@@ -1,0 +1,28 @@
+cause,owner,functions
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,21
+pointer_provenance: # invalid mem access 'mem_or_null',V,17
+unresolved_symbol: unresolved extern or call binding,SC,13
+pointer_provenance: # invalid mem access 'scalar',V,11
+ownership: # must be referenced or trusted,U,5
+"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,5
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,3
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,3
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,3
+other: pointer store: destination is not writable,V,2
+verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,2
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,2
+other: # type=scalar expected=fp,V,2
+loop_bound: infinite loop detected at insn #,U,2
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,2
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1
+btf_prototype: arg## fixed memory cannot erase typed write authority,V,1
+btf_prototype: arg## scalar exceeds declared global maximum #,V,1
+pointer_provenance: # invalid mem access '<symbol>',V,1
+"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,1
+lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U,1
+no_diagnostic,V,1
+verifier_limit: The sequence of # jumps is too complex.,U,1
+memory_alignment: misaligned access off (#; #)+# size #,V,1
+dependency not compiled,P/U/V/SC (callees),0
+codegen: unimplemented opcode,U,0
+inline assembly: typed CPU/context storage binding required,U,0

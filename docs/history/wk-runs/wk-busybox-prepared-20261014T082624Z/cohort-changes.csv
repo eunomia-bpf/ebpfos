@@ -1,0 +1,5 @@
+function,previous_own_body_admitted,current_own_body_admitted
+choose_new_asid,False,True
+flush_tlb_one_user,False,True
+cputime_adjust,False,True
+_raw_read_lock,False,True

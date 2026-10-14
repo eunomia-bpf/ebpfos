@@ -620,3 +620,16 @@ verifier verdicts. Restore the frozen Python directory before importing the
 pipeline and repeat the complete 22-caller scope. The frozen recipe yields
 12 compilations; raw keeps the mixed attempt separately. Relative C++ headers
 alone do not freeze dynamically imported Python helpers.
+
+## Frozen cache audit API recurrence, 2026-10-14
+
+The [WK prepared batch/CSVs](../history/wk-runs/wk-busybox-prepared-20261014T082624Z/analysis.md)
+completes 128 real KVM loads, then its host audit calls `Cache.get`, which the
+frozen `e88632190` cache module does not provide. Using that module's
+`read_packed_record` replays the saved triplets: 128 exact receipts and 26 named
+own-body admissions, with zero additional guest loads or compiler calls.
+`initial-driver-error.log.gz` and `audit-recovery.log.gz` in
+`results/wk-busybox-prepared-20261014T082624Z/` retain both attempts. Recovery
+must use the snapshot's reader API; a post-load host exception does not erase
+measured verdicts or justify repeating KVM. Guest configuration, verifier
+limits and parent run inputs remain unchanged.
