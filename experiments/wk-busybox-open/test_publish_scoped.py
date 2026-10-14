@@ -1,0 +1,79 @@
+"""Publication-order controls for destructive scoped intermediate retirement."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('scoped_publisher',
+    Path(__file__).with_name('publish_scoped.py'))
+publisher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(publisher)
+
+
+class RetirementTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.raw = self.base / 'raw'
+        self.build = self.base / 'build'
+        self.raw.mkdir()
+        self.build.mkdir()
+        for name in ('result.json.gz', 'audit.json.gz', 'per-function.jsonl.gz',
+                     'compiler-log.gz'):
+            (self.raw / name).write_bytes(b'retained evidence')
+        self.generated = [self.raw / name for name in ('units', 'objects', 'load-objects')]
+        self.generated += [self.build / name for name in ('source-units', 'loads')]
+        for path in self.generated:
+            path.mkdir()
+            (path / 'generated').write_bytes(b'generated intermediate')
+        (self.build / 'units').write_bytes(b'compiler executable')
+        self.evidence = {'analysis.md': 'exact-analysis', 'counts.csv': 'exact-extract'}
+
+    def test_queued_or_mismatching_publication_preserves_all_intermediates(self):
+        with patch.object(publisher, 'published', return_value=False) as readback:
+            self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build))
+        readback.assert_called_once_with(publisher.ROOT, self.evidence)
+        self.assertTrue(all(path.exists() for path in self.generated))
+        self.assertFalse((self.raw / 'intermediate-retirement.json.gz').exists())
+
+    def test_wait_retains_units_until_exact_evidence_then_preserves_raw_and_tools(self):
+        def check_before_wait(seconds):
+            self.assertEqual(seconds, 30)
+            self.assertTrue(all(path.exists() for path in self.generated))
+        with patch.object(publisher, 'published', side_effect=[False, True]), \
+             patch.object(publisher.time, 'sleep', side_effect=check_before_wait):
+            self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence, self.build, wait=True))
+        self.assertTrue(all(not path.exists() for path in self.generated))
+        self.assertEqual((self.build / 'units').read_bytes(), b'compiler executable')
+        self.assertEqual((self.raw / 'compiler-log.gz').read_bytes(), b'retained evidence')
+        receipt = publisher.read(self.raw / 'intermediate-retirement.json.gz')
+        self.assertEqual(receipt['pushed_evidence'], self.evidence)
+        self.assertEqual(receipt['compiler_calls'], 0)
+        self.assertEqual(receipt['kvm_calls'], 0)
+        self.assertEqual(len(receipt['removed']), 5)
+
+    def test_shared_cache_backing_is_not_deleted(self):
+        cache = self.base / 'shared-cache'
+        cache.mkdir()
+        (cache / 'blob.gz').write_bytes(b'shared cache')
+        link = self.raw / 'units'
+        publisher.shutil.rmtree(link)
+        link.symlink_to(cache, target_is_directory=True)
+        with patch.object(publisher, 'published', return_value=True):
+            self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence))
+        self.assertEqual((cache / 'blob.gz').read_bytes(), b'shared cache')
+        self.assertFalse(link.is_symlink())
+        self.assertTrue((self.build / 'source-units').exists())
+
+    def test_unjoined_result_never_retires_units(self):
+        (self.raw / 'audit.json.gz').unlink()
+        with patch.object(publisher, 'published', return_value=True) as readback:
+            self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build))
+        readback.assert_not_called()
+        self.assertTrue(all(path.exists() for path in self.generated))
+
+
+if __name__ == '__main__':
+    unittest.main()

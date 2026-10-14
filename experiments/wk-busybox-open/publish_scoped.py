@@ -7,13 +7,14 @@ import gzip
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 from busybox_coverage import measure, trace_names
-from publication import submit
+from publication import digest, published, submit
 from report import cause as body_cause, enrich_compiler_failures, owner as cause_owner, page_clusters
 
 
@@ -30,7 +31,37 @@ def table(path, fields, rows):
         raise ValueError('extract exceeds 1 MB: ' + str(path))
 
 
-def publish(raw, output, publish_git=False):
+def retire_intermediates(raw, evidence, build=None, wait=False):
+    """Retire generated units only after this audited result is pushed."""
+    if not all((raw / name).is_file() for name in
+               ('result.json.gz', 'audit.json.gz', 'per-function.jsonl.gz')):
+        return False
+    while not published(ROOT, evidence):
+        if not wait:
+            return False
+        time.sleep(30)
+    candidates = [raw / name for name in ('objects', 'units', 'load-objects')]
+    if build is not None:
+        candidates += [build / name for name in ('source-units', 'loads')]
+    removed = []
+    for path in candidates:
+        if path.is_symlink():
+            # A cache backing directory is shared; remove only the local link.
+            path.unlink()
+            removed.append(str(path))
+        elif path.is_dir():
+            shutil.rmtree(path)
+            removed.append(str(path))
+    receipt = dict(removed=removed, pushed_evidence=evidence,
+                   compiler_calls=0, kvm_calls=0)
+    (raw / 'intermediate-retirement.json.gz').write_bytes(
+        gzip.compress(json.dumps(receipt, sort_keys=True).encode(), mtime=0))
+    print('retired scoped generated units after analysis/CSV push: ' +
+          str(len(removed)), flush=True)
+    return True
+
+
+def publish(raw, output, publish_git=False, build=None, wait_for_push=False):
     result = read(raw / 'result.json.gz')
     audit = read(raw / 'audit.json.gz')
     identity = read(raw / 'identity.json.gz')
@@ -130,6 +161,8 @@ Zero rows show required categories with no observed own-body failure; they add n
 Each original trace root retained its body while calls into the provided native definition became kfunc imports; previously admitted support bodies stayed eBPF. Callees loaded as real compiled global bodies. Named successes in failed loads count for their own body, while any unchecked loaded body or open source edge blocks closure. {counts['inventory_only_dependencies']} metadata-only dependencies beyond failed bodies have no compile attempt or placeholder object. The {counts['load_triplets']} complete KVM triplets replay the named evidence; {counts['exact_cache_receipts']} retained receipts match their actual object-specific protocol.
 
 The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
+
+After this analysis and all five CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available.
 '''
     (output / 'analysis.md').write_text(analysis)
     relative = output.relative_to(ROOT)
@@ -149,8 +182,12 @@ The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only i
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
     if publish_git:
-        print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase')
-    print(json.dumps(counts, sort_keys=True))
+        evidence = {name: digest((ROOT / name).read_bytes()) for name in selected[:6]}
+        print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase', flush=True)
+        print(json.dumps(counts, sort_keys=True), flush=True)
+        retire_intermediates(raw, evidence, build=build, wait=wait_for_push)
+    else:
+        print(json.dumps(counts, sort_keys=True), flush=True)
 
 
 if __name__ == '__main__':
@@ -158,9 +195,12 @@ if __name__ == '__main__':
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--build', type=Path, help='retire generated source-units/loads after result publication')
     parser.add_argument('--watch', action='store_true', help='wait for the joined audited result without launching another batch')
     args = parser.parse_args()
     if args.watch:
         while not (args.raw / 'result.json.gz').is_file():
             time.sleep(30)
-    publish(args.raw.resolve(), args.out.resolve(), args.publish)
+    publish(args.raw.resolve(), args.out.resolve(), args.publish,
+            build=args.build.resolve() if args.build else None,
+            wait_for_push=args.watch)

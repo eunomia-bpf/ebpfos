@@ -1,0 +1,15 @@
+scope,path,metric,value
+active inventory,results/wk-busybox-open-scope-20261014/objects,files,1354
+active inventory,results/wk-busybox-open-scope-20261014/units,files,1354
+active inventory,results/wk-busybox-open-scope-20261014/load-objects,files,368
+active inventory,.build/wk-busybox-open-scope-20261014/source-units,files,1
+active inventory,.build/wk-busybox-open-scope-20261014/loads,files,3
+active inventory,results/wk-busybox-open-scope-20261014/objects,apparent_bytes,111666328
+active inventory,results/wk-busybox-open-scope-20261014/units,apparent_bytes,350992780
+active inventory,results/wk-busybox-open-scope-20261014/load-objects,apparent_bytes,29873013
+active inventory,.build/wk-busybox-open-scope-20261014/source-units,apparent_bytes,501
+active inventory,.build/wk-busybox-open-scope-20261014/loads,apparent_bytes,212175
+host controls,,tests_passed,4
+live retirement,,directories_removed,0
+this step,,compiler_calls,0
+this step,,kvm_calls,0

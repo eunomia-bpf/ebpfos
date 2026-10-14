@@ -108,6 +108,18 @@ failure account and `verify_archive.py`.
 
 ## Inactive scoped intermediates, 2026-10-12
 
+The [October 14 scoped BusyBox lifecycle repair/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-retirement.md)
+finds the same incomplete cleanup in the new result publisher: it exported
+analysis/extracts but never retired generated units or load objects. Four
+host controls cover deferred or mismatching publication, exact pushed
+evidence, missing audit and shared-cache symlinks. The waiting observer now
+retires only generated raw/build unit directories after publication, keeping
+compressed verdicts, diagnostics and cache backing. The active inventory
+retains 3,080 files and 492,744,797 apparent bytes; those include cache
+references and do not predict reclaimed allocation. No live directory was
+deleted while the scoped result was pending. Raw controls, inventory and
+observer refresh are under `results/wk-busybox-open-scope-20261014/`.
+
 The [TRAP family/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)
 repeats the random-seek trap: its first archive verification was interrupted.
 One streamed traversal verifies all 3,477 file hashes before deleting raw,
