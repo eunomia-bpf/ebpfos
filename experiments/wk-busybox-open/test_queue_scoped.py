@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +13,18 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_superseded_plan_does_not_parse_or_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            plan = Path(directory) / 'plan.json'
+            plan.write_text('unstarted plan need not be parsed after supersession')
+            queue_scoped.packed(plan.with_name('plan-superseded.json.gz'),
+                                {'replacement': 'fixed latest plan'})
+            result = subprocess.run([sys.executable, '-P', queue_scoped.__file__, str(plan)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('superseded', result.stdout)
+            self.assertFalse(plan.with_name('plan-launched.json.gz').exists())
+
     def test_new_named_admissions_leave_native_set_while_failed_bodies_stay(self):
         with tempfile.TemporaryDirectory() as directory:
             previous = Path(directory)

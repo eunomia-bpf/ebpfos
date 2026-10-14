@@ -41,3 +41,7 @@ Use the recorded process identity for interruption, rather than searching
 script text that contains the selector. No watcher or guest was targeted.
 
 [workspace group oom](workspace-group-oom.md), [disk pressure](disk-pressure.md), [zero gain probes](zero-gain-probes.md).
+
+## Unstarted scoped backlog, October 14
+
+The [22-plan consolidation/CSVs](../history/wk-runs/wk-busybox-queue-consolidation-20261014.md) finds that serial scheduling can still defer the useful latest-code measurement behind many obsolete intermediate combinations. None of these 22 plans executed. Their waiting processes are retired while exact plans remain marked superseded; one latest committed compiler/image waits for the active cohort's audited push and retirement. The initial CLI control reproduces an ignored superseded state; nine queue controls, the complete 33-test suite and all 22 actual plan replays pass after the launcher recognizes it. Both active batches keep their pins. The eventual delta is explicitly combined; no isolated intermediate experiment or new admission is invented.

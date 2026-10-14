@@ -144,6 +144,9 @@ if __name__ == '__main__':
     if receipt.exists():
         print('queued rerun already launched', flush=True)
         sys.exit(0)
+    if plan_path.with_name(plan_path.stem + '-superseded.json.gz').exists():
+        print('queued rerun superseded by a newer fixed check', flush=True)
+        sys.exit(0)
     plan = json.loads(plan_path.read_text())
     while True:
         record = launch(plan)
