@@ -45,6 +45,22 @@ class SerializedRerun(unittest.TestCase):
                 self.assertIsNone(queue_scoped.launch({'previous_raw': str(previous)}))
                 start.assert_not_called()
 
+    def test_following_queue_waits_for_actual_predecessor_and_its_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            receipt = root / 'predecessor-launched.json.gz'
+            plan = dict(previous_launch_receipt=str(receipt))
+            with patch.object(queue_scoped, 'ready', return_value=False) as ready, \
+                    patch.object(queue_scoped.subprocess, 'Popen') as start:
+                self.assertIsNone(queue_scoped.launch(plan, root))
+                ready.assert_not_called()
+                queue_scoped.packed(receipt, {'raw': 'results/actual-predecessor'})
+                self.assertIsNone(queue_scoped.launch(plan, root))
+                ready.assert_called_once_with(str(root / 'results/actual-predecessor'), root)
+                start.assert_not_called()
+            self.assertNotIn('previous_raw', plan)
+            self.assertFalse((root / 'results').exists())
+
     def test_retirement_receipt_must_refer_to_pushed_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             previous = Path(directory)
@@ -95,6 +111,31 @@ class SerializedRerun(unittest.TestCase):
                 self.assertTrue((root / record['raw'] / 'launch-processes.json.gz').exists())
                 self.assertEqual(gzip.decompress((root / record['raw'] / 'controller.py.gz').read_bytes()),
                                  Path(scoped.__file__).read_bytes())
+
+    def test_following_queue_uses_actual_predecessor_for_support_and_delta(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path in ('results', '.build', 'docs/history/wk-runs'):
+                (root / path).mkdir(parents=True, exist_ok=True)
+            metadata = root / 'definition.json.gz'
+            metadata.write_bytes(gzip.compress(b'{"entries":[]}'))
+            receipt = root / 'predecessor-launched.json.gz'
+            queue_scoped.packed(receipt, {'raw': 'results/actual-predecessor'})
+            plan = dict(previous_launch_receipt=str(receipt),
+                inputs={str(metadata): hashlib.sha256(metadata.read_bytes()).hexdigest()},
+                definition_json=str(metadata), kernel_build='image', native_set='native.def',
+                revision='committed compiler', jobs=2, load_jobs=6, inventory_reader='metadata-only reader')
+            with patch.object(queue_scoped, 'ready', return_value=True), \
+                    patch.object(queue_scoped, 'submit'), \
+                    patch.object(queue_scoped.subprocess, 'Popen') as start:
+                start.return_value.pid = 42
+                record = queue_scoped.launch(plan, root)
+                predecessor = str(root / 'results/actual-predecessor')
+                for call, flag in zip(start.call_args_list, ('--admitted-baseline', '--previous-scoped')):
+                    argv = call.args[0]
+                    self.assertEqual(argv[argv.index(flag) + 1], predecessor)
+                self.assertEqual(record['previous_raw'], predecessor)
+                self.assertNotIn('previous_raw', plan)
 
 
 if __name__ == '__main__':

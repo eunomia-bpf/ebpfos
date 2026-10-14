@@ -31,6 +31,12 @@ def ready(previous, repository=ROOT):
 
 
 def launch(plan, repository=ROOT):
+    if 'previous_raw' not in plan:
+        receipt = Path(plan['previous_launch_receipt'])
+        if not receipt.is_file():
+            return None
+        predecessor = json.loads(gzip.decompress(receipt.read_bytes()))
+        plan = dict(plan, previous_raw=str(repository / predecessor['raw']))
     if not ready(plan['previous_raw'], repository):
         return None
     for name, expected in plan['inputs'].items():

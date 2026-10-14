@@ -2,6 +2,15 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [deeper-boundary queue/CSV](../history/wk-runs/wk-busybox-deeper-boundary-queue-20261014.md)
+records a sequencing constraint: a check queued behind another unstarted check
+cannot name its actual baseline yet. Resolving the predecessor's launch receipt,
+then requiring its existing audited publication and retirement, preserves the
+correct admitted support and named delta. Eight host controls include both
+waiting and the resolved launch arguments; they add no compiler or KVM verdict.
+The 5,526-entry image remains a later measurement, with both existing scopes'
+inputs unchanged.
+
 The [October 14 retained-body scoped rerun/CSV](../history/wk-runs/wk-busybox-open-scope-20261014T065004Z.md)
 checks the compiler declaration metadata against the completed scope before
 launch. The initial C++ reader invented a target-to-itself alias in addition
