@@ -603,6 +603,22 @@ struct Analysis {
       parameter=position->getZExtValue();
       return parameter<btf_vlen(p) ? int(parameter) : -1;
     }
+    if(arg->getType()->isPointerTy() && !arg->use_empty() && btf_vlen(p)==parent->arg_size()) {
+      // Argument promotion can replace a record pointer with a pointer
+      // field without changing arity or LLVM's opaque pointer type. An
+      // explicitly lost source formal cannot type that physical argument.
+      // Retained local declarations still describe their actual SSA values.
+      // An unused physical input supplies no object access to misclassify.
+      bool described=false,whole=false;
+      for(auto &instruction:instructions(parent))if(auto *value=dyn_cast<DbgValueInst>(&instruction))
+        if(value->getVariable()->getScope()->getSubprogram()==parent->getSubprogram() &&
+           value->getVariable()->getArg()==parameter+1) {
+          described=true;
+          whole |= value->getExpression()->getNumElements()==0 &&
+              value->getNumVariableLocationOps()==1 && value->getVariableLocationOp(0)==arg;
+        }
+      if(described && !whole)return -1;
+    }
     if(btf_vlen(p)!=parent->arg_size()) {
       // Reduced signatures retain the source parameter's debug value mapping.
       // Do not use the reduced IR index to index the original BTF contract.

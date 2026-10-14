@@ -16,6 +16,69 @@ int main(int argc,char **argv) {
   if(!add || !other || !unrelated)return 2;
   unsigned expected=source.objectType(add);
   {
+    auto *caller=module->getFunction("ops_caller");
+    if(!caller || caller->arg_size()!=2)return 2;
+    auto *argument=caller->getArg(0);
+    struct Description {DbgValueInst *instruction;Value *value;DIExpression *expression;};
+    std::vector<Description> descriptions;
+    for(auto &instruction:instructions(caller))if(auto *value=dyn_cast<DbgValueInst>(&instruction))
+      if(value->getVariable()->getScope()->getSubprogram()==caller->getSubprogram() &&
+         value->getVariable()->getArg()==1 && value->getNumVariableLocationOps()==1)
+        descriptions.push_back({value,value->getValue(),value->getExpression()});
+    if(descriptions.empty())return 2;
+    unsigned checks=0;
+    auto require=[&](bool condition,StringRef label) {
+      ++checks;if(!condition)report_fatal_error(Twine("source argument identity: ")+label);
+    };
+    auto describe=[&](Value *value,DIExpression *expression) {
+      for(auto &description:descriptions) {
+        description.instruction->replaceVariableLocationOp(0U,value);
+        description.instruction->setExpression(expression);
+      }
+    };
+    auto *whole=DIExpression::get(context,{});
+    auto restore=[&] {
+      for(auto &description:descriptions) {
+        description.instruction->replaceVariableLocationOp(0U,description.value);
+        description.instruction->setExpression(description.expression);
+      }
+    };
+    require(source.sourceParameter(argument)==0 && source.objectType(argument)==expected,"whole formal");
+    describe(PoisonValue::get(argument->getType()),whole);
+    require(source.sourceParameter(argument)==-1 && !source.objectType(argument),"erased formal");
+    describe(UndefValue::get(argument->getType()),whole);
+    require(source.sourceParameter(argument)==-1,"unavailable formal");
+    describe(argument,DIExpression::get(context,{dwarf::DW_OP_LLVM_fragment,0,32}));
+    require(source.sourceParameter(argument)==-1,"partial formal");
+    describe(argument,DIExpression::get(context,{dwarf::DW_OP_plus_uconst,8}));
+    require(source.sourceParameter(argument)==-1,"projected formal");
+    restore();
+    require(source.sourceParameter(argument)==0 && source.objectType(argument)==expected,"restored formal");
+    describe(PoisonValue::get(argument->getType()),whole);
+    auto *oldMap=caller->getMetadata("ebpfos.source.parameters");
+    caller->setMetadata("ebpfos.source.parameters",MDNode::get(context,{
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),0)),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),1))}));
+    Analysis mapped(*module,argv[2],false);
+    require(mapped.sourceParameter(argument)==0,"explicit compiler map");
+    caller->setMetadata("ebpfos.source.parameters",oldMap);
+    DIBuilder debug(*module);auto *scope=caller->getSubprogram();
+    auto *local=debug.createAutoVariable(scope,"actual_pointer",scope->getFile(),0,
+      descriptions.front().instruction->getVariable()->getType());
+    auto *declaration=debug.insertDbgValueIntrinsic(argument,local,whole,
+      DILocation::get(context,0,0,scope),&*caller->getEntryBlock().getFirstInsertionPt());
+    debug.finalize();
+    Analysis recovered(*module,argv[2],false);LoadInst *method=nullptr;
+    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCastsAndAliases()))method=load;
+    require(method && recovered.sourceParameter(argument)==-1 && !recovered.objectType(argument) &&
+      recovered.addressField(method->getPointerOperand(),0,method).first==expected,
+      "retained local describes the existing SSA value");
+    declaration->eraseFromParent();restore();
+    outs()<<"Same-arity pointer argument identities: "<<checks
+          <<" controls pass; erased/partial/projected formals refuse, local views and explicit maps survive\n";
+  }
+  {
     auto partial=getLazyIRFileModule(argv[1],diagnostic,context,true);
     if(!partial)return 2;
     if(auto error=partial->materializeMetadata()){consumeError(std::move(error));return 2;}

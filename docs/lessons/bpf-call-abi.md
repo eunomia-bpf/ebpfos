@@ -558,3 +558,19 @@ zero net compile gain/loss. All1549 old BTF graphs remain identical. Fourteen
 original providers register, ten source bindings become usable; stock caller
 admission and remaining live specialization stay open. No missing live value
 is invented to make a prototype match.
+
+## Same arity does not preserve a live source pointer, 2026-10-14
+
+The [SC argument-identity check/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
+finds canonical `__uart_start`'s source `uart_state *` formal described as poison,
+while the actual same-position opaque LLVM pointer is the promoted `uart_port *`.
+Arity equality supplied a stale object identity and misread its callback field.
+When a live pointer's own source formal is explicitly described but no whole
+bare argument description survives, refuse the ordinal mapping. A retained local
+source declaration can still describe its actual SSA value; it supplies no entry
+allocation, extent or write authority. Explicit compiler mappings take precedence;
+unused inputs supply no object access to misclassify. Across 122 indirect roots
+and 93 admitted source controls only this stale identity changes. Eight controls
+and the existing object-type suite pass; one callback field/prototype recovers,
+with no closed target set or admission claim. Raw is compressed in
+`results/sc-live-argument-identities-20261014/`.
