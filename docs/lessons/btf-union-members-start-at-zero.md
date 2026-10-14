@@ -56,3 +56,13 @@ observed callback-write result.
 
 [Union embedding type walk](union-embedding-type-walk.md),
 [allocated flexible-tail write spans](allocated-flexible-tail-write-span.md).
+
+The [October 14 same-pointee union check/CSV](../../experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md)
+repeats this setup trap: the first extended control requests a nonzero union
+member offset and stops at `control unions`, before testing pointer inference.
+The corrected zero-offset alternative contains a struct with its pointer at
+bit 64; the partial alternative is a valid integer bitfield. The corrected
+baseline reaches and fails `same nominal pointee`; the candidate passes all
+14 new checks and the existing suite. Initial failure and paired verdicts are
+retained in `results/sc-uniform-pointer-unions-20261014/evidence.tar.gz`.
+These are host compiler controls, with no KVM or admission claim.

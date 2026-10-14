@@ -427,6 +427,25 @@ struct Analysis {
       if(size>0 && offset<size*a->nelems)return atOffset(a->type,offset%size);}
     return offset==0 ? id : 0;
   }
+  // A union load retains one nominal pointee only when every source view
+  // is the same complete pointer cell. Do not select one union member by its
+  // layout, or treat an integer/void/conflicting alternative as that pointer.
+  unsigned uniformPointerPointee(unsigned id) {
+    id=btf.strip(id);auto *record=btf.type(id);
+    if(!record || !btf_is_union(record) || !btf_vlen(record) || record->size!=8 ||
+       m.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
+    unsigned result=0;
+    for(unsigned index=0;index<btf_vlen(record);++index) {
+      auto member=btf_members(record)[index];
+      auto *pointer=btf.type(btf.strip(member.type));
+      if(btf_member_bit_offset(record,index) || btf_member_bitfield_size(record,index) ||
+         !pointer || !btf_is_ptr(pointer))return 0;
+      unsigned pointee=btf.strip(pointer->type);
+      if(!pointee || (result && result!=pointee))return 0;
+      result=pointee;
+    }
+    return result;
+  }
   // Memory effects depend on the allocation's storage, not the layouts behind
   // its pointer members. Keep this proof out of objectType/addressField: a
   // matching storage view cannot select a callback prototype or producer set.
@@ -909,8 +928,13 @@ struct Analysis {
       }
       return result;
     }
-    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1,l)));return t && btf_is_ptr(t) ? btf.strip(t->type) :
-      l->getType()->isPointerTy() ? finitePointerLoadType(l->getPointerOperand(),depth+1) : 0;}
+    if(auto *l=dyn_cast<LoadInst>(v)) {
+      unsigned slot=btf.strip(addressType(l->getPointerOperand(),depth+1,l));auto *t=btf.type(slot);
+      if(t && btf_is_ptr(t))return btf.strip(t->type);
+      if(!l->getType()->isPointerTy() || l->getType()->getPointerAddressSpace())return 0;
+      if(unsigned pointee=uniformPointerPointee(slot))return pointee;
+      return finitePointerLoadType(l->getPointerOperand(),depth+1);
+    }
     if(auto *call=dyn_cast<CallBase>(v)) {
       if(call->isInlineAsm()) {
         // Retain the native pointee of the loaded slot, just as for an IR

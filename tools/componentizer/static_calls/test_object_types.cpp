@@ -104,6 +104,64 @@ int main(int argc,char **argv) {
     if(!completeCaller)return 1;
     outs()<<"Lazy source definitions retain missing producer effects until their bodies are materialized: pass\n";
   }
+  // A pointer union can retain its nominal pointee without selecting an
+  // active member. Every alternative must be the complete same pointer;
+  // representation/layout agreement alone is insufficient.
+  {
+    unsigned checks=0;
+    auto require=[&](bool value,StringRef label) {
+      ++checks;if(!value)report_fatal_error(Twine("uniform pointer union: ")+label);
+    };
+    int pointer=btf__add_ptr(source.btf.data,expected);
+    int qualified=btf__add_const(source.btf.data,expected);
+    int qualifiedPointer=btf__add_ptr(source.btf.data,qualified);
+    int integer=btf__add_int(source.btf.data,"union_pointer_integer",8,0);
+    int otherRecord=btf__add_struct(source.btf.data,"union_pointer_other",16);
+    int otherPointer=btf__add_ptr(source.btf.data,otherRecord);
+    int voidPointer=btf__add_ptr(source.btf.data,0);
+    require(pointer>0 && qualified>0 && qualifiedPointer>0 && integer>0 &&
+      otherRecord>0 && otherPointer>0 && voidPointer>0,"control types");
+    auto overlay=[&](const char *name,unsigned second,unsigned size=8,unsigned bit=0,unsigned width=0) {
+      int id=btf__add_union(source.btf.data,name,size);
+      if(id<0 || btf__add_field(source.btf.data,"left",pointer,0,0)<0 ||
+         btf__add_field(source.btf.data,"right",second,bit,width)<0)return 0U;
+      return unsigned(id);
+    };
+    int shiftedRecord=btf__add_struct(source.btf.data,"shifted_union_pointer_record",16);
+    if(shiftedRecord<0 || btf__add_field(source.btf.data,"prefix",integer,0,0)<0 ||
+       btf__add_field(source.btf.data,"pointer",pointer,64,0)<0)return 2;
+    unsigned good=overlay("same_pointer_union",pointer);
+    unsigned qualifiers=overlay("qualified_pointer_union",qualifiedPointer);
+    unsigned scalar=overlay("scalar_pointer_union",integer);
+    unsigned conflict=overlay("conflicting_pointer_union",otherPointer);
+    unsigned erased=overlay("void_pointer_union",voidPointer);
+    unsigned wide=overlay("wide_pointer_union",pointer,16);
+    unsigned shifted=overlay("shifted_pointer_union",shiftedRecord,16);
+    unsigned partial=overlay("partial_pointer_union",integer,8,0,32);
+    int empty=btf__add_union(source.btf.data,"empty_pointer_union",8);
+    require(good && qualifiers && scalar && conflict && erased && wide && shifted && partial && empty>0,"control unions");
+    auto *control=Function::Create(FunctionType::get(Type::getVoidTy(context),
+      {add->getType()},false),GlobalValue::InternalLinkage,"uniform_pointer_union_control",*module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",control));auto *base=control->getArg(0);
+    auto *load=builder.CreateLoad(add->getType(),base);
+    auto *integerLoad=builder.CreateLoad(builder.getInt64Ty(),base);builder.CreateRetVoid();
+    auto from=[&](unsigned record) {source.objectAssumptions[base]=record;return source.objectType(load);};
+    require(from(good)==expected,"same nominal pointee");
+    require(from(qualifiers)==expected,"qualified same pointee");
+    require(!from(scalar),"scalar alternative");
+    require(!from(conflict),"conflicting nominal pointee");
+    require(!from(erased),"void alternative");
+    require(!from(wide),"larger union extent");
+    require(!from(shifted),"shifted member");
+    require(!from(partial),"partial pointer member");
+    require(!from(empty),"empty union");
+    require(from(pointer)==expected,"ordinary pointer load preserved");
+    source.objectAssumptions[base]=good;
+    require(!source.objectType(integerLoad),"integer load does not acquire a union pointee");
+    source.objectAssumptions.erase(base);
+    require(!verifyFunction(*control,&errs()),"unchanged valid source IR");
+    outs()<<"Uniform pointer unions: "<<checks<<" controls pass; scalar, void, conflicting, shifted and partial alternatives refuse\n";
+  }
   // Duplicate native IDs can describe the same complete recursive source
   // record. Every field/annotation remains part of a callback's contract.
   {
