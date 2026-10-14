@@ -652,3 +652,18 @@ output and the regenerated output. Direct/nested duplicate-name and missing-
 root host controls pass. Initial and corrected reports remain retained;
 this is an artifact-selection correction, with no new execution or compiler
 identity claim for earlier runs.
+
+## Retained compiler bundles need their full archive prefix, October 14
+
+The [real BusyBox entry switch/CSVs](../../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+recovers the preceding source and runtime compilers after shared cleanup
+retires their original build directories. Both bundles contain identically
+named plugins with different contents. Flattening by basename, or accepting
+a diagnostic nested member, can silently select the wrong compiler. The
+retained reader now matches the exact work/compiler or work/runtime-compiler
+prefix, preserving separate recorded lowering recipes. Host controls exercise
+both namespaces, nested archives and missing-root refusals; a fresh KVM
+loading regression passes with the original component executable unchanged.
+The image build also retains its executed thin-link recipe and uses an
+explicit available pahole1.31 after a retired encoder path stops preparation.
+These are recovery and reporting fixes, not new execution identities or gates.
