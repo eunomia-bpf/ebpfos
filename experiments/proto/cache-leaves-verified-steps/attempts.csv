@@ -1,0 +1,4 @@
+raw,stage,result
+results/proto-cache-leaves-20261014-preflight,focused canonical extraction,success;no KVM
+results/proto-cache-leaves-20261014-01,separate native and compiled KVM,64 originals;606 native replays;1212 split comparisons;zero errors;uncut control stops early on nullable record
+results/proto-cache-leaves-20261014-02,guarded uncut admission,8193-jump rejection;retained split/native functional evidence;see actual work in measurements

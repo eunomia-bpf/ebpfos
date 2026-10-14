@@ -43,3 +43,7 @@ overlap and are not independent failure totals. Raw host diagnostics:
 `results/p-boundary-reasons-20261014/`. The 5,009-row generic controls pass,
 and the 1,480-request definition is byte-identical; no image, contract or
 admission changes follow from this reporting correction.
+
+## Uncut fixture stops before its loop, 2026-10-14
+
+The [cache-enumeration prototype/CSVs](../../experiments/proto/cache-leaves-verified-steps/README.md) first checks an uncut control whose global record argument lacks the split form's NULL guard. It rejects nullable-record access after six processed instructions, which supplies no loop-complexity measurement. Adding the same guard exposes the unchanged 8,193-jump limit at 73,732 work. Regenerated split/native executable sections remain identical; their 1,212 passing KVM comparisons are retained, and only uncut admission is rerun. Raw `results/proto-cache-leaves-20261014-01/` and `-02/` preserve both terminal diagnostics. A faithful control needs the same fixture entry contract before its later failure can be compared.

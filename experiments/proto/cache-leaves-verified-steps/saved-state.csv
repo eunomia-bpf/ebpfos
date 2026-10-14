@@ -1,0 +1,11 @@
+word,bytes,definition
+0,8,operation argument transport word;low32 captured once
+1,8,unused
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,zero-extended i32 pre-increment live-out;sentinel pending
+6,8,captured operation truncated to i32 then zero-extended
+7,8,cache.bb.7.v1=current queried subleaf;zero-extended i32
+8,8,cache.bb.7.v0 header PHI;initial 0xffffffff;word7 on taken edge
+9,8,header PHI reload before increment;retained for outline exit

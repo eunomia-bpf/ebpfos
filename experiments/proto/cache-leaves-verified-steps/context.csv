@@ -1,0 +1,6 @@
+key,value
+function,cacheinfo_amd_init_llc_id
+image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+scope,Actual outlined cache enumeration with original CPUID in native guest; compiled captured/scripted replay in separate KVM; parent unexecuted; no new operations or whole-image run
+source,/workspaces/repository/results/proto-cache-leaves-20261014-preflight/source.bc.gz

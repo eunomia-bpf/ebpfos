@@ -1,0 +1,5 @@
+attempt,calls_per_entry,form,load_rc,processed,limit,bpf_slots,jit_bytes,map_bytes,comparisons,pending_returns
+01,0,uncut missing NULL guard,-13,6,1000000,0,0,0,0,0
+01,1,split,0,154,1000000,112,631,15400,606,13706
+01,16,split,0,205,1000000,175,916,15400,606,624
+02,0,uncut guarded,-7,73732,1000000,0,0,0,0,0

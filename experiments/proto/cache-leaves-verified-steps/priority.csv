@@ -1,0 +1,3 @@
+wk_run,function,cause,overlapping_busybox_paths,scope,original_admission_gain
+wk-20261013T221458Z,cacheinfo_amd_init_llc_id,verifier_limit: BPF program is too large. Processed # insn,841,outlined enumeration only;parent and live BPF CPUID unexecuted,0
+wk-20261013T184705Z-busybox-worklist,cacheinfo_amd_init_llc_id,verifier_limit: BPF program is too large. Processed # insn,841,recorded shared closure;not direct trace executions,0

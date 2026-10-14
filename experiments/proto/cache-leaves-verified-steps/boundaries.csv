@@ -1,0 +1,2 @@
+phase,original_block,cut_edge,condition,edge_copy,resume,live_out
+1,31 / cache.bb.7,source.edge.1 -> cache.bb.7,CPUID EAX &31 is nonzero,word7 -> word8 through i32;then phase1,header loads word8;refreshes word9;increments;fresh CPUID using word6,word9 pre-increment index;not word7 terminating-query index
