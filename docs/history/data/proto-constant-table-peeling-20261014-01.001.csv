@@ -1,0 +1,446 @@
+member,line_in_preview,record,key,value
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,144,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,385,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,391,observation,text,"switch i64 %4, label %invalid ["
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,419,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,455,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/ir-2-2.log.gz,468,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-constant-table-peeling-20261014-01/literal-discovery.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/source.bc"", ""globals"", ""0"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/literals.bin""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/literal-discovery.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-constant-table-peeling-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-constant-table-peeling-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0-full.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-2-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/prune-2-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-2-1.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/prune-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/prune-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,144,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,408,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,414,observation,text,"switch i64 %4, label %invalid ["
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,442,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,478,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/ir-2-1.log.gz,491,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-constant-table-peeling-20261014-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/native-ir.log.gz,355,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/stack-2-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/stack-2-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/sources/constant-table-source-peeling/control.cpp"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/control""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-constant-table-peeling-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1-full.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-constant-table-peeling-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,178,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,396,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,428,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,464,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/ir-1.log.gz,477,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-constant-table-peeling-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/compiled-guest/initramfs.gz
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-constant-table-peeling-20261014-01/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-constant-table-peeling-20261014-01/codegen-2-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/codegen-2-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-2-0.log.gz,1,field,mtriple,"bpf"","
+proto-constant-table-peeling-20261014-01/codegen-2-0.log.gz,1,field,mcpu,"v3"","
+proto-constant-table-peeling-20261014-01/codegen-2-0.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/codegen-2-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/codegen-2-2.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-2-2.log.gz,1,field,mtriple,"bpf"","
+proto-constant-table-peeling-20261014-01/codegen-2-2.log.gz,1,field,mcpu,"v3"","
+proto-constant-table-peeling-20261014-01/codegen-2-2.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/sources/constant-table-source-peeling/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/stack-2-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/stack-2-2.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,144,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,227,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,233,observation,text,"switch i64 %4, label %invalid ["
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,261,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,297,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/ir-0.log.gz,310,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-constant-table-peeling-20261014-01/shape-2-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1-full.bc"", ""1""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-2-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/stack-2-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/stack-2-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/0.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-constant-table-peeling-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-constant-table-peeling-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[3],2296443
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native-guest/initramfs.gz
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-constant-table-peeling-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],2296443
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/compiled-guest/initramfs.gz
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-constant-table-peeling-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-constant-table-peeling-20261014-01/shape-2-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2-full.bc"", ""2""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-2-2.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-constant-table-peeling-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-constant-table-peeling-20261014-01/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-constant-table-peeling-20261014-01/context.json.gz,0,json,scope,Complete lookup_constant plus actual strcmp; source immutable bool and mount-flag tables; private queries; original and BPF in separate KVM guests;no new operations
+proto-constant-table-peeling-20261014-01/prune-2-2.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-2.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/prune-2-2.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-2-2.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native-guest/initramfs.gz
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-constant-table-peeling-20261014-01/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-constant-table-peeling-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/source.bc"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-2-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/prune-2-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/prune-2-0.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/source-ir.log.gz,101,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/sources/constant-table-source-peeling/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-constant-table-peeling-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-constant-table-peeling-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/sources/constant-table-source-peeling/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-constant-table-peeling-20261014-01/codegen-2-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-1.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/codegen-2-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/codegen-2-1.log.gz,1,field,mtriple,"bpf"","
+proto-constant-table-peeling-20261014-01/codegen-2-1.log.gz,1,field,mcpu,"v3"","
+proto-constant-table-peeling-20261014-01/codegen-2-1.log.gz,1,field,filetype,"obj"","
+proto-constant-table-peeling-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-constant-table-peeling-20261014-01/native-serial.log.gz,846,observation,text,PROTO_RESULTS_END
+proto-constant-table-peeling-20261014-01/native-serial.log.gz,849,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2296692 (timeout)
+proto-constant-table-peeling-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-constant-table-peeling-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-constant-table-peeling-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-constant-table-peeling-20261014-01/compiled-serial.log.gz,5692,observation,text,PROTO_RESULTS_END
+proto-constant-table-peeling-20261014-01/shape-2-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0-full.bc"", ""0""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/shape-2-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/2-0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,144,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,343,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,349,observation,text,"switch i64 %4, label %invalid ["
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,377,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,413,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-constant-table-peeling-20261014-01/ir-2-0.log.gz,426,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-constant-table-peeling-20261014-01/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/native-prune.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.function,lookup_constant
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.cause,loop_bound: infinite loop detected at insn #
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.owner,U
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.paths_blocked,842
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.own_body_state,not admitted
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.kind,body
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.greedy_80,1
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.mandatory_80,1
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.closure_cause,
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,row.closure_owner,
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,question,literal caller table specialization plus ordinary source loop peeling
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,previous,constant-lookup-verified-steps;U busybox-loop-group named caller passes but real strcmp still rejects
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,original_admission_gain,0
+proto-constant-table-peeling-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-constant-table-peeling-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/shape"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/native-full.bc""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-constant-table-peeling-20261014-01/work/1.o""], ""rc"": 0}"
+proto-constant-table-peeling-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-constant-table-peeling-20261014-01/compiled/1-verifier.log.gz,1200,observation,text,stack depth 0+0+0+0
+proto-constant-table-peeling-20261014-01/compiled/1-verifier.log.gz,1201,observation,text,processed 316 insns (limit 1000000) max_states_per_insn 1 total_states 21 peak_states 21 mark_read 0
+proto-constant-table-peeling-20261014-01/compiled/2-0-verifier.log.gz,1435,observation,text,stack depth 0+0+0+0
+proto-constant-table-peeling-20261014-01/compiled/2-0-verifier.log.gz,1436,observation,text,processed 394 insns (limit 1000000) max_states_per_insn 1 total_states 35 peak_states 35 mark_read 0
+proto-constant-table-peeling-20261014-01/compiled/0-verifier.log.gz,4,observation,text,stack depth 0+24+0+0
+proto-constant-table-peeling-20261014-01/compiled/0-verifier.log.gz,5,observation,text,processed 73750 insns (limit 1000000) max_states_per_insn 4 total_states 1376 peak_states 1376 mark_read 0
+proto-constant-table-peeling-20261014-01/compiled/2-2-verifier.log.gz,1618,observation,text,stack depth 0+0+0+0
+proto-constant-table-peeling-20261014-01/compiled/2-2-verifier.log.gz,1619,observation,text,processed 442 insns (limit 1000000) max_states_per_insn 1 total_states 38 peak_states 38 mark_read 0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,rows,4368
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns.length,17
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[0],variant
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[1],id
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[2],table
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[3],result
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[4],events
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[5],calls
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[6],pending
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[7],phase1
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[8],phase2
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[9],trace_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[10],input_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[11],result_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[12],access_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[13],done_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[14],invalid_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[15],test_run_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,columns[16],pending_result_errors
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,header_recognized,true
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,schema_known,true
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,schema_source,named header
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.0,1068
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967295,972
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483647,972
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483648,972
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.1,160
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.128,32
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.33554432,64
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.64,64
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result.16,64
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.result_errors.0,4368
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,counts.pending_result_errors.0,4368
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,outcomes.length,4368
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.count,4368
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.max,18.0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.sum,28244.0
+proto-constant-table-peeling-20261014-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-constant-table-peeling-20261014-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-constant-table-peeling-20261014-01/compiled/kernel.log.gz,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-constant-table-peeling-20261014-01/compiled/kernel.log.gz,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,rows,5
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns.length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[0],variant
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[1],table
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[2],rc
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[3],errno
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[4],instructions
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[5],jit_bytes
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,columns[6],map_bytes
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,header_recognized,true
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,schema_known,true
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,schema_source,named header
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.count,5
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.max,1487.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.sum,5176.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.count,5
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.max,15392.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.sum,61568.0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows.length,5
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][0],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][1],-1
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][2],-7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][3],7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][4],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][5],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][6],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-1
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][4],204
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][5],1097
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][6],15392
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][0],2
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][3],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][4],242
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][5],1202
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][6],15392
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][0],2
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][1],1
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][3],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][4],298
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][5],1487
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][6],15392
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4].length,7
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][0],2
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][1],2
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][2],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][3],0
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][4],277
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][5],1390
+proto-constant-table-peeling-20261014-01/compiled/admission.csv.gz,0,json,small_rows[4][6],15392
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],4368
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],4
+proto-constant-table-peeling-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,60,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,74,observation,text,libbpf: prog 'constant_lookup_entry': BPF program load failed: -E2BIG
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,75,observation,text,libbpf: prog 'constant_lookup_entry': failed to load: -E2BIG
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,76,observation,text,libbpf: failed to load object '/0.o'
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,136,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,226,observation,text,"libbpf: object '2-0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,341,observation,text,"libbpf: object '2-1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-constant-table-peeling-20261014-01/compiled/control.log.gz,461,observation,text,"libbpf: object '2-2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-constant-table-peeling-20261014-01/compiled/2-1-verifier.log.gz,1749,observation,text,stack depth 0+0+0+0
+proto-constant-table-peeling-20261014-01/compiled/2-1-verifier.log.gz,1750,observation,text,processed 489 insns (limit 1000000) max_states_per_insn 1 total_states 43 peak_states 43 mark_read 0
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,rows,2184
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns.length,14
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[0],id
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[1],table
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[2],kind
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[3],query_hex
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[4],fallback
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[5],selected
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[6],result
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[7],traced
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[8],expected
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[9],events
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[10],query_reads
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[12],access_errors
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,columns[13],errors
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,preface.length,0
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,schema_known,true
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.0,60
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.1,316
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.2,1580
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.3,60
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.4,60
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.5,60
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.kind.6,48
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.0,534
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967295,486
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483647,486
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483648,486
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.1,80
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.128,16
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.33554432,32
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.64,32
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,counts.result.16,32
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,outcomes.length,2184
+proto-constant-table-peeling-20261014-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-constant-table-peeling-20261014-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-constant-table-peeling-20261014-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-constant-table-peeling-20261014-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-constant-table-peeling-20261014-01:artifact-counts,0,json,regular_files,102
+proto-constant-table-peeling-20261014-01:artifact-counts,0,json,member_bytes,3446816
+proto-constant-table-peeling-20261014-01:artifact-counts,0,json,extensions..gz,102

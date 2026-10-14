@@ -305,3 +305,8 @@ p-native-gs-boundary-20261013,2026-10-14T18:36Z
 u-callback-regression-kvm,2026-10-14T18:36Z
 u-returned-field-progress,2026-10-14T18:36Z
 v-vma-native-driver-20261013,2026-10-14T18:36Z
+p-native-segment-callers-20261013,2026-10-14T19:36Z
+sc-discard-addressability-20261013,2026-10-14T19:36Z
+sc-private-callback-effects-20261013,2026-10-14T19:36Z
+sc-typed-target-descriptors-20261013,2026-10-14T19:36Z
+u-source-field-effects,2026-10-14T19:36Z
