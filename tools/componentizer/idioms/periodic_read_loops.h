@@ -3,19 +3,20 @@
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Transforms/Utils/LoopUtils.h"
+#include "checked_read_body.h"
 #include <optional>
 
 namespace ebpfos {
 // A source read-only loop with mustprogress cannot run forever without an
-// observable event. With one w-bit induction state, an odd modular increment
-// visits every state once and then repeats. Ordinary initialized reads from
+// observable event. With one w-bit induction state, a nonzero modular increment
+// repeats within 2^w states. Ordinary initialized reads from
 // unchanged source memory are deterministic; a defined execution must leave
 // before that repeated state. This is a source bound, not a verifier work cap.
 inline std::optional<uint64_t> periodicReadLoopBound(llvm::Loop &loop) {
   using namespace llvm;
   Function &function = *loop.getHeader()->getParent();
   if (!hasMustProgress(&loop) || !loop.getSubLoops().empty() ||
-      !function.onlyReadsMemory() || !function.hasFnAttribute(Attribute::NoSync))
+      !function.hasFnAttribute(Attribute::NoSync))
     return std::nullopt;
   auto *latch = loop.getLoopLatch();
   auto *outside = loop.getLoopPredecessor();
@@ -41,11 +42,21 @@ inline std::optional<uint64_t> periodicReadLoopBound(llvm::Loop &loop) {
         if (load->isVolatile() || load->isAtomic() ||
             !load->getType()->isIntegerTy() ||
             load->getType()->getIntegerBitWidth() > 64) return std::nullopt;
-      } else if (isa<CallBase>(instruction)) {
-        // Readnone alone does not make a call deterministic (for example,
-        // some machine-state intrinsics). Keep every non-debug call out of
-        // this proof instead of inferring a stable value from its attributes.
-        return std::nullopt;
+      } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
+        // Address ABI lowering can outline an ordinary source load and
+        // conservatively widen the caller's memory attributes. Inspect the
+        // actual reader body; attributes alone cannot prove determinism.
+        auto *callee = call->getCalledFunction();
+        if (!callee || call->isInlineAsm() || call->hasOperandBundles() ||
+            call->isConvergent() || call->isMustTailCall() ||
+            call->getFunctionType() != callee->getFunctionType() ||
+            call->getCallingConv() != callee->getCallingConv() ||
+            !checkedReadBody(*callee)) return std::nullopt;
+        // Checked read permission also supports volatile readers. Those
+        // supply externally changing state and cannot establish this bound.
+        for (Instruction &body : instructions(*callee))
+          if (auto *load = dyn_cast<LoadInst>(&body); load && load->isVolatile())
+            return std::nullopt;
       } else if (!isa<PHINode>(instruction) && !isa<BinaryOperator>(instruction) &&
                  !isa<CastInst>(instruction) && !isa<CmpInst>(instruction) &&
                  !isa<SelectInst>(instruction) && !isa<GetElementPtrInst>(instruction) &&

@@ -13,6 +13,8 @@ source intervals1..64 and0..63 retains all64 iterations and admits at166;
 integers, not source fields or iteration limits. Allocator publication and
 outer restart remain open. The compiler rule stays in [constant-loop-counts.md](../idioms/constant-loop-counts.md).
 
+The October14 [complete read-loop regression check/CSV](../../experiments/u-imports/loop-reader-regressions-20261014/analysis.md) finds ten lost bitmap admissions after an earlier ABI pass outlines ordinary reads and conservatively widens memory attributes. Inspecting the real reader bodies restores the existing source bound without reverting the ABI order or supplying a work cap. All sixteen U losses and five V controls are checked together; ten complete loads recover, and 2,048 bitmap/clump executions match separate native Linux. Five unrelated U budget losses remain. The rule stays in the existing idiom document.
+
 ## What happened
 
 The October13 [two-core bitmap check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)

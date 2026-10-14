@@ -77,15 +77,22 @@ the remaining x. For a w-bit x, at most `ceil((2^w-1)/C)` traversals suffice.
 An entered zero terminates in its first traversal too.
 
 `periodic_read_loops.h` supplies another source maximum. It requires the
-original loop's `mustprogress` contract, a read-only nonsynchronizing function,
+original loop's `mustprogress` contract, a nonsynchronizing function,
 one integer header PHI of at most64 bits, one latch and outside predecessor,
-and an odd constant modular increment of that PHI. Nested loops, volatile or
-atomic reads, writes, all non-debug calls (including machine-state intrinsics),
+and a nonzero constant modular increment of that PHI. Nested loops, volatile or
+atomic reads, writes within the loop, opaque calls (including machine-state intrinsics),
 explicit undefined/poison operands and unsupported operations refuse.
 The accepted loop contains only deterministic value computations, ordinary
-integer reads and branches. This adds no pointer, extent or field fact.
+integer reads and branches. A call to an existing checked reader also qualifies
+when inspection of its exact body proves a single ordinary integer load.
+Read permission alone does not establish determinism: volatile reader bodies
+refuse. The loop's effects, rather than the enclosing function's conservative
+memory summary after ABI conversion, establish its read-only behavior.
+[Complete regression check and separate-native differential](../../experiments/u-imports/loop-reader-regressions-20261014/analysis.md).
+This adds no pointer, extent or field fact.
 
-For a w-bit state, addition by an odd integer has period2^w. The loop writes
+For a w-bit state, a nonzero modular increment repeats within2^w states
+(an odd increment has period2^w). The loop writes
 no memory and has no external observation or synchronization. On a defined
 sequential source execution, its ordinary initialized reads see unchanged
 memory; racing or invalid accesses are not justified by this argument.

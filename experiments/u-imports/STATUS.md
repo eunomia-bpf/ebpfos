@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[Read-loop regressions/CSV](loop-reader-regressions-20261014/analysis.md): the complete 16-function U loss group gains ten full KVM loads; all ten bitmap scans recover after ordinary-reader inspection. Five V controls retain admission, and 2,048 bitmap/clump executions match separate native Linux. Five U losses remain at jump/instruction limits; parameqn already admits with preceding U changes. Both allocator closures still stop on nullable metadata arithmetic. Containing WK pending. Annotations +0, total 1.
+
 [Core registration diagnostic/CSV](core-registration-20261014/analysis.md): P kernel `00643093e` supersedes U's uncommitted hook change, which has been removed. The 38-function comparison has stale embedded call IDs and claims zero admissions. Latest WK lists 14 U loop-related losses for triage; both allocator closures still stop on nullable metadata pointers. New annotations 0; existing total 1.
 
 [Separate loops/CSV](sequential-loop-group-20261014/analysis.md): the same71-function
