@@ -27,3 +27,7 @@ Inspect a rejected named body's last executed instruction and following raw line
 ## Related lessons
 
 [Defined return registers](probe-defined-return-register.md), [first emitted failure](first-emitted-failure-attribution.md), [partial stock scope](partial-stock-cohort-scope.md), [middle-of-log extracts](bounded-log-previews.md).
+
+## Native record argument recurrence, 2026-10-14
+
+The [86-stop replay and 105-root ABI census/CSV](../../experiments/v-verifier/NATIVE-POINTER-BOUNDARY-20261014.md) recovers `arg#0 pointer type STRUCT ... must point to scalar, or struct with scalar` in four BusyBox own-body losses. Saved kfunc calls receive bounded memory for `xarray`, `ma_state`, `vm_area_desc` and `page`; the native checker requires a referenced/trusted BTF object for these pointer-bearing records. WK `05d5c1345` lands the shared parser repair during this replay: 85 struct-contract stops and one nonzero-count NULL-buffer stop, zero admission changes. The V step retains all old/new fields, 75 host report tests and the independent native ABI census. Raw: `results/v-native-pointer-boundary-20261014/`; no new guest or execution. Layout/extent alone supplies neither native identity nor trust.

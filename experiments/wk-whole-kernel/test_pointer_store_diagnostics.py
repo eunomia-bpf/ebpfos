@@ -38,6 +38,23 @@ class PointerStoreDiagnostics(unittest.TestCase):
         text = FIELD_ERROR+'\n'+RAW.replace(FIELD_ERROR, 'R1 !read_ok')
         self.assertEqual(run.verifier_failure(text), ('R1 !read_ok', 48))
 
+    def test_native_record_argument_diagnostic_is_not_empty(self):
+        for record, instruction in [('xarray', 17), ('ma_state', 42),
+                                    ('vm_area_desc', 11), ('page', 44)]:
+            diagnostic = (f'arg#0 pointer type STRUCT {record} must point to '
+                          'scalar, or struct with scalar')
+            raw = (f'Validating __wk_btf_73746f72655f74657374() func#1...\n'
+                   f'{instruction}: (85) call native_record#123\n'
+                   'max struct nesting depth exceeded\n'+diagnostic+'\n'
+                   'processed 27 insns (limit 1000000) max_states_per_insn 0\n')
+            self.assertEqual(run.verifier_failure(raw), (diagnostic, instruction))
+            self.assertEqual(run.classify(diagnostic), 'btf_prototype')
+
+    def test_optional_native_record_note_does_not_replace_later_stop(self):
+        diagnostic = ('arg#0 pointer type STRUCT page must point to scalar, '
+                      'or struct with scalar')
+        self.assertEqual(run.verifier_failure(diagnostic+'\n'+RAW), (FIELD_ERROR, 48))
+
     def check_misaligned_atomic(self, function, instruction, operation, size):
         diagnostic = f'misaligned access off (0x0; 0xffffffffffffffff)+0 size {size}'
         text = (f'Validating __wk_btf_{function.encode().hex()}() func#1...\n'

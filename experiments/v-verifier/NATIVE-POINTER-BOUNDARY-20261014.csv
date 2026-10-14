@@ -1,0 +1,192 @@
+group,id,function,callee,before,after,instruction,rc,newly_admitted,llvm_abi,llvm_args,native_args,return_matches,argument_type_mismatches,raw_archive,raw_member
+saved_KVM_diagnostic,1439,user_disable_single_step,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./1439.verifier
+saved_KVM_diagnostic,2730,get_task_exe_file,,no_diagnostic,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",15,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./2730.verifier
+saved_KVM_diagnostic,2743,copy_signal,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",15,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./2743.verifier
+saved_KVM_diagnostic,2759,__x64_sys_clone,,no_diagnostic,"arg#0 pointer type STRUCT kernel_clone_args must point to scalar, or struct with scalar",44,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./2759.verifier
+saved_KVM_diagnostic,2769,unshare_files,,no_diagnostic,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./2769.verifier
+saved_KVM_diagnostic,2933,__do_wait,,no_diagnostic,"arg#0 pointer type STRUCT rwlock must point to scalar, or struct with scalar",23,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./2933.verifier
+saved_KVM_diagnostic,2941,kernel_wait4,,no_diagnostic,"arg#0 pointer type STRUCT wait_opts must point to scalar, or struct with scalar",79,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./2941.verifier
+saved_KVM_diagnostic,3159,signal_wake_up_state,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",20,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./3159.verifier
+saved_KVM_diagnostic,3260,__x64_sys_rt_sigaction,,no_diagnostic,"arg#1 pointer type STRUCT k_sigaction must point to scalar, or struct with scalar",38,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./3260.verifier
+saved_KVM_diagnostic,3565,find_task_by_pid_ns,,no_diagnostic,"arg#0 pointer type STRUCT xarray must point to scalar, or struct with scalar",17,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./3565.verifier
+saved_KVM_diagnostic,3900,switch_task_namespaces,,no_diagnostic,"arg#0 pointer type STRUCT nsproxy must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./3900.verifier
+saved_KVM_diagnostic,3982,prepare_creds,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",8,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./3982.verifier
+saved_KVM_diagnostic,4370,dup_user_cpus_ptr,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",21,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./4370.verifier
+saved_KVM_diagnostic,4386,__sched_fork,,no_diagnostic,"arg#0 pointer type STRUCT sched_dl_entity must point to scalar, or struct with scalar",22,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./4386.verifier
+saved_KVM_diagnostic,4456,pick_task_fair,,no_diagnostic,"arg#0 pointer type STRUCT cfs_rq must point to scalar, or struct with scalar",22,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./4456.verifier
+saved_KVM_diagnostic,4461,migrate_task_rq_fair,,no_diagnostic,"arg#0 pointer type STRUCT sched_entity must point to scalar, or struct with scalar",14,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./4461.verifier
+saved_KVM_diagnostic,4467,task_dead_fair,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",16,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./4467.verifier
+saved_KVM_diagnostic,4685,dl_server_update_idle,,no_diagnostic,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar",19,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./4685.verifier
+saved_KVM_diagnostic,4739,wakeup_preempt_idle,,no_diagnostic,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./4739.verifier
+saved_KVM_diagnostic,4742,set_next_task_idle,,no_diagnostic,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar",20,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./4742.verifier
+saved_KVM_diagnostic,4753,woken_wake_function,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./4753.verifier
+saved_KVM_diagnostic,4798,autoremove_wake_function,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",13,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./4798.verifier
+saved_KVM_diagnostic,5801,rcu_gp_kthread_wake,,no_diagnostic,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar",27,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./5801.verifier
+saved_KVM_diagnostic,5809,__note_gp_changes,,no_diagnostic,"arg#0 pointer type STRUCT rcu_node must point to scalar, or struct with scalar",19,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./5809.verifier
+saved_KVM_diagnostic,6415,timekeeping_update_from_shadow,,no_diagnostic,"arg#0 pointer type STRUCT timekeeper must point to scalar, or struct with scalar",123,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./6415.verifier
+saved_KVM_diagnostic,6570,tick_handle_periodic,,no_diagnostic,"arg#0 pointer type STRUCT clock_event_device must point to scalar, or struct with scalar",19,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./6570.verifier
+saved_KVM_diagnostic,6635,futex_cleanup,,no_diagnostic,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./6635.verifier
+saved_KVM_diagnostic,6641,futex_hash_free,,no_diagnostic,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",7,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./6641.verifier
+saved_KVM_diagnostic,10844,filemap_get_entry,,no_diagnostic,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar",45,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./10844.verifier
+saved_KVM_diagnostic,11143,folio_mark_accessed,,no_diagnostic,"arg#0 pointer type STRUCT folio must point to scalar, or struct with scalar",30,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./11143.verifier
+saved_KVM_diagnostic,11174,truncate_setsize,,no_diagnostic,"arg#0 pointer type STRUCT inode must point to scalar, or struct with scalar",15,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11174.verifier
+saved_KVM_diagnostic,11182,truncate_inode_pages_final,,no_diagnostic,"arg#0 pointer type STRUCT address_space must point to scalar, or struct with scalar",24,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11182.verifier
+saved_KVM_diagnostic,11406,shmem_free_fc,,no_diagnostic,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",7,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./11406.verifier
+saved_KVM_diagnostic,11436,strndup_user,,no_diagnostic,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11436.verifier
+saved_KVM_diagnostic,11437,memdup_user,,no_diagnostic,arg#0 nonzero byte count requires a non-NULL buffer,23,-13,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./11437.verifier
+saved_KVM_diagnostic,11440,mmap_action_prepare,,no_diagnostic,"arg#0 pointer type STRUCT vm_area_desc must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./11440.verifier
+saved_KVM_diagnostic,11896,__vma_start_write,,no_diagnostic,"arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar",31,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./11896.verifier
+saved_KVM_diagnostic,11917,vm_area_alloc,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11917.verifier
+saved_KVM_diagnostic,11918,vm_area_dup,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11918.verifier
+saved_KVM_diagnostic,11932,__pte_alloc,,no_diagnostic,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./11932.verifier
+saved_KVM_diagnostic,11956,unmap_mapping_pages,,no_diagnostic,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",26,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./11956.verifier
+saved_KVM_diagnostic,11987,free_pgtables,,no_diagnostic,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",49,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./11987.verifier
+saved_KVM_diagnostic,12105,tlb_finish_mmu,,no_diagnostic,"arg#0 pointer type STRUCT mmu_gather must point to scalar, or struct with scalar",22,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./12105.verifier
+saved_KVM_diagnostic,12156,ptep_clear_flush,,no_diagnostic,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",38,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./12156.verifier
+saved_KVM_diagnostic,12202,flush_tlb_batched_pending,,no_diagnostic,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",17,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./12202.verifier
+saved_KVM_diagnostic,12346,vma_merge_new_range,,no_diagnostic,"arg#0 pointer type STRUCT vma_merge_struct must point to scalar, or struct with scalar",189,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./12346.verifier
+saved_KVM_diagnostic,12352,vma_complete,,no_diagnostic,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./12352.verifier
+saved_KVM_diagnostic,12377,find_mergeable_anon_vma,,no_diagnostic,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar",42,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./12377.verifier
+saved_KVM_diagnostic,12385,__mmap_complete,,no_diagnostic,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./12385.verifier
+saved_KVM_diagnostic,12427,prep_new_page,,no_diagnostic,"arg#0 pointer type STRUCT page must point to scalar, or struct with scalar",44,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./12427.verifier
+saved_KVM_diagnostic,12858,fput,,no_diagnostic,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",48,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./12858.verifier
+saved_KVM_diagnostic,12880,fput_close_sync,,no_diagnostic,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",58,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./12880.verifier
+saved_KVM_diagnostic,12881,fput_close,,no_diagnostic,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",58,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./12881.verifier
+saved_KVM_diagnostic,12925,deactivate_super,,no_diagnostic,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",21,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./12925.verifier
+saved_KVM_diagnostic,13040,pipe_lock,,no_diagnostic,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar",16,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./13040.verifier
+saved_KVM_diagnostic,13071,__do_pipe_flags,,no_diagnostic,"arg#0 pointer type PTR  must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13071.verifier
+saved_KVM_diagnostic,13073,do_pipe2,,no_diagnostic,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./13073.verifier
+saved_KVM_diagnostic,13096,path_parentat,,no_diagnostic,"arg#0 pointer type STRUCT nameidata must point to scalar, or struct with scalar",11,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13096.verifier
+saved_KVM_diagnostic,13103,try_to_unlazy,,no_diagnostic,"arg#0 pointer type STRUCT nameidata must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./13103.verifier
+saved_KVM_diagnostic,13105,__legitimize_path,,no_diagnostic,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",14,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13105.verifier
+saved_KVM_diagnostic,13106,legitimize_root,,no_diagnostic,"arg#0 pointer type STRUCT path must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13106.verifier
+saved_KVM_diagnostic,13110,lookup_slow,,no_diagnostic,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",15,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13110.verifier
+saved_KVM_diagnostic,13117,path_put,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",7,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13117.verifier
+saved_KVM_diagnostic,13118,nd_jump_root,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",53,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13118.verifier
+saved_KVM_diagnostic,13128,path_lookupat,,no_diagnostic,"arg#0 pointer type STRUCT nameidata must point to scalar, or struct with scalar",12,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13128.verifier
+saved_KVM_diagnostic,13138,do_getname,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",15,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./13138.verifier
+saved_KVM_diagnostic,13155,__start_dirop,,no_diagnostic,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",19,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13155.verifier
+saved_KVM_diagnostic,13300,__d_free,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",10,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13300.verifier
+saved_KVM_diagnostic,13309,to_shrink_list,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",16,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./13309.verifier
+saved_KVM_diagnostic,13323,__d_instantiate,,no_diagnostic,"arg#0 pointer type STRUCT inode must point to scalar, or struct with scalar",10,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13323.verifier
+saved_KVM_diagnostic,13339,d_find_any_alias,,no_diagnostic,"arg#0 pointer type STRUCT lockref must point to scalar, or struct with scalar",14,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./13339.verifier
+saved_KVM_diagnostic,13350,d_invalidate,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",16,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./13350.verifier
+saved_KVM_diagnostic,13358,__d_lookup_rcu,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",13,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./13358.verifier
+saved_KVM_diagnostic,13472,free_inode_nonrcu,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./13472.verifier
+saved_KVM_diagnostic,13555,dup_fd,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",12,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./13555.verifier
+saved_KVM_diagnostic,13558,exit_files,,no_diagnostic,"arg#0 pointer type STRUCT files_struct must point to scalar, or struct with scalar",17,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./13558.verifier
+saved_KVM_diagnostic,13603,mnt_add_to_ns,,no_diagnostic,"arg#0 pointer type STRUCT rb_node must point to scalar, or struct with scalar",59,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13603.verifier
+saved_KVM_diagnostic,13633,mnt_drop_write,,no_diagnostic,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",8,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/3.tar.gz,./13633.verifier
+saved_KVM_diagnostic,13877,simple_lookup,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",30,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./13877.verifier
+saved_KVM_diagnostic,14197,copy_fs_struct,,no_diagnostic,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",9,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/1.tar.gz,./14197.verifier
+saved_KVM_diagnostic,14515,proc_pident_instantiate,,no_diagnostic,"arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar",13,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./14515.verifier
+saved_KVM_diagnostic,14536,proc_pid_get_link,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",14,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./14536.verifier
+saved_KVM_diagnostic,14537,proc_pid_readlink,,no_diagnostic,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",18,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/4.tar.gz,./14537.verifier
+saved_KVM_diagnostic,17700,tty_ldisc_ref_wait,,no_diagnostic,"arg#0 pointer type STRUCT ld_semaphore must point to scalar, or struct with scalar",10,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/5.tar.gz,./17700.verifier
+saved_KVM_diagnostic,18395,__x64_sys_getrandom,,no_diagnostic,"arg#0 pointer type STRUCT iov_iter must point to scalar, or struct with scalar",50,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/0.tar.gz,./18395.verifier
+saved_KVM_diagnostic,18396,get_random_bytes_user,,no_diagnostic,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",49,-22,0,,,,,,results/wk-busybox-open-scope-20261014/kvm/2.tar.gz,./18396.verifier
+source_image_ABI,1902,__sysvec_call_function_single,__do_trace_call_function_single_entry,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (),0,1,True,0,,
+source_image_ABI,2012,__sysvec_apic_timer_interrupt,__do_trace_local_timer_entry,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (),0,1,True,0,,
+source_image_ABI,2502,switch_mm_irqs_off,choose_new_asid,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"i32 (ptr, i64)",2,2,False,0,,
+source_image_ABI,2727,mm_alloc,mm_init,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,i32 (ptr),1,3,False,0,,
+source_image_ABI,2744,copy_mm,mm_init,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,i32 (ptr),1,3,False,0,,
+source_image_ABI,2747,copy_oom_score_adj,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,3155,__set_task_blocked,retarget_shared_pending,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"void (ptr, i64)",2,2,True,1,,
+source_image_ABI,3187,dequeue_signal,__dequeue_signal,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, i64, ptr, ptr)",4,4,True,1,,
+source_image_ABI,3229,exit_signals,retarget_shared_pending,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"void (ptr, i64)",2,2,True,1,,
+source_image_ABI,3256,restore_altstack,do_sigaltstack,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"i32 (ptr, ptr, i64)",3,4,True,0,,
+source_image_ABI,3990,set_cred_ucounts,alloc_ucounts,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (ptr, i32)",2,2,True,1,,
+source_image_ABI,4399,schedule_tail,finish_task_switch,source ABI differs from matching-image FUNC_PROTO,return type,,,0,void (ptr),1,1,False,0,,
+source_image_ABI,4497,sched_balance_rq,sched_use_asym_prio,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i1 (i32, i32)",2,2,True,1,,
+source_image_ABI,4546,do_idle,cpu_idle_poll,source ABI differs from matching-image FUNC_PROTO,return type,,,0,void (),0,0,False,0,,
+source_image_ABI,4991,up_write,rwsem_wake,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i32 (ptr),1,1,False,0,,
+source_image_ABI,4993,up_read,rwsem_wake,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i32 (ptr),1,1,False,0,,
+source_image_ABI,6334,hrtimer_start_range_ns,hrtimer_reprogram,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,6633,futex_exec_release,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,6639,futex_exit_release,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10561,perf_event_exec,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10570,perf_event_mmap,perf_event_stop,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"void (ptr, i32)",2,2,False,0,,
+source_image_ABI,10623,perf_event_exit_task,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10624,perf_event_exit_task_context,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10743,uprobe_mmap,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10747,uprobe_clear_state,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,10754,uprobe_free_utask,free_ret_instance,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,3,True,0,,
+source_image_ABI,11349,shmem_get_folio_gfp,shmem_confirm_swap,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, i64, i64)",3,3,True,1,,
+source_image_ABI,11360,shmem_get_inode,inode_set_ctime_current,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,11381,shmem_symlink,inode_set_ctime_current,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,11441,mmap_action_complete,do_remap_pfn_range,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, i64, i64, i64, i64)",5,5,True,1,,
+source_image_ABI,11651,pcpu_alloc_noprof,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,11851,__get_user_pages,vm_normal_page,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (ptr, i64, i64)",3,3,True,1,,
+source_image_ABI,11919,vm_area_free,kref_put,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,False,0,,
+source_image_ABI,11925,__zap_vma_range,__tlb_remove_folio_pages_size,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"i1 (ptr, ptr, i32, i1)",4,5,True,0,,
+source_image_ABI,11926,vm_normal_page,print_bad_page_map,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, i64, i64, ptr)",4,5,True,0,,
+source_image_ABI,11960,handle_mm_fault,finish_mkwrite_fault,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,i32 (ptr),1,2,True,0,,
+source_image_ABI,11989,copy_page_range,vm_normal_page,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (ptr, i64, i64)",3,3,True,1,,
+source_image_ABI,12051,__x64_sys_brk,do_brk_flags,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, ptr, i64, i64, i64)",5,5,True,1,,
+source_image_ABI,12072,vm_brk_flags,do_brk_flags,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, ptr, i64, i64, i64)",5,5,True,1,,
+source_image_ABI,12100,tlb_flush_mmu,release_pages,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"void (ptr, i32)",2,2,True,1,,
+source_image_ABI,12107,change_protection,mprotect_folio_pte_batch,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, ptr, i64, i32, i32)",5,5,True,1,,
+source_image_ABI,12114,do_mprotect_pkey,__tlb_gather_mmu,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,3,True,0,,
+source_image_ABI,12118,move_page_tables,can_align_down,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"i1 (i8, ptr, i64)",3,4,True,1,,
+source_image_ABI,12250,__vmalloc_node_noprof,__vmalloc_node_range_noprof,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",9,9,True,1,,
+source_image_ABI,12251,__vmalloc_node_range_noprof,__vmap_pages_range_noflush,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (i64, i64, i64, ptr, i32)",5,5,True,1,,
+source_image_ABI,12254,__vmap_pages_range_noflush,vmap_range_noflush,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (i64, i64, i64, i64, i32)",5,5,True,1,,
+source_image_ABI,12282,va_alloc,insert_vmap_area_augment,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,4,True,0,,
+source_image_ABI,12345,unmap_region,__tlb_gather_mmu,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,3,True,0,,
+source_image_ABI,12394,relocate_vma_down,__tlb_gather_mmu,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,3,True,0,,
+source_image_ABI,12597,__kvmalloc_node_noprof,__vmalloc_node_range_noprof,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",9,9,True,1,,
+source_image_ABI,12599,kfree,slab_free,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr, ptr)",3,4,True,0,,
+source_image_ABI,12602,slab_free,free_to_partial_list,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr, ptr, ptr, i32)",5,6,True,0,,
+source_image_ABI,12604,free_to_partial_list,free_slab,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"void (i32, ptr)",2,2,True,1,,
+source_image_ABI,12610,slab_alloc_node,___slab_alloc,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32, i32)",3,5,True,0,,
+source_image_ABI,12619,kmem_cache_free_bulk,free_to_partial_list,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr, ptr, ptr, i32)",5,6,True,0,,
+source_image_ABI,12621,kmem_cache_free,slab_free,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr, ptr)",3,4,True,0,,
+source_image_ABI,12629,__kmem_cache_free_bulk,free_to_partial_list,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr, ptr, ptr, i32)",5,6,True,0,,
+source_image_ABI,12793,do_sys_openat2,do_getname,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,12820,__kernel_read,warn_unsupported,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"void (ptr, ptr)",2,2,False,0,,
+source_image_ABI,12832,ksys_read,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,12834,ksys_write,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,12854,do_sendfile,fdget,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i64 (i32),1,1,False,0,,
+source_image_ABI,12981,vfs_fstatat,do_getname,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,12994,do_readlinkat,do_getname,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,13002,setup_new_exec,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13003,setup_arg_pages,__tlb_gather_mmu,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"void (ptr, ptr)",2,3,True,0,,
+source_image_ABI,13032,free_bprm,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13034,__x64_sys_execve,do_execveat_common,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (i32, ptr, ptr, ptr, i32)",5,5,True,2,,
+source_image_ABI,13035,do_execveat_common,copy_strings,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (i32, ptr, ptr)",3,3,True,1,,
+source_image_ABI,13039,pipe_unlock,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13057,create_pipe_files,inode_set_ctime_current,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,13059,anon_pipe_read,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13060,anon_pipe_write,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13064,pipe_release,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,13087,generic_permission,in_group_p,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,i32 (i32),1,1,True,1,,
+source_image_ABI,13098,path_init,fdget_raw,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i64 (i32),1,1,False,0,,
+source_image_ABI,13137,user_path_at,do_getname,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,13212,path_openat,lookup_open,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"ptr (ptr, ptr, i32, i16, i1)",5,5,True,3,,
+source_image_ABI,13215,lookup_open,may_o_create,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"i32 (ptr, ptr)",2,4,True,0,,
+source_image_ABI,13230,__x64_sys_symlink,do_getname,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,13252,__x64_sys_fcntl,fdget_raw,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i64 (i32),1,1,False,0,,
+source_image_ABI,13410,atime_needs_update,current_time,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,13412,inode_update_time,current_time,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,13414,inode_set_ctime_current,inode_set_ctime_to_ts,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"{ i64, i64 } (ptr, i64, i64)",3,2,False,2,,
+source_image_ABI,13500,setattr_should_drop_sgid,in_group_p,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,i32 (i32),1,1,True,1,,
+source_image_ABI,13501,setattr_prepare,in_group_p,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,i32 (i32),1,1,True,1,,
+source_image_ABI,13503,setattr_copy,current_time,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,13504,notify_change,current_time,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,13566,fdget_pos,fdget,source ABI differs from matching-image FUNC_PROTO,return type,,,0,i64 (i32),1,1,False,0,,
+source_image_ABI,13575,__x64_sys_dup2,__fget_files_rcu,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, i32)",2,3,True,0,,
+source_image_ABI,13595,alloc_vfsmnt,__xa_alloc,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,"i32 (ptr, ptr, ptr, i64, i32)",5,5,True,1,,
+source_image_ABI,14410,load_elf_binary,load_elf_interp,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"i64 (ptr, ptr, i64, ptr)",4,5,True,0,,
+source_image_ABI,14506,proc_pid_make_inode,inode_set_ctime_current,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"{ i64, i64 } (ptr)",1,1,False,0,,
+source_image_ABI,14508,has_pid_permissions,in_group_p,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,i32 (i32),1,1,True,1,,
+source_image_ABI,14578,proc_pid_instantiate,proc_pid_make_base_inode,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"ptr (ptr, ptr)",2,3,True,0,,
+source_image_ABI,14780,kernfs_refresh_inode,inode_set_ctime_to_ts,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,"{ i64, i64 } (ptr, i64, i64)",3,2,False,2,,
+source_image_ABI,15044,cap_bprm_creds_from_file,in_group_p,source ABI differs from matching-image FUNC_PROTO,argument types,,,0,i32 (i32),1,1,True,1,,
+source_image_ABI,17571,file_tty_write,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,17638,n_tty_write,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,17647,process_echoes,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,18372,crng_make_state,extract_entropy,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,18829,kobj_lookup,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,19228,ps2_command,__mutex_unlock_slowpath,source ABI differs from matching-image FUNC_PROTO,argument count,,,0,void (ptr),1,2,True,0,,
+source_image_ABI,19569,ps2pp_detect,ps2pp_cmd,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"void (ptr, ptr, i8)",3,3,False,0,,
+source_image_ABI,19577,trackpoint_detect,trackpoint_sync,source ABI differs from matching-image FUNC_PROTO,return type,,,0,"void (ptr, i1)",2,2,False,0,,
