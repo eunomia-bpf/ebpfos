@@ -36,6 +36,13 @@ unions, partial pointer writes and bulk stores grant nothing. No source guard,
 mask, storage replacement or non-null promotion is emitted.
 [Focused product-adapter replay and key data](../../../experiments/u-imports/load-authority-20261011.md).
 
+Decoded 1/2/4/8-byte memory-destination MOVs also contribute before assembly
+lowering, using the instruction lowerer's own read-only operand query.
+Source per-CPU members use the original whole area's type and member offset,
+matching their lowered destination. C typedef aliases compare through their
+underlying layouts while qualifiers and pointer tags retain their checks.
+[Source-write group and differential records](../../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md).
+
 Direct argument fields and exact loaded pointer-field chains are supported.
 No pointer trust, nullability, ownership or lifetime is invented. Pointer
 representations, unions, bitfields, padding, dynamic offsets, erased addresses
@@ -94,9 +101,10 @@ no value capability; the generic store checker still decides admission.
 `candidate_nonnull` is source evidence only. `effective_nullable` remains true
 until L1 has checked every reached writer and construction/publication state;
 this output cannot promote read types or serve as a per-program non-null
-promise. Missing fields default nullable. Run on the whole image after lifting
-to expose assembly writes; the original-image analysis reports its unresolved
-writers honestly. [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
+promise. Missing fields default nullable. Recognized source and lowered
+assembly writes both contribute; opaque assembly remains an unresolved
+writer. Whole-image analysis is needed to collect every writer.
+[Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
 [SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).
 
 Stores and normal-return address facts use the same source proof as argument

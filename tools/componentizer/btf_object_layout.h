@@ -17,6 +17,15 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
   auto *native=types.image.type(id);
   auto *derived=dyn_cast<DIDerivedType>(source);
   unsigned tag=source->getTag();
+  // Clang debug information can omit a C typedef retained in native BTF,
+  // including bool and scalar aliases inside records. Typedefs are aliases;
+  // compare their underlying layout and keep qualifiers/type tags intact.
+  if (btf_is_typedef(native))
+    return objectParameterLayout(types,native->type,
+        derived && tag==dwarf::DW_TAG_typedef ? derived->getBaseType() : source,
+        pointerTarget,outer,visited);
+  if (derived && tag==dwarf::DW_TAG_typedef)
+    return objectParameterLayout(types,id,derived->getBaseType(),pointerTarget,outer,visited);
   if (btf_is_ptr(native)) {
     if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
         source->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return false;
@@ -29,11 +38,10 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
     return (original.empty() || original==tags) &&
         objectParameterLayout(types,next,derived->getBaseType(),pointerTarget,outer,visited);
   }
-  if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
-    unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
-        btf_is_const(native) ? dwarf::DW_TAG_const_type :
+  if (btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
+    unsigned expected=btf_is_const(native) ? dwarf::DW_TAG_const_type :
         btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
-    return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==types.image.name(id)) &&
+    return derived && tag==expected &&
         objectParameterLayout(types,native->type,derived->getBaseType(),pointerTarget,outer,visited);
   }
   if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {

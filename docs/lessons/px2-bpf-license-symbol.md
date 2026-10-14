@@ -91,3 +91,7 @@ host fixture. The failed source and compile log remain under
 symbol to `storage_contract_license` gives three passing contract checks under
 `storage-contract-tests-02/`. Runtime/source objects and already completed KVM
 execution are unchanged; this extends the existing symbol-name trap.
+
+## Source write control, 2026-10-14
+
+The [U source-write control/CSV](../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md) repeated the license-symbol collision before KVM. Renaming the variable to `words_license` preserves the section; the original compiler failure remains compressed in `results/u-open-obligations-20261014/initial-license/`. The final private scalar-store control matches 2,048 complete records against separate native Linux. This is the existing assembler namespace trap, not a verifier rejection.

@@ -1723,9 +1723,15 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+struct MemoryMoveFootprint { Value *memory,*value; unsigned bytes; bool gs; };
 static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
-                           std::string *liftedOpcode = nullptr) {
+                           std::string *liftedOpcode = nullptr,
+                           MemoryMoveFootprint *decoded = nullptr) {
   if (!isa<CallInst>(call)) return false;
+  // The source writer analysis uses exactly the instruction decoder used by
+  // lowering. A query creates no instruction, binding or pointer capability.
+  if (decoded && (assembly->canThrow() || assembly->getDialect()!=InlineAsm::AD_ATT ||
+      call->getNumOperandBundles()))return false;
   bool returnsRegister = call->getType()->isIntegerTy(8) ||
                          call->getType()->isIntegerTy(16) ||
                          call->getType()->isIntegerTy(32) ||
@@ -1869,6 +1875,13 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
       return false;
   } else if (!encoded.isImm() || (source && !immediate && !returnsRegister)) {
     return false;
+  }
+  if (decoded) {
+    if (memory->getType()->getPointerAddressSpace())return false;
+    *decoded={memory,encoded.isImm() ?
+        static_cast<Value *>(ConstantInt::get(IntegerType::get(call->getContext(),bits),encoded.getImm())) :
+        source,bits/8,gs};
+    return true;
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);

@@ -39,6 +39,18 @@ static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
     cl::desc("close argument caller graphs only within this complete source image"));
 
 struct Leaf { std::string name, reason; unsigned id=0; };
+// Source memory MOVs precede instruction lowering in the whole-image write table.
+// Decode their actual memory destination, then use the ordinary source/BTF
+// binding and leaf checks below. The instruction and its CPU selection stay
+// unchanged; pointer values still need their independent store checks.
+static std::optional<asm_lifter::MemoryMoveFootprint> sourceMemoryStore(Instruction &instruction) {
+  auto *call=dyn_cast<CallBase>(&instruction);
+  auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
+  asm_lifter::MemoryMoveFootprint result{};
+  if (!assembly || !asm_lifter::liftMemoryMove(call,assembly,nullptr,&result) )
+    return std::nullopt;
+  return result;
+}
 // A declaration names one scalar member and precisely the source access span.
 // Partial scalar accesses stay subject to the upstream BTF walker/alignment
 // checks. Unions, bitfields, padding and pointer representations grant nothing.
@@ -283,6 +295,20 @@ static unsigned originalCpuType(GlobalVariable &global,const ebpfos::BTF &image)
   }
   return 0;
 }
+// bindCpuSymbols recomputes this attachment from the actual source layout and
+// matching native VAR. Source templates use their member coordinates; after
+// lowering the verifier sees the original whole per-CPU area and its offset.
+static std::optional<std::pair<unsigned,unsigned>> originalCpuArea(GlobalVariable &global,
+    const ebpfos::BTF &image) {
+  auto area=ebpfos::cpuAreaView(image);
+  auto *symbol=global.getMetadata("ebpfos.percpu.symbol");
+  if (!area || !symbol || symbol->getNumOperands()!=2)return std::nullopt;
+  auto *type=mdconst::dyn_extract<ConstantInt>(symbol->getOperand(1));
+  if (!type)return std::nullopt;
+  auto offset=ebpfos::cpuAreaOffset(image,*area,global.getName(),type->getZExtValue());
+  if (!offset)return std::nullopt;
+  return std::pair{area->type,*offset};
+}
 // KOperations describe r0 with the native FUNC return type. A lossless LLVM
 // integer spelling of that register does not erase its source object layout.
 // This identifies a write destination only: the proof and verifier still
@@ -358,8 +384,12 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
     result.reason=result.root?"":"missing_or_changed_prototype";
   } else if (auto *global=dyn_cast<GlobalVariable>(base)) {
     result.origin="global";
-    if (global->getSection()==".ksyms" && global->getMetadata("ebpfos.percpu.symbol")) {
-      result.root=originalCpuType(*global,image);
+    if ((global->getSection()==".ksyms" || global->getSection().starts_with(".data..percpu")) &&
+        global->getMetadata("ebpfos.percpu.symbol")) {
+      if (auto area=originalCpuArea(*global,image)) {
+        result.root=area->first;
+        if (__builtin_add_overflow(result.offset,int64_t(area->second),&result.offset))result.root=0;
+      } else result.root=originalCpuType(*global,image);
       result.origin="percpu_object";
       result.reason=result.root?"":"missing_or_changed_percpu_symbol";
       active.erase(pointer);return result;
@@ -378,7 +408,11 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
     if (number && number->getZExtValue()==154 && global &&
         !global->isConstant() && !global->isThreadLocal() &&
         !global->getAddressSpace()) {
-      if (auto root=originalCpuType(*global,image)) {
+      if (auto area=originalCpuArea(*global,image)) {
+        result.root=area->first;
+        if (__builtin_add_overflow(result.offset,int64_t(area->second),&result.offset))result.root=0;
+        result.origin="percpu_object";result.reason=result.root?"":"percpu_offset_overflow";
+      } else if (auto root=originalCpuType(*global,image)) {
         result.root=root;
         result.origin="percpu_object";result.reason="";
       }
@@ -687,6 +721,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       auto cpuWrite=ebpfos::percpuStoreFootprint(instruction,image);
       if (cpuWrite) {
         destination=cpuWrite->first;value=cpuWrite->second;bytes=cpuWrite->bytes;
+      } else if (auto source=sourceMemoryStore(instruction)) {
+        destination=source->memory;value=source->value;bytes=source->bytes;
       } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
       } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
@@ -960,6 +996,8 @@ int main(int argc,char **argv) {
       else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
         destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
         cpuAddress=store->address;
+      } else if (auto source=sourceMemoryStore(instruction)) {
+        destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
         destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
         atomic=true;isVolatile=true;
