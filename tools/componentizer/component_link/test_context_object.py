@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The context packager must retain checked-reader linkage and BTF debug tags."""
+"""The context packager retains independent reader and pure-scalar contracts."""
 import argparse,subprocess,tempfile
 from pathlib import Path
 
@@ -9,17 +9,32 @@ def main():
   root=Path(directory);source=root/'source.ll'
   source.write_text('''@owned = global i64 0
 @private_data = global i64 1
+@pointer_cell = global ptr null
 define i64 @entry(ptr %p) {
  %v = call i64 @reader(ptr %p)
  %r = call i64 @member(i64 %v)
- ret i64 %r
+ %s = call i64 @calculation(i64 %r)
+ ret i64 %s
+}
+define void @pointer_choice(i1 %condition) {
+ %pointer = select i1 %condition, ptr @private_data, ptr null
+ store ptr %pointer, ptr @pointer_cell
+ ret void
 }
 define i64 @member(i64 %v) { ret i64 %v }
+define i64 @calculation(i64 %v) #1 { %r = add i64 %v, 1
+ ret i64 %r }
+define i64 @memory_reader(i64 %v) #2 { %r = load i64, ptr @private_data
+ ret i64 %r }
+define i64 @pointer_calculation(ptr %v) #1 { %r = ptrtoint ptr %v to i64
+ ret i64 %r }
 define linkonce_odr i64 @reader(ptr %p) #0 !dbg !4 {
  %v = load volatile i64, ptr %p, !dbg !9
  ret i64 %v, !dbg !9
 }
 attributes #0 = { noinline "ebpfos.checked.read" }
+attributes #1 = { noinline memory(none) }
+attributes #2 = { noinline memory(read) }
 !llvm.dbg.cu = !{!0}
 !llvm.module.flags = !{!10}
 !0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: "context test", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
@@ -39,10 +54,17 @@ attributes #0 = { noinline "ebpfos.checked.read" }
   result=root/'result.bc';subprocess.run([a.tool.resolve(),source,result,'entry','owned'],check=True)
   subprocess.run(['opt-18','-passes=verify',result,'-disable-output'],check=True)
   text=subprocess.check_output(['llvm-dis-18',result,'-o','-'],text=True)
+  assert 'select i1 %condition, ptr' not in text
+  assert 'phi ptr [ @private_data, %pointer.choice.yes ], [ null, %pointer.choice.no ]' in text
+  assert text.count('store ptr ')==1
   assert 'define internal i64 @member(' in text
   assert 'define linkonce_odr i64 @reader(' in text
+  assert 'define i64 @calculation(' in text
+  assert 'define internal i64 @memory_reader(' in text and 'define internal i64 @pointer_calculation(' in text
   assert '"ebpfos.checked.read"' in text and '!"arg:untrusted"' in text
   assert '@owned = global' in text and '@private_data = internal global' in text
   assert 'load volatile i64' in text and 'define i64 @entry(' in text
- print('PASS: source member internal; checked reader global; untrusted BTF debug tag, volatile read and exported data preserved')
+  assembly=subprocess.check_output(['llc-18','-mtriple=bpf','-mcpu=v3',result,'-o','-'],text=True)
+  assert not __import__('re').search(r'r[0-9]+ &= r[0-9]+',assembly),assembly
+ print('PASS: source member internal; checked reader global; untrusted BTF debug tag, volatile read and exported data preserved; pure scalar global; memory/pointer computations internal; pointer alternatives use CFG/PHI and BPF emits no register mask')
 if __name__=='__main__':main()

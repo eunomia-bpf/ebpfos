@@ -184,3 +184,25 @@ and eight partial publication reversals. Raw attempts
 `results/rt-segcblist-group-20261014-{02,03,05}/` retain the failed and successful
 boundaries. This preserves an existing read-only interface, granting no stored
 pointer write authority, new lifetime or general pointer-storage proof.
+
+## Independent scalar computations in a complete component, October 14
+
+[RT's high-resolution timer group/CSV](../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+records that making every source helper static repeats a bit-scan branch tree
+inside its loop. Two KVM loads hit 8,193 jumps before source execution. The
+retained recipe also lacks the current source-proven bitmap progress rule;
+applying scalar outlining alone does not fix that loop stop. The runner now
+uses the existing bitmap rule and the existing scalar-calculation outliner.
+The C++ context packager retains public memory-free scalar computations as
+globals, together with checked readers. Their all-input checks grant no pointer
+authority; source timer functions remain static. Host controls keep memory or
+pointer computations in caller context and preserve reader tags. Both prior
+fair component executables remain unchanged.
+
+A later load completes its source checks but returns ENOSPC as its rotating
+16 MiB verbose diagnostic buffer fills. Compact level-one output permits the
+unchanged BPF objects to load and execute in the separate native/eBPF pair.
+It retains only the last global success name: count visible names honestly,
+keep the full-log attempt's reader/two scalar successes separate, and do not
+credit its failed load with a program handle or execution. Final scope is
+private timer state, with 144 requests/eight switches and zero failures each.

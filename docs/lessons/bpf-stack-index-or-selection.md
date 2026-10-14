@@ -148,3 +148,15 @@ uses an observed volatile pointer choice; native and BPF compile that same
 source. This isolates input typing and preserves pointer-null/self comparisons,
 but supplies no general pointer-selection repair. Both controls remain in
 `results/v-definition-parameters-20261012/raw.tar.gz`.
+
+The October 14 [RT timer-group analysis/CSV](../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+exposes this selection problem after repairing source loop progress. LLVM
+selects an AND of a scalar mask and the initializer's real timer pointer;
+KVM rejects before any timer request executes. The late C++ context packager
+now lowers pointer selects to branches/PHIs after ordinary optimization.
+Neither arm moves and no speculative load or integer address representation
+is introduced. The host control inspects actual BPF selection; the final
+separate native/eBPF guests match all queue selectors/expiry state through
+eight replacements and rollbacks. Earlier failed loads and the later verbose
+log ENOSPC stay distinct. Both preceding fair component executable sections
+remain unchanged; arbitrary stack-index OR remains a separate obligation.

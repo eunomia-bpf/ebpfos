@@ -1925,3 +1925,24 @@ python3 experiments/rt-component-runtime/run_fair.py --layout --out results/NEW-
 python3 experiments/rt-component-runtime/run_fair.py --out results/NEW-REGRESSION
 python3 experiments/rt-component-runtime/extract_fair_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
 ```
+
+## BusyBox high-resolution timer selection group
+
+`run_hrtimer.py` replaces `hrtimer_update_next_event` and
+`__hrtimer_get_next_event` with their complete `hrtimer_bases_first` dependency.
+Real timer/queue pointers and expiry state remain in one owned map. Compiled C
+drains an old two-entry request and publishes both routes together, reversing
+partial registration failure.
+
+[Analysis and nineteen CSVs](hrtimer-group-analysis.md) retain 144 requests,
+eight switches, eight held calls and eight registration rollbacks per separate
+native/eBPF KVM guest, with zero failures. Four unsuccessful KVM attempts expose
+loop progress, pointer instruction selection and diagnostic log capacity; all
+remain recorded. Existing source bitmap progress and scalar outlining combine
+with a late C++ pointer-choice repair. Live timer routing and source callback
+effects remain open; only private component state is switched.
+
+```sh
+python3 experiments/rt-component-runtime/run_hrtimer.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_hrtimer.py --run results/NEW-RUN
+```

@@ -1,0 +1,4 @@
+function,wk_id,trace_events,own_body,closure,native_callees,choice
+hrtimer_update_next_event,6327,2,admitted in completed 221458Z,complete in completed WK worklist,0,updates hard/soft earliest-event pointer and soft expiry
+__hrtimer_get_next_event,6328,4,admitted in completed 221458Z,complete in completed WK worklist,0,queries hard/soft/all bases on the same live queue state
+hrtimer_bases_first,6329,0,admitted in completed 221458Z,complete support body,0,real source dependency; no extra BusyBox original credited

@@ -147,3 +147,13 @@ kernel prototype. This does not supply verification or code ownership.
 [BusyBox accounting differential](../../../experiments/rt-component-runtime/vm-analysis.md)
 records the real memory-extent/source-record mismatch, strict header checks,
 typed ELF binding and eight compiled publications.
+
+`context_object.cpp INPUT.bc OUTPUT.bc [--scalar-computations] EXPORT...`
+places source members in caller context while retaining checked readers and
+public memory-free scalar functions as independent globals. The optional flag
+uses the existing scalar-calculation outliner, with its all-input contracts.
+After ordinary optimization, pointer selects become branches/PHIs that retain
+the actual alternatives; no pointer bits are selected with integer masks.
+[Timer-group KVM evidence](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+records real loop/provenance/log-capacity failures, paired replacement results
+and unchanged preceding fair component executable sections.

@@ -1,0 +1,8 @@
+run,stage,guests,result
+rt-hrtimer-selection-20261014-01,focused selection and declaration preparation,0,two roots plus complete Linux helper; early BPF closure audit refuses original BSF assembly; original-ABI declaration audit preserves it for actual later compiler lowering
+rt-hrtimer-group-20261014-01,host controller build,0,exact Linux declarations expose C++ bool macro and const whole-record assignment; controller preserves macros and reads observation subobject
+rt-hrtimer-group-20261014-02,first KVM source load,1,8193-jump rejection at 137712 processed; zero timer entries execute
+rt-hrtimer-group-20261014-03,independent scalar context,1,outlining only still reaches 8193 jumps at 179925 processed; zero timer entries execute
+rt-hrtimer-group-20261014-04,source bitmap progress,1,width-bound clears jump stop; pointer/NULL select becomes pointer mask and rejects at 214827 processed; zero timer entries execute
+rt-hrtimer-group-20261014-05,late pointer CFG,1,"source verification finishes at 648726 processed; rotating 16MiB level-two log fills and load returns ENOSPC, no timer entries execute"
+rt-hrtimer-group-20261014-06,paired differential,2,native/eBPF zero failures
