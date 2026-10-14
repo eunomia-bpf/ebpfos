@@ -54,7 +54,18 @@ def main():
     check('wrong-source-width', ir=text.replace('size: 16, encoding: DW_ATE_signed', 'size: 8, encoding: DW_ATE_signed'))
     (a.out / 'pointer-tail.c').write_text(SOURCE.replace('short narrow', 'short *narrow').replace('(word)narrow', '(word)*narrow'))
     run('pointer-tail-source', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', a.out / 'pointer-tail.c', '-o', a.out / 'pointer-tail.bc'])
-    check('pointer-tail', ir=run('pointer-tail-ir', ['llvm-dis-18', a.out / 'pointer-tail.bc', '-o', '-']))
+    pointer_ir=run('pointer-tail-ir', ['llvm-dis-18', a.out / 'pointer-tail.bc', '-o', '-'])
+    row=check('pointer-tail', ir=pointer_ir, exported=True)['entries'][0]
+    assert row['argument_order']==[1,4,0,2,3,5,6],row
+    (a.out/'argument-name.c').write_text((a.out/'pointer-tail.c').read_text().replace('seed','entry'))
+    run('argument-name-source',['clang-18','-O1','-g','-emit-llvm','-c',a.out/'argument-name.c','-o',a.out/'argument-name.bc'])
+    check('argument-name',ir=run('argument-name-ir',['llvm-dis-18',a.out/'argument-name.bc','-o','-']),exported=True)
+    retained=run('argument-name-export-ir',['llvm-dis-18',a.out/'argument-name.bc','-o','-'])
+    assert 'DILocalVariable(name: "entry", arg: 3,' in retained
+    check('reordered-contract', ir=pointer_ir, definition=base+'NATIVE_ARG(packet_original, 1, "arg:trusted")\n')
+    (a.out/'many-pointers.c').write_text('struct box {unsigned long value;}; __attribute__((used,noinline)) unsigned long packet_original(struct box*a,struct box*b,struct box*c,struct box*d,struct box*e,unsigned f){return a->value+b->value+c->value+d->value+e->value+f;}')
+    run('many-pointers-source',['clang-18','-O1','-g','-emit-llvm','-c',a.out/'many-pointers.c','-o',a.out/'many-pointers.bc'])
+    check('many-pointers',ir=run('many-pointers-ir',['llvm-dis-18',a.out/'many-pointers.bc','-o','-']))
     (a.out / 'driver.c').write_text(r'''
 #include <stdio.h>
 typedef unsigned long word;struct box{word value;};struct tail{word slot[3];};
@@ -71,7 +82,10 @@ int main(void){for(unsigned i=0;i<4096;i++){
 ''')
     run('host-differential-build', ['clang-18', '-O2', a.out / 'valid.bc', a.out / 'driver.c', '-o', a.out / 'host-differential'])
     run('host-differential', [a.out / 'host-differential'])
-    summary = dict(controls=6, host_pairs=4096, original_body_unchanged=True, kvm_claim=False)
+    (a.out/'permuted-driver.c').write_text((a.out/'driver.c').read_text().replace('short,word,_Bool);','short*,word,_Bool);').replace('word,struct box*,unsigned,int,struct tail*);','struct box*,short*,word,unsigned,struct tail*);').replace('struct tail t={{(unsigned short)narrow,wide,flip}};','struct tail t={{(unsigned)direction,wide,flip}};').replace('direction,narrow,wide,flip);','direction,&narrow,wide,flip);').replace('packet_original(seed,&b,salt,direction,&t);','packet_original(&b,&narrow,seed,salt,&t);'))
+    run('host-permuted-build',['clang-18','-O2',a.out/'pointer-tail.bc',a.out/'permuted-driver.c','-o',a.out/'host-permuted'])
+    run('host-permuted',[a.out/'host-permuted'])
+    summary = dict(controls=9, host_pairs=8192, original_body_unchanged=True, kvm_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
 
 

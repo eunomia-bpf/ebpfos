@@ -1,0 +1,147 @@
+kind,function,arm,compiled,own_verdict,rc,stage,group_size,count,message,evidence
+root,map_vdso,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/mmap.c:1067:9: in function map_vdso i32 (ptr, i64): 0x64f1be35c550: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:180:3 ] too many arguments
+
+error: kernel-src/mm/mmap.c:1067:9: in function map_vdso i32 (ptr, i64): 0x64f1be35c550: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:180:3 ] too many arguments
+
+error: kernel-src/mm/mmap.c:1067:9: in function map_vdso i32 (ptr, i64): 0x64f1be35bd70: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:167:3 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__x64_sys_mmap,baseline,True,admitted,0,load,,,,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,arch_get_unmapped_area_topdown,baseline,False,not_checked,,codegen,,,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown i64 (ptr, i64, i64, i64, ptr): 0x57b4cb4011d0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,shmem_get_unmapped_area,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,vm_mmap_pgoff,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff i64 (ptr, i64, i64, i64, ptr): 0x5641b0548de0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,pcpu_alloc_noprof,baseline,False,not_checked,,codegen,,,"error: kernel-src/include/trace/events/percpu.h:11:1: in function pcpu_alloc_noprof ptr (i64, i64, i1, i32): 0x5646aa0f0660: i64 = GlobalAddress<ptr @__do_trace_percpu_alloc_percpu> 0, kernel-src/include/trace/events/percpu.h:11:1 @[ kernel-src/mm/percpu.c:1898:2 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,get_user_pages_remote,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote i64 (ptr, ptr, ptr, i64, ptr): 0x60d832607c40: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments
+
+error: kernel-src/mm/gup.c:1752:9: in function get_user_pages_remote i64 (ptr, ptr, ptr, i64, ptr): 0x60d832607620: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1752:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments
+
+error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote i64 (ptr, ptr, ptr, i64, ptr): 0x60d83260c730: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,mm_get_unmapped_area_vmflags,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/mmap.c:809:9: in function mm_get_unmapped_area_vmflags i64 (ptr, i64, i64, i64, ptr): 0x614e525a1860: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/mm/mmap.c:809:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,check_brk_limits,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,do_mmap,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/mmap.c:560:9: in function do_mmap i64 (ptr, ptr, ptr, i64, ptr): 0x5a1e8a2bced0: i64 = GlobalAddress<ptr @mmap_region> 0, kernel-src/mm/mmap.c:560:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,ksys_mmap_pgoff,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,mprotect_fixup,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup i32 (ptr, ptr, ptr, ptr, ptr): 0x56c01f732ed0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__get_vm_area_node,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node ptr (ptr, i64, i64, i64, ptr): 0x571b12da5760: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,do_vmi_munmap,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap i32 (ptr, ptr, ptr, i64, ptr): 0x626149442d00: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__vm_munmap,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap i32 (i64, i64, i1): 0x56490efca0c0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,get_page_from_freelist,baseline,False,not_checked,,codegen,,,"error: kernel-src/mm/page_alloc.c:3367:9: in function get_page_from_freelist ptr (i32, i32, ptr, ptr): 0x610da2600e90: i64 = GlobalAddress<ptr @__rmqueue_pcplist> 0, kernel-src/mm/page_alloc.c:3367:9 @[ kernel-src/mm/page_alloc.c:3397:10 @[ kernel-src/mm/page_alloc.c:3938:10 ] ] too many arguments
+
+error: kernel-src/mm/page_alloc.c:2388:10: in function get_page_from_freelist ptr (i32, i32, ptr, ptr): 0x610da25d9430: i64 = GlobalAddress<ptr @try_to_claim_block> 0, kernel-src/mm/page_alloc.c:2388:10 @[ kernel-src/mm/page_alloc.c:2487:10 @[ kernel-src/mm/page_alloc.c:3218:11 @[ kernel-src/mm/page_alloc.c:3403:9 @[ kernel-src/mm/page_alloc.c:3938:10 ] ] ] ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__free_frozen_pages,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [140] section: -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,free_unref_folios,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [166] section: -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,__kmalloc_node_track_caller_noprof,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,__kmalloc_noprof,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,__kmalloc_node_noprof,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,__kmalloc_cache_noprof,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,__kmalloc_cache_node_noprof,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,get_arg_page,baseline,False,not_checked,,codegen,,,"error: kernel-src/fs/exec.c:163:8: in function get_arg_page ptr (ptr, i64, i32): 0x584874b54230: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,filename_create,baseline,False,not_checked,,codegen,,,"error: kernel-src/fs/namei.c:2898:9: in function filename_create ptr (i32, ptr, ptr, i32): 0x568b82a18a70: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,simple_offset_add,baseline,False,not_checked,,codegen,,,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add i32 (ptr, ptr): 0x62bf7deeb060: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,elf_load,baseline,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_asm_role_rep_stos_alternative_s_s_u_': -2,results/v-native-permuted-packets-20261014/baseline/kvm/2.tar.gz
+root,map_vdso,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mmap_lock_start_locking': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__x64_sys_mmap,candidate,True,admitted,0,load,,,,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,arch_get_unmapped_area_topdown,candidate,False,not_checked,,codegen,,,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown i64 (ptr, i64, i64, i64, ptr): 0x5eddc50be5a0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,shmem_get_unmapped_area,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,vm_mmap_pgoff,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mmap_lock_start_locking': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,pcpu_alloc_noprof,candidate,False,not_checked,,codegen,,,"error: kernel-src/include/trace/events/percpu.h:11:1: in function pcpu_alloc_noprof ptr (i64, i64, i1, i32): 0x5abb78850d50: i64 = GlobalAddress<ptr @__do_trace_percpu_alloc_percpu> 0, kernel-src/include/trace/events/percpu.h:11:1 @[ kernel-src/mm/percpu.c:1898:2 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,get_user_pages_remote,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'is_valid_gup_args' [138] section: -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,mm_get_unmapped_area_vmflags,candidate,False,not_checked,,codegen,,,"error: kernel-src/mm/mmap.c:809:9: in function mm_get_unmapped_area_vmflags i64 (ptr, i64, i64, i64, ptr): 0x63b34c5e2480: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/mm/mmap.c:809:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,check_brk_limits,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,do_mmap,candidate,False,not_checked,,codegen,,,"error: kernel-src/mm/mmap.c:560:9: in function do_mmap i64 (ptr, ptr, ptr, i64, ptr): 0x65318cee5f60: i64 = GlobalAddress<ptr @mmap_region> 0, kernel-src/mm/mmap.c:560:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,ksys_mmap_pgoff,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,mprotect_fixup,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern 'vma_wants_writenotify' [393] section: -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__get_vm_area_node,candidate,True,not_checked,-22,load,,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,do_vmi_munmap,candidate,False,not_checked,,codegen,,,"error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap i32 (ptr, ptr, ptr, i64, ptr): 0x60c775de66f0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__vm_munmap,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mmap_lock_start_locking': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,get_page_from_freelist,candidate,False,not_checked,,codegen,,,"error: kernel-src/mm/page_alloc.c:2388:10: in function get_page_from_freelist ptr (i32, i32, ptr, ptr): 0x5c3a44282b30: i64 = GlobalAddress<ptr @try_to_claim_block> 0, kernel-src/mm/page_alloc.c:2388:10 @[ kernel-src/mm/page_alloc.c:2487:10 @[ kernel-src/mm/page_alloc.c:3218:11 @[ kernel-src/mm/page_alloc.c:3403:9 @[ kernel-src/mm/page_alloc.c:3938:10 ] ] ] ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,__free_frozen_pages,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [140] section: -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,free_unref_folios,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__get_pfnblock_flags_mask' [166] section: -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__kmalloc_node_track_caller_noprof,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__kmalloc_noprof,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__kmalloc_node_noprof,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__kmalloc_cache_noprof,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,__kmalloc_cache_node_noprof,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,get_arg_page,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mmap_lock_released': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,filename_create,candidate,False,not_checked,,codegen,,,"error: kernel-src/fs/namei.c:2898:9: in function filename_create ptr (i32, ptr, ptr, i32): 0x55a9e988fe20: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments
+
+",results/v-native-permuted-packets-20261014/checks.tar.gz
+root,simple_offset_add,candidate,True,rejected,-22,load,,,R1 must be referenced or trusted,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+root,elf_load,candidate,True,not_checked,-2,open,,,libbpf: failed to find BTF for extern '__ebpfos_asm_role_rep_stos_alternative_s_s_u_': -2,results/v-native-permuted-packets-20261014/candidate/kvm/2.tar.gz
+native-interface,__do_trace_kmalloc,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,__do_trace_percpu_alloc_percpu,,,,,refused,,,annotated source types cannot be reordered,results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,__filename_parentat,,,,,refused,,,more than four direct pointer arguments,results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,__get_unmapped_area,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,do_mmap,,,,,exported,,,"[0, 7, 8, 1, 2, 3, 4, 5, 6]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,ksys_mmap_pgoff,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,mm_get_unmapped_area_vmflags,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,__get_user_pages,,,,,exported,,,"[0, 4, 5, 1, 2, 3]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,get_user_pages_remote,,,,,exported,,,"[0, 4, 5, 1, 2, 3]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,__rmqueue_pcplist,,,,,exported,,,"[0, 4, 5, 1, 2, 3]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,free_frozen_page_commit,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,alloc_vmap_area,,,,,exported,,,"[7, 0, 1, 2, 3, 4, 5, 6]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,arch_get_unmapped_area,,,,,refused,,,missing exact source parameter mapping,results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,arch_get_unmapped_area_topdown,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,do_vmi_align_munmap,,,,,refused,,,missing exact source parameter mapping,results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,do_vmi_munmap,,,,,exported,,,"[0, 1, 4, 2, 3, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,vma_modify_flags,,,,,exported,,,"[0, 1, 2, 5, 3, 4]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,mtree_alloc_cyclic,,,,,exported,,,"[0, 1, 2, 5, 3, 4, 6]",results/v-native-permuted-packets-20261014/checks.tar.gz
+native-interface,vm_mmap_pgoff,,,,,exported,,,"[0, 1, 2, 3, 4, 5]",results/v-native-permuted-packets-20261014/checks.tar.gz
+count,group,,,,,,27,27,,WK112157 compile losses
+count,baseline-compiled,,,,,,27,12,,baseline/kvm/2.tar.gz
+count,candidate-compiled,,,,,,27,20,,candidate/kvm/2.tar.gz
+count,new-compilations,,,,,,27,8,,complete paired group
+count,new-own-admissions,,,,,,27,0,,complete paired group
+count,full-loads-baseline,,,,,,27,1,,baseline/kvm/2.tar.gz
+count,full-loads-candidate,,,,,,27,1,,candidate/kvm/2.tar.gz
+count,original-native-bodies-unchanged,,,,,,27,806,,checks.tar.gz
+count,previous-BTF-graphs-unchanged,,,,,,27,1570,,checks.tar.gz
+count,generic-host-controls,,,,,,27,9,,checks.tar.gz
+count,host-result-store-pairs,,,,,,27,8192,,checks.tar.gz
+count,KVM-complete-result-store-records,,,,,,27,4096,,differential/execution-final-native-execution.txt.gz; differential/execution-final-bpf-execution.txt.gz
+invalid-pointer-load-only,null,,,,-13,load,,,Possibly NULL pointer passed to trusted arg1,results/v-native-permuted-packets-20261014/negative/kvm/1.tar.gz
+invalid-pointer-load-only,scalar,,,,-13,load,,,R2 type=scalar expected=fp,results/v-native-permuted-packets-20261014/negative/kvm/1.tar.gz
+identity,image-baseline,,,,,,,,b30a38bf1fb1fc3ede4677cc77534191616bc729b59248e8aa23aedb9baaf44b,/workspaces/repository/.build/v-native-register-packets-20261014/image-fixed/arch/x86/boot/bzImage
+identity,image-candidate,,,,,,,,187e4265c2b8e4f8351485cb28f711f4b45f7ab1967023daafb33078e1fe249c,/workspaces/repository/.build/v-native-permuted-packets-20261014/image-final/arch/x86/boot/bzImage
+identity,image-generic-differential,,,,,,,,e8d32b2720e67ecba285561dd659cbd880107b2b266ad65eb3588cbc8615200e,/workspaces/repository/.build/v-native-permuted-packets-20261014/differential/image-complete/arch/x86/boot/bzImage
+identity,types-baseline.so,,,,,,,,8de867f7854272afc35ad499287f07a233addbb40187b667f30657b520b412d3,/workspaces/repository/.build/v-native-permuted-packets-20261014/types-baseline.so
+identity,types-final.so,,,,,,,,b4c9292955d9ea19a3075ef5e8fff2492b2d467e0994bbbfca3b4e2f2d47cb0d,/workspaces/repository/.build/v-native-permuted-packets-20261014/types-final.so
