@@ -1,0 +1,13 @@
+object,section,bytes,equal,before_raw,after_raw
+0,.text,544,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+0,syscall,32,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+1,.text,752,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+1,syscall,32,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+2,.text,1000,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+2,syscall,32,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+native,.text,129,1,results/proto-strnchr-tail-duplication-20261014-preflight,results/proto-strnchr-tail-duplication-20261014-01
+0,.text,544,1,results/proto-strnchr-return-stores-20261014-01,results/proto-strnchr-tail-duplication-20261014-01
+0,syscall,32,1,results/proto-strnchr-return-stores-20261014-01,results/proto-strnchr-tail-duplication-20261014-01
+1,.text,752,1,results/proto-strnchr-return-stores-20261014-01,results/proto-strnchr-tail-duplication-20261014-01
+1,syscall,32,1,results/proto-strnchr-return-stores-20261014-01,results/proto-strnchr-tail-duplication-20261014-01
+native,.text,129,1,results/proto-strnchr-return-stores-20261014-01,results/proto-strnchr-tail-duplication-20261014-01

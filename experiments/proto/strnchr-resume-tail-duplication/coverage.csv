@@ -1,0 +1,10 @@
+category,cases,reads,positive_count_exits,raw
+match,667,34173,0,results/proto-strnchr-tail-duplication-20261014-01
+matching_nul,22,342,0,results/proto-strnchr-tail-duplication-20261014-01
+nul_miss,179,27535,0,results/proto-strnchr-tail-duplication-20261014-01
+count_exit,136,34170,120,results/proto-strnchr-tail-duplication-20261014-01
+zero_count,16,0,0,results/proto-strnchr-tail-duplication-20261014-01
+wide_count,80,10608,0,results/proto-strnchr-tail-duplication-20261014-01
+negative_target,32,672,11,results/proto-strnchr-tail-duplication-20261014-01
+target_above_byte,24,496,8,results/proto-strnchr-tail-duplication-20261014-01
+count_exit_after_read,120,34170,120,results/proto-strnchr-tail-duplication-20261014-01

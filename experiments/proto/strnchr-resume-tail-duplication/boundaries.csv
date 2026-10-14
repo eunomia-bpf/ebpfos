@@ -1,0 +1,4 @@
+variant,entry,source_latch,source_header,pending_block,saved_next_pointer,saved_next_count,phase,pending,zero_count_pending,raw
+1,fresh and resumed,strnchr.bb.3,strnchr.bb.1,pending,12 -> 13,10 -> 14,1,95352,120,results/proto-strnchr-tail-duplication-20261014-01
+2,fresh,strnchr.bb.3,strnchr.bb.1,pending,12 -> 13,10 -> 14,1,95352,120,results/proto-strnchr-tail-duplication-20261014-01
+2,resumed,strnchr.bb.3.resume,strnchr.bb.1.resume,pending.resume,12 -> 13,10 -> 14,1,95352,120,results/proto-strnchr-tail-duplication-20261014-01

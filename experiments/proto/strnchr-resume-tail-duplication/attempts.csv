@@ -1,0 +1,3 @@
+attempt,raw,outcome
+preflight,results/proto-strnchr-tail-duplication-20261014-preflight,Five-block tail cloned for resume edge; all forms validate and emit; no KVM
+01,results/proto-strnchr-tail-duplication-20261014-01,Separate original-native and BPF KVM; every result/read/returned record agrees

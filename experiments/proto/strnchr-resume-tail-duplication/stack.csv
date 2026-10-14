@@ -1,0 +1,10 @@
+variant,function,backend_stack_bytes,raw
+0,probe_read,0,results/proto-strnchr-tail-duplication-20261014-01
+0,search_step,8,results/proto-strnchr-tail-duplication-20261014-01
+0,search_entry,0,results/proto-strnchr-tail-duplication-20261014-01
+1,probe_read,0,results/proto-strnchr-tail-duplication-20261014-01
+1,search_step,0,results/proto-strnchr-tail-duplication-20261014-01
+1,search_entry,0,results/proto-strnchr-tail-duplication-20261014-01
+2,probe_read,0,results/proto-strnchr-tail-duplication-20261014-01
+2,search_step,0,results/proto-strnchr-tail-duplication-20261014-01
+2,search_entry,0,results/proto-strnchr-tail-duplication-20261014-01
