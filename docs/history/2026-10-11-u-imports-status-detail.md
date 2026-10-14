@@ -596,3 +596,23 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+
+## Archived narrative (before the 2026-10-14 seventeenth condense)
+
+[Private construction/CSV](private-construction-20261013.md): generic source
+confinement distinguishes self-links from publication. With the real initializer,
+all7 normal constructor fields retain source values;6 have source NULL checks.
+First-chunk/every-writer phase facts and effective field reads remain unresolved.
+210 host controls and2048 separate-native heap records pass. One scoped pair
+still rejects md_blocks arithmetic63/60 processed and caller restart40/53.
+Gains0; production annotations+0/total1, fixture malloc attribute1. Allocator
+pair only; registration parked, next containing WK acceptance remains pending.
+
+[Initializer field effects/CSV](initializer-field-effects-20261013.md): source
+cell forwarding and guarded caller return-noalias prove the actual metadata
+initializer preserves md_blocks through its array cursor. Later VM-area/trace
+calls retain unresolved constructor guarantees; all effective tables stay
+exact.176 host controls pass;2048 private heap records match separate Linux.
+Scoped allocator still rejects nullable arithmetic63/60 processed and caller
+restart40/53. Gains0; production annotations+0/total1, test malloc attribute1.
+Only the allocator pair remains U priority; registration parked, WK pending.
