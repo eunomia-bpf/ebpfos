@@ -68,10 +68,15 @@ class RetirementTests(unittest.TestCase):
                      'compiler-log.gz'):
             (self.raw / name).write_bytes(b'retained evidence')
         self.generated = [self.raw / name for name in ('units', 'objects', 'load-objects')]
-        self.generated += [self.build / name for name in ('source-units', 'loads')]
+        self.generated += [self.build / name for name in
+                           ('source-units', 'loads', 'native-subsets', 'prepared')]
         for path in self.generated:
             path.mkdir()
             (path / 'generated').write_bytes(b'generated intermediate')
+        for name in ('assembly.bc', 'bindings.bc', 'native.bc'):
+            path = self.build / name
+            path.write_bytes(b'derived image bitcode')
+            self.generated.append(path)
         (self.build / 'units').write_bytes(b'compiler executable')
         self.evidence = {'analysis.md': 'exact-analysis', 'counts.csv': 'exact-extract'}
 
@@ -96,7 +101,7 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt['pushed_evidence'], self.evidence)
         self.assertEqual(receipt['compiler_calls'], 0)
         self.assertEqual(receipt['kvm_calls'], 0)
-        self.assertEqual(len(receipt['removed']), 5)
+        self.assertEqual(len(receipt['removed']), len(self.generated))
 
     def test_shared_cache_backing_is_not_deleted(self):
         cache = self.base / 'shared-cache'

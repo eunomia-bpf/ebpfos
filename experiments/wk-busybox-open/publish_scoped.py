@@ -56,7 +56,9 @@ def retire_intermediates(raw, evidence, build=None, wait=False):
         time.sleep(30)
     candidates = [raw / name for name in ('objects', 'units', 'load-objects')]
     if build is not None:
-        candidates += [build / name for name in ('source-units', 'loads')]
+        candidates += [build / name for name in
+                       ('source-units', 'loads', 'native-subsets', 'prepared',
+                        'assembly.bc', 'bindings.bc', 'native.bc')]
     removed = []
     for path in candidates:
         if path.is_symlink():
@@ -65,6 +67,9 @@ def retire_intermediates(raw, evidence, build=None, wait=False):
             removed.append(str(path))
         elif path.is_dir():
             shutil.rmtree(path)
+            removed.append(str(path))
+        elif path.is_file():
+            path.unlink()
             removed.append(str(path))
     receipt = dict(removed=removed, pushed_evidence=evidence,
                    compiler_calls=0, kvm_calls=0)

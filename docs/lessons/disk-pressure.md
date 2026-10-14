@@ -76,6 +76,19 @@ Keeping everything expanded eases inspection but consumes capacity. Per-run cano
 
 Check free space and largest owned outputs before expensive work. Compress or prune only completed owned artifacts; do not delete another lane’s active files.
 
+The [October 14 completed BusyBox bitcode retirement/CSV](../history/wk-runs/wk-busybox-bitcode-retirement-20261014T0958Z.md)
+first stops before deletion because current report bytes no longer match an
+older pushed retirement receipt. The original six changed extracts all match
+pushed commit `b5feae9ce`; later diagnostic re-normalization changed their
+current versions. Historical publication can be checked against that pushed
+commit without treating the new report as byte-identical to the old one.
+After confirming both completed scopes' original publication and inactive
+generated inputs, eight rebuildable bitcode files and 3,538 generated native
+declaration subsets are retired; active inputs,
+compiler tools, compressed verdicts and canonical assets remain. The failed
+check and final receipt are compressed under the cited active run's
+`disk-retirement/` directory. No compiler or verifier verdict changes.
+
 ## Related lessons
 
 [canonical inputs tmp](canonical-inputs-tmp.md), [duplicate image batches](duplicate-image-batches.md), [stale output files](stale-output-files.md).

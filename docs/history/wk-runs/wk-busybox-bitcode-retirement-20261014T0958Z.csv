@@ -1,0 +1,11 @@
+path,bytes,allocated_bytes,kind
+.build/wk-busybox-open-scope-20261014/assembly.bc,144094584,144101376,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014/bindings.bc,153651572,153657344,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014/native.bc,140980560,140988416,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014/prepared/linked.bc,149784276,149790720,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014T065004Z/assembly.bc,144094624,144101376,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014T065004Z/bindings.bc,153654044,153661440,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014T065004Z/native.bc,140980560,140988416,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014T065004Z/prepared/linked.bc,149786744,149794816,completed derived bitcode; rebuildable
+.build/wk-busybox-open-scope-20261014/native-subsets,203391063,204783616,1724 completed generated native declaration subsets; rebuildable
+.build/wk-busybox-open-scope-20261014T065004Z/native-subsets,217707811,222904320,1814 completed generated native declaration subsets; rebuildable

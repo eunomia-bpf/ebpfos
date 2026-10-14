@@ -1,0 +1,6 @@
+metric,value
+reporting_watcher_pid,1627896
+compiler_pid,1612753
+host_controls_passed,8
+compiler_inputs_changed,false
+new_kvm_calls,0
