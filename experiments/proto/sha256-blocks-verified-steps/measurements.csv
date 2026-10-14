@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,scalar_record_bytes,persistent_schedule_bytes,total_saved_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,cases,source_reads,source_writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,256,304,0,0,4,1000001,1000000,4,7596,7596,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-sha256-blocks-20261014-02
+1,0,2074,8657,256416,736,256,992,86,4,0,2331,1000000,1,87,87,40,57920,17600,3320,237,0,,results/proto-sha256-blocks-20261014-02
+16,0,2137,8942,256416,736,256,992,86,4,0,2394,1000000,1,95,95,40,57920,17600,184,14,0,,results/proto-sha256-blocks-20261014-02

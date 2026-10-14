@@ -1,0 +1,4 @@
+stage,raw,outcome
+preflight,results/proto-sha256-blocks-20261014-preflight/,One actual source body; four loops and 256-byte schedule; no KVM
+first KVM pair,results/proto-sha256-blocks-20261014-01/,"40 original/observed calls pass; step independently safe, private zero adapter rejects recombined unbounded address; zero BPF executions"
+second KVM pair,results/proto-sha256-blocks-20261014-02,Separate checked word-index zero accessor; 40 original/observed and 80 BPF comparisons match all effects and SHA-256 digests; unchanged stock budgets

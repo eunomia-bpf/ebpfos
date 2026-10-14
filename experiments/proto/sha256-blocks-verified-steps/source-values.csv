@@ -1,0 +1,687 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-sha256-blocks-20261014-02
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-sha256-blocks-20261014-02
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-sha256-blocks-20261014-02
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-sha256-blocks-20261014-02
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-sha256-blocks-20261014-02
+%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-sha256-blocks-20261014-02
+%capture.v6,"getelementptr i64, ptr %0, i64 2",results/proto-sha256-blocks-20261014-02
+%capture.v7,"load i64, ptr %capture.v6, align 8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v0,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v1,ptrtoint ptr %sha256_blocks_generic.bb.0.v0 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v3,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v4,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v3, i64 -2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v5,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v6,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v5, i64 -7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v7,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v8,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v7, i64 -15",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v9,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v10,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v9, i64 -16",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v11,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v12,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v11, i64 -1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v13,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v14,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v13, i64 -6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v15,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v16,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v15, i64 -14",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v17,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v18,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v17, i64 -5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v19,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v20,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v19, i64 -13",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v21,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v22,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v21, i64 -4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v23,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v24,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v23, i64 -12",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v25,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v26,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v25, i64 -3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v27,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v28,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v27, i64 -11",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v29,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v30,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v29, i64 -10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v31,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v32,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v31, i64 -9",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v33,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v34,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v33, i64 -8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v35,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v36,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v37,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v38,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v39,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v40,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v41,"getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v42,ptrtoint ptr %capture.v2 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v43,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v42, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v44,trunc i64 %sha256_blocks_generic.bb.0.v43 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v45,ptrtoint ptr %sha256_blocks_generic.bb.0.v35 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v46,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v45, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v47,trunc i64 %sha256_blocks_generic.bb.0.v46 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v48,ptrtoint ptr %sha256_blocks_generic.bb.0.v36 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v49,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v48, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v50,trunc i64 %sha256_blocks_generic.bb.0.v49 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v51,ptrtoint ptr %sha256_blocks_generic.bb.0.v37 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v52,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v51, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v53,trunc i64 %sha256_blocks_generic.bb.0.v52 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v54,ptrtoint ptr %sha256_blocks_generic.bb.0.v38 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v55,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v54, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v56,trunc i64 %sha256_blocks_generic.bb.0.v55 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v57,ptrtoint ptr %sha256_blocks_generic.bb.0.v39 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v58,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v57, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v59,trunc i64 %sha256_blocks_generic.bb.0.v58 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v60,ptrtoint ptr %sha256_blocks_generic.bb.0.v40 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v61,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v60, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v62,trunc i64 %sha256_blocks_generic.bb.0.v61 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v63,ptrtoint ptr %sha256_blocks_generic.bb.0.v41 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v64,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v63, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.0.v65,trunc i64 %sha256_blocks_generic.bb.0.v64 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v0,"phi i32 [ %sha256_blocks_generic.bb.0.v65, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v28, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v1,"phi i32 [ %sha256_blocks_generic.bb.0.v62, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v24, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v2,"phi i32 [ %sha256_blocks_generic.bb.0.v59, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v20, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v3,"phi i32 [ %sha256_blocks_generic.bb.0.v56, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v16, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v4,"phi i32 [ %sha256_blocks_generic.bb.0.v53, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v12, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v5,"phi i32 [ %sha256_blocks_generic.bb.0.v50, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v8, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v6,"phi i32 [ %sha256_blocks_generic.bb.0.v47, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v4, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v7,"phi i32 [ %sha256_blocks_generic.bb.0.v44, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v0, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v8,"phi ptr [ %capture.v5, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v32, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.1.v9,"phi i64 [ %capture.v7, %sha256_blocks_generic.bb.0 ], [ %sha256_blocks_generic.bb.5.v33, %source.edge.1 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v0,"phi i1 [ true, %sha256_blocks_generic.bb.1 ], [ false, %source.edge.2 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v1,"phi i64 [ 0, %sha256_blocks_generic.bb.1 ], [ 8, %source.edge.2 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v2,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v3,ptrtoint ptr %sha256_blocks_generic.bb.2.v2 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v4,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v3, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v5,trunc i64 %sha256_blocks_generic.bb.2.v4 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v6,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v5),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v7,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v8,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v7, i64 %sha256_blocks_generic.bb.2.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v9,ptrtoint ptr %sha256_blocks_generic.bb.2.v8 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v10,zext i32 %sha256_blocks_generic.bb.2.v6 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v12,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v13,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v12",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v14,ptrtoint ptr %sha256_blocks_generic.bb.2.v13 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v15,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v14, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v16,trunc i64 %sha256_blocks_generic.bb.2.v15 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v17,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v16),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v18,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v19,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v18, i64 %sha256_blocks_generic.bb.2.v12",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v20,ptrtoint ptr %sha256_blocks_generic.bb.2.v19 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v21,zext i32 %sha256_blocks_generic.bb.2.v17 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v23,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v24,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v23",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v25,ptrtoint ptr %sha256_blocks_generic.bb.2.v24 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v26,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v25, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v27,trunc i64 %sha256_blocks_generic.bb.2.v26 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v28,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v27),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v29,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v30,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v29, i64 %sha256_blocks_generic.bb.2.v23",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v31,ptrtoint ptr %sha256_blocks_generic.bb.2.v30 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v32,zext i32 %sha256_blocks_generic.bb.2.v28 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v34,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v35,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v34",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v36,ptrtoint ptr %sha256_blocks_generic.bb.2.v35 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v37,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v36, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v38,trunc i64 %sha256_blocks_generic.bb.2.v37 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v39,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v38),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v40,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v41,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v40, i64 %sha256_blocks_generic.bb.2.v34",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v42,ptrtoint ptr %sha256_blocks_generic.bb.2.v41 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v43,zext i32 %sha256_blocks_generic.bb.2.v39 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v45,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v46,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v45",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v47,ptrtoint ptr %sha256_blocks_generic.bb.2.v46 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v48,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v47, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v49,trunc i64 %sha256_blocks_generic.bb.2.v48 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v50,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v49),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v51,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v52,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v51, i64 %sha256_blocks_generic.bb.2.v45",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v53,ptrtoint ptr %sha256_blocks_generic.bb.2.v52 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v54,zext i32 %sha256_blocks_generic.bb.2.v50 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v56,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v57,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v56",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v58,ptrtoint ptr %sha256_blocks_generic.bb.2.v57 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v59,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v58, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v60,trunc i64 %sha256_blocks_generic.bb.2.v59 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v61,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v60),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v62,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v63,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v62, i64 %sha256_blocks_generic.bb.2.v56",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v64,ptrtoint ptr %sha256_blocks_generic.bb.2.v63 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v65,zext i32 %sha256_blocks_generic.bb.2.v61 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v67,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v68,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v67",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v69,ptrtoint ptr %sha256_blocks_generic.bb.2.v68 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v70,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v69, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v71,trunc i64 %sha256_blocks_generic.bb.2.v70 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v72,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v71),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v73,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v74,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v73, i64 %sha256_blocks_generic.bb.2.v67",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v75,ptrtoint ptr %sha256_blocks_generic.bb.2.v74 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v76,zext i32 %sha256_blocks_generic.bb.2.v72 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v78,"or disjoint i64 %sha256_blocks_generic.bb.2.v1, 7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v79,"getelementptr i32, ptr %sha256_blocks_generic.bb.1.v8, i64 %sha256_blocks_generic.bb.2.v78",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v80,ptrtoint ptr %sha256_blocks_generic.bb.2.v79 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v81,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.2.v80, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v82,trunc i64 %sha256_blocks_generic.bb.2.v81 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v83,tail call i32 @llvm.bswap.i32(i32 %sha256_blocks_generic.bb.2.v82),results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v84,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v85,"getelementptr i32, ptr %sha256_blocks_generic.bb.2.v84, i64 %sha256_blocks_generic.bb.2.v78",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v86,ptrtoint ptr %sha256_blocks_generic.bb.2.v85 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.2.v87,zext i32 %sha256_blocks_generic.bb.2.v83 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v0,"phi i64 [ %sha256_blocks_generic.bb.3.v216, %source.edge.3 ], [ 16, %sha256_blocks_generic.bb.2 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v1,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v4, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v2,ptrtoint ptr %sha256_blocks_generic.bb.3.v1 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v3,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v2, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v4,trunc i64 %sha256_blocks_generic.bb.3.v3 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v5,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v4, i32 %sha256_blocks_generic.bb.3.v4, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v6,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v4, i32 %sha256_blocks_generic.bb.3.v4, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v7,"xor i32 %sha256_blocks_generic.bb.3.v5, %sha256_blocks_generic.bb.3.v6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v8,"lshr i32 %sha256_blocks_generic.bb.3.v4, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v9,"xor i32 %sha256_blocks_generic.bb.3.v7, %sha256_blocks_generic.bb.3.v8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v10,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v6, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v11,ptrtoint ptr %sha256_blocks_generic.bb.3.v10 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v12,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v11, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v13,trunc i64 %sha256_blocks_generic.bb.3.v12 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v14,"add i32 %sha256_blocks_generic.bb.3.v9, %sha256_blocks_generic.bb.3.v13",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v15,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v8, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v16,ptrtoint ptr %sha256_blocks_generic.bb.3.v15 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v17,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v16, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v18,trunc i64 %sha256_blocks_generic.bb.3.v17 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v19,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v18, i32 %sha256_blocks_generic.bb.3.v18, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v20,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v18, i32 %sha256_blocks_generic.bb.3.v18, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v21,"xor i32 %sha256_blocks_generic.bb.3.v19, %sha256_blocks_generic.bb.3.v20",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v22,"lshr i32 %sha256_blocks_generic.bb.3.v18, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v23,"xor i32 %sha256_blocks_generic.bb.3.v21, %sha256_blocks_generic.bb.3.v22",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v24,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v10, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v25,ptrtoint ptr %sha256_blocks_generic.bb.3.v24 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v26,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v25, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v27,trunc i64 %sha256_blocks_generic.bb.3.v26 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v28,"add i32 %sha256_blocks_generic.bb.3.v14, %sha256_blocks_generic.bb.3.v27",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v29,"add i32 %sha256_blocks_generic.bb.3.v28, %sha256_blocks_generic.bb.3.v23",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v30,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v31,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v30, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v32,ptrtoint ptr %sha256_blocks_generic.bb.3.v31 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v33,zext i32 %sha256_blocks_generic.bb.3.v29 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v35,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v36,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v12, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v37,ptrtoint ptr %sha256_blocks_generic.bb.3.v36 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v38,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v37, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v39,trunc i64 %sha256_blocks_generic.bb.3.v38 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v40,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v39, i32 %sha256_blocks_generic.bb.3.v39, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v41,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v39, i32 %sha256_blocks_generic.bb.3.v39, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v42,"xor i32 %sha256_blocks_generic.bb.3.v40, %sha256_blocks_generic.bb.3.v41",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v43,"lshr i32 %sha256_blocks_generic.bb.3.v39, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v44,"xor i32 %sha256_blocks_generic.bb.3.v42, %sha256_blocks_generic.bb.3.v43",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v45,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v14, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v46,ptrtoint ptr %sha256_blocks_generic.bb.3.v45 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v47,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v46, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v48,trunc i64 %sha256_blocks_generic.bb.3.v47 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v49,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v16, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v50,ptrtoint ptr %sha256_blocks_generic.bb.3.v49 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v51,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v50, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v52,trunc i64 %sha256_blocks_generic.bb.3.v51 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v53,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v52, i32 %sha256_blocks_generic.bb.3.v52, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v54,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v52, i32 %sha256_blocks_generic.bb.3.v52, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v55,"xor i32 %sha256_blocks_generic.bb.3.v53, %sha256_blocks_generic.bb.3.v54",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v56,"lshr i32 %sha256_blocks_generic.bb.3.v52, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v57,"xor i32 %sha256_blocks_generic.bb.3.v55, %sha256_blocks_generic.bb.3.v56",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v58,"add i32 %sha256_blocks_generic.bb.3.v48, %sha256_blocks_generic.bb.3.v18",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v59,"add i32 %sha256_blocks_generic.bb.3.v58, %sha256_blocks_generic.bb.3.v44",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v60,"add i32 %sha256_blocks_generic.bb.3.v59, %sha256_blocks_generic.bb.3.v57",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v61,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v62,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v61, i64 %sha256_blocks_generic.bb.3.v35",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v63,ptrtoint ptr %sha256_blocks_generic.bb.3.v62 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v64,zext i32 %sha256_blocks_generic.bb.3.v60 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v66,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v67,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v29, i32 %sha256_blocks_generic.bb.3.v29, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v68,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v29, i32 %sha256_blocks_generic.bb.3.v29, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v69,"xor i32 %sha256_blocks_generic.bb.3.v67, %sha256_blocks_generic.bb.3.v68",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v70,"lshr i32 %sha256_blocks_generic.bb.3.v29, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v71,"xor i32 %sha256_blocks_generic.bb.3.v69, %sha256_blocks_generic.bb.3.v70",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v72,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v18, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v73,ptrtoint ptr %sha256_blocks_generic.bb.3.v72 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v74,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v73, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v75,trunc i64 %sha256_blocks_generic.bb.3.v74 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v76,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v20, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v77,ptrtoint ptr %sha256_blocks_generic.bb.3.v76 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v78,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v77, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v79,trunc i64 %sha256_blocks_generic.bb.3.v78 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v80,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v79, i32 %sha256_blocks_generic.bb.3.v79, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v81,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v79, i32 %sha256_blocks_generic.bb.3.v79, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v82,"xor i32 %sha256_blocks_generic.bb.3.v80, %sha256_blocks_generic.bb.3.v81",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v83,"lshr i32 %sha256_blocks_generic.bb.3.v79, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v84,"xor i32 %sha256_blocks_generic.bb.3.v82, %sha256_blocks_generic.bb.3.v83",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v85,"add i32 %sha256_blocks_generic.bb.3.v75, %sha256_blocks_generic.bb.3.v52",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v86,"add i32 %sha256_blocks_generic.bb.3.v85, %sha256_blocks_generic.bb.3.v71",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v87,"add i32 %sha256_blocks_generic.bb.3.v86, %sha256_blocks_generic.bb.3.v84",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v88,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v89,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v88, i64 %sha256_blocks_generic.bb.3.v66",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v90,ptrtoint ptr %sha256_blocks_generic.bb.3.v89 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v91,zext i32 %sha256_blocks_generic.bb.3.v87 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v93,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v94,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v60, i32 %sha256_blocks_generic.bb.3.v60, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v95,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v60, i32 %sha256_blocks_generic.bb.3.v60, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v96,"xor i32 %sha256_blocks_generic.bb.3.v94, %sha256_blocks_generic.bb.3.v95",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v97,"lshr i32 %sha256_blocks_generic.bb.3.v60, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v98,"xor i32 %sha256_blocks_generic.bb.3.v96, %sha256_blocks_generic.bb.3.v97",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v99,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v22, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v100,ptrtoint ptr %sha256_blocks_generic.bb.3.v99 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v101,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v100, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v102,trunc i64 %sha256_blocks_generic.bb.3.v101 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v103,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v24, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v104,ptrtoint ptr %sha256_blocks_generic.bb.3.v103 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v105,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v104, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v106,trunc i64 %sha256_blocks_generic.bb.3.v105 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v107,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v106, i32 %sha256_blocks_generic.bb.3.v106, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v108,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v106, i32 %sha256_blocks_generic.bb.3.v106, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v109,"xor i32 %sha256_blocks_generic.bb.3.v107, %sha256_blocks_generic.bb.3.v108",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v110,"lshr i32 %sha256_blocks_generic.bb.3.v106, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v111,"xor i32 %sha256_blocks_generic.bb.3.v109, %sha256_blocks_generic.bb.3.v110",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v112,"add i32 %sha256_blocks_generic.bb.3.v102, %sha256_blocks_generic.bb.3.v79",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v113,"add i32 %sha256_blocks_generic.bb.3.v112, %sha256_blocks_generic.bb.3.v98",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v114,"add i32 %sha256_blocks_generic.bb.3.v113, %sha256_blocks_generic.bb.3.v111",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v115,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v116,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v115, i64 %sha256_blocks_generic.bb.3.v93",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v117,ptrtoint ptr %sha256_blocks_generic.bb.3.v116 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v118,zext i32 %sha256_blocks_generic.bb.3.v114 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v120,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v121,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v87, i32 %sha256_blocks_generic.bb.3.v87, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v122,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v87, i32 %sha256_blocks_generic.bb.3.v87, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v123,"xor i32 %sha256_blocks_generic.bb.3.v121, %sha256_blocks_generic.bb.3.v122",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v124,"lshr i32 %sha256_blocks_generic.bb.3.v87, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v125,"xor i32 %sha256_blocks_generic.bb.3.v123, %sha256_blocks_generic.bb.3.v124",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v126,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v26, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v127,ptrtoint ptr %sha256_blocks_generic.bb.3.v126 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v128,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v127, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v129,trunc i64 %sha256_blocks_generic.bb.3.v128 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v130,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v28, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v131,ptrtoint ptr %sha256_blocks_generic.bb.3.v130 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v132,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v131, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v133,trunc i64 %sha256_blocks_generic.bb.3.v132 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v134,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v133, i32 %sha256_blocks_generic.bb.3.v133, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v135,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v133, i32 %sha256_blocks_generic.bb.3.v133, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v136,"xor i32 %sha256_blocks_generic.bb.3.v134, %sha256_blocks_generic.bb.3.v135",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v137,"lshr i32 %sha256_blocks_generic.bb.3.v133, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v138,"xor i32 %sha256_blocks_generic.bb.3.v136, %sha256_blocks_generic.bb.3.v137",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v139,"add i32 %sha256_blocks_generic.bb.3.v129, %sha256_blocks_generic.bb.3.v106",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v140,"add i32 %sha256_blocks_generic.bb.3.v139, %sha256_blocks_generic.bb.3.v125",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v141,"add i32 %sha256_blocks_generic.bb.3.v140, %sha256_blocks_generic.bb.3.v138",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v142,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v143,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v142, i64 %sha256_blocks_generic.bb.3.v120",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v144,ptrtoint ptr %sha256_blocks_generic.bb.3.v143 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v145,zext i32 %sha256_blocks_generic.bb.3.v141 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v147,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v148,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v114, i32 %sha256_blocks_generic.bb.3.v114, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v149,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v114, i32 %sha256_blocks_generic.bb.3.v114, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v150,"xor i32 %sha256_blocks_generic.bb.3.v148, %sha256_blocks_generic.bb.3.v149",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v151,"lshr i32 %sha256_blocks_generic.bb.3.v114, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v152,"xor i32 %sha256_blocks_generic.bb.3.v150, %sha256_blocks_generic.bb.3.v151",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v153,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v30, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v154,ptrtoint ptr %sha256_blocks_generic.bb.3.v153 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v155,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v154, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v156,trunc i64 %sha256_blocks_generic.bb.3.v155 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v157,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v156, i32 %sha256_blocks_generic.bb.3.v156, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v158,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v156, i32 %sha256_blocks_generic.bb.3.v156, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v159,"xor i32 %sha256_blocks_generic.bb.3.v157, %sha256_blocks_generic.bb.3.v158",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v160,"lshr i32 %sha256_blocks_generic.bb.3.v156, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v161,"xor i32 %sha256_blocks_generic.bb.3.v159, %sha256_blocks_generic.bb.3.v160",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v162,"add i32 %sha256_blocks_generic.bb.3.v133, %sha256_blocks_generic.bb.3.v4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v163,"add i32 %sha256_blocks_generic.bb.3.v162, %sha256_blocks_generic.bb.3.v152",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v164,"add i32 %sha256_blocks_generic.bb.3.v163, %sha256_blocks_generic.bb.3.v161",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v165,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v166,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v165, i64 %sha256_blocks_generic.bb.3.v147",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v167,ptrtoint ptr %sha256_blocks_generic.bb.3.v166 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v168,zext i32 %sha256_blocks_generic.bb.3.v164 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v170,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v171,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v141, i32 %sha256_blocks_generic.bb.3.v141, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v172,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v141, i32 %sha256_blocks_generic.bb.3.v141, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v173,"xor i32 %sha256_blocks_generic.bb.3.v171, %sha256_blocks_generic.bb.3.v172",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v174,"lshr i32 %sha256_blocks_generic.bb.3.v141, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v175,"xor i32 %sha256_blocks_generic.bb.3.v173, %sha256_blocks_generic.bb.3.v174",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v176,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v32, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v177,ptrtoint ptr %sha256_blocks_generic.bb.3.v176 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v178,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v177, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v179,trunc i64 %sha256_blocks_generic.bb.3.v178 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v180,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v179, i32 %sha256_blocks_generic.bb.3.v179, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v181,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v179, i32 %sha256_blocks_generic.bb.3.v179, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v182,"xor i32 %sha256_blocks_generic.bb.3.v180, %sha256_blocks_generic.bb.3.v181",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v183,"lshr i32 %sha256_blocks_generic.bb.3.v179, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v184,"xor i32 %sha256_blocks_generic.bb.3.v182, %sha256_blocks_generic.bb.3.v183",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v185,"add i32 %sha256_blocks_generic.bb.3.v156, %sha256_blocks_generic.bb.3.v39",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v186,"add i32 %sha256_blocks_generic.bb.3.v185, %sha256_blocks_generic.bb.3.v175",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v187,"add i32 %sha256_blocks_generic.bb.3.v186, %sha256_blocks_generic.bb.3.v184",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v188,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v189,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v188, i64 %sha256_blocks_generic.bb.3.v170",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v190,ptrtoint ptr %sha256_blocks_generic.bb.3.v189 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v191,zext i32 %sha256_blocks_generic.bb.3.v187 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v193,"or disjoint i64 %sha256_blocks_generic.bb.3.v0, 7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v194,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v164, i32 %sha256_blocks_generic.bb.3.v164, i32 15)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v195,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v164, i32 %sha256_blocks_generic.bb.3.v164, i32 13)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v196,"xor i32 %sha256_blocks_generic.bb.3.v194, %sha256_blocks_generic.bb.3.v195",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v197,"lshr i32 %sha256_blocks_generic.bb.3.v164, 10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v198,"xor i32 %sha256_blocks_generic.bb.3.v196, %sha256_blocks_generic.bb.3.v197",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v199,"getelementptr i32, ptr %sha256_blocks_generic.bb.0.v34, i64 %sha256_blocks_generic.bb.3.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v200,ptrtoint ptr %sha256_blocks_generic.bb.3.v199 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v201,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.3.v200, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v202,trunc i64 %sha256_blocks_generic.bb.3.v201 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v203,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v202, i32 %sha256_blocks_generic.bb.3.v202, i32 25)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v204,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.3.v202, i32 %sha256_blocks_generic.bb.3.v202, i32 14)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v205,"xor i32 %sha256_blocks_generic.bb.3.v203, %sha256_blocks_generic.bb.3.v204",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v206,"lshr i32 %sha256_blocks_generic.bb.3.v202, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v207,"xor i32 %sha256_blocks_generic.bb.3.v205, %sha256_blocks_generic.bb.3.v206",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v208,"add i32 %sha256_blocks_generic.bb.3.v179, %sha256_blocks_generic.bb.3.v29",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v209,"add i32 %sha256_blocks_generic.bb.3.v208, %sha256_blocks_generic.bb.3.v207",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v210,"add i32 %sha256_blocks_generic.bb.3.v209, %sha256_blocks_generic.bb.3.v198",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v211,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v212,"getelementptr i32, ptr %sha256_blocks_generic.bb.3.v211, i64 %sha256_blocks_generic.bb.3.v193",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v213,ptrtoint ptr %sha256_blocks_generic.bb.3.v212 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v214,zext i32 %sha256_blocks_generic.bb.3.v210 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v216,"add nuw nsw i64 %sha256_blocks_generic.bb.3.v0, 8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.3.v217,"icmp ult i64 %sha256_blocks_generic.bb.3.v0, 56",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v0,"phi i64 [ %sha256_blocks_generic.bb.4.v280, %source.edge.4 ], [ 0, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v1,"phi i32 [ %sha256_blocks_generic.bb.4.v279, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v7, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v2,"phi i32 [ %sha256_blocks_generic.bb.4.v245, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v6, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v3,"phi i32 [ %sha256_blocks_generic.bb.4.v211, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v5, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v4,"phi i32 [ %sha256_blocks_generic.bb.4.v177, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v4, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v5,"phi i32 [ %sha256_blocks_generic.bb.4.v278, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v3, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v6,"phi i32 [ %sha256_blocks_generic.bb.4.v244, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v2, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v7,"phi i32 [ %sha256_blocks_generic.bb.4.v210, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v1, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v8,"phi i32 [ %sha256_blocks_generic.bb.4.v176, %source.edge.4 ], [ %sha256_blocks_generic.bb.1.v0, %sha256_blocks_generic.bb.3 ]",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v9,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v5, i32 %sha256_blocks_generic.bb.4.v5, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v10,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v5, i32 %sha256_blocks_generic.bb.4.v5, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v11,"xor i32 %sha256_blocks_generic.bb.4.v9, %sha256_blocks_generic.bb.4.v10",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v12,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v5, i32 %sha256_blocks_generic.bb.4.v5, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v13,"xor i32 %sha256_blocks_generic.bb.4.v11, %sha256_blocks_generic.bb.4.v12",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v14,"xor i32 %sha256_blocks_generic.bb.4.v7, %sha256_blocks_generic.bb.4.v6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v15,"and i32 %sha256_blocks_generic.bb.4.v14, %sha256_blocks_generic.bb.4.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v16,"xor i32 %sha256_blocks_generic.bb.4.v15, %sha256_blocks_generic.bb.4.v7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v17,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v18,ptrtoint ptr %sha256_blocks_generic.bb.4.v17 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v19,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v18, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v20,trunc i64 %sha256_blocks_generic.bb.4.v19 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v21,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v22,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v21, i64 %sha256_blocks_generic.bb.4.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v23,ptrtoint ptr %sha256_blocks_generic.bb.4.v22 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v24,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v23, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v25,trunc i64 %sha256_blocks_generic.bb.4.v24 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v26,"add i32 %sha256_blocks_generic.bb.4.v13, %sha256_blocks_generic.bb.4.v8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v27,"add i32 %sha256_blocks_generic.bb.4.v26, %sha256_blocks_generic.bb.4.v20",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v28,"add i32 %sha256_blocks_generic.bb.4.v27, %sha256_blocks_generic.bb.4.v16",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v29,"add i32 %sha256_blocks_generic.bb.4.v28, %sha256_blocks_generic.bb.4.v25",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v30,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v1, i32 %sha256_blocks_generic.bb.4.v1, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v31,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v1, i32 %sha256_blocks_generic.bb.4.v1, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v32,"xor i32 %sha256_blocks_generic.bb.4.v30, %sha256_blocks_generic.bb.4.v31",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v33,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v1, i32 %sha256_blocks_generic.bb.4.v1, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v34,"xor i32 %sha256_blocks_generic.bb.4.v32, %sha256_blocks_generic.bb.4.v33",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v35,"and i32 %sha256_blocks_generic.bb.4.v2, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v36,"or i32 %sha256_blocks_generic.bb.4.v2, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v37,"and i32 %sha256_blocks_generic.bb.4.v36, %sha256_blocks_generic.bb.4.v3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v38,"or i32 %sha256_blocks_generic.bb.4.v37, %sha256_blocks_generic.bb.4.v35",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v39,"add i32 %sha256_blocks_generic.bb.4.v38, %sha256_blocks_generic.bb.4.v34",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v40,"add i32 %sha256_blocks_generic.bb.4.v29, %sha256_blocks_generic.bb.4.v4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v41,"add i32 %sha256_blocks_generic.bb.4.v39, %sha256_blocks_generic.bb.4.v29",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v42,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v40, i32 %sha256_blocks_generic.bb.4.v40, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v43,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v40, i32 %sha256_blocks_generic.bb.4.v40, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v44,"xor i32 %sha256_blocks_generic.bb.4.v42, %sha256_blocks_generic.bb.4.v43",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v45,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v40, i32 %sha256_blocks_generic.bb.4.v40, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v46,"xor i32 %sha256_blocks_generic.bb.4.v44, %sha256_blocks_generic.bb.4.v45",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v47,"xor i32 %sha256_blocks_generic.bb.4.v6, %sha256_blocks_generic.bb.4.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v48,"and i32 %sha256_blocks_generic.bb.4.v40, %sha256_blocks_generic.bb.4.v47",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v49,"xor i32 %sha256_blocks_generic.bb.4.v48, %sha256_blocks_generic.bb.4.v6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v50,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v51,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v50",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v52,ptrtoint ptr %sha256_blocks_generic.bb.4.v51 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v53,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v52, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v54,trunc i64 %sha256_blocks_generic.bb.4.v53 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v55,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v56,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v55, i64 %sha256_blocks_generic.bb.4.v50",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v57,ptrtoint ptr %sha256_blocks_generic.bb.4.v56 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v58,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v57, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v59,trunc i64 %sha256_blocks_generic.bb.4.v58 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v60,"add i32 %sha256_blocks_generic.bb.4.v54, %sha256_blocks_generic.bb.4.v7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v61,"add i32 %sha256_blocks_generic.bb.4.v60, %sha256_blocks_generic.bb.4.v59",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v62,"add i32 %sha256_blocks_generic.bb.4.v61, %sha256_blocks_generic.bb.4.v49",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v63,"add i32 %sha256_blocks_generic.bb.4.v62, %sha256_blocks_generic.bb.4.v46",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v64,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v41, i32 %sha256_blocks_generic.bb.4.v41, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v65,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v41, i32 %sha256_blocks_generic.bb.4.v41, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v66,"xor i32 %sha256_blocks_generic.bb.4.v64, %sha256_blocks_generic.bb.4.v65",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v67,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v41, i32 %sha256_blocks_generic.bb.4.v41, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v68,"xor i32 %sha256_blocks_generic.bb.4.v66, %sha256_blocks_generic.bb.4.v67",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v69,"and i32 %sha256_blocks_generic.bb.4.v41, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v70,"or i32 %sha256_blocks_generic.bb.4.v41, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v71,"and i32 %sha256_blocks_generic.bb.4.v70, %sha256_blocks_generic.bb.4.v2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v72,"or i32 %sha256_blocks_generic.bb.4.v71, %sha256_blocks_generic.bb.4.v69",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v73,"add i32 %sha256_blocks_generic.bb.4.v68, %sha256_blocks_generic.bb.4.v72",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v74,"add i32 %sha256_blocks_generic.bb.4.v63, %sha256_blocks_generic.bb.4.v3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v75,"add i32 %sha256_blocks_generic.bb.4.v73, %sha256_blocks_generic.bb.4.v63",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v76,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v74, i32 %sha256_blocks_generic.bb.4.v74, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v77,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v74, i32 %sha256_blocks_generic.bb.4.v74, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v78,"xor i32 %sha256_blocks_generic.bb.4.v76, %sha256_blocks_generic.bb.4.v77",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v79,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v74, i32 %sha256_blocks_generic.bb.4.v74, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v80,"xor i32 %sha256_blocks_generic.bb.4.v78, %sha256_blocks_generic.bb.4.v79",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v81,"xor i32 %sha256_blocks_generic.bb.4.v40, %sha256_blocks_generic.bb.4.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v82,"and i32 %sha256_blocks_generic.bb.4.v74, %sha256_blocks_generic.bb.4.v81",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v83,"xor i32 %sha256_blocks_generic.bb.4.v82, %sha256_blocks_generic.bb.4.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v84,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v85,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v84",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v86,ptrtoint ptr %sha256_blocks_generic.bb.4.v85 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v87,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v86, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v88,trunc i64 %sha256_blocks_generic.bb.4.v87 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v89,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v90,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v89, i64 %sha256_blocks_generic.bb.4.v84",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v91,ptrtoint ptr %sha256_blocks_generic.bb.4.v90 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v92,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v91, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v93,trunc i64 %sha256_blocks_generic.bb.4.v92 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v94,"add i32 %sha256_blocks_generic.bb.4.v88, %sha256_blocks_generic.bb.4.v6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v95,"add i32 %sha256_blocks_generic.bb.4.v94, %sha256_blocks_generic.bb.4.v93",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v96,"add i32 %sha256_blocks_generic.bb.4.v95, %sha256_blocks_generic.bb.4.v83",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v97,"add i32 %sha256_blocks_generic.bb.4.v96, %sha256_blocks_generic.bb.4.v80",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v98,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v75, i32 %sha256_blocks_generic.bb.4.v75, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v99,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v75, i32 %sha256_blocks_generic.bb.4.v75, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v100,"xor i32 %sha256_blocks_generic.bb.4.v98, %sha256_blocks_generic.bb.4.v99",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v101,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v75, i32 %sha256_blocks_generic.bb.4.v75, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v102,"xor i32 %sha256_blocks_generic.bb.4.v100, %sha256_blocks_generic.bb.4.v101",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v103,"and i32 %sha256_blocks_generic.bb.4.v75, %sha256_blocks_generic.bb.4.v41",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v104,"or i32 %sha256_blocks_generic.bb.4.v75, %sha256_blocks_generic.bb.4.v41",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v105,"and i32 %sha256_blocks_generic.bb.4.v104, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v106,"or i32 %sha256_blocks_generic.bb.4.v105, %sha256_blocks_generic.bb.4.v103",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v107,"add i32 %sha256_blocks_generic.bb.4.v102, %sha256_blocks_generic.bb.4.v106",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v108,"add i32 %sha256_blocks_generic.bb.4.v97, %sha256_blocks_generic.bb.4.v2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v109,"add i32 %sha256_blocks_generic.bb.4.v107, %sha256_blocks_generic.bb.4.v97",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v110,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v108, i32 %sha256_blocks_generic.bb.4.v108, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v111,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v108, i32 %sha256_blocks_generic.bb.4.v108, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v112,"xor i32 %sha256_blocks_generic.bb.4.v110, %sha256_blocks_generic.bb.4.v111",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v113,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v108, i32 %sha256_blocks_generic.bb.4.v108, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v114,"xor i32 %sha256_blocks_generic.bb.4.v112, %sha256_blocks_generic.bb.4.v113",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v115,"xor i32 %sha256_blocks_generic.bb.4.v74, %sha256_blocks_generic.bb.4.v40",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v116,"and i32 %sha256_blocks_generic.bb.4.v108, %sha256_blocks_generic.bb.4.v115",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v117,"xor i32 %sha256_blocks_generic.bb.4.v116, %sha256_blocks_generic.bb.4.v40",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v118,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v119,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v118",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v120,ptrtoint ptr %sha256_blocks_generic.bb.4.v119 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v121,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v120, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v122,trunc i64 %sha256_blocks_generic.bb.4.v121 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v123,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v124,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v123, i64 %sha256_blocks_generic.bb.4.v118",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v125,ptrtoint ptr %sha256_blocks_generic.bb.4.v124 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v126,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v125, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v127,trunc i64 %sha256_blocks_generic.bb.4.v126 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v128,"add i32 %sha256_blocks_generic.bb.4.v122, %sha256_blocks_generic.bb.4.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v129,"add i32 %sha256_blocks_generic.bb.4.v128, %sha256_blocks_generic.bb.4.v127",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v130,"add i32 %sha256_blocks_generic.bb.4.v129, %sha256_blocks_generic.bb.4.v117",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v131,"add i32 %sha256_blocks_generic.bb.4.v130, %sha256_blocks_generic.bb.4.v114",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v132,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v109, i32 %sha256_blocks_generic.bb.4.v109, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v133,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v109, i32 %sha256_blocks_generic.bb.4.v109, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v134,"xor i32 %sha256_blocks_generic.bb.4.v132, %sha256_blocks_generic.bb.4.v133",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v135,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v109, i32 %sha256_blocks_generic.bb.4.v109, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v136,"xor i32 %sha256_blocks_generic.bb.4.v134, %sha256_blocks_generic.bb.4.v135",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v137,"and i32 %sha256_blocks_generic.bb.4.v109, %sha256_blocks_generic.bb.4.v75",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v138,"or i32 %sha256_blocks_generic.bb.4.v109, %sha256_blocks_generic.bb.4.v75",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v139,"and i32 %sha256_blocks_generic.bb.4.v138, %sha256_blocks_generic.bb.4.v41",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v140,"or i32 %sha256_blocks_generic.bb.4.v139, %sha256_blocks_generic.bb.4.v137",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v141,"add i32 %sha256_blocks_generic.bb.4.v136, %sha256_blocks_generic.bb.4.v140",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v142,"add i32 %sha256_blocks_generic.bb.4.v131, %sha256_blocks_generic.bb.4.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v143,"add i32 %sha256_blocks_generic.bb.4.v141, %sha256_blocks_generic.bb.4.v131",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v144,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v142, i32 %sha256_blocks_generic.bb.4.v142, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v145,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v142, i32 %sha256_blocks_generic.bb.4.v142, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v146,"xor i32 %sha256_blocks_generic.bb.4.v144, %sha256_blocks_generic.bb.4.v145",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v147,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v142, i32 %sha256_blocks_generic.bb.4.v142, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v148,"xor i32 %sha256_blocks_generic.bb.4.v146, %sha256_blocks_generic.bb.4.v147",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v149,"xor i32 %sha256_blocks_generic.bb.4.v108, %sha256_blocks_generic.bb.4.v74",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v150,"and i32 %sha256_blocks_generic.bb.4.v142, %sha256_blocks_generic.bb.4.v149",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v151,"xor i32 %sha256_blocks_generic.bb.4.v150, %sha256_blocks_generic.bb.4.v74",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v152,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v153,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v152",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v154,ptrtoint ptr %sha256_blocks_generic.bb.4.v153 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v155,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v154, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v156,trunc i64 %sha256_blocks_generic.bb.4.v155 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v157,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v158,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v157, i64 %sha256_blocks_generic.bb.4.v152",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v159,ptrtoint ptr %sha256_blocks_generic.bb.4.v158 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v160,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v159, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v161,trunc i64 %sha256_blocks_generic.bb.4.v160 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v162,"add i32 %sha256_blocks_generic.bb.4.v156, %sha256_blocks_generic.bb.4.v40",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v163,"add i32 %sha256_blocks_generic.bb.4.v162, %sha256_blocks_generic.bb.4.v161",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v164,"add i32 %sha256_blocks_generic.bb.4.v163, %sha256_blocks_generic.bb.4.v151",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v165,"add i32 %sha256_blocks_generic.bb.4.v164, %sha256_blocks_generic.bb.4.v148",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v166,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v143, i32 %sha256_blocks_generic.bb.4.v143, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v167,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v143, i32 %sha256_blocks_generic.bb.4.v143, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v168,"xor i32 %sha256_blocks_generic.bb.4.v166, %sha256_blocks_generic.bb.4.v167",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v169,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v143, i32 %sha256_blocks_generic.bb.4.v143, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v170,"xor i32 %sha256_blocks_generic.bb.4.v168, %sha256_blocks_generic.bb.4.v169",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v171,"and i32 %sha256_blocks_generic.bb.4.v143, %sha256_blocks_generic.bb.4.v109",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v172,"or i32 %sha256_blocks_generic.bb.4.v143, %sha256_blocks_generic.bb.4.v109",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v173,"and i32 %sha256_blocks_generic.bb.4.v172, %sha256_blocks_generic.bb.4.v75",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v174,"or i32 %sha256_blocks_generic.bb.4.v173, %sha256_blocks_generic.bb.4.v171",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v175,"add i32 %sha256_blocks_generic.bb.4.v170, %sha256_blocks_generic.bb.4.v174",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v176,"add i32 %sha256_blocks_generic.bb.4.v165, %sha256_blocks_generic.bb.4.v41",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v177,"add i32 %sha256_blocks_generic.bb.4.v175, %sha256_blocks_generic.bb.4.v165",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v178,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v176, i32 %sha256_blocks_generic.bb.4.v176, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v179,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v176, i32 %sha256_blocks_generic.bb.4.v176, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v180,"xor i32 %sha256_blocks_generic.bb.4.v178, %sha256_blocks_generic.bb.4.v179",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v181,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v176, i32 %sha256_blocks_generic.bb.4.v176, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v182,"xor i32 %sha256_blocks_generic.bb.4.v180, %sha256_blocks_generic.bb.4.v181",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v183,"xor i32 %sha256_blocks_generic.bb.4.v142, %sha256_blocks_generic.bb.4.v108",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v184,"and i32 %sha256_blocks_generic.bb.4.v176, %sha256_blocks_generic.bb.4.v183",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v185,"xor i32 %sha256_blocks_generic.bb.4.v184, %sha256_blocks_generic.bb.4.v108",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v186,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v187,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v186",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v188,ptrtoint ptr %sha256_blocks_generic.bb.4.v187 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v189,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v188, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v190,trunc i64 %sha256_blocks_generic.bb.4.v189 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v191,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v192,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v191, i64 %sha256_blocks_generic.bb.4.v186",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v193,ptrtoint ptr %sha256_blocks_generic.bb.4.v192 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v194,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v193, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v195,trunc i64 %sha256_blocks_generic.bb.4.v194 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v196,"add i32 %sha256_blocks_generic.bb.4.v74, %sha256_blocks_generic.bb.4.v190",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v197,"add i32 %sha256_blocks_generic.bb.4.v196, %sha256_blocks_generic.bb.4.v195",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v198,"add i32 %sha256_blocks_generic.bb.4.v197, %sha256_blocks_generic.bb.4.v185",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v199,"add i32 %sha256_blocks_generic.bb.4.v198, %sha256_blocks_generic.bb.4.v182",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v200,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v177, i32 %sha256_blocks_generic.bb.4.v177, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v201,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v177, i32 %sha256_blocks_generic.bb.4.v177, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v202,"xor i32 %sha256_blocks_generic.bb.4.v200, %sha256_blocks_generic.bb.4.v201",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v203,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v177, i32 %sha256_blocks_generic.bb.4.v177, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v204,"xor i32 %sha256_blocks_generic.bb.4.v202, %sha256_blocks_generic.bb.4.v203",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v205,"and i32 %sha256_blocks_generic.bb.4.v177, %sha256_blocks_generic.bb.4.v143",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v206,"or i32 %sha256_blocks_generic.bb.4.v177, %sha256_blocks_generic.bb.4.v143",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v207,"and i32 %sha256_blocks_generic.bb.4.v206, %sha256_blocks_generic.bb.4.v109",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v208,"or i32 %sha256_blocks_generic.bb.4.v207, %sha256_blocks_generic.bb.4.v205",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v209,"add i32 %sha256_blocks_generic.bb.4.v204, %sha256_blocks_generic.bb.4.v208",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v210,"add i32 %sha256_blocks_generic.bb.4.v199, %sha256_blocks_generic.bb.4.v75",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v211,"add i32 %sha256_blocks_generic.bb.4.v209, %sha256_blocks_generic.bb.4.v199",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v212,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v210, i32 %sha256_blocks_generic.bb.4.v210, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v213,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v210, i32 %sha256_blocks_generic.bb.4.v210, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v214,"xor i32 %sha256_blocks_generic.bb.4.v212, %sha256_blocks_generic.bb.4.v213",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v215,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v210, i32 %sha256_blocks_generic.bb.4.v210, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v216,"xor i32 %sha256_blocks_generic.bb.4.v214, %sha256_blocks_generic.bb.4.v215",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v217,"xor i32 %sha256_blocks_generic.bb.4.v176, %sha256_blocks_generic.bb.4.v142",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v218,"and i32 %sha256_blocks_generic.bb.4.v210, %sha256_blocks_generic.bb.4.v217",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v219,"xor i32 %sha256_blocks_generic.bb.4.v218, %sha256_blocks_generic.bb.4.v142",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v220,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v221,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v220",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v222,ptrtoint ptr %sha256_blocks_generic.bb.4.v221 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v223,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v222, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v224,trunc i64 %sha256_blocks_generic.bb.4.v223 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v225,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v226,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v225, i64 %sha256_blocks_generic.bb.4.v220",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v227,ptrtoint ptr %sha256_blocks_generic.bb.4.v226 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v228,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v227, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v229,trunc i64 %sha256_blocks_generic.bb.4.v228 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v230,"add i32 %sha256_blocks_generic.bb.4.v229, %sha256_blocks_generic.bb.4.v224",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v231,"add i32 %sha256_blocks_generic.bb.4.v230, %sha256_blocks_generic.bb.4.v108",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v232,"add i32 %sha256_blocks_generic.bb.4.v231, %sha256_blocks_generic.bb.4.v219",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v233,"add i32 %sha256_blocks_generic.bb.4.v232, %sha256_blocks_generic.bb.4.v216",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v234,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v211, i32 %sha256_blocks_generic.bb.4.v211, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v235,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v211, i32 %sha256_blocks_generic.bb.4.v211, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v236,"xor i32 %sha256_blocks_generic.bb.4.v234, %sha256_blocks_generic.bb.4.v235",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v237,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v211, i32 %sha256_blocks_generic.bb.4.v211, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v238,"xor i32 %sha256_blocks_generic.bb.4.v236, %sha256_blocks_generic.bb.4.v237",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v239,"and i32 %sha256_blocks_generic.bb.4.v211, %sha256_blocks_generic.bb.4.v177",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v240,"or i32 %sha256_blocks_generic.bb.4.v211, %sha256_blocks_generic.bb.4.v177",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v241,"and i32 %sha256_blocks_generic.bb.4.v240, %sha256_blocks_generic.bb.4.v143",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v242,"or i32 %sha256_blocks_generic.bb.4.v241, %sha256_blocks_generic.bb.4.v239",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v243,"add i32 %sha256_blocks_generic.bb.4.v238, %sha256_blocks_generic.bb.4.v242",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v244,"add i32 %sha256_blocks_generic.bb.4.v233, %sha256_blocks_generic.bb.4.v109",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v245,"add i32 %sha256_blocks_generic.bb.4.v243, %sha256_blocks_generic.bb.4.v233",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v246,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v244, i32 %sha256_blocks_generic.bb.4.v244, i32 26)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v247,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v244, i32 %sha256_blocks_generic.bb.4.v244, i32 21)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v248,"xor i32 %sha256_blocks_generic.bb.4.v246, %sha256_blocks_generic.bb.4.v247",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v249,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v244, i32 %sha256_blocks_generic.bb.4.v244, i32 7)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v250,"xor i32 %sha256_blocks_generic.bb.4.v248, %sha256_blocks_generic.bb.4.v249",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v251,"xor i32 %sha256_blocks_generic.bb.4.v210, %sha256_blocks_generic.bb.4.v176",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v252,"and i32 %sha256_blocks_generic.bb.4.v244, %sha256_blocks_generic.bb.4.v251",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v253,"xor i32 %sha256_blocks_generic.bb.4.v252, %sha256_blocks_generic.bb.4.v176",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v254,"or disjoint i64 %sha256_blocks_generic.bb.4.v0, 7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v255,"getelementptr [64 x i32], ptr inttoptr (i64 4294971392 to ptr), i64 0, i64 %sha256_blocks_generic.bb.4.v254",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v256,ptrtoint ptr %sha256_blocks_generic.bb.4.v255 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v257,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v256, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v258,trunc i64 %sha256_blocks_generic.bb.4.v257 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v259,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v260,"getelementptr i32, ptr %sha256_blocks_generic.bb.4.v259, i64 %sha256_blocks_generic.bb.4.v254",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v261,ptrtoint ptr %sha256_blocks_generic.bb.4.v260 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v262,"call i64 @probe_read(i64 %sha256_blocks_generic.bb.4.v261, i64 4, i64 0)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v263,trunc i64 %sha256_blocks_generic.bb.4.v262 to i32,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v264,"add i32 %sha256_blocks_generic.bb.4.v263, %sha256_blocks_generic.bb.4.v258",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v265,"add i32 %sha256_blocks_generic.bb.4.v264, %sha256_blocks_generic.bb.4.v142",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v266,"add i32 %sha256_blocks_generic.bb.4.v265, %sha256_blocks_generic.bb.4.v253",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v267,"add i32 %sha256_blocks_generic.bb.4.v266, %sha256_blocks_generic.bb.4.v250",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v268,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v245, i32 %sha256_blocks_generic.bb.4.v245, i32 30)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v269,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v245, i32 %sha256_blocks_generic.bb.4.v245, i32 19)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v270,"xor i32 %sha256_blocks_generic.bb.4.v268, %sha256_blocks_generic.bb.4.v269",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v271,"tail call i32 @llvm.fshl.i32(i32 %sha256_blocks_generic.bb.4.v245, i32 %sha256_blocks_generic.bb.4.v245, i32 10)",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v272,"xor i32 %sha256_blocks_generic.bb.4.v270, %sha256_blocks_generic.bb.4.v271",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v273,"and i32 %sha256_blocks_generic.bb.4.v245, %sha256_blocks_generic.bb.4.v211",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v274,"or i32 %sha256_blocks_generic.bb.4.v245, %sha256_blocks_generic.bb.4.v211",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v275,"and i32 %sha256_blocks_generic.bb.4.v274, %sha256_blocks_generic.bb.4.v177",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v276,"or i32 %sha256_blocks_generic.bb.4.v275, %sha256_blocks_generic.bb.4.v273",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v277,"add i32 %sha256_blocks_generic.bb.4.v272, %sha256_blocks_generic.bb.4.v276",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v278,"add i32 %sha256_blocks_generic.bb.4.v267, %sha256_blocks_generic.bb.4.v143",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v279,"add i32 %sha256_blocks_generic.bb.4.v277, %sha256_blocks_generic.bb.4.v267",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v280,"add nuw nsw i64 %sha256_blocks_generic.bb.4.v0, 8",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.4.v281,"icmp ult i64 %sha256_blocks_generic.bb.4.v0, 56",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v0,"add i32 %sha256_blocks_generic.bb.4.v279, %sha256_blocks_generic.bb.1.v7",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v1,ptrtoint ptr %capture.v2 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v2,zext i32 %sha256_blocks_generic.bb.5.v0 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v4,"add i32 %sha256_blocks_generic.bb.4.v245, %sha256_blocks_generic.bb.1.v6",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v5,ptrtoint ptr %sha256_blocks_generic.bb.0.v35 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v6,zext i32 %sha256_blocks_generic.bb.5.v4 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v8,"add i32 %sha256_blocks_generic.bb.4.v211, %sha256_blocks_generic.bb.1.v5",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v9,ptrtoint ptr %sha256_blocks_generic.bb.0.v36 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v10,zext i32 %sha256_blocks_generic.bb.5.v8 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v12,"add i32 %sha256_blocks_generic.bb.4.v177, %sha256_blocks_generic.bb.1.v4",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v13,ptrtoint ptr %sha256_blocks_generic.bb.0.v37 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v14,zext i32 %sha256_blocks_generic.bb.5.v12 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v16,"add i32 %sha256_blocks_generic.bb.4.v278, %sha256_blocks_generic.bb.1.v3",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v17,ptrtoint ptr %sha256_blocks_generic.bb.0.v38 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v18,zext i32 %sha256_blocks_generic.bb.5.v16 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v20,"add i32 %sha256_blocks_generic.bb.4.v244, %sha256_blocks_generic.bb.1.v2",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v21,ptrtoint ptr %sha256_blocks_generic.bb.0.v39 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v22,zext i32 %sha256_blocks_generic.bb.5.v20 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v24,"add i32 %sha256_blocks_generic.bb.4.v210, %sha256_blocks_generic.bb.1.v1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v25,ptrtoint ptr %sha256_blocks_generic.bb.0.v40 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v26,zext i32 %sha256_blocks_generic.bb.5.v24 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v28,"add i32 %sha256_blocks_generic.bb.4.v176, %sha256_blocks_generic.bb.1.v0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v29,ptrtoint ptr %sha256_blocks_generic.bb.0.v41 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v30,zext i32 %sha256_blocks_generic.bb.5.v28 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v32,"getelementptr i8, ptr %sha256_blocks_generic.bb.1.v8, i64 64",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v33,"add i64 %sha256_blocks_generic.bb.1.v9, -1",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.5.v34,"icmp eq i64 %sha256_blocks_generic.bb.5.v33, 0",results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.6.v0,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.6.v1,ptrtoint ptr %sha256_blocks_generic.bb.6.v0 to i64,results/proto-sha256-blocks-20261014-02
+%sha256_blocks_generic.bb.6.v3,inttoptr i64 4294973440 to ptr,results/proto-sha256-blocks-20261014-02

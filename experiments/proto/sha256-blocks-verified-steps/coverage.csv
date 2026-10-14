@@ -1,0 +1,8 @@
+category,original_calls,compiled_comparisons,blocks,errors
+one_block,8,16,8,0
+multiple_blocks,32,64,232,0
+unaligned_input,20,40,120,0
+input_aliases_state,10,20,60,0
+long_step_sequence,8,16,136,0
+zero_message_bytes,20,40,120,0
+mixed_message_bytes,20,40,120,0
