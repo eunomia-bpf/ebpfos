@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,comparisons,reads,source_writes,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,3,3,0,0,69665,1000000,1033,1033,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-power-property-20261014-01
+1,0,559,2795,266272,376,3,0,3,41,752,1000000,64,64,1,1,0,1102,71401,0,129620,58219,1072,0,,results/proto-power-property-20261014-01
+16,0,622,3080,266272,376,3,0,3,41,815,1000000,72,72,1,1,1,1102,71401,0,129620,3332,67,0,,results/proto-power-property-20261014-01

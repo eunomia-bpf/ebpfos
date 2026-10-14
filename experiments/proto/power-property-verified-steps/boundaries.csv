@@ -1,0 +1,4 @@
+phase,latch,header,fixture_edge_block,purpose,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,power_supply_has_property.bb.2,power_supply_has_property.bb.3,source.edge.1,main property array,38;37;10;7,16400,16400,reload header PHIs and sampled array/count; retain current registration across inner cuts; preserve stage priority,results/proto-power-property-20261014-01
+2,power_supply_has_property.bb.10,power_supply_has_property.bb.6,source.edge.2,extension registration list,40;45;31;32,1752,1752,reload header PHIs and sampled array/count; retain current registration across inner cuts; preserve stage priority,results/proto-power-property-20261014-01
+3,power_supply_has_property.bb.8,power_supply_has_property.bb.9,source.edge.3,selected extension property array,42;41;33;7,40067,40067,reload header PHIs and sampled array/count; retain current registration across inner cuts; preserve stage priority,results/proto-power-property-20261014-01

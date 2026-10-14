@@ -1,0 +1,3 @@
+stage,raw,outcome
+focused preflight,results/proto-power-property-20261014-preflight/,three-name selection reduced to actual two-body closure; extension checker already inlined; host layout diagnostics only; no KVM
+first separate KVM pair,results/proto-power-property-20261014-01,1102 original native calls and 2204 compiled comparisons pass; unsplit jump rejection; independently verified step/group; no earlier failed guest

@@ -1,0 +1,16 @@
+property,field_offset,predicate,observed_reads,battery_matches,source_defined_profiles,errors,raw
+7,0,nonzero unsigned,10,6,5,0,results/proto-power-property-20261014-01
+42,4,signed nonnegative,10,4,5,0,results/proto-power-property-20261014-01
+23,8,signed nonnegative,10,4,5,0,results/proto-power-property-20261014-01
+12,12,signed nonnegative,10,6,5,0,results/proto-power-property-20261014-01
+11,16,signed nonnegative,10,6,5,0,results/proto-power-property-20261014-01
+68,24,signed nonnegative,10,6,5,0,results/proto-power-property-20261014-01
+69,32,signed nonnegative,10,4,5,0,results/proto-power-property-20261014-01
+31,44,signed nonnegative,10,4,5,0,results/proto-power-property-20261014-01
+33,48,signed nonnegative,10,6,5,0,results/proto-power-property-20261014-01
+59,172,signed greater than INT_MIN,10,8,5,0,results/proto-power-property-20261014-01
+60,176,signed less than INT_MAX,10,8,5,0,results/proto-power-property-20261014-01
+56,180,signed greater than INT_MIN,10,8,5,0,results/proto-power-property-20261014-01
+57,184,signed less than INT_MAX,10,8,5,0,results/proto-power-property-20261014-01
+55,188,signed greater than INT_MIN,10,8,5,0,results/proto-power-property-20261014-01
+54,192,signed less than INT_MAX,10,8,5,0,results/proto-power-property-20261014-01

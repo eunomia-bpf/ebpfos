@@ -1,0 +1,48 @@
+word,byte_offset,meaning,stored_values,stored_definitions,raw
+0,0,power-supply argument,,,results/proto-power-property-20261014-01
+1,8,query property argument bits,,,results/proto-power-property-20261014-01
+2,16,unused,,,results/proto-power-property-20261014-01
+3,24,unused,,,results/proto-power-property-20261014-01
+4,32,phase 0 initial / 1..3 resume / 4 complete,1; 2; 3; 4,,results/proto-power-property-20261014-01
+5,40,source boolean result,reload word 43,,results/proto-power-property-20261014-01
+6,48,captured power-supply pointer,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-power-property-20261014-01
+7,56,captured i32 query bits,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-power-property-20261014-01
+8,64,selected descriptor,%power_supply_has_property.bb.0.v1,"%power_supply_has_property.bb.0.v1 = call i64 @probe_read(i64 %power_supply_has_property.bb.0.v0, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+9,72,sampled i64 descriptor count,%power_supply_has_property.bb.0.v5,"%power_supply_has_property.bb.0.v5 = call i64 @probe_read(i64 %power_supply_has_property.bb.0.v4, i64 8, i64 0, i64 0)",results/proto-power-property-20261014-01
+10,80,sampled descriptor array pointer,%power_supply_has_property.bb.1.v2,"%power_supply_has_property.bb.1.v2 = call i64 @probe_read(i64 %power_supply_has_property.bb.1.v1, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+11,88,incremented i32 main index,%power_supply_has_property.bb.2.v0,"%power_supply_has_property.bb.2.v0 = add i32 %14, 1",results/proto-power-property-20261014-01
+12,96,sign-extended next main index,%power_supply_has_property.bb.2.v1,%power_supply_has_property.bb.2.v1 = sext i32 %17 to i64,results/proto-power-property-20261014-01
+13,104,source battery-info pointer,%power_supply_has_property.bb.4.v2,"%power_supply_has_property.bb.4.v2 = call i64 @probe_read(i64 %power_supply_has_property.bb.4.v1, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+14,112,"battery predicate for property 7, source field offset 0",%power_supply_battery_info_has_prop.bb.2.i.v3,"%power_supply_battery_info_has_prop.bb.2.i.v3 = icmp ne i32 %power_supply_battery_info_has_prop.bb.2.i.v2, 0",results/proto-power-property-20261014-01
+15,120,"battery predicate for property 42, source field offset 4",%power_supply_battery_info_has_prop.bb.3.i.v4,"%power_supply_battery_info_has_prop.bb.3.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.3.i.v3, -1",results/proto-power-property-20261014-01
+16,128,"battery predicate for property 23, source field offset 8",%power_supply_battery_info_has_prop.bb.4.i.v4,"%power_supply_battery_info_has_prop.bb.4.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.4.i.v3, -1",results/proto-power-property-20261014-01
+17,136,"battery predicate for property 12, source field offset 12",%power_supply_battery_info_has_prop.bb.5.i.v4,"%power_supply_battery_info_has_prop.bb.5.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.5.i.v3, -1",results/proto-power-property-20261014-01
+18,144,"battery predicate for property 11, source field offset 16",%power_supply_battery_info_has_prop.bb.6.i.v4,"%power_supply_battery_info_has_prop.bb.6.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.6.i.v3, -1",results/proto-power-property-20261014-01
+19,152,"battery predicate for property 68, source field offset 24",%power_supply_battery_info_has_prop.bb.7.i.v4,"%power_supply_battery_info_has_prop.bb.7.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.7.i.v3, -1",results/proto-power-property-20261014-01
+20,160,"battery predicate for property 69, source field offset 32",%power_supply_battery_info_has_prop.bb.8.i.v4,"%power_supply_battery_info_has_prop.bb.8.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.8.i.v3, -1",results/proto-power-property-20261014-01
+21,168,"battery predicate for property 31, source field offset 44",%power_supply_battery_info_has_prop.bb.9.i.v4,"%power_supply_battery_info_has_prop.bb.9.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.9.i.v3, -1",results/proto-power-property-20261014-01
+22,176,"battery predicate for property 33, source field offset 48",%power_supply_battery_info_has_prop.bb.10.i.v4,"%power_supply_battery_info_has_prop.bb.10.i.v4 = icmp sgt i32 %power_supply_battery_info_has_prop.bb.10.i.v3, -1",results/proto-power-property-20261014-01
+23,184,"battery predicate for property 59, source field offset 172",%power_supply_battery_info_has_prop.bb.11.i.v4,"%power_supply_battery_info_has_prop.bb.11.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.11.i.v3, -2147483648",results/proto-power-property-20261014-01
+24,192,"battery predicate for property 60, source field offset 176",%power_supply_battery_info_has_prop.bb.12.i.v4,"%power_supply_battery_info_has_prop.bb.12.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.12.i.v3, 2147483647",results/proto-power-property-20261014-01
+25,200,"battery predicate for property 56, source field offset 180",%power_supply_battery_info_has_prop.bb.13.i.v4,"%power_supply_battery_info_has_prop.bb.13.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.13.i.v3, -2147483648",results/proto-power-property-20261014-01
+26,208,"battery predicate for property 57, source field offset 184",%power_supply_battery_info_has_prop.bb.14.i.v4,"%power_supply_battery_info_has_prop.bb.14.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.14.i.v3, 2147483647",results/proto-power-property-20261014-01
+27,216,"battery predicate for property 55, source field offset 188",%power_supply_battery_info_has_prop.bb.15.i.v4,"%power_supply_battery_info_has_prop.bb.15.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.15.i.v3, -2147483648",results/proto-power-property-20261014-01
+28,224,"battery predicate for property 54, source field offset 192",%power_supply_battery_info_has_prop.bb.16.i.v4,"%power_supply_battery_info_has_prop.bb.16.i.v4 = icmp ne i32 %power_supply_battery_info_has_prop.bb.16.i.v3, 2147483647",results/proto-power-property-20261014-01
+29,232,extension-list head address,%power_supply_has_property.bb.5.v0,"%power_supply_has_property.bb.5.v0 = getelementptr inbounds %struct.power_supply, ptr %132, i64 0, i32 17",results/proto-power-property-20261014-01
+30,240,initial extension link,%power_supply_has_property.bb.5.v2,"%power_supply_has_property.bb.5.v2 = call i64 @probe_read(i64 %power_supply_has_property.bb.5.v1, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+31,248,selected extension pointer read at outer header,%power_supply_has_property.bb.6.v3,"%power_supply_has_property.bb.6.v3 = call i64 @probe_read(i64 %power_supply_has_property.bb.6.v2, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+32,256,sampled i64 extension count,%power_supply_has_property.bb.6.v7,"%power_supply_has_property.bb.6.v7 = call i64 @probe_read(i64 %power_supply_has_property.bb.6.v6, i64 8, i64 0, i64 0)",results/proto-power-property-20261014-01
+33,264,sampled extension array pointer,%power_supply_has_property.bb.7.v2,"%power_supply_has_property.bb.7.v2 = call i64 @probe_read(i64 %power_supply_has_property.bb.7.v1, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+34,272,incremented i32 extension-array index,%power_supply_has_property.bb.8.v0,"%power_supply_has_property.bb.8.v0 = add i32 %157, 1",results/proto-power-property-20261014-01
+35,280,sign-extended next extension-array index,%power_supply_has_property.bb.8.v1,%power_supply_has_property.bb.8.v1 = sext i32 %160 to i64,results/proto-power-property-20261014-01
+36,288,next registration link,%power_supply_has_property.bb.10.v1,"%power_supply_has_property.bb.10.v1 = call i64 @probe_read(i64 %power_supply_has_property.bb.10.v0, i64 8, i64 1, i64 0)",results/proto-power-property-20261014-01
+37,296,main signed i64 address-index PHI,0; reload word 12,,results/proto-power-property-20261014-01
+38,304,main i32 loop-counter PHI,0; reload word 11,,results/proto-power-property-20261014-01
+39,312,battery predicate return PHI,reload word 14; reload word 15; reload word 16; reload word 17; reload word 18; reload word 19; reload word 20; reload word 21; reload word 22; reload word 23; reload word 24; reload word 25; reload word 26; reload word 27; reload word 28,,results/proto-power-property-20261014-01
+40,320,registration cursor PHI,reload word 30; reload word 36,,results/proto-power-property-20261014-01
+41,328,extension signed i64 address-index PHI,0; reload word 35,,results/proto-power-property-20261014-01
+42,336,extension i32 loop-counter PHI,0; reload word 34,,results/proto-power-property-20261014-01
+43,344,source boolean return PHI,0; 1,,results/proto-power-property-20261014-01
+44,352,main i32 counter reload,reload word 38,,results/proto-power-property-20261014-01
+45,360,selected registration reload preserved across inner cuts,reload word 40,,results/proto-power-property-20261014-01
+46,368,extension i32 counter reload,reload word 42,,results/proto-power-property-20261014-01
