@@ -134,6 +134,13 @@ def configure_image(args, identity=None):
 
 
 def source_key():
+    try:
+        return _source_key()
+    except FileNotFoundError as error:
+        raise PreparationInputsMissing([Path(error.filename)]) from error
+
+
+def _source_key():
     h = hashlib.sha256()
     sources = [p for p in TOOLS.rglob('*') if p.suffix in {'.c', '.cpp', '.h'}]
     # The linker also compiles this implementation outside componentizer.
@@ -1078,7 +1085,7 @@ def audit_results(run):
 class PreparationInputsMissing(FileNotFoundError):
     def __init__(self, paths):
         self.paths = paths
-        super().__init__('required assembly preparation inputs absent: '+', '.join(map(str,paths)))
+        super().__init__('required preparation inputs absent: '+', '.join(map(str,paths)))
 
 
 def require_preparation_inputs():
@@ -1525,10 +1532,11 @@ def main():
     while True:
         # A whole-image preparation crash must not kill the compiler-change
         # watcher. Keep its diagnostics and retry when the owner changes code.
-        key = source_key()
+        key = None
         missing_inputs = []
         resume_after_failure = None
         try:
+            key = source_key()
             key = resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
             args.resume_report = None
             if args.compare_stock:
@@ -1541,6 +1549,15 @@ def main():
                 pending(args, sys.modules[__name__])
         except Exception as error:
             if isinstance(error,PreparationInputsMissing): missing_inputs = error.paths
+            elif isinstance(error,FileNotFoundError) and error.filename:
+                selected = [image_btf(), image_binary(), libbpf_archive()]
+                if NATIVE_SET: selected.append(NATIVE_SET)
+                if Path(error.filename) in selected:
+                    missing_inputs = [path for path in selected if not path.is_file()]
+            if missing_inputs and CACHE is None:
+                # An absent input before setup must not discard a requested
+                # completed-compilation recovery checkpoint.
+                resume_after_failure = args.resume
             if CACHE is not None:
                 failed_run = CACHE.run
                 packed(failed_run/'batch-failure.json.gz',json.dumps(dict(
@@ -1566,8 +1583,15 @@ def main():
         args.resume_verification = None
         if not args.watch: break
         print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
-        while (any(not path.is_file() for path in missing_inputs) if missing_inputs
-               else source_key() == key): time.sleep(30)
+        while True:
+            try:
+                if missing_inputs:
+                    if all(path.is_file() for path in missing_inputs): break
+                elif source_key() != key: break
+            except PreparationInputsMissing as error:
+                missing_inputs = error.paths
+                print(f'waiting for required input restoration: {error}', flush=True)
+            time.sleep(30)
         # Reload pass wiring and orchestration changes as well as C++ sources.
         argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
         if args.limit: argv.extend(['--limit', str(args.limit)])

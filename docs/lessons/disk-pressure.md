@@ -4,6 +4,17 @@ Many lanes storing their own images, IR and expanded logs can fill the shared vo
 
 ## What happened
 
+The [October 14 selected-image interruption/CSV](../history/wk-runs/wk-20261014T025937Z-input-retirement.md)
+records `.build/p-native-source-prototypes-20261013` retired at 05:39 while
+the sole whole-image controller still referenced it. Completed compilation
+and at least 10,500 preparations remain, but no KVM verdict joined. Publishing
+the provider's analysis does not end a downstream consumer's input lifetime.
+The watcher also died while hashing the absent native definition; eight host
+controls now cover missing inputs before setup, during resume and while
+watching. Exact image/ELF recovery is pending, and the scoped BusyBox run
+continues independently. Its compressed failure and recovery attempts remain
+under `results/wk-20261014T025937Z/`.
+
 The [October 13 joined-checkpoint readback/CSV](../history/wk-runs/wk-20261013T184705Z-compile-delta.md)
 finds a reporting-order error: the draft described its compilation table
 as pushed while the batched publication was queued. Describe byte-identical

@@ -1,0 +1,16 @@
+scope,metric,value
+whole run,compiled_originals,18438
+whole run,compiled_auxiliaries,531
+whole run,terminal_compilation_rows,21625
+whole run,preparations_logged_before_interruption,10500
+whole run,KVM_archives,0
+whole run,controller_alive,False
+recovery controls,tests_passed,8
+recovery controls,compiler_calls,0
+recovery controls,KVM_calls,0
+scope,roots,1012
+scope,compiled,757
+scope,ready_for_KVM,757
+scope,admission_and_closure,pending
+relink,exact_image_and_ELF_recovered,pending
+relink,whole_run_resumed,False

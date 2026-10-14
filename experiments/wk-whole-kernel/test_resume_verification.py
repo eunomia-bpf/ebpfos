@@ -144,6 +144,65 @@ class NativeAuxiliaryRecovery(unittest.TestCase):
 
 
 class PreparationInputRecovery(unittest.TestCase):
+    class RestartObserved(Exception):
+        pass
+
+    def test_missing_selected_input_before_key_preserves_requested_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); missing=root/'native-set.def'; checkpoint=root/'saved-run'
+            def restore(seconds):
+                self.assertEqual(seconds,30)
+                missing.write_bytes(b'restored definition')
+            with patch('sys.argv',['run.py','--watch','--resume',str(checkpoint)]), \
+                 patch.object(run,'ROOT',root), patch.object(run.os,'chdir'), \
+                 patch.object(run,'configure_image'), patch.object(run,'CACHE',None), \
+                 patch.object(run,'_source_key',side_effect=FileNotFoundError(2,'missing',str(missing))), \
+                 patch.object(run,'resume_loads') as resume, \
+                 patch.object(run.time,'sleep',side_effect=restore), \
+                 patch.object(run.os,'execv',side_effect=self.RestartObserved) as restart:
+                with self.assertRaises(self.RestartObserved):run.main()
+                resume.assert_not_called()
+                self.assertIn('--resume',restart.call_args.args[1])
+                self.assertIn(str(checkpoint),restart.call_args.args[1])
+                self.assertFalse((root/'results').exists())
+
+    def test_input_disappearing_while_watching_waits_for_restoration(self):
+        import single_pass_benchmark
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); missing=root/'bzImage'
+            def restore(seconds):missing.write_bytes(b'restored image')
+            with patch('sys.argv',['run.py','--watch']), \
+                 patch.object(run,'ROOT',root), patch.object(run.os,'chdir'), \
+                 patch.object(run,'configure_image'), patch.object(run,'CACHE',None), \
+                 patch.object(run,'_source_key',side_effect=['frozen',FileNotFoundError(2,'missing',str(missing))]), \
+                 patch.object(run,'run_once',return_value='frozen') as batch, \
+                 patch.object(single_pass_benchmark,'pending'), \
+                 patch.object(run.time,'sleep',side_effect=restore), \
+                 patch.object(run.os,'execv',side_effect=self.RestartObserved):
+                with self.assertRaises(self.RestartObserved):run.main()
+                batch.assert_called_once()
+                self.assertTrue(missing.is_file())
+
+    def test_selected_image_loss_during_resume_keeps_the_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); btf=root/'vmlinux'; image=root/'bzImage'; library=root/'libbpf.a'
+            library.write_bytes(b'library'); checkpoint=root/'saved-run'
+            def restore(seconds):
+                btf.write_bytes(b'BTF');image.write_bytes(b'image')
+            with patch('sys.argv',['run.py','--watch','--resume',str(checkpoint)]), \
+                 patch.object(run,'ROOT',root), patch.object(run.os,'chdir'), \
+                 patch.object(run,'configure_image'), patch.object(run,'CACHE',None), \
+                 patch.object(run,'NATIVE_SET',None), patch.object(run,'source_key',return_value='frozen'), \
+                 patch.object(run,'image_btf',return_value=btf), \
+                 patch.object(run,'image_binary',return_value=image), \
+                 patch.object(run,'libbpf_archive',return_value=library), \
+                 patch.object(run,'resume_loads',side_effect=FileNotFoundError(2,'missing',str(btf))), \
+                 patch.object(run.time,'sleep',side_effect=restore), \
+                 patch.object(run.os,'execv',side_effect=self.RestartObserved) as restart:
+                with self.assertRaises(self.RestartObserved):run.main()
+                self.assertIn(str(checkpoint),restart.call_args.args[1])
+                self.assertTrue(btf.is_file() and image.is_file())
+
     def test_missing_historical_inputs_stop_before_allocating_a_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
