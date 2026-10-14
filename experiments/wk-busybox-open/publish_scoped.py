@@ -170,6 +170,107 @@ def uncompiled_blockers(blockers, by_name):
     return sorted(result, key=lambda row: (-int(row['functions']), row['callee']))
 
 
+def root_compile_rows(raw, names):
+    """Capture the first fully joined root table; never read partial gzip output."""
+    snapshot = raw / 'root-compile-checkpoint.json.gz'
+    if snapshot.exists():
+        roots = read(snapshot)['roots']
+        if len(roots) != len(names) or {row['function'] for row in roots} != names:
+            raise ValueError('root compile snapshot differs from the named cohort')
+        return roots
+    path = raw / 'per-function.jsonl.gz'
+    if not path.exists():
+        return None
+    try:
+        with gzip.open(path, 'rt') as stream:
+            rows = [json.loads(line) for line in stream]
+    except (OSError, EOFError, json.JSONDecodeError):
+        return None
+    roots = [row for row in rows if row['function'] in names]
+    if {row['function'] for row in roots} != names:
+        return None
+    if len(roots) != len(names):
+        raise ValueError('root compile table contains duplicate functions')
+    payload = dict(roots=roots, denominator=len(names),
+                   compiled=sum(bool(row['compiled']) for row in roots),
+                   compiler_calls=0, kvm_calls=0)
+    temporary = snapshot.with_suffix('.tmp')
+    temporary.write_bytes(gzip.compress(json.dumps(payload, sort_keys=True).encode(), mtime=0))
+    temporary.replace(snapshot)
+    return roots
+
+
+def publish_root_compile(raw, output, previous=None, publish_git=False, update_status=True):
+    names = trace_names(ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv')
+    roots = root_compile_rows(raw, names)
+    if roots is None:
+        return False
+    enrich_compiler_failures(raw, roots)
+    before = None if previous is None else {r['function']: r for r in read(previous / 'result.json.gz')['root_rows']}
+    if before is not None and before.keys() != names:
+        raise ValueError('root compile comparison requires the same named roots')
+    data, causes, owners = [], {}, Counter()
+    for row in sorted(roots, key=lambda r: r['function']):
+        compiled = bool(row['compiled'])
+        prior = None if before is None else bool(before[row['function']]['compiled'])
+        movement = '' if prior is None else 'unchanged' if prior == compiled else 'gained' if compiled else 'lost'
+        cause = '' if compiled else body_cause(row)
+        owner = '' if compiled else cause_owner(cause, [])
+        if not compiled:
+            causes.setdefault(cause, Counter())[owner] += 1
+            owners[owner] += 1
+        data.append(dict(function=row['function'], compiled=compiled, previous_compiled=prior,
+                         change=movement, cause=cause, owner=owner,
+                         diagnostic=row.get('compiler_diagnostic', row.get('compiler_message', '')) if not compiled else ''))
+    counts = dict(denominator=len(names), compiled=sum(r['compiled'] for r in data),
+                  previous_compiled=None if before is None else sum(bool(r['compiled']) for r in before.values()),
+                  gained=sum(r['change'] == 'gained' for r in data), lost=sum(r['change'] == 'lost' for r in data),
+                  own_body_admission='pending', closure_complete='pending', compiler_calls=0, kvm_calls=0)
+    output.mkdir(parents=True, exist_ok=True)
+    fields = ['function', 'compiled', 'previous_compiled', 'change', 'cause', 'owner', 'diagnostic']
+    table(output / 'functions.csv', fields, data)
+    table(output / 'losses.csv', fields, [r for r in data if r['change'] == 'lost'])
+    table(output / 'counts.csv', ['metric', 'value'], [dict(metric=k, value=v) for k, v in counts.items()])
+    table(output / 'root-causes.csv', ['cause', 'functions', 'SC', 'V', 'P', 'U', 'other'],
+          [dict(cause=c, functions=sum(group.values()), **{o: group[o] for o in ('SC', 'V', 'P', 'U')},
+                other=sum(n for o, n in group.items() if o not in ('SC', 'V', 'P', 'U')))
+           for c, group in sorted(causes.items(), key=lambda item: (-sum(item[1].values()), item[0]))])
+    table(output / 'root-owners.csv', ['owner', 'functions'],
+          [dict(owner=o, functions=n) for o, n in owners.most_common()])
+    identity = read(raw / 'identity.json.gz')
+    image = identity['input'].get('image.bzImage', identity['input'].get('image'))
+    comparison = '' if before is None else (f" Against {counts['previous_compiled']} preceding compilations: "
+                                            f"{counts['gained']} gains/{counts['lost']} losses.")
+    owner_text = '; '.join(f'{o} {n}' for o, n in owners.most_common())
+    raw_name = str(raw.relative_to(ROOT))
+    (output / 'analysis.md').write_text(f'''# BusyBox root compilation checkpoint
+
+**{counts['compiled']}/{len(names)} roots compiled.**{comparison} Own-body admission and closure remain **pending**. This is joined host compilation feedback, with no new compiler or KVM calls for the extract. Default unchecked admission flags in this checkpoint are not admission losses.
+
+[Every root](functions.csv), [compile losses](losses.csv), [counts](counts.csv), [cause-ranked groups](root-causes.csv) and [owner totals](root-owners.csv) read `{raw_name}/root-compile-checkpoint.json.gz` and the actual compiler diagnostics under `compile/`. The snapshot is captured only after the entire compressed root table can be read and all {len(names)} canonical names have joined. Additional real callee compilation and verification continue; no placeholder bodies satisfy dependencies. Uncompiled owners: {owner_text}.
+
+Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is `{previous.name if previous else 'uncompared'}`. Changed compiler/image/boundary prevent isolated causal attribution. Normalized cause alone determines rank; owners are a breakdown. Full verifier and closure results will supersede this partial phase.
+''')
+    selected = [str((output / name).relative_to(ROOT)) for name in
+                ('analysis.md', 'functions.csv', 'losses.csv', 'counts.csv', 'root-causes.csv', 'root-owners.csv')]
+    if update_status:
+        status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
+        lines = status.read_text().splitlines()
+        for index, line in enumerate(lines):
+            if line.startswith('Pending scoped BusyBox:') and raw.name.split('-')[-1] in line:
+                lines[index] = (line.split(' Root compilation:')[0] +
+                    f" Root compilation: **{counts['compiled']}/{len(names)}**; {counts['gained']} gains/{counts['lost']} losses. "
+                    f"[Compile worklist/CSVs](../../{output.relative_to(ROOT)}/analysis.md).")
+                from hub_board import preserve
+                status.write_text(preserve('\n'.join(lines) + '\n'))
+                selected.append(str(status.relative_to(ROOT)))
+                break
+    if publish_git:
+        submit(ROOT, selected)
+    print('joined root compilation checkpoint', counts['compiled'], 'gains', counts['gained'], 'losses', counts['lost'], flush=True)
+    return True
+
+
 def publish(raw, output, publish_git=False, build=None, wait_for_push=False, previous_scoped=None):
     result = read(raw / 'result.json.gz')
     audit = read(raw / 'audit.json.gz')
@@ -346,7 +447,13 @@ if __name__ == '__main__':
     parser.add_argument('--watch', action='store_true', help='wait for the joined audited result without launching another batch')
     args = parser.parse_args()
     if args.watch:
+        root_published = False
         while not (args.raw / 'result.json.gz').is_file():
+            if not root_published:
+                root_published = publish_root_compile(args.raw.resolve(),
+                    args.out.resolve().with_name(args.out.name.removesuffix('-result') + '-compile'),
+                    previous=args.previous_scoped.resolve() if args.previous_scoped else None,
+                    publish_git=args.publish)
             time.sleep(30)
     publish(args.raw.resolve(), args.out.resolve(), args.publish,
             build=args.build.resolve() if args.build else None,

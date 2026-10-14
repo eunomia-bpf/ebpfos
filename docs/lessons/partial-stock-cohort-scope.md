@@ -300,3 +300,13 @@ The [refreshed-guest compiler context comparison/CSV](../history/wk-runs/wk-2026
 The [hub delta publisher/CSV](../history/wk-runs/wk-20261011T235356Z-hub-delta-publication.md) retains an observed reporting loss: the automatic board update dropped a manually added delta note. Subsequent publication records the six-hub delta from actual previous/current completed results, independently of growth in required real callee units. The actual unchanged board is 2/0/0, while its broader source/callee scope is 10/4/4; four admitted helpers do not become four admitted hubs. Eleven host tests include cohort growth, a later callee barrier and older-format evidence lookup, with zero compiler/KVM calls. No full count or safety/budget rule changes.
 
 The [October 12 sized-buffer controller/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) supports a two-hub candidate image check. A later six-hub measurement must compare only names present in both results; missing prior rows are not losses or gains. A host comparison covers that transition; KVM hub verdicts remain separate.
+
+The [joined-root publisher controls/CSV](../history/wk-runs/wk-root-compile-publisher-20261014.md)
+read the actual scoped table between compiler groups: gzip output is incremental,
+and unchecked admission flags are defaults rather than measured losses. Capture
+the root snapshot only after a complete gzip read and the full named cohort join;
+report compilation changes while admission/closure stay pending. Early image
+metadata uses `input.image`, with `input.image.bzImage` added in the final phase.
+All 18 host controls pass; saved real-root replay recovers 756/783 compilations
+and all 27 V losses without compiler or KVM calls. Compressed evidence is in
+`results/wk-busybox-open-scope-20261014T125904Z/root-publish-controls/`.

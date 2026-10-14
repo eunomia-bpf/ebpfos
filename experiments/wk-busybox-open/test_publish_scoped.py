@@ -1,5 +1,6 @@
 """Saved-diagnostic and publication-order controls for scoped results."""
 import importlib.util
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -12,6 +13,72 @@ spec = importlib.util.spec_from_file_location('scoped_publisher',
     Path(__file__).with_name('publish_scoped.py'))
 publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
+
+
+class RootCompileCheckpointTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.raw = self.base / 'raw'
+        self.raw.mkdir()
+        self.names = {'root_a', 'root_b'}
+        self.roots = [dict(function='root_a', compiled=True, admitted=False),
+                      dict(function='root_b', compiled=False, admitted=False,
+                           compiler_cause='codegen: unsupported argument ABI')]
+
+    def write_rows(self, rows):
+        with gzip.open(self.raw / 'per-function.jsonl.gz', 'wt') as stream:
+            for row in rows:
+                stream.write(json.dumps(row) + '\n')
+
+    def test_incomplete_named_cohort_cannot_publish_a_root_checkpoint(self):
+        self.write_rows(self.roots[:1])
+        self.assertIsNone(publisher.root_compile_rows(self.raw, self.names))
+        self.assertFalse((self.raw / 'root-compile-checkpoint.json.gz').exists())
+
+    def test_unfinished_gzip_output_is_retried_after_the_writer_finishes(self):
+        self.write_rows(self.roots)
+        path = self.raw / 'per-function.jsonl.gz'
+        path.write_bytes(path.read_bytes()[:-8])
+        self.assertIsNone(publisher.root_compile_rows(self.raw, self.names))
+        self.assertFalse((self.raw / 'root-compile-checkpoint.json.gz').exists())
+        self.write_rows(self.roots)
+        self.assertEqual(publisher.root_compile_rows(self.raw, self.names), self.roots)
+
+    def test_joined_roots_stay_frozen_when_the_parent_table_changes(self):
+        self.write_rows(self.roots + [dict(function='real_callee', compiled=False)])
+        self.assertEqual(publisher.root_compile_rows(self.raw, self.names), self.roots)
+        self.write_rows([dict(function='root_a', compiled=False), dict(function='root_b', compiled=True)])
+        self.assertEqual(publisher.root_compile_rows(self.raw, self.names), self.roots)
+        with self.assertRaisesRegex(ValueError, 'snapshot differs'):
+            publisher.root_compile_rows(self.raw, {'different_root'})
+
+    def test_unchecked_root_flags_are_compile_feedback_not_admission_losses(self):
+        self.write_rows(self.roots)
+        (self.raw / 'identity.json.gz').write_bytes(gzip.compress(json.dumps(
+            dict(git='compiler fixture', input=dict(image='initial phase image'))).encode()))
+        previous = self.base / 'previous'
+        previous.mkdir()
+        (previous / 'result.json.gz').write_bytes(gzip.compress(json.dumps(dict(root_rows=[
+            dict(function=name, compiled=True, admitted=True, closure_complete=True)
+            for name in sorted(self.names)])).encode()))
+        output = self.base / 'extract'
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'trace_names', return_value=self.names), \
+             patch.object(publisher, 'enrich_compiler_failures'):
+            self.assertTrue(publisher.publish_root_compile(self.raw, output, previous,
+                                                          update_status=False))
+        with (output / 'counts.csv').open() as stream:
+            counts = {r['metric']: r['value'] for r in csv.DictReader(stream)}
+        self.assertEqual(counts['compiled'], '1')
+        self.assertEqual((counts['gained'], counts['lost']), ('0', '1'))
+        self.assertEqual(counts['own_body_admission'], 'pending')
+        self.assertEqual(counts['closure_complete'], 'pending')
+        with (output / 'losses.csv').open() as stream:
+            losses = list(csv.DictReader(stream))
+        self.assertEqual([(r['function'], r['owner']) for r in losses], [('root_b', 'V')])
+        self.assertIn('initial phase image', (output / 'analysis.md').read_text())
 
 
 class PhysicalObjectReadbackTests(unittest.TestCase):

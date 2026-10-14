@@ -15,3 +15,10 @@ The saved whole-closure graph includes function-address/data dependencies and op
 `controller-log-scope.json.gz` also retains a progress-reader correction: the shared append-only log has 455 batch-return lines across runs, versus 27 after the active run's cache-join marker at that observation. No progress count is used as a completed admission total or a boundary-selection input.
 
 Reproduce the host extraction with LLVM 18 by building `edge-census.cpp`, feeding the completed prepared-cache bytes to its stdin, and using `--input`/`--select` for the three canonical bodies. `--definition` reads the frozen baseline list through the compiler's parser. Run `boundary.py --parent results/wk-20261013T184705Z --raw results/wk-busybox-open-20261014 --output experiments/wk-busybox-open`. After P's image is ready, WK will compile and mark the 1,012 independent roots with real admitted support bodies, load them in KVM, and publish the new BusyBox number, failures by cause/owner, and a STATUS line before whole-image adoption.
+
+`publish_scoped.py --watch` publishes the joined root compile worklist before
+waiting for KVM. It freezes the complete named root table, emits cause-ranked
+groups and owner/compile-loss CSVs under the run's `-compile` analysis directory,
+and keeps own-body admission and closure pending. Callee compilation continues
+with real bodies. The final audited result publishes the same-root three-part
+delta and physical ELF/authority readback before generated objects retire.

@@ -1,0 +1,16 @@
+metric,value
+host_controls,18
+host_clang_btf_fixtures,1
+host_fixture_compiler_calls,1
+host_kvm_calls,0
+replayed_roots,1012
+replayed_compiled,756
+replayed_previous_compiled,783
+replayed_gains,0
+replayed_losses,27
+replay_compiler_calls,0
+replay_kvm_calls,0
+previous_publisher_pid,1833889
+publisher_pid,1877048
+compiler_inputs_unchanged,True
+new_admission_claim,False
