@@ -33,6 +33,15 @@ int main(int argc,char **argv) {
   assert(btf__add_field(data,"next",cyclePtr,0,0)==0);
   assert(btf__add_struct(data,"loop__safe_trusted",8)>0);
   assert(btf__add_field(data,"next",cyclePtr,0,0)==0);
+  unsigned embedded=btf__add_struct(data,"embedded",24);
+  assert(btf__add_field(data,"value",leaf,128,0)==0);
+  unsigned outer=btf__add_struct(data,"outer",32);
+  assert(btf__add_field(data,"inside",embedded,64,0)==0);
+  unsigned qualified=btf__add_const(data,leaf);
+  unsigned readonly=btf__add_struct(data,"readonly",8);
+  assert(btf__add_field(data,"value",qualified,0,0)==0);
+  unsigned outside=btf__add_struct(data,"outside",8);
+  assert(btf__add_field(data,"value",leaf,64,0)==0);
   __u32 length=0;auto *raw=btf__raw_data(data,&length);assert(raw);
   std::ofstream(argv[1],std::ios::binary).write(static_cast<const char *>(raw),length);
   btf__free(data);ebpfos::BTF image(argv[1]);assert(image.data);
@@ -44,5 +53,11 @@ int main(int argc,char **argv) {
   assert(!ebpfos::trustedInputPath(image,absent,leaf));
   assert(!ebpfos::trustedInputPath(image,leaf,root));
   assert(!ebpfos::trustedInputPath(image,loop,leaf));
+  assert(ebpfos::embeddedInputOffset(image,embedded,leaf)==16);
+  assert(ebpfos::embeddedInputOffset(image,outer,leaf)==24);
+  assert(ebpfos::embeddedInputOffset(image,leaf,leaf)==0);
+  assert(!ebpfos::embeddedInputOffset(image,root,leaf));
+  assert(!ebpfos::embeddedInputOffset(image,readonly,leaf));
+  assert(!ebpfos::embeddedInputOffset(image,outside,leaf));
   return 0;
 }

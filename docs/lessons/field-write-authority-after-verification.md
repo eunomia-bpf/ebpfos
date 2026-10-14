@@ -200,3 +200,14 @@ source authority, only the candidate clears extern placement and admits the
 named body. No permissions are handwritten or imported from another global,
 and the initial negative is retained. Raw commands, source writes, identical
 tables and both KVM pairs: `results/p-binding-availability-20261014/`.
+
+## Stock archive dropped authority options, 2026-10-14
+
+The [embedded-input comparison/CSV](../../experiments/v-verifier/EMBEDDED-INPUTS-20261014.md)
+initially links a diagnostic runner with stock `libbpf-current-cc0b.a`. The
+prepare callback binds the correct two rows, but the compiled body rejects
+its authorized store: that archive drops L1's extra load options. Reusing
+WK's matching L1 archive delivers the existing table before verification.
+The first loads execute no body; bound-row prints, both archive hashes and
+corrected execution remain in `results/v-embedded-inputs-20261014/`. Check
+the executing archive as well as the callback/header before blaming rights.

@@ -5,6 +5,31 @@
 #include <queue>
 namespace ebpfos {
 struct TrustedInputField { unsigned offset; bool nullable; };
+// Embedded records remain part of the producer's allocation. Only ordinary,
+// byte-aligned struct fields participate; pointer/union/array edges do not.
+inline std::optional<unsigned> embeddedInputOffset(BTF &image,unsigned start,unsigned target) {
+  std::queue<std::pair<unsigned,unsigned>> pending;pending.push({image.strip(start),0});
+  std::set<unsigned> seen;
+  while(!pending.empty()) {
+    auto [id,offset]=pending.front();pending.pop();
+    if(!seen.insert(id).second)continue;
+    if(id==image.strip(target))return offset;
+    auto *record=image.type(id);if(!record || !btf_is_struct(record))continue;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto field=btf_members(record)[i];
+      if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
+      unsigned child=field.type;
+      while(child && btf_is_typedef(image.type(child)))child=image.type(child)->type;
+      auto *member=image.type(child);
+      if(!member || !btf_is_struct(member) || !member->size)continue;
+      unsigned displacement=btf_member_bit_offset(record,i)/8;
+      if(displacement>record->size || member->size>record->size-displacement ||
+          offset>UINT32_MAX-displacement)continue;
+      pending.push({child,offset+displacement});
+    }
+  }
+  return std::nullopt;
+}
 // Discover only the stock verifier's emitted trusted-field schemas. The
 // resulting loads still undergo the ordinary verifier's checks in the guest.
 inline std::optional<std::vector<TrustedInputField>> trustedInputPath(

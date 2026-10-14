@@ -546,3 +546,15 @@ finds a launch-record mismatch: a wrapper copies QEMU arguments and changes
 Mutate the shared launch list so the receipt contains the effective arguments;
 the final same-object three-function pair repeats with4096MiB correctly
 recorded. Initial logs remain separately named and supply no final receipt.
+
+## Task versus thread-group CPU-time state, 2026-10-14
+
+The [embedded-input differential/CSV](../../experiments/v-verifier/EMBEDDED-INPUTS-20261014.md)
+first compares the task's embedded `prev_cputime` against `/proc/self/stat`.
+The first executed case returns0/0 while the oracle reports5/54 ticks.
+`kernel/fs/proc/array.c` selects thread-group accounting for that path;
+`/proc/thread-self/stat` selects `task_cputime_adjusted`, which uses the exact
+embedded task record (`kernel/kernel/sched/cputime.c:636`). The corrected
+4,096 completed calls agree after tick conversion. Raw mismatch and both
+oracles remain under `results/v-embedded-inputs-20261014/`; the arithmetic
+update branch remains unexecuted. Match the oracle's actual state object.

@@ -208,6 +208,7 @@ int main(int argc, char **argv) {
   // These are measurement inputs, not casts or facts added to Linux bodies.
   DenseMap<Argument *,ebpfos::ContainerArgument> nativeInputs;
   DenseMap<Argument *,std::vector<ebpfos::TrustedInputField>> fieldInputs;
+  DenseMap<Argument *,unsigned> embeddedInputs;
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
@@ -276,6 +277,15 @@ int main(int argc, char **argv) {
           if(name=="task_struct" || name=="vm_area_struct") {
             nativeInputs.insert({&argument,*input});needsVma|=name=="vm_area_struct";
           } else {
+            for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
+              if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
+              for(unsigned start:image.image.find(BTF_KIND_STRUCT,"task_struct"))
+                if(auto offset=ebpfos::embeddedInputOffset(image.image,start,target)) {
+                  embeddedInputs.insert({&argument,*offset});break;
+                }
+              if(embeddedInputs.count(&argument))break;
+            }
+            if(embeddedInputs.count(&argument))continue;
             auto starts=image.image.find(BTF_KIND_STRUCT,"vm_area_struct");
             for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
               if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
@@ -338,11 +348,13 @@ int main(int argc, char **argv) {
     callback->addFnAttr(Attribute::OptimizeNone);
     nativeTask=callback->getArg(0);nativeVma=callback->getArg(1);
     builder.SetInsertPoint(BasicBlock::Create(c,"entry",callback));
-  } else if(!nativeInputs.empty())nativeTask=taskProducer();
+  } else if(!nativeInputs.empty() || !embeddedInputs.empty())nativeTask=taskProducer();
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
-    if(auto found=fieldInputs.find(&arg);found!=fieldInputs.end()) {
+    if(auto found=embeddedInputs.find(&arg);found!=embeddedInputs.end()) {
+      args.push_back(builder.CreateGEP(builder.getInt8Ty(),nativeTask,builder.getInt64(found->second),"native.embedded"));
+    } else if(auto found=fieldInputs.find(&arg);found!=fieldInputs.end()) {
       Value *object=nativeVma;
       for(auto field:found->second) {
         object=builder.CreateLoad(builder.getPtrTy(),builder.CreateGEP(builder.getInt8Ty(),object,
