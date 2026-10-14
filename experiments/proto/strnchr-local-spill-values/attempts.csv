@@ -1,0 +1,3 @@
+attempt,raw,outcome
+preflight,results/proto-strnchr-local-values-20261014-preflight,Per-phase incoming reads and SSA promotion emit successfully for all forms; no KVM
+01,results/proto-strnchr-local-values-20261014-01,"Separate native/BPF KVM; identical source results, reads, pending counts and all record words; no source or report repair"

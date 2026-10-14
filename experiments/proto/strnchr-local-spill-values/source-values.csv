@@ -1,0 +1,41 @@
+variant,value,instruction,raw
+1,%capture.v0,"load i64, ptr %0, align 8",results/proto-strnchr-local-values-20261014-01
+1,%capture.v1,inttoptr i64 %capture.v0 to ptr,results/proto-strnchr-local-values-20261014-01
+1,%capture.v2,"getelementptr i64, ptr %0, i64 1",results/proto-strnchr-local-values-20261014-01
+1,%capture.v3,"load i64, ptr %capture.v2, align 8",results/proto-strnchr-local-values-20261014-01
+1,%capture.v4,"getelementptr i64, ptr %0, i64 2",results/proto-strnchr-local-values-20261014-01
+1,%capture.v5,"load i64, ptr %capture.v4, align 8",results/proto-strnchr-local-values-20261014-01
+1,%capture.v6,trunc i64 %capture.v5 to i32,results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.0.v0,trunc i32 %capture.v6 to i8,results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.1.v0,"phi ptr [ %capture.v1, %strnchr.bb.0 ], [ %strnchr.bb.3.v0, %strnchr.bb.3 ]",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.1.v1,"phi i64 [ %capture.v3, %strnchr.bb.0 ], [ %strnchr.bb.1.v2, %strnchr.bb.3 ]",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.1.v2,"add i64 %strnchr.bb.1.v1, -1",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.1.v3,"icmp eq i64 %strnchr.bb.1.v1, 0",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.2.v0,ptrtoint ptr %strnchr.bb.1.v0 to i64,results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.2.v1,"call i64 @probe_read(i64 %strnchr.bb.2.v0, i64 1, i64 0)",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.2.v2,trunc i64 %strnchr.bb.2.v1 to i8,results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.2.v3,"icmp eq i8 %strnchr.bb.2.v2, %strnchr.bb.0.v0",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.3.v0,"getelementptr i8, ptr %strnchr.bb.1.v0, i64 1",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.3.v1,"icmp eq i8 %strnchr.bb.2.v2, 0",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.4.v0,"phi ptr [ %strnchr.bb.1.v0, %strnchr.bb.2 ], [ null, %strnchr.bb.3 ], [ null, %strnchr.bb.1 ]",results/proto-strnchr-local-values-20261014-01
+1,%strnchr.bb.4.v1,ptrtoint ptr %strnchr.bb.4.v0 to i64,results/proto-strnchr-local-values-20261014-01
+2,%capture.v0,"load i64, ptr %0, align 8",results/proto-strnchr-local-values-20261014-01
+2,%capture.v1,inttoptr i64 %capture.v0 to ptr,results/proto-strnchr-local-values-20261014-01
+2,%capture.v2,"getelementptr i64, ptr %0, i64 1",results/proto-strnchr-local-values-20261014-01
+2,%capture.v3,"load i64, ptr %capture.v2, align 8",results/proto-strnchr-local-values-20261014-01
+2,%capture.v4,"getelementptr i64, ptr %0, i64 2",results/proto-strnchr-local-values-20261014-01
+2,%capture.v5,"load i64, ptr %capture.v4, align 8",results/proto-strnchr-local-values-20261014-01
+2,%capture.v6,trunc i64 %capture.v5 to i32,results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.0.v0,trunc i32 %capture.v6 to i8,results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.1.v0,"phi ptr [ %capture.v1, %strnchr.bb.0 ], [ %strnchr.bb.3.v0, %strnchr.bb.3 ]",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.1.v1,"phi i64 [ %capture.v3, %strnchr.bb.0 ], [ %strnchr.bb.1.v2, %strnchr.bb.3 ]",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.1.v2,"add i64 %strnchr.bb.1.v1, -1",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.1.v3,"icmp eq i64 %strnchr.bb.1.v1, 0",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.2.v0,ptrtoint ptr %strnchr.bb.1.v0 to i64,results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.2.v1,"call i64 @probe_read(i64 %strnchr.bb.2.v0, i64 1, i64 0)",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.2.v2,trunc i64 %strnchr.bb.2.v1 to i8,results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.2.v3,"icmp eq i8 %strnchr.bb.2.v2, %strnchr.bb.0.v0",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.3.v0,"getelementptr i8, ptr %strnchr.bb.1.v0, i64 1",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.3.v1,"icmp eq i8 %strnchr.bb.2.v2, 0",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.4.v0,"phi ptr [ %strnchr.bb.1.v0, %strnchr.bb.2 ], [ null, %strnchr.bb.3 ], [ null, %strnchr.bb.1 ]",results/proto-strnchr-local-values-20261014-01
+2,%strnchr.bb.4.v1,ptrtoint ptr %strnchr.bb.4.v0 to i64,results/proto-strnchr-local-values-20261014-01

@@ -1,0 +1,37 @@
+variant,block,word,stored_value,raw
+1,capture,6,%capture.v0,results/proto-strnchr-local-values-20261014-01
+1,capture,7,%capture.v3,results/proto-strnchr-local-values-20261014-01
+1,capture,8,%capture.v5,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.0,9,reload word 8,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.0,13,reload word 6,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.0,14,reload word 7,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.1,16,reload word 13,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.1,10,%strnchr.bb.1.v2,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.1,15,0,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.2,11,%strnchr.bb.2.v1,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.2,15,reload word 16,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.3,12,%strnchr.bb.3.v0,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.3,13,reload word 12,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.3,14,reload word 10,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.3,15,0,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.4,5,reload word 15,results/proto-strnchr-local-values-20261014-01
+1,strnchr.bb.4,4,2,results/proto-strnchr-local-values-20261014-01
+1,pending,4,1,results/proto-strnchr-local-values-20261014-01
+2,capture,6,%capture.v0,results/proto-strnchr-local-values-20261014-01
+2,capture,7,%capture.v3,results/proto-strnchr-local-values-20261014-01
+2,capture,8,%capture.v5,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.0,9,%capture.v5,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.0,13,%capture.v0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.0,14,%capture.v3,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.1,16,%step.value26.0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.1,10,%strnchr.bb.1.v2,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.1,15,0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.2,11,%strnchr.bb.2.v1,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.2,15,%step.value26.0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.3,12,%strnchr.bb.3.v0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.3,13,%strnchr.bb.3.v0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.3,14,%strnchr.bb.1.v2,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.3,15,0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.4,5,%step.value28.0,results/proto-strnchr-local-values-20261014-01
+2,strnchr.bb.4,4,2,results/proto-strnchr-local-values-20261014-01
+2,pending,4,1,results/proto-strnchr-local-values-20261014-01
