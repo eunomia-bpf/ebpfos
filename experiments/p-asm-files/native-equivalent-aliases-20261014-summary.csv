@@ -1,0 +1,18 @@
+metric,value
+group_entries,15
+group_distinct_busybox_paths,16
+new_alias_bindings,2
+new_alias_distinct_paths,2
+provided_boundary_sources_before,1408
+provided_boundary_sources_after,1410
+unavailable_boundary_sources_after,70
+registered_ids_unchanged,1549
+generic_host_controls,11
+original_helper_abi_checks,2
+affected_callers,2
+caller_native_calls_before,0
+caller_native_calls_after,2
+swapped_nominal_pointer_host_checks_accepted,2
+stock_checks_this_step,0
+own_body_admissions,unmeasured; WK
+kvm_runs_this_step,0

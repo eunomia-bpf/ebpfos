@@ -1,0 +1,18 @@
+group,function,native_symbol,busybox_paths,verdict,reason,native_calls_before,native_calls_after
+alias,mmap_write_unlock.13340,,2,refused,no identical registered source body,,
+alias,set_root.14227,,2,refused,no identical registered source body,,
+alias,__do_trace_contention_begin.5500,,1,refused,no identical registered source body,,
+alias,__do_trace_contention_end.5501,,1,refused,no identical registered source body,,
+alias,__do_trace_ipi_send_cpu.7212,,1,refused,no identical registered source body,,
+alias,__do_trace_pelt_cfs_tp.4967,__do_trace_pelt_cfs_tp,1,selected,,,
+alias,__do_trace_x86_fpu_regs_activated.1377,__do_trace_x86_fpu_regs_activated,1,selected,,,
+alias,__do_trace_x86_fpu_regs_deactivated.1364,,1,refused,no identical registered source body,,
+alias,llist_add.15339,,1,refused,no identical registered source body,,
+alias,mmap_read_unlock.13258,,1,refused,no identical registered source body,,
+alias,mmap_write_unlock.13622,,1,refused,no identical registered source body,,
+alias,ptrace_report_syscall_exit.1307,,1,refused,no identical registered source body,,
+alias,rht_unlock.15334,,1,refused,no identical registered source body,,
+alias,vma_end_read.13207,,1,refused,no identical registered source body,,
+alias,vma_end_read.13255,,1,refused,no identical registered source body,,
+caller,copy_fpstate_to_sigframe,,1,host image ABI passes,own-body admission unmeasured,0,1
+caller,__update_load_avg_cfs_rq,,1,host image ABI passes,own-body admission unmeasured,0,1

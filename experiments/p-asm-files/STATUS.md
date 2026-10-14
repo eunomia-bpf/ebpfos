@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Identical helper aliases/CSVs](native-equivalent-aliases-20261014.md): **15
+aliases on 16 BusyBox paths → 2 new bindings on 2 paths**, **1,410 / 1,480
+provided**, 70 unavailable. Complete body/global/callee and logical source
+comparisons; 11 generic controls and four scoped image-ABI checks pass.
+Two affected callers gain one native call each. **Own-body admissions
+unmeasured**; same 1,549-ID image, no new guest or native-entry differential.
+WK compiler definition: `native-equivalent-aliases-20261014.def`; SC keeps
+indirect sets, V keeps pointer/extent contracts.
+
 [Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
 native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
 units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one

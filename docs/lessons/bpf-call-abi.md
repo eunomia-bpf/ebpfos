@@ -458,3 +458,19 @@ retains shared state; the generic control checks it. All 25 final prototype
 graphs match captured source records. Four retain more than five BPF arguments;
 registration does not remove that call limit. Initial missing-bpftool and
 omitted-VAR control failures remain alongside the final libbpf/VAR readback.
+
+## Equal source types are not equal debug nodes, 2026-10-14
+
+The [native helper alias bulk/CSVs](../../experiments/p-asm-files/native-equivalent-aliases-20261014.md)
+finds two complete helper bodies equal, including all globals and callees,
+but their `DISubroutineType` node identities differ. Reuse the existing
+logical source graph comparison instead of accepting opaque LLVM pointers
+or rejecting every distinct debug node. A deliberate swap between the two
+nominal pointer prototypes passes the host NativeSet physical ABI guard;
+there is no stock load or admission in that diagnostic. Alias selection also
+requires the source graph, complete body, attributes and one original named
+provider; the actual image/stock checks remain separate. Eleven generic
+controls cover changed logical types, callee/data identity, effects, attributes,
+source, address exposure and provider ambiguity. Thirteen original non-matches
+remain refused. V retains the physical-versus-logical import diagnostic;
+this step changes no verifier rule or budget.

@@ -72,6 +72,15 @@ definition: `experiments/p-asm-files/native-body-retention-20261014.def`.
 No per-entry test or caller admission claim; SC keeps indirect target closure,
 V keeps pointer contracts, and WK measures the callers before full adoption.
 
+P's [identical native helper aliases/CSVs](../experiments/p-asm-files/native-equivalent-aliases-20261014.md)
+checks the 15 unavailable aliases on 16 BusyBox paths in one group: two exact
+body/source-type matches gain bindings on two paths, with 13 non-matches
+retained. Boundary availability is **1,410 / 1,480**; image and **1,549 native
+IDs stay unchanged**. WK's compiler definition adds only two source aliases:
+`experiments/p-asm-files/native-equivalent-aliases-20261014.def`.
+Scoped image-ABI imports add one native call to each affected caller;
+stock caller admissions remain for WK, with no new native-entry test or guest.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
