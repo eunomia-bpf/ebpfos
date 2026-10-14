@@ -63,6 +63,18 @@ class TerminalPreparation(unittest.TestCase):
         self.assertEqual(gzip.decompress(target.read_bytes()), b'second real callee ELF')
         self.assertEqual(self.cache.read_blob(content(b'first real callee ELF')), b'first real callee ELF')
 
+    def test_native_graph_is_retained_as_data_alongside_command_receipts(self):
+        plan = self.plan(); identity = self.identity(plan)
+        graph = gzip.compress(json.dumps({'root': ['actual_callee']}).encode())
+        logs = dict(self.logs(), **{'native-source-graph.json.gz': graph})
+        self.assertTrue(plan.save(identity, b'real native-edge ELF', logs))
+        result = self.root/'with-graph'
+        self.assertTrue(plan.restore(identity, 17, result))
+        self.assertEqual((result/'link/17/native-source-graph.json.gz').read_bytes(), graph)
+        logs.update(self.logs(rc=1))
+        self.assertFalse(plan.save(identity, b'failed ELF', logs))
+        self.assertFalse(plan.save(identity, b'no command evidence', {'native-source-graph.json.gz': graph}))
+
     def test_new_prepared_elf_replaces_existing_link_and_repairs_invalid_blob(self):
         target = self.root/'prepared/load-objects/17.o.gz'
         old = self.cache.blob(b'old real ELF')

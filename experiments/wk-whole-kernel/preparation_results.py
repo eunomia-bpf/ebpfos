@@ -165,8 +165,11 @@ class PreparationResults:
         # failures use reached-prefix records; host resource failures retry.
         if not logs or not self.unchanged():
             return False
-        if any(json.loads(gzip.decompress(raw).split(b'\n', 1)[0])['rc']
-               for raw in logs.values()):
+        # Native source graphs are retained JSON data, not command receipts.
+        # Keep them in the payload, but inspect exits only in command logs.
+        command_logs = [raw for name, raw in logs.items() if not name.endswith('.json.gz')]
+        if not command_logs or any(json.loads(gzip.decompress(raw).split(b'\n', 1)[0])['rc']
+                                  for raw in command_logs):
             return False
         self.cache.put(identity, dict(kind='load-preparation',
                                      outputs={'object': self.cache.blob(obj)},
