@@ -1,0 +1,1031 @@
+kind,name,size,before,after,status,functions_newly_admitted
+provider,ebpfos_native_get_user_1,1,False,False,unchanged,0
+provider,ebpfos_native_get_user_2,1,False,False,unchanged,0
+provider,ebpfos_native_get_user_4,1,False,False,unchanged,0
+provider,ebpfos_native_get_user_8,1,False,False,unchanged,0
+provider,ebpfos_native_put_user_1,1,False,False,unchanged,0
+provider,ebpfos_native_put_user_2,1,False,False,unchanged,0
+provider,ebpfos_native_put_user_4,1,False,False,unchanged,0
+provider,ebpfos_native_put_user_8,1,False,False,unchanged,0
+provider,native_read_cr4,1,True,True,unchanged,0
+provider,native_read_msr_safe,1,False,False,unchanged,0
+provider,__rdmsr,1,False,False,unchanged,0
+provider,native_irq_disable,1,True,True,unchanged,0
+provider,native_irq_enable,1,True,True,unchanged,0
+provider,__arch_hweight32,1,False,False,unchanged,0
+provider,__arch_hweight64,1,False,False,unchanged,0
+provider,__fls,1,True,True,unchanged,0
+provider,__inb,1,True,True,unchanged,0
+provider,__inl,1,True,True,unchanged,0
+provider,__inw,1,True,True,unchanged,0
+provider,__loadsegment_fs,1,False,False,unchanged,0
+provider,__mwait,1,False,False,unchanged,0
+provider,__mwaitx,1,False,False,unchanged,0
+provider,__native_read_cr3,1,True,True,unchanged,0
+provider,__outb,1,True,True,unchanged,0
+provider,__outl,1,True,True,unchanged,0
+provider,__outw,1,True,True,unchanged,0
+provider,__sti_mwait,1,False,False,unchanged,0
+provider,__wrmsrq,1,False,False,unchanged,0
+provider,arch_atomic_add,1,False,False,unchanged,0
+provider,arch_atomic_cmpxchg,1,False,False,unchanged,0
+provider,arch_atomic_dec,1,False,False,unchanged,0
+provider,arch_atomic_fetch_add,1,False,False,unchanged,0
+provider,arch_atomic_inc,1,False,False,unchanged,0
+provider,arch_atomic_sub,1,False,False,unchanged,0
+provider,arch_atomic_xchg,1,False,False,unchanged,0
+provider,csum_fold,1,True,True,unchanged,0
+provider,fls,1,True,True,unchanged,0
+provider,fls64,1,True,True,unchanged,0
+provider,native_cpuid,1,False,False,unchanged,0
+provider,native_halt,1,False,False,unchanged,0
+provider,native_load_gdt,1,False,False,unchanged,0
+provider,native_load_gs_index,1,False,False,unchanged,0
+provider,native_load_idt,1,False,False,unchanged,0
+provider,native_load_tr_desc,1,False,False,unchanged,0
+provider,native_local_irq_restore,1,True,True,unchanged,0
+provider,native_local_irq_save,1,False,True,candidate withheld; absent current consumer,0
+provider,native_read_cr0,1,True,True,unchanged,0
+provider,native_read_cr2,1,True,True,unchanged,0
+provider,native_read_pmc,1,False,False,unchanged,0
+provider,native_safe_halt,1,False,False,unchanged,0
+provider,native_store_gdt,1,False,False,unchanged,0
+provider,native_write_cr2,1,False,False,unchanged,0
+provider,native_write_cr3,1,False,False,unchanged,0
+provider,native_write_msr_safe,1,False,False,unchanged,0
+provider,rdpkru,1,True,True,unchanged,0
+provider,rdtsc,1,True,True,unchanged,0
+provider,rdtsc_ordered,1,True,True,unchanged,0
+provider,serialize,1,False,False,unchanged,0
+provider,store_idt,1,False,False,unchanged,0
+provider,variable__ffs,1,True,True,unchanged,0
+provider,variable_ffs,1,True,True,unchanged,0
+provider,wbinvd,1,False,False,unchanged,0
+provider,wbnoinvd,1,False,False,unchanged,0
+provider,wrpkru,1,True,True,unchanged,0
+provider,x86_fsbase_read_cpu,1,False,False,unchanged,0
+provider,x86_fsbase_write_cpu,1,False,False,unchanged,0
+provider,x86_idle_clear_cpu_buffers,1,False,False,unchanged,0
+provider,iret_to_self,1,False,False,unchanged,0
+provider,__preempt_count_add,1,False,False,unchanged,0
+provider,__preempt_count_dec_and_test,1,False,False,unchanged,0
+provider,__preempt_count_sub,1,False,False,unchanged,0
+provider,native_get_debugreg,1,False,False,unchanged,0
+provider,get_current,1,False,False,unchanged,0
+provider,rdfsbase,1,False,False,unchanged,0
+provider,wrfsbase,1,False,False,unchanged,0
+provider,native_set_debugreg,1,False,False,unchanged,0
+provider,xgetbv,1,False,False,unchanged,0
+provider,xsetbv,1,False,False,unchanged,0
+requested_source,__const_udelay,1,,,canonical match,0
+requested_source,__vfs_getxattr,1,,,canonical match,0
+requested_source,ktime_get_real_ts64,1,,,canonical match,0
+requested_source,__follow_mount_rcu,1,,,canonical match,0
+requested_source,__wake_up_common,1,,,canonical match,0
+requested_source,d_same_name,1,,,canonical match,0
+requested_source,irq_chip_ack_parent,1,,,canonical match,0
+requested_source,ktime_get,1,,,canonical match,0
+requested_source,ktime_get_update_offsets_now,1,,,canonical match,0
+requested_source,ktime_get_with_offset,1,,,canonical match,0
+requested_source,special_mapping_close,1,,,canonical match,0
+requested_source,special_mapping_fault,1,,,canonical match,0
+requested_source,__access_remote_vm,1,,,canonical match,0
+requested_source,__bpf_free_used_maps,1,,,canonical match,0
+requested_source,__clockevents_update_freq,1,,,canonical match,0
+requested_source,__clocksource_unstable,1,,,canonical match,0
+requested_source,__cpufreq_driver_target,1,,,canonical match,0
+requested_source,__d_alloc,1,,,canonical match,0
+requested_source,__d_unalias,1,,,canonical match,0
+requested_source,__dentry_kill,1,,,canonical match,0
+requested_source,__device_attach_driver,1,,,canonical match,0
+requested_source,__disable_irq_nosync,1,,,canonical match,0
+requested_source,__do_SAK,1,,,canonical match,0
+requested_source,__do_fault,1,,,canonical match,0
+requested_source,__driver_attach,1,,,canonical match,0
+requested_source,__ebpfos_callback_163,1,,,absent generated name,0
+requested_source,__ebpfos_callback_170,1,,,absent generated name,0
+requested_source,__ebpfos_callback_189,1,,,absent generated name,0
+requested_source,__ebpfos_callback_190,1,,,absent generated name,0
+requested_source,__ebpfos_callback_191,1,,,absent generated name,0
+requested_source,__ebpfos_callback_192,1,,,absent generated name,0
+requested_source,__ebpfos_callback_194,1,,,absent generated name,0
+requested_source,__ebpfos_callback_321,1,,,absent generated name,0
+requested_source,__ebpfos_callback_324,1,,,absent generated name,0
+requested_source,__ebpfos_callback_325,1,,,absent generated name,0
+requested_source,__ebpfos_callback_327,1,,,absent generated name,0
+requested_source,__ebpfos_callback_330,1,,,absent generated name,0
+requested_source,__ebpfos_callback_331,1,,,absent generated name,0
+requested_source,__ebpfos_callback_332,1,,,absent generated name,0
+requested_source,__ebpfos_callback_333,1,,,absent generated name,0
+requested_source,__ebpfos_callback_334,1,,,absent generated name,0
+requested_source,__ebpfos_callback_335,1,,,absent generated name,0
+requested_source,__ebpfos_callback_344,1,,,absent generated name,0
+requested_source,__ebpfos_callback_345,1,,,absent generated name,0
+requested_source,__ebpfos_callback_347,1,,,absent generated name,0
+requested_source,__ebpfos_callback_348,1,,,absent generated name,0
+requested_source,__ebpfos_callback_349,1,,,absent generated name,0
+requested_source,__ebpfos_callback_365,1,,,absent generated name,0
+requested_source,__ebpfos_callback_366,1,,,absent generated name,0
+requested_source,__ebpfos_callback_5,1,,,absent generated name,0
+requested_source,__ebpfos_constant_args___ebpfos_callback_193_2_3_5_20,1,,,absent generated name,0
+requested_source,__eoi_ioapic_pin,1,,,canonical match,0
+requested_source,__fd_array_map_delete_elem,1,,,canonical match,0
+requested_source,__flush_smp_call_function_queue,1,,,canonical match,0
+requested_source,__fput,1,,,canonical match,0
+requested_source,__free_event,1,,,canonical match,0
+requested_source,__fs_parse,1,,,canonical match,0
+requested_source,__ftrace_event_enable_disable,1,,,canonical match,0
+requested_source,__ftrace_hash_update_ipmodify,1,,,canonical match,0
+requested_source,__get_unmapped_area,1,,,canonical match,0
+requested_source,__handle_irq_event_percpu,1,,,canonical match,0
+requested_source,__hrtimer_run_queues,1,,,canonical match,0
+requested_source,__input_release_device,1,,,canonical match,0
+requested_source,__input_unregister_device,1,,,canonical match,0
+requested_source,__irq_do_set_handler,1,,,canonical match,0
+requested_source,__irq_domain_instantiate,1,,,canonical match,0
+requested_source,__irq_get_desc_lock,1,,,canonical match,0
+requested_source,__irq_move_irq,1,,,canonical match,0
+requested_source,__irq_set_handler,1,,,canonical match,0
+requested_source,__irq_set_trigger,1,,,canonical match,0
+requested_source,__irq_startup,1,,,canonical match,0
+requested_source,__kernel_read,1,,,canonical match,0
+requested_source,__kernel_write_iter,1,,,canonical match,0
+requested_source,__list_lru_walk_one,1,,,canonical match,0
+requested_source,__lookup_slow,1,,,canonical match,0
+requested_source,__mark_inode_dirty,1,,,canonical match,0
+requested_source,__ns_tree_add_raw,1,,,canonical match,0
+requested_source,__ns_tree_remove,1,,,canonical match,0
+requested_source,__perf_event_disable,1,,,canonical match,0
+requested_source,__perf_event_header__init_id,1,,,canonical match,0
+requested_source,__perf_event_overflow,1,,,canonical match,0
+requested_source,__perf_event_stop,1,,,canonical match,0
+requested_source,__pmu_ctx_sched_out,1,,,canonical match,0
+requested_source,__power_supply_changed_work,1,,,canonical match,0
+requested_source,__power_supply_get_property,1,,,canonical match,0
+requested_source,__rb_reserve_next,1,,,canonical match,0
+requested_source,__remove_instance,1,,,canonical match,0
+requested_source,__remove_mapping,1,,,canonical match,0
+requested_source,__resched_curr,1,,,canonical match,0
+requested_source,__rmap_walk_file,1,,,canonical match,0
+requested_source,__sched_balance_update_blocked_averages,1,,,canonical match,0
+requested_source,__schedule,1,,,canonical match,0
+requested_source,__set_cpus_allowed_ptr_locked,1,,,canonical match,0
+requested_source,__set_tracer_option,1,,,canonical match,0
+requested_source,__setup_irq,1,,,canonical match,0
+requested_source,__smp_call_single_queue,1,,,canonical match,0
+requested_source,__smpboot_create_thread,1,,,canonical match,0
+requested_source,__start_tty,1,,,canonical match,0
+requested_source,__stop_tx,1,,,canonical match,0
+requested_source,__synchronize_hardirq,1,,,canonical match,0
+requested_source,__thermal_zone_device_update,1,,,canonical match,0
+requested_source,__timekeeping_advance,1,,,canonical match,0
+requested_source,__traceiter_alarmtimer_fired,1,,,canonical match,0
+requested_source,__traceiter_alloc_vmap_area,1,,,canonical match,0
+requested_source,__traceiter_balance_dirty_pages,1,,,canonical match,0
+requested_source,__traceiter_bdi_dirty_ratelimit,1,,,canonical match,0
+requested_source,__traceiter_cap_capable,1,,,canonical match,0
+requested_source,__traceiter_console,1,,,canonical match,0
+requested_source,__traceiter_contention_begin,1,,,canonical match,0
+requested_source,__traceiter_contention_end,1,,,canonical match,0
+requested_source,__traceiter_cpu_frequency,1,,,canonical match,0
+requested_source,__traceiter_cpu_frequency_limits,1,,,canonical match,0
+requested_source,__traceiter_cpu_idle,1,,,canonical match,0
+requested_source,__traceiter_cpu_idle_miss,1,,,canonical match,0
+requested_source,__traceiter_cpuhp_enter,1,,,canonical match,0
+requested_source,__traceiter_cpuhp_exit,1,,,canonical match,0
+requested_source,__traceiter_cpuhp_multi_enter,1,,,canonical match,0
+requested_source,__traceiter_csd_function_entry,1,,,canonical match,0
+requested_source,__traceiter_csd_function_exit,1,,,canonical match,0
+requested_source,__traceiter_csd_queue_cpu,1,,,canonical match,0
+requested_source,__traceiter_ctime_ns_xchg,1,,,canonical match,0
+requested_source,__traceiter_ctime_xchg_skip,1,,,canonical match,0
+requested_source,__traceiter_devres_log,1,,,canonical match,0
+requested_source,__traceiter_emulate_vsyscall,1,,,canonical match,0
+requested_source,__traceiter_exit_mmap,1,,,canonical match,0
+requested_source,__traceiter_fill_mg_cmtime,1,,,canonical match,0
+requested_source,__traceiter_folio_wait_writeback,1,,,canonical match,0
+requested_source,__traceiter_free_vmap_area_noflush,1,,,canonical match,0
+requested_source,__traceiter_global_dirty_state,1,,,canonical match,0
+requested_source,__traceiter_hrtimer_cancel,1,,,canonical match,0
+requested_source,__traceiter_hrtimer_expire_entry,1,,,canonical match,0
+requested_source,__traceiter_hrtimer_expire_exit,1,,,canonical match,0
+requested_source,__traceiter_hrtimer_setup,1,,,canonical match,0
+requested_source,__traceiter_hrtimer_start,1,,,canonical match,0
+requested_source,__traceiter_initcall_finish,1,,,canonical match,0
+requested_source,__traceiter_initcall_level,1,,,canonical match,0
+requested_source,__traceiter_initcall_start,1,,,canonical match,0
+requested_source,__traceiter_inode_set_ctime_to_ts,1,,,canonical match,0
+requested_source,__traceiter_ipi_send_cpu,1,,,canonical match,0
+requested_source,__traceiter_ipi_send_cpumask,1,,,canonical match,0
+requested_source,__traceiter_irq_handler_entry,1,,,canonical match,0
+requested_source,__traceiter_irq_handler_exit,1,,,canonical match,0
+requested_source,__traceiter_irq_matrix_assign,1,,,canonical match,0
+requested_source,__traceiter_irq_matrix_assign_system,1,,,canonical match,0
+requested_source,__traceiter_irq_matrix_free,1,,,canonical match,0
+requested_source,__traceiter_irq_matrix_offline,1,,,canonical match,0
+requested_source,__traceiter_irq_matrix_online,1,,,canonical match,0
+requested_source,__traceiter_kfree,1,,,canonical match,0
+requested_source,__traceiter_kmalloc,1,,,canonical match,0
+requested_source,__traceiter_kmem_cache_alloc,1,,,canonical match,0
+requested_source,__traceiter_kmem_cache_free,1,,,canonical match,0
+requested_source,__traceiter_ma_op,1,,,canonical match,0
+requested_source,__traceiter_ma_read,1,,,canonical match,0
+requested_source,__traceiter_ma_write,1,,,canonical match,0
+requested_source,__traceiter_mark_victim,1,,,canonical match,0
+requested_source,__traceiter_mm_calculate_totalreserve_pages,1,,,canonical match,0
+requested_source,__traceiter_mm_filemap_add_to_page_cache,1,,,canonical match,0
+requested_source,__traceiter_mm_filemap_delete_from_page_cache,1,,,canonical match,0
+requested_source,__traceiter_mm_filemap_map_pages,1,,,canonical match,0
+requested_source,__traceiter_mm_lru_activate,1,,,canonical match,0
+requested_source,__traceiter_mm_lru_insertion,1,,,canonical match,0
+requested_source,__traceiter_mm_page_alloc,1,,,canonical match,0
+requested_source,__traceiter_mm_page_alloc_extfrag,1,,,canonical match,0
+requested_source,__traceiter_mm_page_alloc_zone_locked,1,,,canonical match,0
+requested_source,__traceiter_mm_page_free,1,,,canonical match,0
+requested_source,__traceiter_mm_page_free_batched,1,,,canonical match,0
+requested_source,__traceiter_mm_page_pcpu_drain,1,,,canonical match,0
+requested_source,__traceiter_mm_setup_per_zone_lowmem_reserve,1,,,canonical match,0
+requested_source,__traceiter_mm_setup_per_zone_wmarks,1,,,canonical match,0
+requested_source,__traceiter_mm_shrink_slab_end,1,,,canonical match,0
+requested_source,__traceiter_mm_shrink_slab_start,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_direct_reclaim_begin,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_direct_reclaim_end,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_kswapd_clear_hopeless,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_lru_isolate,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_lru_shrink_active,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_lru_shrink_inactive,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_throttled,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_wakeup_kswapd,1,,,canonical match,0
+requested_source,__traceiter_mm_vmscan_write_folio,1,,,canonical match,0
+requested_source,__traceiter_mmap_lock_acquire_returned,1,,,canonical match,0
+requested_source,__traceiter_mmap_lock_released,1,,,canonical match,0
+requested_source,__traceiter_mmap_lock_start_locking,1,,,canonical match,0
+requested_source,__traceiter_notifier_register,1,,,canonical match,0
+requested_source,__traceiter_notifier_run,1,,,canonical match,0
+requested_source,__traceiter_notifier_unregister,1,,,canonical match,0
+requested_source,__traceiter_oom_score_adj_update,1,,,canonical match,0
+requested_source,__traceiter_page_fault_kernel,1,,,canonical match,0
+requested_source,__traceiter_page_fault_user,1,,,canonical match,0
+requested_source,__traceiter_pelt_cfs_tp,1,,,canonical match,0
+requested_source,__traceiter_pelt_dl_tp,1,,,canonical match,0
+requested_source,__traceiter_pelt_rt_tp,1,,,canonical match,0
+requested_source,__traceiter_pelt_se_tp,1,,,canonical match,0
+requested_source,__traceiter_percpu_alloc_percpu,1,,,canonical match,0
+requested_source,__traceiter_percpu_alloc_percpu_fail,1,,,canonical match,0
+requested_source,__traceiter_percpu_create_chunk,1,,,canonical match,0
+requested_source,__traceiter_percpu_destroy_chunk,1,,,canonical match,0
+requested_source,__traceiter_percpu_free_percpu,1,,,canonical match,0
+requested_source,__traceiter_purge_vmap_area_lazy,1,,,canonical match,0
+requested_source,__traceiter_rcu_stall_warning,1,,,canonical match,0
+requested_source,__traceiter_rcu_utilization,1,,,canonical match,0
+requested_source,__traceiter_rdpmc,1,,,canonical match,0
+requested_source,__traceiter_read_msr,1,,,canonical match,0
+requested_source,__traceiter_reclaim_retry_zone,1,,,canonical match,0
+requested_source,__traceiter_rss_stat,1,,,canonical match,0
+requested_source,__traceiter_sched_cpu_capacity_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_dl_replenish_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_dl_server_start_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_dl_server_stop_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_dl_throttle_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_dl_update_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_entry_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_exit_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_kthread_stop,1,,,canonical match,0
+requested_source,__traceiter_sched_kthread_stop_ret,1,,,canonical match,0
+requested_source,__traceiter_sched_kthread_work_execute_end,1,,,canonical match,0
+requested_source,__traceiter_sched_kthread_work_execute_start,1,,,canonical match,0
+requested_source,__traceiter_sched_kthread_work_queue_work,1,,,canonical match,0
+requested_source,__traceiter_sched_migrate_task,1,,,canonical match,0
+requested_source,__traceiter_sched_pi_setprio,1,,,canonical match,0
+requested_source,__traceiter_sched_process_exec,1,,,canonical match,0
+requested_source,__traceiter_sched_process_exit,1,,,canonical match,0
+requested_source,__traceiter_sched_process_fork,1,,,canonical match,0
+requested_source,__traceiter_sched_process_free,1,,,canonical match,0
+requested_source,__traceiter_sched_process_wait,1,,,canonical match,0
+requested_source,__traceiter_sched_set_need_resched_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_set_state_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_stat_runtime,1,,,canonical match,0
+requested_source,__traceiter_sched_switch,1,,,canonical match,0
+requested_source,__traceiter_sched_update_nr_running_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_util_est_cfs_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_util_est_se_tp,1,,,canonical match,0
+requested_source,__traceiter_sched_wait_task,1,,,canonical match,0
+requested_source,__traceiter_sched_wake_idle_without_ipi,1,,,canonical match,0
+requested_source,__traceiter_sched_wakeup,1,,,canonical match,0
+requested_source,__traceiter_sched_wakeup_new,1,,,canonical match,0
+requested_source,__traceiter_sched_waking,1,,,canonical match,0
+requested_source,__traceiter_signal_deliver,1,,,canonical match,0
+requested_source,__traceiter_signal_generate,1,,,canonical match,0
+requested_source,__traceiter_softirq_entry,1,,,canonical match,0
+requested_source,__traceiter_softirq_exit,1,,,canonical match,0
+requested_source,__traceiter_softirq_raise,1,,,canonical match,0
+requested_source,__traceiter_task_newtask,1,,,canonical match,0
+requested_source,__traceiter_task_rename,1,,,canonical match,0
+requested_source,__traceiter_thermal_temperature,1,,,canonical match,0
+requested_source,__traceiter_thermal_zone_trip,1,,,canonical match,0
+requested_source,__traceiter_timer_cancel,1,,,canonical match,0
+requested_source,__traceiter_timer_init,1,,,canonical match,0
+requested_source,__traceiter_timer_start,1,,,canonical match,0
+requested_source,__traceiter_tlb_flush,1,,,canonical match,0
+requested_source,__traceiter_vector_free_moved,1,,,canonical match,0
+requested_source,__traceiter_vm_unmapped_area,1,,,canonical match,0
+requested_source,__traceiter_wake_reaper,1,,,canonical match,0
+requested_source,__traceiter_workqueue_activate_work,1,,,canonical match,0
+requested_source,__traceiter_workqueue_execute_end,1,,,canonical match,0
+requested_source,__traceiter_workqueue_execute_start,1,,,canonical match,0
+requested_source,__traceiter_workqueue_queue_work,1,,,canonical match,0
+requested_source,__traceiter_write_msr,1,,,canonical match,0
+requested_source,__traceiter_writeback_dirty_inode,1,,,canonical match,0
+requested_source,__traceiter_writeback_dirty_inode_enqueue,1,,,canonical match,0
+requested_source,__traceiter_writeback_dirty_inode_start,1,,,canonical match,0
+requested_source,__traceiter_writeback_exec,1,,,canonical match,0
+requested_source,__traceiter_writeback_lazytime,1,,,canonical match,0
+requested_source,__traceiter_writeback_mark_inode_dirty,1,,,canonical match,0
+requested_source,__traceiter_writeback_pages_written,1,,,canonical match,0
+requested_source,__traceiter_writeback_queue,1,,,canonical match,0
+requested_source,__traceiter_writeback_queue_io,1,,,canonical match,0
+requested_source,__traceiter_writeback_sb_inodes_requeue,1,,,canonical match,0
+requested_source,__traceiter_writeback_single_inode,1,,,canonical match,0
+requested_source,__traceiter_writeback_single_inode_start,1,,,canonical match,0
+requested_source,__traceiter_writeback_start,1,,,canonical match,0
+requested_source,__traceiter_writeback_wait,1,,,canonical match,0
+requested_source,__traceiter_writeback_wake_background,1,,,canonical match,0
+requested_source,__traceiter_writeback_write_inode,1,,,canonical match,0
+requested_source,__traceiter_writeback_write_inode_start,1,,,canonical match,0
+requested_source,__traceiter_writeback_written,1,,,canonical match,0
+requested_source,__traceiter_x86_fpu_copy_dst,1,,,canonical match,0
+requested_source,__traceiter_x86_fpu_dropped,1,,,canonical match,0
+requested_source,__traceiter_x86_fpu_regs_activated,1,,,canonical match,0
+requested_source,__traceiter_x86_fpu_regs_deactivated,1,,,canonical match,0
+requested_source,__tracing_open,1,,,canonical match,0
+requested_source,__traverse_mounts,1,,,canonical match,0
+requested_source,__tty_hangup,1,,,canonical match,0
+requested_source,__uprobe_perf_func,1,,,canonical match,0
+requested_source,__vfs_removexattr,1,,,canonical match,0
+requested_source,__wait_rcu_gp,1,,,canonical match,0
+requested_source,__walk_page_range,1,,,canonical match,0
+requested_source,__writeback_single_inode,1,,,canonical match,0
+requested_source,__x86_pmu_enable_event,1,,,canonical match,0
+requested_source,__x86_pmu_enable_event.422,1,,,canonical match,0
+requested_source,acpi_bus_attach,1,,,canonical match,0
+requested_source,acpi_bus_post_eject,1,,,canonical match,0
+requested_source,acpi_data_node_attr_show,1,,,canonical match,0
+requested_source,acpi_dev_get_irqresource,1,,,canonical match,0
+requested_source,acpi_dev_process_resource,1,,,canonical match,0
+requested_source,acpi_device_del_work_fn,1,,,canonical match,0
+requested_source,acpi_device_hotplug,1,,,canonical match,0
+requested_source,acpi_device_notify,1,,,canonical match,0
+requested_source,acpi_device_notify_remove,1,,,canonical match,0
+requested_source,acpi_device_probe,1,,,canonical match,0
+requested_source,acpi_device_remove,1,,,canonical match,0
+requested_source,acpi_ds_call_control_method,1,,,canonical match,0
+requested_source,acpi_ds_method_error,1,,,canonical match,0
+requested_source,acpi_ec_event_processor,1,,,canonical match,0
+requested_source,acpi_ev_address_space_dispatch,1,,,canonical match,0
+requested_source,acpi_ev_detect_gpe,1,,,canonical match,0
+requested_source,acpi_ev_gpe_dispatch,1,,,canonical match,0
+requested_source,acpi_ev_notify_dispatch,1,,,canonical match,0
+requested_source,acpi_fwnode_get_name,1,,,canonical match,0
+requested_source,acpi_fwnode_get_name_prefix,1,,,canonical match,0
+requested_source,acpi_fwnode_graph_parse_endpoint,1,,,canonical match,0
+requested_source,acpi_get_data_full,1,,,canonical match,0
+requested_source,acpi_graph_get_next_endpoint,1,,,canonical match,0
+requested_source,acpi_mipi_init_crs_csi2_swnodes,1,,,canonical match,0
+requested_source,acpi_notify_device,1,,,canonical match,0
+requested_source,acpi_ns_complex_repairs,1,,,canonical match,0
+requested_source,acpi_ns_delete_node,1,,,canonical match,0
+requested_source,acpi_ns_simple_repair,1,,,canonical match,0
+requested_source,acpi_os_execute_deferred,1,,,canonical match,0
+requested_source,acpi_ps_build_named_op,1,,,canonical match,0
+requested_source,acpi_ps_complete_final_op,1,,,canonical match,0
+requested_source,acpi_ps_complete_op,1,,,canonical match,0
+requested_source,acpi_ps_create_op,1,,,canonical match,0
+requested_source,acpi_ps_execute_method,1,,,canonical match,0
+requested_source,acpi_ps_parse_loop,1,,,canonical match,0
+requested_source,acpi_scan_check_and_detach,1,,,canonical match,0
+requested_source,acpi_scan_match_handler,1,,,canonical match,0
+requested_source,acpi_scan_rescan_bus,1,,,canonical match,0
+requested_source,acpi_tb_install_standard_table,1,,,canonical match,0
+requested_source,acpi_tb_load_table,1,,,canonical match,0
+requested_source,acpi_tb_unload_table,1,,,canonical match,0
+requested_source,acpi_ut_update_ref_count,1,,,canonical match,0
+requested_source,acpi_ut_walk_aml_resources,1,,,canonical match,0
+requested_source,activate_task,1,,,canonical match,0
+requested_source,add_softcursor,1,,,canonical match,0
+requested_source,alarmtimer_fired,1,,,canonical match,0
+requested_source,alloc_fs_context,1,,,canonical match,0
+requested_source,alloc_inode,1,,,canonical match,0
+requested_source,alps_flush_packet,1,,,canonical match,0
+requested_source,amd_pmu_disable_event,1,,,canonical match,0
+requested_source,amd_pmu_test_overflow_topbit,1,,,canonical match,0
+requested_source,amd_pmu_v2_enable_event,1,,,canonical match,0
+requested_source,anon_pipe_read,1,,,canonical match,0
+requested_source,anon_pipe_write,1,,,canonical match,0
+requested_source,apic_free_vector,1,,,canonical match,0
+requested_source,apic_intr_mode_init,1,,,canonical match,0
+requested_source,apic_read_boot_cpu_id,1,,,canonical match,0
+requested_source,arch_uprobe_abort_xol,1,,,canonical match,0
+requested_source,arch_uprobe_post_xol,1,,,canonical match,0
+requested_source,arch_uprobe_pre_xol,1,,,canonical match,0
+requested_source,arch_uprobe_skip_sstep,1,,,canonical match,0
+requested_source,async_run_entry_fn,1,,,canonical match,0
+requested_source,atomic_open,1,,,canonical match,0
+requested_source,attach_entity_load_avg,1,,,canonical match,0
+requested_source,auxiliary_bus_probe,1,,,canonical match,0
+requested_source,auxiliary_bus_remove,1,,,canonical match,0
+requested_source,auxiliary_bus_shutdown,1,,,canonical match,0
+requested_source,balance_callbacks,1,,,canonical match,0
+requested_source,bind_store,1,,,canonical match,0
+requested_source,bpf_link_dealloc,1,,,canonical match,0
+requested_source,bpf_link_free,1,,,canonical match,0
+requested_source,bpf_map_free,1,,,canonical match,0
+requested_source,bpf_obj_free_fields,1,,,canonical match,0
+requested_source,bpf_selem_unlink_storage_nolock_misc,1,,,canonical match,0
+requested_source,bpf_timer_cb,1,,,canonical match,0
+requested_source,bpf_trace_run1,1,,,canonical match,0
+requested_source,bpf_trace_run10,1,,,canonical match,0
+requested_source,bpf_trace_run2,1,,,canonical match,0
+requested_source,bpf_trace_run3,1,,,canonical match,0
+requested_source,bpf_trace_run4,1,,,canonical match,0
+requested_source,bpf_trace_run5,1,,,canonical match,0
+requested_source,bpf_trace_run6,1,,,canonical match,0
+requested_source,bpf_trace_run7,1,,,canonical match,0
+requested_source,bpf_trace_run8,1,,,canonical match,0
+requested_source,bpf_trace_run9,1,,,canonical match,0
+requested_source,bpf_wq_work,1,,,canonical match,0
+requested_source,bprm_execve,1,,,canonical match,0
+requested_source,buffer_ftrace_now,1,,,canonical match,0
+requested_source,build_attr,1,,,canonical match,0
+requested_source,build_sched_domains,1,,,canonical match,0
+requested_source,bus_attr_show,1,,,canonical match,0
+requested_source,bus_attr_store,1,,,canonical match,0
+requested_source,bus_probe_device,1,,,canonical match,0
+requested_source,bus_remove_device,1,,,canonical match,0
+requested_source,calibrate_delay,1,,,canonical match,0
+requested_source,call_proc_get_link,1,,,canonical match,0
+requested_source,call_usermodehelper_exec,1,,,canonical match,0
+requested_source,call_usermodehelper_exec_async,1,,,canonical match,0
+requested_source,change_clocksource,1,,,canonical match,0
+requested_source,check_irq_resend,1,,,canonical match,0
+requested_source,check_timer,1,,,canonical match,0
+requested_source,chrdev_open,1,,,canonical match,0
+requested_source,clear_event_triggers,1,,,canonical match,0
+requested_source,clockevents_program_event,1,,,canonical match,0
+requested_source,clockevents_program_min_delta,1,,,canonical match,0
+requested_source,clockevents_switch_state,1,,,canonical match,0
+requested_source,clocksource_watchdog,1,,,canonical match,0
+requested_source,close_pdeo,1,,,canonical match,0
+requested_source,complement_pos,1,,,canonical match,0
+requested_source,complete_walk,1,,,canonical match,0
+requested_source,console_callback,1,,,canonical match,0
+requested_source,console_flush_all,1,,,canonical match,0
+requested_source,console_unblank,1,,,canonical match,0
+requested_source,container_offline,1,,,canonical match,0
+requested_source,copy_splice_read,1,,,canonical match,0
+requested_source,cpufreq_driver_fast_switch,1,,,canonical match,0
+requested_source,cpufreq_init_governor,1,,,canonical match,0
+requested_source,cpufreq_set_policy,1,,,canonical match,0
+requested_source,cpufreq_start_governor,1,,,canonical match,0
+requested_source,cpufreq_suspend,1,,,canonical match,0
+requested_source,cpufreq_verify_current_freq,1,,,canonical match,0
+requested_source,cpuhp_invoke_callback,1,,,canonical match,0
+requested_source,cpuhp_kick_ap_alive,1,,,canonical match,0
+requested_source,cpuhp_wait_for_sync_state,1,,,canonical match,0
+requested_source,cpuidle_enter_state,1,,,canonical match,0
+requested_source,cpupri_find_fitness,1,,,canonical match,0
+requested_source,crash_smp_send_stop,1,,,canonical match,0
+requested_source,ctx_resched,1,,,canonical match,0
+requested_source,d_path,1,,,canonical match,0
+requested_source,dcache_readdir,1,,,canonical match,0
+requested_source,deactivate_locked_super,1,,,canonical match,0
+requested_source,dentry_unlink_inode,1,,,canonical match,0
+requested_source,dequeue_dl_entity,1,,,canonical match,0
+requested_source,dequeue_entities,1,,,canonical match,0
+requested_source,destroy_inode,1,,,canonical match,0
+requested_source,detach_entity_load_avg,1,,,canonical match,0
+requested_source,detach_task,1,,,canonical match,0
+requested_source,dev_attr_show,1,,,canonical match,0
+requested_source,dev_attr_store,1,,,canonical match,0
+requested_source,dev_uevent,1,,,canonical match,0
+requested_source,device_add,1,,,canonical match,0
+requested_source,device_del,1,,,canonical match,0
+requested_source,device_get_devnode,1,,,canonical match,0
+requested_source,device_get_ownership,1,,,canonical match,0
+requested_source,device_links_flush_sync_list,1,,,canonical match,0
+requested_source,device_namespace,1,,,canonical match,0
+requested_source,device_offline,1,,,canonical match,0
+requested_source,device_online,1,,,canonical match,0
+requested_source,device_release,1,,,canonical match,0
+requested_source,device_release_driver_internal,1,,,canonical match,0
+requested_source,device_remove,1,,,canonical match,0
+requested_source,device_shutdown,1,,,canonical match,0
+requested_source,device_unbind_cleanup,1,,,canonical match,0
+requested_source,dl_rq_change_utilization,1,,,canonical match,0
+requested_source,dl_server_start,1,,,canonical match,0
+requested_source,dl_task_offline_migration,1,,,canonical match,0
+requested_source,dl_task_timer,1,,,canonical match,0
+requested_source,do_blank_screen,1,,,canonical match,0
+requested_source,do_dentry_open,1,,,canonical match,0
+requested_source,do_emergency_remount_callback,1,,,canonical match,0
+requested_source,do_idle,1,,,canonical match,0
+requested_source,do_new_mount,1,,,canonical match,0
+requested_source,do_one_initcall,1,,,canonical match,0
+requested_source,do_page_mkwrite,1,,,canonical match,0
+requested_source,do_set_cpus_allowed,1,,,canonical match,0
+requested_source,do_sys_poll,1,,,canonical match,0
+requested_source,do_unblank_screen,1,,,canonical match,0
+requested_source,do_update_region,1,,,canonical match,0
+requested_source,do_writepages,1,,,canonical match,0
+requested_source,dr_node_release,1,,,canonical match,0
+requested_source,drop_links,1,,,canonical match,0
+requested_source,drv_attr_show,1,,,canonical match,0
+requested_source,drv_attr_store,1,,,canonical match,0
+requested_source,dup_mmap,1,,,canonical match,0
+requested_source,empty_dir_readdir,1,,,canonical match,0
+requested_source,enable_irq,1,,,canonical match,0
+requested_source,enqueue_dl_entity,1,,,canonical match,0
+requested_source,enqueue_task_fair,1,,,canonical match,0
+requested_source,enqueue_top_rt_rq,1,,,canonical match,0
+requested_source,event_define_fields,1,,,canonical match,0
+requested_source,event_function.11313,1,,,canonical match,0
+requested_source,event_init,1,,,canonical match,0
+requested_source,event_sched_in,1,,,canonical match,0
+requested_source,event_trigger_open,1,,,canonical match,0
+requested_source,event_triggers_call,1,,,canonical match,0
+requested_source,event_triggers_post_call,1,,,canonical match,0
+requested_source,eventfs_create_dir,1,,,canonical match,0
+requested_source,eventfs_create_events_dir,1,,,canonical match,0
+requested_source,eventfs_d_release,1,,,canonical match,0
+requested_source,eventfs_iterate,1,,,canonical match,0
+requested_source,eventfs_remove_rec,1,,,canonical match,0
+requested_source,eventfs_root_lookup,1,,,canonical match,0
+requested_source,events_sysfs_show,1,,,canonical match,0
+requested_source,evict,1,,,canonical match,0
+requested_source,f_next,1,,,canonical match,0
+requested_source,fast_dput,1,,,canonical match,0
+requested_source,faux_probe,1,,,canonical match,0
+requested_source,faux_remove,1,,,canonical match,0
+requested_source,fgraph_pid_func,1,,,canonical match,0
+requested_source,file_tty_write,1,,,canonical match,0
+requested_source,file_update_time_flags,1,,,canonical match,0
+requested_source,filemap_free_folio,1,,,canonical match,0
+requested_source,filemap_read_folio,1,,,canonical match,0
+requested_source,filemap_release_folio,1,,,canonical match,0
+requested_source,filp_flush,1,,,canonical match,0
+requested_source,filter_chain,1,,,canonical match,0
+requested_source,filter_match_preds,1,,,canonical match,0
+requested_source,finish_dput,1,,,canonical match,0
+requested_source,finish_task_switch,1,,,canonical match,0
+requested_source,fixup_irqs,1,,,canonical match,0
+requested_source,flush_to_ldisc,1,,,canonical match,0
+requested_source,folio_mark_dirty,1,,,canonical match,0
+requested_source,free_mem_alloc_no_barrier,1,,,canonical match,0
+requested_source,free_pipe_info,1,,,canonical match,0
+requested_source,fserror_worker,1,,,canonical match,0
+requested_source,ftrace_exports,1,,,canonical match,0
+requested_source,ftrace_ops_assist_func,1,,,canonical match,0
+requested_source,ftrace_pid_func,1,,,canonical match,0
+requested_source,ftrace_process_regex,1,,,canonical match,0
+requested_source,function_graph_enter_regs,1,,,canonical match,0
+requested_source,futex_wake,1,,,canonical match,0
+requested_source,fw_devlink_create_devlink,1,,,canonical match,0
+requested_source,fw_devlink_parse_fwtree,1,,,canonical match,0
+requested_source,fwnode_count_parents,1,,,canonical match,0
+requested_source,fwnode_full_name_string,1,,,canonical match,0
+requested_source,fwnode_get_next_available_child_node,1,,,canonical match,0
+requested_source,fwnode_get_next_child_node,1,,,canonical match,0
+requested_source,fwnode_get_next_parent,1,,,canonical match,0
+requested_source,fwnode_get_next_parent_dev,1,,,canonical match,0
+requested_source,fwnode_get_nth_parent,1,,,canonical match,0
+requested_source,fwnode_is_ancestor_of,1,,,canonical match,0
+requested_source,fwnode_property_present,1,,,canonical match,0
+requested_source,fwnode_property_read_int_array,1,,,canonical match,0
+requested_source,fwnode_string,1,,,canonical match,0
+requested_source,generic_exec_single,1,,,canonical match,0
+requested_source,generic_perform_write,1,,,canonical match,0
+requested_source,generic_shutdown_super,1,,,canonical match,0
+requested_source,get_data_src,1,,,canonical match,0
+requested_source,get_vma_name,1,,,canonical match,0
+requested_source,handle_edge_irq,1,,,canonical match,0
+requested_source,handle_fasteoi_irq,1,,,canonical match,0
+requested_source,handle_level_irq,1,,,canonical match,0
+requested_source,handle_mm_fault,1,,,canonical match,0
+requested_source,handle_softirqs,1,,,canonical match,0
+requested_source,handler_chain,1,,,canonical match,0
+requested_source,hide_cursor,1,,,canonical match,0
+requested_source,hidinput_led_worker,1,,,canonical match,0
+requested_source,hw_failure_emergency_action_func,1,,,canonical match,0
+requested_source,i_callback,1,,,canonical match,0
+requested_source,identify_cpu,1,,,canonical match,0
+requested_source,inactive_task_timer,1,,,canonical match,0
+requested_source,inhibited_store,1,,,canonical match,0
+requested_source,init_ISA_irqs,1,,,canonical match,0
+requested_source,inode_permission,1,,,canonical match,0
+requested_source,input_attach_handler,1,,,canonical match,0
+requested_source,input_close_device,1,,,canonical match,0
+requested_source,input_dev_poller_work,1,,,canonical match,0
+requested_source,input_dev_toggle,1,,,canonical match,0
+requested_source,input_event_dispose,1,,,canonical match,0
+requested_source,input_ff_destroy,1,,,canonical match,0
+requested_source,input_free_device,1,,,canonical match,0
+requested_source,input_handle_events_default,1,,,canonical match,0
+requested_source,input_handle_events_filter,1,,,canonical match,0
+requested_source,input_open_device,1,,,canonical match,0
+requested_source,input_pass_values,1,,,canonical match,0
+requested_source,input_register_device,1,,,canonical match,0
+requested_source,input_register_handle,1,,,canonical match,0
+requested_source,intel_get_event_constraints,1,,,canonical match,0
+requested_source,intel_pmu_config_acr,1,,,canonical match,0
+requested_source,intel_pmu_disable_event,1,,,canonical match,0
+requested_source,intel_pmu_disable_event_ext,1,,,canonical match,0
+requested_source,intel_pmu_enable_event_ext,1,,,canonical match,0
+requested_source,intel_pmu_lbr_reset,1,,,canonical match,0
+requested_source,intel_pmu_lbr_sched_task,1,,,canonical match,0
+requested_source,internal_create_group,1,,,canonical match,0
+requested_source,invert_screen,1,,,canonical match,0
+requested_source,io_apic_level_ack_pending,1,,,canonical match,0
+requested_source,ioapic_irq_get_chip_state,1,,,canonical match,0
+requested_source,ioapic_read_entry,1,,,canonical match,0
+requested_source,ioapic_set_affinity,1,,,canonical match,0
+requested_source,iput,1,,,canonical match,0
+requested_source,irq_affinity_notify,1,,,canonical match,0
+requested_source,irq_affinity_schedule_notify_work,1,,,canonical match,0
+requested_source,irq_chip_retrigger_hierarchy,1,,,canonical match,0
+requested_source,irq_do_set_affinity,1,,,canonical match,0
+requested_source,irq_domain_alloc_irqs_locked,1,,,canonical match,0
+requested_source,irq_domain_associate_locked,1,,,canonical match,0
+requested_source,irq_domain_deactivate_irq,1,,,canonical match,0
+requested_source,irq_domain_free,1,,,canonical match,0
+requested_source,irq_domain_free_irqs_hierarchy,1,,,canonical match,0
+requested_source,irq_enable,1,,,canonical match,0
+requested_source,irq_finalize_oneshot,1,,,canonical match,0
+requested_source,irq_find_matching_fwspec,1,,,canonical match,0
+requested_source,irq_migrate_all_off_this_cpu,1,,,canonical match,0
+requested_source,irq_redirect_work,1,,,canonical match,0
+requested_source,irq_shutdown,1,,,canonical match,0
+requested_source,irq_thread_fn,1,,,canonical match,0
+requested_source,irq_work_single,1,,,canonical match,0
+requested_source,is_visible,1,,,canonical match,0
+requested_source,iter_file_splice_write,1,,,canonical match,0
+requested_source,kbd_event,1,,,canonical match,0
+requested_source,kernel_init_freeable,1,,,canonical match,0
+requested_source,kernel_power_off,1,,,canonical match,0
+requested_source,kernel_restart,1,,,canonical match,0
+requested_source,kernfs_drain_open_files,1,,,canonical match,0
+requested_source,kick_process,1,,,canonical match,0
+requested_source,klist_add_tail,1,,,canonical match,0
+requested_source,klist_next,1,,,canonical match,0
+requested_source,klist_prev,1,,,canonical match,0
+requested_source,klist_put,1,,,canonical match,0
+requested_source,kmsg_dump_desc,1,,,canonical match,0
+requested_source,kobj_attr_show,1,,,canonical match,0
+requested_source,kobj_attr_store,1,,,canonical match,0
+requested_source,kobj_lookup,1,,,canonical match,0
+requested_source,kobject_add_internal,1,,,canonical match,0
+requested_source,kobject_namespace,1,,,canonical match,0
+requested_source,kobject_put,1,,,canonical match,0
+requested_source,kobject_uevent_env,1,,,canonical match,0
+requested_source,kset_get_ownership,1,,,canonical match,0
+requested_source,kthread,1,,,canonical match,0
+requested_source,kthread_worker_fn,1,,,canonical match,0
+requested_source,ktime_get_mono_fast_ns,1,,,canonical match,0
+requested_source,ktime_get_raw,1,,,canonical match,0
+requested_source,ktime_get_raw_fast_ns,1,,,canonical match,0
+requested_source,ktime_get_ts64,1,,,canonical match,0
+requested_source,lapic_shutdown,1,,,canonical match,0
+requested_source,legacy_pm_power_off,1,,,canonical match,0
+requested_source,link_path_walk,1,,,canonical match,0
+requested_source,lookup_dcache,1,,,canonical match,0
+requested_source,lookup_fast,1,,,canonical match,0
+requested_source,lookup_noperm_common,1,,,canonical match,0
+requested_source,lookup_one_qstr_excl,1,,,canonical match,0
+requested_source,lookup_open,1,,,canonical match,0
+requested_source,m_show,1,,,canonical match,0
+requested_source,mapping_seek_hole_data,1,,,canonical match,0
+requested_source,mempool_free,1,,,canonical match,0
+requested_source,migrate_task_rq_dl,1,,,canonical match,0
+requested_source,mounts_poll,1,,,canonical match,0
+requested_source,move_queued_task,1,,,canonical match,0
+requested_source,move_queued_task_locked,1,,,canonical match,0
+requested_source,mp_irqdomain_alloc,1,,,canonical match,0
+requested_source,mp_register_ioapic,1,,,canonical match,0
+requested_source,msg_submit,1,,,canonical match,0
+requested_source,multi_cpu_stop,1,,,canonical match,0
+requested_source,native_init_IRQ,1,,,canonical match,0
+requested_source,native_kick_ap,1,,,canonical match,0
+requested_source,native_machine_halt,1,,,canonical match,0
+requested_source,native_machine_power_off,1,,,canonical match,0
+requested_source,native_machine_restart,1,,,canonical match,0
+requested_source,native_machine_shutdown,1,,,canonical match,0
+requested_source,native_restore_boot_irq_mode,1,,,canonical match,0
+requested_source,native_smp_prepare_cpus,1,,,canonical match,0
+requested_source,native_stop_other_cpus,1,,,canonical match,0
+requested_source,nbcon_emit_next_record,1,,,canonical match,0
+requested_source,nbcon_emit_one,1,,,canonical match,0
+requested_source,new_slab,1,,,canonical match,0
+requested_source,notifier_call_chain,1,,,canonical match,0
+requested_source,notify_change,1,,,canonical match,0
+requested_source,ns_get_name,1,,,canonical match,0
+requested_source,offset_dir_lookup,1,,,canonical match,0
+requested_source,offset_readdir,1,,,canonical match,0
+requested_source,parse_probe_arg,1,,,canonical match,0
+requested_source,parse_topology,1,,,canonical match,0
+requested_source,path_from_stashed,1,,,canonical match,0
+requested_source,path_mount,1,,,canonical match,0
+requested_source,path_openat,1,,,canonical match,0
+requested_source,path_umount,1,,,canonical match,0
+requested_source,perf_adjust_freq_unthr_context,1,,,canonical match,0
+requested_source,perf_adjust_freq_unthr_events,1,,,canonical match,0
+requested_source,perf_adjust_period,1,,,canonical match,0
+requested_source,perf_clear_dirty_counters,1,,,canonical match,0
+requested_source,perf_ctx_disable,1,,,canonical match,0
+requested_source,perf_ctx_enable,1,,,canonical match,0
+requested_source,perf_ctx_sched_task_cb,1,,,canonical match,0
+requested_source,perf_event_aux_pause,1,,,canonical match,0
+requested_source,perf_event_mmap,1,,,canonical match,0
+requested_source,perf_event_sync_stat,1,,,canonical match,0
+requested_source,perf_event_task_output,1,,,canonical match,0
+requested_source,perf_event_throttle,1,,,canonical match,0
+requested_source,perf_event_unthrottle,1,,,canonical match,0
+requested_source,perf_event_update_userpage,1,,,canonical match,0
+requested_source,perf_get_aux_event,1,,,canonical match,0
+requested_source,perf_log_throttle,1,,,canonical match,0
+requested_source,perf_mux_hrtimer_handler,1,,,canonical match,0
+requested_source,perf_output_read,1,,,canonical match,0
+requested_source,perf_output_sample,1,,,canonical match,0
+requested_source,perf_pmu_sched_task,1,,,canonical match,0
+requested_source,perf_swevent_hrtimer,1,,,canonical match,0
+requested_source,perf_trace_add,1,,,canonical match,0
+requested_source,perf_trace_del,1,,,canonical match,0
+requested_source,perf_trace_destroy,1,,,canonical match,0
+requested_source,perf_trace_event_init,1,,,canonical match,0
+requested_source,perf_trace_event_unreg,1,,,canonical match,0
+requested_source,perf_try_init_event,1,,,canonical match,0
+requested_source,perf_uprobe_destroy,1,,,canonical match,0
+requested_source,pick_link,1,,,canonical match,0
+requested_source,pick_next_task_fair,1,,,canonical match,0
+requested_source,pick_task_dl,1,,,canonical match,0
+requested_source,pin_kill,1,,,canonical match,0
+requested_source,pipe_poll,1,,,canonical match,0
+requested_source,platform_probe,1,,,canonical match,0
+requested_source,platform_remove,1,,,canonical match,0
+requested_source,platform_shutdown,1,,,canonical match,0
+requested_source,power_supply_property_is_writeable,1,,,canonical match,0
+requested_source,print_event_fields,1,,,canonical match,0
+requested_source,print_hex_fmt,1,,,canonical match,0
+requested_source,print_raw_fmt,1,,,canonical match,0
+requested_source,print_trace_fmt,1,,,canonical match,0
+requested_source,print_trace_line,1,,,canonical match,0
+requested_source,probe_event_enable,1,,,canonical match,0
+requested_source,proc_lookupfd_common,1,,,canonical match,0
+requested_source,proc_map_files_readdir,1,,,canonical match,0
+requested_source,proc_ns_dir_readdir,1,,,canonical match,0
+requested_source,proc_ns_get_link,1,,,canonical match,0
+requested_source,proc_pid_readdir,1,,,canonical match,0
+requested_source,proc_pident_readdir,1,,,canonical match,0
+requested_source,proc_readdir_de,1,,,canonical match,0
+requested_source,proc_reg_get_unmapped_area,1,,,canonical match,0
+requested_source,proc_reg_llseek,1,,,canonical match,0
+requested_source,proc_reg_mmap,1,,,canonical match,0
+requested_source,proc_reg_open,1,,,canonical match,0
+requested_source,proc_reg_poll,1,,,canonical match,0
+requested_source,proc_reg_read,1,,,canonical match,0
+requested_source,proc_reg_read_iter,1,,,canonical match,0
+requested_source,proc_reg_release,1,,,canonical match,0
+requested_source,proc_reg_unlocked_ioctl,1,,,canonical match,0
+requested_source,proc_reg_write,1,,,canonical match,0
+requested_source,proc_single_show,1,,,canonical match,0
+requested_source,proc_task_readdir,1,,,canonical match,0
+requested_source,process_scheduled_works,1,,,canonical match,0
+requested_source,process_unwind_deferred,1,,,canonical match,0
+requested_source,procfs_procmap_ioctl,1,,,canonical match,0
+requested_source,ps2_do_sendbyte,1,,,canonical match,0
+requested_source,psmouse_resync,1,,,canonical match,0
+requested_source,push_cpu_stop,1,,,canonical match,0
+requested_source,push_dl_task,1,,,canonical match,0
+requested_source,push_rt_task,1,,,canonical match,0
+requested_source,put_fs_context,1,,,canonical match,0
+requested_source,put_link,1,,,canonical match,0
+requested_source,put_prev_set_next_task,1,,,canonical match,0
+requested_source,put_prev_task_fair,1,,,canonical match,0
+requested_source,rb_get_reader_page,1,,,canonical match,0
+requested_source,rb_simple_write,1,,,canonical match,0
+requested_source,rcu_tasks_invoke_cbs,1,,,canonical match,0
+requested_source,rcu_tasks_one_gp,1,,,canonical match,0
+requested_source,rcu_tasks_wait_gp,1,,,canonical match,0
+requested_source,really_probe,1,,,canonical match,0
+requested_source,reconfigure_super,1,,,canonical match,0
+requested_source,redraw_screen,1,,,canonical match,0
+requested_source,register_for_each_vma,1,,,canonical match,0
+requested_source,register_ftrace_function,1,,,canonical match,0
+requested_source,register_trace_uprobe,1,,,canonical match,0
+requested_source,release_nodes,1,,,canonical match,0
+requested_source,release_one_tty,1,,,canonical match,0
+requested_source,release_probe,1,,,canonical match,0
+requested_source,release_tty,1,,,canonical match,0
+requested_source,remote_function,1,,,canonical match,0
+requested_source,remove_vma,1,,,canonical match,0
+requested_source,requeue_delayed_entity,1,,,canonical match,0
+requested_source,resend_irqs,1,,,canonical match,0
+requested_source,reset_disabled_cpu_buffer,1,,,canonical match,0
+requested_source,reset_palette,1,,,canonical match,0
+requested_source,rhashtable_free_and_destroy,1,,,canonical match,0
+requested_source,rhashtable_insert_slow,1,,,canonical match,0
+requested_source,rht_deferred_worker,1,,,canonical match,0
+requested_source,ring_buffer_poll_wait,1,,,canonical match,0
+requested_source,ring_buffer_wait,1,,,canonical match,0
+requested_source,rmap_walk_anon,1,,,canonical match,0
+requested_source,rt_mutex_setprio,1,,,canonical match,0
+requested_source,s_show.7593,1,,,canonical match,0
+requested_source,s_start.7590,1,,,canonical match,0
+requested_source,sched_cgroup_fork,1,,,canonical match,0
+requested_source,sched_change_begin,1,,,canonical match,0
+requested_source,sched_change_end,1,,,canonical match,0
+requested_source,sched_exec,1,,,canonical match,0
+requested_source,sched_tick,1,,,canonical match,0
+requested_source,select_task_rq,1,,,canonical match,0
+requested_source,seq_read_iter,1,,,canonical match,0
+requested_source,seq_show,1,,,canonical match,0
+requested_source,serial8250_backup_timeout,1,,,canonical match,0
+requested_source,serial8250_em485_handle_start_tx,1,,,canonical match,0
+requested_source,serial8250_em485_handle_stop_tx,1,,,canonical match,0
+requested_source,serial8250_stop_tx,1,,,canonical match,0
+requested_source,serial8250_timeout,1,,,canonical match,0
+requested_source,serial8250_tx_chars,1,,,canonical match,0
+requested_source,serial_8250_overrun_backoff_work,1,,,canonical match,0
+requested_source,serio_destroy_port,1,,,canonical match,0
+requested_source,serio_handle_event,1,,,canonical match,0
+requested_source,serio_reconnect_port,1,,,canonical match,0
+requested_source,set_cpus_allowed_force,1,,,canonical match,0
+requested_source,set_cursor,1,,,canonical match,0
+requested_source,set_load_weight,1,,,canonical match,0
+requested_source,set_next_task_fair,1,,,canonical match,0
+requested_source,set_origin,1,,,canonical match,0
+requested_source,set_rq_offline,1,,,canonical match,0
+requested_source,set_rq_online,1,,,canonical match,0
+requested_source,set_task_cpu,1,,,canonical match,0
+requested_source,set_tracer_flag,1,,,canonical match,0
+requested_source,setup_APIC_timer,1,,,canonical match,0
+requested_source,setup_IO_APIC,1,,,canonical match,0
+requested_source,setup_local_APIC,1,,,canonical match,0
+requested_source,show_mountinfo,1,,,canonical match,0
+requested_source,show_smap,1,,,canonical match,0
+requested_source,show_vfsmnt,1,,,canonical match,0
+requested_source,show_vfsstat,1,,,canonical match,0
+requested_source,shrink_folio_list,1,,,canonical match,0
+requested_source,shrink_slab,1,,,canonical match,0
+requested_source,simple_offset_rename,1,,,canonical match,0
+requested_source,simple_offset_rename_exchange,1,,,canonical match,0
+requested_source,smp_call_on_cpu_callback,1,,,canonical match,0
+requested_source,smp_init,1,,,canonical match,0
+requested_source,smpboot_thread_fn,1,,,canonical match,0
+requested_source,software_node_get_name_prefix,1,,,canonical match,0
+requested_source,software_node_get_next_child,1,,,canonical match,0
+requested_source,software_node_get_parent,1,,,canonical match,0
+requested_source,software_node_get_reference_args,1,,,canonical match,0
+requested_source,software_node_graph_get_next_endpoint,1,,,canonical match,0
+requested_source,special_mapping_mremap,1,,,canonical match,0
+requested_source,splice_from_pipe_next,1,,,canonical match,0
+requested_source,splice_to_pipe,1,,,canonical match,0
+requested_source,srcu_invoke_callbacks,1,,,canonical match,0
+requested_source,start_secondary,1,,,canonical match,0
+requested_source,startup_ioapic_irq,1,,,canonical match,0
+requested_source,state_synced_store,1,,,canonical match,0
+requested_source,stop_this_cpu,1,,,canonical match,0
+requested_source,stop_tty,1,,,canonical match,0
+requested_source,sugov_update_single_perf,1,,,canonical match,0
+requested_source,super_cache_count,1,,,canonical match,0
+requested_source,super_cache_scan,1,,,canonical match,0
+requested_source,switched_from_dl,1,,,canonical match,0
+requested_source,switched_from_fair,1,,,canonical match,0
+requested_source,switching_from_fair,1,,,canonical match,0
+requested_source,sync_filesystem,1,,,canonical match,0
+requested_source,sync_fs_one_sb,1,,,canonical match,0
+requested_source,sync_hw_clock,1,,,canonical match,0
+requested_source,sync_lazytime,1,,,canonical match,0
+requested_source,sys_off_notify,1,,,canonical match,0
+requested_source,syscore_shutdown,1,,,canonical match,0
+requested_source,sysfs_create_bin_file,1,,,canonical match,0
+requested_source,sysfs_create_dir_ns,1,,,canonical match,0
+requested_source,sysfs_create_file_ns,1,,,canonical match,0
+requested_source,sysfs_kf_bin_llseek,1,,,canonical match,0
+requested_source,sysfs_kf_bin_mmap,1,,,canonical match,0
+requested_source,sysfs_kf_bin_open,1,,,canonical match,0
+requested_source,sysfs_kf_bin_read,1,,,canonical match,0
+requested_source,sysfs_kf_bin_write,1,,,canonical match,0
+requested_source,sysfs_kf_read,1,,,canonical match,0
+requested_source,sysfs_kf_seq_show,1,,,canonical match,0
+requested_source,sysfs_kf_write,1,,,canonical match,0
+requested_source,t_show,1,,,canonical match,0
+requested_source,t_show_triggers,1,,,canonical match,0
+requested_source,take_cpu_down,1,,,canonical match,0
+requested_source,takedown_cpu,1,,,canonical match,0
+requested_source,task_contending,1,,,canonical match,0
+requested_source,task_non_contending,1,,,canonical match,0
+requested_source,task_sched_runtime,1,,,canonical match,0
+requested_source,task_tick_fair,1,,,canonical match,0
+requested_source,task_work_run,1,,,canonical match,0
+requested_source,thaw_super_locked,1,,,canonical match,0
+requested_source,thermal_zone_device_resume,1,,,canonical match,0
+requested_source,thermal_zone_set_trips,1,,,canonical match,0
+requested_source,tick_handle_periodic_broadcast,1,,,canonical match,0
+requested_source,timekeeping_forward_now,1,,,canonical match,0
+requested_source,timer_interrupt,1,,,canonical match,0
+requested_source,timer_irq_works,1,,,canonical match,0
+requested_source,tk_setup_internals,1,,,canonical match,0
+requested_source,touch_atime,1,,,canonical match,0
+requested_source,trace_call_bpf,1,,,canonical match,0
+requested_source,trace_define_field,1,,,canonical match,0
+requested_source,trace_event_buffer_commit,1,,,canonical match,0
+requested_source,trace_find_event_field,1,,,canonical match,0
+requested_source,trace_probe_print_args,1,,,canonical match,0
+requested_source,trace_remove_event_call,1,,,canonical match,0
+requested_source,trace_user_fault_read,1,,,canonical match,0
+requested_source,tracefs_syscall_mkdir,1,,,canonical match,0
+requested_source,tracefs_syscall_rmdir,1,,,canonical match,0
+requested_source,tracepoint_add_func,1,,,canonical match,0
+requested_source,tracepoint_probe_unregister,1,,,canonical match,0
+requested_source,tracing_open_pipe,1,,,canonical match,0
+requested_source,tracing_read_pipe,1,,,canonical match,0
+requested_source,tracing_release,1,,,canonical match,0
+requested_source,tracing_release_pipe,1,,,canonical match,0
+requested_source,tracing_set_tracer,1,,,canonical match,0
+requested_source,tracing_splice_read_pipe,1,,,canonical match,0
+requested_source,tracing_stats_read,1,,,canonical match,0
+requested_source,tracing_thresh_write,1,,,canonical match,0
+requested_source,traverse,1,,,canonical match,0
+requested_source,trigger_process_regex,1,,,canonical match,0
+requested_source,trigger_show,1,,,canonical match,0
+requested_source,truncate_cleanup_folio,1,,,canonical match,0
+requested_source,truncate_inode_partial_folio,1,,,canonical match,0
+requested_source,try_to_wake_up,1,,,canonical match,0
+requested_source,ttwu_do_activate,1,,,canonical match,0
+requested_source,tty_buffer_flush,1,,,canonical match,0
+requested_source,tty_ldisc_hangup,1,,,canonical match,0
+requested_source,tty_ldisc_kill,1,,,canonical match,0
+requested_source,tty_ldisc_reinit,1,,,canonical match,0
+requested_source,tty_read,1,,,canonical match,0
+requested_source,tty_release,1,,,canonical match,0
+requested_source,tty_wakeup,1,,,canonical match,0
+requested_source,tx_tick,1,,,canonical match,0
+requested_source,txdone_hrtimer,1,,,canonical match,0
+requested_source,uevent_show,1,,,canonical match,0
+requested_source,umh_complete,1,,,canonical match,0
+requested_source,unlock_ExtINT_logic,1,,,canonical match,0
+requested_source,unmask_threaded_irq,1,,,canonical match,0
+requested_source,unregister_ftrace_function,1,,,canonical match,0
+requested_source,unregister_ftrace_function_probe_func,1,,,canonical match,0
+requested_source,update_event_fields,1,,,canonical match,0
+requested_source,update_load_avg,1,,,canonical match,0
+requested_source,uprobe_handle_trampoline,1,,,canonical match,0
+requested_source,vfs_create,1,,,canonical match,0
+requested_source,vfs_get_tree,1,,,canonical match,0
+requested_source,vfs_kern_mount,1,,,canonical match,0
+requested_source,vfs_mkdir,1,,,canonical match,0
+requested_source,vfs_mknod,1,,,canonical match,0
+requested_source,vfs_parse_fs_param,1,,,canonical match,0
+requested_source,vfs_rmdir,1,,,canonical match,0
+requested_source,vfs_tmpfile,1,,,canonical match,0
+requested_source,vfs_unlink,1,,,canonical match,0
+requested_source,visit_groups_merge,1,,,canonical match,0
+requested_source,vma_mmu_pagesize,1,,,canonical match,0
+requested_source,vpanic,1,,,canonical match,0
+requested_source,wait_task_inactive,1,,,canonical match,0
+requested_source,wake_up_new_task,1,,,canonical match,0
+requested_source,wakeup_preempt,1,,,canonical match,0
+requested_source,walk_page_range_mm_unsafe,1,,,canonical match,0
+requested_source,walk_page_test,1,,,canonical match,0
+requested_source,walk_pgd_range,1,,,canonical match,0
+requested_source,walk_pte_range_inner,1,,,canonical match,0
+requested_source,watchdog_check_skew,1,,,canonical match,0
+requested_source,work_for_cpu_fn,1,,,canonical match,0
+requested_source,x86_64_probe_apic,1,,,canonical match,0
+requested_source,x86_perf_event_set_period,1,,,canonical match,0
+requested_source,x86_pmu_aux_output_match,1,,,canonical match,0
+requested_source,x86_pmu_cancel_txn,1,,,canonical match,0
+requested_source,x86_pmu_check_period,1,,,canonical match,0
+requested_source,x86_pmu_commit_txn,1,,,canonical match,0
+requested_source,x86_pmu_disable_all,1,,,canonical match,0
+requested_source,x86_pmu_disable_event,1,,,canonical match,0
+requested_source,x86_pmu_enable,1,,,canonical match,0
+requested_source,x86_pmu_event_init,1,,,canonical match,0
+requested_source,x86_pmu_start_txn,1,,,canonical match,0
+requested_source,x86_release_hardware,1,,,canonical match,0
+requested_source,x86_reserve_hardware,1,,,canonical match,0
+requested_source,xas_alloc,1,,,canonical match,0
+requested_source,xas_create,1,,,canonical match,0
+requested_source,xas_free_nodes,1,,,canonical match,0
+requested_source,xas_store,1,,,canonical match,0
+requested_source,zhaoxin_pmu_disable_event,1,,,canonical match,0
+requested_source,zhaoxin_pmu_enable_event,1,,,canonical match,0
+requested_source,__uart_start,1,,,canonical match,0
+global_cell,__acpi_register_gsi,1,indexed,unchanged,source observation; storage closure unproved,0
+global_cell,ftrace_trace_function,1,indexed,unchanged,source observation; storage closure unproved,0
+global_cell,delay_fn,10,indexed,unchanged,source observation; storage closure unproved,0
+summary,native_local_irq_save current IR entry,0,,,absent,0
+summary,unread source definitions,20049,,,scope remains incomplete,0
+summary,function-initialized globals,4407,,,physical candidate census; not callable binding count,0
+summary,discarded addressability markers,4375,,,retention data; not runtime binding count,0
+summary,prepared inventory entries,21625,,,no native_local_irq_save entry,0
+WK readback,093522Z own bodies,92,,,unchanged; no new execution,0
+WK readback,093522Z closures,77,,,unchanged; no new execution,0

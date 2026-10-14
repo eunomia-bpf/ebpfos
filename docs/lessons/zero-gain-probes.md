@@ -436,3 +436,14 @@ Baseline and nullable/short callers reject; 2,048 separate-native pairs match.
 Four actual source contracts change with identical instructions, pending WK.
 
 V’s [typed writer boundary readback/CSV](../../experiments/v-verifier/TYPED-WRITER-BOUNDARY-20261013.md) reads all thirteen WK `084455Z` receipts before landing a root-contract candidate. Every rejection is at a call into one of ten shared callees, rather than at the root’s writer parameter. The root candidate is withheld: it would leave the actual failing edge unchanged. The source checks and compressed receipts preserve zero admissions and no new KVM execution. Diagnose the named call instruction before treating a changed root contract as a repair.
+
+The [SC prerequisite scan/CSV](../../experiments/sc-static-calls/TARGET-PREREQUISITES-20261014.md)
+checks all 78 retained native providers before landing a C-frame scratch rule.
+Only `native_local_irq_save` changes classification, and that entry is absent
+from WK's native-stage IR and retained prepared inventory. The unused-provider
+candidate is withheld. Published retirement blocks a final-IR reread; the
+retained inventory supplies the name check without rebuilding or copying IR.
+The 942-name source query likewise finds delay storage already indexable;
+4375 retention cells are not runtime bindings, and native symbol lookup still
+prevents an escape proof. Neither result closes a target set or admits code.
+Raw: `results/sc-target-prerequisites-20261014/`.
