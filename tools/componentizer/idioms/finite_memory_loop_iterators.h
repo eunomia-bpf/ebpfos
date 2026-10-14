@@ -2,6 +2,7 @@
 #pragma once
 #include "periodic_read_loops.h"
 #include "source_call_field_writes.h"
+#include "../native_import_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/DIBuilder.h"
@@ -189,10 +190,10 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     auto *newType=FunctionType::get(i32,{ptr,i32,i32},false);
     auto *nextType=FunctionType::get(ptr,{ptr},false);
     auto *destroyType=FunctionType::get(Type::getVoidTy(context),{ptr},false);
-    for (auto [name,type]:{std::pair{"bpf_iter_num_new",newType},std::pair{"bpf_iter_num_next",nextType},
-                          std::pair{"bpf_iter_num_destroy",destroyType}})
-      if (auto *existing=module.getFunction(name);existing &&
-          (!existing->isDeclaration() || existing->getFunctionType()!=type || existing->getSection()!=".ksyms"))return false;
+    auto initializeName=nativeImportName(module,"bpf_iter_num_new",newType);
+    auto nextName=nativeImportName(module,"bpf_iter_num_next",nextType);
+    auto destroyName=nativeImportName(module,"bpf_iter_num_destroy",destroyType);
+    if (!initializeName || !nextName || !destroyName)return false;
     if (!preheader)preheader=SplitEdge(loop.getLoopPredecessor(),header,&dominance,&loops);
     auto *original=source.getSubprogram();DIBuilder debug(module,true);
     auto *file=original ? original->getFile() : debug.createFile("finite_memory_loop_iterators", ".");
@@ -209,9 +210,9 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
           debug.createSubroutineType(debug.getOrCreateTypeArray(types)),1,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
       return function;
     };
-    auto *initialize=declaration("bpf_iter_num_new",newType,{integer,iteratorPointer,integer,integer});
-    auto *next=declaration("bpf_iter_num_next",nextType,{debug.createPointerType(integer,64),iteratorPointer});
-    auto *destroy=declaration("bpf_iter_num_destroy",destroyType,{nullptr,iteratorPointer});
+    auto *initialize=declaration(*initializeName,newType,{integer,iteratorPointer,integer,integer});
+    auto *next=declaration(*nextName,nextType,{debug.createPointerType(integer,64),iteratorPointer});
+    auto *destroy=declaration(*destroyName,destroyType,{nullptr,iteratorPointer});
     IRBuilder<> allocation(&*source.getEntryBlock().getFirstInsertionPt());
     auto *storage=allocation.CreateAlloca(ArrayType::get(allocation.getInt64Ty(),digits),nullptr,"loop.iterators");
     storage->setAlignment(Align(8));

@@ -30,6 +30,12 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Native iterator imports](../../experiments/u-imports/native-iterator-imports-20261014/analysis.md)
+use libbpf’s existing function-name flavor when a retained source definition
+occupies a generated native declaration’s name. Original bodies and references
+stay intact; native prototype checks and verifier limits remain unchanged.
+A conflicting generated declaration refuses before mutation.
+
 [Independent and nested finite loops](../../experiments/u-imports/nested-source-loops-20261014/analysis.md)
 plan source bounds before mutation and lower children before parents. Each
 child must have its own finite-state proof, and removing known natural

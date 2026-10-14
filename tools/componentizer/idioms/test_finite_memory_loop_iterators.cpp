@@ -96,5 +96,26 @@ int main(int argc,char **argv) {
     bool passed=bits==test.bits && before==after;errors+=!passed;
     std::cout<<test.name<<','<<bits<<','<<passed<<'\n';
   }
-  std::cout<<"COMPLETED,"<<cases.size()<<",errors,"<<errors<<'\n';return errors ? 1 : 0;
+  unsigned importCases=0;
+  for (auto [name,setup,expected]:std::vector<std::tuple<const char *,const char *,const char *>>{
+      {"empty_import","","native"},
+      {"compatible_import","declare i32 @native(ptr) section \".ksyms\"\n","native"},
+      {"source_body","define i32 @native(ptr %p) {ret i32 7}\n"
+          "define i32 @caller(ptr %p) {%v=call i32 @native(ptr %p)\nret i32 %v}\n","native___ebpfos_compiler"},
+      {"other_declaration","declare void @native()\n","native___ebpfos_compiler"},
+      {"data_symbol","@native=global i32 7\n","native___ebpfos_compiler"},
+      {"compatible_flavor","define i32 @native(ptr %p) {ret i32 7}\n"
+          "declare i32 @native___ebpfos_compiler(ptr) section \".ksyms\"\n","native___ebpfos_compiler"},
+      {"occupied_flavor","define i32 @native(ptr %p) {ret i32 7}\n"
+          "define i32 @native___ebpfos_compiler(ptr %p) {ret i32 9}\n",nullptr}}) {
+    LLVMContext context;SMDiagnostic error;auto module=parseAssemblyString(setup,error,context);
+    if(!module){error.print(name,errs());return 2;}
+    std::string before,after;raw_string_ostream a(before),b(after);module->print(a,nullptr);a.flush();
+    auto *type=FunctionType::get(Type::getInt32Ty(context),{PointerType::getUnqual(context)},false);
+    auto selected=ebpfos::nativeImportName(*module,"native",type);
+    module->print(b,nullptr);b.flush();
+    bool passed=before==after && (expected ? selected && *selected==expected : !selected);
+    errors+=!passed;++importCases;std::cout<<name<<','<<(selected ? *selected : "refused")<<','<<passed<<'\n';
+  }
+  std::cout<<"COMPLETED,"<<cases.size()+importCases<<",errors,"<<errors<<'\n';return errors ? 1 : 0;
 }
