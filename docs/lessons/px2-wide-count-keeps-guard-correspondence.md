@@ -133,3 +133,7 @@ type change or an apparent count threshold.
 - [A branch walk retained a broad count](px2-branch-walk-count-range-budget.md).
 - [Changing direction exhausted stock verification work](px2-changing-direction-hits-verifier-budget.md).
 - [Narrow loop-counter arithmetic changed emitted proof structure](px2-loop-counter-width.md).
+
+## Indexed source guard recurrence, 2026-10-14
+
+The [55-row check/CSV](../../experiments/v-verifier/COMPOUND-BOUNDS-20261014.md) repeats this loss in `inat_get_avx_attribute`: source guards permit 32 rows/four columns, but independent W32/R64 masked copies leave a 1024-byte table indexed at 8160. Splitting Boolean guards and widening only IR both still reject. The existing predicate lowering now exposes one compiler-owned wide scalar cell for the dominating guard and original GEP; stock stack checks remain. A fresh unflagged extension avoids moving an original `nneg` promise onto rejected inputs. Final original-leaf KVM admits; the production-table differential matches 4,096 pairs. Host signed/unsigned, width, effect and earlier-extension controls pass. Raw failed/final IR, bytecode and logs: `results/v-compound-bounds-20261014/checks.tar.gz`; WK gain is pending.

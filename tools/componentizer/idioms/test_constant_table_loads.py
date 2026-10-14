@@ -161,6 +161,52 @@ def main():
     native = run('native-ir', ['llvm-dis-18', a.out / 'native.bc', '-o', '-'])
     native_fixed = run('native-fixed-ir', ['llvm-dis-18', a.out / 'native-fixed.bc', '-o', '-'])
     assert native.splitlines()[1:] == native_fixed.splitlines()[1:]
+    # Dense packed records are LLVM's equivalent representation of a nested
+    # pointer table. Preserve original addresses and NULL; refuse padding,
+    # mutable storage, excessive capacity and volatile accesses.
+    dense = IR.split('@ints', 1)[0] + '''
+@a = internal constant i64 12
+@b = internal constant i64 99
+@dense = internal constant <{[2 x ptr], [126 x ptr]}> <{[2 x ptr] [ptr @a, ptr @b], [126 x ptr] zeroinitializer}>
+@mutable = internal global <{[2 x ptr], [126 x ptr]}> zeroinitializer
+@capacity = internal constant <{[2 x ptr], [127 x ptr]}> zeroinitializer
+@padding = internal constant {i8, [128 x ptr]} zeroinitializer
+'''
+    for name, storage, operation in [('dense', 'dense', 'load'),
+            ('mutable', 'mutable', 'load'), ('capacity', 'capacity', 'load'),
+            ('padding', 'padding', 'load'), ('volatile', 'dense', 'load volatile')]:
+        dense += f'''define i64 @read_{name}(i64 %index) {{
+  %p = getelementptr [128 x ptr], ptr @{storage}, i64 0, i64 %index
+  %v = {operation} ptr, ptr %p
+  %empty = icmp eq ptr %v, null
+  br i1 %empty, label %null, label %read
+null:
+  ret i64 -1
+read:
+  %answer = load i64, ptr %v
+  ret i64 %answer
+}}
+'''
+    (a.out / 'dense-source.ll').write_text(dense)
+    run('dense-assemble', ['llvm-as-18', a.out / 'dense-source.ll', '-o', a.out / 'dense-source.bc'])
+    counts = json.loads(run('dense-lower', [*opt, a.out / 'dense-source.bc', '-o', a.out / 'dense-fixed.bc']))
+    assert counts == dict(pointer_table_loads=1, integer_table_loads=0, finite_global_reads=0, functions=1), counts
+    dense_text = run('dense-fixed-ir', ['llvm-dis-18', a.out / 'dense-fixed.bc', '-o', '-'])
+    assert 'load ptr' not in dense_text.split('@read_dense(', 1)[1].split('\n}', 1)[0]
+    for name in ('mutable', 'capacity', 'padding', 'volatile'):
+        assert 'load ' in dense_text.split('@read_' + name + '(', 1)[1].split('\n}', 1)[0]
+    dense_libraries = []
+    for label in ('dense-source', 'dense-fixed'):
+        run(label + '-host-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',
+            '-relocation-model=pic', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
+        run(label + '-host-library', ['clang-18', '-shared', a.out / (label + '.o'), '-o', a.out / (label + '.so')])
+        dense_libraries.append(ctypes.CDLL(str((a.out / (label + '.so')).resolve())))
+    for library in dense_libraries:
+        function = library.read_dense
+        function.argtypes, function.restype = [ctypes.c_int64], ctypes.c_int64
+        for base in (0, 1 << 61, -(1 << 61)):
+            for index in range(128):
+                assert function(base + index) == (12 if index == 0 else 99 if index == 1 else -1)
     # Larger narrow-integer tables keep at most 32 selectable scalar words.
     packed_ir = 'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\ntarget triple = "bpf"\n'
     packed_values = {}
@@ -274,6 +320,7 @@ def main():
         function_tables_excluded=True, native_unchanged=True, idempotent=True,
         packed_integer_host_cases=packed_cases, packed_selection_limit=32,
         bounded_cell_host_cases=bounded_cases,
+        dense_pointer_host_cases=384, dense_pointer_exclusions=4,
         packed_capacity_partial_volatile_atomic_excluded=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

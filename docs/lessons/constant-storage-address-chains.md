@@ -71,3 +71,7 @@ retain the old failed expectation and the prior-compiler control alongside
 the final passing suite; an invalid fourth source cell is never executed.
 
 Requiring the view's declared length to match the allocation would reject defined byte addresses and contradict the existing actual-storage rule. Correcting the test to compare only real cells preserves the source contract with small host-test effort; neither the old failed expectation nor its correction measures stock gain. This recurrence is the same allocation-versus-view trap, separate from the new [two-address selection](selected-constant-table-addresses.md).
+
+## Dense nested pointer storage, 2026-10-14
+
+The [AVX lookup check/CSV](../../experiments/v-verifier/COMPOUND-BOUNDS-20261014.md) finds a `[32 x [4 x ptr]]` view backed by packed `<{[8 x [4 x ptr]], [24 x [4 x ptr]]}>` initialized storage. The array matcher already allows 128 pointer cells; the equivalent dense-storage matcher stopped at 32. Reuse its exact field-offset/extent proof and existing equal-cell CFG sharing with the same 128-cell limit. Four host exclusions retain padding, mutable storage, volatile reads and excessive capacity. A diagnostic omitting this production pass admitted but differed in 170/4,096 results while libbpf skipped readonly pointer relocations; the corrected pass eliminates both table loads and matches all 4,096 native pairs. Failed and passing raw recipes remain in `results/v-compound-bounds-20261014/`.

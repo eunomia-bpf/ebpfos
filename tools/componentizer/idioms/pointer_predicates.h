@@ -4,9 +4,79 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
+// Reuse an index's ordinary integer extension in its source range check.
+// Otherwise instruction selection can guard one masked 32-bit copy and index
+// with a separately masked 64-bit copy, losing the checked register's range.
+inline unsigned widenIndexPredicates(llvm::Function &function) {
+  using namespace llvm;
+  if(function.isDeclaration())return 0;
+  DominatorTree dominators(function);
+  SmallVector<ICmpInst *,8> selected;
+  for(Instruction &instruction:instructions(function))
+    if(auto *compare=dyn_cast<ICmpInst>(&instruction);compare && compare->isRelational())
+      selected.push_back(compare);
+  unsigned changed=0;
+  for(ICmpInst *compare:selected) {
+    bool guard=llvm::any_of(compare->users(),[](User *user) {
+      if(auto *branch=dyn_cast<BranchInst>(user))return branch->isConditional();
+      auto *binary=dyn_cast<BinaryOperator>(user);
+      return binary && binary->getType()->isIntegerTy(1) && binary->hasOneUse() &&
+          (binary->getOpcode()==Instruction::And || binary->getOpcode()==Instruction::Or) &&
+          isa<BranchInst>(*binary->user_begin());
+    });
+    if(!guard)continue;
+    unsigned side=isa<ConstantInt>(compare->getOperand(1)) ? 0 : 1;
+    auto *bound=dyn_cast<ConstantInt>(compare->getOperand(1-side));
+    Value *value=compare->getOperand(side);
+    if(!bound || !value->getType()->isIntegerTy())continue;
+    unsigned bits=value->getType()->getIntegerBitWidth(),width=bits;
+    SmallVector<CastInst *,8> extensions;
+    for(User *user:value->users()) {
+      auto *extend=dyn_cast<CastInst>(user);
+      if(!extend || !(compare->isSigned() ? isa<SExtInst>(extend) : isa<ZExtInst>(extend)) ||
+          !extend->getType()->isIntegerTy())continue;
+      unsigned candidate=extend->getType()->getIntegerBitWidth();
+      bool index=llvm::any_of(extend->uses(),[](Use &use) {
+        auto *gep=dyn_cast<GetElementPtrInst>(use.getUser());
+        return gep && &use!=&gep->getOperandUse(0);
+      });
+      if(candidate<=bits || candidate>64 || !index ||
+          !dominators.dominates(compare,extend))continue;
+      width=std::max(width,candidate);extensions.push_back(extend);
+    }
+    if(width==bits)continue;
+    IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
+    auto *type=IntegerType::get(function.getContext(),width);
+    // Make a fresh, unflagged extension: moving an original nneg promise
+    // ahead of the source guard would introduce poison on its rejected arm.
+    Value *extended=compare->isSigned() ? builder.CreateSExt(value,type,"scalar.index") :
+        builder.CreateZExt(value,type,"scalar.index");
+    // A compiler-owned scalar cell preserves this one wide value through
+    // instruction selection, which otherwise narrows the comparison again.
+    // No source expression can name the cell; the source checks, accesses and
+    // integer value stay unchanged. Stock verification checks its stack uses.
+    IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+    auto *cell=entry.CreateAlloca(type,nullptr,"scalar.index.cell");cell->setAlignment(Align(8));
+    auto *bytes=builder.getInt64(width/8);
+    builder.CreateLifetimeStart(cell,bytes);
+    builder.CreateAlignedStore(extended,cell,Align(8));
+    auto *wide=builder.CreateAlignedLoad(type,cell,Align(8),"scalar.index.value");
+    wide->setVolatile(true);
+    builder.CreateLifetimeEnd(cell,bytes);
+    compare->setOperand(side,wide);
+    compare->setOperand(1-side,ConstantInt::get(type,compare->isSigned() ?
+        bound->getValue().sext(width) : bound->getValue().zext(width)));
+    for(CastInst *extend:extensions)if(extend->getType()==type) {
+      extend->replaceAllUsesWith(wide);extend->eraseFromParent();
+    }
+    ++changed;errs()<<"SCALAR_INDEX_PREDICATE "<<function.getName()<<'\n';
+  }
+  return changed;
+}
 // SelectionDAG can fold (p != NULL) | (q != NULL), or the corresponding
 // conjunction of zero tests, into an OR of the address registers. BPF retains
 // their pointer types: that operation is prohibited even when only its truth
@@ -28,6 +98,47 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
   };
   unsigned count=0;
   for (Function &function:module) {
+    count+=widenIndexPredicates(function);
+    // Keep source range checks as distinct branches. Combining their Boolean
+    // results loses the separate scalar bounds at an indexed access. Both
+    // comparisons and all preceding effects remain evaluated as before.
+    SmallVector<BranchInst *,8> ranges;
+    auto range=[](Value *value) -> ICmpInst * {
+      auto *compare=dyn_cast<ICmpInst>(value);
+      if(!compare || !compare->getOperand(0)->getType()->isIntegerTy())return nullptr;
+      unsigned bits=compare->getOperand(0)->getType()->getIntegerBitWidth();
+      if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
+      return isa<ConstantInt>(compare->getOperand(0)) ||
+          isa<ConstantInt>(compare->getOperand(1)) ? compare : nullptr;
+    };
+    for(Instruction &instruction:instructions(function)) {
+      auto *branch=dyn_cast<BranchInst>(&instruction);
+      if(!branch || !branch->isConditional() ||
+          branch->getSuccessor(0)==branch->getSuccessor(1))continue;
+      auto *binary=dyn_cast<BinaryOperator>(branch->getCondition());
+      if(!binary || !binary->hasOneUse() || !binary->getType()->isIntegerTy(1) ||
+          (binary->getOpcode()!=Instruction::Or && binary->getOpcode()!=Instruction::And))continue;
+      auto *left=range(binary->getOperand(0)),*right=range(binary->getOperand(1));
+      if(left && right && (left->isRelational() || right->isRelational()))ranges.push_back(branch);
+    }
+    for(BranchInst *branch:ranges) {
+      auto *binary=cast<BinaryOperator>(branch->getCondition());
+      auto *head=branch->getParent(),*yes=branch->getSuccessor(0),*no=branch->getSuccessor(1);
+      bool disjunction=binary->getOpcode()==Instruction::Or;
+      auto *rhs=BasicBlock::Create(module.getContext(),"scalar.predicate.rhs",&function,head->getNextNode());
+      IRBuilder<> next(rhs);next.SetCurrentDebugLocation(branch->getDebugLoc());
+      next.CreateCondBr(binary->getOperand(1),yes,no);
+      for(BasicBlock *target:{yes,no})for(PHINode &phi:target->phis()) {
+        int index=phi.getBasicBlockIndex(head);
+        if(index<0)continue;
+        if(target==(disjunction ? yes : no))phi.addIncoming(phi.getIncomingValue(index),rhs);
+        else phi.setIncomingBlock(index,rhs);
+      }
+      IRBuilder<> first(branch);first.SetCurrentDebugLocation(branch->getDebugLoc());
+      first.CreateCondBr(binary->getOperand(0),disjunction ? yes : rhs,disjunction ? rhs : no);
+      branch->eraseFromParent();binary->eraseFromParent();++count;
+      errs()<<"SCALAR_PREDICATE_CFG "<<function.getName()<<'\n';
+    }
     SmallVector<BinaryOperator *,8> selected;
     for (Instruction &instruction:instructions(function)) {
       auto *binary=dyn_cast<BinaryOperator>(&instruction);

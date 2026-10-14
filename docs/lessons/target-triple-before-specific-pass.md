@@ -52,3 +52,5 @@ it keeps the importer's target/prototype checks. Earlier time inputs were
 already lowered before storage and retain their existing recipe. The corrected
 wheel guests and unchanged time regression pass; source/destination contexts
 stay separate. This is an artifact-stage repair, not a verifier change.
+
+The October 14 [AVX lookup check/CSV](../../experiments/v-verifier/COMPOUND-BOUNDS-20261014.md) repeats the native-triple omission: BPF-only checked reads stay absent and a later retarget leaves a scalar dereference. Run the existing x86 instruction stage before BPF-specific type recovery, and include the production constant-table pass. Its storage folding also changes the independently verified root's BTF name; use the emitted name in the diagnostic runner. The failed attempts remain under `results/v-compound-bounds-20261014/`; the corrected original Linux differential matches 4,096 pairs.

@@ -48,7 +48,8 @@ All constant and variable byte offsets must be multiples of the cell stride.
 The same 32-word selection budget applies. This flattening excludes mixed
 records, partial scalar loads and misaligned offsets.
 
-The dense-storage check also applies to pointer loads, with a 32-cell limit.
+The dense-storage check also applies to pointer loads, with the same 128-cell
+limit and equal-cell sharing as nested pointer arrays.
 LLVM may represent an immutable pointer array as a packed record containing
 pointer fields and pointer arrays. Every leaf must have the exact loaded
 pointer type and be NULL or an existing constant data address; all field offsets

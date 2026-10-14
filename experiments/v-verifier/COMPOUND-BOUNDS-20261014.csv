@@ -1,0 +1,60 @@
+record,group,function,group_size,affected,source_boolean_checks,source_index_guards,packed_pointer_loads,baseline_rc,candidate_rc,newly_admitted,paired_cases,differences,detail
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,perf_arch_instruction_pointer,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,hw_breakpoint_arch_parse,41,1,1,0,0,-2,-2,0,,,open: failed to find BTF for extern 'init_top_pgt'
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",setup_xstate_cache,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",regs_query_register_name,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,load_direct_gdt,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",x86_match_cpu,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,disable_freq_invariance_workfn,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,topology_hotplug_apic,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,smp_prepare_cpus_common,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,get_MP_intsrc_index,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,init_cea_offsets,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,nr_processes,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,cpuhp_init_state,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,llc_populate_cpu_shard_id,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,nr_running,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,nr_context_switches,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,nr_iowait,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,init_sched_rt_class,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,cpudl_find,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,init_sched_dl_class,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",dirty_sched_domain_sysctl,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,percpu_is_read_locked,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,srcu_readers_active,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,init_timer_cpus,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,__futex_hash,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,cpus_peek_for_pending_ipi,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",set_ftrace_dump_on_oops,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,trace_set_buffer_entries,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",bpf_get_linfo_file_line,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,bpf_prog_get_stats,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,bpf_map_sum_elem_count,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",hash_cands,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,check_deadlock_ABBA,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,perf_event_init_all_cpus,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,hw_breakpoint_is_used,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,pgdat_balanced,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,zone_reclaimable_pages,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,refresh_zone_stat_thresholds,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",__inc_zone_page_state,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",__dec_zone_page_state,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",need_update,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,pfn_range_intersects_zones,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",kmalloc_size_roundup,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,__zone_set_pageset_high_and_batch,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,get_nr_inodes,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,get_nr_dirty_inodes,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,mnt_get_count,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,mnt_get_writers,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",acpi_get_entry_length,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,acpi_map_cpuid,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,acpi_processor_throttling_init,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,cppc_allow_fast_switch,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",acpi_get_psd_map,14,0,0,0,0,,,0,,,unchanged by selector
+WK_group,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,acpi_cpc_valid,41,0,0,0,0,,,0,,,unchanged by selector
+WK_group,"memory_bounds: invalid access to map value, value_size=# off=# size=#",inat_get_avx_attribute,14,1,1,2,2,-13,0,1,4096,0,full original leaf; no callers/callees substituted
+check,,host_predicates,,,,,,,,,1060,0,128 pointer + 932 range/effect/source-width controls; unchanged native IR; idempotent
+check,,host_dense_pointer_tables,,,,,,,,,384,0,defined and wrapped addresses; four exclusions
+check,,differential_without_table_pass,,,,,,,,,4096,170,executes but omits production constant-table lowering; no success claim
+check,,differential_named_production,,,,,,,,,4096,0,actual Linux function; 24 distinct results; native/BPF separate 4-vCPU KVM; no tightened entry contract

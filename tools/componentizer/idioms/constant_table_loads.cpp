@@ -106,10 +106,15 @@ std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
   Table result{nullptr, stride, {}, {}, {}, false};
   unsigned cells = !pointer && isPowerOf2_64(scalar->getIntegerBitWidth()) ?
       64 / scalar->getIntegerBitWidth() : 1;
+  // LLVM can merge a nested array's nonzero prefix and zero suffix into a
+  // packed record. Give that exact dense pointer storage the same 128-cell
+  // limit and equal-cell sharing as the nested-array matcher below.
+  unsigned limit = pointer ? 128 : 32 * cells;
+  result.nested = pointer;
   // A structural check ties every flattened cell to its actual LLVM storage
   // offset. No padding, partial loads, mixed fields or byte reinterpretation.
   auto flatten = [&](auto &&self, Constant *value, unsigned nesting) -> bool {
-    if (!value || nesting > 32 || result.values.size() >= 32 * cells) return false;
+    if (!value || nesting > 32 || result.values.size() >= limit) return false;
     Type *type = value->getType();
     if (type == scalar) {
       SmallPtrSet<Constant *, 8> seen;
@@ -120,7 +125,7 @@ std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
     auto *record = dyn_cast<StructType>(type);
     if ((!array && !record) || (record && record->isOpaque())) return false;
     uint64_t count = array ? array->getNumElements() : record->getNumElements();
-    if (!count || count > 32 * cells) return false;
+    if (!count || count > limit) return false;
     uint64_t begin = result.values.size();
     const StructLayout *fields = record ? layout.getStructLayout(record) : nullptr;
     for (unsigned i = 0; i < count; ++i) {
