@@ -51,7 +51,13 @@ __attribute__((noinline)) word read_link_with_output(struct list_head *head,word
 }
 __attribute__((noinline)) void store_bytes(void *destination,word a,word b) {
  unsigned char *p=destination;
- for(unsigned i=0;i<16;++i)p[i]=(unsigned char)((a>>(i&7))^(b>>(7-(i&7)))^(29*i));
+ for(unsigned i=0;i<16;++i) {
+  p[i]=(unsigned char)((a>>(i&7))^(b>>(7-(i&7)))^(29*i));
+#ifdef RECORD_OUTLINED_WRITER
+  if((a+i)&1)((volatile unsigned char *)p)[i]^=0x5a;
+  if((a+i)&2)((volatile unsigned char *)p)[i]+=3;
+#endif
+ }
 }
 __attribute__((noinline)) void forward_bytes(struct bytes *p,word a,word b) {
  store_bytes(p,a,b);

@@ -297,6 +297,13 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           if(!forwardView(*call,use,offset))return false;
           continue;
         }
+        if(uint64_t extent=requiredByteWriterExtent(*call,use)) {
+          // A required numeric span survives source-loop outlining. Cover
+          // every byte in this caller's mutable scalar storage; no pointer
+          // slots or qualified members acquire a writable byte view.
+          if(!scalarInterval(range,extent,value))return false;
+          writes=true;continue;
+        }
         if(uint64_t extent=requiredWriterDeclarationExtent(*call,use)) {
           // Scalar extents need scalar storage. A mixed record also needs
           // the callee's retained exact source subobject, checked by the

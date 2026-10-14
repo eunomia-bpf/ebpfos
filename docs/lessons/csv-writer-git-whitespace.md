@@ -158,3 +158,5 @@ again uses default CRLF. The private commit index rejects all 18 lines before
 commit or shared-index installation. LF normalization preserves every parsed
 field; the compressed raw retains the original CSV, diagnostic and equality
 check. Compiler controls and saved WK counts remain unchanged.
+
+V's [October 14 outlined-byte report/CSV](../../experiments/v-verifier/OUTLINED-BYTE-WRITERS-20261014.md) repeats CRLF. The staged check failed, but the tool's nonzero return was ignored and the dependent commit proceeded. Before pushing, the owned commit was amended with LF endings; all parsed rows match. `results/v-contract-regressions-20261014/csv-initial.gz` and `csv-whitespace-failure.log.gz` retain the original extract and actual diagnostic. Publication commands now stop on the checked return value; execution outcomes are unchanged.

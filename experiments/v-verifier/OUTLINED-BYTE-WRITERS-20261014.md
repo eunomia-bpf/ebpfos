@@ -1,0 +1,11 @@
+# Byte-writer requirements survive outlining
+
+| Group / rule | Size | Functions newly admitted | Differential test |
+| --- | ---: | --- | --- |
+| Saved UUID caller regressions: retain the exact numeric-array requirement across callback outlining and check the caller's complete mutable span | 2 | Scoped KVM: `uuid_parse`, `guid_parse`, including their actual specialized callees; containing WK gain pending | 2,048 separate native/eBPF KVM pairs, zero differences, 2,048 distinct results |
+
+Both baselines reject the nullable output at the real callee call. Both repaired loads pass, 1,606 processed instructions each. A one-byte output and NULL still reject at entry; their original `.text` bodies are identical to the admitted program. Two positive, four excluded and two missing/mismatched-descriptor host controls pass. The descriptor grants no allocation, pointer-slot authority or LLVM nonnull fact. Every actual callee and callback stays verified; no kernel, budget, per-CPU or KOperation change.
+
+LLVM 18.1.3/BPF v3; L1 image `533673dfcfd0`, separate native image `b068d04e3e74`. The representative extends the existing record-byte family with conditional volatile byte updates, comparing both complete byte folds, marker fields and linked-record observations. All nine named global bodies admit; 495 instructions processed. An initial call-types-only differential rejects a linked-pointer read as scalar and executes zero BPF cases; the final differential uses the production lowering pipeline. The legacy complete host suite fails the same unrelated `pointer_child` expectation with baseline and candidate; the focused outlined-span controls are reported separately.
+
+Raw receipts, source/compiler snapshots, failed candidates, commands and guest outputs are compressed under `results/v-contract-regressions-20261014/`; [key CSV](OUTLINED-BYTE-WRITERS-20261014.csv). WK's `184705Z` worklist selects 561 V bodies; its largest scalar-access group is 124. These two regression repairs are outside that BusyBox share. `acpi_ut_check_and_repair_ascii` still has the unconstrained diagnostic-count stop (`value_size=12 off=8 size=-1`). VMA's rotate leaf admits, but real callbacks 151/152 still stop at scalar pointer reloads at instruction 12, before calling rotate.

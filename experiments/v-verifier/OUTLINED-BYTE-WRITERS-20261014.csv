@@ -1,0 +1,60 @@
+group,function,metric,value,evidence
+UUID caller regressions,uuid_parse,candidate_load_rc,-22,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,candidate_processed,10,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,candidate_object_sha256,82520351ac80cfd99a978efaa290a85ed035aa18c6c07a30fff8864c5f950f62,results/v-contract-regressions-20261014/objects.json.gz
+UUID caller regressions,uuid_parse,candidate_stop,"10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,baseline_load_rc,-22,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,baseline_processed,10,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,baseline_object_sha256,82520351ac80cfd99a978efaa290a85ed035aa18c6c07a30fff8864c5f950f62,results/v-contract-regressions-20261014/objects.json.gz
+UUID caller regressions,uuid_parse,baseline_stop,"10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,candidate_load_rc,-22,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,candidate_processed,10,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,candidate_object_sha256,6e1e70b8c23a235548be3031f7b7d39699a8a1782d37a0707a99deab88dfa367,results/v-contract-regressions-20261014/objects.json.gz
+UUID caller regressions,guid_parse,candidate_stop,"10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,baseline_load_rc,-22,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,baseline_processed,10,results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,guid_parse,baseline_object_sha256,6e1e70b8c23a235548be3031f7b7d39699a8a1782d37a0707a99deab88dfa367,results/v-contract-regressions-20261014/objects.json.gz
+UUID caller regressions,guid_parse,baseline_stop,"10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",results/v-contract-regressions-20261014/records.json.gz
+UUID caller regressions,uuid_parse,final_load_rc,0,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,final_processed,1606,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,final_object_sha256,c1059661b96c12abd30e1dfe62ec9e46141a7fd36c9764bdd56d386eb448cd8e,results/v-contract-regressions-20261014/objects-final.json.gz
+UUID caller regressions,uuid_parse,checked_body,uuid_parse,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,checked_body,__ebpfos_constant_args___uuid_parse_2_1,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,checked_body,__ebpfos_constant_args___uuid_parse_2_1.bounded.step,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,checked_body,__ebpfos_read_8_a1,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,final_load_rc,0,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,final_processed,1606,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,final_object_sha256,5f1e710609114c50009f65ff83d01b5bf03553970012774e02791c99402716a9,results/v-contract-regressions-20261014/objects-final.json.gz
+UUID caller regressions,guid_parse,checked_body,guid_parse,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,checked_body,__ebpfos_constant_args___uuid_parse_2_0,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,checked_body,__ebpfos_constant_args___uuid_parse_2_0.bounded.step,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,guid_parse,checked_body,__ebpfos_read_8_a1,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,uuid_parse,one-byte_load_rc,-22,results/v-contract-regressions-20261014/records-controls.json.gz
+UUID caller regressions,uuid_parse,one-byte_processed,3,results/v-contract-regressions-20261014/records-controls.json.gz
+UUID caller regressions,uuid_parse,one-byte_object_sha256,6f9476952f9b8b0b2b315d959985f7c1892452fad753caea62abbbe83ce0f08c,results/v-contract-regressions-20261014/objects-controls.json.gz
+UUID caller regressions,uuid_parse,one-byte_stop,"4: (85) call pc+1; invalid access to map value, value_size=1 off=0 size=16; R2 min value is outside of the allowed memory range; Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",results/v-contract-regressions-20261014/records-controls.json.gz
+UUID caller regressions,uuid_parse,null_load_rc,-22,results/v-contract-regressions-20261014/records-controls.json.gz
+UUID caller regressions,uuid_parse,null_processed,3,results/v-contract-regressions-20261014/records-controls.json.gz
+UUID caller regressions,uuid_parse,null_object_sha256,e1cf828f78e5a8050411eeebed9c55393d5dc274deeb3d4d06791af9d22fa93a,results/v-contract-regressions-20261014/objects-controls.json.gz
+UUID caller regressions,uuid_parse,null_stop,2: (b7) r2 = 0                        ; R2=0; 3: (85) call pc+1; arg#1 is expected to be non-NULL; Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/v-contract-regressions-20261014/records-controls.json.gz
+representative differential,observe_bytes,entry,observe_bytes,results/v-contract-regressions-20261014/differential-final
+representative differential,observe_bytes,paired_cases,2048,results/v-contract-regressions-20261014/differential-final
+representative differential,observe_bytes,differences,0,results/v-contract-regressions-20261014/differential-final
+representative differential,observe_bytes,distinct_results,2048,results/v-contract-regressions-20261014/differential-final
+host outlined span controls,,outlined_callers,2,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+host outlined span controls,,excluded_callers,4,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+host outlined span controls,,missing_or_mismatched_contracts,2,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+host outlined span controls,,instructions_unchanged,True,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+host outlined span controls,,stock_admission_claim,False,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+host outlined span controls,,kvm_execution_claim,False,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz
+BusyBox worklist,,selected_V_bodies,561,docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv
+BusyBox worklist,,largest_scalar_group,124,docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv
+UUID caller regressions,,group_size,2,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,,scoped_newly_admitted,2,results/v-contract-regressions-20261014/records-final.json.gz
+UUID caller regressions,,WK_gain,pending containing full run,docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv
+remaining regression,acpi_ut_check_and_repair_ascii,current_stop,unconstrained diagnostic count: value_size=12 off=8 size=-1,results/v-contract-regressions-20261014/saved-receipts.tar.gz
+BusyBox worklist,vma_interval_tree_augment_rotate,current_scoped_stop,real cb151/152 scalar pointer loads at instruction 12; rotate leaf admits; callers do not,experiments/v-verifier/VMA-REAL-CALLERS-20261013.csv
+identities,L1,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,results/v-contract-regressions-20261014/differential-final/commands.json.gz
+identities,native,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-contract-regressions-20261014/differential-final/commands.json.gz
+identities,types.so,compiler_sha256,350dbc1ff882ee82dd963b781c3470bfcd182194e9bf234430e6b4e6a9077cf0,results/v-contract-regressions-20261014/compiler.tar.gz
+identities,loop-counts.so,compiler_sha256,3004f07ce67c5016c343bc18a35fa3c57bf6575a530ca392aa951fa9ee878713,results/v-contract-regressions-20261014/compiler.tar.gz

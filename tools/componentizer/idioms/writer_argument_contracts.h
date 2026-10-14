@@ -17,7 +17,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       !scope || !scope->getType())return 0;
   auto signature=scope->getType()->getTypeArray();
   if(signature.size()!=function.arg_size()+1)return 0;
-  struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;};
+  struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;bool byteWriter;};
   SmallVector<Requirement,4> writers;
   for(Argument &argument:function.args()) {
     auto *source=scalarArgumentSource(argument);
@@ -26,7 +26,11 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
         pointer->getDWARFAddressSpace())continue;
     uint64_t extent=instructionReaders ? instructionReaderByteExtent(argument,source) :
         writableEnclosingRecordExtent(argument,source);
-    if(!extent && !instructionReaders)extent=writableByteExtent(argument,source,includeLocal);
+    bool byteWriter=false;
+    if(!extent && !instructionReaders) {
+      extent=writableByteExtent(argument,source,includeLocal);
+      byteWriter=extent!=0;
+    }
     if(instructionReaders) {
       auto existing=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.instruction.reader.extent");
       if(existing.isStringAttribute() && existing.getValueAsString()==std::to_string(extent))continue;
@@ -45,7 +49,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       if(annotated)continue;
     }
     if(extent)writers.push_back({argument.getArgNo()+1,extent,
-        !instructionReaders || requiresIncomingMemoryObject(argument,extent),source});
+        !instructionReaders || requiresIncomingMemoryObject(argument,extent),source,byteWriter});
   }
   if(writers.empty())return 0;
   auto &context=function.getContext();
@@ -59,7 +63,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
   DenseMap<unsigned,DIType *> replacements;
   DenseMap<unsigned,bool> nonnull;
-  for(auto [index,extent,required,source]:writers) {
+  for(auto [index,extent,required,source,byteWriter]:writers) {
     DIType *storage=debug.createArrayType(extent*8,8,byte,
         debug.getOrCreateArray({debug.getOrCreateSubrange(0,extent)}));
     if(instructionReaders) {
@@ -104,8 +108,15 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
       scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
   scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
-  if(instructionReaders)for(auto [index,extent,required,source]:writers)
-    function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
+  for(auto [index,extent,required,source,byteWriter]:writers) {
+    if(instructionReaders)
+      function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
+    else if(byteWriter)
+      // Preserve this required numeric span when outlining hides the stores.
+      // The emitted array prototype checks it at every call; the original
+      // callee body remains independently verified.
+      function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.byte.writer.extent",std::to_string(extent)));
+  }
   return writers.size();
 }
 inline unsigned describeByteWriterParameters(llvm::Function &function,bool includeLocal=false) {
