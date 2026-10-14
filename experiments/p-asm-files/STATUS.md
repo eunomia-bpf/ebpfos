@@ -4,6 +4,16 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Split scalar record ABI/CSVs](native-record-abi-20261014.md):1 interface/10 roots,
+841 historical overlapping BusyBox paths. Compile3→5 (+2), no losses;
+189 original functions/all5,594 prior complete BTF graphs unchanged.
+KVM5,595 IDs (5,594+1), both register0; generic16,384 scalar-family pairs
+agree.24 host controls; no native entry tests. Admission among1,012 WK pending.
+WK `.build/p-native-record-abi-20261014/image-machine` SHA039a293b1d2f,
+`native-record-abi-20261014.def`; capture separate. P owns bindings/ABI;
+SC keeps indirect sets. Shared cleanup recovery uses the prior complete machine
+object in place and unchanged registration implementation; no kernel change.
+
 [Native ABI export composition/CSVs](native-adapter-compose-20261014.md):
 17 interfaces (15 packets/2 results),10 current members/993 original functions
 unchanged. Leading entries125 overlapping WK181433Z BusyBox paths;

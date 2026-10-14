@@ -47,6 +47,16 @@ metadata recognition and verifier success are separate results. The
 [recovered control record](../history/data/v-pointer-joins-20261009.tar.gz.md)
 retains that initial/final distinction. Runtime costs remain unmeasured.
 
+The [split scalar record ABI/CSVs](../../experiments/p-asm-files/native-record-abi-20261014.md)
+repeat this trap in native parameter materialization: Clang18 uses whole-address
+`dbg.assign` in controls and `dbg.declare` in the retained Linux setter.
+Recognize both only with complete actual entry stores before every observation.
+`DbgAssignIntrinsic` also subclasses `DbgValueInst`; exclude it from direct
+argument-value handling.24 host controls retain missing-marker, reversed-word,
+early-observation and contract refusals. The generic native/adapter KVM family
+matches16,384 pairs; ten Linux callers compile3→5, admission WK pending.
+Evidence: compressed `results/p-native-record-abi-20261014/`.
+
 ## Related lessons
 
 [Recovered parameter consistency](recovered-parameter-node-consistency.md),

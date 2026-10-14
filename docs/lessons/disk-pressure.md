@@ -394,6 +394,15 @@ Refresh the collector only after pushing the repair; current compiler/image
 inputs and budgets remain fixed. Raw is compressed inside the active full run’s
 `cache-gc-contention/` directory, cited by the linked analysis.
 
+The [split record ABI image/CSVs](../../experiments/p-asm-files/native-record-abi-20261014.md)
+find40 missing members in the previous live thin archive, plus its retired
+pahole executable. Rebuild the same1.31 tool and link the existing complete
+native machine object in place with only new wrapper/registration objects.
+Linux final link, complete5,594 old BTF-graph comparisons and KVM registration
+(5,594+1, both return0) validate that continuation; no canonical data copy or
+original-body rewrite. Compressed `missing-native-members.json.gz` and final
+commands remain under `results/p-native-record-abi-20261014/`.
+
 ## Graph payload mistaken for a command log, 2026-10-14
 
 The [WK preparation recovery and CSV](../history/wk-runs/wk-20261014T114931Z-load-preparation-recovery.md) reproduce `KeyError: rc` on real unit 597: the cache saver inspected the retained native source graph as a command receipt. The join stopped reporting after 100 preparations while its executor continued queued work, retaining 149 scratch directories and 9.44 GB. Retain auxiliary JSON unchanged, inspect exits only in command logs, and require command evidence; 23 preparation controls pass. Stop the affected controller before disk exhaustion, publish the inventory/compressed preparation outcomes before scratch retirement, then resume its frozen compilation and saved objects. A reproduction supports this diagnosis without pretending the unavailable live traceback was captured. No KVM admission follows from successful host preparation.

@@ -1,0 +1,11 @@
+function,before_compiled,after_compiled,before_stage,after_stage,before_message,after_message
+shmem_get_inode,False,False,types,types,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipefifo_fops,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipefifo_fops
+shmem_symlink,False,False,native-boundary,native-boundary,LLVM ERROR: native-set shmem_get_inode: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set shmem_get_inode: source ABI differs from matching-image FUNC_PROTO
+create_pipe_files,False,False,types,types,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipeanon_fops,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipeanon_fops
+atime_needs_update,True,True,compiled,compiled,,
+inode_update_time,True,True,compiled,compiled,,
+inode_set_ctime_current,False,False,native-boundary,types,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_ctime_xchg_skip: unmaterialized native function address in global initializer __tracepoint_ctime_xchg_skip
+setattr_copy,False,True,native-boundary,compiled,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO,
+notify_change,False,False,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+proc_pid_make_inode,True,True,compiled,compiled,,
+kernfs_refresh_inode,False,True,native-boundary,compiled,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO,

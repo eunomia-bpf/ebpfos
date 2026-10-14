@@ -78,8 +78,63 @@ int main(void) { for(word i=0;i<8192;i++) {
                         work / 'refused.bc', work / 'refused.def'], check=True, capture_output=True)
     assert json.loads(p.stdout)['exported'] == 0
     checks.append({'check': 'special register attribute refuses', 'exported': False})
+    record_input = '''typedef unsigned long word;
+struct result { long first; word second; };
+extern void observe(struct result *);
+__attribute__((noinline)) struct result original(word x, struct result value) {
+ observe(&value); return (struct result){(long)((word)value.first+x),value.second^x};
+}
+'''
+    check('complete record argument entry stores', record_input, exported=True)
+    (work/'record-valid.bc').write_bytes((work/'output.bc').read_bytes())
+    record_ir = subprocess.check_output(['llvm-dis-18', work/'source.bc', '-o', '-'], text=True)
+    (work/'record-driver.c').write_text('''typedef unsigned long word;
+struct result { long first; word second; };
+void observe(struct result *p) { p->first ^= 0x12345678; p->second *= 13; }
+extern struct result original(word,struct result);
+extern void __ebpfos_native_result_original(word,long,word,struct result *);
+int main(void) { for(word i=0;i<8192;i++) {
+ struct result input={(long)(i*17),i*29},a=original(i,input),b={0,0};
+ __ebpfos_native_result_original(i,input.first,input.second,&b);
+ if(a.first!=b.first || a.second!=b.second)return 1;
+ } return 0; }
+''')
+    subprocess.run(['clang-18','-no-pie',work/'record-valid.bc',work/'record-driver.c',
+                    '-o',work/'record-compare'],check=True,capture_output=True)
+    subprocess.run([work/'record-compare'],check=True)
+    checks.append({'check':'8192 complete record argument/result host pairs','pairs':8192})
+    check('record input cannot erase a contract',record_input,
+          definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\nNATIVE_ARG(original, 1, "arg:scalar")\n')
+    check('record input size-name contract refuses',record_input.replace('value','value__sz'))
+    check('direct prefix contract retained with record input',record_input,
+          definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\nNATIVE_ARG(original, 0, "arg:scalar")\n',exported=True)
+    def check_record_ir(label,text,exported=False):
+        (work/'record-input.ll').write_text(text)
+        (work/'native.def').write_text('NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\n')
+        p=subprocess.run([tool,work/'record-input.ll',work/'native.def',work/'names',
+                          work/'record-output.bc',work/'record-fragment.def'],check=True,capture_output=True)
+        assert json.loads(p.stdout)['exported']==int(exported),(label,p.stdout)
+        checks.append({'check':label,'exported':exported})
+    assert 'llvm.dbg.assign' in record_ir
+    check_record_ir('whole-address assignment marker supported',record_ir,True)
+    # Keep real stores and fragments, remove only the complete address marker.
+    missing='\n'.join(line for line in record_ir.splitlines()
+                      if '@llvm.dbg.assign(metadata i1 undef,' not in line)
+    check_record_ir('missing whole-record address marker refuses',missing)
+    swapped=record_ir.replace('store i64 %1,','store i64 %SWAP,').replace(
+        'store i64 %2,','store i64 %1,').replace('store i64 %SWAP,','store i64 %2,')
+    check_record_ir('reversed source record word order refuses',swapped)
+    prefix='  store i64 %1, ptr %4,'
+    assert prefix in record_ir
+    observed=record_ir.replace(prefix,'  call void @observe(ptr %4)\n'+prefix,1)
+    check_record_ir('record observed before complete initialization refuses',observed)
+    subprocess.run(['clang-18','-O1','-g','-Xclang','-fexperimental-assignment-tracking=disabled',
+                    '-emit-llvm','-c',work/'source.c','-o',work/'record-declare.bc'],check=True,capture_output=True)
+    declared=subprocess.check_output(['llvm-dis-18',work/'record-declare.bc','-o','-'],text=True)
+    assert 'llvm.dbg.declare' in declared
+    check_record_ir('whole-address declaration marker supported',declared,True)
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
-    print(f'{len(checks)} controls passed; 8192 host pairs; KVM execution remains separate')
+    print(f'{len(checks)} controls passed; 16384 host pairs; KVM execution remains separate')
 
 
 if __name__ == '__main__':

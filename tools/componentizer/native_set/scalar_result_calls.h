@@ -4,6 +4,22 @@
 #include "../btf_image_types.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
+inline bool scalarResultFields(ImageTypes &types, unsigned id,
+                               llvm::SmallVectorImpl<unsigned> &fields) {
+  auto *record = types.image.type(types.image.strip(id));
+  if (!record || !btf_is_struct(record) || record->size != 16 || btf_vlen(record) != 2)
+    return false;
+  for (unsigned i = 0; i < 2; ++i) {
+    auto member = btf_members(record)[i];
+    auto *field = types.image.type(types.image.strip(member.type));
+    if (btf_member_bitfield_size(record, i) || btf_member_bit_offset(record, i) != i * 64 ||
+        !field || !btf_is_int(field) || field->size != 8 ||
+        btf_int_bits(field) != 64 || btf_int_offset(field)) return false;
+  }
+  fields.push_back(btf_members(record)[0].type);
+  fields.push_back(btf_members(record)[1].type);
+  return true;
+}
 template<class Match, class Storage>
 inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
                                      ImageTypes &types, Match match, Storage storage) {
@@ -26,9 +42,12 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
     if (oldIds.size() != 1 || newIds.size() != 1) continue;
     auto *original = types.image.type(types.image.type(oldIds[0])->type);
     auto *physical = types.image.type(types.image.type(newIds[0])->type);
-    auto *result = dyn_cast<StructType>(source->getReturnType());
+    bool discarded = source->getReturnType()->isVoidTy();
+    auto *result = discarded ? StructType::get(module.getContext(),
+        {Type::getInt64Ty(module.getContext()), Type::getInt64Ty(module.getContext())}) :
+        dyn_cast<StructType>(source->getReturnType());
     unsigned count = source->arg_size();
-    if (!btf_is_func_proto(original) || !btf_is_func_proto(physical) || btf_vlen(original) != count ||
+    if (!btf_is_func_proto(original) || !btf_is_func_proto(physical) ||
         btf_vlen(physical) != count + 1 || physical->type || !result || result->isOpaque() ||
         result->isPacked() || result->getNumElements() != 2 ||
         !result->getElementType(0)->isIntegerTy(64) || !result->getElementType(1)->isIntegerTy(64) ||
@@ -42,11 +61,18 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
       valid &= !btf_member_bitfield_size(record, i) && btf_member_bit_offset(record, i) == i * 64 &&
           type && btf_is_int(type) && type->size == 8 && btf_int_bits(type) == 64 && !btf_int_offset(type);
     }
+    SmallVector<unsigned, 5> inputs;
+    for (unsigned i = 0; i < btf_vlen(original); ++i) {
+      unsigned type = btf_params(original)[i].type;
+      if (btf_vlen(original) == count || !scalarResultFields(types, type, inputs))
+        inputs.push_back(type);
+    }
+    if (inputs.size() != count) continue;
     SmallVector<Type *, 5> parameters;
     for (Argument &arg : source->args()) {
       unsigned i = arg.getArgNo(); parameters.push_back(arg.getType());
-      valid &= match(types, arg.getType(), btf_params(original)[i].type) &&
-          types.equivalent(btf_params(original)[i].type, btf_params(physical)[i].type) &&
+      valid &= match(types, arg.getType(), inputs[i]) &&
+          types.equivalent(inputs[i], btf_params(physical)[i].type) &&
           !arg.hasByValAttr() && !arg.hasStructRetAttr() && !arg.hasInAllocaAttr() && !arg.hasPreallocatedAttr() &&
           !arg.hasAttribute(Attribute::ByRef) && !arg.hasAttribute(Attribute::InReg);
     }
@@ -79,8 +105,9 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
       for (Use &argument : call->args()) arguments.push_back(argument.get());
       arguments.push_back(buffer); auto *replacement = builder.CreateCall(entry, arguments);
       replacement->setCallingConv(CallingConv::C); replacement->setAttributes(entry->getAttributes());
-      auto *value = builder.CreateLoad(result, buffer); builder.CreateLifetimeEnd(buffer, extent);
-      call->replaceAllUsesWith(value); call->eraseFromParent(); ++changed;
+      if (!discarded) call->replaceAllUsesWith(builder.CreateLoad(result, buffer));
+      builder.CreateLifetimeEnd(buffer, extent);
+      call->eraseFromParent(); ++changed;
     }
     source->eraseFromParent();
   }
