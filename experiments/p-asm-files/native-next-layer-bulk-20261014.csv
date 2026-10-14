@@ -29,7 +29,7 @@ nbcon_legacy_emit_next_record,155,selected,4,,
 printk_get_next_message,155,selected,4,,
 record_print_text,155,selected,3,,
 wake_q_add,155,selected,2,,
-__ebpfos_callback_43,136,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_callback_43,136,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __traceiter_mmap_lock_acquire_returned,136,selected,4,,
 __traceiter_mmap_lock_released,136,selected,3,,
 __traceiter_sched_set_state_tp,136,selected,3,,
@@ -43,7 +43,7 @@ __traceiter_cap_capable,127,selected,6,more than five BPF argument registers,
 __traceiter_kmem_cache_free,127,selected,4,,
 __traceiter_rcu_utilization,127,selected,2,,
 __traceiter_rss_stat,127,selected,3,,
-__ebpfos_asm_role___get_user_nocheck_8_u_,126,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_asm_role___get_user_nocheck_8_u_,126,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __traceiter_inode_set_ctime_to_ts,126,selected,3,,
 __traceiter_kfree,126,selected,3,,
 __traceiter_pelt_cfs_tp,126,selected,2,,
@@ -52,8 +52,8 @@ __traceiter_sched_util_est_cfs_tp,126,selected,2,,
 __traceiter_timer_cancel,126,selected,2,,
 anon_pipe_buf_try_steal,126,selected,2,,
 rcu_tasks_wait_gp,126,selected,1,,
-__ebpfos_callback_170,125,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_180,125,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_callback_170,125,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_180,125,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __traceiter_contention_begin,125,selected,3,,
 __traceiter_contention_end,125,selected,3,,
 __traceiter_exit_mmap,125,selected,2,,
@@ -370,15 +370,15 @@ __do_once_start,124,selected,2,,
 __do_trace_balance_dirty_pages,124,selected,8,more than five BPF argument registers,
 __do_trace_bdi_dirty_ratelimit,124,selected,3,,
 __do_trace_contention_begin,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__do_trace_contention_begin.5427,124,failed,,,symbol needs an import alias
-__do_trace_contention_begin.5457,124,failed,,,symbol needs an import alias
-__do_trace_contention_begin.5522,124,failed,,,symbol needs an import alias
+__do_trace_contention_begin.5427,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+__do_trace_contention_begin.5457,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+__do_trace_contention_begin.5522,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 __do_trace_contention_end,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__do_trace_contention_end.5428,124,failed,,,symbol needs an import alias
-__do_trace_contention_end.5458,124,failed,,,symbol needs an import alias
-__do_trace_contention_end.5523,124,failed,,,symbol needs an import alias
+__do_trace_contention_end.5428,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+__do_trace_contention_end.5458,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+__do_trace_contention_end.5523,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 __do_trace_cpu_idle,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__do_trace_cpu_idle.24438,124,failed,,,symbol needs an import alias
+__do_trace_cpu_idle.24438,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 __do_trace_cpu_idle_miss,124,selected,3,,
 __do_trace_cpuhp_enter,124,selected,4,,
 __do_trace_cpuhp_exit,124,selected,4,,
@@ -390,7 +390,7 @@ __do_trace_global_dirty_state,124,selected,2,,
 __do_trace_initcall_finish,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
 __do_trace_initcall_level,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
 __do_trace_initcall_start,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__do_trace_ipi_send_cpu.7212,124,failed,,,symbol needs an import alias
+__do_trace_ipi_send_cpu.7212,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 __do_trace_ipi_send_cpumask,124,selected,3,,
 __do_trace_irq_matrix_assign,124,selected,4,,
 __do_trace_irq_matrix_assign_system,124,selected,2,,
@@ -443,151 +443,151 @@ __driver_probe_device,124,selected,2,,
 __e820__range_add,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 __early_ioremap,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 __early_set_fixmap,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
-__ebpfos_asm_role___get_user_8_u_,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_11,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_111,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_112,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_114,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_119,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_12,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_126,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_127,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_128,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_13,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_131,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_143,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_150,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_16,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_174,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_178,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_179,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_18,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_183,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_184,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_185,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_189,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_190,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_191,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_192,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_194,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_240,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_241,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_255,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_256,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_262,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_263,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_264,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_27,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_289,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_290,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_291,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_292,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_293,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_294,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_296,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_297,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_298,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_299,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_30,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_31,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_310,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_32,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_324,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_327,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_332,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_333,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_334,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_335,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_344,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_347,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_348,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_35,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_359,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_36,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_365,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_366,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_37,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_38,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_388,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_401,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_44,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_45,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_46,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_51,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_52,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_54,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_55,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_56,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_57,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_58,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_59,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_60,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_61,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_62,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_68,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_71,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_72,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_73,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_74,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_75,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_76,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_77,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_78,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_82,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_88,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_89,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_93,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args___ebpfos_callback_193_2_3_5_20,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_acpi_ds_init_buffer_field_0_14,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_1,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_19,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_2,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_22,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_24,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_25,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_4,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_proc_get_long_4_5_0,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_constant_args_rt_mutex_adjust_prio_chain_1_2_4_45,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs__dev_crit,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_bios_error,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_bios_exception,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_bios_warning,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_debug_print,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_debug_print_raw,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_error,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_exception,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_info,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_os_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_acpi_warning,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_alloc_workqueue_noprof,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_dev_err_probe,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_kobject_add,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_kobject_init_and_add,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_kobject_set_name,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_kthread_create_on_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_kthread_create_worker_on_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_seq_buf_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_seq_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_set_worker_desc,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_sscanf,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_sysfs_emit,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_sysfs_emit_at,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs_trace_seq_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_dispatch_2,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_dispatch_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_null_args_acpi_ds_init_buffer_field_4,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_null_args_call_usermodehelper_setup_4_5_6,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_null_args_do_proc_dointvec_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_null_args_perf_trace_run_bpf_submit_7,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_asm_role___get_user_8_u_,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_11,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_111,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_112,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_114,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_119,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_12,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_126,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_127,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_128,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_13,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_131,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_143,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_150,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_16,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_174,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_178,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_179,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_18,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_183,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_184,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_185,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_189,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_190,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_191,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_192,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_194,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_240,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_241,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_255,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_256,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_262,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_263,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_264,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_27,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_289,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_290,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_291,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_292,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_293,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_294,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_296,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_297,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_298,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_299,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_30,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_31,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_310,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_32,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_324,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_327,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_332,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_333,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_334,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_335,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_344,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_347,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_348,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_35,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_359,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_36,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_365,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_366,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_37,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_38,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_388,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_401,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_44,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_45,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_46,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_51,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_52,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_54,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_55,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_56,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_57,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_58,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_59,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_60,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_61,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_62,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_68,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_71,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_72,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_73,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_74,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_75,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_76,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_77,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_78,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_82,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_88,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_89,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_93,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args___ebpfos_callback_193_2_3_5_20,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_acpi_ds_init_buffer_field_0_14,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_1,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_19,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_2,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_22,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_24,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_25,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_4,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_proc_get_long_4_5_0,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_rt_mutex_adjust_prio_chain_1_2_4_45,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs__dev_crit,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_bios_error,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_bios_exception,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_bios_warning,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_debug_print,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_debug_print_raw,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_error,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_exception,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_info,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_os_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_warning,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_alloc_workqueue_noprof,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_dev_err_probe,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_kobject_add,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_kobject_init_and_add,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_kobject_set_name,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_kthread_create_on_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_kthread_create_worker_on_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_seq_buf_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_seq_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_set_worker_desc,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_sscanf,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_sysfs_emit,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_sysfs_emit_at,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_trace_seq_printf,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_dispatch_2,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_dispatch_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_acpi_ds_init_buffer_field_4,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_call_usermodehelper_setup_4_5_6,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_do_proc_dointvec_5,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_perf_trace_run_bpf_submit_7,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __enable_irq,124,selected,1,,
 __eoi_ioapic_pin,124,selected,3,,
 __filemap_add_folio,124,selected,5,,
@@ -648,8 +648,8 @@ __kthread_bind_mask,124,selected,3,,
 __kthread_create_on_node,124,selected,5,,
 __kthread_parkme,124,selected,1,,
 __list_lru_walk_one,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__memblock_find_range_bottom_up,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__memblock_find_range_top_down,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__memblock_find_range_bottom_up,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
+__memblock_find_range_top_down,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 __memblock_reserve,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 __migrate_enable,124,selected,0,,
 __move_freepages_block,124,selected,4,,
@@ -1192,7 +1192,7 @@ acpi_parse_string_ref,124,selected,2,,
 acpi_pm_read_verified,124,selected,0,,
 acpi_power_add_remove_device,124,selected,2,,
 acpi_power_expose_hide,124,selected,4,,
-acpi_power_off.17496,124,failed,,,symbol needs an import alias
+acpi_power_off.17496,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 acpi_power_off_list,124,selected,1,,
 acpi_power_on,124,selected,1,,
 acpi_power_on_list,124,selected,1,,
@@ -1846,7 +1846,7 @@ event_filter_pid_sched_wakeup_probe_post,124,selected,2,,
 event_filter_pid_sched_wakeup_probe_pre,124,selected,2,,
 event_filter_read,124,selected,4,,
 event_filter_write,124,selected,4,,
-event_function.11313,124,failed,,,symbol needs an import alias
+event_function.11313,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 event_id_read,124,selected,4,,
 event_init,124,selected,1,,
 event_release,124,selected,2,,
@@ -1873,7 +1873,7 @@ fault_in_iov_iter_readable,124,selected,2,,
 faux_bus_init,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 faux_probe,124,selected,1,,
 faux_remove,124,selected,1,,
-fetch_store_strlen.8814,124,failed,,,symbol needs an import alias
+fetch_store_strlen.8814,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 fetch_store_strlen_user,124,selected,1,,
 fget_task,124,selected,2,,
 fget_task_next,124,selected,2,,
@@ -1910,7 +1910,7 @@ find_ucounts,124,selected,3,,
 finish_cpu,124,selected,1,,
 finish_writeback_work,124,selected,1,,
 first_valid_pfn,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-first_valid_pfn.13795,124,failed,,,symbol needs an import alias
+first_valid_pfn.13795,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 fixup_exception,124,selected,4,,
 fixup_irqs,124,selected,0,,
 flush_delayed_work,124,selected,1,,
@@ -2324,7 +2324,7 @@ legacy_pm_power_off,124,selected,1,,
 lid_show,124,selected,3,,
 list_bdev_fs_names,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 list_lru_count_one,124,selected,3,,
-llc_populate_cpu_shard_id,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+llc_populate_cpu_shard_id,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 load_trampoline_pgtable,124,selected,0,,
 load_ucode_ap,124,selected,0,,
 local_clock_noinstr,124,selected,0,,
@@ -2340,12 +2340,12 @@ lowmem_reserve_ratio_sysctl_handler,124,selected,5,,
 lru_note_cost_refault,124,selected,1,,
 lru_note_cost_unlock_irq,124,selected,4,,
 m_next,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-m_next.15456,124,failed,,,symbol needs an import alias
+m_next.15456,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 m_show,124,selected,2,,
 m_start,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-m_start.15454,124,failed,,,symbol needs an import alias
+m_start.15454,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 m_stop,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-m_stop.15455,124,failed,,,symbol needs an import alias
+m_stop.15455,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 mach_get_cmos_time,124,selected,1,,
 mach_set_cmos_time,124,selected,1,,
 machine_real_restart,124,selected,1,,
@@ -2397,16 +2397,16 @@ mem_read,124,selected,4,,
 mem_release,124,selected,2,,
 mem_rw,124,selected,5,,
 mem_write,124,selected,4,,
-memblock_add_range,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+memblock_add_range,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_alloc_internal,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_alloc_range_nid,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_alloc_try_nid,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_discard,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_double_array,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_find_in_range,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
-memblock_find_in_range_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+memblock_find_in_range_node,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_free,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
-memblock_insert_region,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+memblock_insert_region,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_isolate_range,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_merge_regions,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 memblock_phys_alloc_range,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
@@ -2423,13 +2423,13 @@ migrate_to_reboot_cpu,124,selected,0,,
 migration_cpu_stop,124,selected,1,,
 min_free_kbytes_sysctl_handler,124,selected,5,,
 mm_access,124,selected,2,,
-mmap_read_unlock.15496,124,failed,,,symbol needs an import alias
-mmap_read_unlock.15622,124,failed,,,symbol needs an import alias
-mmap_write_unlock.15495,124,failed,,,symbol needs an import alias
+mmap_read_unlock.15496,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+mmap_read_unlock.15622,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+mmap_write_unlock.15495,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 mnt_get_count,124,selected,1,,
 mnt_idmap_put,124,selected,1,,
 mod_delayed_work_on,124,selected,4,,
-modalias_show.22595,124,failed,,,symbol needs an import alias
+modalias_show.22595,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 mount_nodev_root,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 mount_root,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
 mount_root_generic,124,failed,,,"not live executable code (data, zero extent, or init/exit lifetime)"
@@ -2856,7 +2856,7 @@ prepare_uprobe_buffer,124,selected,3,,
 print_array,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
 print_cfs_rq,124,selected,3,,
 print_cfs_stats,124,selected,2,,
-print_cpu.6970,124,failed,,,symbol needs an import alias
+print_cpu.6970,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 print_cpu_info,124,selected,1,,
 print_cpu_modalias,124,selected,3,,
 print_cpus_enabled,124,selected,3,,
@@ -2980,7 +2980,7 @@ proc_seq_open,124,selected,2,,
 proc_seq_release,124,selected,2,,
 proc_setattr,124,selected,3,,
 proc_single_open,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-proc_single_open.15657,124,failed,,,symbol needs an import alias
+proc_single_open.15657,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 proc_single_show,124,selected,2,,
 proc_task_getattr,124,selected,5,,
 proc_task_instantiate,124,selected,3,,
@@ -3120,7 +3120,7 @@ remove_probe_files,124,selected,1,,
 remove_proc_entry,124,selected,2,,
 render_cap_t,124,selected,3,,
 render_sigset_t,124,selected,3,,
-replace_pin_at_irq_node,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
+replace_pin_at_irq_node,124,failed,,,"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)"
 request_resource,124,selected,2,,
 request_threaded_irq,124,selected,6,more than five BPF argument registers,
 rescuer_thread,124,selected,1,,
@@ -3378,7 +3378,7 @@ stashed_dentry_get,124,selected,1,,
 state_synced_show,124,selected,3,,
 state_synced_store,124,selected,4,,
 static_protections,124,selected,6,more than five BPF argument registers,
-status_show.22297,124,failed,,,symbol needs an import alias
+status_show.22297,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 stop_cpus,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
 stop_on_next,124,selected,2,,
 stop_this_cpu,124,selected,1,,
@@ -3459,7 +3459,7 @@ task_current_syscall,124,selected,2,,
 task_mem,124,selected,2,,
 task_non_contending,124,selected,2,,
 task_rq_unlock,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-task_rq_unlock.4934,124,failed,,,symbol needs an import alias
+task_rq_unlock.4934,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 task_statm,124,selected,5,,
 text_poke_copy,124,selected,3,,
 text_poke_copy_locked,124,selected,4,,
@@ -3514,7 +3514,7 @@ trace_buffered_event_enable,124,selected,0,,
 trace_call_bpf,124,selected,2,,
 trace_clock_local,124,selected,0,,
 trace_cpu_idle,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-trace_cpu_idle.24437,124,failed,,,symbol needs an import alias
+trace_cpu_idle.24437,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 trace_cpu_idle_miss,124,selected,3,,
 trace_create_new_event,124,selected,2,,
 trace_define_field,124,selected,7,more than five BPF argument registers,
@@ -3819,11 +3819,11 @@ tsx_clear_cpuid,124,selected,0,,
 tsx_dev_mode_disable,124,selected,0,,
 tsx_disable,124,selected,0,,
 tsx_enable,124,selected,0,,
-type_show.5726,124,failed,,,symbol needs an import alias
+type_show.5726,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 uevent_seqnum_show,124,selected,3,,
 uevent_show,124,selected,3,,
 uevent_store,124,failed,,,no original BTF FUNC prototype (missing or inline-only)
-uevent_store.22475,124,failed,,,symbol needs an import alias
+uevent_store.22475,124,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
 umh_complete,124,selected,1,,
 umount_one,124,selected,2,,
 unbind_store,124,selected,3,,
@@ -3985,9 +3985,9 @@ zone_reclaimable_pages,124,selected,1,,
 zoneinfo_show,124,selected,2,,
 zoneinfo_show_print,124,selected,3,,
 __devres_alloc_node,4,selected,5,,
-__ebpfos_callback_309,4,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_callback_399,4,failed,,,no original BTF FUNC prototype (missing or inline-only)
-__ebpfos_direct_varargs__dev_notice,4,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_callback_309,4,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_399,4,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs__dev_notice,4,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __input_unregister_device,4,selected,1,,
 __psmouse_reconnect,4,selected,2,,
 __traceiter_x86_fpu_regs_activated,4,selected,2,,
@@ -4112,7 +4112,7 @@ trackpoint_show_int_attr,4,selected,3,,
 trackpoint_update_bit,4,selected,4,,
 __traceiter_mm_lru_activate,3,selected,2,,
 __traceiter_sched_migrate_task,3,selected,3,,
-__ebpfos_callback_279,2,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_callback_279,2,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __traceiter_pelt_se_tp,2,selected,2,,
 __traceiter_sched_prepare_exec,2,selected,3,,
 __traceiter_sched_process_free,2,selected,2,,
@@ -4123,7 +4123,7 @@ release_one_tty,2,selected,1,,
 tty_driver_kref_put,2,selected,1,,
 tty_ldisc_put,2,selected,1,,
 tty_unregister_device,2,selected,2,,
-__ebpfos_callback_362,1,failed,,,no original BTF FUNC prototype (missing or inline-only)
+__ebpfos_callback_362,1,failed,,,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
 __traceiter_pelt_dl_tp,1,selected,2,,
 __traceiter_pelt_rt_tp,1,selected,2,,
 __traceiter_sched_dl_throttle_tp,1,selected,4,,

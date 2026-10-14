@@ -4,6 +4,17 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [current-image refusal correction/CSVs](../../experiments/p-asm-files/native-next-layer-bulk-20261014.md)
+rechecks4,142 entries with the current all-condition selector. The older cached
+binary reports only “symbol needs an import alias” for26 private numeric names;
+all26 also lack exact original FUNC/code in both named images. C identifiers
+are a format condition, not body/prototype evidence. The proposed named-symbol
+registration is withdrawn before a build or kernel commit. Keep complete
+refusal conditions and require the owning C unit for private aliases; never
+strip a numeric suffix into a different function. Generic5,009-row controls
+pass,3,746 providers/396 refusals stay; no new KVM/admission. Compressed raw:
+`results/p-native-named-bulk-20261014/`.
+
 The [remaining-binding bulk report/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
 finds that a NULL initial static-call key has no target from which to borrow
 BTF. Its original C `__typeof__` declaration remains available in the owning

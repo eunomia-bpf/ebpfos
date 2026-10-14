@@ -2,8 +2,8 @@ metric,value
 requested,4142
 new_registered,3746
 unavailable,396
-missing_btf_func,206
-not_live_code,164
+missing_btf_func,232
+not_live_code,171
 needs_import_alias,26
 total_registered,5526
 registration,0
@@ -25,3 +25,10 @@ kernel_pin,215e4ffe8
 new_native,3746
 total_native,5526
 guest_btf_sha256,2107f1cb365855330edb90fe38c09c4285484844c7b8bb9e71b4d8178c60ba42
+strict_current_existing,3746
+strict_current_failed,396
+strict_current_new_entries,0
+missing_executable_symbol,180
+name_only_refusals_with_missing_btf_and_code,26
+strict_selector_sha256,0437200314d0a2dce67abf2ff29115bb88903db4329f6687bd2e3f7aafe8ed1b
+previous_cached_selector_sha256,5e9a7bb308c57f6554ab6ba5898692eb5ad1815483268bb58205d4b880f6dd32
