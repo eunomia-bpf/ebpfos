@@ -36,3 +36,10 @@ from modules already destroyed. Owning the names before releasing each module
 fixes the40-root inventory. Raw `results/p-formatted-bindings-20261014/` includes
 `profiles.initial.json.gz`; corrected names/counters and one generic family
 remain separate from Linux admission. No new parser or verification policy.
+
+The [typed-input census/CSV](../../experiments/v-verifier/TYPED-FIELD-INPUTS-20261014.md)
+repeats this JSON lifetime bug: function/record names borrowed from released
+LLVM modules produce invalid UTF-8 in `probe-first.json`. Owning both names
+with `.str()` repairs the static inventory. Initial/final probes are in
+`results/v-typed-global-inputs-20261014/checks.tar.gz`; this query repair adds
+no admissions.

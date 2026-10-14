@@ -95,3 +95,10 @@ execution are unchanged; this extends the existing symbol-name trap.
 ## Source write control, 2026-10-14
 
 The [U source-write control/CSV](../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md) repeated the license-symbol collision before KVM. Renaming the variable to `words_license` preserves the section; the original compiler failure remains compressed in `results/u-open-obligations-20261014/initial-license/`. The final private scalar-store control matches 2,048 complete records against separate native Linux. This is the existing assembler namespace trap, not a verifier rejection.
+
+The [typed-field observer/CSV](../../experiments/v-verifier/TYPED-FIELD-INPUTS-20261014.md)
+repeats the `license` symbol/section collision before BPF code generation.
+Renaming only the variable to `field_license` produces the object and permits
+the read-only differential. `observer-codegen.log` and the corrected source
+remain in `results/v-typed-global-inputs-20261014/checks.tar.gz`; the first
+BPF guest preparation stops on the absent object and executes no program.

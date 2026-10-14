@@ -3,6 +3,7 @@
 // The verifier checks its body independently using the emitted BTF prototype.
 #include "../btf_image.h"
 #include "btf_function_names.h"
+#include "trusted_field_inputs.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
@@ -206,6 +207,7 @@ int main(int argc, char **argv) {
   // stock typed producers whose pointee matches the validated source view.
   // These are measurement inputs, not casts or facts added to Linux bodies.
   DenseMap<Argument *,ebpfos::ContainerArgument> nativeInputs;
+  DenseMap<Argument *,std::vector<ebpfos::TrustedInputField>> fieldInputs;
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
@@ -253,8 +255,7 @@ int main(int argc, char **argv) {
           dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType())) : nullptr;
       if(!valid || !observed || !record || record->isForwardDecl() ||
           record->getTag()!=dwarf::DW_TAG_structure_type || !record->getAnnotations().empty() ||
-          pointer->getSizeInBits()!=m->getDataLayout().getPointerSizeInBits(0) ||
-          (record->getName()!="task_struct" && record->getName()!="vm_area_struct"))return std::nullopt;
+          pointer->getSizeInBits()!=m->getDataLayout().getPointerSizeInBits(0))return std::nullopt;
       bool matched=false;
       // Pointer-graph recovery can fail while the incoming record's complete
       // physical layout matches. Compare that pointee directly; the stock
@@ -271,7 +272,19 @@ int main(int argc, char **argv) {
         // view at offset zero. Its emitted contract and complete matching
         // layout remain obligations; no map becomes a kernel object.
         if(!view)if(auto input=typedInput(argument)) {
-          nativeInputs.insert({&argument,*input});needsVma|=input->record->getName()=="vm_area_struct";
+          StringRef name=input->record->getName();
+          if(name=="task_struct" || name=="vm_area_struct") {
+            nativeInputs.insert({&argument,*input});needsVma|=name=="vm_area_struct";
+          } else {
+            auto starts=image.image.find(BTF_KIND_STRUCT,"vm_area_struct");
+            for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
+              if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
+              for(unsigned start:starts)if(auto path=ebpfos::trustedInputPath(image.image,start,target)) {
+                fieldInputs.insert({&argument,*path});needsVma=true;break;
+              }
+              if(fieldInputs.count(&argument))break;
+            }
+          }
           continue;
         }
         auto *sourceType=ebpfos::containerArgumentSource(argument);
@@ -329,7 +342,21 @@ int main(int argc, char **argv) {
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
-    if (auto found=nativeInputs.find(&arg);found!=nativeInputs.end()) {
+    if(auto found=fieldInputs.find(&arg);found!=fieldInputs.end()) {
+      Value *object=nativeVma;
+      for(auto field:found->second) {
+        object=builder.CreateLoad(builder.getPtrTy(),builder.CreateGEP(builder.getInt8Ty(),object,
+            builder.getInt64(field.offset)),"native.field");
+        { // Callback inputs can retain legacy, nullable pointer types.
+          auto *present=BasicBlock::Create(c,"field_present",callback);
+          auto *absent=BasicBlock::Create(c,"field_absent",callback);
+          builder.CreateCondBr(builder.CreateICmpNE(object,ConstantPointerNull::get(builder.getPtrTy())),present,absent);
+          builder.SetInsertPoint(absent);builder.CreateRet(builder.getInt32(0));
+          builder.SetInsertPoint(present);
+        }
+      }
+      args.push_back(object);
+    } else if (auto found=nativeInputs.find(&arg);found!=nativeInputs.end()) {
       Value *object=found->second.record->getName()=="vm_area_struct" ? nativeVma : nativeTask;
       args.push_back(builder.CreateGEP(builder.getInt8Ty(),object,
           builder.getInt64(found->second.offset),"native.member"));

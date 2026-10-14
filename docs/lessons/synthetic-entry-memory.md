@@ -468,3 +468,16 @@ write authority does not establish that loaded pointer's non-null invariant.
 The rejection stays; no source check or erased pointer is introduced. Two
 other closed originals execute in both versions with actual BusyBox counters
 and live mm-total readbacks. The failed candidate receives no execution credit.
+
+## Nullable legacy callback fields, 2026-10-14
+
+The [typed-field input comparison/CSV](../../experiments/v-verifier/TYPED-FIELD-INPUTS-20261014.md)
+finds `bpf_find_vma`'s callback VMA retains a legacy pointer type. Even the
+`file__safe_trusted` inode field loads as `ptr_or_null_inode`; its schema's
+non-null classification does not apply unconditionally to that parent. The
+first102-root probe rejects the inode call. Checking every loaded pointer
+admits one body in the complete118-root comparison, without changing stock
+semantics. The observer executes read-only fields, not the admitted mutator.
+Raw first/final verifier logs and source guards remain under
+`results/v-typed-global-inputs-20261014/`. Inspect actual parent flags before
+using a field schema's conditional facts.
