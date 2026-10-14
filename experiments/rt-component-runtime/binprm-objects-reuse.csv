@@ -1,0 +1,17 @@
+mode,trial,discarded_handle,fresh_handle,discarded_fd,fresh_fd,descriptor_reused,discarded_program,fresh_program,stale_handle_result
+native,0,2,3,32,32,True,7,9,-116
+native,1,4,5,28,28,True,11,13,-116
+native,2,6,7,32,32,True,15,17,-116
+native,3,8,9,28,28,True,19,21,-116
+native,4,10,11,32,32,True,23,25,-116
+native,5,12,13,28,28,True,27,29,-116
+native,6,14,15,32,32,True,31,33,-116
+native,7,16,17,28,28,True,35,37,-116
+compiled,0,2,3,33,33,True,8,10,-116
+compiled,1,4,5,29,29,True,12,14,-116
+compiled,2,6,7,33,33,True,16,18,-116
+compiled,3,8,9,29,29,True,20,22,-116
+compiled,4,10,11,33,33,True,24,26,-116
+compiled,5,12,13,29,29,True,28,30,-116
+compiled,6,14,15,33,33,True,32,34,-116
+compiled,7,16,17,29,29,True,36,38,-116

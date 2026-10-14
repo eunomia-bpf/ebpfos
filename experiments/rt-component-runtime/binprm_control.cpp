@@ -27,6 +27,10 @@ int native_binprm_manager(rt_runtime_request *);extern struct rt_runtime_owner n
 int native_binprm_entry_1(rt_binprm_request *);int native_binprm_entry_2(rt_binprm_request *);
 #ifdef RT_BINPRM_LAYOUT
 extern struct rt_binprm_record native_binprm_layout_old;extern struct rt_binprm_record_v2 native_binprm_layout_new;
+#ifdef RT_BINPRM_OBJECTS
+extern struct rt_binprm_record native_binprm_layout_old1,native_binprm_layout_old2;
+extern struct rt_binprm_record_v2 native_binprm_layout_new1,native_binprm_layout_new2;
+#endif
 #endif
 extern struct linux_binprm native_binprm_owned;extern volatile struct rt_binprm_hold native_binprm_hold;
 long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size){int r=syscall(__NR_bpf,cmd,attr,size);return r<0?-errno:r;}
@@ -77,21 +81,43 @@ int main(int argc,char **argv)
  if(transport)*transport=request;
 #endif
  return request.response;};
- auto value=[&](){linux_binprm result;
+#ifdef RT_BINPRM_OBJECTS
+ Blob extra_owned[2][2];
+ for(unsigned object=1;object<3;++object){
+  auto old_name="rt_binprm_layout_old"+std::to_string(object),new_name="rt_binprm_layout_new"+std::to_string(object);
+  extra_owned[0][object-1].locate(manager,owned_maps[0],".data.binprm.old",old_name.c_str(),sizeof(rt_binprm_record));
+  extra_owned[1][object-1].locate(manager,owned_maps[1],".data.binprm.new",new_name.c_str(),sizeof(rt_binprm_record_v2));
+ }
+ auto old_value=[&](unsigned object=0){rt_binprm_record r;if(compiled){auto &blob=object?extra_owned[0][object-1]:owned[0];blob.read(&r,sizeof(r));}else r=object==0?native_binprm_layout_old:object==1?native_binprm_layout_old1:native_binprm_layout_old2;return r;};
+ auto new_value=[&](unsigned object=0){rt_binprm_record_v2 r;if(compiled){auto &blob=object?extra_owned[1][object-1]:owned[1];blob.read(&r,sizeof(r));}else r=object==0?native_binprm_layout_new:object==1?native_binprm_layout_new1:native_binprm_layout_new2;return r;};
+ auto put_old=[&](unsigned object,const rt_binprm_record &r){if(compiled){auto &blob=object?extra_owned[0][object-1]:owned[0];blob.write(&r,sizeof(r));}else (object==0?native_binprm_layout_old:object==1?native_binprm_layout_old1:native_binprm_layout_old2)=r;};
+ auto put_new=[&](unsigned object,const rt_binprm_record_v2 &r){if(compiled){auto &blob=object?extra_owned[1][object-1]:owned[1];blob.write(&r,sizeof(r));}else (object==0?native_binprm_layout_new:object==1?native_binprm_layout_new1:native_binprm_layout_new2)=r;};
+ std::ofstream object_states("/output/objects.csv");object_states<<"trial,event,object,variant,argmin,p,argc,envc,stack_limit,owned_storage,old_storage,new_storage\n";
+#endif
+ auto value=[&](unsigned object=0){(void)object;linux_binprm result;
 #ifdef RT_BINPRM_LAYOUT
+#ifdef RT_BINPRM_OBJECTS
+ result=current?new_value(object).state:old_value(object).state;
+#else
  if(current){rt_binprm_record_v2 r;if(compiled)owned[1].read(&r,sizeof(r));else r=native_binprm_layout_new;result=r.state;}else{rt_binprm_record r;if(compiled)owned[0].read(&r,sizeof(r));else r=native_binprm_layout_old;result=r.state;}
+#endif
 #else
  if(compiled)owned[current].read(&result,sizeof(result));else result=native_binprm_owned;
 #endif
  return result;};
 #ifdef RT_BINPRM_LAYOUT
+#ifndef RT_BINPRM_OBJECTS
  auto old_value=[&](){rt_binprm_record r;if(compiled)owned[0].read(&r,sizeof(r));else r=native_binprm_layout_old;return r;};auto new_value=[&](){rt_binprm_record_v2 r;if(compiled)owned[1].read(&r,sizeof(r));else r=native_binprm_layout_new;return r;};
+#endif
  auto put_prefix=[&](unsigned long long prefix){auto r=new_value();r.reserved=prefix;if(compiled)owned[1].write(&r,sizeof(r));else native_binprm_layout_new=r;};
 #endif
  auto hex=[](const void *data,unsigned count){std::string result;const auto *bytes=(const unsigned char *)data;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i){result+=digits[bytes[i]>>4];result+=digits[bytes[i]&15];}return result;};
  auto observe=[&](unsigned trial,const char *event){read();auto result=value();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;states<<trial<<','<<event<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed;for(auto &ref:data.references)states<<','<<ref.handle<<','<<ref.state;states<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<','<<result.argmin<<','<<result.p<<','<<result.argc<<','<<result.envc<<','<<result.rlim_stack.rlim_cur<<','<<hex(&result,sizeof(result))<<',';const auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];states<<'\n';states.flush();for(unsigned v=0;v<2;++v)for(unsigned i=0;i<2;++i){const auto &ref=data.references[v];const auto &record=ref.ledger.records[i];const auto &cell=data.registry.cells[i];effects<<trial<<','<<event<<','<<v<<','<<ref.handle<<','<<ref.state<<','<<ref.ledger.state<<','<<ref.ledger.applied<<','<<i<<','<<record.state<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation<<'\n';}effects.flush();
 #ifdef RT_BINPRM_LAYOUT
  auto before=old_value();auto after=new_value();const auto &cursor=data.migration.transaction.cursor;migrations<<trial<<','<<event<<','<<cursor.token<<','<<cursor.phase<<','<<cursor.expected<<','<<cursor.completed<<','<<cursor.retiring_version<<','<<cursor.selected_version<<','<<cursor.error<<','<<after.reserved<<','<<hex(&before,sizeof(before))<<','<<hex(&after,sizeof(after))<<'\n';migrations.flush();
+#ifdef RT_BINPRM_OBJECTS
+ for(unsigned object=0;object<3;++object){auto a=old_value(object);auto b=new_value(object);auto v=current?b.state:a.state;object_states<<trial<<','<<event<<','<<object<<','<<current+1<<','<<v.argmin<<','<<v.p<<','<<v.argc<<','<<v.envc<<','<<v.rlim_stack.rlim_cur<<','<<hex(&v,sizeof(v))<<','<<hex(&a,sizeof(a))<<','<<hex(&b,sizeof(b))<<'\n';}object_states.flush();
+#endif
 #endif
  };
 #ifdef RT_BINPRM_LAYOUT
@@ -128,8 +154,20 @@ int main(int argc,char **argv)
  auto enter=[&](unsigned trial,unsigned slot){auto ticket=invoke(RT_RUNTIME_ENTER,slot);if(ticket<=0)std::exit(7);expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"entry executes");entry(trial,"executing",slot,ticket);return ticket;};
  auto leave=[&](unsigned trial,unsigned slot,ebpfos_u64 ticket){expect(invoke(RT_RUNTIME_CHANGE,slot,ticket,EBPFOS_EXECUTING,0),0,"entry returned");entry(trial,"returned",slot,ticket);};
  auto call=[&](rt_binprm_request &request){if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(data.references[current].fd,&run)||run.retval)std::exit(7);}else if(current?native_binprm_entry_2(&request):native_binprm_entry_1(&request))std::exit(7);};
- printf("iteration,trial,variant,p,stack_limit,argc,envc,status,before_argmin,argmin,before,after,owned_storage\n");
- auto output=[&](unsigned iteration,unsigned trial,const rt_binprm_request &request){auto state=value();++calls;failures+=request.before!=current+1 || request.after!=current+1 || (request.status && request.status!=-7) || request.argmin!=state.argmin || (request.status && request.before_argmin!=request.argmin);printf("%u,%u,%u,%lu,%lu,%d,%d,%d,%lu,%lu,%u,%u,%s\n",iteration,trial,current+1,request.p,request.stack_limit,request.argc,request.envc,request.status,request.before_argmin,request.argmin,request.before,request.after,hex(&state,sizeof(state)).c_str());};
+ printf("iteration,trial,variant,p,stack_limit,argc,envc,status,before_argmin,argmin,before,after,owned_storage"
+#ifdef RT_BINPRM_OBJECTS
+ ",object"
+#endif
+ "\n");
+ auto output=[&](unsigned iteration,unsigned trial,const rt_binprm_request &request){auto state=value(
+#ifdef RT_BINPRM_OBJECTS
+ request.object
+#endif
+ );++calls;failures+=request.before!=current+1 || request.after!=current+1 || (request.status && request.status!=-7) || request.argmin!=state.argmin || (request.status && request.before_argmin!=request.argmin);printf("%u,%u,%u,%lu,%lu,%d,%d,%d,%lu,%lu,%u,%u,%s",iteration,trial,current+1,request.p,request.stack_limit,request.argc,request.envc,request.status,request.before_argmin,request.argmin,request.before,request.after,hex(&state,sizeof(state)).c_str());
+#ifdef RT_BINPRM_OBJECTS
+ printf(",%u",request.object);
+#endif
+ printf("\n");};
 #ifdef RT_OWNER_ARRIVALS
 #include "binprm_arrival_control.h"
 #endif
@@ -140,6 +178,9 @@ int main(int argc,char **argv)
  const unsigned long limits[]={0,4096,524288,8388608,33554432,~0UL,1048576,16777216};
  const int counts[][2]={{0,0},{1,0},{-1,1},{2,-1},{16384,0},{16383,0},{2147483647,2147483647},{16000,8},{128,256},{0,1024},{3,5},{4,0}};
  auto input=[&](unsigned iteration,unsigned seed){rt_binprm_request request={};request.p=iteration%7==0?65536UL:iteration%11==0?~0UL:0x7fff0000UL+seed;request.stack_limit=limits[iteration%8];request.argc=counts[iteration%12][0];request.envc=counts[iteration%12][1];return request;};
+#ifdef RT_BINPRM_OBJECTS
+ auto extra_calls=[&](unsigned trial,unsigned phase){for(unsigned object=1;object<3;++object){auto request=input(4000+phase*100+trial*3+object,object+trial);request.object=object;auto ticket=enter(trial,1);call(request);leave(trial,1,ticket);output(4000+phase*100+trial*3+object,trial,request);}};
+#endif
  data.binding.closed=1;data.required=contracts[0];write();prepare(99,0);expect(invoke(RT_RUNTIME_SCAN),0,"initial absent drain");expect(invoke(RT_RUNTIME_PUBLISH),0,"initial publication");++publications;observe(99,"initial");
  for(unsigned trial=0;trial<8;++trial){
 #ifdef RT_OWNER_ARRIVALS
@@ -150,6 +191,9 @@ int main(int argc,char **argv)
  if(j==15){pending_iteration=iteration;pending_request=request;if(trial%4==1){pending_request.argc=-1;pending_request.envc=(-2147483647-1);}else if(trial%4==2){pending_request.argc=0;pending_request.envc=0;}else if(trial%4==3){pending_request.argc=2147483647;pending_request.envc=2147483647;}continue;}
 #endif
  unsigned slot=iteration%2;auto ticket=enter(trial,slot);auto started=std::chrono::steady_clock::now();call(request);ordinary<<iteration<<','<<trial<<','<<current+1<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';leave(trial,slot,ticket);output(iteration,trial,request);std::ofstream("/ack")<<iteration;}
+#ifdef RT_BINPRM_OBJECTS
+ extra_calls(trial,0);
+#endif
   struct rt_binprm_hold hold={};if(compiled)holds[current].write(&hold,sizeof(hold));else{native_binprm_hold.entered=0;native_binprm_hold.stop=0;native_binprm_hold.timed_out=0;}
   auto ticket=enter(trial,0);auto request=input(1000+trial,trial+1);request.hold=1;std::atomic<bool> returned{false};std::thread worker([&](){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(trial%4,&mask);if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask))std::exit(9);call(request);returned=true;});auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(10);auto hold_read=[&](){struct rt_binprm_hold r={};if(compiled)holds[current].read(&r,sizeof(r));else{r.entered=__sync_val_compare_and_swap(&native_binprm_hold.entered,0,0);r.stop=__sync_val_compare_and_swap(&native_binprm_hold.stop,0,0);r.timed_out=__sync_val_compare_and_swap(&native_binprm_hold.timed_out,0,0);}return r;};while(!hold_read().entered){if(returned || std::chrono::steady_clock::now()>deadline)std::exit(9);std::this_thread::yield();}
   unsigned next=current^1;
@@ -168,7 +212,7 @@ int main(int argc,char **argv)
 #endif
  auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held entry blocks drain");
 #ifdef RT_BINPRM_LAYOUT
- expect(invoke(RT_RUNTIME_MIG_BEGIN,next,0,1),-EBUSY,"held layout user blocks migration");
+ expect(invoke(RT_RUNTIME_MIG_BEGIN,next,0,RT_BINPRM_MIGRATION_COUNT),-EBUSY,"held layout user blocks migration");
 #else
  expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"held entry blocks publication");
 #endif
@@ -200,7 +244,11 @@ auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"publication_preserves_input");
 #endif
- auto published=value();failures+=memcmp(&state,&published,sizeof(state));observe(trial,"published");auto continued=input(2000+trial,trial+1);auto new_ticket=enter(trial,1);call(continued);leave(trial,1,new_ticket);output(1000+trial,trial,continued);auto completed=value();expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
+ auto published=value();failures+=memcmp(&state,&published,sizeof(state));observe(trial,"published");
+#ifdef RT_BINPRM_OBJECTS
+ extra_calls(trial,2);
+#endif
+auto continued=input(2000+trial,trial+1);auto new_ticket=enter(trial,1);call(continued);leave(trial,1,new_ticket);output(1000+trial,trial,continued);auto completed=value();expect(invoke(RT_RUNTIME_SCAN,0,old),0,"detached old drain");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"old code close");auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++closes;errno=0;failures+=fcntl(retired_fd,F_GETFD)>=0 || errno!=EBADF;bpf_object__close(objects[retiring]);objects[retiring]=nullptr;auto retained=value();failures+=memcmp(&completed,&retained,sizeof(completed));observe(trial,"retired");timings<<trial<<','<<prepare_ns<<','<<publish_ns<<','<<retire_ns<<'\n';
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"old_retirement_preserves_input");finish_pending(trial,pending_iteration);
 #endif

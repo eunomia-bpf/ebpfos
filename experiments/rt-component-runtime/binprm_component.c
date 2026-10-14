@@ -24,6 +24,15 @@ extern int RT_BINPRM_SOURCE(struct linux_binprm *);
 #ifdef RT_BINPRM_LAYOUT
 #ifndef EBPFOS_LOAD_NATIVE_ORACLE
 struct RT_BINPRM_RECORD RT_BINPRM_ROOT __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+#ifdef RT_BINPRM_OBJECTS
+#if RT_TIME_VARIANT==2
+struct RT_BINPRM_RECORD rt_binprm_layout_new1 __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+struct RT_BINPRM_RECORD rt_binprm_layout_new2 __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+#else
+struct RT_BINPRM_RECORD rt_binprm_layout_old1 __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+struct RT_BINPRM_RECORD rt_binprm_layout_old2 __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+#endif
+#endif
 volatile struct rt_binprm_hold rt_binprm_hold __attribute__((section(".data.binprm.hold")))={0};
 #endif
 #elif defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_TIME_VARIANT==2
@@ -47,6 +56,20 @@ static long await_return(unsigned ordinal,void *unused)
 }
 __attribute__((section("syscall"),used)) int rt_binprm_entry(struct rt_binprm_request *request)
 {
+#ifdef RT_BINPRM_OBJECTS
+ struct linux_binprm *selected=(void *)0;
+ if(request->object==0)selected=&RT_BINPRM_ROOT.state;
+#if RT_TIME_VARIANT==2
+ else if(request->object==1)selected=&rt_binprm_layout_new1.state;
+ else if(request->object==2)selected=&rt_binprm_layout_new2.state;
+#else
+ else if(request->object==1)selected=&rt_binprm_layout_old1.state;
+ else if(request->object==2)selected=&rt_binprm_layout_old2.state;
+#endif
+ if(!selected)return -22;
+#undef rt_binprm_owned
+#define rt_binprm_owned (*selected)
+#endif
 #ifdef RT_BINPRM_LAYOUT
  /* Diagnostic: create a valid interior reference so migration must refuse.
   * Both requests return before the controller attempts a closed epoch. */

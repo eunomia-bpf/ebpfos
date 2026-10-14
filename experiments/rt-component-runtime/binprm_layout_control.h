@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Observations and fault inputs; compiled C owns the closed migration epoch.
   auto registry_before=data.registry;
+#ifdef RT_BINPRM_OBJECTS
+  auto poison_target=[&](){for(unsigned object=0;object<3;++object){if(next){rt_binprm_record_v2 r;memset(&r,0xa5,sizeof(r));put_new(object,r);}else{rt_binprm_record r;memset(&r,0x5a,sizeof(r));put_old(object,r);}}};
+#else
   auto poison_target=[&](){if(next){struct rt_binprm_record_v2 target;memset(&target,0xa5,sizeof(target));if(compiled)owned[1].write(&target,sizeof(target));else native_binprm_layout_new=target;}else{struct rt_binprm_record target;memset(&target,0x5a,sizeof(target));if(compiled)owned[0].write(&target,sizeof(target));else native_binprm_layout_old=target;}};
-  auto begin=[&](){auto token=invoke(RT_RUNTIME_MIG_BEGIN,next,0,1);if(token<=0)std::exit(10);return (ebpfos_u64)token;};
+#endif
+  auto begin=[&](){auto token=invoke(RT_RUNTIME_MIG_BEGIN,next,0,RT_BINPRM_MIGRATION_COUNT);if(token<=0)std::exit(10);return (ebpfos_u64)token;};
+#ifdef RT_BINPRM_OBJECTS
+  auto copy=[&](ebpfos_u64 token,unsigned count=3){auto started=std::chrono::steady_clock::now();for(unsigned object=0;object<count;++object){auto before=current?new_value(object).state:old_value(object).state;expect(invoke(RT_RUNTIME_MIG_COPY,next,token,0,object),0,"generated object inventory copy");auto after=current?new_value(object).state:old_value(object).state;auto a=old_value(object);auto z=new_value(object);failures+=memcmp(&before,&after,sizeof(before)) || memcmp(&a.state,&z.state,sizeof(a.state)) || z.reserved;}return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();};
+#else
   auto copy=[&](ebpfos_u64 token){auto before=value();auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_MIG_COPY,next,token),0,"generated typed object copy");auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();auto after=value();failures+=memcmp(&before,&after,sizeof(before));auto a=old_value();auto z=new_value();failures+=memcmp(&a.state,&z.state,sizeof(a.state)) || z.reserved;return elapsed;};
+#endif
   auto unchanged_inactive=[&](const rt_binprm_record &a,const rt_binprm_record_v2 &z){auto aa=old_value();auto zz=new_value();failures+=memcmp(&a,&aa,sizeof(a)) || memcmp(&z,&zz,sizeof(z));};
   // The prefix is semantically reserved at zero. Injecting another value must
   // refuse the reverse copy before writing its inactive destination.
@@ -26,7 +34,12 @@ expect(invoke(RT_RUNTIME_SELECT,next),0,"rebuild after pointer refusal");expect(
 
  expect(invoke(RT_RUNTIME_MIG_PUBLISH,next,cancel),-EAGAIN,"incomplete object inventory refuses");++refusals;
   auto a=old_value();auto z=new_value();expect(invoke(RT_RUNTIME_MIG_COPY,current,cancel),-ESTALE,"wrong candidate cannot access migration objects");++refusals;expect(invoke(RT_RUNTIME_MIG_COPY,next,cancel+2),-ESTALE,"stale migration token refuses");++refusals;expect(invoke(RT_RUNTIME_MIG_COPY,next,cancel,0,1),-EINVAL,"wrong object ordinal refuses");++refusals;unchanged_inactive(a,z);
-  auto cancel_copy_ns=copy(cancel);observe(trial,"cancel_copied");
+#ifdef RT_BINPRM_OBJECTS
+  auto cancel_copy_ns=copy(cancel,1);expect(invoke(RT_RUNTIME_MIG_PUBLISH,next,cancel),-EAGAIN,"partial object inventory cannot publish");++refusals;
+#else
+  auto cancel_copy_ns=copy(cancel);
+#endif
+ observe(trial,"cancel_copied");
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"copied_before_cancel");
 #endif
@@ -40,7 +53,13 @@ expect(invoke(RT_RUNTIME_SELECT,next),0,"rebuild after pointer refusal");expect(
 
  expect(invoke(RT_RUNTIME_MIG_ABORT,next,cancel),-ESTALE,"duplicate cancel refuses");++refusals;
   expect(invoke(RT_RUNTIME_REOPEN,0,old),0,"old layout resumes after cancellation");auto resumed=input(3000+trial,trial+1);auto resumed_ticket=enter(trial,1);call(resumed);leave(trial,1,resumed_ticket);output(3000+trial,trial,resumed);state=value();observe(trial,"cancel_old_updated");
+#ifdef RT_BINPRM_OBJECTS
+ extra_calls(trial,1);observe(trial,"cancel_all_objects_updated");
+#endif
   auto epoch_started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_GATE),0,"close resumed layout");expect(invoke(RT_RUNTIME_SCAN,0,old),0,"post-update layout drain");expect(invoke(RT_RUNTIME_PUBLISH,next),-EINVAL,"code-only publication cannot replace a layout");++refusals;expect(invoke(RT_RUNTIME_SELECT,next),0,"prepare journal after cancellation");
+#ifdef RT_BINPRM_OBJECTS
+#include "binprm_objects_control.h"
+#endif
   data.references[next].ledger.records[1].before.target^=1;write();poison_target();auto failed=begin();auto failed_copy_ns=copy(failed);observe(trial,"failed_publication_copied");
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"copied_before_partial_publication");

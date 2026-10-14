@@ -80,7 +80,11 @@ enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH
  RT_RUNTIME_ARR_ACCEPT,RT_RUNTIME_ARR_BEGIN,RT_RUNTIME_ARR_DEFER,RT_RUNTIME_ARR_COMPLETE };
 #ifdef RT_OWNER_MIGRATION
 /* Fixture supplies the complete, typed object inventory and generated copy. */
-int rt_runtime_migrate_object(unsigned int destination);
+int rt_runtime_migrate_object(unsigned int destination
+#ifdef RT_BINPRM_OBJECTS
+ ,unsigned int object
+#endif
+ );
 #endif
 extern struct rt_runtime_owner rt_runtime_owner;
 int rt_runtime_manager(struct rt_runtime_request *);

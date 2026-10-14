@@ -1775,3 +1775,23 @@ live Linux caller routing and reference closure remain open.
 ```sh
 python3 experiments/rt-component-runtime/run_time.py --binprm --prepared-abort --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-prepared-abort-new
 ```
+
+## Migrate three live exec records together
+
+`run_time.py --binprm --binprm-objects` uses three independently updated
+records of the same owned type. The compiled C owner requires all three
+BTF-generated copies before publishing their users. Cancellation after one
+copy retains every old record; a reference refusal in the third record after
+two copies also blocks publication. Retry copies current old-source progress
+on every record and rolls back partial registration publication.
+
+[Analysis and twenty-four CSVs](binprm-objects-analysis.md) retain six passing
+separate native/eBPF KVM guests and 75 comparisons, 208 original source calls
+per primary guest, and complete preceding exec and wheel regressions. Both
+original Linux provider executables remain unchanged. The three roots and
+two entry users form a supplied private inventory; general Linux object and
+caller discovery and live exec routing remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --binprm-objects --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-objects-new
+```

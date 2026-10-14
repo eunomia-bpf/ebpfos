@@ -1,0 +1,76 @@
+run,stream,rows,comparison,verdict
+rt-binprm-objects-20261014-01,cases.csv,208,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,ownership.csv,135,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,held.csv,8,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,effects.csv,540,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,entries.csv,416,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,migrations.csv,135,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,arrivals.csv,263,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,arrival-verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,load-failures.csv,32,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,load-failure-verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,prepared-aborts.csv,88,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,prepared-abort-verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,objects.csv,405,complete native/eBPF stream,pass
+rt-binprm-objects-20261014-01,pointer-raw.csv,8,per-guest complete source/inactive byte preservation; addresses retained raw,pass
+rt-binprm-objects-20261014-01,pointer-raw.csv,8,per-guest complete source/inactive byte preservation; addresses retained raw,pass
+rt-binprm-objects-regression-20261014-01,cases.csv,160,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,ownership.csv,119,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,held.csv,8,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,effects.csv,476,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,entries.csv,320,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,migrations.csv,119,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,arrivals.csv,255,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,arrival-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,load-failures.csv,32,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,load-failure-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,prepared-aborts.csv,88,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,prepared-abort-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,cases.csv,160,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,ownership.csv,111,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,held.csv,8,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,effects.csv,444,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,entries.csv,320,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,migrations.csv,111,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,arrivals.csv,247,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,arrival-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,load-failures.csv,32,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,load-failure-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,prepared-aborts.csv,88,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-wheel-regression-20261014-01,prepared-abort-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-objects-regression-20261014-01,manager.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-regression-20261014-01,v1.o,1,unchanged preceding admitted executable,pass
+rt-binprm-objects-regression-20261014-01,v2.o,1,unchanged preceding admitted executable,pass
+rt-binprm-objects-regression-20261014-01,component1.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-regression-20261014-01,component2.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-regression-20261014-01,workload,128,unchanged BusyBox producer,pass
+rt-binprm-objects-wheel-regression-20261014-01,manager.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-wheel-regression-20261014-01,v1.o,1,unchanged preceding admitted executable,pass
+rt-binprm-objects-wheel-regression-20261014-01,v2.o,1,unchanged preceding admitted executable,pass
+rt-binprm-objects-wheel-regression-20261014-01,component1.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-wheel-regression-20261014-01,component2.o,2,unchanged preceding admitted executable,pass
+rt-binprm-objects-wheel-regression-20261014-01,workload,128,unchanged BusyBox producer,pass
+rt-binprm-objects-20261014-01,v1.o,1,unchanged original Linux provider executable,pass
+rt-binprm-objects-20261014-01,v2.o,1,unchanged original Linux provider executable,pass
+rt-binprm-objects-20261014-01,source-input.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-objects-20261014-01,source.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-objects-20261014-01,linux-time-native-input.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-objects-20261014-01,linux-time-native.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-objects-20261014-01,generated.c,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-20261014-01,migration.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-regression-20261014-01,generated.c,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-regression-20261014-01,migration.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-regression-20261014-01,contract1.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-regression-20261014-01,contract2.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-wheel-regression-20261014-01,generated.c,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-wheel-regression-20261014-01,migration.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-wheel-regression-20261014-01,contract1.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-wheel-regression-20261014-01,contract2.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-objects-20261014-01,object-0 source cases,160,all preceding object-0 fields retained; 48 independent additional-object calls checked separately,pass
+rt-binprm-objects-20261014-01,load-failures.csv,32,"complete owner, both layouts and three-word input preserved by actual rejected loads",pass
+rt-binprm-objects-20261014-01,prepared-aborts.csv,88,"complete old frame, both objects and accepted three-word input preserved across withdrawal, reopen and stale commands",pass
+rt-binprm-objects-20261014-01,objects.csv,405,all three complete active records replay source progress; inactive partial copies/cancellation and full publication checked,pass
+rt-binprm-objects-20261014-01,objects-pointer-raw.csv,48,per-guest whole sources preserved; copied targets0/1 correct and refused target2 unchanged,pass

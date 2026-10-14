@@ -77,12 +77,23 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
 #endif
 #ifdef RT_OWNER_MIGRATION
  case RT_RUNTIME_MIG_BEGIN:
+#ifdef RT_BINPRM_OBJECTS
+  /* All three fixture roots use the same live type; a partial inventory
+   * cannot authorize publication of their layout users. */
+  if(request->from!=3){result=-22;break;}
+  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=3;
+#else
   data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
+#endif
   result=ebpfos_program_migration_begin(&data->domain,&data->scan,&data->migration,registration);break;
  case RT_RUNTIME_MIG_COPY:
   if(reference->state!=EBPFOS_PROGRAM_MIGRATING || reference->handle!=data->migration.transaction.cursor.selected_version){result=-116;break;}
   result=ebpfos_migration_copy_claim(&data->inventory,&data->binding,&data->migration.transaction,request->expected,request->to);
-  if(!result){int copied=rt_runtime_migrate_object(request->index);result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,request->to,copied);}break;
+  if(!result){int copied=rt_runtime_migrate_object(request->index
+#ifdef RT_BINPRM_OBJECTS
+   ,request->to
+#endif
+   );result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,request->to,copied);}break;
  case RT_RUNTIME_MIG_ABORT:result=ebpfos_program_migration_abort(&data->domain,&data->migration,registration,request->expected,-125);break;
  case RT_RUNTIME_MIG_PUBLISH:result=ebpfos_program_migration_publish(&data->domain,&data->migration,registration,request->expected);break;
 #endif

@@ -1,0 +1,13 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,pointer_refusals,failures,accepted,deferred,completed,acknowledged,rejected_loads,discarded,reopened
+rt-binprm-objects-20261014-01,native,17,17,9,208,8,373,8,9,16,0,,,,,,,
+rt-binprm-objects-20261014-01,compiled,17,17,9,208,8,373,8,9,16,0,,,,,,,
+rt-binprm-objects-regression-20261014-01,native,17,17,9,160,8,341,8,9,8,0,,,,,,,
+rt-binprm-objects-regression-20261014-01,compiled,17,17,9,160,8,341,8,9,8,0,,,,,,,
+rt-binprm-objects-wheel-regression-20261014-01,native,17,17,9,160,8,333,8,9,,0,,,,,,,
+rt-binprm-objects-wheel-regression-20261014-01,compiled,17,17,9,160,8,333,8,9,,0,,,,,,,
+rt-binprm-objects-20261014-01,native,,,,8,,,,,,0,8,16,8,8,,,
+rt-binprm-objects-20261014-01,compiled,,,,8,,,,,,0,8,16,8,8,,,
+rt-binprm-objects-20261014-01,native,,,,,,,,,,0,,,,,8,,
+rt-binprm-objects-20261014-01,compiled,,,,,,,,,,0,,,,,8,,
+rt-binprm-objects-20261014-01,native,,,,,,,,,,0,,,,,,8,8
+rt-binprm-objects-20261014-01,compiled,,,,,,,,,,0,,,,,,8,8
