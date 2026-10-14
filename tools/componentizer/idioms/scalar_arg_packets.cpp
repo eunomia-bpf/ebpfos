@@ -6,6 +6,7 @@
 #include "scalar_index_arguments.h"
 #include "scalar_source_bits.h"
 #include "buffer_size_arguments.h"
+#include "image_nonnull_arguments.h"
 #include "scalar_packet_layout.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -170,6 +171,7 @@ void describePacket(Function &function, FunctionType *original, const Shape &pla
 struct ScalarPackets : PassInfoMixin<ScalarPackets> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     if (!Triple(module.getTargetTriple()).isBPF()) return PreservedAnalyses::all();
+    unsigned requiredObjects=ebpfos::retainRequiredMemoryArguments(module);
     unsigned indexArguments=ebpfos::markScalarIndexArguments(module);
     unsigned parameters = 0;
     component_link::PointerSourceDescriptions pointers(module);
@@ -368,7 +370,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size()
            << " parameter_projections=" << parameters << " address_values=" << addressValues << '\n';
     if(indexArguments)errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << indexArguments << '\n';
-    return functions.empty() && calls.empty() && !parameters && !addressValues && !indexArguments ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    return functions.empty() && calls.empty() && !parameters && !addressValues && !indexArguments && !requiredObjects ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 }

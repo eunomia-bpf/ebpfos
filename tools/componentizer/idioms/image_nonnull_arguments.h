@@ -7,6 +7,7 @@
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Dominators.h"
@@ -24,6 +25,7 @@
 
 namespace ebpfos {
 inline constexpr llvm::StringLiteral InferredNonnullAttribute = "ebpfos.inferred.nonnull";
+inline constexpr llvm::StringLiteral RequiredMemoryAttribute = "ebpfos.required.memory.extent";
 
 struct ImageNonnullOptions {
   // Only the complete linked image may close otherwise externally linked
@@ -173,6 +175,50 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
     for(BasicBlock *next:successors(block))blocks.push_back(next);
   }
   return !accessBlocks.empty();
+}
+
+// Preserve this checked source requirement before scalar packets introduce
+// their own missing-packet return. This descriptor is never an LLVM nonnull
+// fact and does not authorize a store, stored value or pointee access.
+inline unsigned retainRequiredMemoryArguments(llvm::Module &module) {
+  using namespace llvm;
+  unsigned count=0;
+  auto ordinary=[](DIType *type) {
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      if(!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
+      unsigned tag=derived->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=derived->getBaseType();
+    }
+    return type;
+  };
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || !scope || !scope->getType())continue;
+    auto signature=scope->getType()->getTypeArray();
+    if(signature.size()!=function.arg_size()+1)continue;
+    for(Argument &argument:function.args()) {
+      auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(source));
+      auto *extent=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+          !pointer->getDWARFAddressSpace() ? ordinary(pointer->getBaseType()) : nullptr;
+      if(!extent || !extent->getSizeInBits() || extent->getSizeInBits()%8 ||
+          pointer->getSizeInBits()!=module.getDataLayout().getPointerSizeInBits(0) ||
+          (isa<DICompositeType>(extent) && cast<DICompositeType>(extent)->isForwardDecl()))continue;
+      bool described=false,conflict=false;
+      for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+        if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1) {
+          described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+        }
+      if(!described || conflict ||
+          function.getAttributes().hasParamAttr(argument.getArgNo(),RequiredMemoryAttribute) ||
+          !requiresIncomingMemoryObject(argument,extent->getSizeInBits()/8))continue;
+      argument.addAttr(Attribute::get(module.getContext(),RequiredMemoryAttribute,
+          std::to_string(extent->getSizeInBits()/8)));++count;
+    }
+  }
+  return count;
 }
 
 namespace image_nonnull_detail {

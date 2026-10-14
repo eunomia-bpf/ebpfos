@@ -10,6 +10,13 @@ The 2026-10-10 [MC-index probe](https://github.com/eunomia-bpf/ebpfos/commit/964
 
 The helper used LLVM's hexadecimal string utility without its declaration. This is separate from the full compiler's LLVM 20 API incompatibilities and from missing incoming caller facts.
 
+The [October 14 memory-requirement controls/CSV](../../experiments/v-verifier/RETAINED-MEMORY-REQUIREMENTS-20261014.md)
+repeat this include trap in a shared header: the standalone nonnull test cannot
+name `dwarf::DW_TAG_*` without `llvm/BinaryFormat/Dwarf.h`, although the product
+translation units include it transitively. The direct include repairs all 144
+controls; both rebuilt product plugins remain byte-identical. The initial
+build log and repaired checks remain in `results/v-nullable-regressions-20261014/`.
+
 ## Options and trade-offs
 
 Including the declaring utility header is a small preparation repair that preserves the output format and adds no runtime instruction or verifier cost. Reimplementing formatting adds redundant code and risks report differences; relying on transitive includes leaves the dependency fragile. This fits automatic C++ compiler tooling under [Design P2](../design.md), but affects neither Linux semantics nor admission. No performance measurement isolates it.

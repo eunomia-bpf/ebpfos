@@ -1895,9 +1895,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned instructionReaders=0;
     for(Function &function:module)
       instructionReaders+=ebpfos::describeInstructionReaderParameters(function);
+    unsigned requiredObjects=ebpfos::retainRequiredMemoryArguments(module);
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
-    changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0;
+    changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0 || requiredObjects!=0;
     unsigned globalReads=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
@@ -2388,15 +2389,19 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
         // This is a checked requirement of the existing bounded-memory ABI,
-        // not all-caller inference. Preserve native/untrusted identity and
-        // every original qualifier; only otherwise nullable memory changes.
-        bool requiredMemory=!unobserved && !readonlyMemory && !nativeRecord &&
+        // not all-caller inference. A matching native record layout does not
+        // remove a mandatory bounded-memory precondition. Keep every original
+        // qualifier and leave stored-value type/lifetime checks independent.
+        bool requiredMemory=!unobserved && !readonlyMemory &&
             variable->getType()==source && variable->getAnnotations().empty() &&
             sourcePointer && sourcePointer->getTag()==dwarf::DW_TAG_pointer_type &&
             sourcePointer->getSizeInBits()==module.getDataLayout().getPointerSizeInBits(0) &&
             extent && extent->getSizeInBits() && !(extent->getSizeInBits()%8) &&
             (!isa<DICompositeType>(extent) || !cast<DICompositeType>(extent)->isForwardDecl()) &&
-            ebpfos::requiresIncomingMemoryObject(*function.getArg(index-1),extent->getSizeInBits()/8);
+            (ebpfos::requiresIncomingMemoryObject(*function.getArg(index-1),extent->getSizeInBits()/8) ||
+             (function.getAttributes().getParamAttr(index-1,ebpfos::RequiredMemoryAttribute).isStringAttribute() &&
+              function.getAttributes().getParamAttr(index-1,ebpfos::RequiredMemoryAttribute).getValueAsString()==
+                  std::to_string(extent->getSizeInBits()/8)));
         if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord && !requiredReader && !requiredMemory) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;

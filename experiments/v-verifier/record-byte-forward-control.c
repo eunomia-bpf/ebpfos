@@ -1,6 +1,15 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_REQUIRED_OBJECT
+__attribute__((noinline)) word replace_link_after_read(struct list_head *node,
+    struct list_head *next,const volatile word *input) {
+ word value=*input;
+ node->next=next;
+ node->prev=node;
+ return value;
+}
+#endif
 #ifdef RECORD_SLOT_READERS
 struct read_slot { word guard; const word *value; };
 __attribute__((noinline)) word observe_slot_identity(const struct read_slot *slot) {
@@ -93,10 +102,18 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  struct list_head first,second;
  first.next=&second; first.prev=&second;
  second.next=&first; second.prev=&first;
+#ifdef RECORD_REQUIRED_OBJECT
+ word input=a*257+b;
+ word copied=replace_link_after_read(&first,&second,&input);
+ if(first.next!=&second || first.prev!=&first)return 0;
+#endif
  word output;
  word links=read_link_with_output(&first,&output);
-#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS) || defined(RECORD_STORED_ADDRESS) || defined(RECORD_SLOT_READERS)
+#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS) || defined(RECORD_STORED_ADDRESS) || defined(RECORD_SLOT_READERS) || defined(RECORD_REQUIRED_OBJECT)
  word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
+#ifdef RECORD_REQUIRED_OBJECT
+ result^=copied*8191;
+#endif
 #ifdef RECORD_SLOT_READERS
  word first_value=a*257,second_value=b*65537;
  struct read_slot slot={0,(a&1) ? &first_value : &second_value};

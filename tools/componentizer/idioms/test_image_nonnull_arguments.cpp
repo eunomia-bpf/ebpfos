@@ -52,6 +52,25 @@ int main() {
     if(actual!=expected || before!=after || function->getArg(0)->hasNonNullAttr()) {
       errs()<<"required memory mismatch "<<name<<" actual="<<actual<<'\n';std::exit(12);
     }
+    DIBuilder debug(*module);
+    auto *file=debug.createFile("required-memory.c",".");
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"control",false,"",0);
+    auto *word=debug.createBasicType("word",bytes*8,dwarf::DW_ATE_unsigned);
+    auto *pointer=debug.createPointerType(bytes ? word : nullptr,64);
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer,word}));
+    auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    function->setSubprogram(scope);
+    debug.createParameterVariable(scope,"p",1,file,1,pointer,true);
+    debug.finalize();
+    unsigned instructions=0;for(auto &instruction:llvm::instructions(*function))++instructions;
+    unsigned retained=ebpfos::retainRequiredMemoryArguments(*module);
+    auto attribute=function->getAttributes().getParamAttr(0,ebpfos::RequiredMemoryAttribute);
+    if(retained!=unsigned(expected) || attribute.isStringAttribute()!=expected ||
+        (expected && attribute.getValueAsString()!=std::to_string(bytes)) ||
+        function->getArg(0)->hasNonNullAttr() || ebpfos::retainRequiredMemoryArguments(*module))std::exit(13);
+    unsigned final=0;for(auto &instruction:llvm::instructions(*function))++final;
+    if(instructions!=final)std::exit(14);
     ++cases;
   };
   required("mandatory read","%v=load i64,ptr %p\nret i64 %v",8,true);

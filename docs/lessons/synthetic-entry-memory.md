@@ -409,3 +409,13 @@ into its own data section, retaining every required byte and source contract.
 The first five loads stop at the entry call, before the bitmap callback can be
 assessed. Keep those raw failures beside the repeated scoped check rather than
 crediting a later compiler rule for an earlier measurement-layout change.
+
+The [retained memory-requirement check/CSV](../../experiments/v-verifier/RETAINED-MEMORY-REQUIREMENTS-20261014.md)
+finds another ABI boundary trap: the scalar packet's missing-input return,
+or a fault-safe reader's early return for another argument, hides an original
+mandatory object access from later analysis. Capture the checked source
+requirement before these transformations; a matching native record layout
+does not remove it. Seven real Linux closures recover five named bodies and
+four complete loads; NULL and short iterator callers still reject. The source
+instructions and LLVM null semantics stay unchanged. Remaining scalar/bounds
+failures are separate. Raw: `results/v-nullable-regressions-20261014/`.
