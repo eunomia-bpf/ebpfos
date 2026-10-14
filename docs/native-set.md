@@ -150,6 +150,15 @@ Next image `.build/p-formatted-bindings-20261014/image`,
 definition `formatted-bindings-20261014.def`. SC keeps indirect/callback bindings,
 V caller types and unsupported pointer profiles.
 
+P’s [native scalar-load projection/CSVs](../experiments/p-asm-files/native-projected-loads-20261014.md)
+process5 ABI candidates together:3 exports,4 BusyBox callers compile0→4,
+no losses; admission among1,012 remains WK pending. The leading caller blocks245
+overlapping paths. KVM5,625 IDs/all registration0; one generic16,384-pair family,
+no per-entry tests. WK image `.build/p-native-binding-bulk-20261014/scalar-loads/image`,
+SHA4ea1f49743d1, `native-projected-loads-20261014.def`; capture separate.
+342 originals and all5,622 prior BTF graphs unchanged. V keeps caller typing;
+SC keeps indirect/code-value closure.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

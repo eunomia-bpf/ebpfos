@@ -1,0 +1,31 @@
+metric,value
+candidate_interfaces,5
+exported_interfaces,3
+refused_interfaces,2
+affected_busybox_callers,4
+leading_overlapping_busybox_paths,245
+compiled_before,0
+compiled_after,4
+newly_compiled,4
+compilation_losses,0
+newly_admitted,WK pending
+latest_completed_wk_own_admitted,93
+latest_completed_wk_closure_complete,78
+busybox_denominator,1012
+original_functions_unchanged,342
+original_alloc_section_bytes_unchanged,26113
+previous_complete_btf_graphs_unchanged,5622
+native_ids,5625
+generic_host_controls,11
+generic_kvm_pairs,16384
+aliased_output_pairs,4096
+disjoint_output_pairs,4096
+kvm_rc,0
+bpf_execution,False
+per_entry_tests,0
+compiler,140dbc3c1 + cfb split-record + 2a719 ignored-result
+source,.build/wk-busybox-open-scope-20261014T221552Z/assembly.bc
+image,.build/p-native-binding-bulk-20261014/scalar-loads/image
+bzImage,4ea1f49743d1fa91ad0416fbde4f357a0a3cb17691cf9fad0efe69ca2d5d062b
+vmlinux,1be492e6bf46ae11f8fc281e377f7b7fec5907a135fa365e9b4607b606975379
+definition,2fd7be6cb5af74d3725031d5a6d51b515a72eea13400b73b66baeeb2cc5e26ba

@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native scalar-load projection/CSVs](native-projected-loads-20261014.md):5 interfaces,
+3 exports cover4 callers, compilation0→4/no losses; admission WK pending.
+Leading `free_to_partial_list` blocks245 overlapping BusyBox paths.
+KVM5,625 IDs/all registration0; one generic family16,384 pairs/11 host controls.
+342 originals/26,113 allocated payloads/all5,622 previous BTF graphs unchanged.
+WK image `.build/p-native-binding-bulk-20261014/scalar-loads/image`,
+SHA4ea1f49743d1; `native-projected-loads-20261014.def`.
+V keeps caller typing;SC keeps indirect/code-value closure. P owns ABI/bindings.
+
 [Ignored scalar return ABI/CSVs](discarded-native-result-20261014.md):5 interfaces/
 6 BusyBox callers; leading dependencies243 overlapping paths. All six ABI
 stops clear, compilation0→1 (`perf_event_exec`),0 losses; admission WK pending.

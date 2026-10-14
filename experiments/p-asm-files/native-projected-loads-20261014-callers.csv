@@ -1,0 +1,5 @@
+function,before_compiled,after_compiled,before_cause,after_cause,bpf_instructions
+__set_task_blocked,False,True,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO,,35
+dequeue_signal,False,True,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO,,65
+exit_signals,False,True,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO,,52
+free_to_partial_list,False,True,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO,,87

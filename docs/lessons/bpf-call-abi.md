@@ -561,6 +561,17 @@ is invented to make a prototype match.
 
 ## Same arity does not preserve a live source pointer, 2026-10-14
 
+The [native scalar-load projection/CSVs](../../experiments/p-asm-files/native-projected-loads-20261014.md)
+finds another same-arity mismatch: a retained native pointer becomes an integer
+load value in optimized callers. A logical BTF pointer prototype does not justify
+a scalar-to-pointer cast. Export a separate C body with the proven scalar loads
+projected and original other instructions/contracts intact. Readonly alone is
+insufficient: an aliased store before the load gives10 versus513 in the host
+counterexample. Require entry-block loads before side effects;11 controls refuse
+that case. The generic KVM family includes4,096 aliased output pairs;16,384 total
+pairs agree. Four actual caller pairs compile0→4, with admission left to WK.
+Compressed raw: `results/p-native-projected-loads-20261014/`.
+
 The [SC argument-identity check/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 finds canonical `__uart_start`'s source `uart_state *` formal described as poison,
 while the actual same-position opaque LLVM pointer is the promoted `uart_port *`.

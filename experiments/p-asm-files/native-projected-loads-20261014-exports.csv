@@ -1,0 +1,6 @@
+function,status,native_symbol,reason,projection
+free_slab,exported,__ebpfos_native_loads_free_slab,,"[{""argument"":0,""bits"":32,""byte_offset"":8,""loads"":1}]"
+__dequeue_signal,exported,__ebpfos_native_loads___dequeue_signal,,"[{""argument"":1,""bits"":64,""byte_offset"":0,""loads"":1}]"
+retarget_shared_pending,exported,__ebpfos_native_loads_retarget_shared_pending,,"[{""argument"":1,""bits"":64,""byte_offset"":0,""loads"":1}]"
+can_align_down,refused,,incomplete scalar-load projection or contracted/unsupported formal,[]
+lookup_open,refused,,unsupported original/source ABI,[]

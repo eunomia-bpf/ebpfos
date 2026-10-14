@@ -1,0 +1,12 @@
+control,result,reason
+single,exported,
+effect,exported,
+late,refused,incomplete scalar-load projection or contracted/unsupported formal
+escape,refused,incomplete scalar-load projection or contracted/unsupported formal
+store,refused,incomplete scalar-load projection or contracted/unsupported formal
+vol,refused,incomplete scalar-load projection or contracted/unsupported formal
+atomic,refused,incomplete scalar-load projection or contracted/unsupported formal
+multiple,refused,incomplete scalar-load projection or contracted/unsupported formal
+dynamic,refused,incomplete scalar-load projection or contracted/unsupported formal
+pointer,refused,incomplete scalar-load projection or contracted/unsupported formal
+contracted,refused,incomplete scalar-load projection or contracted/unsupported formal
