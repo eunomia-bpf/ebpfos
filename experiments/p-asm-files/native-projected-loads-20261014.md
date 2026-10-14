@@ -39,4 +39,6 @@ Compressed raw `results/p-native-projected-loads-20261014/` retains commands,
 controls, original-body/prototype checks, compiler pairs and KVM output.
 Initial nonmatching member attempts remain diagnostic failures, superseded by
 the recorded retained-member replay. P keeps two real build roots; queued image
-inputs remain available and raw is retained after publication.
+inputs remain available and raw is retained after publication. After push,
+338MiB of this step’s intermediates retire; the handoff files and complete
+native machine object retain their exact hashes.
