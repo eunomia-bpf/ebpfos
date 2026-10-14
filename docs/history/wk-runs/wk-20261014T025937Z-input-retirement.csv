@@ -21,3 +21,14 @@ watcher,mode,awaiting exact original inputs with retained resume checkpoint
 scope,own_body_admitted,91
 scope,closure_complete,76
 scope,audited_triplets,757
+virtual source recovery,native_inline_exact,True
+virtual source recovery,native_inline_sha256,c1357a7fcde9d7955a74f19404dac9fbc79cc65be3af2f5568ed29393a420d19
+virtual source recovery,native_set_object_sha256,cf06dfd6a25c4d6962bd72dbc9f3c7a9c90c039fb3bc056d26e743aa332e372f
+virtual source recovery,non_summary_IR_and_debug_identical,True
+virtual source recovery,exact_image_and_ELF_recovered,False
+virtual source recovery,reconstructed_image_sha256,e05acd86190a379367825f61f3653fd6580e8bdec6b1ad3bf408c067464a7444
+virtual source recovery,reconstructed_ELF_sha256,656fd0795639b8d62e0dca3c919f26df9aed80033f0862b317caaa206a87022e
+virtual source recovery,whole_run_resumed,False
+virtual source recovery,BPF_compiler_calls,0
+virtual source recovery,KVM_calls,0
+watcher,after_virtual_source_recovery,awaiting exact original image/ELF; running
