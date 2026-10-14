@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Measure original BusyBox roots on a registered image, retaining each root.
+
+Only orchestration/metadata lives here. Existing LLVM passes compile and mark
+native calls; the existing loader and L1 verifier supply all verdicts.
+"""
+import argparse
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import csv
+import gzip
+import importlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import threading
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+from hub_sources import snapshot, build_all
+from publication import submit
+
+
+def read(path):
+    return json.loads(gzip.decompress(Path(path).read_bytes()))
+
+
+def packed(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    data=value if isinstance(value,bytes) else json.dumps(value,sort_keys=True).encode()
+    path.write_bytes(gzip.compress(data,mtime=0))
+
+
+def definition(data, path, excluded=(), allowed=None):
+    """Keep original entries/contracts; exempt definitions tested as eBPF."""
+    excluded=set(excluded)
+    entries=[r for r in data['entries'] if not excluded.intersection(r['arguments'][:2])
+             and (allowed is None or r['arguments'][1] in allowed)]
+    selected={r['arguments'][1] for r in entries}
+    primary={r['arguments'][0] for r in entries}
+    rows=list(entries)
+    rows.extend(dict(macro='NATIVE_ALIAS',arguments=[r['source'],r['native']])
+        for r in data['sources'] if r['native'] in selected and r['source'] not in primary|excluded)
+    rows.extend(r for r in data['contracts'] if r['arguments'][0] in selected)
+    def token(value):
+        return value if all(c.isalnum() or c in '_| ' for c in value) else json.dumps(value)
+    text=['/* Generated subset of matching-image registrations; no changed contracts. */']
+    for row in rows:
+        args=[token(a) for a in row['arguments']]
+        if row['macro'] in {'NATIVE_ARG','NATIVE_POINTEE_TAG'}:args[2]=json.dumps(row['arguments'][2])
+        text.append(row['macro']+'('+', '.join(args)+')')
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_text('\n'.join(text)+'\n')
+    return selected
+
+
+def table(path, records):
+    stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(records[0]),delimiter='\t',lineterminator='\n')
+    writer.writeheader();writer.writerows(records);packed(path,stream.getvalue().encode())
+
+
+def prepare(runner, build, raw):
+    """Same full-source preparation inputs as WK, without a full compile batch."""
+    rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
+        '--out',build/'assembly-catalog.json'],raw/'assembly-catalog.gz')
+    if rc:raise RuntimeError(text[-2000:])
+    source=runner.prepare_native_set(build,raw,runner.CANONICAL/'linked-ir.bc')
+    sys.path.insert(0,str(runner.ROOT/'experiments/p-asm-files'))
+    from image_input import read_original_elf
+    image=read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
+        'p-asm-files-20261007/image.elf',runner.CANONICAL/'image.bzImage')
+    env=dict(runner.environment(),EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
+        EBPFOS_ASM_FILES_FEATURES=str(runner.CANONICAL/'feature-bits.tsv'),
+        EBPFOS_ASM_FILES_IMAGE='-',EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
+    rc,text=runner.cached_command('image/assembly',[
+        'opt-18','-load-pass-plugin='+str(build/'kop-bindings.so'),
+        '-load-pass-plugin='+str(build/'asm-files.so'),'-passes='+runner.assembly_passes(),
+        source,'-o',build/'assembly.bc'],raw/'assembly-files.gz',
+        {'image':source,'catalog':build/'assembly-catalog.json'},
+        {'unit':build/'assembly.bc','report':build/'assembly-report.json'},env,timeout=1800,input_bytes=image)
+    del image
+    if rc:raise RuntimeError('assembly preparation: '+text[-2000:])
+    packed(raw/'assembly-report.json.gz',(build/'assembly-report.json').read_bytes())
+    bound=runner.prepare_call_bindings(build,raw)
+    output=build/'prepared/linked.bc'
+    rc,text=runner.cached_command('image/prepare',[
+        build/'units','--input',bound,'--out',build/'prepared','--prepare',
+        '--linker-map',runner.CANONICAL/'linker.map'],raw/'prepare.gz',
+        {'unit':bound,'linker_map':runner.CANONICAL/'linker.map'},{'unit':output},timeout=1800)
+    if rc:raise RuntimeError('unit preparation: '+text[-2000:])
+    return output
+
+
+def measure(args):
+    build=args.build.resolve();raw=args.raw.resolve();build.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
+    captured=snapshot(ROOT,args.revision,store=build/'sources')
+    # Import the captured siblings in this independent process, never in WK's
+    # already-running controller. All compiler source paths belong to this pin.
+    sys.path.insert(0,str(captured.runner.parent));runner=importlib.import_module('run')
+    runner.ROOT=ROOT
+    runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set))
+    from cache import Cache, content, key
+    from compile_results import CompileResults
+    from busybox_coverage import trace_names
+    from native_dependencies import ebpf_callees, native_rows
+    from report import cause, owner, refresh_preparation_failures, enrich_compiler_failures, complete_functions
+    from compiled_calls import retain
+    from kernel_comparison import configuration_delta
+    from subprograms import configure_names, collect_evidence
+    roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
+    library=runner.libbpf_archive()
+    if not library.is_file():
+        library=runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
+        os.environ['EBPFOS_LIBBPF_ARCHIVE']=str(library)
+    if not library.is_file():raise FileNotFoundError(library)
+    config_delta=configuration_delta(runner.CANONICAL/'kernel.config',runner.KERNEL_BUILD/'.config')
+    if config_delta:raise RuntimeError('scoped configuration differs: '+str(config_delta))
+    provided=read(args.definition_json)
+    base=read(ROOT/'results/wk-busybox-open-20261014/baseline-definition.json.gz')
+    parent=ROOT/'results/wk-20261013T184705Z'
+    admitted={r['function'] for r in map(json.loads,gzip.open(parent/'per-function.jsonl.gz','rt')) if r['admitted']}
+    admitted.update(read(parent/'busybox-worklist-readback/auxiliary-records.json.gz')['admitted'])
+    baseline_symbols={r['arguments'][1] for r in base['entries']}
+    definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
+    packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
+    runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
+    runner.CACHE.context=dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
+        ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
+        source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
+        libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
+        native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
+    identity=dict(scope='1012 original BusyBox roots and necessary real callee units',git=captured.revision,
+        kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
+        input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    packed(raw/'identity.json.gz',identity)
+    rows={};state=threading.local();original_environment=runner.environment
+    def environment():
+        env=original_environment()
+        if getattr(state,'definition',None):env['EBPFOS_NATIVE_SET']=str(state.definition)
+        return env
+    runner.environment=environment
+    try:
+        build_all(runner,captured,ROOT,build,raw,args.jobs);runner.TOOLS=captured.root/'tools/componentizer'
+        runner.ROOT=captured.root
+        prepared=prepare(runner,build,raw)
+        runner.ROOT=ROOT
+        rc,text=runner.inventory_table(build,prepared,build/'inventory',raw/'inventory.gz','busybox/prepared-inventory')
+        if rc:raise RuntimeError(text[-2000:])
+        inventory=list(csv.DictReader((build/'inventory/functions-0.tsv').open(),delimiter='\t'))
+        by_name={r['function']:r for r in inventory};ids={n:int(r['id']) for n,r in by_name.items()}
+        if not roots<=by_name.keys():raise RuntimeError('missing original trace roots: '+str(sorted(roots-by_name.keys())))
+        if any(by_name[n].get('native_entry') for n in roots):raise RuntimeError('root body removed by global native marking')
+        table(raw/'functions.tsv.gz',inventory)
+        rows.update(native_rows(inventory))
+        compiled_lower=runner.lower
+        def imports(source,index,folder,logs):
+            name=by_name_by_id[index]['function'];native_file=build/'native-subsets'/f'{index}.def'
+            definition(provided,native_file,excluded=admitted|{name});state.definition=native_file
+            output=folder/'native.bc'
+            rc,text=runner.cached_command('busybox/native-root',[
+                'opt-18','-load-pass-plugin='+str(build/'types.so'),'-passes=ebpfos-native-set,verify',source,'-o',output],
+                logs/'native-boundary.gz',{'unit':source,'native-set':native_file,'btf':runner.image_btf()},
+                {'unit':output},environment(),timeout=600)
+            return rc,text,output
+        by_name_by_id={int(r['id']):r for r in inventory}
+        def compile_group(names):
+            names=sorted(set(names)-{r['function'] for r in rows.values()})
+            if not names:return
+            work=build/'source-units';work.mkdir(exist_ok=True)
+            rc,text=runner.cached_command('busybox/extraction',[
+                build/'units','--input',prepared,'--out',work,'--select-function='+','.join(names)],
+                raw/'extraction'/f'{len(rows)}.gz',{'unit':prepared},
+                {str(ids[n]):work/f'{ids[n]}.bc' for n in names},timeout=1800)
+            if rc:raise RuntimeError('scoped extraction: '+text[-2000:])
+            def compile_one(name):
+                index=ids[name];folder=work/str(index);folder.mkdir(exist_ok=True);logs=raw/'compile'/str(index)
+                source=work/f'{index}.bc'
+                try:
+                    rc,text,native=imports(source,index,folder,logs)
+                    if rc:return index,dict(id=index,function=name,compiled=False,admitted=False,compiler_stage='native-boundary',
+                        compiler_message=runner.message(text),own_body_verdict='not_compiled',verification='not_compiled'),None
+                    rc,text=runner.inventory_table(build,native,folder/'inventory',logs/'native-inventory.gz','busybox/native-inventory')
+                    if rc:raise RuntimeError(text[-2000:])
+                    unit={r['function']:r for r in csv.DictReader((folder/'inventory/functions-0.tsv').open(),delimiter='\t')}
+                    if name not in unit or unit[name].get('native_entry'):raise RuntimeError('native pass removed measured root: '+name)
+                    own_graph=dict(unit[name],id=str(index))
+                    runner.CACHE.materialize(native)
+                    source_bytes=native.read_bytes();input_hash=runner.CACHE.blob(source_bytes)
+                    outcomes=CompileResults(runner,build);row=outcomes.restore(input_hash,index,name,raw)
+                    if row is None:
+                        stage,text,obj=compiled_lower(build,native,folder,logs)
+                        row=dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,compiler_message=runner.message(text),
+                            instructions=runner.instruction_count(obj,name) if obj else None,admitted=False,verification='pending' if obj else 'not_compiled')
+                        object_bytes=unit_bytes=None
+                        if obj:
+                            object_bytes=obj.read_bytes();unit_bytes=(folder/'types.bc').read_bytes()
+                            runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
+                            runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
+                        outcomes.save(row,object_bytes,unit_bytes,{p.name:p.read_bytes() for p in logs.glob('*.gz')})
+                    row.update(admitted=False,own_body_verdict='not_checked' if row['compiled'] else 'not_compiled',verification='pending' if row['compiled'] else 'not_compiled')
+                    return index,row,own_graph
+                finally:
+                    state.definition=None;source.unlink(missing_ok=True);shutil.rmtree(folder)
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                for count,future in enumerate(as_completed([pool.submit(compile_one,n) for n in names]),1):
+                    index,row,own_graph=future.result();rows[index]=row
+                    if own_graph:by_name[row['function']]=own_graph
+                    if count%50==0:print('scoped compile',count,'/',len(names),flush=True)
+            runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
+        def needed():
+            pending=list(roots);seen=set()
+            while pending:
+                name=pending.pop()
+                if name in seen or name not in by_name:continue
+                seen.add(name)
+                measured=rows.get(ids[name])
+                # Discover one real dependency layer only after this body's
+                # actual native marking/compilation has joined. A failed root
+                # cannot load and does not require compiling its old closure.
+                if measured and measured['compiled']:
+                    pending.extend(ebpf_callees(by_name[name]))
+            return seen
+        compile_group(roots)
+        for _ in range(len(inventory)+1):
+            compile_group(needed())
+            inventory=[by_name[r['function']] for r in inventory]
+            table(raw/'functions.tsv.gz',inventory);table(raw/'source-functions.tsv.gz',inventory)
+            inventory=retain(runner,build,raw,inventory,rows);by_name={r['function']:r for r in inventory}
+            if needed()<={r['function'] for r in rows.values()}:break
+        else:raise RuntimeError('scoped real-unit dependency closure did not settle')
+        rc,names=runner.cached_command('image/source-names',[
+            build/'driver','--input',runner.CANONICAL/'linked-ir.bc','--out','/dev/null','--source-names'],
+            raw/'source-names.gz',{'unit':runner.CANONICAL/'linked-ir.bc'}, {})
+        if rc:raise RuntimeError(names[-2000:])
+        packed(raw/'function-debug-names.tsv.gz',names.encode());configure_names(line.split('\t') for line in names.splitlines())
+        fields,scalar,sites=(build/n for n in ['field-authority.tsv','scalar-authority.tsv','write-sites.tsv'])
+        rc,text=runner.cached_command('image/field-authority',[
+            build/'field-tool','--input',prepared,'--btf',runner.image_btf(),'--table',scalar,'--report',sites,'--load-table',fields],
+            raw/'field-authority.gz',{'unit':prepared,'btf':runner.image_btf()},{'scalar':scalar,'sites':sites,'fields':fields},timeout=1800)
+        if rc:raise RuntimeError(text[-2000:])
+        for path in [fields,scalar,sites]:packed(raw/(path.name+'.gz'),path.read_bytes())
+        compiler={p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'units','driver','loader','linker','compiled-calls','field-tool'})}
+        identity.update(compiler=compiler,source_key=key(dict(compiler=compiler,context=runner.CACHE.context)),lowering_stages=runner.stages(build,None,None))
+        identity['input'].update({'image.bzImage':runner.CACHE.context['image'],'vmlinux.btf':runner.CACHE.context['btf']})
+        packed(raw/'identity.json.gz',identity)
+        def lower_link(build_,source,folder,logs,planned=None,stage_complete=None):
+            index=int(logs.name)
+            try:
+                rc,text,native=imports(source,index,folder,logs)
+                if rc:return 'native-boundary',text,None
+                return compiled_lower(build_,native,folder,logs,planned,stage_complete)
+            finally:state.definition=None
+        runner.lower=lower_link
+        root_ids=[ids[n] for n in sorted(roots)]
+        runner.assemble_all(build,raw,prepared,inventory,rows,args.jobs,indices=root_ids)
+        refresh_preparation_failures(raw,list(rows.values()))
+        ready=[i for i in root_ids if rows[i]['verification']=='ready']
+        print('scoped roots',len(root_ids),'compiled',sum(rows[i]['compiled'] for i in root_ids),'loads',len(ready),flush=True)
+        runner.verify_all(build,raw,ready,rows,1,128)
+        named=collect_evidence(rows.values());enrich_compiler_failures(raw,list(rows.values()))
+        # Every graph member reached by a root was compiled or explicitly a
+        # recorded native declaration; no missing member or placeholder body.
+        graph={n:by_name[n] for n in {r['function'] for r in rows.values()}}
+        graph={n:dict(record) for n,record in graph.items()}
+        from hub_checks import global_bodies
+        from subprograms import source_name
+        for index in ready:
+            definitions={source_name(n) for n in global_bodies(gzip.decompress((raw/'load-objects'/f'{index}.o.gz').read_bytes()))}
+            checked={r['function'] for r in named if r['load_id']==index and r['verdict']=='admitted'}
+            unchecked=definitions-checked
+            if unchecked:
+                rows[index]['loaded_global_bodies_not_admitted']=sorted(n for n in unchecked if n is not None)
+                graph[rows[index]['function']]['indirect']='1'
+        closed=complete_functions(list(rows.values()),graph)
+        root_rows=[rows[ids[n]] for n in sorted(roots)]
+        for row in root_rows:
+            row['closure_complete']=row['function'] in closed
+            row['normalized_cause']=None if row['admitted'] else cause(row)
+            row['owner']='' if row['admitted'] else owner(row['normalized_cause'],[])
+        audit(runner,build,raw,rows,ready,identity)
+        runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
+        packed(raw/'result.json.gz',dict(roots=1012,compiled=sum(r['compiled'] for r in root_rows),
+            admitted=sum(r['admitted'] for r in root_rows),closure_complete=sum(r['closure_complete'] for r in root_rows),
+            ready=len(ready),real_units=len(rows),root_rows=root_rows,image=identity['input']['image.bzImage'],
+            btf=identity['input']['vmlinux.btf'],entries_executed=False))
+        print('scoped result joined',sum(r['admitted'] for r in root_rows),sum(r['closure_complete'] for r in root_rows),flush=True)
+    finally:
+        runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
+        runner.CACHE.close(False)
+
+
+def audit(runner,build,raw,rows,ready,identity):
+    """Replay exact object-specific receipts; never issue another guest."""
+    import copy
+    from retention import load_records
+    from cache import key
+    from subprograms import collect_evidence
+    inputs=read(raw/'verdict-cache-inputs.json.gz')
+    restored=copy.deepcopy(rows);seen=set();exact=0
+    for archive in sorted((raw/'kvm').glob('*.tar.gz')):
+        for index,payload in load_records(archive):
+            if set(payload)!={'json','verifier','libbpf'}:continue
+            if index in seen:raise RuntimeError('duplicate scoped load evidence')
+            seen.add(index)
+            runner.apply_verdict(restored[index],json.loads(payload['json']),payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
+            protocol=inputs.get('object_protocols',{}).get(str(index),inputs['protocol'])
+            expected=key(dict(object=inputs['objects'][str(index)],image=inputs['image'],btf=inputs['btf'],loader=inputs['loader'],protocol=protocol))
+            if rows[index]['verdict_cache_key']!=expected:raise RuntimeError('scoped receipt key differs')
+            saved=runner.CACHE.read_packed_record(expected)
+            if saved is not None:
+                if saved[1]!=payload:raise RuntimeError('scoped receipt differs from raw triplet')
+                exact+=1
+    if seen!=set(ready):raise RuntimeError('missing scoped load triplets')
+    collect_evidence(restored.values())
+    for index,row in rows.items():
+        if row['admitted']!=restored[index]['admitted'] or row['own_body_verdict']!=restored[index]['own_body_verdict']:
+            raise RuntimeError('scoped named-body evidence differs')
+    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_receipts=exact,own_body_evidence_matches=True,kvm_calls=0))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ['build','raw','kernel-build','native-set','definition-json']:
+        parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--revision',required=True);parser.add_argument('--jobs',type=int,default=2)
+    measure(parser.parse_args())

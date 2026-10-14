@@ -1,0 +1,15 @@
+metric,value
+raw,"""results/wk-busybox-open-scope-20261014"""
+phase,"""pending scoped compilation and KVM; no new admission"""
+trace_functions,1012
+kernel_build,"""/workspaces/repository/.build/p-busybox-open-20261014/image"""
+image,"""2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a"""
+btf,"""1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279"""
+native_set,"""f1d3eeea7e9790e0737ffa8552aaa502a8c87108c8ea75ab8925fc1aac47f314"""
+compiler_revision,"""bd50987d7b379309b147975c57983934649b2d8e"""
+configuration_delta,{}
+guest_cpus,4
+guest_memory_mb,4096
+compiler_jobs,2
+kvm_jobs,1
+entries_executed,false
