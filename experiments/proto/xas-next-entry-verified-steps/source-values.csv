@@ -1,0 +1,263 @@
+value,instruction
+%capture.v0,"getelementptr i64, ptr %0, i64 0"
+%capture.v1,"load i64, ptr %capture.v0, align 8"
+%capture.v2,inttoptr i64 %capture.v1 to ptr
+%xas_next_entry.bb.0.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 6"
+%xas_next_entry.bb.0.v1,ptrtoint ptr %xas_next_entry.bb.0.v0 to i64
+%xas_next_entry.bb.0.v2,"call i64 @probe_read(i64 %xas_next_entry.bb.0.v1, i64 8, i64 1)"
+%xas_next_entry.bb.0.v3,inttoptr i64 %xas_next_entry.bb.0.v2 to ptr
+%xas_next_entry.bb.0.v4,ptrtoint ptr %xas_next_entry.bb.0.v3 to i64
+%xas_next_entry.bb.0.v5,"and i64 %xas_next_entry.bb.0.v4, 3"
+%xas_next_entry.bb.0.v6,"icmp ne i64 %xas_next_entry.bb.0.v5, 0"
+%xas_next_entry.bb.0.v7,"icmp eq ptr %xas_next_entry.bb.0.v3, null"
+%xas_next_entry.bb.0.v8,"or i1 %xas_next_entry.bb.0.v7, %xas_next_entry.bb.0.v6"
+%xas_next_entry.bb.1.v0,ptrtoint ptr %xas_next_entry.bb.0.v3 to i64
+%xas_next_entry.bb.1.v1,"call i64 @probe_read(i64 %xas_next_entry.bb.1.v0, i64 1, i64 0)"
+%xas_next_entry.bb.1.v2,trunc i64 %xas_next_entry.bb.1.v1 to i8
+%xas_next_entry.bb.1.v3,"icmp eq i8 %xas_next_entry.bb.1.v2, 0"
+%xas_next_entry.bb.2.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 4"
+%xas_next_entry.bb.2.v1,ptrtoint ptr %xas_next_entry.bb.2.v0 to i64
+%xas_next_entry.bb.2.v2,"call i64 @probe_read(i64 %xas_next_entry.bb.2.v1, i64 1, i64 0)"
+%xas_next_entry.bb.2.v3,trunc i64 %xas_next_entry.bb.2.v2 to i8
+%xas_next_entry.bb.2.v4,zext i8 %xas_next_entry.bb.2.v3 to i64
+%xas_next_entry.bb.2.v5,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 1"
+%xas_next_entry.bb.2.v6,ptrtoint ptr %xas_next_entry.bb.2.v5 to i64
+%xas_next_entry.bb.2.v7,"call i64 @probe_read(i64 %xas_next_entry.bb.2.v6, i64 8, i64 0)"
+%xas_next_entry.bb.2.v8,"and i64 %xas_next_entry.bb.2.v7, 63"
+%xas_next_entry.bb.2.v9,"icmp eq i64 %xas_next_entry.bb.2.v8, %xas_next_entry.bb.2.v4"
+%xas_next_entry.bb.3.v0,"phi i8 [ %xas_next_entry.bb.5.v0, %xas_next_entry.bb.5 ], [ %xas_next_entry.bb.2.v3, %xas_next_entry.bb.2 ]"
+%xas_next_entry.bb.3.v1,"phi i64 [ %xas_next_entry.bb.5.v4, %xas_next_entry.bb.5 ], [ %xas_next_entry.bb.2.v7, %xas_next_entry.bb.2 ]"
+%xas_next_entry.bb.3.v2,"icmp eq i64 %xas_next_entry.bb.3.v1, -1"
+%xas_next_entry.bb.3.v3,"icmp eq i8 %xas_next_entry.bb.3.v0, 63"
+%xas_next_entry.bb.3.v4,"select i1 %xas_next_entry.bb.3.v2, i1 true, i1 %xas_next_entry.bb.3.v3"
+%xas_next_entry.bb.4.v0,zext i8 %xas_next_entry.bb.3.v0 to i64
+%xas_next_entry.bb.4.v1,"add nuw nsw i64 %xas_next_entry.bb.4.v0, 1"
+%xas_next_entry.bb.4.v2,"getelementptr %struct.xa_node, ptr %xas_next_entry.bb.0.v3, i64 0, i32 7, i64 %xas_next_entry.bb.4.v1"
+%xas_next_entry.bb.4.v3,ptrtoint ptr %xas_next_entry.bb.4.v2 to i64
+%xas_next_entry.bb.4.v4,"call i64 @probe_read(i64 %xas_next_entry.bb.4.v3, i64 8, i64 1)"
+%xas_next_entry.bb.4.v5,inttoptr i64 %xas_next_entry.bb.4.v4 to ptr
+%xas_next_entry.bb.4.v6,ptrtoint ptr %xas_next_entry.bb.4.v5 to i64
+%xas_next_entry.bb.4.v7,"and i64 %xas_next_entry.bb.4.v6, 3"
+%xas_next_entry.bb.4.v8,"icmp eq i64 %xas_next_entry.bb.4.v7, 2"
+%xas_next_entry.bb.5.v0,"add i8 %xas_next_entry.bb.3.v0, 1"
+%xas_next_entry.bb.5.v1,zext i8 %xas_next_entry.bb.5.v0 to i64
+%xas_next_entry.bb.5.v2,ptrtoint ptr %xas_next_entry.bb.2.v0 to i64
+%xas_next_entry.bb.5.v4,"add nuw i64 %xas_next_entry.bb.3.v1, 1"
+%xas_next_entry.bb.5.v5,ptrtoint ptr %xas_next_entry.bb.2.v5 to i64
+%xas_next_entry.bb.5.v7,"icmp eq ptr %xas_next_entry.bb.4.v5, null"
+%xas_next_entry.bb.6.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 6"
+%xas_next_entry.bb.6.v1,ptrtoint ptr %xas_next_entry.bb.6.v0 to i64
+%xas_next_entry.bb.6.v2,"call i64 @probe_read(i64 %xas_next_entry.bb.6.v1, i64 8, i64 1)"
+%xas_next_entry.bb.6.v3,inttoptr i64 %xas_next_entry.bb.6.v2 to ptr
+%xas_next_entry.bb.6.v4,ptrtoint ptr %xas_next_entry.bb.6.v3 to i64
+%xas_next_entry.bb.6.v5,"and i64 %xas_next_entry.bb.6.v4, 3"
+%xas_next_entry.bb.6.v6,"icmp eq i64 %xas_next_entry.bb.6.v5, 2"
+%xas_next_entry.bb.6.v7,"icmp uge ptr %xas_next_entry.bb.6.v3, inttoptr (i64 -16378 to ptr)"
+%xas_next_entry.bb.6.v8,"and i1 %xas_next_entry.bb.6.v7, %xas_next_entry.bb.6.v6"
+%xas_next_entry.bb.6.v9,"and i64 %xas_next_entry.bb.6.v4, 17179869180"
+%xas_next_entry.bb.6.v10,"icmp ne i64 %xas_next_entry.bb.6.v9, 0"
+%xas_next_entry.bb.6.v11,"and i1 %xas_next_entry.bb.6.v10, %xas_next_entry.bb.6.v8"
+%xas_next_entry.bb.6.v12,"icmp eq ptr %xas_next_entry.bb.6.v3, inttoptr (i64 1 to ptr)"
+%xas_next_entry.bb.6.v13,"or i1 %xas_next_entry.bb.6.v12, %xas_next_entry.bb.6.v11"
+%xas_find.bb.1.i.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 1"
+%xas_find.bb.1.i.v1,ptrtoint ptr %xas_find.bb.1.i.v0 to i64
+%xas_find.bb.1.i.v2,"call i64 @probe_read(i64 %xas_find.bb.1.i.v1, i64 8, i64 0)"
+%xas_find.bb.3.i.v0,ptrtoint ptr %xas_find.bb.1.i.v0 to i64
+%xas_find.bb.4.i.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 6"
+%xas_find.bb.4.i.v1,ptrtoint ptr %xas_find.bb.4.i.v0 to i64
+%xas_find.bb.4.i.v2,"call i64 @probe_read(i64 %xas_find.bb.4.i.v1, i64 8, i64 1)"
+%xas_find.bb.4.i.v3,inttoptr i64 %xas_find.bb.4.i.v2 to ptr
+%xas_find.bb.4.i.v4,ptrtoint ptr %xas_find.bb.4.i.v3 to i64
+%xas_find.bb.4.i.v5,"and i64 %xas_find.bb.4.i.v4, 3"
+%xas_find.bb.4.i.v6,"icmp eq i64 %xas_find.bb.4.i.v5, 0"
+%xas_start.bb.1.i.v0,"icmp eq ptr %xas_find.bb.4.i.v3, null"
+%xas_start.bb.2.i.v0,ptrtoint ptr %capture.v2 to i64
+%xas_start.bb.2.i.v1,"call i64 @probe_read(i64 %xas_start.bb.2.i.v0, i64 8, i64 1)"
+%xas_start.bb.2.i.v2,inttoptr i64 %xas_start.bb.2.i.v1 to ptr
+%xas_start.bb.2.i.v3,"getelementptr inbounds %struct.xarray, ptr %xas_start.bb.2.i.v2, i64 0, i32 2"
+%xas_start.bb.3.i.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 4"
+%xas_start.bb.3.i.v1,ptrtoint ptr %xas_start.bb.3.i.v0 to i64
+%xas_start.bb.3.i.v2,"call i64 @probe_read(i64 %xas_start.bb.3.i.v1, i64 1, i64 0)"
+%xas_start.bb.3.i.v3,trunc i64 %xas_start.bb.3.i.v2 to i8
+%xas_start.bb.3.i.v4,zext i8 %xas_start.bb.3.i.v3 to i64
+%xas_start.bb.3.i.v5,"getelementptr %struct.xa_node, ptr %xas_find.bb.4.i.v3, i64 0, i32 7, i64 %xas_start.bb.3.i.v4"
+%xas_start.bb.4.i.v0,"phi ptr [ %xas_start.bb.3.i.v5, %xas_start.bb.3.i ], [ %xas_start.bb.2.i.v3, %xas_start.bb.2.i ]"
+%xas_start.bb.4.i.v1,ptrtoint ptr %xas_start.bb.4.i.v0 to i64
+%xas_start.bb.4.i.v2,"call i64 @probe_read(i64 %xas_start.bb.4.i.v1, i64 8, i64 1)"
+%xas_start.bb.4.i.v3,inttoptr i64 %xas_start.bb.4.i.v2 to ptr
+%xas_start.bb.5.i.v0,"icmp ne i64 %xas_find.bb.4.i.v5, 2"
+%xas_start.bb.5.i.v1,"icmp ult ptr %xas_find.bb.4.i.v3, inttoptr (i64 -16378 to ptr)"
+%xas_start.bb.5.i.v2,"or i1 %xas_start.bb.5.i.v1, %xas_start.bb.5.i.v0"
+%xas_start.bb.5.i.v3,"and i64 %xas_find.bb.4.i.v4, 17179869180"
+%xas_start.bb.5.i.v4,"icmp eq i64 %xas_start.bb.5.i.v3, 0"
+%xas_start.bb.5.i.v5,"or i1 %xas_start.bb.5.i.v4, %xas_start.bb.5.i.v2"
+%xas_start.bb.6.i.v0,ptrtoint ptr %capture.v2 to i64
+%xas_start.bb.6.i.v1,"call i64 @probe_read(i64 %xas_start.bb.6.i.v0, i64 8, i64 1)"
+%xas_start.bb.6.i.v2,inttoptr i64 %xas_start.bb.6.i.v1 to ptr
+%xas_start.bb.6.i.v3,"getelementptr inbounds %struct.xarray, ptr %xas_start.bb.6.i.v2, i64 0, i32 2"
+%xas_start.bb.6.i.v4,ptrtoint ptr %xas_start.bb.6.i.v3 to i64
+%xas_start.bb.6.i.v5,"call i64 @probe_read(i64 %xas_start.bb.6.i.v4, i64 8, i64 1)"
+%xas_start.bb.6.i.v6,inttoptr i64 %xas_start.bb.6.i.v5 to ptr
+%xas_start.bb.6.i.v7,ptrtoint ptr %xas_start.bb.6.i.v6 to i64
+%xas_start.bb.6.i.v8,"and i64 %xas_start.bb.6.i.v7, 3"
+%xas_start.bb.6.i.v9,"icmp eq i64 %xas_start.bb.6.i.v8, 2"
+%xas_start.bb.6.i.v10,"icmp ugt ptr %xas_start.bb.6.i.v6, inttoptr (i64 4096 to ptr)"
+%xas_start.bb.6.i.v11,"and i1 %xas_start.bb.6.i.v10, %xas_start.bb.6.i.v9"
+%xas_start.bb.6.i.v12,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 1"
+%xas_start.bb.6.i.v13,ptrtoint ptr %xas_start.bb.6.i.v12 to i64
+%xas_start.bb.6.i.v14,"call i64 @probe_read(i64 %xas_start.bb.6.i.v13, i64 8, i64 0)"
+%xas_start.bb.7.i.v0,"icmp eq i64 %xas_start.bb.6.i.v14, 0"
+%xas_start.bb.8.i.v0,ptrtoint ptr %xas_find.bb.4.i.v0 to i64
+%xas_start.bb.9.i.v0,"add i64 %xas_start.bb.6.i.v7, -2"
+%xas_start.bb.9.i.v1,inttoptr i64 %xas_start.bb.9.i.v0 to ptr
+%xas_start.bb.9.i.v2,ptrtoint ptr %xas_start.bb.9.i.v1 to i64
+%xas_start.bb.9.i.v3,"call i64 @probe_read(i64 %xas_start.bb.9.i.v2, i64 1, i64 0)"
+%xas_start.bb.9.i.v4,trunc i64 %xas_start.bb.9.i.v3 to i8
+%xas_start.bb.9.i.v5,zext nneg i8 %xas_start.bb.9.i.v4 to i64
+%xas_start.bb.9.i.v6,"lshr i64 %xas_start.bb.6.i.v14, %xas_start.bb.9.i.v5"
+%xas_start.bb.9.i.v7,"icmp ugt i64 %xas_start.bb.9.i.v6, 63"
+%xas_start.bb.10.i.v0,ptrtoint ptr %xas_find.bb.4.i.v0 to i64
+%xas_start.bb.11.i.v0,ptrtoint ptr %xas_find.bb.4.i.v0 to i64
+%xas_start.exit.v0,"phi ptr [ %xas_start.bb.4.i.v3, %xas_start.bb.4.i ], [ null, %xas_start.bb.10.i ], [ %xas_start.bb.6.i.v6, %xas_start.bb.11.i ], [ null, %xas_start.bb.8.i ], [ null, %xas_start.bb.5.i ]"
+%xas_start.exit.v1,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 1"
+%xas_start.exit.v2,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 2"
+%xas_start.exit.v3,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 6"
+%xas_start.exit.v4,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 4"
+%xas_load.bb.1.i.v0,"phi ptr [ %xas_start.exit.v0, %xas_start.exit ], [ %xas_load.bb.3.i.v10, %xas_load.bb.3.i ]"
+%xas_load.bb.1.i.v1,ptrtoint ptr %xas_load.bb.1.i.v0 to i64
+%xas_load.bb.1.i.v2,"and i64 %xas_load.bb.1.i.v1, 3"
+%xas_load.bb.1.i.v3,"icmp eq i64 %xas_load.bb.1.i.v2, 2"
+%xas_load.bb.1.i.v4,"icmp ugt ptr %xas_load.bb.1.i.v0, inttoptr (i64 4096 to ptr)"
+%xas_load.bb.1.i.v5,"and i1 %xas_load.bb.1.i.v4, %xas_load.bb.1.i.v3"
+%xas_load.bb.2.i.v0,"add i64 %xas_load.bb.1.i.v1, -2"
+%xas_load.bb.2.i.v1,inttoptr i64 %xas_load.bb.2.i.v0 to ptr
+%xas_load.bb.2.i.v2,ptrtoint ptr %xas_start.exit.v2 to i64
+%xas_load.bb.2.i.v3,"call i64 @probe_read(i64 %xas_load.bb.2.i.v2, i64 1, i64 0)"
+%xas_load.bb.2.i.v4,trunc i64 %xas_load.bb.2.i.v3 to i8
+%xas_load.bb.2.i.v5,ptrtoint ptr %xas_load.bb.2.i.v1 to i64
+%xas_load.bb.2.i.v6,"call i64 @probe_read(i64 %xas_load.bb.2.i.v5, i64 1, i64 0)"
+%xas_load.bb.2.i.v7,trunc i64 %xas_load.bb.2.i.v6 to i8
+%xas_load.bb.2.i.v8,"icmp ugt i8 %xas_load.bb.2.i.v4, %xas_load.bb.2.i.v7"
+%xas_load.bb.3.i.v0,ptrtoint ptr %xas_start.exit.v1 to i64
+%xas_load.bb.3.i.v1,"call i64 @probe_read(i64 %xas_load.bb.3.i.v0, i64 8, i64 0)"
+%xas_load.bb.3.i.v2,zext nneg i8 %xas_load.bb.2.i.v7 to i64
+%xas_load.bb.3.i.v3,"lshr i64 %xas_load.bb.3.i.v1, %xas_load.bb.3.i.v2"
+%xas_load.bb.3.i.v4,trunc i64 %xas_load.bb.3.i.v3 to i8
+%xas_load.bb.3.i.v5,"and i8 %xas_load.bb.3.i.v4, 63"
+%xas_load.bb.3.i.v6,"and i64 %xas_load.bb.3.i.v3, 63"
+%xas_load.bb.3.i.v7,"getelementptr %struct.xa_node, ptr %xas_load.bb.2.i.v1, i64 0, i32 7, i64 %xas_load.bb.3.i.v6"
+%xas_load.bb.3.i.v8,ptrtoint ptr %xas_load.bb.3.i.v7 to i64
+%xas_load.bb.3.i.v9,"call i64 @probe_read(i64 %xas_load.bb.3.i.v8, i64 8, i64 1)"
+%xas_load.bb.3.i.v10,inttoptr i64 %xas_load.bb.3.i.v9 to ptr
+%xas_load.bb.3.i.v11,ptrtoint ptr %xas_load.bb.2.i.v1 to i64
+%xas_load.bb.3.i.v12,ptrtoint ptr %xas_start.exit.v3 to i64
+%xas_load.bb.3.i.v14,zext i8 %xas_load.bb.3.i.v5 to i64
+%xas_load.bb.3.i.v15,ptrtoint ptr %xas_start.exit.v4 to i64
+%xas_load.bb.3.i.v17,ptrtoint ptr %xas_load.bb.2.i.v1 to i64
+%xas_load.bb.3.i.v18,"call i64 @probe_read(i64 %xas_load.bb.3.i.v17, i64 1, i64 0)"
+%xas_load.bb.3.i.v19,trunc i64 %xas_load.bb.3.i.v18 to i8
+%xas_load.bb.3.i.v20,"icmp eq i8 %xas_load.bb.3.i.v19, 0"
+%xas_load.exit.v0,"phi ptr [ %xas_load.bb.1.i.v0, %xas_load.bb.1.i ], [ %xas_load.bb.1.i.v0, %xas_load.bb.2.i ], [ %xas_load.bb.3.i.v10, %xas_load.bb.3.i ]"
+%xas_load.exit.v1,"icmp eq ptr %xas_load.exit.v0, null"
+%xas_find.bb.5.i.v0,ptrtoint ptr %xas_next_entry.bb.6.v0 to i64
+%xas_find.bb.5.i.v1,"call i64 @probe_read(i64 %xas_find.bb.5.i.v0, i64 8, i64 1)"
+%xas_find.bb.5.i.v2,inttoptr i64 %xas_find.bb.5.i.v1 to ptr
+%xas_find.bb.5.i.v3,ptrtoint ptr %xas_find.bb.5.i.v2 to i64
+%xas_find.bb.5.i.v4,"and i64 %xas_find.bb.5.i.v3, 3"
+%xas_find.bb.5.i.v5,"icmp ne i64 %xas_find.bb.5.i.v4, 0"
+%xas_find.bb.5.i.v6,"icmp eq ptr %xas_find.bb.5.i.v2, null"
+%xas_find.bb.5.i.v7,"or i1 %xas_find.bb.5.i.v6, %xas_find.bb.5.i.v5"
+%xas_find.bb.6.i.v0,ptrtoint ptr %xas_find.bb.1.i.v0 to i64
+%xas_find.bb.6.i.v1,"call i64 @probe_read(i64 %xas_find.bb.6.i.v0, i64 8, i64 0)"
+%xas_find.bb.7.i.v0,ptrtoint ptr %xas_next_entry.bb.6.v3 to i64
+%xas_find.bb.7.i.v1,"call i64 @probe_read(i64 %xas_find.bb.7.i.v0, i64 1, i64 0)"
+%xas_find.bb.7.i.v2,trunc i64 %xas_find.bb.7.i.v1 to i8
+%xas_find.bb.7.i.v3,"icmp eq i8 %xas_find.bb.7.i.v2, 0"
+%xas_find.bb.8.i.v0,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 4"
+%xas_find.bb.8.i.v1,ptrtoint ptr %xas_find.bb.8.i.v0 to i64
+%xas_find.bb.8.i.v2,"call i64 @probe_read(i64 %xas_find.bb.8.i.v1, i64 1, i64 0)"
+%xas_find.bb.8.i.v3,trunc i64 %xas_find.bb.8.i.v2 to i8
+%xas_find.bb.8.i.v4,zext i8 %xas_find.bb.8.i.v3 to i64
+%xas_find.bb.8.i.v5,"and i64 %xas_find.bb.1.i.v2, 63"
+%xas_find.bb.8.i.v6,"icmp eq i64 %xas_find.bb.8.i.v5, %xas_find.bb.8.i.v4"
+%xas_find.bb.9.i.v0,trunc i64 %xas_find.bb.1.i.v2 to i8
+%xas_find.bb.9.i.v1,"add i8 %xas_find.bb.9.i.v0, 63"
+%xas_find.bb.9.i.v2,"and i8 %xas_find.bb.9.i.v1, 63"
+%xas_find.bb.9.i.v3,"add nuw nsw i8 %xas_find.bb.9.i.v2, 1"
+%xas_find.bb.9.i.v4,zext i8 %xas_find.bb.9.i.v3 to i64
+%xas_find.bb.9.i.v5,ptrtoint ptr %xas_find.bb.8.i.v0 to i64
+%xas_find.bb.10.i.v0,"phi i64 [ %xas_find.bb.6.i.v1, %xas_find.bb.6.i ], [ %xas_find.bb.1.i.v2, %xas_find.bb.9.i ], [ %xas_find.bb.1.i.v2, %xas_find.bb.8.i ], [ %xas_find.bb.1.i.v2, %xas_find.bb.7.i ]"
+%xas_find.bb.10.i.v1,"phi ptr [ %xas_find.bb.5.i.v2, %xas_find.bb.6.i ], [ %xas_next_entry.bb.6.v3, %xas_find.bb.9.i ], [ %xas_next_entry.bb.6.v3, %xas_find.bb.8.i ], [ %xas_next_entry.bb.6.v3, %xas_find.bb.7.i ]"
+%xas_find.bb.10.i.v2,"getelementptr inbounds %struct.xa_state, ptr %capture.v2, i64 0, i32 4"
+%xas_find.bb.10.i.v3,ptrtoint ptr %xas_find.bb.10.i.v2 to i64
+%xas_find.bb.10.i.v4,"call i64 @probe_read(i64 %xas_find.bb.10.i.v3, i64 1, i64 0)"
+%xas_find.bb.10.i.v5,trunc i64 %xas_find.bb.10.i.v4 to i8
+%xas_find.bb.10.i.v6,"add i8 %xas_find.bb.10.i.v5, 1"
+%xas_find.bb.10.i.v7,zext i8 %xas_find.bb.10.i.v6 to i64
+%xas_find.bb.10.i.v8,ptrtoint ptr %xas_find.bb.10.i.v2 to i64
+%xas_find.bb.10.i.v10,zext i8 %xas_find.bb.10.i.v6 to i64
+%xas_find.bb.10.i.v11,ptrtoint ptr %xas_find.bb.10.i.v1 to i64
+%xas_find.bb.10.i.v12,"call i64 @probe_read(i64 %xas_find.bb.10.i.v11, i64 1, i64 0)"
+%xas_find.bb.10.i.v13,trunc i64 %xas_find.bb.10.i.v12 to i8
+%xas_find.bb.10.i.v14,zext i8 %xas_find.bb.10.i.v13 to i64
+%xas_find.bb.10.i.v15,"shl i64 -64, %xas_find.bb.10.i.v14"
+%xas_find.bb.10.i.v16,"and i64 %xas_find.bb.10.i.v15, %xas_find.bb.10.i.v0"
+%xas_find.bb.10.i.v17,"shl i64 %xas_find.bb.10.i.v10, %xas_find.bb.10.i.v14"
+%xas_find.bb.10.i.v18,"add i64 %xas_find.bb.10.i.v16, %xas_find.bb.10.i.v17"
+%xas_find.bb.10.i.v19,ptrtoint ptr %xas_find.bb.1.i.v0 to i64
+%xas_find.bb.10.i.v21,"icmp eq ptr %xas_find.bb.10.i.v1, null"
+%xas_find.bb.12.i.v0,"phi ptr [ %xas_find.bb.13.i.v0, %xas_find.bb.19.i ], [ %xas_find.bb.10.i.v1, %xas_find.bb.11.i ]"
+%xas_find.bb.12.i.v1,"phi i64 [ %xas_find.bb.19.i.v12, %xas_find.bb.19.i ], [ %xas_find.bb.10.i.v18, %xas_find.bb.11.i ]"
+%xas_find.bb.12.i.v2,"phi i8 [ %xas_find.bb.19.i.v0, %xas_find.bb.19.i ], [ %xas_find.bb.10.i.v6, %xas_find.bb.11.i ]"
+%xas_find.bb.13.i.v0,"phi ptr [ %xas_find.bb.15.i.v1, %xas_find.bb.15.i ], [ %xas_find.bb.12.i.v0, %xas_find.bb.12.i ]"
+%xas_find.bb.13.i.v1,"phi i8 [ %xas_find.bb.15.i.v0, %xas_find.bb.15.i ], [ %xas_find.bb.12.i.v2, %xas_find.bb.12.i ]"
+%xas_find.bb.13.i.v2,"icmp eq i8 %xas_find.bb.13.i.v1, 64"
+%xas_find.bb.14.i.v0,"getelementptr inbounds %struct.xa_node, ptr %xas_find.bb.13.i.v0, i64 0, i32 1"
+%xas_find.bb.14.i.v1,ptrtoint ptr %xas_find.bb.14.i.v0 to i64
+%xas_find.bb.14.i.v2,"call i64 @probe_read(i64 %xas_find.bb.14.i.v1, i64 1, i64 0)"
+%xas_find.bb.14.i.v3,trunc i64 %xas_find.bb.14.i.v2 to i8
+%xas_find.bb.14.i.v4,"add i8 %xas_find.bb.14.i.v3, 1"
+%xas_find.bb.14.i.v5,zext i8 %xas_find.bb.14.i.v4 to i64
+%xas_find.bb.14.i.v6,ptrtoint ptr %xas_find.bb.10.i.v2 to i64
+%xas_find.bb.14.i.v8,"getelementptr inbounds %struct.xa_node, ptr %xas_find.bb.13.i.v0, i64 0, i32 4"
+%xas_find.bb.14.i.v9,ptrtoint ptr %xas_find.bb.14.i.v8 to i64
+%xas_find.bb.14.i.v10,"call i64 @probe_read(i64 %xas_find.bb.14.i.v9, i64 8, i64 1)"
+%xas_find.bb.14.i.v11,inttoptr i64 %xas_find.bb.14.i.v10 to ptr
+%xas_find.bb.14.i.v12,ptrtoint ptr %xas_find.bb.14.i.v11 to i64
+%xas_find.bb.14.i.v13,ptrtoint ptr %xas_next_entry.bb.6.v0 to i64
+%xas_find.bb.15.i.v0,"phi i8 [ 0, %xas_find.bb.17.i ], [ %xas_find.bb.14.i.v4, %xas_find.bb.14.i ]"
+%xas_find.bb.15.i.v1,"phi ptr [ %xas_find.bb.17.i.v1, %xas_find.bb.17.i ], [ %xas_find.bb.14.i.v11, %xas_find.bb.14.i ]"
+%xas_find.bb.15.i.v2,"icmp eq ptr %xas_find.bb.15.i.v1, null"
+%xas_find.bb.16.i.v0,zext i8 %xas_find.bb.13.i.v1 to i64
+%xas_find.bb.16.i.v1,"getelementptr %struct.xa_node, ptr %xas_find.bb.13.i.v0, i64 0, i32 7, i64 %xas_find.bb.16.i.v0"
+%xas_find.bb.16.i.v2,ptrtoint ptr %xas_find.bb.16.i.v1 to i64
+%xas_find.bb.16.i.v3,"call i64 @probe_read(i64 %xas_find.bb.16.i.v2, i64 8, i64 1)"
+%xas_find.bb.16.i.v4,inttoptr i64 %xas_find.bb.16.i.v3 to ptr
+%xas_find.bb.16.i.v5,ptrtoint ptr %xas_find.bb.16.i.v4 to i64
+%xas_find.bb.16.i.v6,"and i64 %xas_find.bb.16.i.v5, 3"
+%xas_find.bb.16.i.v7,"icmp eq i64 %xas_find.bb.16.i.v6, 2"
+%xas_find.bb.16.i.v8,"icmp ugt ptr %xas_find.bb.16.i.v4, inttoptr (i64 4096 to ptr)"
+%xas_find.bb.16.i.v9,"and i1 %xas_find.bb.16.i.v8, %xas_find.bb.16.i.v7"
+%xas_find.bb.17.i.v0,"add i64 %xas_find.bb.16.i.v5, -2"
+%xas_find.bb.17.i.v1,inttoptr i64 %xas_find.bb.17.i.v0 to ptr
+%xas_find.bb.17.i.v2,ptrtoint ptr %xas_find.bb.17.i.v1 to i64
+%xas_find.bb.17.i.v3,ptrtoint ptr %xas_next_entry.bb.6.v0 to i64
+%xas_find.bb.17.i.v5,ptrtoint ptr %xas_find.bb.10.i.v2 to i64
+%xas_find.bb.18.i.v0,"icmp eq ptr %xas_find.bb.16.i.v4, null"
+%xas_find.bb.19.i.v0,"add i8 %xas_find.bb.13.i.v1, 1"
+%xas_find.bb.19.i.v1,zext i8 %xas_find.bb.19.i.v0 to i64
+%xas_find.bb.19.i.v2,ptrtoint ptr %xas_find.bb.10.i.v2 to i64
+%xas_find.bb.19.i.v4,zext i8 %xas_find.bb.19.i.v0 to i64
+%xas_find.bb.19.i.v5,ptrtoint ptr %xas_find.bb.13.i.v0 to i64
+%xas_find.bb.19.i.v6,"call i64 @probe_read(i64 %xas_find.bb.19.i.v5, i64 1, i64 0)"
+%xas_find.bb.19.i.v7,trunc i64 %xas_find.bb.19.i.v6 to i8
+%xas_find.bb.19.i.v8,zext i8 %xas_find.bb.19.i.v7 to i64
+%xas_find.bb.19.i.v9,"shl i64 -64, %xas_find.bb.19.i.v8"
+%xas_find.bb.19.i.v10,"and i64 %xas_find.bb.19.i.v9, %xas_find.bb.12.i.v1"
+%xas_find.bb.19.i.v11,"shl i64 %xas_find.bb.19.i.v4, %xas_find.bb.19.i.v8"
+%xas_find.bb.19.i.v12,"add i64 %xas_find.bb.19.i.v10, %xas_find.bb.19.i.v11"
+%xas_find.bb.19.i.v13,ptrtoint ptr %xas_find.bb.1.i.v0 to i64
+%xas_find.bb.20.i.v0,ptrtoint ptr %xas_next_entry.bb.6.v0 to i64
+%xas_find.exit.v0,"phi ptr [ null, %xas_next_entry.bb.6 ], [ null, %xas_find.bb.5.i ], [ %xas_load.exit.v0, %xas_load.exit ], [ null, %xas_find.bb.20.i ], [ %xas_find.bb.16.i.v4, %xas_find.bb.18.i ]"
+%xas_next_entry.bb.7.v0,"phi ptr [ %xas_find.exit.v0, %xas_find.exit ], [ %xas_next_entry.bb.4.v5, %xas_next_entry.bb.5 ]"
+%xas_next_entry.bb.7.v1,ptrtoint ptr %xas_next_entry.bb.7.v0 to i64

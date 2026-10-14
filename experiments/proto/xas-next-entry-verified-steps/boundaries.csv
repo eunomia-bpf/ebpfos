@@ -1,0 +1,5 @@
+phase,latch,header,pending_returns,raw
+1,xas_next_entry.bb.5,xas_next_entry.bb.3,1881,results/proto-xas-next-entry-20261013-02
+2,xas_load.bb.3.i,xas_load.bb.1.i,96,results/proto-xas-next-entry-20261013-02
+3,xas_find.bb.19.i,xas_find.bb.12.i,15121,results/proto-xas-next-entry-20261013-02
+4,xas_find.bb.15.i,xas_find.bb.13.i,405,results/proto-xas-next-entry-20261013-02

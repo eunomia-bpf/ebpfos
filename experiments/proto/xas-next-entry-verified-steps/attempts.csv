@@ -1,0 +1,6 @@
+stage,raw,outcome
+preflight first signature,results/proto-xas-next-entry-20261013-preflight/,Reducer expected two arguments; actual canonical source is specialized to one with max ULONG_MAX; rc4 diagnostic retained; no guest
+preflight repaired signature,results/proto-xas-next-entry-20261013-preflight/,Accept actual one-pointer root and retain all three real helper bodies; source algorithm unchanged; no guest
+attempt01 missing reduced leaf,results/proto-xas-next-entry-20261013-01/,Started before leaf.bc.gz existed; FileNotFoundError; no compilation or guest
+attempt02 KVM pair,results/proto-xas-next-entry-20261013-02/,Separate original-native and compiled guests complete224 originals/448 BPF comparisons with zero errors
+publication audit,results/proto-xas-next-entry-20261013-02/,Regenerate9 prior CSVs exactly; reconstruct all graphs/read values/final images and4 cut-state stores; no compilation or KVM rerun

@@ -1,0 +1,5 @@
+phase,latch,header,stores_before_pending,edge_phi_copies,raw
+1,xas_next_entry.bb.5,xas_next_entry.bb.3,13;14;51;52;67,13->51;14->52,results/proto-xas-next-entry-20261013-02
+2,xas_load.bb.3.i,xas_load.bb.1.i,37;55;56,37->55,results/proto-xas-next-entry-20261013-02
+3,xas_find.bb.19.i,xas_find.bb.12.i,49;50;59;60;61,74->59;50->60;49->61,results/proto-xas-next-entry-20261013-02
+4,xas_find.bb.15.i,xas_find.bb.13.i,62;63,65->62;64->63,results/proto-xas-next-entry-20261013-02
