@@ -42,32 +42,6 @@ WK next `.build/p-native-retained-aliases-20261014/image`
 SHAd86933ba9d51, `native-retained-aliases-20261014.def`;
 capture separate. SC keeps callable values/targets, V caller contracts.
 
-[Original private C providers/CSVs](native-source-alias-bulk-20261014.md):
-whole232-name group,73 C candidates/40 units;8 providers in5 retained members,
-224 refusals listed. Leading group124 overlapping paths. Owning-unit/file/line
-checks pass8 controls; original bodies/ABI retained. KVM5,534 IDs/register0,
-all5,526 old graphs unchanged; new word ABIs match, linked FWD completion differs.
-No direct callers or predicted compilation gain; no entry tests/program loads.
-WK next `.build/p-native-source-alias-bulk-20261014/image` SHA351475e5dc93,
-`native-source-alias-bulk-20261014.def`; SC keeps code values/targets, V contracts.
-
-[Current-image refusal correction/CSVs](native-next-layer-bulk-20261014.md):
-all4,142 entries re-read with the current selector:3,746 existing,396 refused,
-new admissions0. All26 dotted-name cases on124 overlapping paths also lack exact
-BTF FUNC/code; the cached selector's first reason did not prove those conditions.
-Name-only registration is withdrawn; exact owning-source identities remain.
-Generic5,009-row controls pass. The5,526-ID image/definitions stay unchanged;
-SC keeps target sets/stored values, V caller contracts, closure WK pending.
-
-[Deeper generated native boundary/CSVs](native-next-layer-bulk-20261014.md):
-all4,142 WK uncompiled dependencies outside roots/admitted support/current mappings;
-3,746 register,396 refusals listed. Leading entries159 overlapping paths; no
-new direct executed-root caller or predicted compilation gain. KVM5,526 IDs/
-registration0; all1,780 old and3,746 new BTF graphs unchanged. No entry tests,
-program loads or separate batch. WK next `.build/p-native-next-layer-bulk-20261014/image`
-SHA51a53f1c3344, `native-next-layer-bulk-20261014.def`; capture separate.
-SC keeps indirect targets/stored values; V keeps caller contracts. Closure WK pending.
-
 [Native operations-table diagnostic/CSV](native-ops-census-20261014.md): six
 selected callers/41 table instances, physical storage matches but complete
 type graphs do not. Broad escaping import withheld; new admissions0, no guest.
