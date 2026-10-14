@@ -159,4 +159,16 @@ inline unsigned preserveInitializerWitnesses(llvm::Module &module) {
   }
   return changed;
 }
+// Function extraction can materialize objects solely from source metadata.
+// Retain those initializers without allocating duplicate storage; subsequent
+// lowering restores the original linkage if an actual data use appears.
+inline unsigned retainUnitInitializerWitnesses(llvm::Module &module) {
+  unsigned recorded=0;
+  for(auto &global:module.globals())
+    if(global.use_empty() && initializerWitnessEligible(global) &&
+       !initializerWitnessInfo(global)) {
+      recordInitializerWitness(global,true);++recorded;
+    }
+  return recorded+preserveInitializerWitnesses(module);
+}
 }

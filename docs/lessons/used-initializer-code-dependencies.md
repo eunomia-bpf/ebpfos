@@ -114,3 +114,7 @@ missing transitive callees explicit. [Named deltas and controls](../../experimen
 [static-call bindings](static-call-bindings.md),
 [indirect callx](indirect-callx.md),
 [separate extractions and shared state](separate-extractions-duplicate-state.md).
+
+## Non-emitting source evidence at extraction, 2026-10-14
+
+The [SC six-body initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) finds that metadata materialization can resurrect an unused global as an emitted definition. `perf_event_namespaces` then falsely requires a native function address in `mntns_operations`. Marking the unused initializer as a source witness recovers compilation; the five live cases keep identical inputs and failures. Eight controls retain live/assembly/weak/unmarked obligations and restore linkage after a new use; 194 existing assertions pass. A real KVM load still stops before verification on its generated callback, so this is no admission gain. Raw: `results/sc-unit-initializer-witnesses-20261014/`.

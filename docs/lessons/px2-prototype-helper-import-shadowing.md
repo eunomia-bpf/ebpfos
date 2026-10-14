@@ -136,3 +136,7 @@ The import fails before staging; isolated Python imports succeed. Run this
 standard-library-only publication script with `python3 -I`. The compressed
 raw retains the failure and isolated-import control; compiler results are
 unchanged and no guest starts.
+
+## SC scoped-controller recurrence, 2026-10-14
+
+The [unit-initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) again starts a Python controller beside LLVM `types.so` and stops at `PyInit_types` before compilation. Renaming the private candidate plugin to `types-candidate.so` removes the collision; the frozen WK plugin stays in its tool directory. Raw recipes and subsequent scoped outcomes are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`. This import failure supplies no guest verdict.

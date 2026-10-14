@@ -233,3 +233,7 @@ Record derivative readback before starting dependent work; a published owner
 may retire its old intermediates while another lane is preparing evidence.
 No replacement source, canonical copy, KVM run or admission gain is inferred.
 Raw: `results/sc-public-effect-guards-20261014/`.
+
+## Exact prepared-blob recovery, 2026-10-14
+
+The [SC initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) loses WK's prepared derivative during a compiler build. Its saved P9 preparation record identifies blob `deb0f0956fe90c993a8dffd69773816123aeb74997de798709e376d429b18ce0`; reading that exact blob into a leased memory file descriptor permits the six-body replay without rebuilding or copying canonical inputs. Five unchanged native inputs reproduce their recorded hashes. Pin the derivative before dependent builds; record recovery identities rather than substituting current preparation. Raw `prepared-recovery.json` and extraction receipts are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`.

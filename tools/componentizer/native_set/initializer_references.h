@@ -10,6 +10,7 @@
 #include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "../idioms/image_nonnull_assembly.h"
+#include "../idioms/source_initializer_witnesses.h"
 #include <set>
 
 namespace ebpfos::native_set {
@@ -122,6 +123,11 @@ inline llvm::GlobalVariable *nativeDataInitializer(llvm::Function &source) {
       if (global->getName() == "llvm.used" ||
           global->getName() == "llvm.compiler.used")
         continue;
+      // An unused initializer witness is source evidence with no emitted
+      // allocation. It creates no data relocation to materialize. A live
+      // witness still has users and retains the original obligation.
+      if(global->hasAvailableExternallyLinkage() && global->use_empty() &&
+         ebpfos::initializerWitnessInfo(*global))continue;
       return global;
     }
     // Follow nested aggregate/cast/alias constants. Instructions consume

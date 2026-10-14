@@ -425,6 +425,7 @@ int main(int argc, char **argv) {
       for (auto [kind, node] : metadata)
         global->addMetadata(kind, *MapMetadata(node, mapping, RF_None, nullptr, &references));
     }
+    ebpfos::retainUnitInitializerWitnesses(*unit);
     StripDeadDebugInfoPass().run(*unit, analyses);
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
