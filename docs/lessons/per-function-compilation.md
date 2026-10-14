@@ -2,6 +2,14 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [scoped archive-member readback/CSV](../history/wk-runs/wk-scoped-log-retry-members-20261014.md)
+finds diagnostic JSON members named `ID.log-SIZE` and `ID.level1-log-SIZE`
+beside the numeric final receipts. Counting every `.json` file inflates the
+selected-load count and falsely labels diagnostic files as incomplete final
+triplets. Select the actual planned load IDs; preserve log-retry artifacts as
+diagnostics. The production reader already uses planned IDs, so the corrected
+independent extraction adds no compiler/KVM call or admission change.
+
 The [deeper-boundary queue/CSV](../history/wk-runs/wk-busybox-deeper-boundary-queue-20261014.md)
 records a sequencing constraint: a check queued behind another unstarted check
 cannot name its actual baseline yet. Resolving the predecessor's launch receipt,
