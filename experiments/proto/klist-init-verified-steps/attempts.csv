@@ -1,0 +1,4 @@
+stage,raw,outcome
+priority preflight,results/proto-klist-init-20261014-preflight/,Actual root selected from WK BusyBox worklist verifier_limit on 841 paths; newer full run stops earlier on mem_or_null; no original admission gain
+first KVM pair,results/proto-klist-init-20261014-01,"504 original/observed and 1008 BPF comparisons match ordered iterator initialization, atomic attempts, saturation, conditional publication and all pending/final bytes"
+report repair,results/proto-klist-init-20261014-01,"Access-width assertion expected a space after the load type; LLVM prints a comma. Repaired report only; unchanged source, objects and completed guests; initial report and failure retained"

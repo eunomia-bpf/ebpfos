@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_words,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,saturating_stores,pointer_stores,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,6,48,0,0,1,64,1000000,1,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 40,results/proto-klist-init-20261014-01
+1,0,388,2044,14368,16,128,10,1,0,600,1000000,1,53,53,1,1,0,504,486,1740,4488,4176,108,1320,4056,31,0,,results/proto-klist-init-20261014-01
+16,0,451,2329,14368,16,128,10,1,0,654,1000000,1,59,59,1,1,1,504,486,1740,4488,4176,108,1320,144,1,0,,results/proto-klist-init-20261014-01

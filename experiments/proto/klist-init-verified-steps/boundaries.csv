@@ -1,0 +1,2 @@
+phase,latch,cut_edge,header,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,klist_iter_init_node.bb.3,source.edge.1,klist_iter_init_node.bb.2,13;10;12,4056,4056,reuse nonzero count returned by failed 32-bit exchange; retain node and iterator field address; do not repeat iterator initialization or initial volatile count read; publish current node only after successful acquisition and source saturation,results/proto-klist-init-20261014-01

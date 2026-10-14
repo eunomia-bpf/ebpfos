@@ -1,0 +1,2 @@
+function,wk_worklist,busybox_paths,worklist_cause,latest_full_run,latest_full_cause,original_admission_gain,new_operations
+klist_iter_init_node,wk-20261013T184705Z,841,verifier_limit: The sequence of # jumps is too complex.,wk-20261013T221458Z,pointer_provenance: # invalid mem access 'mem_or_null',0,0
