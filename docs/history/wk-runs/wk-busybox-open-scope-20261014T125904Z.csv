@@ -1,0 +1,19 @@
+metric,value
+revision,8db0e56e21db311c5acee7800328e8d734816323
+kernel_build,/workspaces/repository/.build/p-formatted-bindings-20261014/image
+native_set,/workspaces/repository/experiments/p-asm-files/formatted-bindings-20261014.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261014T112157Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-formatted-bindings-20261014/image/arch/x86/boot/bzImage,c64c4b98d385e4001d3e87985974c28e5bd28d295da153dd30df130294f8cb4b
+/workspaces/repository/.build/p-formatted-bindings-20261014/image/vmlinux,1a161ad8728ae899bfab93f47f0dad97dcece187306461756780939e92182858
+/workspaces/repository/.build/p-formatted-bindings-20261014/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/p-formatted-bindings-20261014/image/kernel/ebpfos/native_inline.o,49405f3ad7c1aa915fbd15e513950ef13bf7c07eea5bd70469621ad951f353a4
+/workspaces/repository/experiments/p-asm-files/formatted-bindings-20261014.def,f7f42ead55d081bd73df5ccd0fad6f15ab28937f9f5514e2c50c3f798d6338c0
+/workspaces/repository/results/p-formatted-bindings-20261014/after-definition.json.gz,690d894eb42df6ef1d23b33bde175d60d67a83b8d1ed8acdbcf9177273bb65ef
+/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
