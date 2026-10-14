@@ -76,15 +76,17 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
           range->getRawStride() != next->getRawStride()) return false;
     } else if (auto *enumerator = dyn_cast<DIEnumerator>(element)) {
       auto *next = dyn_cast<DIEnumerator>(other);
-      if (!next || enumerator->getName() != next->getName() ||
-          enumerator->isUnsigned() != next->isUnsigned()) return false;
-      // Debug metadata may spell the same enumerator at different APInt
-      // widths after type recovery. Compare its mathematical signed/unsigned
-      // value, without asserting equal serialization widths.
+      if (!next || enumerator->getName() != next->getName()) return false;
+      // Enumerator constant metadata can use signed int for a positive
+      // value in a packed unsigned enum. Fixed-underlying declarations use
+      // unsigned constants instead. The enum's actual base type was checked
+      // above; compare each constant's mathematical value, with an extra bit
+      // so signed -1 cannot equal an unsigned all-ones value.
       const auto &value=enumerator->getValue(),&otherValue=next->getValue();
-      unsigned width=std::max(value.getBitWidth(),otherValue.getBitWidth());
-      if(enumerator->isUnsigned() ? value.zextOrTrunc(width)!=otherValue.zextOrTrunc(width) :
-          value.sextOrTrunc(width)!=otherValue.sextOrTrunc(width))return false;
+      unsigned width=std::max(value.getBitWidth(),otherValue.getBitWidth())+1;
+      auto leftValue=enumerator->isUnsigned()?value.zext(width):value.sext(width);
+      auto rightValue=next->isUnsigned()?otherValue.zext(width):otherValue.sext(width);
+      if(leftValue!=rightValue)return false;
     } else return false; // No guessed layout for unmodelled metadata.
   }
   return true;
@@ -98,6 +100,11 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
   if (left.getFnAttribute("ebpfos.integer.result") != right.getFnAttribute("ebpfos.integer.result"))
     return false;
   if (left.getFnAttribute("ebpfos.symbol.results") != right.getFnAttribute("ebpfos.symbol.results"))
+    return false;
+  // Opaque pointer registers can denote either a source record or a packet
+  // of scalar address words. Equal pointee/source descriptions do not make
+  // those calling conventions interchangeable.
+  if (left.getFnAttribute("ebpfos.scalar-tail") != right.getFnAttribute("ebpfos.scalar-tail"))
     return false;
   auto *a = left.getSubprogram(), *b = right.getSubprogram();
   auto sourcePrototype = [](const llvm::Function &function) {

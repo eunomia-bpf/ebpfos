@@ -4,6 +4,8 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Instructions.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -84,10 +86,21 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
   bool changed = externalGlobals(module)!=0;
   for (auto &function : module) {
-   // Native unwind records describe neither BPF instructions nor JIT frames.
-   // libbpf ignores them on load and cannot relocate them during static link.
-   if (module.getTargetTriple().rfind("bpf", 0) == 0 && function.hasFnAttribute(llvm::Attribute::UWTable)) {
-    function.removeFnAttr(llvm::Attribute::UWTable); changed = true;
+   // BPF calls have no exception-unwind ABI. New compiler-generated C
+   // helpers can lack nounwind and otherwise produce native .eh_frame even
+   // after uwtable is removed. Reject actual EH before retaining this target
+   // contract; do not remove a source exception path or executable instruction.
+   if (module.getTargetTriple().rfind("bpf", 0) == 0) {
+    if(function.hasPersonalityFn())llvm::report_fatal_error("BPF component cannot preserve exception unwinding");
+    for(auto &instruction:llvm::instructions(function))
+     if(instruction.isEHPad() || llvm::isa<llvm::InvokeInst,llvm::ResumeInst>(instruction))
+      llvm::report_fatal_error("BPF component cannot preserve exception unwinding");
+    if(function.hasFnAttribute(llvm::Attribute::UWTable)) {
+     function.removeFnAttr(llvm::Attribute::UWTable);changed=true;
+    }
+    if(!function.doesNotThrow()) {
+     function.addFnAttr(llvm::Attribute::NoUnwind);changed=true;
+    }
    }
    auto *scope = function.getSubprogram();
    if (function.isDeclaration() || !scope) continue;

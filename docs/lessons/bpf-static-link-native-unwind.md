@@ -26,3 +26,14 @@ record subsequent successful linking, full verifier closure admission and
 Static publication copies callee bodies into each caller program's JIT
 closure. It supplies no independently loaded call target or dynamic update
 mechanism; affected callers still need replacement together.
+
+The [October 14 inode/deletion group](../../experiments/rt-component-runtime/dentry-group-analysis.md)
+recurs with compiler-generated helpers that lack `nounwind`. Removing `uwtable`
+alone leaves native `.eh_frame`/`.debug_frame` records, and ordinary static ELF
+linking refuses again. BPF preparation now applies the target's no-exception
+unwind contract while refusing actual personality/EH instructions. Both observed
+provider/entry executable sections remain unchanged, as do five entire preceding
+placement ELF objects on re-emission. Host controls reproduce the old link stop,
+link after preparation and reject an actual exception path; final native/eBPF
+KVM then passes the new group. Source execution, BTF contracts and budgets remain
+checked; no executable bytecode is stripped or rewritten.

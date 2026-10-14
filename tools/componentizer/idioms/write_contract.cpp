@@ -12,6 +12,7 @@
 #include "aggregate_returns.h"
 #include "bitfield_writes.h"
 #include "debug_parameters.h"
+#include "../../ownership/btf_c_enums.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -205,9 +206,6 @@ static void offsets(const btf *image, unsigned id, FILE *header,
     else fprintf(header,"enum { SOURCE_OFFSET_%s_%s = %llu };\n",
         name.c_str(),field,(unsigned long long)offset);
   }
-}
-static void dump(void *context, const char *format, va_list args) {
-  vfprintf(static_cast<FILE *>(context),format,args);
 }
 // A fixture can need a record reached through its source argument's member.
 // Follow by-value layout and at most one pointer: never choose the first
@@ -743,7 +741,8 @@ int main(int argc,char **argv) {
   if (!Header.empty()) {
     FILE *header=fopen(Header.c_str(),"w");
     if (!header) report_fatal_error("cannot create fixture header");
-    auto *printer=btf_dump__new(image,dump,header,nullptr);
+    e2::CDeclarationPrinter printing{header};
+    auto *printer=btf_dump__new(image,e2::CDeclarationPrinter::print,&printing,nullptr);
     if (!printer || libbpf_get_error(printer)) report_fatal_error("cannot dump BTF types");
     fputs("/* Test fixtures: exact source BTF, no native object imports. */\n#pragma once\n",header);
     for (const auto &name:Types) {
@@ -802,6 +801,7 @@ int main(int argc,char **argv) {
       fprintf(header,";\nenum { SOURCE_SIZE_GLOBAL_%s = %llu };\n",name.c_str(),
           (unsigned long long)btf__resolve_size(image,type->type));
     }
+    e2::retainNamedEnumTypes(image,printer,printing,Header);
     btf_dump__free(printer); fclose(header);
   }
   if (image && !libbpf_get_error(image)) btf__free(image);

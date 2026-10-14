@@ -2011,3 +2011,26 @@ python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-REGR
 python3 experiments/rt-component-runtime/extract_placement_layout.py \
   --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
 ```
+
+## BusyBox inode classification and process deletion
+
+`run_dentry.py` groups `d_flags_for_inode` with `pid_delete_dentry`, both
+admitted with closure in WK's open-boundary table. Source contracts are checked
+before shared ABI lowering; callers and callees then agree on packed address
+arguments. The existing compiled eBPF runtime stays on its verified recipe.
+
+[Analysis and twenty-four CSVs](dentry-group-analysis.md) retain separate native
+and compiled KVM execution: 144 requests, eight held calls, eight switches,
+eight publication rollbacks and zero failures per guest. A verified but wrongly
+bound earlier version made 68 incorrect deletion decisions; the generic import
+check now rejects its incompatible argument role. Enum declarations and BPF
+unwind metadata also receive generic repairs. Two placement regression guests
+pass unchanged. Private BusyBox originals reach sixteen; live routing remains
+zero, and this new group's layout migration remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_dentry.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/run_placement.py --out results/NEW-PLACEMENT-REGRESSION
+python3 experiments/rt-component-runtime/extract_dentry.py \
+  --run results/NEW-RUN --regression results/NEW-PLACEMENT-REGRESSION
+```

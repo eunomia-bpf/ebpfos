@@ -90,3 +90,25 @@ frames remain refused under `results/p-native-cpu-getters-20261013/`.
 ## Opaque forwarding into a trusted global, 2026-10-14
 
 [U's typed-input comparison/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) recurs at the verifier ABI: an address-only source pointer kept a FWD after gaining a checked trusted contract. The stock resolver rejected it with `reference type('FWD task_struct') has no matches`. Completing that parameter through the matching native prototype and existing BTF importer retains its original executable operands; source field accesses cannot use this opaque case. A host regression control checks the complete emitted record, and the representative admits in thirty processed instructions with2,048 separate-native records. This is not a field-lifetime or whole-image caller proof; all29 original loads still reject. Initial missing component permission and owned-map update refusals remain recorded too: the final fixture uses the existing component loader and a scalar syscall context, preserving both protections.
+
+## Packed address packets behind equal pointer registers, October 14
+
+[RT's inode/deletion differential/CSVs](../../experiments/rt-component-runtime/dentry-group-analysis.md)
+admits both versions in L1 and completes every request, yet makes 68 incorrect
+deletion decisions for live processes. A separately lowered callee expects a
+pointer to an address packet, while the caller supplies its direct dentry
+pointer. LLVM pointer-register types and retained logical source prototypes
+match; their lowered argument conventions differ. The generic source comparison
+now checks the scalar-tail ABI marker. The observed late import refuses, and
+checked IR composition before common ABI lowering repairs all 144 requests in
+separate native/eBPF KVM, including eight switches and partial-publication
+rollbacks. Admission alone did not establish functional call compatibility.
+
+The same step catches an unsigned packed enum emitted as signed by libbpf's
+`mode(byte)` spelling. BTF-driven named enum declarations preserve exact storage
+width/sign. Enumerator constants can independently have signed integer metadata;
+comparison retains the enum storage contract and compares mathematical values,
+so positive spelling differences match but minus one differs from unsigned
+all-ones. Fifteen host enum/argument-role controls pass. No source body, verifier
+rule or budget is weakened; general boundary composition still needs its actual
+source and physical contracts.

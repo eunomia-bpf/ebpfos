@@ -1,0 +1,27 @@
+check,rows,result
+cases.csv,144,equal complete separate native/eBPF histories
+ownership.csv,34,equal complete separate native/eBPF histories
+held.csv,8,equal complete separate native/eBPF histories
+verdict.csv,1,equal complete separate native/eBPF histories
+native complete inode state,144,"all 1280 normalized bytes reconstructed using actual BTF offsets; 40 batches, seven classification results, both deletion decisions and 10 source cache updates"
+native whole-call switch,8,classification and process deletion remain one version; failed second registration reverses the first; cached flags and graph survive publication
+compiled complete inode state,144,"all 1280 normalized bytes reconstructed using actual BTF offsets; 40 batches, seven classification results, both deletion decisions and 10 source cache updates"
+compiled whole-call switch,8,classification and process deletion remain one version; failed second registration reverses the first; cached flags and graph survive publication
+publication contracts,2,"unchanged symbol, callable BTF and owned layout versions across both compiled variants"
+preceding placement cases.csv,144,both new guest histories equal the preceding passing placement result
+preceding placement ownership.csv,34,both new guest histories equal the preceding passing placement result
+preceding placement held.csv,8,both new guest histories equal the preceding passing placement result
+preceding placement verdict.csv,1,both new guest histories equal the preceding passing placement result
+preceding executable v1.o,1,all executable sections unchanged after enum declaration/type comparison fixes
+preceding executable v2.o,1,all executable sections unchanged after enum declaration/type comparison fixes
+preceding executable component1.o,1,all executable sections unchanged after enum declaration/type comparison fixes
+preceding executable component2.o,1,all executable sections unchanged after enum declaration/type comparison fixes
+preceding executable manager.o,1,all executable sections unchanged after enum declaration/type comparison fixes
+compiled runtime,1,manager executable sections unchanged from the passing placement runtime
+original entry contracts 1,2,both full source entries retain independent global contracts and direct calls within the component
+original entry contracts 2,2,both full source entries retain independent global contracts and direct calls within the component
+WK selection,2,both actual open-boundary admissions and closures selected by original function name; no new WK admission claim
+enum and call ABI host controls,15,eight width/sign cases and one full roundtrip; six incompatible storage/value/packet-role cases refuse before linking; host diagnostics only
+BPF unwind metadata host controls,5,"native unwind link refusal reproduced; both executable sections unchanged, normal link succeeds, real exception path refuses"
+preceding complete ELF re-emission,5,all five entire preceding objects remain byte-identical under corrected ELF preparation; their KVM execution evidence still applies
+observed call ABI counterexample,68,admitted separate units pass the wrong pointer role and misclassify live processes; early checked composition plus common ABI lowering repairs all requests
