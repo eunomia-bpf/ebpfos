@@ -63,6 +63,15 @@ def table(path, records):
     writer.writeheader();writer.writerows(records);packed(path,stream.getvalue().encode())
 
 
+def admitted_support(previous):
+    """Keep newly measured eBPF bodies above the following native boundary."""
+    previous=Path(previous)
+    read(previous/'audit.json.gz')
+    return {row['function'] for row in map(json.loads,gzip.open(previous/'per-function.jsonl.gz','rt'))
+            if row.get('admitted') and row.get('own_body_verdict')=='admitted'
+            and not row.get('native_entry') and row.get('compilation_attempted',True)}
+
+
 def prepare(runner, build, raw):
     """Same full-source preparation inputs as WK, without a full compile batch."""
     rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
@@ -144,6 +153,8 @@ def measure(args):
     parent=ROOT/'results/wk-20261013T184705Z'
     admitted={r['function'] for r in map(json.loads,gzip.open(parent/'per-function.jsonl.gz','rt')) if r['admitted']}
     admitted.update(read(parent/'busybox-worklist-readback/auxiliary-records.json.gz')['admitted'])
+    if args.admitted_baseline:
+        admitted.update(admitted_support(args.admitted_baseline))
     baseline_symbols={r['arguments'][1] for r in base['entries']}
     definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
@@ -156,6 +167,9 @@ def measure(args):
     identity=dict(scope='1012 original BusyBox roots and necessary real callee units',git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    if args.admitted_baseline:
+        identity['admitted_baseline']=str(args.admitted_baseline.resolve())
+        identity['retained_ebpf_support_bodies']=len(admitted)
     inline=runner.native_inline_ir(build)
     if inline:
         identity['input']['native-inline.bc']=runner.digest(inline)
@@ -386,4 +400,6 @@ if __name__=='__main__':
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--revision',required=True);parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--inventory-reader',type=Path)
+    parser.add_argument('--admitted-baseline',type=Path,
+        help='keep audited own-body admissions from the preceding scoped run as real eBPF support')
     measure(parser.parse_args())

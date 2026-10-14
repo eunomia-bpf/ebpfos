@@ -532,3 +532,13 @@ forward a historical admitted flag does not establish this new program's load.
 Raw attempts are `results/rt-chacha-group-20261014-{03,04,05}/`; the linked
 analysis owns final execution counts and scope. Existing design and memory
 contracts remain the rule location.
+
+
+The [October 14 queued-image readback/CSV](../history/wk-runs/wk-busybox-open-physical-abi-20261014-queued.md)
+finds that a following scoped run still used the older whole-run admitted set:
+31 newly measured own-body admissions were absent, and 27 of their names
+remained available as native imports. Supplement the next boundary selector
+with its audited predecessor's named eBPF admissions; retain those real
+bodies and verify them again on the new image. Six host controls distinguish
+named admission from unchecked, native and metadata-only rows. The active
+recipe stays fixed; this changes following-run inputs, not historical counts.
