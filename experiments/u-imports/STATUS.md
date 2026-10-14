@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[Current-image ownership/CSV](current-ownership-20261014/analysis.md): complete19 matching-image KVM pair confirms1 body/full load (has_pid_permissions), losses0; +0 additional distinct repairs. Eighteen ELFs/all19 authority tables match, four invalid callers reject, and2048 fresh separate-native records agree. Other18 remain unadmitted; containing WK pending. Scan scalar76, refresh native pointee35 (V); annotations+0/total1.
+
 [Source write spans/CSV](scalar-storage-authority-20261014/analysis.md): complete3 field-authority group gains2 independent bodies/full KVM loads, __x64_sys_arch_prctl and signal_setup_done; losses0, all ELFs unchanged. Existing MC/bitfield proofs and scalar storage views recover6 exact rows. Rcu_qs clears its write stop, then rejects a maybe-NULL RCU node at native lock argument0. 182 host controls and2048 separate-native records pass; zero field-read promotions, annotations+0/total1. Largest19 ownership remains open; WK pending. Scan scalar76, refresh native pointee35 (V).
 
 [Conditional NULL callers/CSV](ownership-callers-20261014/analysis.md): complete19 ownership source check, new admissions0. Eleven formal/six storage/two callback roots; a real NULL filename still reaches vfs_statx with a negative descriptor. Four added controls/all152 pass; no stronger contract or lifetime is invented. Earlier has_pid_permissions gain remains1 scoped/WK pending. Both allocator stops remain scalar76/native pointee35 (V); annotations+0/total1.
