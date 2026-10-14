@@ -262,3 +262,13 @@ not admission or causal commit attribution.
 The [mandatory-cluster display control/CSV](../history/wk-runs/wk-20261012T115821Z-mandatory-cluster-display.md) finds a second-stage display loss: the full reporter selects mandatory dependency and inline-assembly zero rows, but the hub-board compactor drops them below its ninth-row cutoff while preserving only opcode. Preserve all three mandatory categories in the original cause-only order through compaction, with unchanged counts and owners. The actual report-selector counterexample reproduces the omission; 42 host controls and positive rendering preserve the rows without changing failure partitions or adding a KVM claim.
 
 The same [mandatory-cluster publication record/CSV](../history/wk-runs/wk-20261012T115821Z-mandatory-cluster-display.md) also reproduces stale helper adoption in a warm reporting process: reloading the parent reporter leaves its earlier imported hub compactor intact. Refresh the stateless hub helper at final publication alongside the existing retention/evidence refresh. The actual publication fixture emits a stale page before repair; 50 host controls pass afterwards and preserve mandatory zero rows. This repairs reporting adoption without restarting the batch or changing any measured verdict.
+
+The [October 14 SC root-group readback/CSV](../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
+finds 121 summed reason groups for 117 roots because different sites in a
+root carry different reasons. Union the site's obligations for each root,
+then rank one primary group per root while retaining every site's reasons.
+The resulting groups are 102 unknown-writer, 12 missing-prototype and three
+parameter-flow roots; overlapping source reach remains a separate count.
+Also keep an instruction position out of a group-size column. This repairs
+the worklist, not compiler output or admission. Compressed readback evidence:
+`results/sc-open-symbols-20261014/cause-grouping-readback.json.gz`.
