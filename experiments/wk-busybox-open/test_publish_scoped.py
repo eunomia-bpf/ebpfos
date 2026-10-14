@@ -78,6 +78,12 @@ class RootCompileCheckpointTests(unittest.TestCase):
         with (output / 'losses.csv').open() as stream:
             losses = list(csv.DictReader(stream))
         self.assertEqual([(r['function'], r['owner']) for r in losses], [('root_b', 'V')])
+        with (output / 'root-causes.csv').open() as stream:
+            causes = list(csv.DictReader(stream))
+        self.assertEqual(sum(int(r['functions']) for r in causes), 1)
+        self.assertEqual({r['cause'] for r in causes if r['functions'] == '0'},
+                         {'dependency not compiled', 'assembly: inline asm',
+                          'codegen: unimplemented opcode'})
         self.assertIn('initial phase image', (output / 'analysis.md').read_text())
 
     def test_active_status_receives_root_counts_and_preserves_other_measurements(self):
@@ -103,6 +109,28 @@ class RootCompileCheckpointTests(unittest.TestCase):
         self.assertIn('Serial queue: existing frozen plans.', text)
         self.assertIn('Scoped open boundary BusyBox: preceding measured result.', text)
         self.assertIn('experiments/wk-whole-kernel/STATUS.md', submit.call_args.args[1])
+
+
+class CompleteCauseCountsTests(unittest.TestCase):
+    def test_required_categories_do_not_hide_observed_causes_or_duplicate_assembly(self):
+        counts = {'dependency not compiled': 11, 'assembly: typed CPU/context storage binding required': 2,
+                  'pointer_provenance: invalid memory access': 20}
+        rows = publisher.complete_cause_counts(counts)
+        self.assertEqual([(r['cause'], r['functions']) for r in rows],
+                         [('pointer_provenance: invalid memory access', 20),
+                          ('dependency not compiled', 11),
+                          ('assembly: typed CPU/context storage binding required', 2),
+                          ('codegen: unimplemented opcode', 0)])
+        self.assertEqual(sum(r['functions'] for r in rows), sum(counts.values()))
+
+    def test_empty_or_long_rankings_keep_all_observed_causes(self):
+        empty = publisher.complete_cause_counts({})
+        self.assertEqual(len(empty), 3)
+        self.assertTrue(all(r['functions'] == 0 for r in empty))
+        counts = {f'cause {index}': index + 1 for index in range(40)}
+        rows = publisher.complete_cause_counts(counts)
+        self.assertEqual(len(rows), len(counts) + 3)
+        self.assertEqual({r['cause']: r['functions'] for r in rows if r['functions']}, counts)
 
 
 class PhysicalObjectReadbackTests(unittest.TestCase):

@@ -88,6 +88,16 @@ zero row. The final CSV retains it explicitly; the preceding table and expected
 failure remain compressed. A display-only zero row changes no verdict or
 partition count.
 
+The [October 14 scoped CSV correction/CSV](../history/wk-runs/wk-required-cause-csv-20261014.md)
+repeats that omission in the separate scoped writers: both the current root
+checkpoint and preceding completed result lack two required zero rows while
+the page displays them. Reusing the page's category helper with a full-length
+limit retains every observed cause and owner count. The initial root-writer
+control fails; all35 scoped-consumer tests pass after the fix. Saved-table
+readback adds only the two zero rows to each CSV; the root/function tables
+and all compilation/admission/closure flags stay unchanged. No KVM replay
+or new admission is claimed.
+
 The [completed `175901Z` named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)
 retains another display/record distinction: saved normalized keys start with
 `assembly:`, while the one-page renderer displays `inline assembly:`. An

@@ -11,3 +11,5 @@ assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,0,
 "assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,1,0,0
 "assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,0,0,1,0,0
 codegen: BPF stack limit exceeded,1,0,0,0,1,0
+codegen: unimplemented opcode,0,0,0,0,0,0
+dependency not compiled,0,0,0,0,0,0

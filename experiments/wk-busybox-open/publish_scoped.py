@@ -32,6 +32,14 @@ def table(path, fields, rows):
         raise ValueError('extract exceeds 1 MB: ' + str(path))
 
 
+def complete_cause_counts(counts):
+    """Share the page's required categories without truncating the CSV."""
+    rows = [dict(cause=cause, functions=count, owner='')
+            for cause, count in counts.items()]
+    return sorted(page_clusters(rows, max_rows=len(rows) + 3),
+                  key=lambda row: (-row['functions'], row['cause']))
+
+
 def refresh_verifier_causes(raw, rows):
     """Read actual named checks; changing a parser must preserve admission."""
     before = {r['function']: tuple(r.get(k) for k in
@@ -261,10 +269,13 @@ def publish_root_compile(raw, output, previous=None, publish_git=False, update_s
     table(output / 'functions.csv', fields, data)
     table(output / 'losses.csv', fields, [r for r in data if r['change'] == 'lost'])
     table(output / 'counts.csv', ['metric', 'value'], [dict(metric=k, value=v) for k, v in counts.items()])
-    table(output / 'root-causes.csv', ['cause', 'functions', 'SC', 'V', 'P', 'U', 'other'],
-          [dict(cause=c, functions=sum(group.values()), **{o: group[o] for o in ('SC', 'V', 'P', 'U')},
-                other=sum(n for o, n in group.items() if o not in ('SC', 'V', 'P', 'U')))
-           for c, group in sorted(causes.items(), key=lambda item: (-sum(item[1].values()), item[0]))])
+    cause_rows = []
+    for row in complete_cause_counts({c: sum(group.values()) for c, group in causes.items()}):
+        group = causes.get(row['cause'], Counter())
+        cause_rows.append(dict(cause=row['cause'], functions=row['functions'],
+            **{o: group[o] for o in ('SC', 'V', 'P', 'U')},
+            other=sum(n for o, n in group.items() if o not in ('SC', 'V', 'P', 'U'))))
+    table(output / 'root-causes.csv', ['cause', 'functions', 'SC', 'V', 'P', 'U', 'other'], cause_rows)
     table(output / 'root-owners.csv', ['owner', 'functions'],
           [dict(owner=o, functions=n) for o, n in owners.most_common()])
     identity = read(raw / 'identity.json.gz')
@@ -372,6 +383,8 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
     causes = Counter()
     for (scope, cause, owner), count in groups.items():
         causes[scope, cause] += count
+    for row in complete_cause_counts({c: n for (s, c), n in causes.items() if s == 'own body'}):
+        causes['own body', row['cause']] = row['functions']
     ranked = sorted(causes, key=lambda key: (-causes[key], key))
     table(output / 'causes.csv', ['scope', 'cause', 'functions'],
           [dict(scope=s, cause=c, functions=causes[s, c]) for s, c in ranked])
