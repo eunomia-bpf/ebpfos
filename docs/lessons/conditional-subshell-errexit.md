@@ -32,3 +32,5 @@ records a failed compiler command followed by a test using an older binary;
 the host attempt exits139. Sequential tool calls now require a successful
 build before tests; corrected guards pass. Raw `results/p-formatted-bindings-20261014/`
 retains the failure and corrected host controls. No Linux entry ran in that attempt.
+
+The [unified native image report/CSV](../../experiments/p-asm-files/unified-native-20261014.md) publication repeats the dependent-command trap: CSV defaults emit CRLF, `git diff --check` returns2, but the multiline shell continues through commit/push. Raw `results/p-unified-native-20261014/csv-crlf-check.{json,log}.gz` reproduces that committed failure. CSVs now use LF; validation and mutation execute in separate calls with an inspected return. Image, BTF, KVM and37-caller outcomes are unchanged.

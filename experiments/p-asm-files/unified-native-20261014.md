@@ -26,3 +26,5 @@ Compressed raw `results/p-unified-native-20261014/` retains merge/link commands,
 BTF comparisons, both37-caller compiler arms and KVM triplets. Canonical assets
 and archive members are borrowed in place; raw is retained until this report
 and both CSVs are pushed.
+
+CSV CRLF publication warnings were corrected; the failed check remains in raw.
