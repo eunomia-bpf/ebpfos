@@ -1,0 +1,2 @@
+original_calls,compiled_comparisons,original_ordered_reads,compiled_ordered_reads,exact_fixture_value_reconstruction,original_input_writes,cut_edge_stores,prior_csvs_match_regeneration,errors,raw
+1212,2424,324524,649048,1,0,11;12;13;14;15,1,0,results/proto-strnchrnul-20261013-01

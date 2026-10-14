@@ -1,0 +1,24 @@
+value,block,instruction
+%capture.v0,capture,"load i64, ptr %0, align 8"
+%capture.v1,capture,inttoptr i64 %capture.v0 to ptr
+%capture.v2,capture,"getelementptr i64, ptr %0, i64 1"
+%capture.v3,capture,"load i64, ptr %capture.v2, align 8"
+%capture.v4,capture,"getelementptr i64, ptr %0, i64 2"
+%capture.v5,capture,"load i64, ptr %capture.v4, align 8"
+%capture.v6,capture,trunc i64 %capture.v5 to i32
+%strnchrnul.bb.0.v0,strnchrnul.bb.0,"icmp eq i64 %capture.v3, 0"
+%strnchrnul.bb.1.v0,strnchrnul.bb.1,trunc i32 %capture.v6 to i8
+%strnchrnul.bb.1.v1,strnchrnul.bb.1,"getelementptr i8, ptr %capture.v1, i64 %capture.v3"
+%strnchrnul.bb.2.v0,strnchrnul.bb.2,"phi i64 [ %capture.v3, %strnchrnul.bb.1 ], [ %strnchrnul.bb.3.v0, %strnchrnul.bb.3 ]"
+%strnchrnul.bb.2.v1,strnchrnul.bb.2,"phi ptr [ %capture.v1, %strnchrnul.bb.1 ], [ %strnchrnul.bb.3.v1, %strnchrnul.bb.3 ]"
+%strnchrnul.bb.2.v2,strnchrnul.bb.2,ptrtoint ptr %strnchrnul.bb.2.v1 to i64
+%strnchrnul.bb.2.v3,strnchrnul.bb.2,"call i64 @probe_read(i64 %strnchrnul.bb.2.v2, i64 1, i64 0)"
+%strnchrnul.bb.2.v4,strnchrnul.bb.2,trunc i64 %strnchrnul.bb.2.v3 to i8
+%strnchrnul.bb.2.v5,strnchrnul.bb.2,"icmp eq i8 %strnchrnul.bb.2.v4, 0"
+%strnchrnul.bb.2.v6,strnchrnul.bb.2,"icmp eq i8 %strnchrnul.bb.2.v4, %strnchrnul.bb.1.v0"
+%strnchrnul.bb.2.v7,strnchrnul.bb.2,"or i1 %strnchrnul.bb.2.v5, %strnchrnul.bb.2.v6"
+%strnchrnul.bb.3.v0,strnchrnul.bb.3,"add i64 %strnchrnul.bb.2.v0, -1"
+%strnchrnul.bb.3.v1,strnchrnul.bb.3,"getelementptr i8, ptr %strnchrnul.bb.2.v1, i64 1"
+%strnchrnul.bb.3.v2,strnchrnul.bb.3,"icmp eq i64 %strnchrnul.bb.3.v0, 0"
+%strnchrnul.bb.4.v0,strnchrnul.bb.4,"phi ptr [ %capture.v1, %strnchrnul.bb.0 ], [ %strnchrnul.bb.2.v1, %strnchrnul.bb.2 ], [ %strnchrnul.bb.1.v1, %strnchrnul.bb.3 ]"
+%strnchrnul.bb.4.v1,strnchrnul.bb.4,ptrtoint ptr %strnchrnul.bb.4.v0 to i64

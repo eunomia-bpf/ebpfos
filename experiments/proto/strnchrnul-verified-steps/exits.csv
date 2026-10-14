@@ -1,0 +1,6 @@
+exit,original_calls,compiled_comparisons
+count_exhausted,182,364
+nul,257,514
+nul_and_target,22,44
+target,735,1470
+zero_count,16,32

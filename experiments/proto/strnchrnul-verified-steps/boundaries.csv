@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved,resume
+1,original 15 / strnchrnul.bb.3,original 8 / strnchrnul.bb.2,byte is neither NUL nor target; decremented count is nonzero,pointer plus one; count minus one; target byte; cached end pointer and exit joins,read next byte at saved pointer without repeating initial count guard

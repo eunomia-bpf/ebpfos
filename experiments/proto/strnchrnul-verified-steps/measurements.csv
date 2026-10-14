@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_cells,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,independently_verified_step,independently_verified_group,cases,reads,pending,phase1,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,6,48,0,1,1,0,61462,1000000,826,826,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-strnchrnul-20261013-01
+1,0,101,553,148496,18,144,12,1,0,1,132,1000000,8,8,1,0,1212,324524,323328,323328,8191,0,,results/proto-strnchrnul-20261013-01
+16,0,164,838,148496,18,144,12,1,0,1,195,1000000,16,16,1,1,1212,324524,19992,19992,511,0,,results/proto-strnchrnul-20261013-01

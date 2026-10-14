@@ -1,0 +1,2 @@
+function,wk_run,cause,trace_root,trace_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,raw
+strnchrnul,wk-20261013T025513Z,verifier_limit: The sequence of # jumps is too complex.,kmem_cache_alloc_noprof,1089,kmem_cache_alloc_noprof -> tracer_init_tracefs_work_func -> init_tracer_tracefs -> tracing_cpumask_write -> bitmap_parse_user -> bitmap_parse -> strnchrnul,843,0,results/proto-strnchrnul-20261013-01

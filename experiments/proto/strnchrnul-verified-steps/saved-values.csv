@@ -1,0 +1,13 @@
+cell,storage_bits,kind,source_value,source_statement,referenced_cell
+6,64,cross-block value,%capture.v1,inttoptr i64 %capture.v0 to ptr,
+7,64,cross-block value,%capture.v3,"load i64, ptr %capture.v2, align 8",
+8,64,cross-block value,%capture.v6,trunc i64 %capture.v5 to i32,
+9,64,cross-block value,%strnchrnul.bb.1.v0,trunc i32 %capture.v6 to i8,
+10,64,cross-block value,%strnchrnul.bb.1.v1,"getelementptr i8, ptr %capture.v1, i64 %capture.v3",
+11,64,cross-block value,%strnchrnul.bb.3.v0,"add i64 %strnchrnul.bb.2.v0, -1",
+12,64,cross-block value,%strnchrnul.bb.3.v1,"getelementptr i8, ptr %strnchrnul.bb.2.v1, i64 1",
+13,64,PHI,%strnchrnul.bb.2.v0,"phi i64 [ %capture.v3, %strnchrnul.bb.1 ], [ %strnchrnul.bb.3.v0, %strnchrnul.bb.3 ]",
+14,64,PHI,%strnchrnul.bb.2.v1,"phi ptr [ %capture.v1, %strnchrnul.bb.1 ], [ %strnchrnul.bb.3.v1, %strnchrnul.bb.3 ]",
+15,64,PHI,%strnchrnul.bb.4.v0,"phi ptr [ %capture.v1, %strnchrnul.bb.0 ], [ %strnchrnul.bb.2.v1, %strnchrnul.bb.2 ], [ %strnchrnul.bb.1.v1, %strnchrnul.bb.3 ]",
+16,64,generated PHI reload,%19,"load i64, ptr %state.slot21, align 8",14
+17,64,generated PHI reload,%22,"load i64, ptr %state.slot20, align 8",13
