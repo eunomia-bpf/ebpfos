@@ -1,0 +1,14 @@
+function,change,id,previous_compiled,current_compiled,previous_own_body_admitted,previous_closure_complete,busybox_root,cause,owner,previous_compiler_cause
+bpf_d_path_allowed,lost,7998,True,False,False,False,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+check_attach_modify_return,lost,8605,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+cp_in_range16,lost,18081,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+cp_in_range32,lost,18082,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+iov_iter_folioq_advance,lost,15176,True,False,False,False,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+memblock_is_memory,lost,12571,True,False,False,False,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+memblock_is_reserved,lost,12570,True,False,False,False,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+serial_base_match,lost,18173,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+touch_overlay_mapped_touchscreen,lost,19365,True,False,False,False,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+ucs_get_fallback,lost,18085,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+ucs_is_double_width,lost,18083,True,False,True,True,False,refine: LLVM crash in finite-memory loop edge splitting,U,
+HUF_decompress4X2_usingDTable_internal_fast,gained,15570,False,True,False,False,False,,,codegen: BPF stack limit exceeded
+bpf_is_state_visited,gained,9488,False,True,False,False,False,,,codegen: BPF stack limit exceeded

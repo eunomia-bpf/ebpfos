@@ -4,6 +4,16 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [October 14 whole-image compiler regression triage/CSV](../history/wk-runs/wk-20261014T025937Z-compiler-regressions.md)
+finds eleven losses with `llvm::SplitEdge` under
+`ebpfos::FiniteMemoryLoopIterators::lower`. Progress-log preambles split this
+host compiler crash into eight apparent causes and sometimes assigned V.
+The observed stack now defines one U cause, retaining every full named
+diagnostic and earlier semantic-error precedence. Fourteen reporting controls
+pass. Six lost bodies had prior complete admission; new KVM/closure verdicts
+remain pending. Raw compiler outputs and the eleven-stack readback are under
+`results/wk-20261014T025937Z/`; no compiler or verifier repair is claimed.
+
 The [October 14 open-boundary compilation checkpoint/CSVs](../history/wk-runs/wk-busybox-open-scoped-20261014-compilation.md)
 finds 105 original BusyBox roots refused for the same source/BTF prototype
 mismatch across 55 named callees. The normalizer retained bare native-set

@@ -142,7 +142,8 @@ The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only i
     # Fit the one-page status by sharing an existing prose paragraph separator.
     position = next(i for i, text in enumerate(lines) if text.startswith('BusyBox worklist'))
     lines.insert(position, line)
-    status.write_text('\n'.join(lines) + '\n')
+    from hub_board import preserve
+    status.write_text(preserve('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv', 'counts.csv']]
     selected += ['experiments/wk-busybox-open/publish_scoped.py',

@@ -17,3 +17,4 @@ dependency_metadata_preflight,"{""fix"": ""metadata-only dependency not compiled
 publisher_host_controls,"{""existing_status_controls"": 3, ""full_totals_preserved"": true, ""kvm_calls"": 0, ""scoped_status_retained_once"": true, ""syntax_rc"": 0}"
 scoped_mandatory_cause_controls,"{""syntax_rc"": 0, ""controls"": 3, ""kvm_calls"": 0}"
 preparation_progress_denominator,"{""actual_progress_line"": ""load preparation 100/8061"", ""compiled_root_count"": 757, ""kvm_calls"": 0, ""metadata_rows_are_not_new_preparations"": true, ""printed_row_denominator"": 8061, ""scope"": ""host progress label; active frozen controller unchanged"", ""submitted_root_count"": 1012, ""syntax_rc"": 0}"
+scoped_publisher_page_control,"{""completed_and_pending_totals_preserved"": true, ""current_lines"": 40, ""kvm_calls"": 0, ""rendered_lines"": 40, ""scope"": ""host page-control only, no compiler/KVM"", ""scoped_line_retained_once"": true, ""syntax_rc"": 0, ""with_scoped_lines"": 42}"

@@ -1,0 +1,47 @@
+cause,functions,owner
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2194,SC
+codegen: BPF stack limit exceeded,43,U
+codegen: unsupported argument ABI,39,V
+codegen: only small returns supported,35,V
+assembly: typed CPU/context storage binding required,27,U
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,22,P
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,17,V
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,14,P
+assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,V
+assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,11,V
+refine: LLVM crash in finite-memory loop edge splitting,11,U
+assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,P
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,P
+"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,P
+"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",4,P
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,4,P
+assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,P
+assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,P
+codegen: aggregate returns are not supported,4,V
+codegen: unsupported LLVM opcode,4,U
+assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,P
+assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2,P
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
+"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",2,P
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",2,P
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,P
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P
+assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,P
+assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,P
+assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
+assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,P
+assembly: opcode=HLT; effect instruction requires its lowering: HLT,1,P
+assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
+assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1,P
+assembly: opcode=LLDT16r; effect instruction requires its lowering: LLDT16r,1,P
+assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,P
+assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,P
+assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,P
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
+assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,P
+assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,1,P
+"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P
+assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P

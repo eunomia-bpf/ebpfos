@@ -86,6 +86,26 @@ class LinkedCompilerCauses(unittest.TestCase):
             self.assertEqual(compiler_cause(dict(compiler_stage='codegen',compiled=False),
                 'LLVM ERROR: unimplemented opcode\n'+text)[0], 'codegen: unimplemented opcode')
 
+    def test_finite_iterator_crash_ignores_progress_preambles_and_keeps_stack(self):
+        rows=[]
+        for name,prefix in [('cp_in_range16','halving_loop_bound'),
+                            ('check_attach_modify_return','finite_memory_loop_iterator')]:
+            text=(f'{prefix} {name} iterations=64\nSCALAR_ARG_PACKETS functions=0\n'
+                  'PLEASE submit a bug report and include the crash backtrace.\n'
+                  '#5 0x1234 llvm::SplitEdge(llvm::BasicBlock*, llvm::BasicBlock*)\n'
+                  '#6 0x5678 ebpfos::FiniteMemoryLoopIterators::lower(llvm::Function&)')
+            normalized,diagnostic=compiler_cause(dict(compiler_stage='refine'),text)
+            self.assertEqual(diagnostic,text)
+            self.assertEqual(owner(normalized,[]),'U')
+            self.assertEqual(compiler_cause(dict(compiler_stage='refine'),
+                'LLVM ERROR: unimplemented opcode\n'+text)[0],'refine: unimplemented opcode')
+            rows.append(dict(function=name,compiled=False,admitted=False,
+                compiler_cause=normalized,compiler_diagnostic=diagnostic,idiom_candidates=[]))
+        clusters=failure_clusters(rows)
+        self.assertEqual([(r['cause'],r['functions']) for r in clusters],
+            [('refine: LLVM crash in finite-memory loop edge splitting',2)])
+        self.assertEqual(len(clusters[0]['diagnostic_breakdown']),2)
+
     def test_native_callback_addresses_rank_by_cause_without_splitting_symbols(self):
         rows=[]
         for symbol in ['special_mapping_close', 'other_native_callback']:

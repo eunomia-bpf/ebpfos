@@ -194,6 +194,7 @@ def owner(cause, candidates):
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
     if 'LLVM crash during DWARF finalization' in cause: return 'WK'
+    if 'LLVM crash in finite-memory loop edge splitting' in cause: return 'U'
     if 'missing direct-call debug location' in cause:
         return 'U' if category == 'refine' else 'WK'
     if 'unmaterialized native function address' in cause: return 'SC'
@@ -252,6 +253,9 @@ def compiler_cause(row, text):
     if ('PLEASE submit a bug report' in text and
             ('llvm::DIE::getUnitDie()' in text or 'llvm::DwarfDebug::finalizeModuleInfo()' in text)):
         return stage+': LLVM crash during DWARF finalization', text.strip()
+    if ('PLEASE submit a bug report' in text and
+            'ebpfos::FiniteMemoryLoopIterators::lower(' in text and 'llvm::SplitEdge(' in text):
+        return stage+': LLVM crash in finite-memory loop edge splitting', text.strip()
     details = [('invalid register/token name', 'invalid register/token name'),
                ('{@cc', 'flag constraint {@cc..}'), ('{ax}', 'register constraint {ax}'),
                ('{cx}', 'register constraint {cx}'), ('invalid operand', 'invalid operand'),
