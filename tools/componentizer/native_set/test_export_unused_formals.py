@@ -62,6 +62,7 @@ int main(void) { for(unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         checks.append('4096 generic host result-and-store comparisons')
         check('live source contract remapped',definition=base+'NATIVE_ARG(helper, 1, "__nonnull")\n',exported=True)
         assert 'NATIVE_ARG(__ebpfos_native_live_helper, 0, "__nonnull")' in (w/'fragment.def').read_text()
+        check('unused readonly effect is preserved by having no executable uses',body=ir.replace('ptr nocapture readnone %0','ptr nocapture readonly %0'),exported=True)
         check('removed explicit pointer contract refused',definition=base+'NATIVE_ARG(helper, 0, "__nonnull")\n')
         check('removed explicit scalar contract refused',definition=base+'NATIVE_ARG(helper, 2, "__scalar")\n')
         check('removed LLVM nonnull contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture nonnull readnone %0'))
@@ -71,7 +72,27 @@ int main(void) { for(unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         check('unsupported record register type refused',body=ir.replace('size: 64, encoding: DW_ATE_unsigned','size: 32, encoding: DW_ATE_unsigned'))
         check('undeclared function refused',name='absent')
         check('symbol collision refused',body=ir+'\ndeclare i64 @__ebpfos_native_live_helper(ptr)\n',failure=True)
-        print(json.dumps(dict(status='PASS',controls=len(checks),host_cases=4096,checks=checks),indent=2))
+        boolean_source = source.replace('struct box *unused, struct box *live, unsigned long dead',
+            'struct box *unused, struct box *live, _Bool flag').replace('live->value * 13 + 17',
+            'live->value * 13 + (flag ? 17 : 29)').replace('original(struct box *b) { return helper(b, b, 42)',
+            'original(struct box *b, _Bool flag) { return helper(b, b, flag)')
+        (w/'boolean.c').write_text(boolean_source)
+        subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',w/'boolean.c','-o',w/'boolean.bc'],check=True,capture_output=True)
+        boolean_ir = subprocess.check_output(['llvm-dis-18',w/'boolean.bc','-o','-'],text=True)
+        check('exact C Boolean debug conversion retains the live bit',body=boolean_ir,exported=True)
+        (w/'boolean-driver.c').write_text('''struct box { unsigned long value; };
+extern unsigned long original(struct box *, _Bool);
+extern unsigned long __ebpfos_native_live_helper(struct box *, _Bool);
+int main(void) { for(unsigned long i=0;i<4096;i++) for(unsigned f=0;f<2;f++) {
+ struct box a={i},b={i}; if(original(&a,f)!=__ebpfos_native_live_helper(&b,f) || a.value!=b.value) return 1;
+} return 0; }
+''')
+        subprocess.run(['clang-18',w/'output.bc',w/'boolean-driver.c','-o',w/'boolean-differential'],check=True,capture_output=True)
+        subprocess.run([w/'boolean-differential'],check=True)
+        checks.append('8192 generic host Boolean result-and-store comparisons')
+        check('different conversion width refuses',body=boolean_ir.replace('DW_OP_LLVM_convert, 8, DW_ATE_unsigned','DW_OP_LLVM_convert, 16, DW_ATE_unsigned'))
+        check('signed Boolean conversion refuses',body=boolean_ir.replace('DW_OP_LLVM_convert, 1, DW_ATE_unsigned','DW_OP_LLVM_convert, 1, DW_ATE_signed'))
+        print(json.dumps(dict(status='PASS',controls=len(checks),host_cases=12288,checks=checks),indent=2))
 
 
 if __name__ == '__main__':

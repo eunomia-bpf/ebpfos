@@ -530,3 +530,19 @@ missing operand. Four exports recover12 frozen host compilations; five refuse,
 including live-pointer specialization and unmapped converted formals. Original
 1,086 functions/declarations and four BTF live arities check; registration-only
 KVM succeeds. Caller layout/extent and stock admission remain separate.
+
+The [same-rule follow-up/CSVs](../../experiments/p-asm-files/native-unused-followup-20261014.md)
+recovers five more BusyBox compilations in one image. `shmem_get_folio_gfp`
+retains an unused readonly pointer; readonly describes an absence of writes,
+so the proved absence of every executable use also satisfies that effect.
+It is distinct from nonnull/dereferenceable or source/explicit preconditions,
+which still refuse when removed. `__free_slab` describes its live C Boolean
+through `DW_OP_LLVM_convert` unsigned1→8 plus stack-value; an empty-expression
+formal census misses it. Accept only the exact conversion on an i1 argument
+with an eight-bit Boolean source type; keep the executable bit and zeroext
+attribute. Signed/different-width controls refuse. Both actual image BTF
+prototypes check, including `_Bool`;397 existing functions/declarations remain
+intact. Eighteen controls and8192 new host Boolean result/store comparisons
+pass; KVM registers1549 IDs. Admission stays with WK, and three live
+specialization stops remain. The raw incomplete-image readback failure is
+retained alongside final post-link BTF success.

@@ -1,0 +1,6 @@
+interface,function,original_arguments,live_arguments,baseline_compiled,candidate_compiled,candidate_instructions,own_body_admission
+shmem_get_folio_gfp,shmem_file_read_iter,8,5,0,1,180,unmeasured
+shmem_get_folio_gfp,shmem_file_splice_read,8,5,0,1,189,unmeasured
+shmem_get_folio_gfp,shmem_fault,8,5,0,1,55,unmeasured
+__free_slab,free_slab,3,2,0,1,16,unmeasured
+__free_slab,___slab_alloc,3,2,0,1,218,unmeasured

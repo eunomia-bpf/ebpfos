@@ -1,0 +1,20 @@
+metric,value
+interfaces_processed,2
+interfaces_exported,2
+affected_BusyBox_roots,5
+baseline_compiled,0
+candidate_compiled,5
+newly_compiled,5
+own_body_admission,WK pending
+prior_focused_recoveries,12
+total_focused_recoveries_of20,17
+remaining_loss_roots,3
+unchanged_functions_declarations,397
+generic_controls,18
+new_generic_Boolean_host_cases,8192
+total_generic_host_cases,12288
+registry_IDs,1549
+registration_return,0
+entry_execution,False
+image_sha256,1442fe9194dc6a20136ef89b23ae96877569dc5dc55cb0d4b59679bd257a6bca
+source_compiler,e88632190d0d0abf938c19e14786871c1eba9e2e

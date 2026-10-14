@@ -42,6 +42,16 @@ registration pass. WK image `.build/p-regression-native-20261014/image`,
 `native-unused-formals-20261014.def`; prior mutex/count exports kept.
 V owns live pointer/layout contracts; SC keeps indirect targets.
 
+[Native-formal regression follow-up/CSVs](native-unused-followup-20261014.md):
+2 interfaces on5 BusyBox roots exported together; readonly unused effects and
+exact Boolean debug conversion recover5/5 compilations from0. Together with
+the preceding step, focused checks recover17/20 losses;3 live stops remain.
+397 existing functions/declarations stay intact;18 generic controls and8192
+new host Boolean comparisons pass. Owned KVM1549-ID registration succeeds;
+**admission WK pending**. Image `.build/p-native-unused-followup-20261014/image`,
+`native-unused-followup-20261014.def`; prior exports stay. V keeps live pointer
+contracts; SC keeps indirect sets.
+
 [Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
 native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
 units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one

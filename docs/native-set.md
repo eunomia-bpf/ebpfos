@@ -113,6 +113,18 @@ stay. One owned KVM boot registers **1,549 IDs, return0**. WK next image:
 `experiments/p-asm-files/native-unused-formals-20261014.def`. Prior mutex/count
 exports stay; V retains pointer/layout checks and SC indirect target closure.
 
+P’s [native-formal follow-up/CSVs](../experiments/p-asm-files/native-unused-followup-20261014.md)
+exports the two remaining supported interfaces on5 BusyBox roots together:
+**0 →5 scoped compilations**, recovering17/20 losses with the previous step.
+The rule recognizes Boolean debug conversions and wholly unused readonly
+parameters while retaining live types and all preconditions/contracts.
+397 existing functions/declarations stay intact. Owned KVM registration:
+**1,549 IDs, return0**. WK next image
+`.build/p-native-unused-followup-20261014/image`; definition
+`experiments/p-asm-files/native-unused-followup-20261014.def`. All prior
+exports stay. Caller admissions remain WK pending; three live specialization
+stops remain. V keeps pointer/layout checks; SC keeps indirect targets.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
