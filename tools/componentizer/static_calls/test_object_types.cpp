@@ -2682,6 +2682,23 @@ int main(int argc,char **argv) {
     errs()<<"ambiguous SSA effect ignored an erased native alternative\n";return 1;
   }
   pointerEffects.erasedCodeFields.clear();
+  // Duplicate nominal graphs remain separate read/producer domains. A
+  // retained declaration supplies every alternative, never an object type
+  // or permission to choose a single callback implementation.
+  std::set<IndirectAnalysis::Field> duplicateReads{
+    {unsigned(firstParent),1},{unsigned(consensusDuplicate),1}};
+  if(pointerEffects.readResidences(pointerCode,pointerCodeUse)!=duplicateReads ||
+     !pointerEffects.readResidences(pointerCode,pointerEarly).empty() ||
+     !pointerEffects.readResidences(pointerTail,pointerUse).empty() ||
+     pointerSource.objectType(pointerRoot) ||
+     pointerSource.addressField(pointerCode,0,pointerCodeUse).first)return 1;
+  auto savedReadViews=pointerSource.effectSourceViews[pointerRoot];
+  pointerSource.effectSourceViews[pointerRoot].back().offset=-8;
+  if(!pointerEffects.readResidences(pointerCode,pointerCodeUse).empty())return 1;
+  pointerSource.effectSourceViews[pointerRoot]=savedReadViews;
+  for(auto &view:pointerSource.effectSourceViews[pointerRoot])view.definitions={pointerReturn};
+  if(!pointerEffects.readResidences(pointerCode,pointerCodeUse).empty())return 1;
+  pointerSource.effectSourceViews[pointerRoot]=savedReadViews;
   std::set<IndirectAnalysis::Field> pointerWritten;
   if(!pointerEffects.writeSpanFields(pointerCode,2,0,pointerCodeUse,pointerWritten) ||
      pointerWritten!=std::set<IndirectAnalysis::Field>{{unsigned(firstParent),1},{unsigned(consensusDuplicate),1}}) {
@@ -2705,6 +2722,7 @@ int main(int argc,char **argv) {
   if(pointerShort<0 || btf__add_field(pointerSource.btf.data,"first",word,0,0)<0 ||
      btf__add_field(pointerSource.btf.data,"second",word,64,0)<0)return 2;
   pointerSource.sourceViews[pointerRoot]={{pointerRoot,0,unsigned(pointerShort),{pointerEarly}}};
+  if(!pointerEffects.readResidences(pointerCode,pointerCodeUse).empty())return 1;
   json::Object additionalViewWrite;
   if(pointerEffects.nonCodeSpan(pointerTail,1,0,pointerUse) ||
      pointerEffects.scopeUnknownWrite(pointerCode,9,pointerCodeUse,additionalViewWrite) ||
@@ -2712,6 +2730,18 @@ int main(int argc,char **argv) {
     errs()<<"ambiguous SSA effect ignored an additional ordinary view\n";return 1;
   }
   pointerSource.sourceViews.erase(pointerRoot);
+  pointerSource.effectSourceViews[pointerRoot].back().record=pointerShort;
+  if(!pointerEffects.readResidences(pointerCode,pointerCodeUse).empty())return 1;
+  pointerSource.effectSourceViews[pointerRoot]=savedReadViews;
+  if(pointerEffects.readResidences(pointerCode,pointerCodeUse)!=duplicateReads)return 1;
+  auto *unknownReadFreeze=new FreezeInst(UndefValue::get(pointerRoot->getType()),
+    "unknown_read_freeze",pointerUse);
+  pointerSource.effectSourceViews[unknownReadFreeze]=savedReadViews;
+  for(auto &view:pointerSource.effectSourceViews[unknownReadFreeze])view.root=unknownReadFreeze;
+  std::set<unsigned> frozenRecords;std::set<Value *> frozenActive;
+  if(pointerEffects.readObjectTypes(unknownReadFreeze,frozenRecords,frozenActive,0,pointerUse) ||
+     !frozenRecords.empty())return 1;
+  outs()<<"Exact duplicate BTF read domains keep all fields; dominance, graph drift, shifted views, unknown freeze and additional declarations refuse; nominal/write facts unchanged: 11 controls pass\n";
   pointerBuilder.SetInsertPoint(pointerReturn);
   auto *pointerTransportBits=pointerBuilder.CreateLoad(builder.getInt64Ty(),pointerTail);
   pointerBuilder.CreateCall(target->getFunctionType(),pointerBuilder.CreateIntToPtr(pointerTransportBits,target->getType()),

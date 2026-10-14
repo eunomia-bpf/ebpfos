@@ -1,0 +1,24 @@
+record,group,size,function,instruction,before_fields,after_fields,fields,prototypes,core_reach,image_reach,busybox_reach,newly_admitted,verdict
+call,,,__uart_start,36,0,0,,,,,,0,
+call,,,__x64_sys_fcntl,166,0,2,struct file_operations.check_flags,1310;1310,,,,0,
+call,,,__x64_sys_fcntl,182,0,2,struct file_operations.fasync,1305;8619,,,,0,
+call,,,call_proc_get_link,31,0,0,,,,,,0,
+call,,,chrdev_open,111,0,2,struct file_operations.open,1299;8613,,,,0,
+call,,,direct_file_splice_eof,12,0,2,struct file_operations.splice_eof,1316;8529,,,,0,
+call,,,direct_splice_actor,75,0,2,struct file_operations.splice_write,1312;8623,,,,0,
+call,,,dl_server_start,24,0,0,,,,,,0,
+call,,,filename_symlinkat,68,0,2,struct inode_operations.symlink,1495;8452,,,,0,
+call,,,kobj_lookup,100,0,0,,,,,,0,
+call,,,kobj_lookup,146,0,0,,,,,,0,
+call,,,sched_tick,4,0,0,,,,,,0,
+call,,,sched_tick,85,0,1,struct sched_class.task_tick,4961,,,,0,
+call,,,serial8250_interrupt,38,0,0,,,,,,0,
+group,complete_group,11,,,,,,,1577,14853,841,0,
+group,recovered,6,,,,,,,1577,14852,840,0,
+priority,unattributed_memory_writes,75,,,,,,,1581,14887,852,0,
+priority,parameter_flow+unattributed_memory_writes,12,,,,,,,1577,14851,839,0,
+priority,memory_flow+missing_btf_prototype+no_function_targets,11,,,,,,,1577,14853,841,0,
+check,new compiler controls,11,,,,,,,,,,0,pass
+check,original scoped admissions,0,,,,,,,,,,0,not run; WK acceptance pending
+diagnostic,complete original scalar source effects,376,,,,,,,,,,0,zero applicable bodies; not implemented
+diagnostic,existing scalar provider effects,376,,,,,,,,,,0,zero applicable callees; not implemented

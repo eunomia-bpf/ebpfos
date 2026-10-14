@@ -2453,23 +2453,49 @@ struct IndirectAnalysis {
   // every actual record on a read; choosing one or equating their layouts
   // would lose producers. This is not an objectType or write-authority fact.
   bool readObjectTypes(Value *value,std::set<unsigned> &out,
-                       std::set<Value *> &active,unsigned depth) {
+                       std::set<Value *> &active,unsigned depth,Instruction *use=nullptr) {
     value=value->stripPointerCastsAndAliases();
     if(depth>24 || !active.insert(value).second)return false;
     auto leave=make_scope_exit([&]{active.erase(value);});
     if(unsigned type=a.objectType(value)) {out.insert(type);return true;}
+    if(auto *freeze=dyn_cast<FreezeInst>(value);freeze &&
+        !a.freezePreservesInputs(freeze,nullptr))return false;
+    // A retained declaration may match several exact duplicate BTF graphs.
+    // Keep all their producer domains on reads, without selecting a nominal
+    // object type. Layout-only matches and non-dominating declarations cannot
+    // supply a field or prototype; ordinary pointer/write facts stay unchanged.
+    auto views=a.effectSourceViews.find(value);
+    if(views!=a.effectSourceViews.end()) {
+      std::set<unsigned> records;
+      for(auto &view:views->second)if(a.viewApplies(view,use)) {
+        if(view.offset)return false;
+        records.insert(view.record);
+      }
+      if(!records.empty()) {
+        for(unsigned record:records) {
+          std::set<std::pair<unsigned,unsigned>> seen;
+          if(!a.btf.sameGraph(*records.begin(),record,seen))return false;
+        }
+        for(auto &view:a.sourceViews[value])if(a.viewApplies(view,use)) {
+          std::set<std::pair<unsigned,unsigned>> seen;
+          if(view.offset || !a.btf.sameGraph(*records.begin(),view.record,seen))return false;
+          records.insert(view.record);
+        }
+        out.insert(records.begin(),records.end());return true;
+      }
+    }
     if(auto *phi=dyn_cast<PHINode>(value)) {
       if(!phi->getNumIncomingValues())return false;
       for(auto &input:phi->incoming_values())
-        if(!readObjectTypes(input,out,active,depth+1))return false;
+        if(!readObjectTypes(input,out,active,depth+1,use))return false;
       return true;
     }
     if(auto *select=dyn_cast<SelectInst>(value))
-      return readObjectTypes(select->getTrueValue(),out,active,depth+1) &&
-        readObjectTypes(select->getFalseValue(),out,active,depth+1);
+      return readObjectTypes(select->getTrueValue(),out,active,depth+1,use) &&
+        readObjectTypes(select->getFalseValue(),out,active,depth+1,use);
     if(auto *freeze=dyn_cast<FreezeInst>(value))
       return a.freezePreservesInputs(freeze,nullptr) &&
-        readObjectTypes(freeze->getOperand(0),out,active,depth+1);
+        readObjectTypes(freeze->getOperand(0),out,active,depth+1,use);
     if(auto *load=dyn_cast<LoadInst>(value)) {
       if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace() ||
          a.m.getDataLayout().getTypeStoreSize(load->getType())!=8)return false;
@@ -2493,7 +2519,7 @@ struct IndirectAnalysis {
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     std::set<unsigned> records;
-    if(!readObjectTypes(base,records,active,depth+1) || records.empty())return false;
+    if(!readObjectTypes(base,records,active,depth+1,use) || records.empty())return false;
     for(unsigned record:records) {
       if(!a.atOffset(record,offset))return false;
       out.insert(a.leafField(record,offset));

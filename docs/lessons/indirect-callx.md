@@ -315,3 +315,24 @@ in `140427` preparation. IRQ affinity's source graph closes; the two APIC
 callers instead reach the still-open delay binding. All three emit, but their
 admission recovery remains pending. Do not assign rejected callee verdicts as
 the cause when those same callees already rejected before the caller loss.
+
+
+## Exact duplicate source read domains, 2026-10-14
+
+[The complete BusyBox group/CSV](../../experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md)
+finds seven callback reads in six of eleven functions losing their fields:
+canonical BTF contains exact duplicate file, inode and task_struct graphs.
+Source recovery already retained all alternatives for effects and producer
+indexing already unions exact graphs, but read-domain discovery discarded them.
+Retain every equivalent field domain after checking complete graph identity
+and declaration dominance; selecting one nominal record would lose writers.
+The paired query preserves nominal object/type queries and the existing
+object-type suite plus eleven new controls pass, including graph drift,
+shifted/additional views, dominance and an unknown freeze. This is source-field
+recovery, with zero closed-set/admission or execution credit before WK.
+Raw: `results/sc-duplicate-field-reads-20261014/evidence.tar.gz`. The initial
+control invocation used the static-call fixture instead of the existing
+indirect-call fixture and returned 2; the corrected invocation and both
+receipts are retained. Scalar provider/source screens with zero applicable
+bodies and unsafe wrapper refinements were withheld, rather than shipping
+unapplied rules.
