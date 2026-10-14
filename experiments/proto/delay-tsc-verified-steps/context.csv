@@ -1,0 +1,6 @@
+key,value
+function,delay_with_tsc
+image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+scope,Actual delay control flow with original RDTSC and staged volatile64 jiffies in native guest; compiled replay in separate KVM; no new operations or whole-image run
+source,/workspaces/repository/results/proto-delay-tsc-20261014-preflight/source.bc.gz

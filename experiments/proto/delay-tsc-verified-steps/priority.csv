@@ -1,0 +1,3 @@
+wk_run,function,cause,overlapping_busybox_paths,scope,original_admission_gain
+wk-20261013T221458Z,delay_with_tsc,loop_bound: infinite loop detected at insn #,841,complete CPU control flow;clock input providers in BPF,0
+wk-20261013T184705Z-busybox-worklist,delay_with_tsc,loop_bound: infinite loop detected at insn #,841,recorded shared closure;not direct trace executions,0

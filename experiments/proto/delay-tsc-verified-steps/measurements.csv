@@ -1,0 +1,4 @@
+calls_per_entry,load_rc,processed,limit,bpf_slots,jit_bytes,map_bytes,comparisons,pending_returns
+0,-22,30,1000000,0,0,0,0,0
+1,0,143,1000000,98,586,13344,948,9164
+16,0,198,1000000,161,871,13344,948,316

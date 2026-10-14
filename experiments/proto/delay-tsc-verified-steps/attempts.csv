@@ -1,0 +1,4 @@
+raw,stage,result
+results/proto-delay-tsc-20261014-preflight,one-function canonical extraction,success;no KVM
+results/proto-delay-tsc-20261014-01,host controller link,failed:five label symbols defined instead of extern;no KVM;executable sections unchanged
+results/proto-delay-tsc-20261014-02,separate native and compiled KVM,48 original captures;948 native replays;1896 compiled comparisons;zero errors

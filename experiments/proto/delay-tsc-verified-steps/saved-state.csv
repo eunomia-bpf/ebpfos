@@ -1,0 +1,9 @@
+word,bytes,definition,used_on_resume
+0,8,unused,0
+1,8,unused,0
+2,8,unused,0
+3,8,unused,0
+4,8,phase:0 initial;1 retry;2 complete,1
+5,8,completion payload0;sentinel while pending,0
+6,8,delay.bb.0.v1 = initial volatile ticks +4 modulo2^64,1
+7,8,delay.bb.0.v6 = initial RDTSC high32|low32,1
