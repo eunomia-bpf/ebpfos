@@ -1,0 +1,36 @@
+check,rows,result
+cases.csv,152,equal separate native/compiled complete histories
+ownership.csv,166,equal separate native/compiled complete histories
+held.csv,8,equal separate native/compiled complete histories
+verdict.csv,1,equal separate native/compiled complete histories
+layout.csv,32,equal separate native/compiled complete histories
+migrations.csv,166,equal separate native/compiled complete histories
+C/C++/BTF layouts,32,all source observer sizes and offsets agree with emitted BTF
+native complete source state,152,"all5952 normalized owned bytes reconstructed;32 patterns/five PID types; sticky nonclear=72, blocked masks=48, job/local/shared positives=68/36/36, parent-scope refusals=19, any-PID cases=30"
+native complete migration rollback,166,"24 copies/eight cancellations/24 external PID,void,RCU refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained"
+native shared original storage,18,two layout maps retain their own IDs; hold retains one ID across all nine loads
+compiled complete source state,152,"all5952 normalized owned bytes reconstructed;32 patterns/five PID types; sticky nonclear=72, blocked masks=48, job/local/shared positives=68/36/36, parent-scope refusals=19, any-PID cases=30"
+compiled complete migration rollback,166,"24 copies/eight cancellations/24 external PID,void,RCU refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained"
+compiled shared original storage,18,two layout maps retain their own IDs; hold retains one ID across all nine loads
+complete BTF reference plan,316,"all retained fields move64 bytes; original typed, RCU and void references use actual owned target sets"
+actual BTF publication contracts,2,"same callable interface, two complete owned layouts bound to the generated migration"
+code-only signal regression cases.csv,144,fresh separate guests retain preceding complete code-only histories
+code-only signal regression ownership.csv,34,fresh separate guests retain preceding complete code-only histories
+code-only signal regression held.csv,8,fresh separate guests retain preceding complete code-only histories
+code-only signal regression verdict.csv,1,fresh separate guests retain preceding complete code-only histories
+code-only signal regression layout.csv,32,fresh separate guests retain preceding complete code-only histories
+code-only executable component1.o,1,all preceding executable sections remain identical
+code-only executable component2.o,1,all preceding executable sections remain identical
+code-only executable manager.o,1,all preceding executable sections remain identical
+WK selected originals,2,"current-checker open-boundary-admitted BusyBox functions, both freshly admitted/executed here; no WK gain"
+host-c-layout,3,existing host regression controls pass
+host-unwind-test,2,existing host regression controls pass
+enum and prototype host controls,15,"width/sign, full prototype and strict mismatch controls pass"
+host-contained-graph,160,host migration controls pass; foreign references and non-default inverse refuse before stores
+host-empty-union,128,host migration controls pass; foreign references and non-default inverse refuse before stores
+host-bitfield,128,host migration controls pass; foreign references and non-default inverse refuse before stores
+host-owned-void,12,host migration controls pass; foreign references and non-default inverse refuse before stores
+large graph last-field preflight,24,sixteen host round-trip copies and eight late pointer failures leave the complete target untouched
+preceding default migration output,3,actual new tool preserves preceding load-average/VMA/dentry generated C byte-for-byte
+actual migration BTF keeps RCU tags,4,owned rebasing leaves the published field qualifications intact; no tag erased by lowering
+phase factoring preserves domain,316,complete BTF plan and every target equal the stack-rejected migration; no pointer target or field removed

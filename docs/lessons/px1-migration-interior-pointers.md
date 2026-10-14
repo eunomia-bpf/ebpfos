@@ -237,3 +237,36 @@ Remove that redundant receipt requirement and retain ordinary admission
 statistics; detailed original-component logs remain. All three executable
 objects and complete histories are unchanged by this observer correction.
 Live Linux aliases, lock transfer and physical retirement remain open.
+
+## Owned void/RCU references and bounded preflight, October 14
+
+[RT's signal/wait layout analysis and CSVs](../../experiments/rt-component-runtime/signal-layout-analysis.md)
+adds actual non-NULL references to the private task graph. A void child-wait
+reference and RCU-qualified parent had no targets in the earlier generator.
+The closed owned-reference policy now selects only actual retained subobject
+addresses and rebuilds corresponding target addresses. The emitted fields keep
+RCU tags; const, user/per-CPU, function and external-reference exclusions stay.
+The first unconditional extension violated the previous NULL-only control;
+an explicit migration policy preserves earlier default behavior and all three
+preceding default generated migrations remain byte-identical. BTF alone does
+not establish the required closed aliases, stable ownership or general RCU
+lifetime handover.
+
+The first compiled runtime rejects with a 704-byte combined stack, despite
+passing source tests and the native KVM arm. Whole-graph preflight uses a
+488/496-byte frame under its callers. Large graphs now reuse bounded sixteen-leaf
+functions: every validation visit finishes before any copying visit. This
+avoids both large live frames and a second full helper inventory. All 326
+pointer leaves and 316 ordinary target domains remain; the complete plan equals
+the rejected plan. A host control puts an invalid last pointer after hundreds
+of scalar fields and checks that no destination byte changes.
+
+Final complete runtime admission is 342980 processed instructions under the
+unchanged limit. Separate KVM guests match 152 requests, 24 copies, eight
+cancellations, eight publication rollbacks and zero failures. Typed PID, void
+and RCU external references each refuse before stores in eight trials. Full
+state reconstruction and 88 unchanged-record checks retain completed work
+across cancellation and rollback. A fresh code-only KVM regression preserves
+preceding objects and histories. These remain private owned roots under an
+explicit inventory; Linux routing, full aliases/producers, lock transfer and
+physical retirement remain open.

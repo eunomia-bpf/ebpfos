@@ -1,0 +1,4 @@
+component,baseline,bytes,sha256,result
+loadavg,rt-loadavg-layout-20261014-05,380559,e73d0cfaf01693f8e49f554ad8ef492772f97260e60c95c7b8858aed8ab6105b,byte-identical default migration C; host control
+vma,rt-vma-strict-20261014-01,671107,6aad1cfa4d1749cfaacd8d46e9d63c43d0f0f57ecbafc689a76ee1d4e8c43843,byte-identical default migration C; host control
+dentry,rt-dentry-layout-20261014-04,162146,d33049752828364ba0d4a543ac3a7602bbc53beb3b6970e9331168921bbaac09,byte-identical default migration C; host control

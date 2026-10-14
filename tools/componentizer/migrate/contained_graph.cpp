@@ -8,7 +8,7 @@
 #include <fstream>
 #include <stdexcept>
 struct Node {std::string path;unsigned id;uint64_t offset;bool pointer;bool representation=false;bool readonly=false;bool addressable=true;bool zero=false;unsigned width=0;};
-static bool emptyUnionPolicy=false;
+static bool emptyUnionPolicy=false,ownedReferences=false;
 static unsigned emptyUnions=0,emptyTails=0,emptyRecords=0;
 static bool identifier(const std::string &s) {
  return !s.empty() && (std::isalpha(s[0]) || s[0]=='_') &&
@@ -210,15 +210,25 @@ static bool pointerTarget(e2::BtfModel &m,unsigned pointer,const Node &node) {
  bool requiredConst=false,nodeConst=node.readonly;
  unsigned pointee=unqualified(m,m.type(m.resolve(pointer))->type,requiredConst);
  unsigned object=unqualified(m,node.id,nodeConst);
- return (!nodeConst||requiredConst)&&m.shape(pointee,true)==m.shape(object,true);
+ // RCU describes the lifetime of the reference, not a different contained
+ // object. The migration contract owns both stable roots and all aliases
+ // while users are quiesced. Preserve the tag on the actual C field/store;
+ // only match its object against that owned subobject inventory. Other
+ // address spaces and nested pointer tags are never erased here.
+ while(ownedReferences && pointee && btf_is_type_tag(m.type(pointee)) && m.name(pointee)=="rcu")
+  pointee=unqualified(m,m.type(pointee)->type,requiredConst);
+ // An ordinary void pointer may identify any addressable owned C object.
+ // Equality selects a corresponding subobject; no integer address, padding,
+ // function address or external object becomes a migration target.
+ return (!nodeConst||requiredConst)&&((ownedReferences&&!pointee)||m.shape(pointee,true)==m.shape(object,true));
 }
 static std::string access(const char *root,const std::string &path) {
  return path.empty()?std::string(root):std::string(root)+"->"+path.substr(1);
 }
 int main(int argc,char **argv) {
- if(argc!=9 && argc!=10){llvm::errs()<<"usage: contained-graph OLD.btf OLD_TYPE NEW.btf NEW_TYPE HEADER FIELD=UNSIGNED_DEFAULT OUTPUT.c REPORT.json [--empty-unions]\n";return 2;}
+ if(argc<9 || argc>11){llvm::errs()<<"usage: contained-graph OLD.btf OLD_TYPE NEW.btf NEW_TYPE HEADER FIELD=UNSIGNED_DEFAULT OUTPUT.c REPORT.json [--empty-unions] [--owned-references]\n";return 2;}
  try {
-  if(argc==10){if(std::string(argv[9])!="--empty-unions")throw std::runtime_error("unknown migration policy");emptyUnionPolicy=true;}
+  for(int i=9;i<argc;++i){std::string option=argv[i];if(option=="--empty-unions")emptyUnionPolicy=true;else if(option=="--owned-references")ownedReferences=true;else throw std::runtime_error("unknown migration policy");}
   e2::BtfModel old(argv[1],e2::elfPointerSize(argv[1])),next(argv[3],e2::elfPointerSize(argv[3]));
   const auto &a=old.oneLayout(argv[2]),&z=next.oneLayout(argv[4]);
   std::string header=argv[5],declaration=argv[6];auto sep=declaration.find('=');
@@ -263,6 +273,7 @@ int main(int argc,char **argv) {
   else if(leaf.first.representation){++representationCount;representationBytes+=old.size(leaf.first.id);}
   else ++scalarCount;
   const bool split=pointerCount>32;
+  const bool phased=split && leaves.size()>512;
   const bool preserve=readonlyCount || emptyUnions || emptyRecords || std::any_of(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;});
   for(bool reverse:{false,true}) {
    auto &model=reverse?next:old;auto &sourceNodes=reverse?after:before;auto &targetNodes=reverse?before:after;
@@ -314,24 +325,21 @@ int main(int argc,char **argv) {
     }
     output<<" default:return -22;\n }\n}\n";
    }
-   if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
-   else output<<"int rt_migrate_"<<direction<<signature;
-   output<<" {\n if(!source || !target)return -22;\n";
-   if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
+   auto preflight=[&](unsigned begin,unsigned end){
    // All const values must already match, before the first mutable store.
    // Padding is left in place when a whole-object clear would touch const.
-   for(auto &pair:leaves)if(pair.first.readonly) {
+   for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.readonly) {
     auto &leaf=reverse?pair.second:pair.first;
     if(leaf.representation)output<<" if(__builtin_memcmp(&"<<access("source",leaf.path)<<",&"<<access("target",leaf.path)<<","<<model.size(leaf.id)<<"))return -34;\n";
     else output<<" if("<<access("source",leaf.path)<<"!="<<access("target",leaf.path)<<")return -34;\n";
    }
-   for(auto &pair:leaves)if(pair.first.zero){auto &leaf=reverse?pair.second:pair.first;
+   for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.zero){auto &leaf=reverse?pair.second:pair.first;
     if(leaf.representation)output<<" if(__builtin_memcmp(&"<<access("source",leaf.path)<<",(const unsigned char["<<model.size(leaf.id)<<"]){0},"<<model.size(leaf.id)<<"))return -34;\n";
     else output<<" if("<<access("source",leaf.path)<<")return -34;\n";
    }
    // Capture typed selectors before writing. External, one-past and function
    // addresses have no corresponding contained subobject and refuse first.
-   for(auto &pair:leaves)if(pair.first.pointer && !pair.first.zero) {
+   for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.pointer && !pair.first.zero) {
     const auto &leaf=reverse?pair.second:pair.first;llvm::json::Array targets;
     auto helper=pointerHelpers.find(model.shape(leaf.id));
     if(!leaf.readonly && helper!=pointerHelpers.end()) {
@@ -355,8 +363,16 @@ int main(int argc,char **argv) {
     output<<")return -34;\n";
     if(!reverse)references.push_back(llvm::json::Object{{"field",leaf.path},{"source_offset",leaf.offset},{"destination_offset",pair.second.offset},{"targets",std::move(targets)}});
    }
+   };
+   if(!phased){
+   if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
+   else output<<"int rt_migrate_"<<direction<<signature;
+   output<<" {\n if(!source || !target)return -22;\n";
+   if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
+   preflight(0,leaves.size());
    if(split)output<<" return 0;\n}\n";
    else if(!preserve)output<<" __builtin_memset(target,0,sizeof(*target));\n";
+   }
    // Separate preflight from bounded straight-line copy helpers so pointer
    // values cannot remain live across the complete graph's validation/copy.
    // All preflight checks finish before the first target store. The caller's
@@ -364,7 +380,12 @@ int main(int argc,char **argv) {
    const unsigned chunk=16;
    for(unsigned ordinal=0;ordinal<leaves.size();++ordinal) {
     auto &pair=leaves[ordinal];
-    if(split && ordinal%chunk==0)output<<"static __attribute__((noinline)) void rt_copy_"<<direction<<"_"<<ordinal/chunk<<signature<<" {\n";
+    if(split && ordinal%chunk==0){
+     if(phased){
+      output<<"static __attribute__((noinline)) int rt_visit_"<<direction<<"_"<<ordinal/chunk<<signature.substr(0,signature.size()-1)<<",unsigned validate) {\n if(validate) {\n";
+      preflight(ordinal,std::min<unsigned>(ordinal+chunk,leaves.size()));output<<" return 0;\n }\n";
+     }else output<<"static __attribute__((noinline)) void rt_copy_"<<direction<<"_"<<ordinal/chunk<<signature<<" {\n";
+    }
     auto emitLeaf=[&](){
     auto &leaf=reverse?pair.second:pair.first;
     if(leaf.readonly)return;
@@ -391,12 +412,18 @@ int main(int argc,char **argv) {
      output<<" if("<<access("source",leaf.path)<<"==&"<<access("source",n.path)<<")"<<access("target",leaf.path)<<"=&"<<access("target",n.path)<<";\n";
     };
     emitLeaf();
-    if(split && (ordinal%chunk==chunk-1 || ordinal+1==leaves.size()))output<<"}\n";
+    if(split && (ordinal%chunk==chunk-1 || ordinal+1==leaves.size())){if(phased)output<<" return 0;\n";output<<"}\n";}
    }
    if(split) {
-    output<<"int rt_migrate_"<<direction<<signature<<" {\n if(!source || !target)return -22;\n int checked=rt_validate_"<<direction<<"(source,target);\n if(checked)return checked;\n";
+    output<<"int rt_migrate_"<<direction<<signature<<" {\n if(!source || !target)return -22;\n";
+    if(phased){
+     if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
+     // Every validation visit completes before the first copying visit. Share
+     // those bounded functions instead of growing the BPF call inventory.
+     for(unsigned i=0;i<leaves.size();i+=chunk)output<<" if(rt_visit_"<<direction<<"_"<<i/chunk<<"(source,target,1))return -34;\n";
+    }else output<<" int checked=rt_validate_"<<direction<<"(source,target);\n if(checked)return checked;\n";
     if(!preserve)output<<" __builtin_memset(target,0,sizeof(*target));\n";
-    for(unsigned i=0;i<leaves.size();i+=chunk)output<<" rt_copy_"<<direction<<"_"<<i/chunk<<"(source,target);\n";
+    for(unsigned i=0;i<leaves.size();i+=chunk)output<<(phased?" (void)rt_visit_":" rt_copy_")<<direction<<"_"<<i/chunk<<(phased?"(source,target,0);\n":"(source,target);\n");
    }
    if(!reverse)output<<" target->"<<added<<"="<<value<<"ULL;\n";
    output<<" return 0;\n}\n";

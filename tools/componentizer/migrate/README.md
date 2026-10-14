@@ -310,3 +310,26 @@ unsigned bitfields, a read-only bitfield, complete anonymous numeric storage,
 empty records, reverse defaults and non-NULL qualified-pointer refusal on the
 host. These controls do not establish admission, reachability or live Linux
 object ownership. The actual VMA KVM evidence is reported separately.
+
+`--owned-references` adds rebasing for a closed owned graph's ordinary void
+references and RCU-qualified object references. Each value must equal an actual
+retained addressable subobject; generated C constructs the corresponding target
+address with its actual field type. RCU tags remain on fields/stores, and other
+address spaces and nested pointer qualifications remain distinct. Mutable void
+references exclude const targets; const void references can retain them. All
+aliases, root stability and quiescence remain caller obligations. This mode
+supplies no general RCU lifetime transfer or escaped-reference discovery.
+Default behavior remains conservative and preserves the preceding generated C.
+
+Graphs over 512 leaves share bounded sixteen-leaf functions between validation
+and copying phases. Every validation call completes before the first copying
+call. This avoids a measured 704-byte combined-stack rejection without adding
+a second complete helper inventory, removing a target or changing verifier
+limits. [Signal/child-wait KVM analysis and CSVs](../../../experiments/rt-component-runtime/signal-layout-analysis.md)
+cover 326 pointer leaves in 5952/6016-byte records, actual void/RCU rebasing,
+external refusals, cancellation and publication rollback. The complete runtime
+admits at 342980 processed instructions. `test_owned_void_graph.py --tool TOOL
+--previous-tool OLD_TOOL` adds host round trips, const/address-space exclusions
+and a final invalid pointer after hundreds of scalars; all preflight refusals
+leave the destination unchanged. These finite controls are not a general
+ownership or migration proof.

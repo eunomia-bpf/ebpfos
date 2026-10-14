@@ -1,0 +1,2 @@
+copies,pre_store_refusals,previous_nonnull_refusals,void_owned_subobject_kinds,rcu_tags_preserved,user_percpu_function_external_and_const_refuse,scope
+12,42,6,6,True,True,host BTF generator diagnostics; KVM evidence separate

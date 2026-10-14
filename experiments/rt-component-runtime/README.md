@@ -2195,3 +2195,22 @@ Current-checker private coverage reaches eight originals, historical coverage
 24, with zero live Linux routes replaced. [Analysis and 29 CSVs](signal-group-analysis.md)
 retain scope, failed attempts and reproduction. Use `run_signal.py` and
 `extract_signal.py`; this new group's layout migration remains open.
+
+### Signal and child-wait layout migration
+
+The component's owned enclosing record now migrates from 5952 to 6016 bytes
+and back, preserving live task-parent, PID and child-wait references. The C++
+BTF generator supports closed owned void/RCU references while retaining actual
+field qualifications and refusing external references. Bounded validation and
+copying phases fix a measured 704-byte combined-stack rejection; the complete
+compiled runtime admits at 342980 processed instructions without budget changes.
+
+Separate native/eBPF KVM matches 152 requests, 456 original calls, 24 copies,
+eight cancellations, eight switches, eight rollbacks and 133 expected refusals
+per guest. All 35 comparisons pass, including full state reconstruction and a
+fresh, unchanged code-only KVM regression. Compiled publication median is
+34.960 µs and final copy 85.195 µs, including transport. Default load-average,
+VMA and dentry migrations stay byte-identical. Coverage remains eight current
+checker private originals and zero live Linux routes replaced.
+[Analysis and 56 CSVs](signal-layout-analysis.md) retain failures and scope.
+Use `run_signal.py --layout`, then a code-only run and `extract_signal_layout.py`.

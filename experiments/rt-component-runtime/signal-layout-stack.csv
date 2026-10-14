@@ -1,0 +1,3 @@
+run,processed,limit,result,source_pointer_fields,scalar_fields,bitfields,reference_domains
+rt-signal-layout-20261014-02,362522,1000000,reject combined stack704 bytes,326,619,113,316
+rt-signal-layout-20261014-03,342980,1000000,admit complete runtime and migration,326,619,113,316

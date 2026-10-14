@@ -9,6 +9,7 @@ MEMBERS = ('recalc_sigpending_tsk','pid_child_should_wake')
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--layout',action='store_true',help='Migrate the owned task/signal graph from5952 to6016 bytes')
  p.add_argument('--source-group',type=Path,default=ROOT/'results/rt-signal-selection-20261014-01/source-input.bc.gz')
  p.add_argument('--native-group',type=Path,default=ROOT/'results/rt-signal-selection-20261014-01/native-input.bc.gz')
  p.add_argument('--out',required=True,type=Path)
@@ -20,8 +21,9 @@ def main():
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/wk-typed-store-20261014T092314Z/image')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
-  runtime=('load','program','execution','drain','link','effects','execution_effects','program_effects','registered_entry')
+  runtime=('load','program','execution','drain','link','effects','execution_effects','program_effects','registered_entry')+(('migration','program_migration') if a.layout else ())
   paths=[Path(__file__),ROOT/'tools/ownership/btf_c_layouts.h',ROOT/'tools/ownership/test_btf_c_layouts.py',ROOT/'tools/ownership/test_btf_c_enums.py',ROOT/'tools/ownership/btf_versions.cpp',link/'test_elf_unwind.py',ROOT/'tools/componentizer/idioms/scalar_shift_counts.h',HERE/'signal_component.c',HERE/'signal_component.h',HERE/'signal_control.cpp',HERE/'signal_layout_facts.c',ROOT/'tools/ownership/btf_c_enums.h',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',ROOT/'tools/ownership/test_btf_cpp.py',HERE/'time_transport.h',HERE/'entry_set_runtime.c',HERE/'entry_set_runtime.h',HERE/'run_minmax.py',HERE/'run_pcpu.py',*[ROOT/'runtime/compiled'/(n+s) for n in runtime for s in ('.h','.c') if (ROOT/'runtime/compiled'/(n+s)).exists()],ROOT/'runtime/compiled/execution_writer.h',ROOT/'runtime/compiled/registered_entry_writer.h',ROOT/'tools/componentizer/idioms/write_contract.cpp',*[link/n for n in ('export_abi.cpp','version_object.cpp','compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','context_object.cpp','link.cpp')]]
+  if a.layout:paths += [HERE/n for n in ('signal_layout_types.h','signal_layout_storage.c','signal_layout_schema.c','signal_layout_control.cpp','signal_layout_control.h')]+[ROOT/'tools/componentizer/migrate'/n for n in ('contained_graph.cpp','test_contained_graph.py','test_empty_union_graph.py','test_bitfield_graph.py','test_owned_void_graph.py')]
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(a.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   runtime_record=restore_compiler(a.runtime_compiler_run,work/'runtime-compiler');packed(out/'runtime-compiler-record.json.gz',json.dumps(runtime_record,indent=2).encode())
@@ -50,20 +52,35 @@ def main():
   packed(out/'host-c-layout.json.gz',command(out,['python3',ROOT/'tools/ownership/test_btf_c_layouts.py','--write-contract',work/'write-contract','--previous-write-contract',work/'previous-write-contract','--imports',work/'imports'],'host-c-layout'))
   command(out,[work/'write-contract','--audit-only','--oracle-abi','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',CANONICAL/'vmlinux.btf','--header',work/'signal_types.h','--type','task_struct','--type','signal_struct','--type','pid','--type','wait_opts'],'fixture-types')
   for name in ('signal_types.h','writes.tsv'):packed(out/(name+'.gz'),(work/name).read_bytes())
+  if a.layout:
+   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,ROOT/'tools/componentizer/migrate/contained_graph.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'contained-graph'],'build-contained-graph')
+   for name,test in [('host-contained-graph','test_contained_graph.py'),('host-empty-union','test_empty_union_graph.py')]:
+    packed(out/(name+'.json.gz'),command(out,['python3',ROOT/'tools/componentizer/migrate'/test,'--tool',work/'contained-graph'],name))
+   (work/'previous-contained-graph').write_bytes(retained_work_members(ROOT/'results/rt-dentry-layout-20261014-04',('contained-graph',))['contained-graph']);(work/'previous-contained-graph').chmod(0o755)
+   packed(out/'host-bitfield.json.gz',command(out,['python3',ROOT/'tools/componentizer/migrate/test_bitfield_graph.py','--tool',work/'contained-graph','--previous-tool',work/'previous-contained-graph'],'host-bitfield'))
+   (work/'previous-owned-graph').write_bytes(retained_work_members(ROOT/'results/rt-loadavg-layout-20261014-05',('contained-graph',))['contained-graph']);(work/'previous-owned-graph').chmod(0o755)
+   packed(out/'host-owned-void.json.gz',command(out,['python3',ROOT/'tools/componentizer/migrate/test_owned_void_graph.py','--tool',work/'contained-graph','--previous-tool',work/'previous-owned-graph'],'host-owned-void'))
+   command(out,['clang-18','-target','bpf','-O2','-g','-fshort-wchar','-funsigned-char','-I',HERE,'-I',work,'-c',HERE/'signal_layout_schema.c','-o',work/'schema.o'],'layout-schema')
+   command(out,[work/'contained-graph',work/'schema.o','rt_signal_record',work/'schema.o','rt_signal_record_v2','signal_layout_types.h','reserved=0',work/'generated.c',work/'migration.json','--empty-unions','--owned-references'],'generate-migration')
+   for name in ('schema.o','generated.c','migration.json'):packed(out/(name+'.gz'),(work/name).read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
   common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi','-DRT_OWNER_EFFECTS']
+  layout_native=[]
+  if a.layout:
+   common+=['-DRT_OWNER_MIGRATION','-DRT_SIGNAL_LAYOUT']
+   layout_native=['-Drt_signal_layout_old=native_signal_layout_old','-Drt_signal_layout_new=native_signal_layout_new']
   def lower(name,current,runtime=False):
    recipe=runtime_record if runtime else record;directory=work/('runtime-compiler' if runtime else 'compiler')
    for stage,plugins,passes in recipe['lowering_stages']:
-    target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(directory/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=env);current=target
+    target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(directory/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=dict(env,**({'EBPFOS_TYPE_BTF':str(work/'schema.o')} if runtime and a.layout else {})));current=target
    return current
   def emit(name,current):
    target=work/(name+'-prepared.bc');command(out,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',current,'-o',target],name+'-prepare')
    packed(out/(name+'.ll.gz'),command(out,['llvm-dis-18',target,'-o','-'],name+'-ir'));command(out,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',target,'-o',work/(name+'.o')],name+'-emit');packed(out/(name+'.o.gz'),(work/(name+'.o')).read_bytes())
   units=[];native=[]
-  for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in runtime]+[('owner',HERE/'entry_set_runtime.c')]:
+  for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in runtime]+[('owner',HERE/'entry_set_runtime.c')]+([('generated',work/'generated.c'),('layout-storage',HERE/'signal_layout_storage.c')] if a.layout else []):
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
-   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_runtime_owner=native_signal_owner','-Drt_runtime_manager=native_signal_manager','-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
+   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_runtime_owner=native_signal_owner','-Drt_runtime_manager=native_signal_manager','-Drt_signal_hold=native_signal_hold',*layout_native,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
   command(out,['llvm-link-18',*units,'-o',work/'manager.bc'],'assemble-manager');emit('manager',lower('manager',work/'manager.bc',runtime=True))
   command(out,['clang-18','-O2','-ffunction-sections','-fdata-sections','-c',work/'native.bc','-o',work/'linux-native.o'],'linux-native');native.append(work/'linux-native.o')
   for v in (1,2):
@@ -76,25 +93,26 @@ def main():
    command(out,[work/'imports',work/f'entry{v}.bc',work/f'entry{v}-source-bound.bc',work/f'v{v}-source.bc'],f'entry{v}-source-imports')
    command(out,['llvm-link-18',work/f'v{v}-source.bc',work/f'entry{v}-source-bound.bc','-o',work/f'closure{v}.bc'],f'assemble-closure{v}')
    current=lower(f'closure{v}',work/f'closure{v}.bc')
-   command(out,[work/'context',current,work/f'private{v}.bc','rt_signal_entry','rt_signal_owned','rt_signal_hold','rt_signal_license',*[f'v{v}_{member}' for member in MEMBERS]],f'context-linkage{v}')
+   command(out,[work/'context',current,work/f'private{v}.bc','rt_signal_entry','rt_signal_owned','rt_signal_hold','rt_signal_license',*(['rt_signal_layout_old','rt_signal_layout_new'] if a.layout else []),*[f'v{v}_{member}' for member in MEMBERS]],f'context-linkage{v}')
    command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',work/f'private{v}.bc','-o',work/f'context{v}.bc'],f'context-subprograms{v}')
    emit(f'component{v}',work/f'context{v}.bc')
    if v==1:
     command(out,[work/'btf-versions','--btf',work/f'component{v}.o','--out',work/'btf-report.json'],'btf-report');packed(out/'btf-report.json.gz',(work/'btf-report.json').read_bytes())
    command(out,['llvm-objdump-18','-dr',work/f'component{v}.o'],f'component{v}-disassembly')
-   command(out,[work/'contract',work/f'component{v}.o','rt_signal_entry',work/f'contract{v}.bin',work/f'contract{v}.json','--storage-type','rt_signal_storage','--storage-type','rt_signal_hold','--storage-section','all'],f'contract{v}')
+   owned_type=('rt_signal_record_v2' if v==2 else 'rt_signal_record') if a.layout else 'rt_signal_storage'
+   command(out,[work/'contract',work/f'component{v}.o','rt_signal_entry',work/f'contract{v}.bin',work/f'contract{v}.json','--storage-type',owned_type,'--storage-type','rt_signal_hold',*(['--storage-schema',owned_type+'='+str(work/'schema.o')] if a.layout else []),'--storage-section','all'],f'contract{v}')
    for ext in ('bin','json'):packed(out/f'contract{v}.{ext}.gz',(work/f'contract{v}.{ext}').read_bytes())
-   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-DRT_SIGNAL_VARIANT={v}',*[f'-DRT_SIGNAL_{role}={name}' for role,name in zip(('PENDING','WAKE'),MEMBERS)],f'-Drt_signal_entry=native_signal_entry_{v}','-Drt_signal_owned=native_signal_owned','-Drt_signal_hold=native_signal_hold',f'-Drt_signal_license=native_signal_license_{v}','-c',HERE/'signal_component.c','-o',work/f'entry{v}-native.o'],f'entry{v}-native');native.append(work/f'entry{v}-native.o')
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-Wl,--gc-sections','-DRT_OWNER_EFFECTS','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*includes,HERE/'signal_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-DRT_SIGNAL_VARIANT={v}',*[f'-DRT_SIGNAL_{role}={name}' for role,name in zip(('PENDING','WAKE'),MEMBERS)],f'-Drt_signal_entry=native_signal_entry_{v}','-Drt_signal_owned=native_signal_owned','-Drt_signal_hold=native_signal_hold',*layout_native,f'-Drt_signal_license=native_signal_license_{v}','-c',HERE/'signal_component.c','-o',work/f'entry{v}-native.o'],f'entry{v}-native');native.append(work/f'entry{v}-native.o')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-Wl,--gc-sections','-DRT_OWNER_EFFECTS',*(['-DRT_OWNER_MIGRATION','-DRT_SIGNAL_LAYOUT'] if a.layout else []),'-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*includes,HERE/('signal_layout_control.cpp' if a.layout else 'signal_control.cpp'),*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   command(out,[*common,HERE/'signal_layout_facts.c','-o',work/'c-layout-facts'],'build-c-layout-facts')
   packed(out/'c-layout.csv.gz',command(out,[work/'c-layout-facts'],'c-layout-facts'))
   (work/'workload').write_bytes(retained_work_members(ROOT/'results/rt-vm-registered-direct-20261013-02',('workload',))['workload']);(work/'workload').chmod(0o755)
   image=a.kernel_build.resolve()/'arch/x86/boot/bzImage'
-  packed(out/'context.json.gz',json.dumps(dict(members=MEMBERS,compiler=record['compiler'],stages=record['lowering_stages'],runtime_compiler=runtime_record['compiler'],runtime_stages=runtime_record['lowering_stages'],image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),scope='Two original Linux signal/wait functions, retained private task/signal/PID state, compiled C load/registration/switch under BusyBox; no live Linux route or new WK admission metric.'),indent=2).encode())
+  packed(out/'context.json.gz',json.dumps(dict(layout=a.layout,members=MEMBERS,compiler=record['compiler'],stages=record['lowering_stages'],runtime_compiler=runtime_record['compiler'],runtime_stages=runtime_record['lowering_stages'],image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),scope='Two original Linux signal/wait functions, retained private task/signal/PID state, compiled C load/registration/switch under BusyBox; no live Linux route or new WK admission metric.'),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);packed(out/'transport.py.gz',path.read_bytes())
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v}.o':work/f'component{v}.o' for v in (1,2)},**{f'contract{v}.bin':work/f'contract{v}.bin' for v in (1,2)}}
-   if mode=='compiled':files['manager.o']=work/'manager.o'
+   if mode=='compiled' or a.layout:files['manager.o']=work/'manager.o'
    launch=guest_launch(mode).replace('pcpu_block_update','pid_child_should_wake').replace('pcpu_alloc_noprof','recalc_sigpending_tsk')
    transport.guest(out,work,image,files,launch,mode)
    for name in ('control.rc','workload.rc'):assert gzip.decompress((out/mode/(name+'.gz')).read_bytes()).strip()==b'0',(mode,name)

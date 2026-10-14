@@ -1,0 +1,5 @@
+type,field,btf_type,version
+task_struct,real_parent,ptr(type_tag rcu(struct task_struct)),16acf2afe08115fed4ff9992ae99c7eeda2e532f1fac087a88194288e962ac1c
+task_struct,parent,ptr(type_tag rcu(struct task_struct)),16acf2afe08115fed4ff9992ae99c7eeda2e532f1fac087a88194288e962ac1c
+task_struct,real_parent,ptr(type_tag rcu(struct task_struct)),16acf2afe08115fed4ff9992ae99c7eeda2e532f1fac087a88194288e962ac1c
+task_struct,parent,ptr(type_tag rcu(struct task_struct)),16acf2afe08115fed4ff9992ae99c7eeda2e532f1fac087a88194288e962ac1c

@@ -2,12 +2,30 @@
 #include "signal_component.h"
 extern _Bool RT_SIGNAL_PENDING(struct task_struct *);
 extern _Bool RT_SIGNAL_WAKE(struct wait_opts *,struct task_struct *);
+#ifdef RT_SIGNAL_LAYOUT
+#include "signal_layout_types.h"
+#if RT_SIGNAL_VARIANT==2
+#define rt_signal_owned rt_signal_layout_new.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_signal_record_v2 rt_signal_layout_new __attribute__((section(".data.signal.new")))={.state={.marker=0x53494732}};
+#endif
+#else
+#define rt_signal_owned rt_signal_layout_old.state
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct rt_signal_record rt_signal_layout_old __attribute__((section(".data.signal.old")))={.state={.marker=0x53494732}};
+#endif
+#endif
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+volatile struct rt_signal_hold rt_signal_hold __attribute__((section(".data.signal.hold")))={0};
+#endif
+#else
 #if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_SIGNAL_VARIANT==2
 extern struct rt_signal_storage rt_signal_owned;
 extern volatile struct rt_signal_hold rt_signal_hold;
 #else
 struct rt_signal_storage rt_signal_owned __attribute__((section(".data.signal")))={.marker=0x53494732};
 volatile struct rt_signal_hold rt_signal_hold __attribute__((section(".data.signal.hold")))={0};
+#endif
 #endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_signal_native_loop(unsigned,long (*)(unsigned,void *),void *,unsigned long long);
