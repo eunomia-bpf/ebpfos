@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 from busybox_coverage import measure, trace_names
 from publication import submit
-from report import cause as body_cause, enrich_compiler_failures, owner as cause_owner
+from report import cause as body_cause, enrich_compiler_failures, owner as cause_owner, page_clusters
 
 
 def read(path):
@@ -108,8 +108,13 @@ def publish(raw, output, publish_git=False):
           [dict(metric=k, value=v) for k, v in counts.items()])
     raw_name = str(raw.relative_to(ROOT))
     owner_text = '; '.join(f'{o} {n}' for o, n in sorted(owners.items(), key=lambda item: (-item[1], item[0])))
-    cause_text = '\n'.join(f'| {s} | {c.replace("|", "/")} | {causes[s, c]} |'
-                           for s, c in ranked[:10])
+    own_clusters = [dict(cause=c, functions=causes[s, c], owner=cause_owner(c, []))
+                    for s, c in ranked if s == 'own body']
+    displayed = [('own body', row['cause'], row['functions'])
+                 for row in page_clusters(own_clusters, max_rows=10)]
+    displayed += [(s, c, causes[s, c]) for s, c in ranked if s == 'closure only']
+    cause_text = '\n'.join(f'| {s} | {c.replace("|", "/").replace("assembly: ", "inline assembly: ", 1)} | {n} |'
+                           for s, c, n in displayed)
     analysis = f'''# Scoped open BusyBox boundary
 
 **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) admitted with closure**; {result['compiled']} compiled and {result['admitted']} own-body admitted. The 810-function target gap is {counts['target_gap']}. This is a KVM load/admission measurement; no entry, replacement workload or BusyBox execution was performed. The active whole-image boundary remains unchanged.
@@ -119,6 +124,8 @@ def publish(raw, output, publish_git=False):
 | Scope | Normalized cause | Functions |
 |---|---|---:|
 {cause_text}
+
+Zero rows show required categories with no observed own-body failure; they add no failures to the complete cause CSV.
 
 Each original trace root retained its body while calls into the provided native definition became kfunc imports; previously admitted support bodies stayed eBPF. Callees loaded as real compiled global bodies. Named successes in failed loads count for their own body, while any unchecked loaded body or open source edge blocks closure. {counts['inventory_only_dependencies']} metadata-only dependencies beyond failed bodies have no compile attempt or placeholder object. The {counts['load_triplets']} complete KVM triplets replay the named evidence; {counts['exact_cache_receipts']} retained receipts match their actual object-specific protocol.
 

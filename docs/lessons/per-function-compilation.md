@@ -2,6 +2,15 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [October 14 scoped reader continuation/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
+records a progress-only denominator error: the controller submits the 1,012
+trace roots for preparation but prints the 8,061 measured/metadata rows as
+its denominator. Metadata-only descendants are obligations, not additional
+selected preparations. The generic runner now reports the number actually
+submitted; its iteration and compiled objects are unchanged. The running
+frozen controller retains its original tools and misleading log label; no
+restart, new compile or KVM claim comes from the display repair.
+
 The [complete BusyBox worklist/CSV](../history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md)
 shows why a blocker label cannot stand in for a body verdict. Of 29 auxiliary
 functions labelled with an indirect source edge, one actually compiled; the

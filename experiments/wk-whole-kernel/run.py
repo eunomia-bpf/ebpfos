@@ -771,10 +771,11 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             outcomes.save_failure(failure_keys, failure_stage, row,
                                   {path.name:path.read_bytes() for path in logs.glob('*.gz')})
         shutil.rmtree(folder)
+    selected_indices = tuple(rows if indices is None else indices)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in (rows if indices is None else indices)]), 1):
+        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in selected_indices]), 1):
             f.result()
-            if count % 100 == 0: print(f'load preparation {count}/{len(rows)}', flush=True)
+            if count % 100 == 0: print(f'load preparation {count}/{len(selected_indices)}', flush=True)
     if retry_resources:
         failed = preparation_resource_failures(run, rows)
         if failed: retry_preparations(build, run, prepared, inventory, rows, failed)
