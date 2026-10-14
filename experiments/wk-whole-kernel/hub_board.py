@@ -60,5 +60,13 @@ def merge(text, board):
 
 
 def preserve(text):
+    # A scoped BusyBox boundary is measured before full adoption. Keep its
+    # separately labelled result when the unchanged full watcher reports.
+    status = HERE/'STATUS.md'
+    if status.exists() and 'Scoped open boundary BusyBox:' not in text:
+        scoped = next((line for line in status.read_text().splitlines()
+                       if line.startswith('Scoped open boundary BusyBox:')), None)
+        if scoped:
+            text = text.rstrip()+'\n\n'+scoped+'\n'
     path = HERE/'hubs.json'
     return merge(text, json.loads(path.read_text())) if path.is_file() else text

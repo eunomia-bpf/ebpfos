@@ -4,6 +4,17 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [October 14 open-boundary compilation checkpoint/CSVs](../history/wk-runs/wk-busybox-open-scoped-20261014-compilation.md)
+finds 105 original BusyBox roots refused for the same source/BTF prototype
+mismatch across 55 named callees. The normalizer retained bare native-set
+callee names, splitting this common cause just as the callback addresses
+below had done. One normalized ABI cause now retains all named diagnostics
+as breakdown; thirteen reporting controls pass. The 757 compiled and 255
+uncompiled roots remain unchanged, and caller KVM admission is still pending.
+Raw compiler rows and controls are compressed under
+`results/wk-busybox-open-scope-20261014/`; reporting movement supplies no
+compiler, verifier or closure gain.
+
 The [October 13 compiler-context readback/CSVs](../history/wk-runs/wk-20261013T084455Z-compile-context.md)
 finds native callback symbols embedded in the cause key and a debug-emitter
 crash grouped by LLVM's generic bug-report preamble. Normalize native address

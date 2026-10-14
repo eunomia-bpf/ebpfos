@@ -101,6 +101,19 @@ class LinkedCompilerCauses(unittest.TestCase):
             [('types: unmaterialized native function address',2,'SC')])
         self.assertEqual(len(clusters[0]['diagnostic_breakdown']),2)
 
+    def test_native_prototype_mismatches_rank_together_and_retain_callees(self):
+        rows=[]
+        for symbol in ['__mutex_unlock_slowpath', 'do_getname', 'in_group_p']:
+            text=f'LLVM ERROR: native-set {symbol}: source ABI differs from matching-image FUNC_PROTO'
+            normalized,diagnostic=compiler_cause(dict(compiler_stage='native-boundary'),text)
+            self.assertEqual(diagnostic,text)
+            rows.append(dict(function=symbol,compiled=False,admitted=False,
+                compiler_cause=normalized,compiler_diagnostic=diagnostic,idiom_candidates=[]))
+        clusters=failure_clusters(rows)
+        self.assertEqual([(r['cause'],r['functions'],r['owner']) for r in clusters],
+            [('native-boundary: source ABI differs from matching-image FUNC_PROTO',3,'V')])
+        self.assertEqual(len(clusters[0]['diagnostic_breakdown']),3)
+
     def test_linked_debug_locations_keep_the_actual_failure_and_named_diagnostics(self):
         rows=[]
         for symbol,idioms in [('strlen',[]),('release_reference_state',['loop'])]:

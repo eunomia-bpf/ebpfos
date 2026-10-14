@@ -1,0 +1,1013 @@
+function,id,compiled,cause,owner,diagnostic
+____fput,12861,True,,,
+___d_drop,13297,True,,,
+___free_pages,12432,True,,,
+___slab_alloc,12612,True,,,
+___task_rq_lock,4296,True,,,
+__accumulate_pelt_segments,4603,True,,,
+__alloc_frozen_pages_noprof,12405,True,,,
+__anon_vma_interval_tree_augment_rotate,11811,True,,,
+__anon_vma_prepare,12191,True,,,
+__cleanup_sighand,2735,True,,,
+__common_interrupt,924,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__d_alloc,13340,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__d_free,13300,True,,,
+__d_instantiate,13323,True,,,
+__d_lookup,13349,True,,,
+__d_lookup_rcu,13358,True,,,
+__d_lookup_unhash,13330,True,,,
+__d_rehash,13331,True,,,
+__default_send_IPI_dest_field,2081,True,,,
+__dentry_kill,13295,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__dequeue_entity,4480,True,,,
+__dequeue_signal,3188,True,,,
+__do_fault,11964,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__do_pipe_flags,13071,True,,,
+__do_wait,2933,True,,,
+__enqueue_entity,4481,True,,,
+__file_ref_put,13553,True,,,
+__filename_parentat,13095,True,,,
+__flush_smp_call_function_queue,6714,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__folio_batch_add_and_move,11146,True,,,
+__follow_mount_rcu,13112,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__fput,12863,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__fput_deferred,12859,True,,,
+__free_frozen_pages,12436,True,,,
+__free_slab,12607,True,,,
+__fs_parse,14277,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__get_file_rcu,13544,True,,,
+__get_pfnblock_flags_mask,12419,True,,,
+__get_unmapped_area,12054,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__get_user_pages,11851,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set vm_normal_page: source ABI differs from matching-image FUNC_PROTO
+__get_vm_area_node,12252,True,,,
+__handle_irq_event_percpu,5344,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__hrtimer_get_next_event,6331,True,,,
+__hrtimer_run_queues,6358,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__hrtimer_setup,6345,True,,,
+__i8042_command,19179,True,,,
+__kernel_read,12820,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set warn_unsupported: source ABI differs from matching-image FUNC_PROTO
+__kmalloc_cache_node_noprof,12638,True,,,
+__kmalloc_cache_noprof,12637,True,,,
+__kmalloc_node_noprof,12635,True,,,
+__kmalloc_node_track_caller_noprof,12615,True,,,
+__kmalloc_noprof,12634,True,,,
+__kmem_cache_free_bulk,12629,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_to_partial_list: source ABI differs from matching-image FUNC_PROTO
+__kvmalloc_node_noprof,12597,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+__legitimize_mnt,13651,True,,,
+__legitimize_path,13105,True,,,
+__local_bh_enable_ip,2986,True,,,
+__lookup_mnt,13599,True,,,
+__lookup_slow,13121,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__mark_inode_dirty,14076,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__mmap_complete,12385,True,,,
+__mmdrop,2706,True,,,
+__mod_zone_page_state,11493,True,,,
+__note_gp_changes,5809,True,,,
+__ns_ref_active_get,3926,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__ns_ref_active_put,3925,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__page_cache_release,11142,True,,,
+__pmd_alloc,11936,True,,,
+__ps2_command,19218,True,,,
+__pte_alloc,11932,True,,,
+__pte_offset_map,12157,True,,,
+__ptrace_may_access,3121,True,,,
+__pud_alloc,11935,True,,,
+__put_anon_vma,12192,True,,,
+__put_cred,3980,True,,,
+__put_unused_fd,13535,True,,,
+__remove_hrtimer,6328,True,,,
+__remove_shared_vm_struct,12353,True,,,
+__resched_curr,4309,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__sched_balance_update_blocked_averages,4496,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__sched_fork,4386,True,,,
+__send_signal_locked,3165,True,,,
+__set_current_blocked,3154,True,,,
+__set_task_blocked,3155,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+__set_task_comm,13019,True,,,
+__sigqueue_free,3172,True,,,
+__smp_call_single_queue,6711,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__split_vma,12361,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__start_dirop,13155,True,,,
+__sysvec_apic_timer_interrupt,2012,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_local_timer_entry: source ABI differs from matching-image FUNC_PROTO
+__sysvec_call_function_single,1902,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_call_function_single_entry: source ABI differs from matching-image FUNC_PROTO
+__task_pid_nr_ns,3546,True,,,
+__timekeeping_advance,6436,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__tlb_gather_mmu,12102,True,,,
+__tlb_remove_folio_pages_size,12091,True,,,
+__traverse_mounts,13114,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__try_to_del_timer_sync,6286,True,,,
+__uart_start,18105,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__unlock_mount,13681,True,,,
+__update_load_avg_blocked_se,4619,True,,,
+__update_load_avg_cfs_rq,4622,True,,,
+__update_load_avg_se,4621,True,,,
+__vfs_getxattr,13796,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__vm_enough_memory,11474,True,,,
+__vm_munmap,12391,True,,,
+__vma_link_file,12354,True,,,
+__vma_start_exclude_readers,11897,True,,,
+__vma_start_write,11896,True,,,
+__vmalloc_node_noprof,12250,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+__vmalloc_node_range_noprof,12251,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __vmap_pages_range_noflush: source ABI differs from matching-image FUNC_PROTO
+__vmap_pages_range_noflush,12254,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set vmap_range_noflush: source ABI differs from matching-image FUNC_PROTO
+__vmf_anon_prepare,11961,True,,,
+__wake_up_bit,4755,True,,,
+__wake_up_common,4757,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__wake_up_common_lock,4756,True,,,
+__x64_sys_arch_prctl,1315,True,,,
+__x64_sys_brk,12051,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_clone,2759,True,,,
+__x64_sys_close,12798,True,,,
+__x64_sys_dup2,13575,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __fget_files_rcu: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_execve,13034,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_exit_group,2930,True,,,
+__x64_sys_fcntl,13252,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget_raw: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_getppid,3292,True,,,
+__x64_sys_getrandom,18395,True,,,
+__x64_sys_mmap,1067,True,,,
+__x64_sys_mount,13704,False,codegen: only small returns supported,V,only small returns supported
+__x64_sys_newfstatat,12991,True,,,
+__x64_sys_newuname,3305,True,,,
+__x64_sys_openat,12795,True,,,
+__x64_sys_prctl,3326,True,,,
+__x64_sys_prlimit64,3315,True,,,
+__x64_sys_rseq,3894,True,,,
+__x64_sys_rt_sigaction,3260,True,,,
+__x64_sys_rt_sigreturn,754,False,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,opcode=LAR32rr; effect instruction requires its lowering: LAR32rr
+__x64_sys_sendfile64,12855,True,,,
+__x64_sys_symlink,13230,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_wait4,2943,True,,,
+__zap_vma_range,11925,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO
+__zone_watermark_ok,12410,True,,,
+_get_random_bytes,18373,True,,,
+_install_special_mapping,12084,False,types: unmaterialized native function address,SC,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
+_raw_read_lock,5049,True,,,
+_raw_read_unlock,5044,True,,,
+_raw_spin_lock,5040,True,,,
+_raw_spin_lock_irq,5038,True,,,
+_raw_spin_lock_irqsave,5037,True,,,
+_raw_spin_trylock,5036,True,,,
+_raw_spin_unlock,5034,True,,,
+_raw_spin_unlock_irq,5032,True,,,
+_raw_spin_unlock_irqrestore,5031,True,,,
+_raw_write_lock_irq,5028,True,,,
+_raw_write_unlock_irq,5022,True,,,
+account_process_tick,4679,True,,,
+account_system_time,4675,True,,,
+acct_arg_size,13008,True,,,
+activate_task,4303,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+add_device_randomness,18384,True,,,
+add_interrupt_randomness,18379,True,,,
+add_wait_queue,4820,True,,,
+alloc_bprm,13027,True,,,
+alloc_empty_file,12874,True,,,
+alloc_fd,13532,True,,,
+alloc_file,12873,True,,,
+alloc_file_clone,12879,True,,,
+alloc_file_pseudo,12872,True,,,
+alloc_from_pcs,12611,True,,,
+alloc_fs_context,14257,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+alloc_inode,13422,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+alloc_new_pud,12121,True,,,
+alloc_pid,3557,True,,,
+alloc_pipe_info,13055,True,,,
+alloc_vfsmnt,13595,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __xa_alloc: source ABI differs from matching-image FUNC_PROTO
+alloc_vmap_area,12280,True,,,
+anon_pipe_buf_release,13068,True,,,
+anon_pipe_put_page,13067,True,,,
+anon_pipe_read,13059,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+anon_pipe_write,13060,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+anon_vma_clone,12193,True,,,
+anon_vma_fork,12194,True,,,
+anon_vma_interval_tree_insert,11810,True,,,
+anon_vma_interval_tree_remove,11812,True,,,
+apic_ack_edge,2134,True,,,
+apic_ack_irq,2142,True,,,
+arch_align_stack,1312,True,,,
+arch_cpu_idle_exit,4550,True,,,
+arch_do_signal_or_restart,750,True,,,
+arch_get_unmapped_area_topdown,1069,True,,,
+arch_pick_mmap_layout,2466,True,,,
+arch_scale_freq_tick,1648,True,,,
+arch_setup_new_exec,1296,True,,,
+arch_uprobe_clear_state,2293,True,,,
+atime_needs_update,13410,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+attach_entity_load_avg,4484,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+attach_recursive_mnt,13686,False,types: unmaterialized native function address,SC,LLVM ERROR: native function mntns_get: unmaterialized native function address in global initializer mntns_operations
+autoremove_wake_function,4798,True,,,
+avg_vruntime,4442,True,,,
+begin_new_exec,13014,True,,,
+blake2s_compress,15411,True,,,
+blake2s_update,15410,True,,,
+bprm_execve,13031,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+bprm_stack_limits,13029,True,,,
+calc_global_load,4877,True,,,
+calc_global_load_tick,4878,True,,,
+calc_wheel_index,6294,True,,,
+calculate_sigpending,3191,True,,,
+call_function_single_prep_ipi,4377,True,,,
+call_proc_get_link,14538,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+call_rcu,5802,True,,,
+call_timer_fn,6321,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+can_vma_merge_left,12347,True,,,
+can_vma_merge_right,12348,True,,,
+cap_bprm_creds_from_file,15044,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+cap_capable,15032,True,,,
+cap_mmap_addr,15054,True,,,
+cap_task_prctl,15052,True,,,
+chacha_block_generic,15419,True,,,
+chacha_permute,15418,True,,,
+change_protection,12107,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set mprotect_folio_pte_batch: source ABI differs from matching-image FUNC_PROTO
+check_brk_limits,12052,True,,,
+check_vma_flags,11853,True,,,
+child_wait_callback,2940,True,,,
+choose_idle_cpu,4493,True,,,
+choose_new_asid,2503,True,,,
+chrdev_open,12966,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+clear_inode,13437,True,,,
+clockevents_program_event,6559,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+commit_creds,3985,True,,,
+commit_merge,12350,True,,,
+complete_walk,13100,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+copy_creds,3989,True,,,
+copy_files,2740,True,,,
+copy_fpstate_to_sigframe,1371,False,"assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,"opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+copy_from_kernel_nofault,11017,True,,,
+copy_from_kernel_nofault_allowed,2537,True,,,
+copy_fs,2741,True,,,
+copy_fs_struct,14197,True,,,
+copy_mm,2744,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+copy_namespaces,3897,True,,,
+copy_oom_score_adj,2747,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+copy_page_range,11989,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set vm_normal_page: source ABI differs from matching-image FUNC_PROTO
+copy_process,2738,False,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+copy_sighand,2742,True,,,
+copy_signal,2743,True,,,
+copy_string_kernel,13012,True,,,
+copy_strings,13037,False,codegen: only small returns supported,V,only small returns supported
+copy_thread,1291,True,,,
+count,13036,False,codegen: only small returns supported,V,only small returns supported
+count_mounts,13674,True,,,
+cp_new_stat,12989,True,,,
+cpu_util,4495,True,,,
+cputime_adjust,4530,True,,,
+create_elf_tables,14416,False,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",P,"opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+create_init_stack_vma,12395,True,,,
+create_pipe_files,13057,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+crng_make_state,18372,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set extract_entropy: source ABI differs from matching-image FUNC_PROTO
+current_save_fsgs,734,True,,,
+current_time,13413,True,,,
+d_add,13365,True,,,
+d_alloc,13360,True,,,
+d_alloc_parallel,13357,True,,,
+d_find_any_alias,13339,True,,,
+d_flags_for_inode,13324,True,,,
+d_instantiate,13322,True,,,
+d_invalidate,13350,True,,,
+d_lookup,13348,True,,,
+d_lru_add,13318,True,,,
+d_lru_del,13296,True,,,
+d_make_persistent,13346,True,,,
+d_op_flags,13311,True,,,
+d_path,14187,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+d_same_name,13332,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+d_set_mounted,13374,True,,,
+d_splice_alias_ops,13326,True,,,
+d_walk,13307,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+deactivate_super,12925,True,,,
+default_send_IPI_single_phys,2082,True,,,
+delayed_put_pid,3555,True,,,
+delayed_put_task_struct,2919,True,,,
+delayed_uprobe_remove,10727,True,,,
+dentry_free,13294,True,,,
+dentry_needs_remove_privs,13431,True,,,
+dentry_unlink_inode,13298,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+dequeue_entities,4490,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+dequeue_signal,3187,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO
+dequeue_task_fair,4452,True,,,
+destroy_inode,13439,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+detach_if_pending,6288,True,,,
+detach_task_ctx_data,10411,True,,,
+devtmpfs_get_tree,19103,True,,,
+devtmpfs_init_fs_context,19107,True,,,
+direct_file_splice_eof,14131,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+direct_splice_actor,14137,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+disassociate_ctty,17793,True,,,
+dl_server_start,4687,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+dl_server_update_idle,4685,True,,,
+do_add_mount,13684,True,,,
+do_arch_prctl_64,744,False,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+do_brk_flags,12386,True,,,
+do_close_on_exec,13562,True,,,
+do_dec_rlimit_put_ucounts,4088,True,,,
+do_dentry_open,12748,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_dup2,13571,True,,,
+do_execveat_common,13035,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO
+do_exit,2912,True,,,
+do_file_open,13211,True,,,
+do_getname,13138,True,,,
+do_group_exit,2929,True,,,
+do_idle,4546,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set cpu_idle_poll: source ABI differs from matching-image FUNC_PROTO
+do_lock_mount,13693,True,,,
+do_mmap,12056,True,,,
+do_mount,13702,True,,,
+do_mprotect_pkey,12114,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+do_new_mount,13696,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_notify_parent,3216,True,,,
+do_open_execat,13010,True,,,
+do_output_char,17649,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_pipe2,13073,True,,,
+do_prlimit,3313,True,,,
+do_readlinkat,12994,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO
+do_sendfile,12854,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget: source ABI differs from matching-image FUNC_PROTO
+do_sigaction,3253,True,,,
+do_sigaltstack,3255,True,,,
+do_splice_direct_actor,14130,True,,,
+do_splice_read,14125,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+do_sys_open,12792,True,,,
+do_sys_openat2,12793,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO
+do_task_dead,4408,True,,,
+do_truncate,12741,True,,,
+do_vmi_align_munmap,12357,True,,,
+do_vmi_munmap,12362,True,,,
+do_wait,2938,True,,,
+down_read,5006,True,,,
+down_read_killable,5003,True,,,
+down_read_trylock,5002,True,,,
+down_write,5001,True,,,
+down_write_killable,4996,True,,,
+downgrade_write,4994,True,,,
+dput,13315,True,,,
+dput_to_list,13370,True,,,
+dup_fd,13555,True,,,
+dup_mm_exe_file,2720,True,,,
+dup_mmap,12087,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+dup_task_struct,2739,False,assembly: typed CPU/context storage binding required,U,assembly: typed CPU/context storage binding required
+dup_user_cpus_ptr,4370,True,,,
+elf_load,14414,True,,,
+end_creating_path,13190,True,,,
+end_dirop,13133,True,,,
+enqueue_task_fair,4451,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+enqueue_timer,6295,True,,,
+entity_lag,4479,True,,,
+evict,13436,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+exact_lock,12954,True,,,
+exact_match,12953,True,,,
+exec_mmap,13016,True,,,
+exec_task_namespaces,3905,True,,,
+exit_files,13558,True,,,
+exit_fs,14202,True,,,
+exit_mmap,12073,True,,,
+exit_robust_list,6636,False,codegen: only small returns supported,V,only small returns supported
+exit_signals,3229,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+exit_tasks_rcu_finish,5720,True,,,
+exit_tasks_rcu_start,5719,True,,,
+expand_downwards,12389,True,,,
+expand_files,13537,True,,,
+f_dupfd,13578,True,,,
+fast_mix,18380,True,,,
+fault_in_kernel_space,2418,True,,,
+fc_mount,13593,True,,,
+fd_install,13533,True,,,
+fdget,13550,True,,,
+fdget_pos,13566,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget: source ABI differs from matching-image FUNC_PROTO
+fdget_raw,13564,True,,,
+file_close_fd,13561,True,,,
+file_close_fd_locked,13552,True,,,
+file_f_owner_release,13249,True,,,
+file_init_path,12870,True,,,
+file_tty_write,17571,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+filemap_get_entry,10844,True,,,
+filemap_map_pages,10868,True,,,
+filename_create,13161,True,,,
+filename_lookup,13126,True,,,
+filename_symlinkat,13228,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+filp_flush,12756,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+finalize_exec,13011,True,,,
+find_extend_vma_locked,12065,True,,,
+find_filesystem,13581,True,,,
+find_mergeable_anon_vma,12377,True,,,
+find_submount,13351,True,,,
+find_task_by_pid_ns,3565,True,,,
+find_vmap_area,12290,True,,,
+finish_dput,13317,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+finish_fault,11965,True,,,
+finish_rcuwait,5701,True,,,
+finish_swait,4804,True,,,
+finish_task_switch,4329,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+finish_wait,4789,True,,,
+flush_sigqueue,3186,True,,,
+flush_sigqueue_mask,3166,True,,,
+flush_smp_call_function_queue,6729,True,,,
+flush_thread,1292,True,,,
+flush_tlb_batched_pending,12202,True,,,
+flush_tlb_func,2515,False,assembly: typed CPU/context storage binding required,U,assembly: typed CPU/context storage binding required
+flush_tlb_mm_range,2518,False,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+flush_tlb_one_user,2517,True,,,
+folio_activate,11144,True,,,
+folio_add_file_rmap_ptes,12213,True,,,
+folio_add_lru_vma,11163,True,,,
+folio_add_new_anon_rmap,12212,True,,,
+folio_batch_move_lru,11147,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+folio_mark_accessed,11143,True,,,
+folio_remove_rmap_ptes,12216,True,,,
+folios_put_refs,11141,True,,,
+fpregs_mark_activate,1359,True,,,
+fpstate_reset,1350,True,,,
+fpu__clear_user_states,1358,False,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,"opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4"
+fpu__drop,1355,False,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,"opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1"
+fpu__restore_sig,1373,False,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,"opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+fpu_clone,1351,True,,,
+fpu_flush_thread,1360,True,,,
+fput,12858,True,,,
+fput_close,12881,True,,,
+fput_close_sync,12880,True,,,
+free_bprm,13032,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+free_frozen_page_commit,12441,True,,,
+free_fs_struct,14198,True,,,
+free_inode_nonrcu,13472,True,,,
+free_pages,12446,True,,,
+free_percpu,11678,True,,,
+free_pgd_range,11986,True,,,
+free_pgtables,11987,True,,,
+free_pid,3554,True,,,
+free_pipe_info,13056,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+free_slab,12605,True,,,
+free_tail_page_prepare,12439,True,,,
+free_to_partial_list,12604,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO
+free_to_pcs,12603,True,,,
+free_uid,3134,True,,,
+free_unref_folios,12479,True,,,
+free_vmap_area_rb_augment_cb_rotate,12269,True,,,
+futex_cleanup,6635,True,,,
+futex_cleanup_begin,6634,True,,,
+futex_exec_release,6633,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+futex_exit_release,6639,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+futex_hash_free,6641,True,,,
+generic_fillattr,12968,True,,,
+generic_permission,13087,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+generic_update_time,13411,True,,,
+genius_detect,19436,True,,,
+get_arg_page,13006,True,,,
+get_free_pages_noprof,12404,True,,,
+get_fs_type,13582,True,,,
+get_mm_exe_file,2721,True,,,
+get_mountpoint,13682,True,,,
+get_next_ino,13471,True,,,
+get_old_pud,12120,True,,,
+get_page_from_freelist,12406,True,,,
+get_pid_task,3541,True,,,
+get_random_bytes_user,18396,True,,,
+get_random_u16,18377,True,,,
+get_random_u32,18376,True,,,
+get_random_u64,18375,True,,,
+get_sigframe,748,True,,,
+get_signal,3222,True,,,
+get_task_exe_file,2730,True,,,
+get_task_pid,3540,True,,,
+get_user_pages_remote,11868,True,,,
+get_vfs_caps_from_disk,15043,True,,,
+graft_tree,13685,True,,,
+gup_vma_lookup,11854,True,,,
+handle_dots,13108,True,,,
+handle_edge_irq,5468,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+handle_irq_event,5349,True,,,
+handle_irq_event_percpu,5348,True,,,
+handle_mm_fault,11960,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set finish_mkwrite_fault: source ABI differs from matching-image FUNC_PROTO
+handle_softirqs,2989,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+has_pid_permissions,14508,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+hrtimer_active,6326,True,,,
+hrtimer_reprogram,6340,True,,,
+hrtimer_run_queues,6357,True,,,
+hrtimer_setup,6348,True,,,
+hrtimer_start_range_ns,6334,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set hrtimer_reprogram: source ABI differs from matching-image FUNC_PROTO
+hrtimer_try_to_cancel,6325,True,,,
+hrtimer_update_next_event,6330,True,,,
+i8042_aux_write,19193,True,,,
+i8042_command,19176,True,,,
+i8042_handle_data,19192,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+i8042_interrupt,19188,True,,,
+i8042_wait_write,19180,True,,,
+i_callback,13440,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+igrab,13467,True,,,
+in_group_p,4098,True,,,
+inc_rlimit_get_ucounts,4089,True,,,
+init_dl_entity,4699,True,,,
+init_file,12871,True,,,
+init_once.15498,14467,True,,,
+inode_init_always_gfp,13423,True,,,
+inode_init_owner,13453,True,,,
+inode_io_list_del,14088,True,,,
+inode_just_drop,13452,True,,,
+inode_newsize_ok,13502,True,,,
+inode_permission,13085,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+inode_set_ctime_current,13414,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+inode_set_ctime_to_ts,13416,True,,,
+inode_update_time,13412,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+inode_wait_for_writeback,14063,True,,,
+input_set_capability,19246,True,,,
+insert_vm_struct,12392,True,,,
+insert_vmap_area,12273,True,,,
+insert_vmap_area_augment,12286,True,,,
+internal_add_timer,6296,True,,,
+invoke_rcu_core,5804,True,,,
+io_serial_in,18264,True,,,
+io_serial_out,18271,True,,,
+iput,13434,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+irq_can_handle_pm,5467,True,,,
+irq_chip_ack_parent,5465,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+irq_enter_rcu,2998,True,,,
+irq_exit_rcu,3000,True,,,
+irq_fpu_usable,1343,True,,,
+is_mergeable_anon_vma,12355,True,,,
+is_valid_gup_args,11859,True,,,
+iter_file_splice_write,14133,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+kernel_clone,2752,False,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+kernel_fpu_begin_mask,1341,False,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR
+kernel_fpu_end,1340,True,,,
+kernel_init_pages,12428,True,,,
+kernel_read,12819,True,,,
+kernel_wait4,2941,True,,,
+kernfs_active,14814,True,,,
+kernfs_dop_revalidate,14832,True,,,
+kernfs_iop_permission,14782,True,,,
+kernfs_refresh_inode,14780,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+kfree,12599,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set slab_free: source ABI differs from matching-image FUNC_PROTO
+kfree_link,13903,True,,,
+kick_pool,3385,True,,,
+kick_process,4339,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+kill_fasync,13239,True,,,
+kill_orphaned_pgrp,2916,True,,,
+kmem_cache_alloc_from_sheaf_noprof,12653,True,,,
+kmem_cache_alloc_lru_noprof,12627,True,,,
+kmem_cache_alloc_node_noprof,12626,True,,,
+kmem_cache_alloc_noprof,12624,True,,,
+kmem_cache_free,12621,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set slab_free: source ABI differs from matching-image FUNC_PROTO
+kmem_cache_free_bulk,12619,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_to_partial_list: source ABI differs from matching-image FUNC_PROTO
+kmem_cache_prefill_sheaf,12646,True,,,
+kmem_cache_return_sheaf,12650,True,,,
+kobj_lookup,18829,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+kstrdup,11447,True,,,
+ksys_dup3,13574,True,,,
+ksys_mmap_pgoff,12057,True,,,
+ksys_read,12832,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+ksys_write,12834,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+ktime_expiry_to_cycles,6424,True,,,
+ktime_get,6407,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ktime_get_coarse_real_ts64_mg,6437,True,,,
+ktime_get_update_offsets_now,6439,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ktime_get_with_offset,6387,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+kvfree,12617,True,,,
+kvfree_call_rcu,11780,True,,,
+lapic_next_deadline,2005,True,,,
+ldsem_down_read,17772,True,,,
+legitimize_links,13104,True,,,
+legitimize_root,13106,True,,,
+link_path_walk,13099,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+list_lru_add,11826,True,,,
+list_lru_del,11822,True,,,
+load_elf_binary,14410,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO
+load_elf_phdrs,14411,True,,,
+load_script,14407,True,,,
+lock_for_kill,13293,True,,,
+lock_hrtimer_base,6327,True,,,
+lock_mm_and_find_vma,11910,True,,,
+lock_timer_base,6287,True,,,
+lock_vma_under_rcu,11905,True,,,
+lookup_constant,14264,True,,,
+lookup_dcache,13150,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+lookup_fast,13109,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+lookup_mnt,13652,True,,,
+lookup_one_qstr_excl,13149,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+lookup_open,13215,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set may_o_create: source ABI differs from matching-image FUNC_PROTO
+lookup_slow,13110,True,,,
+lru_activate,11145,True,,,
+lru_add,11148,True,,,
+lru_add_drain,11154,True,,,
+lru_add_drain_cpu,11155,True,,,
+make_visible,13656,True,,,
+map_anon_folio_pte_nopf,11972,True,,,
+map_anon_folio_pte_pf,11963,True,,,
+map_vdso,127,True,,,
+may_create_dentry,13089,True,,,
+may_expand_vm,12076,True,,,
+may_open,13182,True,,,
+may_setattr,13505,True,,,
+maybe_free_mountpoint,13611,True,,,
+memalloc_apply_gfp_scope,12253,True,,,
+memdup_user,11437,True,,,
+memfd_check_seals_mmap,12730,True,,,
+memory_open,18359,False,types: unmaterialized native function address,SC,LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer zero_fops
+migrate_task_rq_fair,4461,True,,,
+mlock_drain_local,12010,True,,,
+mlock_future_ok,12055,True,,,
+mm_alloc,2727,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+mm_free_global_asid,2508,True,,,
+mm_get_unmapped_area_vmflags,12044,True,,,
+mm_init,21421,True,,,
+mm_release,2733,True,,,
+mmap_action_complete,11441,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_remap_pfn_range: source ABI differs from matching-image FUNC_PROTO
+mmap_action_prepare,11440,True,,,
+mmap_read_lock_maybe_expand,12086,True,,,
+mmap_region,12384,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+mnt_add_to_ns,13603,True,,,
+mnt_drop_write,13633,True,,,
+mnt_get_write_access,13628,True,,,
+mnt_put_write_access,13631,True,,,
+mnt_want_write,13629,True,,,
+mnt_warn_timestamp_expiry,13692,True,,,
+mntput_no_expire,13602,True,,,
+mod_node_page_state,11488,True,,,
+mount_capable,12927,True,,,
+mount_too_revealing,13697,True,,,
+move_page_tables,12118,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO
+mprotect_fixup,12109,True,,,
+mprotect_folio_pte_batch,12108,True,,,
+mutex_trylock,4951,True,,,
+n_tty_write,17638,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+name_to_int,14684,True,,,
+namespace_unlock,13606,True,,,
+native_send_call_func_single_ipi,2076,True,,,
+native_smp_send_reschedule,2075,True,,,
+nd_jump_link,13204,True,,,
+nd_jump_root,13118,True,,,
+new_inode,13421,True,,,
+new_slab,12613,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+next_uptodate_folio,10870,True,,,
+note_gp_changes,5805,True,,,
+note_interrupt,5422,True,,,
+notifier_call_chain,3947,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+notify_change,13504,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+override_release,3306,True,,,
+page_cache_pipe_buf_confirm,14157,True,,,
+page_cache_pipe_buf_release,14152,True,,,
+path_get,13120,True,,,
+path_init,13098,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget_raw: source ABI differs from matching-image FUNC_PROTO
+path_lookupat,13128,True,,,
+path_mount,13689,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+path_openat,13212,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set lookup_open: source ABI differs from matching-image FUNC_PROTO
+path_parentat,13096,True,,,
+path_put,13117,True,,,
+pcpu_alloc_area,11653,True,,,
+pcpu_alloc_noprof,11651,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+pcpu_block_refresh_hint,11676,True,,,
+pcpu_block_update,11661,True,,,
+pcpu_block_update_hint_alloc,11675,True,,,
+pcpu_chunk_refresh_hint,11662,True,,,
+pcpu_chunk_relocate,11654,True,,,
+pcpu_find_block_fit,11652,True,,,
+pcpu_free_area,11658,True,,,
+pcpu_next_fit_region,11677,True,,,
+pcpu_next_md_free_region,11663,True,,,
+perf_adjust_freq_unthr_context,10547,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+perf_event_comm,10568,True,,,
+perf_event_exec,10561,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+perf_event_exit_task,10623,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+perf_event_exit_task_context,10624,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+perf_event_fork,10563,True,,,
+perf_event_init_task,10630,True,,,
+perf_event_mmap,10570,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
+perf_event_namespaces,10565,False,types: unmaterialized native function address,SC,LLVM ERROR: native function mntns_get: unmaterialized native function address in global initializer mntns_operations
+perf_event_task,10564,True,,,
+perf_event_task_tick,10546,True,,,
+perf_lock_task_context,10504,True,,,
+perf_pin_task_context,10562,True,,,
+pgd_alloc,2478,True,,,
+pgd_free,2479,True,,,
+pick_link,13115,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+pick_next_entity,4505,True,,,
+pick_next_task_fair,4457,False,types: unmaterialized native function address,SC,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+pick_task_fair,4456,True,,,
+pid_child_should_wake,2931,True,,,
+pid_delete_dentry,14510,True,,,
+pid_revalidate,14516,True,,,
+pid_vnr,3537,True,,,
+pidfs_add_pid,14329,True,,,
+pidfs_exit,14341,True,,,
+pidfs_free_pid,14332,True,,,
+pidfs_remove_pid,14331,True,,,
+pipe_lock,13040,True,,,
+pipe_release,13064,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+pipe_unlock,13039,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+place_entity,4510,True,,,
+pmd_install,11933,True,,,
+post_init_entity_util_avg,4450,False,types: unmaterialized native function address,SC,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+prep_compound_page,12429,True,,,
+prep_new_page,12427,True,,,
+prepare_creds,3982,True,,,
+prepare_to_swait_event,4786,True,,,
+prepare_to_wait_event,4783,True,,,
+prepend,14186,True,,,
+prepend_name,14185,True,,,
+prepend_path,14188,True,,,
+proc_alloc_inode,14482,True,,,
+proc_evict_inode,14484,True,,,
+proc_exe_link,14522,True,,,
+proc_free_inode,14483,True,,,
+proc_invalidate_siblings_dcache,14468,True,,,
+proc_pid_evict_inode,14505,True,,,
+proc_pid_get_link,14536,True,,,
+proc_pid_instantiate,14578,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set proc_pid_make_base_inode: source ABI differs from matching-image FUNC_PROTO
+proc_pid_lookup,14577,True,,,
+proc_pid_make_base_inode,14568,True,,,
+proc_pid_make_inode,14506,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+proc_pid_permission,14574,True,,,
+proc_pid_readlink,14537,True,,,
+proc_pident_instantiate,14515,True,,,
+proc_pident_lookup,14572,True,,,
+proc_root_lookup,14498,True,,,
+proc_self_get_link,14695,True,,,
+proc_tgid_base_lookup,14579,False,types: unmaterialized native function address,SC,LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer proc_mounts_operations
+process_echoes,17647,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+process_timeout,6373,True,,,
+ps2_command,19228,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+ps2_do_sendbyte,19219,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ps2_handle_response,19224,True,,,
+ps2_interrupt,19223,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ps2pp_detect,19569,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
+psmouse_apply_defaults,19440,True,,,
+psmouse_pre_receive_byte,19452,True,,,
+psmouse_try_protocol,19442,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+pte_alloc_one,2472,True,,,
+pte_offset_map_lock,12160,True,,,
+pte_offset_map_rw_nolock,12159,True,,,
+ptep_clear_flush,12156,True,,,
+ptrace_may_access,3120,True,,,
+put_arg_page,13007,True,,,
+put_files_struct,13557,True,,,
+put_fs_context,14253,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+put_pid,3536,True,,,
+put_pipe_info,13058,True,,,
+put_prev_task_fair,4458,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+put_prev_task_idle,4741,True,,,
+put_task_stack,2717,True,,,
+put_task_struct_rcu_user,2918,True,,,
+put_ucounts,4082,True,,,
+putname,13127,True,,,
+queued_spin_lock_slowpath,5052,True,,,
+raise_softirq,3004,True,,,
+randomize_page,11471,True,,,
+randomize_stack_top,11470,True,,,
+raw_irqentry_exit_cond_resched,6129,True,,,
+rcu_accelerate_cbs,5808,True,,,
+rcu_advance_cbs,5810,True,,,
+rcu_core,5866,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+rcu_core_si,5904,True,,,
+rcu_gp_cleanup,5869,True,,,
+rcu_gp_fqs_loop,5868,True,,,
+rcu_gp_init,5867,True,,,
+rcu_gp_kthread_wake,5801,True,,,
+rcu_gp_slow,5870,True,,,
+rcu_gpnum_ovf,5811,True,,,
+rcu_is_cpu_rrupt_from_idle,5797,True,,,
+rcu_note_context_switch,5825,True,,,
+rcu_qs,5827,True,,,
+rcu_report_qs_rdp,5823,True,,,
+rcu_report_qs_rnp,5824,True,,,
+rcu_sched_clock_irq,5878,True,,,
+rcu_segcblist_accelerate,5935,True,,,
+rcu_segcblist_advance,5934,True,,,
+rcu_segcblist_extract_done_cbs,5929,True,,,
+rcu_stall_kick_kthreads,5879,True,,,
+rcu_start_this_gp,5800,True,,,
+rcu_watching_snap_save,5872,True,,,
+recalc_sigpending,3157,True,,,
+recalc_sigpending_tsk,3158,True,,,
+redirected_tty_write,17551,True,,,
+release_pages,11140,True,,,
+release_task,2915,True,,,
+relocate_vma_down,12394,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+remove_entity_load_avg,4491,True,,,
+remove_vma,12344,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+restore_altstack,3256,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_sigaltstack: source ABI differs from matching-image FUNC_PROTO
+restore_fpregs_from_fpstate,1344,False,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,"opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4"
+restore_nameidata,13097,True,,,
+ret_from_fork,1289,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+reusable_anon_vma,12378,True,,,
+run_timer_softirq,6320,True,,,
+rw_verify_area,12803,True,,,
+sane_fdtable_size,13556,True,,,
+save_fpregs_to_fpstate,1342,False,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,"opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+sched_balance_rq,4497,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set sched_use_asym_prio: source ABI differs from matching-image FUNC_PROTO
+sched_balance_softirq,4525,True,,,
+sched_balance_trigger,4521,True,,,
+sched_cgroup_fork,4387,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+sched_exec,4405,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+sched_fork,4385,False,types: unmaterialized native function address,SC,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sched_tick,4407,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+sched_ttwu_pending,4376,True,,,
+sched_use_asym_prio,4499,True,,,
+schedule,4322,True,,,
+schedule_tail,4399,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
+schedule_timeout,6372,True,,,
+select_collect,13306,True,,,
+select_task_rq_fair,4460,True,,,
+serial8250_default_handle_irq,18277,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_handle_irq,18278,True,,,
+serial8250_handle_irq_locked,18279,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_interrupt,18225,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_modem_status,18281,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_start_tx,18289,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_tx_chars,18254,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serio_interrupt,19148,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+set_cred_ucounts,3990,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set alloc_ucounts: source ABI differs from matching-image FUNC_PROTO
+set_dumpable,13018,True,,,
+set_mm_exe_file,2728,True,,,
+set_next_task_fair,4459,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+set_next_task_idle,4742,True,,,
+set_normalized_timespec64,6183,True,,,
+set_personality_64bit,743,True,,,
+set_pte_range,11971,True,,,
+set_root.14227,13119,True,,,
+set_task_cpu,4301,False,types: unmaterialized native function address,SC,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+set_task_max_allowed_capacity,4485,True,,,
+set_tracefs_inode_owner,14982,True,,,
+setattr_copy,13503,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+setattr_prepare,13501,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+setattr_should_drop_sgid,13500,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+setattr_should_drop_suidgid,13499,True,,,
+setup_arg_pages,13003,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+setup_mnt,13596,True,,,
+setup_new_exec,13002,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+shmem_alloc_inode,11413,True,,,
+shmem_fault,11370,True,,,
+shmem_file_open,11364,True,,,
+shmem_file_read_iter,11362,True,,,
+shmem_file_splice_read,11366,True,,,
+shmem_free_fc,11406,True,,,
+shmem_get_folio_gfp,11349,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set shmem_confirm_swap: source ABI differs from matching-image FUNC_PROTO
+shmem_get_inode,11360,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+shmem_get_unmapped_area,11365,True,,,
+shmem_getattr,11386,True,,,
+shmem_init_fs_context,11405,True,,,
+shmem_init_inode,11425,True,,,
+shmem_mmap_prepare,11369,True,,,
+shmem_parse_monolithic,11408,True,,,
+shmem_parse_one,11407,True,,,
+shmem_reserve_inode,11376,True,,,
+shmem_symlink,11381,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+shrink_dcache_tree,13304,True,,,
+shrink_dentry_list,13292,True,,,
+sigaction_compat_abi,3252,True,,,
+sighand_ctor,2765,True,,,
+signal_setup_done,3228,True,,,
+signal_wake_up_state,3159,True,,,
+simple_lookup,13877,True,,,
+simple_offset_add,13919,True,,,
+simple_read_from_buffer,13858,True,,,
+simple_setattr,13863,True,,,
+slab_alloc_node,12610,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set ___slab_alloc: source ABI differs from matching-image FUNC_PROTO
+slab_free,12602,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_to_partial_list: source ABI differs from matching-image FUNC_PROTO
+special_mapping_close,12079,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+special_mapping_fault,12082,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+splice_direct_to_actor,14132,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+splice_file_to_pipe,14143,True,,,
+splice_folio_into_pipe,10894,True,,,
+splice_from_pipe_next,14134,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+start_dl_timer,4652,True,,,
+start_thread,730,False,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,"opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0"
+step_into_slowpath,13111,True,,,
+strndup_user,11436,True,,,
+swake_up_locked,4775,True,,,
+swake_up_one,4774,True,,,
+switch_fpu_return,1361,True,,,
+switch_mm_irqs_off,2502,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set choose_new_asid: source ABI differs from matching-image FUNC_PROTO
+switch_task_namespaces,3900,True,,,
+sync_lazytime,14071,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+task_clear_jobctl_pending,3167,True,,,
+task_dead_fair,4467,True,,,
+task_dump_owner,14504,True,,,
+task_fork_fair,4466,True,,,
+task_tick_fair,4465,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+task_tick_idle,4744,True,,,
+task_work_add,3574,True,,,
+task_work_run,3581,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+tear_down_vmas,12074,True,,,
+terminate_walk,13101,True,,,
+thread_group_cputime,4678,True,,,
+tick_handle_periodic,6570,True,,,
+tick_periodic,6571,True,,,
+timekeeping_update_from_shadow,6415,True,,,
+timestamp_truncate,13415,True,,,
+tlb_finish_mmu,12105,True,,,
+tlb_flush_mmu,12100,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO
+tlb_remove_table,12096,True,,,
+tlb_table_flush,12098,True,,,
+to_shrink_list,13309,True,,,
+touch_atime,13409,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+tracefs_d_revalidate,14989,True,,,
+tracefs_permission,14979,True,,,
+tracefs_setattr,14980,True,,,
+trackpoint_detect,19577,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO
+truncate_inode_pages_final,11182,True,,,
+truncate_inode_pages_range,11177,False,codegen: BPF stack limit exceeded,U,BPF stack limit exceeded
+truncate_pagecache,11176,True,,,
+truncate_setsize,11174,True,,,
+try_grab_folio,11855,True,,,
+try_release_thread_stack_to_cache,2718,False,assembly: typed CPU/context storage binding required,U,assembly: typed CPU/context storage binding required
+try_to_unlazy,13103,True,,,
+try_to_wake_up,4293,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+tsc_verify_tsc_adjust,1944,True,,,
+ttwu_do_activate,4302,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ttwu_queue_wakelist,4299,True,,,
+tty_kref_put,17554,True,,,
+tty_ldisc_ref_wait,17700,True,,,
+tty_port_default_wakeup,17754,True,,,
+tty_port_tty_get,17739,True,,,
+tty_update_time,17573,True,,,
+tty_wakeup,17547,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+tty_write_lock,17572,True,,,
+uart_flush_chars,18117,True,,,
+uart_start,18125,True,,,
+uart_write,18115,True,,,
+uart_write_room,18118,True,,,
+unlink_anon_vmas,12195,True,,,
+unlink_file_vma_batch_add,12371,True,,,
+unlink_file_vma_batch_process,12372,True,,,
+unlock_page,11083,True,,,
+unmap_mapping_pages,11956,True,,,
+unmap_region,12345,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+unmap_vmas,11991,True,,,
+unmapped_area_topdown,12388,True,,,
+unshare_fd,2767,True,,,
+unshare_files,2769,True,,,
+unshare_sighand,13017,True,,,
+unwind_deferred_task_exit,6164,True,,,
+up_read,4993,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set rwsem_wake: source ABI differs from matching-image FUNC_PROTO
+up_write,4991,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set rwsem_wake: source ABI differs from matching-image FUNC_PROTO
+update_curr,4475,True,,,
+update_curr_dl_se,4649,True,,,
+update_deadline,4477,True,,,
+update_dl_rq_load_avg,4624,True,,,
+update_group_capacity,4498,True,,,
+update_other_load_avgs,4626,False,types: unmaterialized native function address,SC,LLVM ERROR: native function enqueue_task_dl: unmaterialized native function address in global initializer dl_sched_class
+update_process_times,6315,True,,,
+update_rq_clock,4297,True,,,
+update_rt_rq_load_avg,4601,True,,,
+update_se,4476,True,,,
+update_vsyscall,6604,True,,,
+update_wall_time,6435,True,,,
+uprobe_clear_state,10747,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+uprobe_copy_process,10758,True,,,
+uprobe_deny_signal,10767,True,,,
+uprobe_end_dup_mmap,10749,True,,,
+uprobe_free_utask,10754,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO
+uprobe_mmap,10743,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __mutex_unlock_slowpath: source ABI differs from matching-image FUNC_PROTO
+uprobe_munmap,10744,True,,,
+uprobe_start_dup_mmap,10748,True,,,
+user_disable_single_step,1439,True,,,
+user_path_at,13137,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO
+va_alloc,12282,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO
+vdso_fault,129,True,,,
+vfs_create_mount,13594,True,,,
+vfs_fstatat,12981,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_getname: source ABI differs from matching-image FUNC_PROTO
+vfs_get_tree,12884,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_getattr_nosec,12967,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_parse_fs_param,14249,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_parse_fs_param_source,14251,True,,,
+vfs_parse_fs_qstr,14248,True,,,
+vfs_parse_monolithic_sep,14247,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_read,12830,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_readlink,13093,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vfs_statx,12982,True,,,
+vfs_statx_path,12983,True,,,
+vfs_write,12831,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+vm_area_alloc,11917,True,,,
+vm_area_dup,11918,True,,,
+vm_area_free,11919,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+vm_brk_flags,12072,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+vm_mmap_pgoff,11433,True,,,
+vm_normal_page,11926,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set print_bad_page_map: source ABI differs from matching-image FUNC_PROTO
+vm_stat_account,12077,True,,,
+vm_unmapped_area,12059,True,,,
+vma_complete,12352,True,,,
+vma_expand,12349,True,,,
+vma_interval_tree_augment_rotate,11804,True,,,
+vma_interval_tree_insert,11803,True,,,
+vma_interval_tree_insert_after,11809,True,,,
+vma_interval_tree_remove,11805,True,,,
+vma_link,12375,True,,,
+vma_link_file,12376,True,,,
+vma_merge_new_range,12346,True,,,
+vma_modify,12365,True,,,
+vma_modify_flags,12364,True,,,
+vma_prepare,12351,True,,,
+vma_set_page_prot,12050,True,,,
+vma_shrink,12356,True,,,
+vma_wants_writenotify,12381,True,,,
+vms_complete_munmap_vmas,12359,True,,,
+vms_gather_munmap_vmas,12358,True,,,
+vruntime_eligible,4444,True,,,
+wait_consider_task,2934,True,,,
+wait_for_space,14144,True,,,
+wake_up_new_task,4391,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+wakeup_preempt,4298,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
+wakeup_preempt_idle,4739,True,,,
+woken_wake_function,4753,True,,,
+workingset_activation,11839,True,,,
+would_dump,13000,True,,,
+wq_worker_running,3497,True,,,
+wq_worker_sleeping,3498,True,,,
+x64_setup_rt_frame,753,False,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,opcode=LAR32rr; effect instruction requires its lowering: LAR32rr
+xattr_resolve_name,13789,True,,,
+zap_other_threads,3199,True,,,

@@ -243,6 +243,10 @@ def compiler_cause(row, text):
         diagnostic = next(line.strip() for line in text.splitlines()
                           if 'unmaterialized native function address' in line)
         return stage+': unmaterialized native function address', diagnostic
+    if re.search(r'native-set \S+: source ABI differs from matching-image FUNC_PROTO', text):
+        diagnostic = next(line.strip() for line in text.splitlines()
+                          if 'source ABI differs from matching-image FUNC_PROTO' in line)
+        return stage+': source ABI differs from matching-image FUNC_PROTO', diagnostic
     if 'inlinable function call in a function with debug info must have a !dbg location' in text:
         return stage+': missing direct-call debug location', text.strip()
     if ('PLEASE submit a bug report' in text and

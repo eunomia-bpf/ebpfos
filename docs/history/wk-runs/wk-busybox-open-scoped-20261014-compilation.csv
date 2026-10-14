@@ -1,0 +1,13 @@
+metric,value
+roots,1012
+compiled,757
+not_compiled,255
+target,810
+compiled_ceiling_gap,53
+caller_kvm_verdicts,0
+native_abi_failures,105
+native_abi_callee_names,55
+owner:SC,127
+owner:V,109
+owner:P,15
+owner:U,4

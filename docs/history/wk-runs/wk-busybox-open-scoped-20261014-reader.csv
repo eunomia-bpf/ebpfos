@@ -14,3 +14,4 @@ real_root:__hrtimer_run_queues,"{""function"": ""__hrtimer_run_queues"", ""indir
 real_root:do_task_dead,"{""function"": ""do_task_dead"", ""indirect"": 1, ""native_callees"": 3, ""old_reader_rc"": -6, ""repaired_reader_rc"": 0}"
 real_root:__smp_call_single_queue,"{""function"": ""__smp_call_single_queue"", ""indirect"": 2, ""native_callees"": 1, ""old_reader_rc"": -6, ""repaired_reader_rc"": 0}"
 dependency_metadata_preflight,"{""fix"": ""metadata-only dependency not compiled; no unit or body supplied"", ""kvm_calls"": 0, ""missing_metadata"": 6274, ""old_preparation_lookup_raises"": true, ""root"": ""__enqueue_entity"", ""sample"": ""MP_bus_info""}"
+publisher_host_controls,"{""existing_status_controls"": 3, ""full_totals_preserved"": true, ""kvm_calls"": 0, ""scoped_status_retained_once"": true, ""syntax_rc"": 0}"

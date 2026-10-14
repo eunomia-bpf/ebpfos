@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Extract an audited open-boundary cohort without launching compilation or KVM."""
+import argparse
+from collections import Counter
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+from busybox_coverage import measure, trace_names
+from publication import submit
+from report import cause as body_cause, enrich_compiler_failures, owner as cause_owner
+
+
+def read(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def table(path, fields, rows):
+    with path.open('w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    if path.stat().st_size > 1_000_000:
+        raise ValueError('extract exceeds 1 MB: ' + str(path))
+
+
+def publish(raw, output, publish_git=False):
+    result = read(raw / 'result.json.gz')
+    audit = read(raw / 'audit.json.gz')
+    identity = read(raw / 'identity.json.gz')
+    roots = result['root_rows']
+    names = trace_names(ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv')
+    if len(roots) != 1012 or {r['function'] for r in roots} != names:
+        raise ValueError('joined roots differ from the canonical BusyBox trace')
+    for field, flag in [('compiled', 'compiled'), ('admitted', 'admitted'),
+                        ('closure_complete', 'closure_complete')]:
+        if result[field] != sum(bool(r[flag]) for r in roots):
+            raise ValueError('joined root count differs: ' + field)
+    if audit['complete_triplets'] != result['ready'] or not audit['own_body_evidence_matches']:
+        raise ValueError('scoped load audit is incomplete')
+    with gzip.open(raw / 'per-function.jsonl.gz', 'rt') as stream:
+        rows = [json.loads(line) for line in stream]
+    # Re-read named diagnostics with the current reporting normalizer. This
+    # changes clusters only; the frozen controller's KVM flags remain intact.
+    enrich_compiler_failures(raw, [r for r in rows if r.get('compilation_attempted', True)])
+    by_name = {r['function']: r for r in rows}
+    for root in roots:
+        if not root['admitted']:
+            root['normalized_cause'] = body_cause(by_name[root['function']])
+            root['owner'] = cause_owner(root['normalized_cause'], [])
+    graph = {r['function']: r for r in csv.DictReader(io.StringIO(
+        gzip.decompress((raw / 'functions.tsv.gz').read_bytes()).decode()), delimiter='\t')}
+    coverage = measure(rows, graph, names)
+    if coverage['closure_complete'] != result['closure_complete']:
+        raise ValueError('retained root closure flags differ from the joined result')
+    output.mkdir(parents=True, exist_ok=True)
+    fields = ['function', 'compiled', 'own_body_admitted', 'closure_complete',
+              'own_body_verdict', 'verification', 'cause', 'owner',
+              'closure_obligation', 'closure_owner']
+    root_data = []
+    groups = Counter()
+    owners = Counter()
+    for row in sorted(roots, key=lambda r: r['function']):
+        admitted, closed = row['admitted'], row['closure_complete']
+        cause, owner = row['normalized_cause'] or '', row['owner']
+        obligation, closure_owner = '', ''
+        if admitted and not closed:
+            if row.get('loaded_global_bodies_not_admitted'):
+                obligation, closure_owner = 'loaded global bodies not admitted', 'P/U/V/SC (callees)'
+            elif int(graph[row['function']]['indirect']):
+                obligation, closure_owner = 'unresolved indirect source edge', 'SC'
+            else:
+                obligation, closure_owner = 'callee closure not complete', 'P/U/V/SC (callees)'
+            groups['closure only', obligation, closure_owner] += 1
+        elif not admitted:
+            groups['own body', cause, owner] += 1
+            owners[owner] += 1
+        root_data.append(dict(function=row['function'], compiled=row['compiled'],
+            own_body_admitted=admitted, closure_complete=closed,
+            own_body_verdict=row['own_body_verdict'], verification=row['verification'],
+            cause=cause, owner=owner, closure_obligation=obligation, closure_owner=closure_owner))
+    table(output / 'functions.csv', fields, root_data)
+    # Rank normalized causes alone before their owner breakdown.
+    causes = Counter()
+    for (scope, cause, owner), count in groups.items():
+        causes[scope, cause] += count
+    ranked = sorted(causes, key=lambda key: (-causes[key], key))
+    table(output / 'causes.csv', ['scope', 'cause', 'functions'],
+          [dict(scope=s, cause=c, functions=causes[s, c]) for s, c in ranked])
+    table(output / 'owners.csv', ['scope', 'cause', 'owner', 'functions'],
+          [dict(scope=s, cause=c, owner=o, functions=groups[s, c, o])
+           for s, c in ranked for o in sorted(o for ss, cc, o in groups if (ss, cc) == (s, c))])
+    blockers = coverage['blocking_callees']
+    table(output / 'blocking-callees.csv', ['callee', 'functions', 'state', 'cause', 'owner'], blockers)
+    counts = dict(roots=1012, compiled=result['compiled'], own_body_admitted=result['admitted'],
+        closure_complete=result['closure_complete'], failed_own_bodies=1012-result['admitted'],
+        admitted_but_unclosed=result['admitted']-result['closure_complete'],
+        target=810, target_gap=max(0, 810-result['closure_complete']),
+        real_units=result['real_units'], inventory_only_dependencies=result['inventory_only_dependencies'],
+        load_triplets=audit['complete_triplets'], exact_cache_receipts=audit['exact_receipts'])
+    table(output / 'counts.csv', ['metric', 'value'],
+          [dict(metric=k, value=v) for k, v in counts.items()])
+    raw_name = str(raw.relative_to(ROOT))
+    owner_text = '; '.join(f'{o} {n}' for o, n in sorted(owners.items(), key=lambda item: (-item[1], item[0])))
+    cause_text = '\n'.join(f'| {s} | {c.replace("|", "/")} | {causes[s, c]} |'
+                           for s, c in ranked[:10])
+    analysis = f'''# Scoped open BusyBox boundary
+
+**{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) admitted with closure**; {result['compiled']} compiled and {result['admitted']} own-body admitted. The 810-function target gap is {counts['target_gap']}. This is a KVM load/admission measurement; no entry, replacement workload or BusyBox execution was performed. The active whole-image boundary remains unchanged.
+
+[Every root](functions.csv), [counts](counts.csv), [cause ranking](causes.csv), [cause/owner breakdown](owners.csv) and [overlapping callee blockers](blocking-callees.csv) are extracted from `{raw_name}/result.json.gz`, `per-function.jsonl.gz`, `functions.tsv.gz` and `audit.json.gz`. Raw KVM triplets are compressed under `{raw_name}/kvm/`. Missing own-body admission by owner: {owner_text}. Own-body failures and admitted bodies with incomplete closures are counted separately; absence of a named check is not a verifier rejection.
+
+| Scope | Normalized cause | Functions |
+|---|---|---:|
+{cause_text}
+
+Each original trace root retained its body while calls into the provided native definition became kfunc imports; previously admitted support bodies stayed eBPF. Callees loaded as real compiled global bodies. Named successes in failed loads count for their own body, while any unchecked loaded body or open source edge blocks closure. {counts['inventory_only_dependencies']} metadata-only dependencies beyond failed bodies have no compile attempt or placeholder object. The {counts['load_triplets']} complete KVM triplets replay the named evidence; {counts['exact_cache_receipts']} retained receipts match their actual object-specific protocol.
+
+The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
+'''
+    (output / 'analysis.md').write_text(analysis)
+    relative = output.relative_to(ROOT)
+    line = (f"Scoped open boundary BusyBox: **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) with closure**; "
+            f"compiled {result['compiled']}, own-body {result['admitted']}; failures by owner: {owner_text}. "
+            f"80% gap {counts['target_gap']}; image `{result['image'][:12]}`. "
+            f"[Analysis/CSVs](../../{relative}/analysis.md). Whole-image boundary unchanged; replacement execution untested.")
+    status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
+    lines = [text for text in status.read_text().splitlines() if not text.startswith('Scoped open boundary BusyBox:')]
+    # Fit the one-page status by sharing an existing prose paragraph separator.
+    position = next(i for i, text in enumerate(lines) if text.startswith('BusyBox worklist'))
+    lines.insert(position, line)
+    status.write_text('\n'.join(lines) + '\n')
+    selected = [str((output / name).relative_to(ROOT)) for name in
+        ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv', 'counts.csv']]
+    selected += ['experiments/wk-busybox-open/publish_scoped.py',
+                 'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
+    if publish_git:
+        print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase')
+    print(json.dumps(counts, sort_keys=True))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--raw', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--watch', action='store_true', help='wait for the joined audited result without launching another batch')
+    args = parser.parse_args()
+    if args.watch:
+        while not (args.raw / 'result.json.gz').is_file():
+            time.sleep(30)
+    publish(args.raw.resolve(), args.out.resolve(), args.publish)
