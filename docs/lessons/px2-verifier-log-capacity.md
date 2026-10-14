@@ -327,6 +327,8 @@ load also reports errno0 rather than an unrelated stale libbpf errno.
 
 ## Retained accounting operations exceed the small trace buffer, October 12
 
+The [October 14 trace-type parser](../../experiments/proto/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
+
 [RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)
 retain `rt-busybox-arrivals-20261012-01`: native completes 336 source calls,
 but the compiled worker load returns ENOSPC with exactly 8,388,607 saved log

@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,reads,backedges,errors,raw
+other,106,212,208622,103658,0,results/proto-filter-type-20261014-03
+static_string,41,82,74875,36955,0,results/proto-filter-type-20261014-03
+dynamic_string,23,46,23988,13780,0,results/proto-filter-type-20261014-03
+relative_dynamic_string,17,34,32598,16180,0,results/proto-filter-type-20261014-03
+pointer_string,2,4,174,116,0,results/proto-filter-type-20261014-03
+cpu_mask,23,46,40390,21472,0,results/proto-filter-type-20261014-03
+padded,160,320,331740,167602,0,results/proto-filter-type-20261014-03
+long_padding,32,64,191356,95344,0,results/proto-filter-type-20261014-03
+repeated_near_matches,20,40,43887,21400,0,results/proto-filter-type-20261014-03
+equal_word_then_tail,105,210,199688,105852,0,results/proto-filter-type-20261014-03
+unequal_word_then_bytes,194,388,379532,191316,0,results/proto-filter-type-20261014-03

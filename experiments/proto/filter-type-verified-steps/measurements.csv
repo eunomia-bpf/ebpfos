@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,comparisons,reads,source_writes,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,33,33,0,0,98315,1000000,1644,1644,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-filter-type-20261014-03
+1,0,1649,9553,512800,2272,33,0,33,278,2109,1000000,138,138,1,1,0,212,380647,0,572808,192161,6183,0,,results/proto-filter-type-20261014-03
+16,0,1712,9838,512800,2272,33,0,33,278,2177,1000000,145,145,1,1,1,212,380647,0,572808,11918,386,0,,results/proto-filter-type-20261014-03

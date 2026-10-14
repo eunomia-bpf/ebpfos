@@ -1,0 +1,6 @@
+stage,raw,outcome
+preflight,results/proto-filter-type-20261014-preflight/,six names narrowed to five actual bodies; strlen already inlined; literals and 33 source edges extracted; host diagnostics only
+host build refusal,results/proto-filter-type-20261014-01/,unused controller getter rejected by -Werror; no guest; getter removed
+native trace overflow,results/proto-filter-type-20261014-02/,212 original results agree; one observed clone exceeds 16384 events by 771; native rc3; compiled guest not run; no complete-trace credit
+complete separate pair,results/proto-filter-type-20261014-03,20000 diagnostic events hold maximum 17155; 212 original and 424 compiled comparisons pass; unchanged checker limits
+initial report,results/proto-filter-type-20261014-03,report places bracket marker before prefetched read; actual IR carries that read through header PHI; corrected report audits same complete outputs; no executable or guest change

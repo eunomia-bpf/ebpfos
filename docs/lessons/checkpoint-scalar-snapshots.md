@@ -8,6 +8,8 @@ A resumable loop must retain source values computed before the loop, including v
 
 ## Root cause
 
+The [October 14 trace-type parser](../../experiments/proto/filter-type-verified-steps/analysis.md) exposes the same capture obligation in a report model: canonical `strchr` reads the next byte in its latch, compares it with the target, then carries the nonmatching byte and cursor into the header. The first report places its edge marker before that read and fails after both KVM guests pass. Correcting the report to the actual edge order audits the same complete outputs. The compiler cut was already correct: words 194/195 preserve the already-read byte/cursor, and resumption tests the saved byte for NUL without rereading it. Failed/repaired scripts and assertions remain under `results/proto-filter-type-20261014-03/`; no executable or guest changes. A source read before a cut remains a captured value even when its corresponding test occurs after resumption.
+
 Inference from the control: a value invariant in the source loop is not necessarily repeatable at a new physical entry. Its load or call has a source-time meaning, and completion code can still depend on it.
 
 ## Options and trade-offs

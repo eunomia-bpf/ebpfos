@@ -1,0 +1,7 @@
+global_name,input_offset,bytes_including_nul,bytes_hex,immutable_during_source_call,raw
+.str.4.8368,512,11,5F5F646174615F6C6F6300,1,results/proto-filter-type-20261014-03
+.str.6.8370,576,10,6370756D61736B5F7400,1,results/proto-filter-type-20261014-03
+.str.7.8371,640,10,5F5F72656C5F6C6F6300,1,results/proto-filter-type-20261014-03
+.str.8.8372,704,7,63686172202A00,1,results/proto-filter-type-20261014-03
+.str.15.22421,768,5,6368617200,1,results/proto-filter-type-20261014-03
+.str.7.25019,832,13,636F6E73742063686172202A00,1,results/proto-filter-type-20261014-03

@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,wk_state,cause,original_admission_gain,new_operations
+filter_assign_type,wk-20261013T221458Z,841,not_checked,verifier_limit: BPF program is too large. Processed # insn,0,0
