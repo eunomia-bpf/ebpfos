@@ -7,19 +7,19 @@ pointer_provenance: # invalid mem access 'scalar',V,5
 other: # type=scalar expected=fp,V,3
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,2
 ownership: # must be referenced or trusted,U,2
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1
-verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,1
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,1
-"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,1
-offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1
-loop_bound: infinite loop detected at insn #,U,1
-lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U,1
-no_diagnostic,V,1
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,1
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,1
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1
+global_linkage: callback function not static,V,1
+lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U,1
+loop_bound: infinite loop detected at insn #,U,1
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,1
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1
+"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,1
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,1
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,1
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,1
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,1
-dependency not compiled,P/U/V/SC (callees),0
+verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,1
 codegen: unimplemented opcode,U,0
+dependency not compiled,P/U/V/SC (callees),0
 inline assembly: typed CPU/context storage binding required,U,0

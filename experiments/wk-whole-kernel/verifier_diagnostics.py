@@ -19,6 +19,8 @@ def classify(text):
         return 'field_authority'
     if re.search(r'^misaligned access\b', text, re.I):
         return 'memory_alignment'
+    if re.search(r'^callback function not static\b', text, re.I):
+        return 'global_linkage'
     if text.startswith('no terminating verifier diagnostic'):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
@@ -65,7 +67,7 @@ def verifier_failure(text):
     pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
-        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
+        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|"
         r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"

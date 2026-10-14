@@ -4,6 +4,16 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+The [stricter-image prepared batch/CSV](../history/wk-runs/wk-busybox-prepared-20261014T103220Z/analysis.md)
+contains one `no_diagnostic` row whose actual tail says `callback function not
+static` after instruction48 in `__hrtimer_setup`. The generic reader now
+recognizes this terminal message and records the callback's checked BTF
+linkage requirement as `global_linkage`, owned by V. A later instruction still
+makes an earlier message nonterminal. All64 named-body/compilation flags and
+ten admissions remain unchanged; 63 host controls pass, with no new KVM or
+compiler invocation. The original triplet, earlier extracts and corrected
+readback remain in that run's compressed `terminal-diagnostics/` directory.
+
 The [October 14 scoped BusyBox terminal readback/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-result/analysis.md)
 recurs with 86 `no_diagnostic` roots. Actual retained KVM tails contain 85
 `arg#... pointer type ... must point to scalar, or struct with scalar`

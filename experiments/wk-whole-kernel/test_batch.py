@@ -464,6 +464,23 @@ processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
             continued = raw + '11: (95) exit\n'
             self.assertEqual(classify(verifier_failure(continued)[0]), 'no_diagnostic')
 
+    def test_callback_linkage_diagnostic_retains_named_body_and_instruction(self):
+        # Real stricter-image receipt: prepared 103220Z, __hrtimer_setup 6345.
+        raw = ("Func#1 ('safe') is safe for any args that match its prototype\n"
+               "Validating source() func#2...\n48: (18) r2 = 0x19\n"
+               "callback function not static\nprocessed 39 insns (limit 1000000)\n")
+        self.assertEqual(verifier_failure(raw), ('callback function not static', 48))
+        row = dict(function='source', id=0, compiled=True)
+        apply_verdict(row, dict(rc=-22), raw, '')
+        self.assertEqual(row['own_body_verdict'], 'rejected')
+        self.assertEqual(row['verifier_class'], 'global_linkage')
+        self.assertEqual(row['verifier_instruction'], 48)
+        self.assertEqual(row['subprogram_verdicts'][0]['verdict'], 'admitted')
+        self.assertEqual(owner(cause(row), []), 'V')
+        # A message followed by more instructions is not a terminal stop.
+        continued = raw + '50: (95) exit\n'
+        self.assertEqual(classify(verifier_failure(continued)[0]), 'no_diagnostic')
+
     def test_native_pointee_cause_does_not_split_by_record_spelling(self):
         keys = set()
         for index, kind, name in [(0, 'STRUCT', 'kmem_cache'), (1, 'STRUCT', 'dentry'), (2, 'UNKNOWN', '')]:

@@ -24,3 +24,14 @@ bodies remain unmeasured. The selected fraction and movements do not replace
 the full scope's eventual closure result. Generated guest files and links will
 retire only after this analysis and all extracts are pushed; compressed raw
 triplets and cache receipts remain.
+
+The retained `__hrtimer_setup` tail terminates at instruction48 with
+`callback function not static`; the parser previously reported `no_diagnostic`.
+The generic diagnostic reader now recognizes that exact post-instruction
+message and classifies the checked BTF linkage requirement as V's
+`global_linkage` cause. Kernel `check_ld_imm()` requires `BTF_FUNC_STATIC` for
+this callback address; no verifier rule or function linkage is changed here.
+All64 compilation/admission/named-verdict flags remain identical, including
+the ten admissions. Sixty-three host reporting controls pass; there is no new
+compilation or KVM replay. Prior extracts, all original raw triplets, the
+corrected rows and the actual readback are compressed in `terminal-diagnostics/`.

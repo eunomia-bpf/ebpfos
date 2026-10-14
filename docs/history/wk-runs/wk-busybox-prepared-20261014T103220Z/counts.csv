@@ -13,3 +13,6 @@ new_guest_loads,64
 previous_same_names_admitted,10
 admission_gains,0
 admission_losses,0
+reporting_controls_passed,63
+diagnostic_rows_corrected,1
+measured_flags_changed,0

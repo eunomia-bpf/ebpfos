@@ -38,7 +38,7 @@ __note_gp_changes,True,False,rejected,ownership: # must be referenced or trusted
 __try_to_del_timer_sync,True,False,not_checked,lock_state: libbpf: extern (func ksym) '<symbol>': func_proto [#] incompatible with vmlinux [#],U
 __remove_hrtimer,True,False,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V
 __hrtimer_get_next_event,True,True,admitted,,
-__hrtimer_setup,True,False,rejected,no_diagnostic,V
+__hrtimer_setup,True,False,rejected,global_linkage: callback function not static,V
 __page_cache_release,True,False,rejected,other: # type=scalar expected=fp,V
 __folio_batch_add_and_move,True,False,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V
 __mod_zone_page_state,True,False,rejected,pointer_provenance: # invalid mem access 'mem_or_null',V
