@@ -123,5 +123,21 @@ int main(int argc,char **argv) {
       expect(!verifyModule(module,&errs()));
     }
   }
+  {
+    LLVMContext context;Module module("loader metadata",context);
+    auto *value=ConstantDataArray::getString(context,"GPL");
+    auto *license=new GlobalVariable(module,value->getType(),true,
+        GlobalValue::ExternalLinkage,value,"component_license");
+    license->setSection("license");
+    auto *ordinary=new GlobalVariable(module,value->getType(),true,
+        GlobalValue::ExternalLinkage,value,"ordinary_unused_data");
+    expect(license->hasZeroLiveUses() && ordinary->hasZeroLiveUses());
+    ebpfos::retainUnitInitializerWitnesses(module);
+    expect(license->hasExternalLinkage() && !ebpfos::initializerWitnessInfo(*license));
+    expect(ordinary->hasAvailableExternallyLinkage());
+    expect(license->getInitializer()==value && license->getSection()=="license");
+    expect(ebpfos::retainUnitInitializerWitnesses(module)==0);
+    expect(!verifyModule(module,&errs()));
+  }
   std::printf("INITIALIZER_WITNESS_CHECKS %u\n",checks);
 }

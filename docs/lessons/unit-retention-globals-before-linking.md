@@ -26,6 +26,8 @@ The [C++ extraction/linking code](../../tools/componentizer/component_link/link.
 
 Include a real Clang `used` entry when validating extracted units, then inspect both retention-global linkage and the actual surviving body, section and entry records. Validate before and after ordinary linking; keep an LLVM module error distinct from source loss and stock rejection. The [historical fixture](https://github.com/eunomia-bpf/ebpfos/blob/252916c6d7574b212c184452a7da96241614d1a3/tools/componentizer/component_link/test-units.py) and [failed baseline](../history/data/lk-cpp-units-20261005.tar.gz.host-observations.csv) expose this boundary without a new guest run.
 
+The [October 14 V metadata repair/CSV](../../experiments/v-verifier/LOADER-METADATA-20261014.md) finds another out-of-band consumer: initializer witnesses retire `license` globals with no LLVM uses, removing GPL metadata from 68/70 scoped objects. The BPF loader still needs those bytes. `initializerWitnessEligible` now excludes license sections; ordinary unused data still retires. The prior header fails the new control, all 200 checks pass after repair, and all 70 executable section sets stay identical. Three representative KVM guests retain the initial GPL rejection and 4,096 fresh separate-native matches. The 280 original-body loads still admit 0; their typed-input/body stops remain. Raw: `results/v-native-current-callers-20261014/`. Retiring a regenerated measurement entry also requires dropping dead constant users before deleting its storage; the initial host preparation failure is retained there.
+
 ## Load-driver recurrence, 2026-10-11
 
 The [GS logical control/CSVs](../../experiments/u-imports/percpu-logical-20261011.md)

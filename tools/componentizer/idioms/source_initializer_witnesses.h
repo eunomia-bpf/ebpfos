@@ -59,7 +59,10 @@ inline void recordInitializerWitness(llvm::GlobalVariable &global,bool root) {
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt1Ty(global.getContext()),root))}));
 }
 inline bool initializerWitnessEligible(llvm::GlobalVariable &global) {
-  return !global.getAddressSpace() && !global.isThreadLocal() &&
+  // The BPF loader consumes this section without an LLVM data reference.
+  // Its unused initializer is object metadata, not non-emitting source data.
+  return global.getSection()!="license" &&
+      !global.getAddressSpace() && !global.isThreadLocal() &&
       !global.isExternallyInitialized() && global.hasInitializer() &&
       (initializerWitnessInfo(global) ||
        (global.hasUniqueInitializer() &&
