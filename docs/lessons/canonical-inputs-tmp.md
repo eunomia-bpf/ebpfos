@@ -264,3 +264,18 @@ IR stage. The preceding prepared-IR report's 14 calls become 13 at this source
 stage; they are separate cohorts. No missing prepared input is reconstructed or
 counted as a compiler/verifier failure. Raw input receipts and completed queries:
 `results/sc-live-argument-identities-20261014/evidence.tar.gz`.
+
+## Retired historical runtime reports, 2026-10-14
+
+The [actual allocator entry/CSVs](../../experiments/rt-component-runtime/native-entry/allocator-analysis.md)
+finishes its fresh candidate-cleanup KVM pair, then its report chain fails on
+`rt-native-entry-rseq-regression-20261014-01/native/verdict.csv.gz`: that
+already-published historical raw directory has retired. The report now accepts
+explicit saved regression tables; the multi-component report uses its committed
+`multi-data/primary-regression-*.csv`. New execution checks still read the new
+guests' raw outputs. The main 181-check extraction is byte-identical before and
+after this change; the fresh regression passes 161. The 119 filesystem and 130
+rseq checks are reused committed extracts, not fresh execution or fresh raw
+re-extraction. The missing-file traceback stays with the fresh raw run. No
+canonical source/image is copied or substituted, and no KVM repeat is needed
+for this reporting correction.

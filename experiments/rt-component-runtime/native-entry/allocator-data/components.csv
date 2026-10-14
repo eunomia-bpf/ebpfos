@@ -1,0 +1,4 @@
+component,original_entries,versions,objects,journal
+primary VMA/scheduler,8,2,component1.o component2.o,rt_native_set
+filesystem,3,2,component3.o component4.o,rt_secondary_set
+per-CPU allocator metadata,1,2,component5.o component6.o,rt_allocator_set

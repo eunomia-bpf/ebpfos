@@ -1,0 +1,5 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+first_inverse_ns,8,255674120,440170825.0,463012810
+remove_ns,8,755704040,1348119365.0,1367493330
+failed_activation_with_reverse,8,364997900,379121585.0,393844050
+three_entry_reactivation,8,3540630,3890130.0,4638470

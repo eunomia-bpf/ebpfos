@@ -1,0 +1,10 @@
+run,implementation,log,result,processed,limit
+results/rt-busybox-allocator-20261014-02,native,rt_allocator_before-verifier.log,missing GPL; no body execution,42,1000000
+results/rt-busybox-allocator-20261014-04,native,rt_allocator_before-verifier.log,native before observer admitted,119,1000000
+results/rt-busybox-allocator-20261014-04,native,rt_allocator_after-verifier.log,native after observer admitted,4778,1000000
+results/rt-busybox-allocator-20261014-04,compiled,manager-verifier.log,three-journal manager admitted,4206,1000000
+results/rt-busybox-allocator-20261014-04,compiled,allocator-missing-authority-control.log,missing source write authority refused,64,1000000
+results/rt-busybox-allocator-20261014-04,compiled,allocator-v1-verifier.log,actual allocator entry v1 admitted,750,1000000
+results/rt-busybox-allocator-20261014-04,compiled,allocator-v2-verifier.log,actual allocator entry v2 admitted,650,1000000
+results/rt-busybox-allocator-20261014-04,compiled,allocator-replay-v1-verifier.log,private replay v1 admitted,675,1000000
+results/rt-busybox-allocator-20261014-04,compiled,allocator-replay-v2-verifier.log,private replay v2 admitted,576,1000000

@@ -1,0 +1,8 @@
+function,btf_id,offset,size
+pcpu_block_update,52317,0,4
+pcpu_block_update,52317,4,4
+pcpu_block_update,52317,8,4
+pcpu_block_update,52317,12,4
+pcpu_block_update,52317,16,4
+pcpu_block_update,52317,20,4
+pcpu_block_update,52317,24,4

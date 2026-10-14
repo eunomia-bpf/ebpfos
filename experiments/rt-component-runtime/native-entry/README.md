@@ -78,3 +78,8 @@ partial-update reversals; standalone VMA regression passes 88 checks.
 a compiled journal and releases a successful prefix on a real verifier
 refusal, with monotonic epochs, retry and stale-cleanup rejection. The existing
 eleven entries keep their independent BusyBox switching tests.
+
+[Actual per-CPU allocator entry](allocator-README.md) adds a third independently
+published component. Twelve original entries run together under BusyBox;
+181 KVM checks and a fresh161-check candidate-cleanup regression pass, with
+eight more held switches and64 native-state matches.

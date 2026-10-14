@@ -43,6 +43,9 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 #ifdef RT_MULTIPLE_COMPONENTS
 #include "multi_control.h"
+#ifdef RT_BUSYBOX_ALLOCATOR
+#include "allocator_control.h"
+#endif
 #endif
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
@@ -72,6 +75,9 @@ int main(int argc,char **argv){
  for(unsigned i=0;i<WORKERS;++i){int gate[2];need(!pipe2(gate,O_CLOEXEC),"held exec pipe");pid_t pid=fork();need(pid>=0,"held exec fork");if(!pid){close(gate[1]);char start;long got=::read(gate[0],&start,1);close(gate[0]);if(got!=1)_exit(4);execl("/bin/busybox","busybox","true",(char *)nullptr);_exit(5);}close(gate[0]);gates[i]=gate[1];exec_children[i]=pid;tids[i].store(pid);}
 #endif
 #ifdef RT_MULTIPLE_COMPONENTS
+#ifdef RT_BUSYBOX_ALLOCATOR
+ AllocatorGroup allocator_group(compiled);
+#endif
  SecondaryGroup secondary(compiled);
 #endif
  for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){
@@ -178,6 +184,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_MULTIPLE_COMPONENTS
  secondary.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,1);secondary.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';secondary.operations.flush();return result;},journal);
 #endif
+#ifdef RT_BUSYBOX_ALLOCATOR
+ allocator_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,2);allocator_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';allocator_group.operations.flush();return result;});
+#endif
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";
 #endif
@@ -200,6 +209,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   int status=0;need(waitpid(child,&status,0)==child,"BusyBox wait");failures+=status!=0;
 #ifdef RT_MULTIPLE_COMPONENTS
   secondary.switch_version(trial,journal);
+#ifdef RT_BUSYBOX_ALLOCATOR
+  allocator_group.switch_version(trial,journal,secondary.journal);
+#endif
 #ifdef RT_BUSYBOX_WHEEL
   secondary.terminal_cases(trial);
 #endif
@@ -336,6 +348,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 
 #else
 #ifdef RT_MULTIPLE_COMPONENTS
+#ifdef RT_BUSYBOX_ALLOCATOR
+ allocator_group.remove(journal,secondary.journal);
+#endif
  secondary.remove(journal);
 #endif
  if(compiled){ebpfos_tracing_set last={};journal.read(&last,sizeof(last));

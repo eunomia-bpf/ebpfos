@@ -2428,3 +2428,8 @@ passes 88, including removal of one component while the other stays published.
 compiled program journal to a real timer-entry verifier refusal while the
 primary BusyBox component stays published. The refused timer remains outside
 the replaceable set; separate buffer replay keeps its diagnostic scope.
+
+[Actual per-CPU allocator replacement](native-entry/allocator-README.md) grows
+simultaneous BusyBox replacement to twelve originals in three components.
+Separate native/eBPF KVM passes181 checks, with eight allocator calls held
+through switching and64 complete native-state replay matches.

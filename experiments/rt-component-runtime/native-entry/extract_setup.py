@@ -7,7 +7,7 @@ sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');p.add_argument('--merge',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap or a.merge;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=8 if a.merge else 6 if a.load else 5 if a.sched else 3 if a.exec else 2
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--saved-regression',type=Path);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');p.add_argument('--merge',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap or a.merge;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=8 if a.merge else 6 if a.load else 5 if a.sched else 3 if a.exec else 2
  def check(name,condition):
   assert condition,name
   checks.append(dict(check=name,passed=1))
@@ -107,13 +107,19 @@ def main():
   if a.exec:
    small={(x['trial'],x['index']) for x in rows(a.run/mode,'exec-cases') if x['argument_count']=='1' and x['argument_bytes']=='64'}
    timing(mode+'_small_argument_fork_exec_wait',[int(x['elapsed_ns']) for x in rows(a.run/mode,'exec-times') if (x['trial'],x['index']) in small])
- with tempfile.TemporaryDirectory(prefix='rt-setup-regression-') as temp:
-  subprocess.run([sys.executable,str(HERE/'extract_lifecycle.py'),'--run',str(a.regression),'--out',temp],check=True)
-  for f in Path(temp).glob('*.csv'):(a.out/('regression-'+f.name)).write_bytes(f.read_bytes())
+ if a.saved_regression:
+  # Historical raw directories may be retired after publication. These are
+  # already committed extracts, not new executions or new raw re-extractions.
+  files=sorted(a.saved_regression.glob('primary-regression-*.csv'));assert files,'no saved regression tables'
+  for f in files:(a.out/f.name.removeprefix('primary-')).write_bytes(f.read_bytes())
+ else:
+  with tempfile.TemporaryDirectory(prefix='rt-setup-regression-') as temp:
+   subprocess.run([sys.executable,str(HERE/'extract_lifecycle.py'),'--run',str(a.regression),'--out',temp],check=True)
+   for f in Path(temp).glob('*.csv'):(a.out/('regression-'+f.name)).write_bytes(f.read_bytes())
  tables['checks']=checks
  for name,data in tables.items():
   with (a.out/(name+'.csv')).open('w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
   assert (a.out/(name+'.csv')).stat().st_size<=1000000
- print(json.dumps({('vma_merge_checks' if a.merge else 'bootstrap_checks' if a.bootstrap else 'load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
+ print(json.dumps({('vma_merge_checks' if a.merge else 'bootstrap_checks' if a.bootstrap else 'load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'regression_source':str(a.saved_regression or a.regression),'failures':0}))
 if __name__=='__main__':main()

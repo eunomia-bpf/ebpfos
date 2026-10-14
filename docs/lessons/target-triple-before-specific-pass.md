@@ -54,3 +54,18 @@ wheel guests and unchanged time regression pass; source/destination contexts
 stay separate. This is an artifact-stage repair, not a verifier change.
 
 The October 14 [AVX lookup check/CSV](../../experiments/v-verifier/COMPOUND-BOUNDS-20261014.md) repeats the native-triple omission: BPF-only checked reads stay absent and a later retarget leaves a scalar dereference. Run the existing x86 instruction stage before BPF-specific type recovery, and include the production constant-table pass. Its storage folding also changes the independently verified root's BTF name; use the emitted name in the diagnostic runner. The failed attempts remain under `results/v-compound-bounds-20261014/`; the corrected original Linux differential matches 4,096 pairs.
+
+## Actual allocator entry adapter, 2026-10-14
+
+The [RT allocator entry/CSVs](../../experiments/rt-component-runtime/native-entry/allocator-analysis.md)
+selects the matching original `pcpu_block_update` and runs the existing MC
+lifter before the closed-source ABI/type audit. Its two scalar TZCNT
+instructions become LLVM operations, and the lifter selects the BPF target.
+Run01 then refuses `incompatible compiled target`: the adapter was still an
+x86 module. Compiling that adapter for the provider's actual BPF target fixes
+the stage mismatch while retaining complete source-layout and calling-ABI
+checks. The rest of the retained project pipeline remains unchanged. No new
+KOperation or original-body rewrite is introduced. Run04 admits and switches
+the actual typed kernel entry, with 64 native-state replay matches in separate
+KVM; three earlier failures remain raw. This does not credit a WK compiler
+admission gain for a body WK already admits.

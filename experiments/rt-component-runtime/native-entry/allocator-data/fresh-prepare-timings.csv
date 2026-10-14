@@ -1,0 +1,7 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+candidate_refusal_and_three_program_release,1,832418,832418,832418
+candidate_retry,1,341007,341007,341007
+candidate_release,1,2930,2930,2930
+three_entry_switch,8,847173920,1363437230.0,1369741280
+three_entry_failed_update_and_reverse,8,895521200,907704665.0,921081470
+three_entry_removal,1,634716660,634716660,634716660

@@ -1,0 +1,6 @@
+run,execution,result
+results/rt-busybox-allocator-20261014-01,host,adapter/provider target mismatch; no KVM
+results/rt-busybox-allocator-20261014-02,native KVM load only,native observer rejected without GPL metadata; no source comparison
+results/rt-busybox-allocator-20261014-03,separate native/compiled KVM,native completes; compiled programs admit but held mount worker does not enter allocator
+results/rt-busybox-allocator-20261014-04,separate native/compiled KVM,181 current checks pass;12 original entries in3 groups
+results/rt-allocator-prepare-regression-20261014-01,separate native/compiled KVM,161 fresh prior checks pass; retired-history reporting failure repaired from committed tables

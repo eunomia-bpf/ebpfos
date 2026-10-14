@@ -609,3 +609,8 @@ owns an unpublished loaded-program prefix in compiled C. A verifier refusal
 releases that prefix, preserves epochs and keeps stale cleanup from closing
 a later descriptor incarnation. Maps and complete object preparation remain
 separately owned.
+
+The [actual allocator entry run](../experiments/rt-component-runtime/native-entry/allocator-analysis.md)
+instantiates the compiled tracing-set policy for a third component, owning its
+own typed registration and epoch. All three components run under BusyBox,
+with independent synchronous removal and unchanged live data layouts.
