@@ -9,9 +9,10 @@ records `.build/p-native-source-prototypes-20261013` retired at 05:39 while
 the sole whole-image controller still referenced it. Completed compilation
 and at least 10,500 preparations remain, but no KVM verdict joined. Publishing
 the provider's analysis does not end a downstream consumer's input lifetime.
-The watcher also died while hashing the absent native definition; eight host
+The watcher also died while hashing the absent native definition; host
 controls now cover missing inputs before setup, during resume and while
-watching. Exact image/ELF recovery is pending, and the scoped BusyBox run
+watching. Rebuilt image/ELF hashes differ; a ninth control preserves the
+resume checkpoint after that refusal. The watcher awaits exact originals, and the scoped BusyBox run
 continues independently. Its compressed failure and recovery attempts remain
 under `results/wk-20261014T025937Z/`.
 

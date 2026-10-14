@@ -1554,9 +1554,9 @@ def main():
                 if NATIVE_SET: selected.append(NATIVE_SET)
                 if Path(error.filename) in selected:
                     missing_inputs = [path for path in selected if not path.is_file()]
-            if missing_inputs and CACHE is None:
-                # An absent input before setup must not discard a requested
-                # completed-compilation recovery checkpoint.
+            if CACHE is None:
+                # Missing or mismatching restored inputs before setup must
+                # not discard a requested recovery and start a fresh cohort.
                 resume_after_failure = args.resume
             if CACHE is not None:
                 failed_run = CACHE.run

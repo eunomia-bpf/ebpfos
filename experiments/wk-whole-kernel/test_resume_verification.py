@@ -203,6 +203,21 @@ class PreparationInputRecovery(unittest.TestCase):
                 self.assertIn(str(checkpoint),restart.call_args.args[1])
                 self.assertTrue(btf.is_file() and image.is_file())
 
+    def test_mismatching_restored_image_never_discards_requested_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); checkpoint=root/'saved-run'
+            with patch('sys.argv',['run.py','--watch','--resume',str(checkpoint)]), \
+                 patch.object(run,'ROOT',root), patch.object(run.os,'chdir'), \
+                 patch.object(run,'configure_image'), patch.object(run,'CACHE',None), \
+                 patch.object(run,'source_key',side_effect=['candidate','changed']), \
+                 patch.object(run,'resume_loads',side_effect=RuntimeError(
+                     'resume requires the recorded descriptor BTF and image; recompile for a different kernel')), \
+                 patch.object(run,'run_once') as fresh, \
+                 patch.object(run.os,'execv',side_effect=self.RestartObserved) as restart:
+                with self.assertRaises(self.RestartObserved):run.main()
+                fresh.assert_not_called()
+                self.assertIn(str(checkpoint),restart.call_args.args[1])
+
     def test_missing_historical_inputs_stop_before_allocating_a_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -5,12 +5,19 @@ whole run,terminal_compilation_rows,21625
 whole run,preparations_logged_before_interruption,10500
 whole run,KVM_archives,0
 whole run,controller_alive,False
-recovery controls,tests_passed,8
+recovery controls,tests_passed,9
 recovery controls,compiler_calls,0
 recovery controls,KVM_calls,0
 scope,roots,1012
 scope,compiled,757
 scope,ready_for_KVM,757
-scope,admission_and_closure,pending
-relink,exact_image_and_ELF_recovered,pending
+scope,admission_and_closure,audited
+relink,exact_image_and_ELF_recovered,False
 relink,whole_run_resumed,False
+relink,reconstructed_image_sha256,e05acd86190a379367825f61f3653fd6580e8bdec6b1ad3bf408c067464a7444
+relink,reconstructed_ELF_sha256,656fd0795639b8d62e0dca3c919f26df9aed80033f0862b317caaa206a87022e
+watcher,restarted_pid,1487367
+watcher,mode,awaiting exact original inputs with retained resume checkpoint
+scope,own_body_admitted,91
+scope,closure_complete,76
+scope,audited_triplets,757
