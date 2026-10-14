@@ -79,3 +79,24 @@ awaits WK's next containing full run; it cannot supply a whole-image delta.
 ## GS exchange-add recurrence, 2026-10-11
 
 The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/raw registrations prevented both new descriptors from being found. Registering the active inventory ABI once in the common hook, with an ID-scoped filter retaining syscall/marked non-sleeping raw contexts, passes all 80 load controls including unmarked raw rejection. No capacity or permissions increase. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.
+
+## Open-boundary bulk registration, 2026-10-14
+
+The operator's later [open BusyBox boundary](../native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14)
+authorizes a generic allocation-sized ordinary kfunc registry. This supersedes
+the historical fixed-table decision above for ordinary registrations; it does
+not change verifier budgets, per-program kfunc descriptors, KOperation bounds,
+filters or prototype checking. The [P handoff/CSV](../../experiments/p-asm-files/busybox-open-20261014.md)
+registers 1,524 distinct original FUNC IDs in one owned KVM boot; the exact
+allocation function's host controls handle 36,864 IDs and retain overflow,
+allocation-failure atomicity and restricted cases. The old path returns
+`E2BIG` for 4,096 IDs. Raw: `results/p-native-boundary-capacity-20261014/`.
+
+The first link also exposes this pinned toolchain's removed `KF_TRUSTED_ARGS`
+flag: it survives as an unresolved name in `.BTF_ids` assembly. Trust checks
+are now the default for the relevant pointer argument classes; use current
+flags and retain every source annotation, rather than inventing a replacement
+flag or relaxing the verifier. The failed link and corrected boot remain.
+Clang 18's sanitizer runtime archives are absent here; the actual-allocation
+host harness uses installed GCC ASan/UBSan. These are preparation facts, not
+native entry differentials or caller admission gains.

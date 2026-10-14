@@ -1,8 +1,17 @@
 # Assembly lane
 
-Current stage: [declared native set](../../docs/native-set.md). No new lifting
-or KOperations; landed KOperations remain. P identifies the smallest original
-native boundary; SC resolves its prototype/dispatch; WK registers and measures.
+Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
+lifting or KOperations; landed KOperations remain. P registers WK's generated
+frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
+
+[Open BusyBox boundary/CSV](busybox-open-20261014.md): **1,480 requested**, **1,383
+provided** (1,338 new / 45 existing), **97 unavailable** with reasons. One image
+registers 1,524 distinct IDs in bounded, owned KVM. Generic allocation supports
+thousands of ordinary kfuncs; prototypes, filters and per-program limits remain.
+WK scoped handoff: `.build/p-busybox-open-20261014/image` and
+`busybox-open-20261014.def`. **Caller admissions unmeasured**, 1,012-function
+check before full adoption. No per-entry differential; 248 bindings paused,
+SC keeps indirect target closure.
 
 [BusyBox binding availability/CSV](binding-availability-20261014.md): **841
 overlapping BusyBox paths each**, seven scoped callers; **one new body

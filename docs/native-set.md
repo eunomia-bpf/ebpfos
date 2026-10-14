@@ -52,6 +52,16 @@ including the causes for the functions that still fail. U, V and SC take the
 largest failure groups among the 1,012 functions. RT switches admitted
 BusyBox functions.
 
+
+P's [bulk registration handoff/CSV](../experiments/p-asm-files/busybox-open-20261014.md)
+provides **1,383 / 1,480** generated boundary symbols: **1,338 new**, 45 existing,
+97 unavailable with reasons. The one image registers **1,524 distinct IDs** in
+an owned KVM boot. The ordinary registry is allocation-sized; prototype,
+filter, KOperation and per-program limits remain. WK scoped image:
+`.build/p-busybox-open-20261014/image`; definition:
+`experiments/p-asm-files/busybox-open-20261014.def`. No entry differential or
+caller admission claim. The 1,012-function check precedes full adoption.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
