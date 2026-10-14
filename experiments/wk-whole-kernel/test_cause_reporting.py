@@ -131,8 +131,21 @@ class LinkedCompilerCauses(unittest.TestCase):
                 compiler_cause=normalized,compiler_diagnostic=diagnostic,idiom_candidates=[]))
         clusters=failure_clusters(rows)
         self.assertEqual([(r['cause'],r['functions'],r['owner']) for r in clusters],
-            [('native-boundary: source ABI differs from matching-image FUNC_PROTO',3,'V')])
+            [('native-boundary: source ABI differs from matching-image FUNC_PROTO',3,'P')])
         self.assertEqual(len(clusters[0]['diagnostic_breakdown']),3)
+
+    def test_native_binding_ownership_keeps_indirect_sets_and_pointer_proofs_separate(self):
+        for normalized, expected in [
+            ('unresolved_symbol: unresolved extern or call binding', 'P'),
+            ('blocked_subprogram: unresolved_symbol: unresolved extern or call binding', 'P'),
+            ('types: LLVM ERROR: unresolved indirect call target set before BPF code generation', 'SC'),
+            ('types: unmaterialized native function address', 'SC'),
+            ('pointer_provenance: invalid mem access scalar', 'V'),
+            ('btf_prototype: native argument pointee must be scalar or a scalar-only struct', 'V'),
+            ('codegen: unsupported argument ABI', 'V'),
+            ('dependency not compiled', 'P/U/V/SC (callees)'),
+        ]:
+            self.assertEqual(owner(normalized, []), expected)
 
     def test_linked_debug_locations_keep_the_actual_failure_and_named_diagnostics(self):
         rows=[]

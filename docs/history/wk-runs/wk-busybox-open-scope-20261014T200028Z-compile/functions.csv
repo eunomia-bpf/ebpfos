@@ -45,14 +45,14 @@ __hrtimer_get_next_event,True,True,unchanged,,,
 __hrtimer_run_queues,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 __hrtimer_setup,True,True,unchanged,,,
 __i8042_command,True,True,unchanged,,,
-__kernel_read,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set warn_unsupported: source ABI differs from matching-image FUNC_PROTO
+__kernel_read,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set warn_unsupported: source ABI differs from matching-image FUNC_PROTO
 __kmalloc_cache_node_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
 __kmalloc_cache_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
 __kmalloc_node_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
 __kmalloc_node_track_caller_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
 __kmalloc_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
 __kmem_cache_free_bulk,True,True,unchanged,,,
-__kvmalloc_node_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+__kvmalloc_node_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
 __legitimize_mnt,True,True,unchanged,,,
 __legitimize_path,True,True,unchanged,,,
 __local_bh_enable_ip,True,True,unchanged,,,
@@ -77,21 +77,21 @@ __put_cred,True,True,unchanged,,,
 __put_unused_fd,True,True,unchanged,,,
 __remove_hrtimer,True,True,unchanged,,,
 __remove_shared_vm_struct,True,True,unchanged,,,
-__resched_curr,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
+__resched_curr,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
 __sched_balance_update_blocked_averages,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 __sched_fork,True,True,unchanged,,,
 __send_signal_locked,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_signal_generate: unmaterialized native function address in global initializer __tracepoint_signal_generate
 __set_current_blocked,True,True,unchanged,,,
-__set_task_blocked,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+__set_task_blocked,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
 __set_task_comm,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_task_rename: unmaterialized native function address in global initializer __tracepoint_task_rename
 __sigqueue_free,True,True,unchanged,,,
 __smp_call_single_queue,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_csd_queue_cpu: unmaterialized native function address in global initializer __tracepoint_csd_queue_cpu
 __split_vma,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 __start_dirop,True,True,unchanged,,,
-__sysvec_apic_timer_interrupt,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO
-__sysvec_call_function_single,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_call_function_single_exit: source ABI differs from matching-image FUNC_PROTO
+__sysvec_apic_timer_interrupt,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO
+__sysvec_call_function_single,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __do_trace_call_function_single_exit: source ABI differs from matching-image FUNC_PROTO
 __task_pid_nr_ns,True,True,unchanged,,,
-__timekeeping_advance,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO
+__timekeeping_advance,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO
 __tlb_gather_mmu,True,True,unchanged,,,
 __tlb_remove_folio_pages_size,True,True,unchanged,,,
 __traverse_mounts,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
@@ -107,19 +107,19 @@ __vm_munmap,False,False,unchanged,types: unmaterialized native function address,
 __vma_link_file,True,True,unchanged,,,
 __vma_start_exclude_readers,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
 __vma_start_write,True,True,unchanged,,,
-__vmalloc_node_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
-__vmalloc_node_range_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set warn_alloc: source ABI differs from matching-image FUNC_PROTO
+__vmalloc_node_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+__vmalloc_node_range_noprof,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set warn_alloc: source ABI differs from matching-image FUNC_PROTO
 __vmap_pages_range_noflush,True,True,unchanged,,,
 __vmf_anon_prepare,True,True,unchanged,,,
 __wake_up_bit,True,True,unchanged,,,
 __wake_up_common,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 __wake_up_common_lock,True,True,unchanged,,,
 __x64_sys_arch_prctl,True,True,unchanged,,,
-__x64_sys_brk,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_brk,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
 __x64_sys_clone,True,True,unchanged,,,
 __x64_sys_close,True,True,unchanged,,,
-__x64_sys_dup2,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __fget_files_rcu: source ABI differs from matching-image FUNC_PROTO
-__x64_sys_execve,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_dup2,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __fget_files_rcu: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_execve,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
 __x64_sys_exit_group,True,True,unchanged,,,
 __x64_sys_fcntl,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 __x64_sys_getppid,True,True,unchanged,,,
@@ -137,7 +137,7 @@ __x64_sys_rt_sigreturn,False,False,unchanged,assembly: opcode=LAR32rr; effect in
 __x64_sys_sendfile64,True,True,unchanged,,,
 __x64_sys_symlink,True,True,unchanged,,,
 __x64_sys_wait4,True,True,unchanged,,,
-__zap_vma_range,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO
+__zap_vma_range,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO
 __zone_watermark_ok,True,True,unchanged,,,
 _get_random_bytes,True,True,unchanged,,,
 _install_special_mapping,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
@@ -172,7 +172,7 @@ alloc_new_pud,True,True,unchanged,,,
 alloc_pid,True,True,unchanged,,,
 alloc_pipe_info,True,True,unchanged,,,
 alloc_vfsmnt,True,True,unchanged,,,
-alloc_vmap_area,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO
+alloc_vmap_area,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO
 anon_pipe_buf_release,True,True,unchanged,,,
 anon_pipe_put_page,True,True,unchanged,,,
 anon_pipe_read,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
@@ -236,7 +236,7 @@ copy_from_kernel_nofault,True,True,unchanged,,,
 copy_from_kernel_nofault_allowed,True,True,unchanged,,,
 copy_fs,True,True,unchanged,,,
 copy_fs_struct,True,True,unchanged,,,
-copy_mm,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+copy_mm,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
 copy_namespaces,True,True,unchanged,,,
 copy_oom_score_adj,True,True,unchanged,,,
 copy_page_range,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
@@ -253,8 +253,8 @@ cpu_util,True,True,unchanged,,,
 cputime_adjust,True,True,unchanged,,,
 create_elf_tables,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
 create_init_stack_vma,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
-create_pipe_files,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
-crng_make_state,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set crng_fast_key_erasure: source ABI differs from matching-image FUNC_PROTO
+create_pipe_files,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+crng_make_state,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set crng_fast_key_erasure: source ABI differs from matching-image FUNC_PROTO
 current_save_fsgs,True,True,unchanged,,,
 current_time,True,True,unchanged,,,
 d_add,True,True,unchanged,,,
@@ -283,7 +283,7 @@ dentry_free,True,True,unchanged,,,
 dentry_needs_remove_privs,True,True,unchanged,,,
 dentry_unlink_inode,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 dequeue_entities,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_update_nr_running_tp: unmaterialized native function address in global initializer __tracepoint_sched_update_nr_running_tp
-dequeue_signal,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO
+dequeue_signal,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO
 dequeue_task_fair,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_util_est_cfs_tp: unmaterialized native function address in global initializer __tracepoint_sched_util_est_cfs_tp
 destroy_inode,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 detach_if_pending,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel
@@ -302,16 +302,16 @@ do_close_on_exec,True,True,unchanged,,,
 do_dec_rlimit_put_ucounts,True,True,unchanged,,,
 do_dentry_open,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 do_dup2,True,True,unchanged,,,
-do_execveat_common,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO
+do_execveat_common,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO
 do_exit,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_process_exit: unmaterialized native function address in global initializer __tracepoint_sched_process_exit
 do_file_open,True,True,unchanged,,,
 do_getname,True,True,unchanged,,,
 do_group_exit,True,True,unchanged,,,
-do_idle,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set cpu_idle_poll: source ABI differs from matching-image FUNC_PROTO
+do_idle,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set cpu_idle_poll: source ABI differs from matching-image FUNC_PROTO
 do_lock_mount,True,True,unchanged,,,
 do_mmap,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
 do_mount,True,True,unchanged,,,
-do_mprotect_pkey,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+do_mprotect_pkey,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
 do_new_mount,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 do_notify_parent,True,True,unchanged,,,
 do_open_execat,True,True,unchanged,,,
@@ -359,7 +359,7 @@ exit_files,True,True,unchanged,,,
 exit_fs,True,True,unchanged,,,
 exit_mmap,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
 exit_robust_list,True,True,unchanged,,,
-exit_signals,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+exit_signals,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
 exit_tasks_rcu_finish,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
 exit_tasks_rcu_start,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
 expand_downwards,True,True,unchanged,,,
@@ -434,7 +434,7 @@ free_pid,True,True,unchanged,,,
 free_pipe_info,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 free_slab,True,True,unchanged,,,
 free_tail_page_prepare,True,True,unchanged,,,
-free_to_partial_list,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO
+free_to_partial_list,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO
 free_to_pcs,True,True,unchanged,,,
 free_uid,True,True,unchanged,,,
 free_unref_folios,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mm_page_free: unmaterialized native function address in global initializer __tracepoint_mm_page_free
@@ -473,14 +473,14 @@ handle_dots,True,True,unchanged,,,
 handle_edge_irq,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 handle_irq_event,True,True,unchanged,,,
 handle_irq_event_percpu,True,True,unchanged,,,
-handle_mm_fault,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set finish_mkwrite_fault: source ABI differs from matching-image FUNC_PROTO
+handle_mm_fault,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set finish_mkwrite_fault: source ABI differs from matching-image FUNC_PROTO
 handle_softirqs,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 has_pid_permissions,True,True,unchanged,,,
 hrtimer_active,True,True,unchanged,,,
 hrtimer_reprogram,True,True,unchanged,,,
 hrtimer_run_queues,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
 hrtimer_setup,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_hrtimer_setup: unmaterialized native function address in global initializer __tracepoint_hrtimer_setup
-hrtimer_start_range_ns,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set remove_hrtimer: source ABI differs from matching-image FUNC_PROTO
+hrtimer_start_range_ns,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set remove_hrtimer: source ABI differs from matching-image FUNC_PROTO
 hrtimer_try_to_cancel,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_hrtimer_cancel: unmaterialized native function address in global initializer __tracepoint_hrtimer_cancel
 hrtimer_update_next_event,True,True,unchanged,,,
 i8042_aux_write,True,True,unchanged,,,
@@ -501,9 +501,9 @@ inode_io_list_del,True,True,unchanged,,,
 inode_just_drop,True,True,unchanged,,,
 inode_newsize_ok,True,True,unchanged,,,
 inode_permission,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
-inode_set_ctime_current,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+inode_set_ctime_current,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
 inode_set_ctime_to_ts,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_inode_set_ctime_to_ts: unmaterialized native function address in global initializer __tracepoint_inode_set_ctime_to_ts
-inode_update_time,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+inode_update_time,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
 inode_wait_for_writeback,True,True,unchanged,,,
 input_set_capability,True,True,unchanged,,,
 insert_vm_struct,True,True,unchanged,,,
@@ -531,11 +531,11 @@ kernel_wait4,True,True,unchanged,,,
 kernfs_active,True,True,unchanged,,,
 kernfs_dop_revalidate,True,True,unchanged,,,
 kernfs_iop_permission,True,True,unchanged,,,
-kernfs_refresh_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+kernfs_refresh_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
 kfree,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kfree: unmaterialized native function address in global initializer __tracepoint_kfree
 kfree_link,True,True,unchanged,,,
 kick_pool,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
-kick_process,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
+kick_process,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
 kill_fasync,True,True,unchanged,,,
 kill_orphaned_pgrp,True,True,unchanged,,,
 kmem_cache_alloc_from_sheaf_noprof,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_kmem_cache_alloc: unmaterialized native function address in global initializer __tracepoint_kmem_cache_alloc
@@ -550,8 +550,8 @@ kobj_lookup,False,False,unchanged,types: LLVM ERROR: unresolved indirect call ta
 kstrdup,True,True,unchanged,,,
 ksys_dup3,True,True,unchanged,,,
 ksys_mmap_pgoff,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
-ksys_read,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
-ksys_write,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
+ksys_read,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
+ksys_write,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
 ktime_expiry_to_cycles,True,True,unchanged,,,
 ktime_get,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 ktime_get_coarse_real_ts64_mg,True,True,unchanged,,,
@@ -566,7 +566,7 @@ legitimize_root,True,True,unchanged,,,
 link_path_walk,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 list_lru_add,True,True,unchanged,,,
 list_lru_del,True,True,unchanged,,,
-load_elf_binary,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO
+load_elf_binary,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO
 load_elf_phdrs,True,True,unchanged,,,
 load_script,True,True,unchanged,,,
 lock_for_kill,True,True,unchanged,,,
@@ -579,7 +579,7 @@ lookup_dcache,False,False,unchanged,types: LLVM ERROR: unresolved indirect call 
 lookup_fast,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 lookup_mnt,True,True,unchanged,,,
 lookup_one_qstr_excl,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
-lookup_open,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set may_o_create: source ABI differs from matching-image FUNC_PROTO
+lookup_open,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set may_o_create: source ABI differs from matching-image FUNC_PROTO
 lookup_slow,True,True,unchanged,,,
 lru_activate,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mm_lru_activate: unmaterialized native function address in global initializer __tracepoint_mm_lru_activate
 lru_add,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mm_lru_insertion: unmaterialized native function address in global initializer __tracepoint_mm_lru_insertion
@@ -601,12 +601,12 @@ memory_open,False,False,unchanged,types: unmaterialized native function address,
 migrate_task_rq_fair,True,True,unchanged,,,
 mlock_drain_local,True,True,unchanged,,,
 mlock_future_ok,True,True,unchanged,,,
-mm_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+mm_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
 mm_free_global_asid,True,True,unchanged,,,
 mm_get_unmapped_area_vmflags,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
 mm_init,True,True,unchanged,,,
 mm_release,True,True,unchanged,,,
-mmap_action_complete,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set insert_pages: source ABI differs from matching-image FUNC_PROTO
+mmap_action_complete,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set insert_pages: source ABI differs from matching-image FUNC_PROTO
 mmap_action_prepare,True,True,unchanged,,,
 mmap_read_lock_maybe_expand,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
 mmap_region,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
@@ -620,7 +620,7 @@ mntput_no_expire,True,True,unchanged,,,
 mod_node_page_state,True,True,unchanged,,,
 mount_capable,True,True,unchanged,,,
 mount_too_revealing,True,True,unchanged,,,
-move_page_tables,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO
+move_page_tables,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO
 mprotect_fixup,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
 mprotect_folio_pte_batch,True,True,unchanged,,,
 mutex_trylock,True,True,unchanged,,,
@@ -644,15 +644,15 @@ page_cache_pipe_buf_release,True,True,unchanged,,,
 path_get,True,True,unchanged,,,
 path_init,True,True,unchanged,,,
 path_lookupat,True,True,unchanged,,,
-path_mount,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO
-path_openat,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set lookup_open: source ABI differs from matching-image FUNC_PROTO
+path_mount,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO
+path_openat,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set lookup_open: source ABI differs from matching-image FUNC_PROTO
 path_parentat,True,True,unchanged,,,
 path_put,True,True,unchanged,,,
 pcpu_alloc_area,True,True,unchanged,,,
 pcpu_alloc_noprof,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_percpu_alloc_percpu: unmaterialized native function address in global initializer __tracepoint_percpu_alloc_percpu
 pcpu_block_refresh_hint,True,True,unchanged,,,
 pcpu_block_update,True,True,unchanged,,,
-pcpu_block_update_hint_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO
+pcpu_block_update_hint_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO
 pcpu_chunk_refresh_hint,True,True,unchanged,,,
 pcpu_chunk_relocate,True,True,unchanged,,,
 pcpu_find_block_fit,True,True,unchanged,,,
@@ -661,12 +661,12 @@ pcpu_next_fit_region,True,True,unchanged,,,
 pcpu_next_md_free_region,True,True,unchanged,,,
 perf_adjust_freq_unthr_context,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 perf_event_comm,True,True,unchanged,,,
-perf_event_exec,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
+perf_event_exec,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
 perf_event_exit_task,True,True,unchanged,,,
 perf_event_exit_task_context,True,True,unchanged,,,
 perf_event_fork,True,True,unchanged,,,
 perf_event_init_task,True,True,unchanged,,,
-perf_event_mmap,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
+perf_event_mmap,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
 perf_event_namespaces,True,True,unchanged,,,
 perf_event_task,True,True,unchanged,,,
 perf_event_task_tick,True,True,unchanged,,,
@@ -710,7 +710,7 @@ proc_pid_get_link,True,True,unchanged,,,
 proc_pid_instantiate,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
 proc_pid_lookup,True,True,unchanged,,,
 proc_pid_make_base_inode,True,True,unchanged,,,
-proc_pid_make_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+proc_pid_make_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
 proc_pid_permission,True,True,unchanged,,,
 proc_pid_readlink,True,True,unchanged,,,
 proc_pident_instantiate,True,True,unchanged,,,
@@ -724,7 +724,7 @@ ps2_command,True,True,unchanged,,,
 ps2_do_sendbyte,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 ps2_handle_response,True,True,unchanged,,,
 ps2_interrupt,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
-ps2pp_detect,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
+ps2pp_detect,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
 psmouse_apply_defaults,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
 psmouse_pre_receive_byte,True,True,unchanged,,,
 psmouse_try_protocol,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
@@ -776,7 +776,7 @@ recalc_sigpending_tsk,True,True,unchanged,,,
 redirected_tty_write,True,True,unchanged,,,
 release_pages,True,True,unchanged,,,
 release_task,True,True,unchanged,,,
-relocate_vma_down,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+relocate_vma_down,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
 remove_entity_load_avg,True,True,unchanged,,,
 remove_vma,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 restore_altstack,True,True,unchanged,,,
@@ -788,7 +788,7 @@ run_timer_softirq,False,True,lost,types: unmaterialized native function address,
 rw_verify_area,True,True,unchanged,,,
 sane_fdtable_size,True,True,unchanged,,,
 save_fpregs_to_fpstate,False,False,unchanged,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,"opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
-sched_balance_rq,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set cpu_util: source ABI differs from matching-image FUNC_PROTO
+sched_balance_rq,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set cpu_util: source ABI differs from matching-image FUNC_PROTO
 sched_balance_softirq,True,True,unchanged,,,
 sched_balance_trigger,True,True,unchanged,,,
 sched_cgroup_fork,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
@@ -798,7 +798,7 @@ sched_tick,False,False,unchanged,types: LLVM ERROR: unresolved indirect call tar
 sched_ttwu_pending,True,True,unchanged,,,
 sched_use_asym_prio,True,True,unchanged,,,
 schedule,True,True,unchanged,,,
-schedule_tail,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
+schedule_tail,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
 schedule_timeout,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
 select_collect,True,True,unchanged,,,
 select_task_rq_fair,True,True,unchanged,,,
@@ -822,11 +822,11 @@ set_root.14227,True,True,unchanged,,,
 set_task_cpu,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_migrate_task: unmaterialized native function address in global initializer __tracepoint_sched_migrate_task
 set_task_max_allowed_capacity,True,True,unchanged,,,
 set_tracefs_inode_owner,True,True,unchanged,,,
-setattr_copy,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+setattr_copy,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
 setattr_prepare,True,True,unchanged,,,
 setattr_should_drop_sgid,True,True,unchanged,,,
 setattr_should_drop_suidgid,True,True,unchanged,,,
-setup_arg_pages,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+setup_arg_pages,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
 setup_mnt,True,True,unchanged,,,
 setup_new_exec,True,True,unchanged,,,
 shmem_alloc_inode,True,True,unchanged,,,
@@ -836,7 +836,7 @@ shmem_file_read_iter,True,True,unchanged,,,
 shmem_file_splice_read,True,True,unchanged,,,
 shmem_free_fc,True,True,unchanged,,,
 shmem_get_folio_gfp,True,True,unchanged,,,
-shmem_get_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+shmem_get_inode,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
 shmem_get_unmapped_area,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
 shmem_getattr,True,True,unchanged,,,
 shmem_init_fs_context,True,True,unchanged,,,
@@ -845,7 +845,7 @@ shmem_mmap_prepare,True,True,unchanged,,,
 shmem_parse_monolithic,True,True,unchanged,,,
 shmem_parse_one,True,True,unchanged,,,
 shmem_reserve_inode,True,True,unchanged,,,
-shmem_symlink,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+shmem_symlink,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
 shrink_dcache_tree,True,True,unchanged,,,
 shrink_dentry_list,True,True,unchanged,,,
 sigaction_compat_abi,True,True,unchanged,,,
@@ -856,8 +856,8 @@ simple_lookup,True,True,unchanged,,,
 simple_offset_add,False,False,unchanged,codegen: unsupported argument ABI,V,too many arguments or unsupported stack arguments
 simple_read_from_buffer,True,True,unchanged,,,
 simple_setattr,True,True,unchanged,,,
-slab_alloc_node,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set alloc_from_pcs: source ABI differs from matching-image FUNC_PROTO
-slab_free,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_to_pcs: source ABI differs from matching-image FUNC_PROTO
+slab_alloc_node,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set alloc_from_pcs: source ABI differs from matching-image FUNC_PROTO
+slab_free,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set free_to_pcs: source ABI differs from matching-image FUNC_PROTO
 special_mapping_close,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 special_mapping_fault,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 splice_direct_to_actor,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
@@ -890,7 +890,7 @@ tick_periodic,True,True,unchanged,,,
 timekeeping_update_from_shadow,True,True,unchanged,,,
 timestamp_truncate,True,True,unchanged,,,
 tlb_finish_mmu,True,True,unchanged,,,
-tlb_flush_mmu,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO
+tlb_flush_mmu,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO
 tlb_remove_table,True,True,unchanged,,,
 tlb_table_flush,True,True,unchanged,,,
 to_shrink_list,True,True,unchanged,,,
@@ -898,7 +898,7 @@ touch_atime,False,False,unchanged,types: LLVM ERROR: unresolved indirect call ta
 tracefs_d_revalidate,True,True,unchanged,,,
 tracefs_permission,True,True,unchanged,,,
 tracefs_setattr,True,True,unchanged,,,
-trackpoint_detect,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO
+trackpoint_detect,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO
 truncate_inode_pages_final,True,True,unchanged,,,
 truncate_inode_pages_range,False,False,unchanged,codegen: BPF stack limit exceeded,U,BPF stack limit exceeded
 truncate_pagecache,True,True,unchanged,,,
@@ -926,7 +926,7 @@ unlink_file_vma_batch_add,True,True,unchanged,,,
 unlink_file_vma_batch_process,True,True,unchanged,,,
 unlock_page,True,True,unchanged,,,
 unmap_mapping_pages,True,True,unchanged,,,
-unmap_region,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+unmap_region,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
 unmap_vmas,True,True,unchanged,,,
 unmapped_area_topdown,True,True,unchanged,,,
 unshare_fd,True,True,unchanged,,,
@@ -946,18 +946,18 @@ update_rq_clock,True,True,unchanged,,,
 update_rt_rq_load_avg,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_pelt_rt_tp: unmaterialized native function address in global initializer __tracepoint_pelt_rt_tp
 update_se,False,True,lost,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_sched_stat_runtime: unmaterialized native function address in global initializer __tracepoint_sched_stat_runtime
 update_vsyscall,True,True,unchanged,,,
-update_wall_time,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO
+update_wall_time,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO
 uprobe_clear_state,True,True,unchanged,,,
 uprobe_copy_process,True,True,unchanged,,,
 uprobe_deny_signal,True,True,unchanged,,,
 uprobe_end_dup_mmap,True,True,unchanged,,,
-uprobe_free_utask,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO
-uprobe_mmap,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO
+uprobe_free_utask,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO
+uprobe_mmap,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO
 uprobe_munmap,True,True,unchanged,,,
 uprobe_start_dup_mmap,True,True,unchanged,,,
 user_disable_single_step,True,True,unchanged,,,
 user_path_at,True,True,unchanged,,,
-va_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO
+va_alloc,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO
 vdso_fault,True,True,unchanged,,,
 vfs_create_mount,True,True,unchanged,,,
 vfs_fstatat,True,True,unchanged,,,
@@ -974,8 +974,8 @@ vfs_statx_path,True,True,unchanged,,,
 vfs_write,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation
 vm_area_alloc,True,True,unchanged,,,
 vm_area_dup,True,True,unchanged,,,
-vm_area_free,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
-vm_brk_flags,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+vm_area_free,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+vm_brk_flags,False,False,unchanged,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
 vm_mmap_pgoff,False,False,unchanged,types: unmaterialized native function address,SC,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
 vm_normal_page,True,True,unchanged,,,
 vm_stat_account,True,True,unchanged,,,

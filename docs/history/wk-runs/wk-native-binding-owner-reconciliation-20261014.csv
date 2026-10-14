@@ -1,0 +1,11 @@
+cohort,owner,previous,current,net
+181433Z retained verdicts,P,14,244,230
+181433Z retained verdicts,SC,294,127,-167
+181433Z retained verdicts,U,40,40,0
+181433Z retained verdicts,V,571,508,-63
+200028Z root compilation,P,7,68,61
+200028Z root compilation,SC,224,224,0
+200028Z root compilation,U,3,3,0
+200028Z root compilation,V,74,13,-61
+controls,host tests,15,15,0
+controls,scoped consumer tests,32,32,0

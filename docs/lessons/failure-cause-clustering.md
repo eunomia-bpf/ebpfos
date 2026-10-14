@@ -295,3 +295,11 @@ any admission flag or launching KVM. Compressed readback and controls are in
 `results/wk-busybox-open-scope-20261014T093522Z/blocker-frontier/`.
 
 The [V scalar-result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md) initially inherits an older 27-root selector while its new input extraction contains 81 roots. The first diagnostic compilation is excluded; the corrected complete group is checked in KVM. `results/v-native-scalar-results-20261014/checks.tar.gz` retains `scope-first.py`, its 27 records and the final manifest assertion. Check selected names against the cause manifest before measuring.
+
+The [October 14 native-owner reconciliation/CSVs](../history/wk-runs/wk-native-binding-owner-reconciliation-20261014.md)
+finds that stage-based defaults leave 167 native binding and 63 source/image
+ABI stops with SC/V after P takes those groups. Assign the explicit causes
+to P before broad ABI/type fallbacks. Indirect sets and callable values stay
+SC; pointer proofs and general BPF argument lowering stay V. Fifteen host
+controls pass; the retained verdict flags and normalized cause rank are
+unchanged. An owner reassignment is not admission progress.

@@ -1,0 +1,1228 @@
+cohort,function,cause,previous_owner,current_owner,compiled,own_body_admitted,closure_complete
+181433Z retained verdicts,____fput,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,___d_drop,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,___slab_alloc,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,___task_rq_lock,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,__alloc_frozen_pages_noprof,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__anon_vma_interval_tree_augment_rotate,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,__anon_vma_prepare,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__cleanup_sighand,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__common_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__d_alloc,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__d_free,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__d_instantiate,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__d_lookup,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__d_lookup_rcu,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__d_lookup_unhash,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__d_rehash,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,__default_send_IPI_dest_field,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__dentry_kill,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__dequeue_entity,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,__dequeue_signal,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__do_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__do_pipe_flags,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__do_wait,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__enqueue_entity,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__filename_parentat,btf_metadata: pointer store: stored value is not a BTF pointer,V,V,True,False,False
+181433Z retained verdicts,__flush_smp_call_function_queue,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__folio_batch_add_and_move,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,__follow_mount_rcu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__fput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__fput_deferred,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__free_frozen_pages,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__free_slab,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,V,True,False,False
+181433Z retained verdicts,__fs_parse,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__get_file_rcu,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,__get_unmapped_area,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__get_user_pages,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__get_vm_area_node,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__handle_irq_event_percpu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__hrtimer_run_queues,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__hrtimer_setup,global_linkage: callback function not static,V,V,True,False,False
+181433Z retained verdicts,__i8042_command,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__kernel_read,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__kmalloc_cache_node_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__kmalloc_cache_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__kmalloc_node_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__kmalloc_node_track_caller_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__kmalloc_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__kmem_cache_free_bulk,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,__kvmalloc_node_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__legitimize_mnt,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,__legitimize_path,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__lookup_mnt,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,__lookup_slow,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__mark_inode_dirty,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__mmap_complete,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__mmdrop,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__mod_zone_page_state,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,__note_gp_changes,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__ns_ref_active_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__ns_ref_active_put,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__page_cache_release,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__pmd_alloc,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__ps2_command,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,__pte_alloc,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__ptrace_may_access,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,__pud_alloc,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__put_anon_vma,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__put_cred,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__put_unused_fd,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__remove_hrtimer,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__remove_shared_vm_struct,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,__resched_curr,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__sched_balance_update_blocked_averages,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__sched_fork,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__send_signal_locked,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__set_current_blocked,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,__set_task_blocked,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__set_task_comm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__sigqueue_free,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__smp_call_single_queue,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__split_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__start_dirop,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__sysvec_apic_timer_interrupt,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__sysvec_call_function_single,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__task_pid_nr_ns,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,V,True,False,False
+181433Z retained verdicts,__timekeeping_advance,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__tlb_gather_mmu,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,__tlb_remove_folio_pages_size,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,__traverse_mounts,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__try_to_del_timer_sync,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,__uart_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__unlock_mount,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,__update_load_avg_blocked_se,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__update_load_avg_cfs_rq,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__update_load_avg_se,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__vfs_getxattr,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__vm_enough_memory,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__vm_munmap,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__vma_link_file,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,__vma_start_exclude_readers,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__vma_start_write,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__vmalloc_node_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__vmalloc_node_range_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__vmap_pages_range_noflush,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__vmf_anon_prepare,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,__wake_up_bit,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__wake_up_common,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__wake_up_common_lock,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_arch_prctl,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,U,True,False,False
+181433Z retained verdicts,__x64_sys_brk,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__x64_sys_clone,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_close,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_dup2,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__x64_sys_execve,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,__x64_sys_exit_group,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,U,True,False,False
+181433Z retained verdicts,__x64_sys_fcntl,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,__x64_sys_getppid,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_getrandom,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_mmap,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,__x64_sys_mount,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_newfstatat,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_newuname,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__x64_sys_openat,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_prctl,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__x64_sys_prlimit64,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,__x64_sys_rt_sigaction,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_rt_sigreturn,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,P,False,False,False
+181433Z retained verdicts,__x64_sys_sendfile64,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_symlink,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__x64_sys_wait4,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,__zap_vma_range,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,_get_random_bytes,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,_install_special_mapping,types: unmaterialized native function address,SC,SC,False,False,False
+181433Z retained verdicts,_raw_spin_lock,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_lock_irq,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_lock_irqsave,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_trylock,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_unlock,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_unlock_irq,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_spin_unlock_irqrestore,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_write_lock_irq,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,_raw_write_unlock_irq,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,account_process_tick,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,acct_arg_size,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,activate_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,add_device_randomness,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,add_interrupt_randomness,btf_prototype: arg## fixed memory cannot erase typed write authority,V,V,True,False,False
+181433Z retained verdicts,add_wait_queue,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,alloc_bprm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,alloc_empty_file,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,alloc_fd,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,alloc_file,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,V,True,False,False
+181433Z retained verdicts,alloc_file_clone,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,alloc_file_pseudo,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,alloc_from_pcs,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,alloc_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,alloc_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,alloc_new_pud,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,alloc_pid,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,alloc_pipe_info,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,alloc_vfsmnt,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,alloc_vmap_area,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,anon_pipe_buf_release,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,anon_pipe_put_page,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,anon_pipe_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,anon_pipe_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,anon_vma_clone,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,anon_vma_fork,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,anon_vma_interval_tree_insert,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,anon_vma_interval_tree_remove,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,apic_ack_edge,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,apic_ack_irq,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,arch_do_signal_or_restart,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,arch_get_unmapped_area_topdown,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,arch_scale_freq_tick,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,arch_uprobe_clear_state,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,atime_needs_update,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,attach_entity_load_avg,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,attach_recursive_mnt,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,autoremove_wake_function,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,begin_new_exec,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,blake2s_compress,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,blake2s_update,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,V,True,False,False
+181433Z retained verdicts,bprm_execve,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,calculate_sigpending,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,call_function_single_prep_ipi,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,call_proc_get_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,call_rcu,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,call_timer_fn,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,cap_bprm_creds_from_file,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,cap_capable,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,cap_mmap_addr,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,cap_task_prctl,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,change_protection,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,check_brk_limits,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,child_wait_callback,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,choose_idle_cpu,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,chrdev_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,clockevents_program_event,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,commit_creds,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,commit_merge,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,complete_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,copy_creds,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,copy_files,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,copy_fpstate_to_sigframe,"assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,P,False,False,False
+181433Z retained verdicts,copy_from_kernel_nofault,verifier_limit: The sequence of # jumps is too complex.,U,U,True,False,False
+181433Z retained verdicts,copy_fs,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,copy_fs_struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,copy_mm,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,copy_namespaces,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,copy_oom_score_adj,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,copy_page_range,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,copy_process,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,P,False,False,False
+181433Z retained verdicts,copy_sighand,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,copy_signal,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,copy_string_kernel,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,copy_strings,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,V,True,False,False
+181433Z retained verdicts,copy_thread,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,count,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,V,True,False,False
+181433Z retained verdicts,count_mounts,verifier_limit: The sequence of # jumps is too complex.,U,U,True,False,False
+181433Z retained verdicts,cp_new_stat,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,cpu_util,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,cputime_adjust,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,create_elf_tables,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",P,P,False,False,False
+181433Z retained verdicts,create_init_stack_vma,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,create_pipe_files,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,crng_make_state,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,d_add,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,d_alloc,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,d_alloc_parallel,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,d_find_any_alias,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,d_instantiate,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,d_invalidate,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,d_lookup,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,d_lru_add,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,d_lru_del,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,d_make_persistent,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,d_path,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,d_same_name,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,d_set_mounted,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,d_splice_alias_ops,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,d_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,deactivate_super,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,default_send_IPI_single_phys,btf_prototype: arg## scalar exceeds declared global maximum #,V,V,True,False,False
+181433Z retained verdicts,delayed_put_pid,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,delayed_put_task_struct,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,delayed_uprobe_remove,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,dentry_free,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,dentry_needs_remove_privs,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,dentry_unlink_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,dequeue_entities,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,dequeue_signal,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,dequeue_task_fair,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,destroy_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,detach_if_pending,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,detach_task_ctx_data,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,devtmpfs_get_tree,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,devtmpfs_init_fs_context,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,direct_file_splice_eof,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,direct_splice_actor,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,disassociate_ctty,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,dl_server_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,dl_server_update_idle,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,do_add_mount,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,do_arch_prctl_64,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,P,False,False,False
+181433Z retained verdicts,do_brk_flags,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,do_close_on_exec,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,do_dec_rlimit_put_ucounts,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,do_dentry_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,do_dup2,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,do_execveat_common,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,do_exit,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,do_file_open,btf_metadata: pointer store: stored value is not a BTF pointer,V,V,True,False,False
+181433Z retained verdicts,do_getname,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,do_group_exit,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,U,True,False,False
+181433Z retained verdicts,do_idle,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,do_lock_mount,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,do_mmap,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,do_mount,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,do_mprotect_pkey,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,do_new_mount,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,do_notify_parent,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,do_open_execat,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,do_output_char,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,do_pipe2,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,do_prlimit,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,do_readlinkat,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,do_sendfile,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,do_sigaction,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,do_sigaltstack,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,do_splice_direct_actor,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,do_splice_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,do_sys_open,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,do_sys_openat2,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,do_task_dead,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,do_truncate,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,do_vmi_align_munmap,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,do_vmi_munmap,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,do_wait,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,down_read,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,down_read_killable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,down_read_trylock,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,down_write,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,down_write_killable,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,downgrade_write,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,dput,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,dput_to_list,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,dup_fd,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,dup_mm_exe_file,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,dup_mmap,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,dup_task_struct,assembly: typed CPU/context storage binding required,U,U,False,False,False
+181433Z retained verdicts,dup_user_cpus_ptr,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,elf_load,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,end_creating_path,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,end_dirop,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,enqueue_task_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,enqueue_timer,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,evict,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,exact_lock,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,exec_mmap,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,exec_task_namespaces,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,exit_files,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,exit_fs,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,exit_mmap,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,exit_robust_list,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,exit_signals,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,exit_tasks_rcu_finish,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,exit_tasks_rcu_start,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,expand_downwards,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,expand_files,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,f_dupfd,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,fc_mount,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,fd_install,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,fdget,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,fdget_pos,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,fdget_raw,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,file_close_fd,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,file_close_fd_locked,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,file_f_owner_release,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,file_init_path,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,file_tty_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,filemap_get_entry,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,filemap_map_pages,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,filename_create,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,filename_lookup,btf_metadata: pointer store: stored value is not a BTF pointer,V,V,True,False,False
+181433Z retained verdicts,filename_symlinkat,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,filp_flush,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,finalize_exec,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,find_extend_vma_locked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,find_filesystem,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,find_mergeable_anon_vma,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,find_submount,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,find_task_by_pid_ns,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,find_vmap_area,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,finish_dput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,finish_fault,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,finish_rcuwait,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,finish_swait,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,finish_task_switch,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,finish_wait,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,flush_sigqueue,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,flush_sigqueue_mask,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,flush_thread,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,flush_tlb_batched_pending,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,flush_tlb_func,assembly: typed CPU/context storage binding required,U,U,False,False,False
+181433Z retained verdicts,flush_tlb_mm_range,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,P,False,False,False
+181433Z retained verdicts,folio_activate,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,folio_add_file_rmap_ptes,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,folio_add_lru_vma,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,folio_add_new_anon_rmap,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,folio_batch_move_lru,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,folio_mark_accessed,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,folio_remove_rmap_ptes,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,folios_put_refs,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,fpregs_mark_activate,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,fpu__clear_user_states,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,P,False,False,False
+181433Z retained verdicts,fpu__drop,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,P,False,False,False
+181433Z retained verdicts,fpu__restore_sig,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,P,False,False,False
+181433Z retained verdicts,fpu_clone,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,fpu_flush_thread,btf_prototype: arg## fixed memory cannot erase typed write authority,V,V,True,False,False
+181433Z retained verdicts,fput,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,fput_close,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,fput_close_sync,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,free_bprm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_frozen_page_commit,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,free_fs_struct,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,free_inode_nonrcu,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,free_pages,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_percpu,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_pgd_range,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_pgtables,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,free_pid,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_pipe_info,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,free_slab,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,free_tail_page_prepare,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,free_to_partial_list,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,free_to_pcs,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,free_uid,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,free_unref_folios,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,free_vmap_area_rb_augment_cb_rotate,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,futex_cleanup,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,futex_cleanup_begin,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,futex_exec_release,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,futex_exit_release,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,futex_hash_free,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,generic_fillattr,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,generic_permission,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,generic_update_time,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,genius_detect,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,get_arg_page,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,get_free_pages_noprof,pointer_provenance: Possibly NULL pointer passed to trusted arg3,V,V,True,False,False
+181433Z retained verdicts,get_fs_type,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,get_mm_exe_file,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,get_mountpoint,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,get_old_pud,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,get_page_from_freelist,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,get_pid_task,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,V,True,False,False
+181433Z retained verdicts,get_random_bytes_user,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,get_random_u16,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,V,True,False,False
+181433Z retained verdicts,get_random_u32,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,V,True,False,False
+181433Z retained verdicts,get_random_u64,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,V,True,False,False
+181433Z retained verdicts,get_sigframe,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,get_signal,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,get_task_exe_file,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,get_task_pid,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,get_user_pages_remote,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,get_vfs_caps_from_disk,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,graft_tree,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,gup_vma_lookup,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,handle_dots,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,handle_edge_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,handle_irq_event,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,handle_irq_event_percpu,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,handle_mm_fault,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,handle_softirqs,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,has_pid_permissions,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,hrtimer_active,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,hrtimer_reprogram,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,hrtimer_run_queues,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,hrtimer_setup,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,hrtimer_start_range_ns,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,hrtimer_try_to_cancel,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,i8042_command,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,i8042_handle_data,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,i8042_interrupt,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,i_callback,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,igrab,return_abi: At subprogram exit the register # is not a scalar value (mem),V,V,True,False,False
+181433Z retained verdicts,in_group_p,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,inc_rlimit_get_ucounts,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",V,V,True,False,False
+181433Z retained verdicts,init_dl_entity,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,init_once.15498,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,inode_init_owner,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,inode_io_list_del,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,inode_newsize_ok,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,inode_permission,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,inode_set_ctime_current,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,inode_set_ctime_to_ts,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,inode_update_time,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,inode_wait_for_writeback,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,input_set_capability,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,insert_vm_struct,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,insert_vmap_area,other: # is ptr_rb_node invalid negative access: off=-#,V,V,True,False,False
+181433Z retained verdicts,insert_vmap_area_augment,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,V,True,False,False
+181433Z retained verdicts,internal_add_timer,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,invoke_rcu_core,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,iput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,irq_can_handle_pm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,irq_chip_ack_parent,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,irq_exit_rcu,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,iter_file_splice_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,kernel_clone,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kernel_fpu_begin_mask,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,P,False,False,False
+181433Z retained verdicts,kernel_init_pages,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,kernel_read,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,kernel_wait4,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,kernfs_dop_revalidate,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kernfs_iop_permission,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,kernfs_refresh_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,kfree,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kfree_link,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,kick_pool,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kick_process,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,kill_fasync,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kill_orphaned_pgrp,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,kmem_cache_alloc_from_sheaf_noprof,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kmem_cache_alloc_lru_noprof,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kmem_cache_alloc_node_noprof,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kmem_cache_alloc_noprof,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kmem_cache_free,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,kmem_cache_free_bulk,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,kmem_cache_prefill_sheaf,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,kmem_cache_return_sheaf,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,kobj_lookup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,kstrdup,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,ksys_dup3,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,ksys_mmap_pgoff,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,ksys_read,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,ksys_write,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,ktime_expiry_to_cycles,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,ktime_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,ktime_get_coarse_real_ts64_mg,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,ktime_get_update_offsets_now,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,ktime_get_with_offset,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,kvfree,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,kvfree_call_rcu,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,ldsem_down_read,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,legitimize_root,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,link_path_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,list_lru_add,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,list_lru_del,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,load_elf_binary,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,load_elf_phdrs,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,load_script,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,lock_for_kill,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,lock_hrtimer_base,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,lock_mm_and_find_vma,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,lock_timer_base,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,lock_vma_under_rcu,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,lookup_constant,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,V,True,False,False
+181433Z retained verdicts,lookup_dcache,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,lookup_fast,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,lookup_mnt,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,lookup_one_qstr_excl,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,lookup_open,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,lookup_slow,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,lru_activate,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,lru_add,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,lru_add_drain_cpu,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,make_visible,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,map_anon_folio_pte_nopf,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,map_anon_folio_pte_pf,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,map_vdso,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,may_create_dentry,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,may_expand_vm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,may_open,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,may_setattr,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,maybe_free_mountpoint,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,memdup_user,pointer_provenance: nonzero byte count requires a non-NULL buffer,V,V,True,False,False
+181433Z retained verdicts,memfd_check_seals_mmap,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,memory_open,types: unmaterialized native function address,SC,SC,False,False,False
+181433Z retained verdicts,migrate_task_rq_fair,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mlock_drain_local,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,mlock_future_ok,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,mm_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,mm_get_unmapped_area_vmflags,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,mm_init,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mm_release,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,mmap_action_complete,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,mmap_action_prepare,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mmap_read_lock_maybe_expand,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,mmap_region,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,mnt_add_to_ns,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mnt_drop_write,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mnt_get_write_access,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,mnt_put_write_access,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,mnt_want_write,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,mnt_warn_timestamp_expiry,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,mntput_no_expire,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,V,True,False,False
+181433Z retained verdicts,mod_node_page_state,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,V,True,False,False
+181433Z retained verdicts,mount_capable,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,mount_too_revealing,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,move_page_tables,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,mprotect_fixup,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,mprotect_folio_pte_batch,verifier_limit: The sequence of # jumps is too complex.,U,U,True,False,False
+181433Z retained verdicts,mutex_trylock,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,n_tty_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,name_to_int,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,namespace_unlock,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,nd_jump_link,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,nd_jump_root,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,new_inode,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,new_slab,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,next_uptodate_folio,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,note_gp_changes,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,note_interrupt,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,notifier_call_chain,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,notify_change,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,override_release,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,page_cache_pipe_buf_confirm,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,page_cache_pipe_buf_release,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,path_get,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,path_init,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,path_lookupat,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,path_mount,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,path_openat,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,path_parentat,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,path_put,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,pcpu_alloc_area,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,pcpu_alloc_noprof,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,pcpu_block_refresh_hint,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,pcpu_block_update_hint_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,pcpu_chunk_refresh_hint,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,pcpu_chunk_relocate,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pcpu_find_block_fit,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,pcpu_free_area,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,pcpu_next_fit_region,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pcpu_next_md_free_region,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,perf_adjust_freq_unthr_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,perf_event_comm,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,perf_event_exec,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,perf_event_exit_task,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,perf_event_exit_task_context,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,perf_event_fork,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,perf_event_init_task,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,perf_event_mmap,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,perf_event_namespaces,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,perf_event_task,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,perf_event_task_tick,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,perf_lock_task_context,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,perf_pin_task_context,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,pgd_alloc,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pgd_free,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pick_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,pick_next_entity,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pick_next_task_fair,types: unmaterialized native function address,SC,SC,False,False,False
+181433Z retained verdicts,pick_task_fair,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,pid_revalidate,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pid_vnr,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,V,True,False,False
+181433Z retained verdicts,pidfs_add_pid,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pidfs_exit,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,pidfs_free_pid,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pidfs_remove_pid,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,pipe_lock,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,pipe_release,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pipe_unlock,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pmd_install,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,post_init_entity_util_avg,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,prep_compound_page,pointer_provenance: # bitwise operator |= on pointer prohibited,V,V,True,False,False
+181433Z retained verdicts,prep_new_page,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,prepare_creds,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,prepare_to_swait_event,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,prepare_to_wait_event,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,prepend,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,prepend_name,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,prepend_path,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,proc_alloc_inode,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,proc_evict_inode,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_exe_link,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_free_inode,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,proc_invalidate_siblings_dcache,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,proc_pid_evict_inode,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,proc_pid_get_link,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_pid_instantiate,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_pid_lookup,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_pid_make_base_inode,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_pid_make_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,proc_pid_permission,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_pid_readlink,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_pident_instantiate,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_pident_lookup,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_root_lookup,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,proc_self_get_link,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,proc_tgid_base_lookup,types: unmaterialized native function address,SC,SC,False,False,False
+181433Z retained verdicts,process_echoes,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,process_timeout,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,ps2_command,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,ps2_do_sendbyte,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,ps2_handle_response,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,ps2_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,ps2pp_detect,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,psmouse_apply_defaults,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,psmouse_pre_receive_byte,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,psmouse_try_protocol,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,pte_alloc_one,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,pte_offset_map_lock,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,pte_offset_map_rw_nolock,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,ptep_clear_flush,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,ptrace_may_access,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,put_arg_page,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,put_files_struct,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,put_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,put_pid,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,V,True,False,False
+181433Z retained verdicts,put_pipe_info,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,put_prev_task_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,put_prev_task_idle,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,put_task_stack,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,put_task_struct_rcu_user,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,put_ucounts,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,putname,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,queued_spin_lock_slowpath,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,raise_softirq,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,rcu_accelerate_cbs,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,rcu_advance_cbs,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,rcu_core,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,rcu_gp_cleanup,offset_bounds: value -# makes map_value pointer be out of bounds,V,V,True,False,False
+181433Z retained verdicts,rcu_gp_fqs_loop,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,rcu_gp_init,offset_bounds: value -# makes map_value pointer be out of bounds,V,V,True,False,False
+181433Z retained verdicts,rcu_gp_kthread_wake,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,rcu_note_context_switch,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,rcu_qs,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,U,True,False,False
+181433Z retained verdicts,rcu_report_qs_rdp,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,rcu_report_qs_rnp,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,rcu_sched_clock_irq,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,rcu_segcblist_extract_done_cbs,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,rcu_stall_kick_kthreads,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,rcu_start_this_gp,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,rcu_watching_snap_save,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,recalc_sigpending,btf_prototype: arg## fixed memory cannot erase typed write authority,V,V,True,False,False
+181433Z retained verdicts,redirected_tty_write,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,release_pages,btf_prototype: Arg## type UNION in <function>() is not supported yet.,V,V,True,False,False
+181433Z retained verdicts,release_task,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,relocate_vma_down,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,remove_entity_load_avg,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,remove_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,restore_altstack,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,restore_fpregs_from_fpstate,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,P,False,False,False
+181433Z retained verdicts,restore_nameidata,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,ret_from_fork,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,run_timer_softirq,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,save_fpregs_to_fpstate,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,P,False,False,False
+181433Z retained verdicts,sched_balance_rq,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,sched_balance_softirq,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,sched_cgroup_fork,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,sched_exec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,sched_fork,types: unmaterialized native function address,SC,SC,False,False,False
+181433Z retained verdicts,sched_tick,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,sched_ttwu_pending,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,sched_use_asym_prio,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,schedule,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,schedule_tail,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,schedule_timeout,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,select_collect,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,select_task_rq_fair,btf_metadata: pointer store: stored value is not a BTF pointer,V,V,True,False,False
+181433Z retained verdicts,serial8250_default_handle_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serial8250_handle_irq,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,serial8250_handle_irq_locked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serial8250_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serial8250_modem_status,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serial8250_start_tx,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serial8250_tx_chars,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,serio_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,set_cred_ucounts,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,set_dumpable,loop_bound: infinite loop detected at insn #,U,U,True,False,False
+181433Z retained verdicts,set_mm_exe_file,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,set_next_task_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,set_next_task_idle,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,set_personality_64bit,other: # cannot write into rdonly_untrusted_mem,V,V,True,False,False
+181433Z retained verdicts,set_pte_range,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,set_root.14227,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,set_task_cpu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,set_task_max_allowed_capacity,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,setattr_copy,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,setattr_prepare,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,setattr_should_drop_sgid,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,setattr_should_drop_suidgid,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,setup_arg_pages,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,setup_mnt,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,setup_new_exec,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_alloc_inode,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,shmem_fault,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,shmem_file_read_iter,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,shmem_file_splice_read,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,shmem_free_fc,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,shmem_get_folio_gfp,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_get_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,shmem_get_unmapped_area,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,shmem_getattr,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,shmem_init_fs_context,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_init_inode,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,shmem_mmap_prepare,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_parse_monolithic,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,shmem_parse_one,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_reserve_inode,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shmem_symlink,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,shrink_dcache_tree,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,shrink_dentry_list,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,sighand_ctor,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,signal_setup_done,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,U,True,False,False
+181433Z retained verdicts,signal_wake_up_state,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,simple_lookup,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,simple_offset_add,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,simple_read_from_buffer,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,V,True,False,False
+181433Z retained verdicts,simple_setattr,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,slab_alloc_node,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,slab_free,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,special_mapping_close,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,special_mapping_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,splice_direct_to_actor,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,splice_file_to_pipe,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,splice_folio_into_pipe,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,splice_from_pipe_next,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,start_dl_timer,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,start_thread,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,P,False,False,False
+181433Z retained verdicts,step_into_slowpath,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,strndup_user,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,swake_up_locked,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,swake_up_one,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,switch_fpu_return,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,switch_mm_irqs_off,assembly: typed CPU/context storage binding required,U,U,False,False,False
+181433Z retained verdicts,switch_task_namespaces,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,sync_lazytime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,task_clear_jobctl_pending,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,task_dead_fair,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,task_dump_owner,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,task_fork_fair,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,task_tick_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,task_tick_idle,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,task_work_add,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,task_work_run,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,tear_down_vmas,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,thread_group_cputime,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,tick_handle_periodic,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,tick_periodic,pointer_provenance: # invalid mem access '<symbol>',V,V,True,False,False
+181433Z retained verdicts,timekeeping_update_from_shadow,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,tlb_finish_mmu,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,tlb_flush_mmu,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,tlb_remove_table,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,tlb_table_flush,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,to_shrink_list,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,touch_atime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,tracefs_permission,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,tracefs_setattr,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,trackpoint_detect,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,truncate_inode_pages_final,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,truncate_inode_pages_range,codegen: BPF stack limit exceeded,U,U,False,False,False
+181433Z retained verdicts,truncate_pagecache,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,V,True,False,False
+181433Z retained verdicts,truncate_setsize,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,try_grab_folio,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,V,True,False,False
+181433Z retained verdicts,try_release_thread_stack_to_cache,assembly: typed CPU/context storage binding required,U,U,False,False,False
+181433Z retained verdicts,try_to_unlazy,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,try_to_wake_up,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,tsc_verify_tsc_adjust,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,ttwu_do_activate,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,ttwu_queue_wakelist,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,tty_kref_put,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,tty_ldisc_ref_wait,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,tty_port_default_wakeup,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,tty_port_tty_get,memory_alignment: misaligned access off (#; #)+# size #,V,V,True,False,False
+181433Z retained verdicts,tty_update_time,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,tty_wakeup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,tty_write_lock,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,uart_flush_chars,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,uart_start,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,uart_write,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,uart_write_room,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,unlink_anon_vmas,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,unlink_file_vma_batch_add,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,unlink_file_vma_batch_process,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,unlock_page,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,unmap_mapping_pages,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,unmap_region,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,unmap_vmas,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,unmapped_area_topdown,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,unshare_fd,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,unshare_files,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,unshare_sighand,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,unwind_deferred_task_exit,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,up_read,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,True,False,False
+181433Z retained verdicts,up_write,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,True,False,False
+181433Z retained verdicts,update_curr,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,update_curr_dl_se,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_deadline,btf_prototype: arg## fixed memory cannot erase typed write authority,V,V,True,False,False
+181433Z retained verdicts,update_dl_rq_load_avg,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_group_capacity,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_other_load_avgs,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_process_times,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_rq_clock,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,update_rt_rq_load_avg,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_se,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,update_vsyscall,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,update_wall_time,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,uprobe_clear_state,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,uprobe_copy_process,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,uprobe_deny_signal,other: pointer store: destination is not writable,V,V,True,False,False
+181433Z retained verdicts,uprobe_end_dup_mmap,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,V,True,False,False
+181433Z retained verdicts,uprobe_free_utask,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,uprobe_mmap,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,uprobe_munmap,pointer_provenance: # invalid mem access 'mem_or_null',V,V,True,False,False
+181433Z retained verdicts,uprobe_start_dup_mmap,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,V,True,False,False
+181433Z retained verdicts,user_disable_single_step,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,user_path_at,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,va_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,vdso_fault,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,vfs_create_mount,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,vfs_fstatat,other: # type=scalar expected=fp,V,V,True,False,False
+181433Z retained verdicts,vfs_get_tree,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_getattr_nosec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_parse_fs_param,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_parse_fs_param_source,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,vfs_parse_fs_qstr,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,vfs_parse_monolithic_sep,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_readlink,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vfs_statx,ownership: # must be referenced or trusted,U,U,True,False,False
+181433Z retained verdicts,vfs_statx_path,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,vfs_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,vm_area_alloc,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vm_area_dup,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vm_area_free,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,vm_brk_flags,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,False,False
+181433Z retained verdicts,vm_mmap_pgoff,codegen: unsupported argument ABI,V,V,False,False,False
+181433Z retained verdicts,vm_normal_page,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vm_unmapped_area,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,vma_complete,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vma_expand,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,vma_interval_tree_insert,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,vma_interval_tree_insert_after,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,vma_interval_tree_remove,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,vma_link,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,V,True,False,False
+181433Z retained verdicts,vma_link_file,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,vma_merge_new_range,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,vma_modify,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,vma_modify_flags,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vma_prepare,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,vma_shrink,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,vms_complete_munmap_vmas,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,vms_gather_munmap_vmas,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,V,True,False,False
+181433Z retained verdicts,wait_consider_task,unresolved_symbol: unresolved extern or call binding,SC,P,True,False,False
+181433Z retained verdicts,wait_for_space,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,wake_up_new_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,wakeup_preempt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,False,False
+181433Z retained verdicts,wakeup_preempt_idle,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+181433Z retained verdicts,woken_wake_function,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,V,True,False,False
+181433Z retained verdicts,would_dump,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,wq_worker_running,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,wq_worker_sleeping,pointer_provenance: # invalid mem access 'scalar',V,V,True,False,False
+181433Z retained verdicts,x64_setup_rt_frame,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,P,False,False,False
+181433Z retained verdicts,xattr_resolve_name,verifier_limit: The sequence of # jumps is too complex.,U,U,True,False,False
+181433Z retained verdicts,zap_other_threads,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,V,True,False,False
+200028Z root compilation,__alloc_frozen_pages_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__common_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__d_alloc,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__dentry_kill,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__do_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__flush_smp_call_function_queue,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__follow_mount_rcu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__fput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__free_frozen_pages,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__fs_parse,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__get_unmapped_area,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__get_vm_area_node,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,__handle_irq_event_percpu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__hrtimer_run_queues,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__kernel_read,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__kmalloc_cache_node_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__kmalloc_cache_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__kmalloc_node_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__kmalloc_node_track_caller_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__kmalloc_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__kvmalloc_node_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__lookup_slow,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__mark_inode_dirty,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__ns_ref_active_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__ns_ref_active_put,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__resched_curr,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__sched_balance_update_blocked_averages,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__send_signal_locked,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__set_task_blocked,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__set_task_comm,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__smp_call_single_queue,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__split_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__sysvec_apic_timer_interrupt,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__sysvec_call_function_single,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__timekeeping_advance,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__traverse_mounts,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__uart_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__update_load_avg_blocked_se,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__update_load_avg_cfs_rq,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__update_load_avg_se,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__vfs_getxattr,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__vm_munmap,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__vma_start_exclude_readers,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__vmalloc_node_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__vmalloc_node_range_noprof,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__wake_up_common,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__x64_sys_brk,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__x64_sys_dup2,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__x64_sys_execve,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,__x64_sys_fcntl,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,__x64_sys_mmap,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,__x64_sys_prctl,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,__x64_sys_rt_sigreturn,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,P,False,pending,pending
+200028Z root compilation,__zap_vma_range,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,_install_special_mapping,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,acct_arg_size,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,activate_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,alloc_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,alloc_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,alloc_vmap_area,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,anon_pipe_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,anon_pipe_write,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,arch_get_unmapped_area_topdown,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,arch_scale_freq_tick,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,attach_entity_load_avg,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,begin_new_exec,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,bprm_execve,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,call_function_single_prep_ipi,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,call_proc_get_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,call_timer_fn,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,cap_capable,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,check_brk_limits,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,chrdev_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,clockevents_program_event,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,complete_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,copy_fpstate_to_sigframe,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,copy_mm,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,copy_page_range,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,copy_process,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,create_elf_tables,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,create_init_stack_vma,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,create_pipe_files,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,crng_make_state,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,d_alloc_parallel,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,d_path,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,d_same_name,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,d_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,delayed_put_task_struct,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,dentry_unlink_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,dequeue_entities,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,dequeue_signal,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,dequeue_task_fair,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,destroy_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,detach_if_pending,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,direct_file_splice_eof,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,direct_splice_actor,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,dl_server_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,do_arch_prctl_64,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,do_dentry_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,do_execveat_common,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,do_exit,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,do_idle,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,do_mmap,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,do_mprotect_pkey,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,do_new_mount,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,do_output_char,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,do_splice_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,do_task_dead,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,do_vmi_munmap,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,do_wait,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,dup_mmap,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,dup_task_struct,assembly: typed CPU/context storage binding required,U,U,False,pending,pending
+200028Z root compilation,elf_load,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,enqueue_task_fair,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,enqueue_timer,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,evict,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,exec_mmap,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,exit_mmap,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,exit_signals,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,exit_tasks_rcu_finish,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,exit_tasks_rcu_start,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,file_tty_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,filemap_map_pages,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,filename_create,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,filename_symlinkat,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,filp_flush,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,finish_dput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,finish_fault,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,finish_rcuwait,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,finish_swait,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,finish_task_switch,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,finish_wait,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,flush_tlb_func,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,flush_tlb_mm_range,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,P,False,pending,pending
+200028Z root compilation,folio_batch_move_lru,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,fpregs_mark_activate,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,fpu__clear_user_states,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,fpu__drop,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,P,False,pending,pending
+200028Z root compilation,fpu__restore_sig,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,fpu_clone,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,free_percpu,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,free_pipe_info,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,free_to_partial_list,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,free_unref_folios,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,get_arg_page,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,get_page_from_freelist,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,get_signal,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,get_user_pages_remote,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,handle_edge_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,handle_mm_fault,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,handle_softirqs,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,hrtimer_run_queues,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,hrtimer_setup,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,hrtimer_start_range_ns,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,hrtimer_try_to_cancel,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,i8042_handle_data,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,i_callback,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,inode_permission,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,inode_set_ctime_current,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,inode_set_ctime_to_ts,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,inode_update_time,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,iput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,irq_chip_ack_parent,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,iter_file_splice_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,kernel_clone,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kernel_fpu_begin_mask,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,P,False,pending,pending
+200028Z root compilation,kernfs_refresh_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,kfree,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kick_pool,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kick_process,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,kmem_cache_alloc_from_sheaf_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kmem_cache_alloc_lru_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kmem_cache_alloc_node_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kmem_cache_alloc_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kmem_cache_free,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,kobj_lookup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ksys_mmap_pgoff,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,ksys_read,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,ksys_write,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,ktime_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ktime_get_update_offsets_now,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ktime_get_with_offset,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ldsem_down_read,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,link_path_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,load_elf_binary,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,lock_mm_and_find_vma,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,lookup_dcache,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,lookup_fast,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,lookup_one_qstr_excl,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,lookup_open,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,lru_activate,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,lru_add,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,map_anon_folio_pte_pf,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,map_vdso,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,memory_open,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,mm_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,mm_get_unmapped_area_vmflags,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,mmap_action_complete,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,mmap_read_lock_maybe_expand,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,mmap_region,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,move_page_tables,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,mprotect_fixup,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,n_tty_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,new_slab,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,notifier_call_chain,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,notify_change,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,path_mount,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,path_openat,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,pcpu_alloc_noprof,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,pcpu_block_update_hint_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,perf_adjust_freq_unthr_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,perf_event_exec,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,perf_event_mmap,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,pick_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,pick_next_task_fair,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,prepare_to_swait_event,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,prepare_to_wait_event,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,proc_pid_instantiate,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,proc_pid_make_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,proc_tgid_base_lookup,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,process_echoes,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ps2_do_sendbyte,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ps2_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,ps2pp_detect,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,psmouse_apply_defaults,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,psmouse_try_protocol,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,put_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,put_prev_task_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,queued_spin_lock_slowpath,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,raise_softirq,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,rcu_core,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,rcu_note_context_switch,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,rcu_sched_clock_irq,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,relocate_vma_down,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,remove_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,restore_fpregs_from_fpstate,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,ret_from_fork,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,run_timer_softirq,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,save_fpregs_to_fpstate,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,P,False,pending,pending
+200028Z root compilation,sched_balance_rq,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,sched_cgroup_fork,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,sched_exec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,sched_fork,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,sched_tick,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,schedule_tail,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,schedule_timeout,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_default_handle_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_handle_irq_locked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_modem_status,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_start_tx,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serial8250_tx_chars,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,serio_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,set_next_task_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,set_task_cpu,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,setattr_copy,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,setup_arg_pages,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,shmem_get_inode,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,shmem_get_unmapped_area,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,shmem_symlink,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,simple_offset_add,codegen: unsupported argument ABI,V,V,False,pending,pending
+200028Z root compilation,slab_alloc_node,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,slab_free,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,special_mapping_close,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,special_mapping_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,splice_direct_to_actor,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,splice_from_pipe_next,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,start_thread,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,P,False,pending,pending
+200028Z root compilation,switch_fpu_return,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,switch_mm_irqs_off,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,sync_lazytime,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,task_tick_fair,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,task_work_run,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,tlb_flush_mmu,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,touch_atime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,trackpoint_detect,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,truncate_inode_pages_range,codegen: BPF stack limit exceeded,U,U,False,pending,pending
+200028Z root compilation,try_release_thread_stack_to_cache,assembly: typed CPU/context storage binding required,U,U,False,pending,pending
+200028Z root compilation,try_to_wake_up,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,tsc_verify_tsc_adjust,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,ttwu_do_activate,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,tty_wakeup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,unmap_region,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,update_curr_dl_se,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_dl_rq_load_avg,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_group_capacity,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_process_times,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_rt_rq_load_avg,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_se,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,update_wall_time,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,uprobe_free_utask,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,uprobe_mmap,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,va_alloc,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,vfs_get_tree,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_getattr_nosec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_parse_fs_param,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_parse_monolithic_sep,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_readlink,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vfs_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,vm_area_free,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,vm_brk_flags,native-boundary: source ABI differs from matching-image FUNC_PROTO,V,P,False,pending,pending
+200028Z root compilation,vm_mmap_pgoff,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,vm_unmapped_area,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,vms_complete_munmap_vmas,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,wake_up_new_task,types: unmaterialized native function address,SC,SC,False,pending,pending
+200028Z root compilation,wakeup_preempt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,SC,False,pending,pending
+200028Z root compilation,x64_setup_rt_frame,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,P,False,pending,pending

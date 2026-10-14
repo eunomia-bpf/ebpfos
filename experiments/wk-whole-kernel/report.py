@@ -202,6 +202,10 @@ def owner(cause, candidates):
     if 'missing direct-call debug location' in cause:
         return 'U' if category == 'refine' else 'WK'
     if 'unmaterialized native function address' in cause: return 'SC'
+    # P owns native binding availability and physical import ABI stops.
+    # Callable values/closed indirect targets stay with SC, pointer proofs V.
+    if category == 'unresolved_symbol': return 'P'
+    if cause == 'native-boundary: source ABI differs from matching-image FUNC_PROTO': return 'P'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
