@@ -143,9 +143,6 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   }
   ebpfos_field_authority_close(authority);
  }
-#ifdef RT_MULTIPLE_COMPONENTS
- secondary.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,1);secondary.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';secondary.operations.flush();return result;});
-#endif
  if(compiled){
   // A diagnostic literal-zero body distinguishes full replacement from the
   // legacy fmod_ret fall-through. It is not a translated Linux implementation.
@@ -178,6 +175,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #endif
  }
  if(compiled){int result=operation(-2,8,0,fds[1][0]);controls<<"exclusive-replacement-binding,"<<result<<','<<-EBUSY<<','<<(result==-EBUSY)<<'\n';controls.flush();need(result==-EBUSY,"exclusive replacement binding");}
+#ifdef RT_MULTIPLE_COMPONENTS
+ secondary.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,1);secondary.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';secondary.operations.flush();return result;},journal);
+#endif
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";
 #endif
@@ -200,6 +200,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   int status=0;need(waitpid(child,&status,0)==child,"BusyBox wait");failures+=status!=0;
 #ifdef RT_MULTIPLE_COMPONENTS
   secondary.switch_version(trial,journal);
+#ifdef RT_BUSYBOX_WHEEL
+  secondary.terminal_cases(trial);
+#endif
 #endif
   for(unsigned i=0;i<32;++i){std::string path="/tmp/rt-fs/case-"+std::to_string(i);errno=0;int fd=open(path.c_str(),O_CREAT|O_RDWR|O_TRUNC,0600),error=fd<0?errno:0;char value[32],actual[32]={};int size=snprintf(value,sizeof(value),"trial %u item %u",trial,i);long written=fd<0 ? -1 : ::write(fd,value,size),got=-1;if(fd>=0){lseek(fd,0,SEEK_SET);got=::read(fd,actual,sizeof(actual));close(fd);unlink(path.c_str());}bool same=got==size&&!memcmp(value,actual,size);failures+=written!=size||!same;cases<<trial<<','<<i<<','<<written<<','<<got<<','<<same<<','<<error<<'\n';}
 #ifdef RT_BUSYBOX_SETUP

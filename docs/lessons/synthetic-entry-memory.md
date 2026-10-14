@@ -481,3 +481,20 @@ semantics. The observer executes read-only fields, not the admitted mutator.
 Raw first/final verifier logs and source guards remain under
 `results/v-typed-global-inputs-20261014/`. Inspect actual parent flags before
 using a field schema's conditional facts.
+
+## Timer output pointer at the actual entry, 2026-10-14
+
+RT's [candidate preparation/CSVs](../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+selects `calc_wheel_index` from WK's admitted BusyBox functions, then compiles
+the matching execution image's original timer body. Its actual replacement
+entry rejects the caller's primitive output pointer as scalar at instruction42
+(28 processed); BTF spelling alone does not establish that writable caller
+frame. The separate native boot records32 input/index/output tuples during a
+BusyBox workload including terminal timeouts. Two compiled versions each
+replay those32 tuples through a known writable syscall packet, matching all64
+results (117 processed instructions per replay). That packet admission does
+not admit the actual entry or add a replaceable BusyBox function. The runtime
+keeps the refusal and cleans its unpublished candidate prefix; it adds no
+pointer trust, layout substitution or verifier rule. Raw final:
+`results/rt-candidate-cleanup-20261014-06/`; original entry refusal:
+`results/rt-busybox-wheel-20261014-01/`.

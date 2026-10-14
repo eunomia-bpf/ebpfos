@@ -2423,3 +2423,8 @@ source types and write authority retain their existing checks.
 eleven original entries through two independent compiled registration sets.
 Separate native/eBPF KVM passes 138 checks and a fresh standalone regression
 passes 88, including removal of one component while the other stays published.
+
+[Candidate preparation cleanup](native-entry/prepare-README.md) applies a
+compiled program journal to a real timer-entry verifier refusal while the
+primary BusyBox component stays published. The refused timer remains outside
+the replaceable set; separate buffer replay keeps its diagnostic scope.

@@ -3,7 +3,10 @@
 struct rt_native_state rt_native_state;
 struct ebpfos_tracing_set rt_native_set=EBPFOS_TRACING_SET_INITIALIZER(RT_ENTRY_COUNT);
 #ifdef RT_MULTIPLE_COMPONENTS
-struct ebpfos_tracing_set rt_secondary_set=EBPFOS_TRACING_SET_INITIALIZER(3);
+struct ebpfos_tracing_set rt_secondary_set=EBPFOS_TRACING_SET_INITIALIZER(RT_SECONDARY_COUNT);
+#endif
+#ifdef RT_PREPARE_TEST
+struct ebpfos_program_batch rt_candidates;
 #endif
 __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_request *r)
 {
@@ -17,6 +20,10 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  if(s->description.instructions>2048 || s->description.functions>64 || s->count>128)return -22;
  struct ebpfos_tracing_binding *b=&set->bindings[r->index];
  switch(r->operation){
+#ifdef RT_PREPARE_TEST
+ case 13:r->result=ebpfos_program_batch_load(&rt_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
+ case 14:r->result=ebpfos_program_batch_release(&rt_candidates,r->epoch);break;
+#endif
  case 1:r->result=ebpfos_program_load_fields(&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
  case 3:r->result=ebpfos_tracing_update(b,r->fd,r->epoch);break;
  case 4:r->result=ebpfos_tracing_remove(b,r->epoch);break;

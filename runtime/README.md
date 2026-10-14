@@ -603,3 +603,9 @@ The [two-component BusyBox run](../experiments/rt-component-runtime/native-entry
 instantiates the compiled tracing-set API independently for eight-entry and
 three-entry components. Each has its own journal and epoch; source calls have
 no journal lookup. Compatible switching and removal pass KVM differentials.
+
+The [candidate program journal](../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+owns an unpublished loaded-program prefix in compiled C. A verifier refusal
+releases that prefix, preserves epochs and keeps stale cleanup from closing
+a later descriptor incarnation. Maps and complete object preparation remain
+separately owned.

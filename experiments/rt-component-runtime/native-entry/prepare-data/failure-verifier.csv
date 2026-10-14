@@ -1,0 +1,7 @@
+run,log,result,processed,limit
+results/rt-busybox-wheel-20261014-01,compiled/secondary-v1-calc_wheel_index-verifier.log.gz,scalar output store rejected,28,1000000
+results/rt-candidate-cleanup-20261014-01,compiled/manager-verifier.log.gz,append bound rejected,3609,1000000
+results/rt-candidate-cleanup-20261014-02,compiled/manager-verifier.log.gz,release bound rejected,3869,1000000
+results/rt-candidate-cleanup-20261014-06,compiled/candidate-shared-map-verifier.log.gz,exclusive writable map refused,0,1000000
+results/rt-candidate-cleanup-20261014-06,compiled/refused-wheel-verifier.log.gz,actual timer output store rejected,28,1000000
+results/rt-candidate-cleanup-20261014-06,compiled/manager-verifier.log.gz,manager admitted,4848,1000000

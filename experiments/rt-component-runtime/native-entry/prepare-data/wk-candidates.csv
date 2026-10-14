@@ -1,0 +1,3 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner
+calc_wheel_index,True,True,True,admitted,admitted,,,,
+kernfs_active,True,True,True,admitted,admitted,,,,

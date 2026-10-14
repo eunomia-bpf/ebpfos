@@ -21,3 +21,17 @@ The bounded private-image fixture was admitted in its stated scope; its native e
 ## Notice it early
 
 Inspect where the loop carries progress and whether retries reload or reset it. Retain the raw rejection, separate bounded test inputs from live batch limits, and account for every consumed buffer and completion.
+
+## Candidate cleanup cursor, 2026-10-14
+
+The [compiled candidate cleanup/CSVs](../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+repeats the loss of an external counter's bound across a helper call.
+`results/rt-candidate-cleanup-20261014-01/` rejects the append at instruction992
+(3,609 processed); run02 retains that bound but rejects a release-loop reload
+at1041 (3,869). Both logs report unbounded map access with the unchanged
+1,000,000 limit. The runtime retains checked local `owned` and `remaining`
+cursors across load/close calls, writing each completed close back to the
+journal. Its eight slots are owned storage, not a source-work truncation.
+Run06 admits the manager (4,848 processed) and releases three programs on an
+actual verifier refusal. No analysis or budget changes. A failed close retains
+ownership in the C implementation, but this run tests successful closes only.

@@ -73,3 +73,8 @@ separate adapter source units before linking into one object.
 the three-entry filesystem group together, with separate compiled journals,
 objects and epochs. KVM passes 138 checks, sixteen held switches and sixteen
 partial-update reversals; standalone VMA regression passes 88 checks.
+
+[Unpublished candidate cleanup](prepare-README.md) records loaded programs in
+a compiled journal and releases a successful prefix on a real verifier
+refusal, with monotonic epochs, retry and stale-cleanup rejection. The existing
+eleven entries keep their independent BusyBox switching tests.

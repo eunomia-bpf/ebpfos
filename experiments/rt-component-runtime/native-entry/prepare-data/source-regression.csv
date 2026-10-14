@@ -1,0 +1,6 @@
+input,byte_equal,previous
+source.bc,1,results/rt-busybox-vma-20261014-04
+fields1.tsv,1,results/rt-busybox-vma-20261014-04
+fields2.tsv,1,results/rt-busybox-vma-20261014-04
+fields3.tsv,1,results/rt-native-entry-lifecycle-20261014-02
+fields4.tsv,1,results/rt-native-entry-lifecycle-20261014-02

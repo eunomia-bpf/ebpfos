@@ -2,6 +2,9 @@
 #ifndef RT_NATIVE_MANAGER_H
 #define RT_NATIVE_MANAGER_H
 #include "../../../runtime/compiled/tracing_set.h"
+#ifdef RT_PREPARE_TEST
+#include "../../../runtime/compiled/program_batch.h"
+#endif
 #ifdef RT_BUSYBOX_MERGE
 #define RT_ENTRY_COUNT 8
 #elif defined(RT_BUSYBOX_LOAD)
@@ -12,6 +15,11 @@
 #define RT_ENTRY_COUNT 2
 #else
 #define RT_ENTRY_COUNT 3
+#endif
+#if defined(RT_BUSYBOX_WHEEL) && !defined(RT_PREPARE_TEST)
+#define RT_SECONDARY_COUNT 4
+#else
+#define RT_SECONDARY_COUNT 3
 #endif
 struct rt_native_state {
  struct ebpfos_program_description description;

@@ -1,0 +1,4 @@
+component,entries,versions,objects,publication
+primary,8,2,component1.o component2.o,independent compiled tracing-set journal
+filesystem,3,2,component3.o component4.o,independent compiled tracing-set journal
+unpublished candidates,0,1,fresh component3.o objects in memory,none; three loaded programs released before any binding

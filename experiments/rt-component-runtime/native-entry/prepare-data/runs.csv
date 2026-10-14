@@ -1,0 +1,10 @@
+run,execution,result
+results/rt-busybox-kernfs-20261014-01,host only,source preparation refuses unlifted preemption assembly; no KVM
+results/rt-busybox-wheel-20261014-01,separate native/compiled KVM,native completes; compiled actual timer entry rejects scalar output pointer
+results/rt-candidate-cleanup-20261014-01,separate native/compiled KVM,native completes; manager append bound lost after load helper
+results/rt-candidate-cleanup-20261014-02,separate native/compiled KVM,native completes; manager release bound lost after close helper
+results/rt-candidate-cleanup-20261014-03,separate native/compiled KVM,native completes; duplicate candidate load EBUSY
+results/rt-candidate-cleanup-20261014-04,separate native/compiled KVM,native completes; empty non-recovering journal; duplicate candidate load EBUSY
+results/rt-candidate-cleanup-20261014-05,separate native/compiled KVM,native completes; three candidate FDs released; immediate same-map retry EBUSY
+results/rt-candidate-cleanup-20261014-06,separate native/compiled KVM,161 checks pass; original timer entry remains refused
+results/rt-prepare-multi-regression-20261014-01,separate native/compiled KVM,138 fresh eleven-entry checks pass

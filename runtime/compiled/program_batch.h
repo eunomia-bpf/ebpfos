@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef EBPFOS_COMPILED_PROGRAM_BATCH_H
+#define EBPFOS_COMPILED_PROGRAM_BATCH_H
+#include "load.h"
+#define EBPFOS_PROGRAM_BATCH_CAPACITY 8
+/* One serialized owner prepares unpublished candidates. Every successful
+ * load belongs to this journal until release. Never record already-owned or
+ * published descriptors here. Buffers/BTF/maps remain separately owned.
+ * A failed load reverses its successful prefix. Failed close retains its
+ * cursor and ownership for retry; another load is refused during recovery.
+ * Epochs prevent delayed cleanup from closing a later descriptor incarnation. */
+struct ebpfos_program_batch {
+ unsigned fds[EBPFOS_PROGRAM_BATCH_CAPACITY];
+ ebpfos_u64 epoch;
+ unsigned count,recovering;
+ int failure,cleanup_error;
+};
+int ebpfos_program_batch_load(struct ebpfos_program_batch *,ebpfos_u64,
+ const struct ebpfos_program_description *,const struct bpf_insn *,
+ const struct bpf_func_info *,const struct ebpfos_program_attachment *,
+ const struct bpf_ebpfos_field_access *,unsigned);
+int ebpfos_program_batch_release(struct ebpfos_program_batch *,ebpfos_u64);
+#endif
