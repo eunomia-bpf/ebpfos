@@ -1,0 +1,3 @@
+stage,raw,outcome
+focused preflight,results/proto-auxiliary-match-20261014-preflight/,four-body extraction and canonical layouts; host LLVM diagnostics only; no KVM
+first separate KVM pair,results/proto-auxiliary-match-20261014-01,656 original native calls and 1312 compiled comparisons pass; unsplit jump rejection; independently verified step/group; no earlier failed guest

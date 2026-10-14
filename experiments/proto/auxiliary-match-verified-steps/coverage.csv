@@ -1,0 +1,15 @@
+category,original_calls,compiled_comparisons,reads,backedges,positive_results,errors,raw
+init_name,328,656,102575,85615,100,0,results/proto-auxiliary-match-20261014-01
+kobject_fallback,328,656,102903,85615,100,0,results/proto-auxiliary-match-20261014-01
+no_dot,82,164,4721,4516,0,0,results/proto-auxiliary-match-20261014-01
+extra_dot_suffix,82,164,34079,28952,40,0,results/proto-auxiliary-match-20261014-01
+zero_records,128,256,4640,4208,0,0,results/proto-auxiliary-match-20261014-01
+first_match,82,164,18347,16940,40,0,results/proto-auxiliary-match-20261014-01
+middle_match,82,164,28943,24026,40,0,results/proto-auxiliary-match-20261014-01
+last_match,82,164,39695,31178,40,0,results/proto-auxiliary-match-20261014-01
+duplicates,50,100,17553,16180,30,0,results/proto-auxiliary-match-20261014-01
+early_terminator,82,164,20891,16870,0,0,results/proto-auxiliary-match-20261014-01
+prefix_too_long_for_ID,164,328,103218,100664,0,0,results/proto-auxiliary-match-20261014-01
+long_device_name,16,32,32936,32466,0,0,results/proto-auxiliary-match-20261014-01
+positive_result,200,400,58498,39588,200,0,results/proto-auxiliary-match-20261014-01
+null_result,456,912,146980,131642,0,0,results/proto-auxiliary-match-20261014-01

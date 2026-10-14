@@ -1,0 +1,5 @@
+phase,latch,header,fixture_edge_block,purpose,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,linux_aux_strrchr.bb.1.i,linux_aux_strrchr.bb.1.i,source.edge.1,last-dot search,22;21,37440,37440,reload saved header PHIs; retain device-name and selected ID; no replay of prefix parsing or completed helper,results/proto-auxiliary-match-20261014-01
+2,auxiliary_match_id.bb.7,auxiliary_match_id.bb.5,source.edge.2,ID table scan,23;30,4162,4162,reload saved header PHIs; retain device-name and selected ID; no replay of prefix parsing or completed helper,results/proto-auxiliary-match-20261014-01
+3,linux_aux_strlen.bb.1.i,linux_aux_strlen.bb.1.i,source.edge.3,selected ID strlen,24;31;31,105576,105576,reload saved header PHIs; retain device-name and selected ID; no replay of prefix parsing or completed helper,results/proto-auxiliary-match-20261014-01
+4,linux_aux_strncmp.bb.3.i,linux_aux_strncmp.bb.1.i,source.edge.4,prefix strncmp,27;26;25;32;33;15,24052,24052,reload saved header PHIs; retain device-name and selected ID; no replay of prefix parsing or completed helper,results/proto-auxiliary-match-20261014-01

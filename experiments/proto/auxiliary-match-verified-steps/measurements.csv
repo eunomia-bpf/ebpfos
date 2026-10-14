@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,comparisons,reads,source_writes,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,4,4,0,0,65559,1000000,1031,1031,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-auxiliary-match-20261014-01
+1,0,360,1920,217120,280,4,0,4,29,430,1000000,34,34,1,1,0,656,205478,0,376708,171230,2458,0,,results/proto-auxiliary-match-20261014-01
+16,0,423,2205,217120,280,4,0,4,29,493,1000000,42,42,0,1,1,656,205478,0,376708,10424,153,0,,results/proto-auxiliary-match-20261014-01

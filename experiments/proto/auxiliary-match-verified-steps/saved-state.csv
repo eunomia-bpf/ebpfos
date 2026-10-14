@@ -1,0 +1,36 @@
+word,byte_offset,meaning,stored_values,stored_definitions,raw
+0,0,ID table argument,,,results/proto-auxiliary-match-20261014-01
+1,8,auxiliary device argument,,,results/proto-auxiliary-match-20261014-01
+2,16,unused,,,results/proto-auxiliary-match-20261014-01
+3,24,unused,,,results/proto-auxiliary-match-20261014-01
+4,32,phase 0 initial / 1..4 resume / 5 complete,1; 2; 3; 4; 5,,results/proto-auxiliary-match-20261014-01
+5,40,returned ID pointer or NULL,reload word 28,,results/proto-auxiliary-match-20261014-01
+6,48,captured table pointer,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-auxiliary-match-20261014-01
+7,56,captured device pointer,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-auxiliary-match-20261014-01
+8,64,initial init_name pointer read,%auxiliary_match_id.bb.0.v2,"%auxiliary_match_id.bb.0.v2 = call i64 @probe_read(i64 %auxiliary_match_id.bb.0.v1, i64 8, i64 1, i64 0)",results/proto-auxiliary-match-20261014-01
+9,72,conditional kobject name read,%auxiliary_match_id.bb.1.v1,"%auxiliary_match_id.bb.1.v1 = call i64 @probe_read(i64 %auxiliary_match_id.bb.1.v0, i64 8, i64 1, i64 0)",results/proto-auxiliary-match-20261014-01
+10,80,updated last-dot pointer,%linux_aux_strrchr.bb.1.i.v6,"%linux_aux_strrchr.bb.1.i.v6 = select i1 %linux_aux_strrchr.bb.1.i.v5, ptr %27, ptr %25",results/proto-auxiliary-match-20261014-01
+11,88,next last-dot-search byte,%linux_aux_strrchr.bb.1.i.v7,"%linux_aux_strrchr.bb.1.i.v7 = getelementptr i8, ptr %27, i64 1",results/proto-auxiliary-match-20261014-01
+12,96,shifted source signed match_size conversion,%auxiliary_match_id.bb.4.v3,"%auxiliary_match_id.bb.4.v3 = shl i64 %auxiliary_match_id.bb.4.v2, 32",results/proto-auxiliary-match-20261014-01
+13,104,source signed match_size extended to i64,%auxiliary_match_id.bb.4.v4,"%auxiliary_match_id.bb.4.v4 = ashr exact i64 %44, 32",results/proto-auxiliary-match-20261014-01
+14,112,next ID strlen byte,%linux_aux_strlen.bb.1.i.v5,"%linux_aux_strlen.bb.1.i.v5 = getelementptr i8, ptr %60, i64 1",results/proto-auxiliary-match-20261014-01
+15,120,current device comparison byte,%linux_aux_strncmp.bb.1.i.v4,"%linux_aux_strncmp.bb.1.i.v4 = call i64 @probe_read(i64 %linux_aux_strncmp.bb.1.i.v3, i64 1, i64 0, i64 0)",results/proto-auxiliary-match-20261014-01
+16,128,next remaining comparison count,%linux_aux_strncmp.bb.3.i.v1,"%linux_aux_strncmp.bb.3.i.v1 = add i64 %97, -1",results/proto-auxiliary-match-20261014-01
+17,136,next ID comparison pointer,%linux_aux_strncmp.bb.3.i.v2,"%linux_aux_strncmp.bb.3.i.v2 = getelementptr i8, ptr %99, i64 1",results/proto-auxiliary-match-20261014-01
+18,144,next device comparison pointer,%linux_aux_strncmp.bb.3.i.v3,"%linux_aux_strncmp.bb.3.i.v3 = getelementptr i8, ptr %102, i64 1",results/proto-auxiliary-match-20261014-01
+19,152,next 48-byte ID record,%auxiliary_match_id.bb.7.v0,"%auxiliary_match_id.bb.7.v0 = getelementptr %struct.auxiliary_device_id, ptr %116, i64 1",results/proto-auxiliary-match-20261014-01
+20,160,selected device name PHI,reload word 8; reload word 9,,results/proto-auxiliary-match-20261014-01
+21,168,last-dot-search cursor PHI,reload word 11; reload word 29,,results/proto-auxiliary-match-20261014-01
+22,176,last dot PHI (initially NULL),0; reload word 10,,results/proto-auxiliary-match-20261014-01
+23,184,selected ID PHI across nested helpers,reload word 19; reload word 6,,results/proto-auxiliary-match-20261014-01
+24,192,ID strlen cursor PHI,reload word 14; reload word 30,,results/proto-auxiliary-match-20261014-01
+25,200,remaining comparison count PHI,reload word 13; reload word 16,,results/proto-auxiliary-match-20261014-01
+26,208,ID comparison cursor PHI,reload word 17; reload word 30,,results/proto-auxiliary-match-20261014-01
+27,216,device comparison cursor PHI,reload word 18; reload word 29,,results/proto-auxiliary-match-20261014-01
+28,224,returned ID or NULL PHI,0; reload word 30,,results/proto-auxiliary-match-20261014-01
+29,232,selected device name reload across helpers,reload word 20,,results/proto-auxiliary-match-20261014-01
+30,240,selected ID reload across helpers,reload word 23,,results/proto-auxiliary-match-20261014-01
+31,248,strlen cursor reload,reload word 24,,results/proto-auxiliary-match-20261014-01
+32,256,device comparison cursor reload,reload word 27,,results/proto-auxiliary-match-20261014-01
+33,264,ID comparison cursor reload,reload word 26,,results/proto-auxiliary-match-20261014-01
+34,272,comparison count reload,reload word 25,,results/proto-auxiliary-match-20261014-01
